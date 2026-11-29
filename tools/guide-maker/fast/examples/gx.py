@@ -1102,3 +1102,17 @@ def COOPBOOK(x,y,c='#16a34a'):
   # สมุดสมาชิกสหกรณ์ + ป้ายยกเว้น
   return (f'<g transform="translate({x} {y})"><ellipse cy="30" rx="34" ry="3" fill="#000" opacity=".1"/><rect x="-28" y="-28" width="56" height="54" rx="4" fill="{c}"/><rect x="-22" y="-22" width="44" height="14" rx="2" fill="#fff"/><text y="-12" font-size="7" font-weight="900" text-anchor="middle" fill="{c}">สมาชิกสหกรณ์</text>'
    '<circle cy="8" r="9" fill="#fff"/><path d="M-7 12q7 -12 14 0" fill="#bbf7d0"/><circle cy="4" r="3.5" fill="#86efac"/><g transform="translate(22 20) rotate(-12)"><rect x="-16" y="-6" width="32" height="12" rx="3" fill="#fde047" stroke="#a16207"/><text y="3" font-size="6.5" font-weight="900" text-anchor="middle" fill="#713f12">ยกเว้น</text></g></g>')
+
+def GIRAFFE(x,y,s=1):
+  # ยีราฟน้อย คอยาว ลายจุดน้ำตาล เขาสั้นปลายกลม ตาโตขนตายาว แก้มชมพู
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="2" cy="30" rx="16" ry="3" fill="#000" opacity=".12"/><path d="M-6 16v14M0 16v14M8 16v14M13 14v16" stroke="#d97706" stroke-width="3.4" stroke-linecap="round"/>'
+   '<ellipse cx="4" cy="12" rx="14" ry="8" fill="#fcd34d" stroke="#b45309"/><path d="M-6 8q-4 -16 -2 -30" stroke="#fcd34d" stroke-width="9" stroke-linecap="round"/><path d="M-6 8q-4 -16 -2 -30" stroke="#b45309" stroke-width="10.4" stroke-linecap="round" opacity=".25"/>'
+   '<circle cx="2" cy="10" r="2.4" fill="#b45309"/><circle cx="10" cy="14" r="2" fill="#b45309"/><circle cx="-7" cy="-6" r="1.8" fill="#b45309"/><circle cx="-6" cy="-16" r="1.6" fill="#b45309"/>'
+   '<path d="M-12 -34v-6M-4 -34v-6" stroke="#b45309" stroke-width="2"/><circle cx="-12" cy="-41" r="2" fill="#92400e"/><circle cx="-4" cy="-41" r="2" fill="#92400e"/>'
+   '<ellipse cx="-8" cy="-28" rx="9" ry="8" fill="#fcd34d" stroke="#b45309"/><ellipse cx="-11" cy="-23" rx="5" ry="3.6" fill="#fde68a"/><circle cx="-12" cy="-30" r="2.4" fill="#1c1917"/><circle cx="-4" cy="-30" r="2.4" fill="#1c1917"/>'
+   '<circle cx="-11.4" cy="-30.8" r=".8" fill="#fff"/><circle cx="-3.4" cy="-30.8" r=".8" fill="#fff"/><path d="M-15 -33l-2 -2M-1 -33l2 -2" stroke="#1c1917"/><ellipse cx="-16" cy="-25" rx="1.8" ry="1.1" fill="#f9a8d4" opacity=".8"/><ellipse cx="0" cy="-25" rx="1.8" ry="1.1" fill="#f9a8d4" opacity=".8"/></g>')
+
+def UNIONFLAG(x,y,t='สหภาพแรงงาน',c='#dc2626'):
+  # ธงสหภาพบนเสา + มือจับกัน
+  return (f'<g transform="translate({x} {y})"><path d="M-30 34v-66" stroke="#78350f" stroke-width="3"/><path d="M-29 -32h60q-6 10 0 20h-60z" fill="{c}"/><text x="1" y="-19" font-size="7" font-weight="900" text-anchor="middle" fill="#fff">{t}</text>'
+   '<g transform="translate(6 14)"><path d="M-16 0q8 -8 16 0q8 -8 16 0" stroke="#e8b896" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-16 0q8 -8 16 0q8 -8 16 0" stroke="#a16207" stroke-width="1" fill="none"/></g></g>')
