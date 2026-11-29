@@ -1262,3 +1262,13 @@ def SWAN(x,y,s=1):
       '<path d="M6 0q-4 -10 2 -18q6 -6 2 -12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6 0q-4 -10 2 -18q6 -6 2 -12" stroke="#94a3b8" stroke-width="6.4" fill="none" stroke-linecap="round" opacity=".3"/>'
       '<circle cx="10" cy="-30" r="4" fill="#fff" stroke="#94a3b8"/><path d="M6 -30l-6 2 6 1z" fill="#f97316"/><circle cx="9" cy="-31" r="1" fill="#1c1917"/><ellipse cx="9" cy="-27.5" rx="1.3" ry=".8" fill="#fda4af"/></g>')
   return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="14" rx="30" ry="5" fill="#7dd3fc" opacity=".5"/>'+one(1)+one(-1)+'<path d="M0 -22c-2 -4 -8 -2 -6 2l6 6 6 -6c2 -4 -4 -6 -6 -2z" fill="#f472b6"/></g>')
+
+def KANGAROO(x,y,s=1):
+  # จิงโจ้แม่ลูก สีน้ำตาลอ่อน ลูกโผล่จากกระเป๋าหน้าท้อง หางยาว
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="24" rx="20" ry="3" fill="#000" opacity=".12"/>'
+   '<path d="M8 16q22 4 26 -6" stroke="#c2956b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-6 22h14M4 18l6 6" stroke="#a0522d" stroke-width="4" stroke-linecap="round"/>'
+   '<ellipse cx="2" cy="6" rx="13" ry="17" fill="#d4a373" stroke="#8b5e34" stroke-width="1.4"/><ellipse cx="-2" cy="10" rx="8" ry="9" fill="#e9c9a0"/>'
+   '<circle cx="-2" cy="4" r="5" fill="#d4a373" stroke="#8b5e34"/><circle cx="-4" cy="3" r="1" fill="#1c1917"/><circle cx="0" cy="3" r="1" fill="#1c1917"/><path d="M-5 -1l-2 -5M1 -1l2 -5" stroke="#8b5e34" stroke-width="2"/>'
+   '<path d="M-10 0q-6 4 -4 10M6 -2q4 6 0 10" stroke="#8b5e34" stroke-width="3" fill="none" stroke-linecap="round"/>'
+   '<ellipse cx="-2" cy="-16" rx="8" ry="9" fill="#d4a373" stroke="#8b5e34" stroke-width="1.4"/><path d="M-8 -22l-4 -12 6 6zM4 -22l4 -12 -6 6z" fill="#d4a373" stroke="#8b5e34"/>'
+   '<circle cx="-5" cy="-17" r="1.7" fill="#1c1917"/><circle cx="1" cy="-17" r="1.7" fill="#1c1917"/><ellipse cx="-2" cy="-12" rx="2" ry="1.3" fill="#3f2a1d"/><ellipse cx="-8" cy="-13" rx="1.6" ry="1" fill="#fda4af"/><ellipse cx="4" cy="-13" rx="1.6" ry="1" fill="#fda4af"/></g>')
