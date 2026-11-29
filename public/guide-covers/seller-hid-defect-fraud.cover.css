@@ -1,0 +1,4 @@
+/* ปกแบบ "o5dropedge" = ภาพในกรอบสีฟ้าอมเทาอ่อน มุมซ้ายล่างมีหยดน้ำสีฟ้าสองหยดเล็กใหญ่ห้อยใต้ขอบกรอบ เหมือนร่องรอยน้ำท่วมที่ถูกปิดบัง (คู่มือ seller-hid-defect-fraud) */
+.gd-cover[data-layout="o5dropedge"] .gd-cover-art { overflow: visible; border: 4px solid #d0e4ee; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,100,140,.2); }
+.gd-cover[data-layout="o5dropedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o5dropedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -16px; width: 12px; height: 16px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 6px 10px, #5a9ad8 5.6px, transparent 6px), linear-gradient(to top, transparent 0 50%, transparent 50%); clip-path: polygon(50% 0, 100% 62%, 85% 92%, 50% 100%, 15% 92%, 0 62%); background-color: #5a9ad8; filter: drop-shadow(0 1px 1px rgba(40,100,140,.45)); }

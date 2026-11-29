@@ -1,0 +1,4 @@
+/* ปกแบบ "b5coinedge" = ภาพในกรอบสีส้มพีชอ่อน มุมขวาล่างมีเหรียญทองสองเหรียญซ้อนเหลื่อมกันวางใต้ขอบกรอบ (คู่มือ spouse-personal-debt-seizure) */
+.gd-cover[data-layout="b5coinedge"] .gd-cover-art { overflow: visible; border: 4px solid #f2dcc8; border-radius: 8px; box-shadow: 0 5px 12px rgba(140,90,50,.2); }
+.gd-cover[data-layout="b5coinedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b5coinedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -13px; width: 26px; height: 18px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 17px 9px, #f2c94c 6px, #b8902a 6.5px 8px, transparent 8.5px), radial-gradient(circle at 9px 9px, #f6d870 6px, #b8902a 6.5px 8px, transparent 8.5px); filter: drop-shadow(0 1px 1px rgba(140,90,50,.45)); }
