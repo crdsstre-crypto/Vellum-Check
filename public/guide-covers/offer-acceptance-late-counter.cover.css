@@ -1,0 +1,4 @@
+/* ปกแบบ "o23envedge" = ภาพในกรอบสีม่วงอ่อน ใต้ขอบล่างฝั่งซ้ายมีซองจดหมายขาวฝาซองม่วงวางอยู่ (คู่มือ offer-acceptance-late-counter) */
+.gd-cover[data-layout="o23envedge"] .gd-cover-art { overflow: visible; border: 4px solid #e0d6f0; border-radius: 6px; box-shadow: 0 5px 12px rgba(100,70,150,.2); }
+.gd-cover[data-layout="o23envedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o23envedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -13px; width: 24px; height: 16px; z-index: 3; pointer-events: none; border-radius: 2px; background: linear-gradient(to bottom right, transparent 49%, #6a4a9a 49% 54%, transparent 54%) 0 0 / 50% 60% no-repeat, linear-gradient(to bottom left, transparent 49%, #6a4a9a 49% 54%, transparent 54%) 100% 0 / 50% 60% no-repeat, #fff; filter: drop-shadow(0 1px 1px rgba(100,70,150,.5)); }

@@ -1,0 +1,4 @@
+/* ปกแบบ "f23keyedge" = ภาพในกรอบสีน้ำตาลอ่อน มุมขวาล่างมีกุญแจบ้านสีทองหัวกลมวางเอียงใต้ขอบกรอบ (คู่มือ fake-technician-home-intrusion) */
+.gd-cover[data-layout="f23keyedge"] .gd-cover-art { overflow: visible; border: 4px solid #e6dcd2; border-radius: 6px; box-shadow: 0 5px 12px rgba(130,80,50,.2); }
+.gd-cover[data-layout="f23keyedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="f23keyedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -12px; width: 26px; height: 12px; z-index: 3; pointer-events: none; transform: rotate(-18deg); background: radial-gradient(circle at 6px 6px, #fff 2px, #e8b830 2.4px 6px, transparent 6.4px), linear-gradient(#e8b830, #e8b830) 10px 4.5px / 16px 3px no-repeat, linear-gradient(#e8b830, #e8b830) 20px 7px / 2px 3px no-repeat, linear-gradient(#e8b830, #e8b830) 24px 7px / 2px 4px no-repeat; filter: drop-shadow(0 1px 1px rgba(130,80,50,.5)); }
