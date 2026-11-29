@@ -1219,3 +1219,13 @@ def CHAMELEON(x,y,s=1):
    '<path d="M-14 6q-14 -2 -14 -10q4 -8 14 -6z" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/>'
    '<circle cx="-18" cy="-4" r="4.5" fill="#bbf7d0" stroke="#15803d"/><circle cx="-19" cy="-4.5" r="2" fill="#1c1917"/><circle cx="-18.4" cy="-5.2" r=".6" fill="#fff"/>'
    '<path d="M-27 0q3 2 6 0" stroke="#15803d" fill="none"/><ellipse cx="-22" cy="1" rx="1.6" ry="1" fill="#fda4af"/></g>')
+
+def AXOLOTL(x,y,s=1):
+  # แอกโซลอเติลชมพู เหงือกพู่ 3 คู่ ยิ้มกว้าง ลอยในแอ่งน้ำ
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="18" rx="26" ry="5" fill="#7dd3fc" opacity=".55"/>'
+   '<path d="M10 6q18 -2 22 8q-12 6 -22 0z" fill="#f9a8d4" stroke="#db2777"/><ellipse cy="6" rx="16" ry="10" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>'
+   '<path d="M-8 14l-3 5M6 14l3 5" stroke="#db2777" stroke-width="3" stroke-linecap="round"/>'
+   '<ellipse cx="-10" cy="-6" rx="13" ry="10" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>'
+   + ''.join(f'<path d="M{a} {b}q{c} -4 {d} -10" stroke="#ec4899" stroke-width="3" fill="none" stroke-linecap="round"/>' for a,b,c,d in [(-20,-10,-6,-10),(-18,-14,-2,-6),(-14,-15,2,-2),(-4,-15,4,4),(0,-13,8,8),(2,-9,10,10)]) +
+   '<circle cx="-15" cy="-7" r="1.8" fill="#1c1917"/><circle cx="-5" cy="-7" r="1.8" fill="#1c1917"/><path d="M-14 -1q4 3 8 0" stroke="#be185d" fill="none" stroke-width="1.3"/>'
+   '<ellipse cx="-17" cy="-3" rx="2" ry="1.2" fill="#f472b6"/><ellipse cx="-3" cy="-3" rx="2" ry="1.2" fill="#f472b6"/></g>')

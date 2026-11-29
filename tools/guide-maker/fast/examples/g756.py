@@ -1,0 +1,13 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+o+=P('cfshelf','[ภาพประกอบนิทาน เช้าที่ห้องเก็บสำนวน โทนน้ำตาลครีม] ชั้นแฟ้มสำนวนเรียงเลขคดี',
+ [bg('ze1','#fef3c7','#f5f5f4','#a8987a',wall_tex=False), '<g transform="translate(214 104)"><rect x="-36" y="-32" width="72" height="64" fill="#d6a06a" stroke="#78350f" stroke-width="2"/>'+''.join(f'<path d="M-36 {-12+r*20}h72" stroke="#78350f" stroke-width="2"/>' for r in range(3))+''.join(f'<rect x="{-32+i*9}" y="{-30+r*20}" width="7" height="17" fill="{["#0284c7","#16a34a","#db2777","#f59e0b"][(i+r)%4]}"/>' for r in range(3) for i in range(7))+'</g>', '<g transform="translate(128 104)"><rect x="-20" y="-14" width="40" height="28" rx="3" fill="#fff" stroke="#a16207" stroke-width="2"/><text y="-3" font-size="6" font-weight="900" text-anchor="middle" fill="#a16207">สารบบความ</text><text y="8" font-size="6" font-weight="900" text-anchor="middle" fill="#334155">ผบ.123/69</text></g>',
+  FLOOR('#78350f',.06), DUST(7,756,'#fff',.5), vignette('ze1')]+person('W',318,'#a16207','#e8b896','sad'))
+o+=P('cfflood','[ภาพประกอบนิทาน บ่ายหลังน้ำท่วม โทนฟ้าเทา] แฟ้มเปียก ระดับน้ำบนผนัง',
+ [bg('ze2','#e0f2fe','#e2e8f0','#7a8aa8'), '<g transform="translate(236 106)"><path d="M-44 4h88" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 3"/><text x="30" y="0" font-size="6" font-weight="900" fill="#0284c7">ระดับน้ำ</text><rect x="-26" y="-14" width="40" height="34" rx="2" fill="#f1f5f9" stroke="#64748b" stroke-width="2" transform="rotate(-6)"/><path d="M-22 -2q10 6 20 0t16 4" stroke="#94a3b8" stroke-width="3" fill="none"/>'+''.join(f'<path d="M{-14+i*12} 22q-3 5 0 8q3 -3 0 -8" fill="#38bdf8"/>' for i in range(3))+'</g>', SEAL(128,104,'ยื่นคำร้อง','#0369a1',-8,52),
+  FLOOR('#0c4a6e',.07), vignette('ze2')]+person('M',60,'#0284c7','#d8a882','cry'))
+o+=P('cfretry','[ภาพประกอบนิทาน เย็นที่บ้าน โทนเขียวชมพู] แฟ้มสำเนารับรองเรียบร้อย แอกโซลอเติล',
+ [bg('ze3','#dcfce7','#fce7f3','#8a9a8a'), desk(240,134,100,'#15803d'), '<g transform="translate(206 112)">'+''.join(f'<rect x="{-34+i*6}" y="{-24+i*4}" width="40" height="32" rx="2" fill="#fff" stroke="#15803d" stroke-width="1.6"/>' for i in range(3))+'<g transform="translate(-6 0) rotate(-10)"><rect x="-4" y="-2" width="40" height="12" rx="3" fill="none" stroke="#dc2626" stroke-width="2"/><text x="16" y="7" font-size="6" font-weight="900" text-anchor="middle" fill="#dc2626">สำเนาถูกต้อง</text></g></g>', AXOLOTL(96,120,.85),
+  FLOOR('#14532d',.06), vignette('ze3')]+person('W',292,'#16a34a','#e8b896','laugh'))
+open('/home/claude/work/s756.js','w').write(o)
