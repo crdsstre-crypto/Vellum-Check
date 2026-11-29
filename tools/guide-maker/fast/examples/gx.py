@@ -943,3 +943,25 @@ def STAIRS(x,y,n=5,c='#a8a29e'):
 def SPEAKER(x,y,c='#7c3aed'):
     return (f'<g transform="translate({x} {y})"><rect width="20" height="30" rx="3" fill="#1e1b4b"/><circle cx="10" cy="10" r="5" fill="#4c1d95"/><circle cx="10" cy="22" r="6" fill="#4c1d95"/>'
       f'<path d="M24 8q6 6 0 14M28 4q10 10 0 22" stroke="{c}" stroke-width="2" fill="none"/><text x="40" y="6" font-size="9" fill="{c}" {_F}>♪</text></g>')
+
+def BEAR(x,y,s=1,c='#c08457'):
+  # หมีน้ำตาลอ่อน ปากสีครีม หูกลมในชมพู ตาวาว แก้มชมพู ถือป้ายเล็ก
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="0" cy="22" rx="17" ry="3" fill="#000" opacity=".12"/>'
+   f'<ellipse cx="0" cy="10" rx="14" ry="13" fill="{c}" stroke="#7c4a24"/><ellipse cx="0" cy="13" rx="8" ry="8" fill="#fde7c8"/>'
+   f'<circle cx="-10" cy="-15" r="5.5" fill="{c}" stroke="#7c4a24"/><circle cx="10" cy="-15" r="5.5" fill="{c}" stroke="#7c4a24"/><circle cx="-10" cy="-15" r="2.8" fill="#fbcfe8"/><circle cx="10" cy="-15" r="2.8" fill="#fbcfe8"/>'
+   f'<circle cx="0" cy="-5" r="12" fill="{c}" stroke="#7c4a24"/><ellipse cx="0" cy="0" rx="6" ry="4.6" fill="#fde7c8"/>'
+   '<circle cx="-4.6" cy="-7" r="2.1" fill="#1c1917"/><circle cx="4.6" cy="-7" r="2.1" fill="#1c1917"/><circle cx="-4" cy="-7.7" r=".8" fill="#fff"/><circle cx="5.2" cy="-7.7" r=".8" fill="#fff"/>'
+   '<ellipse cx="0" cy="-1.6" rx="2" ry="1.4" fill="#3f2a1d"/><path d="M-2.4 1.6q2.4 2 4.8 0" stroke="#3f2a1d" stroke-width=".9" fill="none"/>'
+   '<ellipse cx="-8.5" cy="-1" rx="2.2" ry="1.2" fill="#fb7185" opacity=".55"/><ellipse cx="8.5" cy="-1" rx="2.2" ry="1.2" fill="#fb7185" opacity=".55"/></g>')
+
+def VATCERT(x,y,t='ใบทะเบียน VAT',c='#7c3aed',stamp=None):
+  # ใบทะเบียน ภาษีมูลค่าเพิ่มในกรอบ ตราประทับวงกลม
+  s=f'<g transform="translate(22 14) rotate(-14)"><circle r="11" fill="none" stroke="#dc2626" stroke-width="2"/><text y="3" font-size="6.5" font-weight="900" text-anchor="middle" fill="#dc2626">{stamp}</text></g>' if stamp else ''
+  return (f'<g transform="translate({x} {y})"><ellipse cy="32" rx="34" ry="3" fill="#000" opacity=".1"/><rect x="-34" y="-28" width="68" height="56" rx="3" fill="#a16207"/><rect x="-29" y="-23" width="58" height="46" fill="#fffbeb"/>'
+   f'<text y="-10" font-size="7" font-weight="900" text-anchor="middle" fill="{c}">{t}</text>'+''.join(f'<rect x="-20" y="{-2+i*7}" width="{40-(i%2)*12}" height="3" rx="1.5" fill="{c}" opacity=".3"/>' for i in range(3))+s+'</g>')
+
+def CASHREG(x,y,c='#0f766e'):
+  # เครื่องบันทึกการเก็บเงิน + สลิปใบกำกับอย่างย่อ
+  return (f'<g transform="translate({x} {y})"><ellipse cy="22" rx="32" ry="3" fill="#000" opacity=".12"/><rect x="-28" y="-2" width="56" height="24" rx="4" fill="{c}"/><rect x="-22" y="-20" width="30" height="18" rx="2" fill="#1e293b"/><text x="-7" y="-8" font-size="7" font-weight="900" text-anchor="middle" fill="#4ade80">฿107</text>'
+   ''.join(f'<rect x="{-22+(i%4)*8}" y="{3+(i//4)*7}" width="6" height="5" rx="1" fill="#ccfbf1"/>' for i in range(8))+
+   '<g transform="translate(18 -14) rotate(8)"><rect x="-8" y="-16" width="16" height="30" fill="#fff" stroke="#94a3b8"/>'+''.join(f'<rect x="-5" y="{-12+i*5}" width="{10-(i%2)*4}" height="2" fill="#94a3b8"/>' for i in range(5))+'</g></g>')
