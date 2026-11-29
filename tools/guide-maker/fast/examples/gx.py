@@ -1062,3 +1062,24 @@ def BANKLOCK(x,y,c='#1d4ed8'):
    f'<text y="-10.5" font-size="6.5" font-weight="900" text-anchor="middle" fill="{c}">บัญชีร้าน</text>'
    '<path d="M-34 4q34 -12 68 0" stroke="#64748b" stroke-width="3" stroke-dasharray="5 2" fill="none"/>'
    '<g transform="translate(0 8)"><rect x="-9" y="-2" width="18" height="15" rx="3" fill="#f59e0b" stroke="#92400e"/><path d="M-5 -2v-5a5 5 0 0 1 10 0v5" fill="none" stroke="#92400e" stroke-width="2.4"/><circle cy="5" r="2" fill="#78350f"/></g></g>')
+
+def PARROT(x,y,s=1):
+  # นกแก้วเขียวหัวแดง จะงอยปากเหลืองงุ้ม ตาวาววงขาว แก้มชมพู ปีกฟ้า
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="0" cy="24" rx="12" ry="3" fill="#000" opacity=".12"/><path d="M-4 18l-4 10M4 18l4 10" stroke="#f59e0b" stroke-width="2"/>'
+   '<path d="M2 18q4 14 10 18l-4 -16z" fill="#2563eb"/><ellipse cx="0" cy="6" rx="11" ry="14" fill="#22c55e" stroke="#15803d"/><path d="M-10 0q-6 10 2 18" fill="#3b82f6" stroke="#1d4ed8"/>'
+   '<circle cx="0" cy="-12" r="10" fill="#ef4444" stroke="#b91c1c"/><circle cx="-3" cy="-13" r="3.6" fill="#fff"/><circle cx="-3" cy="-13" r="2" fill="#1c1917"/><circle cx="-2.4" cy="-13.7" r=".7" fill="#fff"/>'
+   '<path d="M5 -14q8 0 7 7q-3 -2 -7 -2z" fill="#facc15" stroke="#a16207"/><ellipse cx="-6" cy="-7" rx="2" ry="1.1" fill="#fbcfe8" opacity=".8"/></g>')
+
+def BALSHEET(x,y,c='#0f766e',t='งบดุล'):
+  # งบดุลสองฝั่ง สินทรัพย์ = หนี้สิน+ทุน พร้อมตราผู้สอบ
+  return (f'<g transform="translate({x} {y})"><ellipse cy="34" rx="40" ry="3" fill="#000" opacity=".1"/><rect x="-40" y="-30" width="80" height="62" rx="3" fill="#fff" stroke="{c}" stroke-width="2"/>'
+   f'<rect x="-40" y="-30" width="80" height="12" rx="3" fill="{c}"/><text y="-21" font-size="7" font-weight="900" text-anchor="middle" fill="#fff">{t}</text><path d="M0 -16v42" stroke="{c}" stroke-dasharray="2 2"/>'
+   +''.join(f'<rect x="-34" y="{-12+i*8}" width="{28-(i%2)*6}" height="3" rx="1.5" fill="{c}" opacity=".35"/><rect x="6" y="{-12+i*8}" width="{28-(i%3)*6}" height="3" rx="1.5" fill="{c}" opacity=".35"/>' for i in range(4))+
+   '<g transform="translate(26 22) rotate(-12)"><circle r="8" fill="none" stroke="#dc2626" stroke-width="1.6"/><text y="2.5" font-size="6.5" font-weight="900" text-anchor="middle" fill="#dc2626">รับรอง</text></g></g>')
+
+def GROUPCHART(x,y,a='ผลิต',b='หน้าร้าน',c='#7c3aed'):
+  # สองบริษัทเชื่อมด้วยลูกศรราคา + ป้าย "เครือเดียวกัน"
+  return (f'<g transform="translate({x} {y})"><rect x="-48" y="-16" width="36" height="30" rx="4" fill="#ede9fe" stroke="{c}" stroke-width="2"/><text x="-30" y="3" font-size="7" font-weight="900" text-anchor="middle" fill="{c}">{a}</text>'
+   f'<rect x="12" y="-16" width="36" height="30" rx="4" fill="#ede9fe" stroke="{c}" stroke-width="2"/><text x="30" y="3" font-size="7" font-weight="900" text-anchor="middle" fill="{c}">{b}</text>'
+   f'<path d="M-10 -2h20l-5 -4M10 -2l-5 4" stroke="{c}" stroke-width="2.4" fill="none"/><text y="-8" font-size="6.5" font-weight="900" text-anchor="middle" fill="#dc2626">฿½</text>'
+   f'<path d="M-30 14v10h60v-10" stroke="{c}" stroke-width="1.6" fill="none" stroke-dasharray="3 2"/><text y="32" font-size="6.5" font-weight="800" text-anchor="middle" fill="{c}">เครือเดียวกัน</text></g>')
