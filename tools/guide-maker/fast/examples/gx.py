@@ -1289,3 +1289,13 @@ def PORCUPINE(x,y,s=1):
    '<ellipse cy="6" rx="18" ry="13" fill="#57534e" stroke="#292524" stroke-width="1.4"/><path d="M-6 16v5M8 16v5" stroke="#292524" stroke-width="3" stroke-linecap="round"/>'
    '<ellipse cx="-14" cy="6" rx="9" ry="8" fill="#fbcfe8" stroke="#be185d" stroke-width="1"/><circle cx="-16" cy="3" r="1.8" fill="#1c1917"/><circle cx="-15.5" cy="2.4" r=".5" fill="#fff"/>'
    '<ellipse cx="-22" cy="7" rx="2.6" ry="2" fill="#831843"/><path d="M-19 10q2 1.5 4 0" stroke="#831843" fill="none"/><ellipse cx="-10" cy="9" rx="1.8" ry="1" fill="#f472b6"/></g>')
+
+def CAMEL(x,y,s=1):
+  # อูฐสองโหนกสีทราย แบกกล่องย้ายบ้าน ขนตายาว
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="24" rx="22" ry="3" fill="#000" opacity=".12"/>'
+   '<path d="M-12 10v14M-4 10v14M8 10v14M16 10v14" stroke="#b08354" stroke-width="3.4" stroke-linecap="round"/>'
+   '<path d="M-18 10q-2 -14 8 -14q4 -10 10 0q6 -10 10 0q8 0 8 14z" fill="#d9b48a" stroke="#8b6a45" stroke-width="1.4"/>'
+   '<rect x="-6" y="-18" width="14" height="10" fill="#d6a06a" stroke="#92400e"/><path d="M-6 -13h14M1 -18v10" stroke="#92400e" stroke-width=".8"/>'
+   '<path d="M-18 4q-8 -6 -8 -18" stroke="#d9b48a" stroke-width="6" fill="none" stroke-linecap="round"/>'
+   '<ellipse cx="-28" cy="-16" rx="7" ry="5" fill="#d9b48a" stroke="#8b6a45" stroke-width="1.2"/><path d="M-26 -21l2 -4" stroke="#8b6a45" stroke-width="2"/>'
+   '<circle cx="-29" cy="-17" r="1.5" fill="#1c1917"/><path d="M-31 -19l-1 -1M-29 -19.5v-1.2M-27 -19l1 -1" stroke="#1c1917" stroke-width=".7"/><ellipse cx="-34" cy="-15" rx="1" ry="1.4" fill="#5b4632"/><ellipse cx="-27" cy="-13" rx="1.4" ry=".8" fill="#fda4af"/></g>')
