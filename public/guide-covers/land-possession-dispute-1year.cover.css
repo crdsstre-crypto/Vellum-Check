@@ -1,0 +1,4 @@
+/* ปกแบบ "n21flagedge" = ภาพในกรอบสีทรายอ่อน มุมซ้ายล่างมีธงเขียวปักเสาไม้บนดินใต้ขอบกรอบ เหมือนการประกาศครอบครองที่ดิน (คู่มือ land-possession-dispute-1year) */
+.gd-cover[data-layout="n21flagedge"] .gd-cover-art { overflow: visible; border: 4px solid #e6dcc8; border-radius: 6px; box-shadow: 0 5px 12px rgba(130,100,60,.2); }
+.gd-cover[data-layout="n21flagedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n21flagedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -18px; width: 16px; height: 22px; z-index: 3; pointer-events: none; background: linear-gradient(#8a6a4a, #8a6a4a) 0 0 / 2.4px 22px no-repeat, linear-gradient(to bottom right, #3a8a6a 50%, transparent 50%) 2.4px 0 / 13px 5px no-repeat, linear-gradient(to top right, #3a8a6a 50%, transparent 50%) 2.4px 5px / 13px 5px no-repeat; filter: drop-shadow(0 1px 1px rgba(130,100,60,.45)); }

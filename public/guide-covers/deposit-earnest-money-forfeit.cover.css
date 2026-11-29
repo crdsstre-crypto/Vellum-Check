@@ -1,0 +1,4 @@
+/* ปกแบบ "o21pouchedge" = ภาพในกรอบสีทรายทองอ่อน ใต้ขอบล่างฝั่งซ้ายมีถุงเงินผ้าสีน้ำตาลมัดปากวางใต้ขอบกรอบ เหมือนเงินมัดจำ (คู่มือ deposit-earnest-money-forfeit) */
+.gd-cover[data-layout="o21pouchedge"] .gd-cover-art { overflow: visible; border: 4px solid #f2e2c0; border-radius: 6px; box-shadow: 0 5px 12px rgba(150,110,40,.2); }
+.gd-cover[data-layout="o21pouchedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o21pouchedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -15px; width: 18px; height: 20px; z-index: 3; pointer-events: none; background: linear-gradient(#8a5a3a, #8a5a3a) 4px 6px / 10px 2px no-repeat, radial-gradient(ellipse 9px 8px at 9px 13px, #c8945a 96%, transparent), linear-gradient(#c8945a, #c8945a) 6px 0 / 6px 7px no-repeat; filter: drop-shadow(0 1px 1px rgba(150,110,40,.45)); }
