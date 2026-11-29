@@ -1,0 +1,4 @@
+/* ปกแบบ "b8gaveledge" = ภาพในกรอบสีม่วงหม่นอ่อน มุมขวาล่างมีค้อนผู้พิพากษาสีน้ำตาลวางเอียงบนแท่นใต้ขอบกรอบ (คู่มือ bankruptcy-judgment-effect) */
+.gd-cover[data-layout="b8gaveledge"] .gd-cover-art { overflow: visible; border: 4px solid #d8cfe8; border-radius: 8px; box-shadow: 0 5px 12px rgba(70,50,120,.2); }
+.gd-cover[data-layout="b8gaveledge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b8gaveledge"] .gd-cover-art::after { content: ""; position: absolute; right: 10px; bottom: -15px; width: 32px; height: 14px; z-index: 3; pointer-events: none; background: linear-gradient(#6a4a2a, #6a4a2a) 0 10px / 32px 4px no-repeat, linear-gradient(#8a5a3a, #8a5a3a) 6px 0 / 14px 7px no-repeat, linear-gradient(#a8744a, #a8744a) 18px 2px / 14px 3px no-repeat; border-radius: 2px; filter: drop-shadow(0 1px 1px rgba(70,50,120,.4)); }
