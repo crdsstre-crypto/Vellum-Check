@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+o+=P('n33water','[ภาพประกอบนิทาน เช้าริมลำห้วยเชิงเขา ท่อสูบน้ำขนาดใหญ่ ป้ายโครงการ ชาวบ้านหาปลาด้วยสวิง โทนเขียวป่ากับฟ้าหมอก แสงเช้า] ลำห้วย ท่อสูบ ป้ายโครงการ ลูกคาปิบารา ชายแว่นครุ่นคิด (น้องม้วนขวา)',
+ [bg('d47','#dcfce7','#e0f2fe','#94a3b8'), '<g transform="translate(220 50)"><path d="M0 40l24 -36l24 36z" fill="#86efac"/><path d="M36 40l28 -40l28 40z" fill="#4ade80"/><path d="M0 70q30 -10 60 0t60 0" stroke="#38bdf8" stroke-width="10" fill="none"/><rect x="74" y="44" width="40" height="10" rx="5" fill="#64748b"/><rect x="104" y="30" width="10" height="24" fill="#475569"/></g>', doc(232,96,'โครงการ','#15803d',-4,36,30), CAPY(338,150,.2),
+  LETTER(122,132,'สูบน้ำจากลำห้วย',['ชุมชนมีส่วนร่วม (ม.57)','ต้องได้รับประโยชน์ด้วย'],'#15803d',134,-2,1,12),
+  FLOOR('#14532d',.05), DUST(7,957,'#fff',.4), vignette('d47')]+person('M',60,'#22c55e','#d8a882','hmm',glasses=True))
+o+=P('n33culture','[ภาพประกอบนิทาน บ่ายลานประเพณีกลางหมู่บ้าน ธงตุง กลองยาว ร่มกระดาษ ป้ายรีสอร์ตปักใกล้ลาน โทนชมพูกลีบบัวกับทอง แสงบ่าย] ลานประเพณี ธงตุง กลอง ร่ม ลูกฟลามิงโก หญิงยิ้ม (น้องม้วนซ้าย)',
+ [bg('d48','#fce7f3','#fef3c7','#a8a29e'), '<g transform="translate(228 94)"><ellipse cx="50" cy="34" rx="56" ry="10" fill="#fde68a" opacity=".8"/>'+''.join(f'<g transform="translate({10+i*30} 0)"><path d="M0 34v-36" stroke="#78350f" stroke-width="2"/><path d="M0 -2h12l-2 22l-10 -4z" fill="{c}"/></g>' for i,c in enumerate(['#f472b6','#facc15','#a78bfa']))+'<g transform="translate(92 14)"><rect width="16" height="20" rx="3" fill="#b45309"/><ellipse cx="8" cy="0" rx="8" ry="3" fill="#fef3c7" stroke="#78350f"/></g></g>', FLAMINGO(190,148,.2),
+  LETTER(56,64,'ลานประเพณีจะหายไป',['รัฐต้องอนุรักษ์ประเพณี (ม.57)','จัดพื้นที่สาธารณะ','ชุมชน+อบต. มีส่วนร่วม'],'#be185d',138,-2,1,12),
+  FLOOR('#831843',.05), DUST(7,958,'#fff',.4), vignette('d48')]+person('W',318,'#ec4899','#e8b88f','joy'))
+o+=P('n33plan','[ภาพประกอบนิทาน เย็นศาลาประชาคมหมู่บ้าน กระดานแผนที่ชุมชน หนังสือข้อเสนอ โล่ปกป้อง โทนฟ้าครามกับส้มพีช แสงเย็น] ศาลา แผนที่ชุมชน หนังสือข้อเสนอ ลูกนิ่ม หญิงมีหวัง (น้องม้วนกลาง)',
+ [bg('d49','#e0f2fe','#ffedd5','#a8a29e'), '<g transform="translate(228 54)"><path d="M-6 16l50 -16l50 16z" fill="#b45309"/><path d="M0 16v56M88 16v56" stroke="#78350f" stroke-width="3"/><rect x="18" y="24" width="52" height="34" fill="#fff" stroke="#0369a1" stroke-width="2"/><path d="M24 50q10 -14 20 -4t20 -10" stroke="#38bdf8" stroke-width="3" fill="none"/><circle cx="34" cy="34" r="3" fill="#16a34a"/><circle cx="56" cy="40" r="3" fill="#dc2626"/></g>', PANGOLIN(338,150,.2),
+  STEPCARD(10,84,'1','เก็บข้อมูลชุมชน','แผนที่+ครัวเรือน','#0369a1',ICON('pen','#0369a1')), ARROW(70,102,'#0369a1'),
+  STEPCARD(80,84,'2','ยื่นหนังสือ','อ้าง ม.57','#ea580c',ICON('shield','#ea580c')),
+  NOTEBAR(10,128,'"รัฐต้อง" = หน้าที่รัฐ · รายละเอียดตามกฎหมายเฉพาะ','#0369a1',140,-2),
+  FLOOR('#0c4a6e',.05), DUST(7,959,'#fff',.45), vignette('d49')]+person('W',292,'#0ea5e9','#e8b88f','hopeful'))
+open('/home/claude/work/s983.js','w').write(o)
