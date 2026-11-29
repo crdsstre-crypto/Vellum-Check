@@ -1,0 +1,21 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+T='font-family="sans-serif" font-weight="900"'
+o+=P('f39otp','[ภาพประกอบนิทาน เช้าบ้านยาย แท็บเล็ตวิดีโอคอลชายอ้างเจ้าหน้าที่ โชว์บัตรเบลอ ข้อความขอ OTP โล่ โทนชมพูอมม่วงกับฟ้า แสงเช้า] แท็บเล็ต บัตรเบลอ OTP โล่ ลูกนิ่ม ชายแว่นครุ่นคิด (น้องม้วนขวา)',
+ [bg('j50','#fae8ff','#e0f2fe','#94a3b8'), '<g transform="translate(230 56)"><rect width="70" height="54" rx="5" fill="#0f172a"/><rect x="4" y="4" width="62" height="46" fill="#e0e7ff"/><circle cx="20" cy="20" r="7" fill="#d8a882"/><rect x="12" y="28" width="16" height="16" fill="#1e3a8a"/><g transform="translate(34 14)" opacity=".55"><rect width="28" height="18" rx="2" fill="#fff" stroke="#64748b"/><rect x="3" y="4" width="8" height="10" fill="#cbd5e1"/></g><text x="48" y="44" text-anchor="middle" font-size="6" fill="#dc2626" '+T+'>ขอ OTP</text></g>', PANGOLIN(214,152,.18),
+  LETTER(122,132,'วิดีโอคอลขอ OTP',['ขอดูบัตรได้ (ม.49)','แม้มีบัตร ก็ไม่ให้ OTP'],'#a21caf',134,-2,1,12),
+  FLOOR('#701a75',.05), DUST(7,1050,'#fff',.4), vignette('j50')]+person('M',60,'#c026d3','#d8a882','hmm',glasses=True))
+o+=P('f39transfer','[ภาพประกอบนิทาน บ่ายหน้าตู้ ATM ข้อความให้โอนเข้า "บัญชีตรวจสอบ" แว่นขยาย ป้ายหยุด โทนเหลืองนวลกับเขียวมิ้นต์ แสงบ่าย] ATM ข้อความหลอก แว่นขยาย ป้ายหยุด ลูกฟลามิงโก หญิงยิ้ม (น้องม้วนซ้าย)',
+ [bg('j51','#fef9c3','#d1fae5','#a8a29e'), '<g transform="translate(236 84)"><rect width="40" height="50" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2"/><rect x="5" y="6" width="30" height="18" fill="#bae6fd"/><text x="20" y="18" text-anchor="middle" font-size="4.5" fill="#b91c1c" '+T+'>บัญชีตรวจสอบ?</text><rect x="8" y="30" width="24" height="4" fill="#334155"/></g><g transform="translate(296 92)"><path d="M14 0l14 8v16l-14 8l-14 -8v-16z" fill="#dc2626"/><text x="14" y="19" text-anchor="middle" font-size="7" fill="#fff" '+T+'>หยุด</text></g>', FLAMINGO(194,148,.17),
+  LETTER(56,64,'ให้โอนเข้าบัญชีตรวจสอบ',['ไม่มีในกฎหมาย','เบี้ยจ่ายบริษัทช่องทางทางการ','ถามชื่อ เลขบัตร เบอร์ แล้วเช็กเอง'],'#15803d',138,-2,1,12),
+  FLOOR('#14532d',.05), DUST(7,1051,'#fff',.4), vignette('j51')]+person('W',318,'#22c55e','#e8b88f','joy'))
+o+=P('f39teach','[ภาพประกอบนิทาน เย็นข้างโทรศัพท์บ้าน การ์ดเบอร์ทางการแปะผนัง คลิปบอร์ด 3 ขั้น ยายกับหลาน โทนฟ้าครามกับส้มพีช แสงเย็น] โทรศัพท์บ้าน การ์ดเบอร์ คลิปบอร์ด ลูกโคอาลา หญิงเศร้าแต่ตั้งใจ (น้องม้วนกลาง)',
+ [bg('j52','#dbeafe','#ffedd5','#a8a29e'), '<g transform="translate(236 104)"><rect width="34" height="22" rx="4" fill="#334155"/><path d="M4 -2q13 -10 26 0" stroke="#334155" stroke-width="5" fill="none"/></g><g transform="translate(284 82)"><rect width="44" height="44" rx="2" fill="#fff" stroke="#0369a1" stroke-width="2"/><text x="22" y="11" text-anchor="middle" font-size="5.5" fill="#0369a1" '+T+'>เบอร์ทางการ</text>'+''.join(f'<rect x="6" y="{17+i*7}" width="32" height="3" fill="#cbd5e1"/>' for i in range(4))+'</g>', KOALA(214,152,.17),
+  STEPCARD(10,84,'1','ขอดูบัตร','ตามแบบกฎกระทรวง','#0369a1',ICON('mag','#0369a1')), ARROW(70,102,'#0369a1'),
+  STEPCARD(80,84,'2','วางสาย','โทรกลับเบอร์ในการ์ด','#ea580c',ICON('clock','#ea580c')),
+  NOTEBAR(10,128,'ไม่บอก OTP ไม่โอนเงินทางสาย เด็ดขาด','#0369a1',140,-2),
+  FLOOR('#0c4a6e',.05), DUST(7,1052,'#fff',.45), vignette('j52')]+person('W',292,'#0ea5e9','#e8b88f','worried'))
+open('/home/claude/work/s1014.js','w').write(o)

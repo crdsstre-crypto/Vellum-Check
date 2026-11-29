@@ -1,0 +1,21 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+T='font-family="sans-serif" font-weight="900"'
+o+=P('w39bank','[ภาพประกอบนิทาน เช้าห้องสัมภาษณ์ผู้บริหาร โต๊ะไม้ จดหมายเชิญรับตำแหน่ง ใบปลดล้มละลายเก่า ปริญญาบัตร โทนน้ำเงินเข้มกับทองอ่อน แสงเช้า] จดหมายเชิญ ใบปลดล้มละลาย ปริญญาบัตร ลูกนกทูแคน ชายแว่นหัวเราะ (น้องม้วนขวา)',
+ [bg('j41','#dbeafe','#fef3c7','#94a3b8'), doc(230,62,'เชิญเป็นผู้จัดการ','#1e3a8a',-5,40,40), '<g transform="translate(278 66)"><rect width="34" height="26" rx="2" fill="#fef3c7" stroke="#a16207" stroke-width="2"/><circle cx="17" cy="20" r="5" fill="#dc2626"/><path d="M14 24l-3 8M20 24l3 8" stroke="#dc2626" stroke-width="2"/></g>', doc(300,98,'เคยล้มละลาย','#b91c1c',6,32,28), TOUCAN(214,150,.18),
+  LETTER(122,132,'เคยล้มละลาย',['เป็นหรือเคยเป็น = ต้องห้าม (ม.35)','ปริญญาตรี/ประสบการณ์ประกันภัย'],'#1e3a8a',134,-2,1,12),
+  FLOOR('#1e3a8a',.05), DUST(7,1041,'#fff',.4), vignette('j41')]+person('M',60,'#1d4ed8','#d8a882','laugh',glasses=True))
+o+=P('w39double','[ภาพประกอบนิทาน บ่ายสองตึกบริษัทประกันชีวิตคนละฝั่ง เก้าอี้กรรมการสองตัวต่อเส้นประ ป้ายกากบาท โล่ โทนชมพูอ่อนกับเทาเงิน แสงบ่าย] สองตึก เก้าอี้สองตัว เส้นประ ป้ายกากบาท ลูกจิ้งจอก หญิงร้องไห้ (น้องม้วนซ้าย)',
+ [bg('j42','#fce7f3','#f1f5f9','#a8a29e'), '<g transform="translate(226 88)">'+''.join(f'<g transform="translate({i*64} 0)"><rect width="34" height="44" fill="#e2e8f0" stroke="#be185d" stroke-width="2"/>'+''.join(f'<rect x="{5+(j%2)*14}" y="{6+(j//2)*12}" width="9" height="8" fill="#fdf2f8"/>' for j in range(6))+'</g>' for i in range(2))+'<path d="M36 22h26" stroke="#be185d" stroke-width="2" stroke-dasharray="4 3"/><path d="M42 14l14 16M56 14l-14 16" stroke="#dc2626" stroke-width="3"/></g>', FOX(192,152,.18),
+  LETTER(56,64,'นั่งอีกบริษัทอยู่',['ห้ามผู้บริหารประกันชีวิตอื่น (ม.35)','เคยบริหารบริษัทที่ถูกเพิกถอน = ห้าม','เว้นได้รับยกเว้น/แต่งตั้ง'],'#be185d',138,-2,1,12),
+  FLOOR('#831843',.05), DUST(7,1042,'#fff',.4), vignette('j42')]+person('W',318,'#ec4899','#e8b88f','worried'))
+o+=P('w39politic','[ภาพประกอบนิทาน เย็นโต๊ะตรวจคุณสมบัติ เช็กลิสต์ 8 ข้อ ป้ายตำแหน่งการเมือง ป้ายเจ้าหน้าที่กำกับ ตราประทับผ่าน โทนเขียวมิ้นต์กับเหลือง แสงเย็น] เช็กลิสต์ ป้ายการเมือง ตรา ลูกหมู หญิงตกใจ (น้องม้วนกลาง)',
+ [bg('j43','#d1fae5','#fef9c3','#a8a29e'), '<g transform="translate(232 82)"><rect width="56" height="52" rx="3" fill="#fff" stroke="#047857" stroke-width="2"/>'+''.join(f'<g transform="translate(6 {8+i*6})"><rect width="4" height="4" fill="none" stroke="#047857"/><rect x="8" y="1" width="36" height="2" fill="#cbd5e1"/></g>' for i in range(7))+'</g><g transform="translate(298 96)"><rect width="36" height="16" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><text x="18" y="11" text-anchor="middle" font-size="6" fill="#b91c1c" '+T+'>การเมือง ✗</text></g>', PIGLET(342,152,.2),
+  STEPCARD(10,84,'1','ตำแหน่งการเมือง','ต้องห้าม (ม.35)','#047857',ICON('shield','#047857')), ARROW(70,102,'#047857'),
+  STEPCARD(80,84,'2','เช็ก 8 ข้อ','ก่อนรับตำแหน่ง','#a16207',ICON('pen','#a16207')),
+  NOTEBAR(10,128,'ใช้กับกรรมการ ผู้จัดการ ผู้มีอำนาจแทน และที่ปรึกษา','#047857',140,-2),
+  FLOOR('#064e3b',.05), DUST(7,1043,'#fff',.45), vignette('j43')]+person('W',292,'#10b981','#e8b88f','shock'))
+open('/home/claude/work/s1011.js','w').write(o)
