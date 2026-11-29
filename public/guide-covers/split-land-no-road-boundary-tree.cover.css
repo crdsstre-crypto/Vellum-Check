@@ -1,0 +1,4 @@
+/* ปกแบบ "n31leafedge" = ภาพในกรอบสีเขียวอ่อน มุมซ้ายล่างมีใบไม้สีเขียวสองใบแตกจากก้านเดียววางใต้ขอบกรอบ (คู่มือ split-land-no-road-boundary-tree) */
+.gd-cover[data-layout="n31leafedge"] .gd-cover-art { overflow: visible; border: 4px solid #d6e8c6; border-radius: 6px; box-shadow: 0 5px 12px rgba(70,120,40,.2); }
+.gd-cover[data-layout="n31leafedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n31leafedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -14px; width: 24px; height: 18px; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 7px 4px at 7px 7px, #6aa05a 96%, transparent), radial-gradient(ellipse 7px 4px at 17px 7px, #8ac06a 96%, transparent), linear-gradient(#7a5a3a, #7a5a3a) 11px 7px / 2px 11px no-repeat; filter: drop-shadow(0 1px 1px rgba(70,120,40,.5)); }

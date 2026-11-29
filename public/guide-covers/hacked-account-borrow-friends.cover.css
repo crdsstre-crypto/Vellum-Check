@@ -1,0 +1,4 @@
+/* ปกแบบ "f31chatedge" = ภาพในกรอบสีม่วงอ่อน มุมขวาล่างมีฟองแชตสีขาวมีจุดแดงเตือนสามจุดวางใต้ขอบกรอบ เหมือนแชตขอยืมเงินที่น่าสงสัย (คู่มือ hacked-account-borrow-friends) */
+.gd-cover[data-layout="f31chatedge"] .gd-cover-art { overflow: visible; border: 4px solid #dcd8ec; border-radius: 6px; box-shadow: 0 5px 12px rgba(70,70,140,.2); }
+.gd-cover[data-layout="f31chatedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="f31chatedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -13px; width: 26px; height: 18px; z-index: 3; pointer-events: none; border-radius: 8px 8px 8px 2px; background: radial-gradient(circle at 7px 8px, #d9363e 1.8px, transparent 2.2px), radial-gradient(circle at 13px 8px, #d9363e 1.8px, transparent 2.2px), radial-gradient(circle at 19px 8px, #d9363e 1.8px, transparent 2.2px), #fff; filter: drop-shadow(0 1px 1px rgba(70,70,140,.5)); }
