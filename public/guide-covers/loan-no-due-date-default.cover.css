@@ -1,0 +1,4 @@
+/* ปกแบบ "b11belledge" = ภาพในกรอบสีทรายทองอ่อน มุมขวาล่างมีระฆังเตือนสีทองห้อยใต้ขอบกรอบ เหมือนการเตือนลูกหนี้ (คู่มือ loan-no-due-date-default) */
+.gd-cover[data-layout="b11belledge"] .gd-cover-art { overflow: visible; border: 4px solid #f2e2c0; border-radius: 8px; box-shadow: 0 5px 12px rgba(150,110,40,.2); }
+.gd-cover[data-layout="b11belledge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b11belledge"] .gd-cover-art::after { content: ""; position: absolute; right: 14px; bottom: -15px; width: 18px; height: 18px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 9px 16px, #b8902a 2.4px, transparent 2.8px), #e8b830; clip-path: polygon(50% 0, 70% 10%, 78% 50%, 100% 85%, 60% 85%, 60% 100%, 40% 100%, 40% 85%, 0 85%, 22% 50%, 30% 10%); filter: drop-shadow(0 1px 1px rgba(150,110,40,.45)); }

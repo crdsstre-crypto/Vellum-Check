@@ -1,0 +1,4 @@
+/* ปกแบบ "w11arrowedge" = ภาพในกรอบสีฟ้าอมเทาอ่อน ใต้ขอบล่างฝั่งซ้ายมีลูกศรสีน้ำเงินชี้ไปขวา เหมือนการย้ายไปบริษัทใหม่ (คู่มือ company-merger-employee-transfer) */
+.gd-cover[data-layout="w11arrowedge"] .gd-cover-art { overflow: visible; border: 4px solid #d4e0ee; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,80,130,.2); }
+.gd-cover[data-layout="w11arrowedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="w11arrowedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -12px; width: 26px; height: 12px; z-index: 3; pointer-events: none; background: #2e5a8a; clip-path: polygon(0 35%, 62% 35%, 62% 0, 100% 50%, 62% 100%, 62% 65%, 0 65%); filter: drop-shadow(0 1px 1px rgba(40,80,130,.45)); }

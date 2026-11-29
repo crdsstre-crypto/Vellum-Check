@@ -1,0 +1,4 @@
+/* ปกแบบ "f11cardedge" = ภาพในกรอบสีฟ้าอ่อน มุมขวาล่างมีบัตรสีน้ำเงินพร้อมชิปทองวางเอียงใต้ขอบกรอบ (คู่มือ others-card-holding-use) */
+.gd-cover[data-layout="f11cardedge"] .gd-cover-art { overflow: visible; border: 4px solid #d6deee; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,70,140,.2); }
+.gd-cover[data-layout="f11cardedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="f11cardedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -13px; width: 24px; height: 15px; z-index: 3; pointer-events: none; transform: rotate(-10deg); border-radius: 2px; background: linear-gradient(#e8b830, #e8b830) 4px 4px / 6px 5px no-repeat, linear-gradient(#bfd4ee, #bfd4ee) 4px 11px / 16px 2px no-repeat, #2e6aa8; filter: drop-shadow(0 1px 1px rgba(40,70,140,.45)); }
