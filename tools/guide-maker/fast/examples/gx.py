@@ -1157,3 +1157,11 @@ def CONDOTOWER(x,y,c='#0369a1',shop='#f59e0b'):
   return (f'<g transform="translate({x} {y})"><rect x="-26" y="-56" width="52" height="80" fill="#e2e8f0" stroke="{c}" stroke-width="2"/>'
    +''.join(f'<rect x="{-20+(i%4)*11}" y="{-50+(i//4)*12}" width="7" height="8" fill="#bfdbfe"/>' for i in range(20))+
    f'<rect x="-26" y="8" width="52" height="16" fill="{shop}"/><text y="19" font-size="6.5" font-weight="900" text-anchor="middle" fill="#fff">โซนการค้า</text></g>')
+
+def HAMSTER(x,y,s=1):
+  # แฮมสเตอร์กลมป๊อก สีส้มขาว แก้มป่องชมพู ตาเม็ดวาว มือเล็กถือเมล็ด
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="18" rx="16" ry="3" fill="#000" opacity=".12"/><ellipse cy="4" rx="16" ry="15" fill="#fdba74" stroke="#c2410c"/>'
+   '<ellipse cy="9" rx="11" ry="10" fill="#fff7ed"/><circle cx="-11" cy="-9" r="5" fill="#fdba74" stroke="#c2410c"/><circle cx="11" cy="-9" r="5" fill="#fdba74" stroke="#c2410c"/><circle cx="-11" cy="-9" r="2.6" fill="#fecaca"/><circle cx="11" cy="-9" r="2.6" fill="#fecaca"/>'
+   '<circle cx="-5" cy="-1" r="2.6" fill="#1c1917"/><circle cx="5" cy="-1" r="2.6" fill="#1c1917"/><circle cx="-4.4" cy="-1.8" r=".9" fill="#fff"/><circle cx="5.6" cy="-1.8" r=".9" fill="#fff"/>'
+   '<ellipse cy="3" rx="1.6" ry="1.1" fill="#f472b6"/><path d="M-2 5q2 2 4 0" stroke="#7c2d12" fill="none"/><ellipse cx="-9" cy="4" rx="3.4" ry="2.4" fill="#fbcfe8"/><ellipse cx="9" cy="4" rx="3.4" ry="2.4" fill="#fbcfe8"/>'
+   '<ellipse cx="0" cy="12" rx="3" ry="4" fill="#a16207"/><ellipse cx="-3.4" cy="11" rx="2" ry="1.6" fill="#fdba74"/><ellipse cx="3.4" cy="11" rx="2" ry="1.6" fill="#fdba74"/></g>')
