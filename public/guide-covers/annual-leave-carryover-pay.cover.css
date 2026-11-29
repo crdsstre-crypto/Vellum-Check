@@ -1,0 +1,4 @@
+/* ปกแบบ "w1sunedge" = ภาพในกรอบสีฟ้าทะเลอ่อน มุมซ้ายล่างมีดวงอาทิตย์สีเหลืองพร้อมรัศมีครึ่งวงโผล่ใต้ขอบกรอบ เหมือนวันพักร้อน (คู่มือ annual-leave-carryover-pay) */
+.gd-cover[data-layout="w1sunedge"] .gd-cover-art { overflow: visible; border: 4px solid #cfe8f2; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,110,140,.2); }
+.gd-cover[data-layout="w1sunedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="w1sunedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -14px; width: 26px; height: 14px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 13px 14px, #f2c94c 6px, transparent 6.5px 8px, rgba(242,201,76,.7) 8.5px 10px, transparent 10.5px); filter: drop-shadow(0 1px 1px rgba(40,110,140,.3)); }

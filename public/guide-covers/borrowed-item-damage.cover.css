@@ -1,0 +1,4 @@
+/* ปกแบบ "b1tagedge" = ภาพในกรอบสีฟ้าอมเทา มุมขวาล่างมีป้ายแขวนของยืมสีขาวทรงตัดมุมพร้อมเชือกสีน้ำเงินห้อยใต้ขอบกรอบ (คู่มือ borrowed-item-damage) */
+.gd-cover[data-layout="b1tagedge"] .gd-cover-art { overflow: visible; border: 4px solid #d0dce8; border-radius: 8px; box-shadow: 0 5px 12px rgba(40,80,120,.2); }
+.gd-cover[data-layout="b1tagedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b1tagedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -16px; width: 16px; height: 22px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 8px 6px, #3a6a8a 1.6px, transparent 2px), linear-gradient(#3a6a8a, #3a6a8a) 0 18px / 100% 2px no-repeat, #fff; clip-path: polygon(30% 0, 70% 0, 100% 20%, 100% 100%, 0 100%, 0 20%); filter: drop-shadow(0 1px 1px rgba(40,80,120,.45)); transform: rotate(10deg); }
