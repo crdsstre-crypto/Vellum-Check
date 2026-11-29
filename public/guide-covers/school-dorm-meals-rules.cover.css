@@ -1,0 +1,4 @@
+/* ปกแบบ "n2bowledge" = ภาพในกรอบสีเหลืองนวล มุมซ้ายล่างมีชามข้าวสีขาวขอบส้มพร้อมไอร้อนวางใต้ขอบกรอบ เหมือนมื้ออาหารในหอพัก (คู่มือ school-dorm-meals-rules) */
+.gd-cover[data-layout="n2bowledge"] .gd-cover-art { overflow: visible; border: 4px solid #f2e2b8; border-radius: 6px; box-shadow: 0 5px 12px rgba(140,100,40,.2); }
+.gd-cover[data-layout="n2bowledge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n2bowledge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -14px; width: 24px; height: 12px; z-index: 3; pointer-events: none; background: linear-gradient(#c8843a, #c8843a) 0 0 / 100% 2px no-repeat, #fff; border-radius: 0 0 12px 12px; box-shadow: 0 2px 3px rgba(140,100,40,.35); }

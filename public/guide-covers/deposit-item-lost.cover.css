@@ -1,0 +1,4 @@
+/* ปกแบบ "b2lockeredge" = ภาพในกรอบสีม่วงลาเวนเดอร์อ่อน มุมขวาล่างมีตู้ล็อกเกอร์ฝากของสองช่องสีม่วงพร้อมจุดกุญแจวางใต้ขอบกรอบ (คู่มือ deposit-item-lost) */
+.gd-cover[data-layout="b2lockeredge"] .gd-cover-art { overflow: visible; border: 4px solid #dcd2e8; border-radius: 8px; box-shadow: 0 5px 12px rgba(90,60,130,.2); }
+.gd-cover[data-layout="b2lockeredge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b2lockeredge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -15px; width: 26px; height: 18px; z-index: 3; pointer-events: none; border-radius: 2px; background: radial-gradient(circle at 9px 9px, #f2d48a 1.6px, transparent 2px), radial-gradient(circle at 22px 9px, #f2d48a 1.6px, transparent 2px), linear-gradient(90deg, transparent 12px, #fbf9fd 12px 14px, transparent 14px), #6a4a8a; box-shadow: 0 2px 3px rgba(90,60,130,.35); }

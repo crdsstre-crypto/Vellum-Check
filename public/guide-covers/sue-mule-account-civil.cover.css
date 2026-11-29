@@ -1,0 +1,4 @@
+/* ปกแบบ "f2coinstackedge" = ภาพในกรอบสีน้ำเงินอมเทาอ่อน มุมขวาล่างมีกองเหรียญทองสามชั้นวางใต้ขอบกรอบ เหมือนเงินที่ขอเรียกคืน (คู่มือ sue-mule-account-civil) */
+.gd-cover[data-layout="f2coinstackedge"] .gd-cover-art { overflow: visible; border: 4px solid #d0d8e8; border-radius: 6px; box-shadow: 0 5px 12px rgba(50,70,120,.2); }
+.gd-cover[data-layout="f2coinstackedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="f2coinstackedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -14px; width: 20px; height: 14px; z-index: 3; pointer-events: none; background: repeating-linear-gradient(#e8b830 0 3px, #c8961a 3px 4.6px); border-radius: 8px / 3px; filter: drop-shadow(0 1px 1px rgba(50,70,120,.4)); }
