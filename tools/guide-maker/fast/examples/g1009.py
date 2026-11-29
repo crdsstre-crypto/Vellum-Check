@@ -1,0 +1,21 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+T='font-family="sans-serif" font-weight="900"'
+o+=P('f38page','[ภาพประกอบนิทาน เช้าบนเตียง มือถือโฆษณาประกันเบี้ยถูกครึ่งราคา บัญชีชื่อบุคคล แว่นขยายส่อง โทนม่วงอมชมพูกับฟ้า แสงเช้า] มือถือ โฆษณา บัญชีบุคคล แว่นขยาย ลูกฮิปโป ชายแว่นเศร้า (น้องม้วนขวา)',
+ [bg('i50','#fae8ff','#e0f2fe','#94a3b8'), '<g transform="translate(246 52)"><rect width="44" height="78" rx="7" fill="#0f172a"/><rect x="4" y="8" width="36" height="58" fill="#fdf4ff"/><text x="22" y="22" text-anchor="middle" font-size="5.5" fill="#a21caf" '+T+'>ประกันชีวิต</text><text x="22" y="36" text-anchor="middle" font-size="9" fill="#dc2626" '+T+'>-50%</text><rect x="7" y="44" width="30" height="14" rx="2" fill="#fee2e2"/><text x="22" y="53" text-anchor="middle" font-size="5" fill="#b91c1c" '+T+'>บัญชี นาย ข.</text></g><g transform="translate(306 104)"><circle r="10" fill="#fff" fill-opacity=".6" stroke="#a21caf" stroke-width="3"/><path d="M7 7l10 10" stroke="#a21caf" stroke-width="4"/></g>', HIPPO(214,152,.18),
+  LETTER(122,132,'เพจอ้างบริษัทใหม่',['นายทะเบียนตรวจสอบบริษัทจริง (ม.48)','ตรวจรายชื่อที่ได้รับอนุญาต'],'#a21caf',134,-2,1,12),
+  FLOOR('#701a75',.05), DUST(7,1035,'#fff',.4), vignette('i50')]+person('M',60,'#c026d3','#d8a882','worried',glasses=True))
+o+=P('f38publish','[ภาพประกอบนิทาน บ่ายแผงหนังสือพิมพ์ ประกาศงบดุลบริษัทประกัน บอร์ดประกาศหน้าสำนักงาน ปฏิทิน 15 วัน โล่ โทนเหลืองนวลกับเขียวอ่อน แสงบ่าย] หนังสือพิมพ์ ประกาศงบดุล บอร์ด ปฏิทิน ลูกกระรอก หญิงมุ่งมั่น (น้องม้วนซ้าย)',
+ [bg('i51','#fef9c3','#dcfce7','#a8a29e'), '<g transform="translate(228 94)"><rect width="46" height="38" fill="#f8fafc" stroke="#334155" stroke-width="2"/><rect x="4" y="4" width="38" height="6" fill="#334155"/><text x="23" y="20" text-anchor="middle" font-size="5.5" fill="#15803d" '+T+'>งบดุล</text><path d="M6 26h34M6 31h28" stroke="#cbd5e1" stroke-width="2"/></g>', DAYRING(300,108,'15','วัน',.5,'#15803d',11), SQUIRREL(194,152,.18),
+  LETTER(56,64,'บริษัทจริงต้องเปิดงบ',['ประกาศงบดุลใน 15 วัน (ม.46)','หนังสือพิมพ์ ≥ 3 วัน','ปิดที่สำนักงาน ≥ 1 เดือน'],'#15803d',138,-2,1,12),
+  FLOOR('#14532d',.05), DUST(7,1036,'#fff',.4), vignette('i51')]+person('W',318,'#22c55e','#e8b88f','firm'))
+o+=P('f38registry','[ภาพประกอบนิทาน เย็นเคาน์เตอร์นายทะเบียน แบบคำขอตรวจ สมุดทะเบียน ตรารับรองสำเนา คลิปบอร์ด โทนฟ้าน้ำแข็งกับส้มพีช แสงเย็น] เคาน์เตอร์ แบบคำขอ สมุดทะเบียน ตรารับรอง ลูกอัลปากา หญิงขยิบตา (น้องม้วนกลาง)',
+ [bg('i52','#e0f2fe','#ffedd5','#a8a29e'), '<g transform="translate(228 104)"><rect width="90" height="10" fill="#0369a1"/><rect y="10" width="90" height="20" fill="#bae6fd"/></g>', doc(240,74,'คำขอตรวจ','#0369a1',-4,32,30), '<g transform="translate(296 82)"><circle r="12" fill="none" stroke="#ea580c" stroke-width="2.4"/><text y="3" text-anchor="middle" font-size="5" fill="#ea580c" '+T+'>รับรอง</text></g>', ALPACA(342,148,.17),
+  STEPCARD(10,84,'1','สงสัยกรมธรรม์','ขอตรวจที่นายทะเบียน','#0369a1',ICON('mag','#0369a1')), ARROW(70,102,'#0369a1'),
+  STEPCARD(80,84,'2','ถูกหลอก','ธนาคาร+ตำรวจ+คปภ.','#ea580c',ICON('shield','#ea580c')),
+  NOTEBAR(10,128,'ขอคัดสำเนามีคำรับรองนายทะเบียนได้ (ม.50)','#0369a1',140,-2),
+  FLOOR('#0c4a6e',.05), DUST(7,1037,'#fff',.45), vignette('i52')]+person('W',292,'#0ea5e9','#e8b88f','joy'))
+open('/home/claude/work/s1009.js','w').write(o)

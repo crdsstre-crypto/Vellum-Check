@@ -1,0 +1,21 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+T='font-family="sans-serif" font-weight="900"'
+o+=P('n38road','[ภาพประกอบนิทาน เช้าซอยในหมู่บ้าน ถนนคอนกรีตแตกร้าว ป้ายโครงการงบประมาณ ตลับเมตรวัด แว่นขยาย โทนเทาอ่อนกับเหลือง แสงเช้า] ถนนแตก ป้ายโครงการ ตลับเมตร แว่นขยาย ลูกกบ ชายแว่นง่วง (น้องม้วนขวา)',
+ [bg('i47','#e5e7eb','#fef9c3','#94a3b8'), '<g transform="translate(218 108)"><path d="M0 0h120v24h-120z" fill="#cbd5e1"/><path d="M30 2l8 8l-6 6l10 8M80 0l-6 10l8 6" stroke="#475569" stroke-width="2" fill="none"/></g><g transform="translate(266 50)"><path d="M18 0v50" stroke="#475569" stroke-width="3"/><rect width="56" height="34" rx="2" fill="#fff" stroke="#1d4ed8" stroke-width="2"/><text x="28" y="12" text-anchor="middle" font-size="6" fill="#1d4ed8" '+T+'>ป้ายโครงการ</text><text x="28" y="24" text-anchor="middle" font-size="5.5" fill="#334155" '+T+'>ท่อ 60 ซม.</text></g>', FROG(334,152,.2),
+  LETTER(122,132,'ถนนใหม่แตกใน 3 เดือน',['ชุมชนมีส่วนร่วมตรวจสอบ (ม.78)','ถ่ายรูปป้าย+รอยแตก'],'#475569',134,-2,1,12),
+  FLOOR('#334155',.05), DUST(7,1032,'#fff',.4), vignette('i47')]+person('M',60,'#64748b','#d8a882','calm',glasses=True))
+o+=P('n38graft','[ภาพประกอบนิทาน บ่ายริมท่อระบายน้ำ ท่อเล็กกว่าป้าย น้ำท่วมขังหน้าบ้าน ร่ม ตาชั่งเอียง โทนฟ้าครามกับส้มพีช แสงบ่าย] ท่อเล็ก น้ำท่วม ร่ม ตาชั่ง ลูกแมว หญิงตกใจ (น้องม้วนซ้าย)',
+ [bg('i48','#dbeafe','#ffedd5','#a8a29e'), '<g transform="translate(226 112)"><ellipse cx="50" cy="12" rx="60" ry="10" fill="#60a5fa" opacity=".6"/><circle cx="30" cy="8" r="9" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><circle cx="30" cy="8" r="4" fill="#334155"/></g><g transform="translate(296 82)"><path d="M0 16q16 -20 32 0z" fill="#f97316"/><path d="M16 16v26" stroke="#7c2d12" stroke-width="2"/></g>', JSCALE(326,96,10,'#dc2626'), KITTEN(194,152,.18),
+  LETTER(56,64,'ท่อเล็กกว่าป้าย น้ำท่วม',['ต่อต้านทุจริต (ม.78)','ร้องในนามกลุ่ม ช่องทางทางการ','โพสต์อย่าเกินข้อเท็จจริง'],'#c2410c',138,-2,1,12),
+  FLOOR('#7c2d12',.05), DUST(7,1033,'#fff',.4), vignette('i48')]+person('W',318,'#f97316','#e8b88f','shock'))
+o+=P('n38plan','[ภาพประกอบนิทาน เย็นประชุมประชาคมหมู่บ้าน กระดานแผนพัฒนาท้องถิ่น ถ้วยชา ป้ายตัวแทนชุมชนร่วมตรวจรับ โทนเขียวมิ้นต์กับม่วงอ่อน แสงเย็น] กระดานแผน ถ้วยชา ป้ายตัวแทน ลูกแพนด้า หญิงเศร้าแต่สู้ (น้องม้วนกลาง)',
+ [bg('i49','#d1fae5','#ede9fe','#a8a29e'), '<g transform="translate(232 82)"><rect width="66" height="44" rx="3" fill="#fff" stroke="#047857" stroke-width="2"/><text x="33" y="13" text-anchor="middle" font-size="6.5" fill="#047857" '+T+'>แผนพัฒนาท้องถิ่น</text><path d="M8 22h50M8 30h40M8 38h46" stroke="#cbd5e1" stroke-width="2.4"/></g><g transform="translate(306 112)"><path d="M0 0h18l-2 14h-14z" fill="#fef3c7" stroke="#a16207" stroke-width="1.6"/><path d="M18 4q6 2 0 8" stroke="#a16207" stroke-width="1.6" fill="none"/></g>', PANDA(342,150,.18),
+  STEPCARD(10,84,'1','เข้าประชาคม','เสนอมาตรฐานงาน','#047857',ICON('pen','#047857')), ARROW(70,102,'#047857'),
+  STEPCARD(80,84,'2','ขอร่วมตรวจรับ','ตัวแทนชุมชน','#7c3aed',ICON('shield','#7c3aed')),
+  NOTEBAR(10,128,'ร่วมตัดสินใจเรื่องที่กระทบชุมชน (ม.78)','#047857',140,-2),
+  FLOOR('#064e3b',.05), DUST(7,1034,'#fff',.45), vignette('i49')]+person('W',292,'#10b981','#e8b88f','worried'))
+open('/home/claude/work/s1008.js','w').write(o)

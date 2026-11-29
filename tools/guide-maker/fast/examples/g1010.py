@@ -1,0 +1,21 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+T='font-family="sans-serif" font-weight="900"'
+o+=P('o38news','[ภาพประกอบนิทาน เช้าโต๊ะกาแฟ หนังสือพิมพ์ข่าวบริษัทประกันเลิกกิจการ กรมธรรม์ออมทรัพย์ ปฏิทินเหลือ 9 ปี โทนครีมกับฟ้าคราม แสงเช้า] หนังสือพิมพ์ กรมธรรม์ ปฏิทิน ลูกเต่า ชายแว่นโล่งใจ (น้องม้วนขวา)',
+ [bg('i53','#fef3c7','#dbeafe','#94a3b8'), '<g transform="translate(230 58)"><rect width="56" height="44" fill="#f8fafc" stroke="#334155" stroke-width="2"/><rect x="4" y="4" width="48" height="8" fill="#334155"/><text x="28" y="22" text-anchor="middle" font-size="5.5" fill="#b91c1c" '+T+'>บริษัทประกัน</text><text x="28" y="31" text-anchor="middle" font-size="5.5" fill="#b91c1c" '+T+'>จะเลิกกิจการ?</text></g>', doc(296,92,'ออมทรัพย์ 15 ปี','#1d4ed8',6,34,34), DAYRING(250,124,'9','ปี',.6,'#1d4ed8',10), TURTLE(214,152,.15),
+  LETTER(122,132,'ข่าวบริษัทจะเลิกกิจการ',['ต้องขออนุญาตคณะกรรมการ (ม.51)','มีวิธีจัดการ/โอนกรมธรรม์'],'#1d4ed8',134,-2,1,12),
+  FLOOR('#1e3a8a',.05), DUST(7,1038,'#fff',.4), vignette('i53')]+person('M',60,'#3b82f6','#d8a882','relief',glasses=True))
+o+=P('o38notice','[ภาพประกอบนิทาน บ่ายตู้จดหมายหน้าบ้าน ซองแจ้งการโอนกรมธรรม์ ปากกาเซ็นตอบรับ ป้ายเปลี่ยนที่อยู่ โทนชมพูพีชกับเขียวมิ้นต์ แสงบ่าย] ตู้จดหมาย ซองแจ้ง ปากกา ป้ายที่อยู่ ลูกกบ หญิงครุ่นคิด (น้องม้วนซ้าย)',
+ [bg('i54','#ffe4e6','#d1fae5','#a8a29e'), '<g transform="translate(240 88)"><rect width="34" height="26" rx="4" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><path d="M17 26v20" stroke="#78350f" stroke-width="3"/><rect x="6" y="-6" width="24" height="14" fill="#fff" stroke="#be123c"/></g><g transform="translate(290 100)"><rect width="38" height="26" rx="2" fill="#fff" stroke="#047857" stroke-width="2"/><path d="M0 0l19 14l19 -14" stroke="#047857" stroke-width="1.6" fill="none"/></g>', FROG(194,152,.2),
+  LETTER(56,64,'ต้องแจ้งเราไหม',['ต้องมีวิธีบอกกล่าว (ม.51)','ดูทางเลือก+กำหนดเวลา','อัปเดตที่อยู่กับบริษัท'],'#be123c',138,-2,1,12),
+  FLOOR('#881337',.05), DUST(7,1039,'#fff',.4), vignette('i54')]+person('W',318,'#f43f5e','#e8b88f','hmm'))
+o+=P('o38reserve','[ภาพประกอบนิทาน เย็นห้องนายทะเบียน ตู้นิรภัยเงินสำรอง ลูกศรโอนไปบริษัทใหม่ แฟ้มชำระบัญชี โทนเขียวทะเลกับทองอ่อน แสงเย็น] ตู้นิรภัย ลูกศรโอน แฟ้มชำระบัญชี ลูกหอยทาก หญิงครุ่นคิด (น้องม้วนกลาง)',
+ [bg('i55','#ccfbf1','#fef3c7','#a8a29e'), '<g transform="translate(230 86)"><rect width="40" height="46" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2"/><circle cx="20" cy="24" r="9" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><path d="M44 24h30" stroke="#0f766e" stroke-width="3"/><path d="M70 18l8 6l-8 6" stroke="#0f766e" stroke-width="3" fill="none"/><rect x="80" y="8" width="26" height="32" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/><text x="93" y="27" text-anchor="middle" font-size="5" fill="#0f766e" '+T+'>ใหม่</text></g>', SNAIL(342,154,.18),
+  STEPCARD(10,84,'1','เงินสำรอง','ต้องมีแผนโอน (ม.51)','#0f766e',ICON('coin','#0f766e')), ARROW(70,102,'#0f766e'),
+  STEPCARD(80,84,'2','อนุญาตแล้ว','ชำระบัญชี/แก้วัตถุประสงค์','#a16207',ICON('pen','#a16207')),
+  NOTEBAR(10,128,'อย่าหยุดส่งเบี้ยเอง รอหนังสือทางการ','#0f766e',140,-2),
+  FLOOR('#134e4a',.05), DUST(7,1040,'#fff',.45), vignette('i55')]+person('W',292,'#14b8a6','#e8b88f','hmm'))
+open('/home/claude/work/s1010.js','w').write(o)
