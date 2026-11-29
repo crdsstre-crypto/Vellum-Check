@@ -1,0 +1,4 @@
+/* ปกแบบ "b13netedge" = ภาพในกรอบสีฟ้าอ่อน มุมซ้ายล่างมีตาข่ายกลมสีน้ำเงินลายตารางวางใต้ขอบกรอบ เหมือนการตามยึดทรัพย์ (คู่มือ creditor-claim-assets-damages) */
+.gd-cover[data-layout="b13netedge"] .gd-cover-art { overflow: visible; border: 4px solid #d6e0ee; border-radius: 8px; box-shadow: 0 5px 12px rgba(40,80,130,.2); }
+.gd-cover[data-layout="b13netedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b13netedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -14px; width: 20px; height: 20px; z-index: 3; pointer-events: none; border-radius: 50%; border: 2px solid #2e5a8a; box-sizing: border-box; background: repeating-linear-gradient(0deg, #2e5a8a 0 1.2px, transparent 1.2px 4px), repeating-linear-gradient(90deg, #2e5a8a 0 1.2px, transparent 1.2px 4px), #fff; filter: drop-shadow(0 1px 1px rgba(40,80,130,.45)); }

@@ -1,0 +1,4 @@
+/* ปกแบบ "o13puzzleedge" = ภาพในกรอบสีม่วงครามอ่อน ใต้ขอบล่างฝั่งขวามีชิ้นจิ๊กซอว์สีเหลืองหนึ่งชิ้น เหมือนสัญญาที่แยกส่วนได้ (คู่มือ partly-void-contract-convert) */
+.gd-cover[data-layout="o13puzzleedge"] .gd-cover-art { overflow: visible; border: 4px solid #dcd8ee; border-radius: 6px; box-shadow: 0 5px 12px rgba(70,70,140,.2); }
+.gd-cover[data-layout="o13puzzleedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o13puzzleedge"] .gd-cover-art::after { content: ""; position: absolute; right: 14px; bottom: -14px; width: 20px; height: 18px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 10px 4px, #f2c94c 3.6px, transparent 4px), radial-gradient(circle at 17px 11px, #f2c94c 3.6px, transparent 4px), linear-gradient(#f2c94c, #f2c94c) 0 6px / 15px 12px no-repeat; filter: drop-shadow(0 1px 1px rgba(70,70,140,.45)); }

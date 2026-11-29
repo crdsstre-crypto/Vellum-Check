@@ -1,0 +1,4 @@
+/* ปกแบบ "n13leafedge" = ภาพในกรอบสีเขียวอ่อน มุมขวาล่างมีใบไม้สีเขียวเส้นกลางใบวางเอียงใต้ขอบกรอบ (คู่มือ neighbor-tree-branches-fruit) */
+.gd-cover[data-layout="n13leafedge"] .gd-cover-art { overflow: visible; border: 4px solid #d4eacc; border-radius: 6px; box-shadow: 0 5px 12px rgba(50,110,50,.2); }
+.gd-cover[data-layout="n13leafedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n13leafedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -13px; width: 22px; height: 14px; z-index: 3; pointer-events: none; transform: rotate(-20deg); border-radius: 0 100% 0 100%; background: linear-gradient(to bottom right, transparent 47%, #3a7a3a 49% 52%, transparent 54%), #5aaa4a; filter: drop-shadow(0 1px 1px rgba(50,110,50,.45)); }
