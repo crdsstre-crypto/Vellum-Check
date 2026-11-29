@@ -1,0 +1,4 @@
+/* ปกแบบ "n3keyringedge" = ภาพในกรอบสีเขียวมิ้นต์อ่อน มุมซ้ายล่างมีห่วงพวงกุญแจทองพร้อมป้ายกุญแจสีฟ้าสองอันห้อยใต้ขอบกรอบ (คู่มือ private-dorm-manager-license) */
+.gd-cover[data-layout="n3keyringedge"] .gd-cover-art { overflow: visible; border: 4px solid #cfe8da; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,110,80,.2); }
+.gd-cover[data-layout="n3keyringedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n3keyringedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -17px; width: 26px; height: 20px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 13px 5px, transparent 3px, #c8a04a 3.5px 5px, transparent 5.5px), linear-gradient(#2e6aa8, #2e6aa8) 5px 10px / 6px 10px no-repeat, linear-gradient(#5aa86a, #5aa86a) 15px 10px / 6px 10px no-repeat; filter: drop-shadow(0 1px 1px rgba(40,110,80,.4)); }
