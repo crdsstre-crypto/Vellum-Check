@@ -1,0 +1,18 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+o+=P('sfpay','[ภาพประกอบนิทาน เบเกอรี่เช้า ตู้ขนมปังอบใหม่ ซองเงินเดือนบนเคาน์เตอร์ มือถือแอปโอนเงิน ใบยินยอมโอนเข้าบัญชี โทนครีมเนยกับชมพูพาสเทล แสงเช้า] ตู้ขนมปัง ซองเงิน มือถือ ใบยินยอม กระต่าย ชายคิด (น้องม้วนขวา)',
+ [bg('sf1','#fef3c7','#fce7f3','#a8a29e'), '<g transform="translate(232 60)"><rect width="66" height="36" rx="3" fill="#fde68a" opacity=".6" stroke="#a16207"/>'+''.join(f'<ellipse cx="{12+i*14}" cy="22" rx="6" ry="4" fill="#d97706"/>' for i in range(4))+'</g>', envelope(238,106,.7,'#fffaf0','#e6dccb',-4), '<g transform="translate(286 100)"><rect width="22" height="36" rx="4" fill="#1e293b"/><rect x="3" y="5" width="16" height="24" fill="#fce7f3"/><text x="11" y="20" text-anchor="middle" font-size="7" fill="#be185d" font-family="sans-serif" font-weight="900">฿</text></g>', '<g transform="translate(314 96) rotate(5)"><rect width="26" height="32" fill="#fff" stroke="#be185d"/><path d="M4 24c3 -4 6 2 9 -2" stroke="#2563eb" fill="none"/></g>', RABBIT(348,142,.34),
+  LETTER(122,64,'จ่ายเงินเดือน/เด็กลาอบรม',['จ่าย ณ ที่ทำงาน อื่นต้องยินยอม ม.55','เด็ก < 18 ลาอบรม ≤ 30 วัน ม.52','ฝ่าฝืน ปรับ ≤ 1 หมื่น ม.149'],'#be185d',124,-2,1,12),
+  FLOOR('#831843',.05), DUST(7,6231,'#fff',.4), vignette('sf1'), FG('r','#831843',.12)]+person('M',60,'#ec4899','#d8a882','calm'))
+o+=P('sfclose','[ภาพประกอบนิทาน หน้าร้านปิดป้ายหยุดชั่วคราวซ่อมแอร์ ช่างแอร์บนบันได หนังสือแจ้งพนักงานและแรงงานจังหวัด ประกาศค่าแรงขั้นต่ำติดผนัง โทนฟ้าเย็นกับส้ม แสงกลางวัน] ป้ายหยุด บันได หนังสือแจ้ง ประกาศ หญิงงง (น้องม้วนซ้าย)',
+ [bg('sf2','#e0f2fe','#ffedd5','#a8a29e'), SIGN(236,60,70,'ปิดซ่อมแอร์ 7 วัน','#0369a1','#fff',6.5,-3), '<g transform="translate(244 84)"><path d="M0 50l12 -50M24 50l-12 -50M4 34h16M7 20h10" stroke="#92400e" stroke-width="2.5" fill="none"/></g>', '<g transform="translate(286 82)"><rect width="44" height="50" fill="#fff" stroke="#ea580c" stroke-width="2"/><text x="22" y="14" text-anchor="middle" font-size="6.5" fill="#ea580c" font-family="sans-serif" font-weight="900">ค่าแรงขั้นต่ำ</text><path d="M6 24h32M6 32h28M6 40h30" stroke="#cbd5e1"/></g>',
+  LETTER(56,64,'หยุดร้านและประกาศ',['หยุดชั่วคราว แจ้ง ≥ 3 วันทำการ','ปิดประกาศค่าแรงขั้นต่ำ ม.90','แก้ระเบียบต้องประกาศ ม.110'],'#0369a1',146,-2,1,12),
+  FLOOR('#0c4a6e',.05), DUST(6,6232,'#fff',.4), vignette('sf2')]+person('W',318,'#0ea5e9','#e8b88f','worried'))
+o+=P('sfsuspend','[ภาพประกอบนิทาน ห้องหลังร้าน ลิ้นชักเงินสดเปิด คำสั่งพักงานเป็นหนังสือ ปฏิทินเจ็ดวันวงไว้ แผนภูมิครึ่งวงกลมห้าสิบเปอร์เซ็นต์ โทนเหลืองมัสตาร์ดกับเทา แสงโคมไฟ] ลิ้นชัก คำสั่ง ปฏิทิน ชายจริงจัง (น้องม้วนกลาง)',
+ [bg('sf3','#fef9c3','#e5e7eb','#57534e'), '<g transform="translate(240 100)"><rect width="44" height="24" fill="#475569"/><rect x="4" y="-10" width="36" height="12" fill="#94a3b8"/>'+''.join(f'<rect x="{8+i*10}" y="-8" width="6" height="8" fill="#86efac"/>' for i in range(3))+'</g>', '<g transform="translate(300 76)"><circle r="16" fill="#e2e8f0"/><path d="M0 0v-16a16 16 0 0 1 0 32z" fill="#ca8a04"/><text y="28" text-anchor="middle" font-size="7" fill="#a16207" font-family="sans-serif" font-weight="900">≥50%</text></g>',
+  STEPCARD(10,84,'1','ต้องมีข้อบังคับ','คำสั่งเป็นหนังสือ','#ca8a04',ICON('pen','#ca8a04')), ARROW(70,102,'#fef9c3'),
+  STEPCARD(80,84,'2','พัก ≤ 7 วัน','จ่าย ≥ 50% ม.116','#475569',ICON('coin','#475569')),
+  NOTEBAR(10,128,'ลูกจ้างยังฟ้องตามกฎหมายอื่นได้ ม.7','#ca8a04',156,-2),
+  FLOOR('#000',.12), DUST(7,6233,'#fef9c3',.45), vignette('sf3')]+person('M',292,'#eab308','#d8a882','calm'))
+open('/home/claude/work/s623.js','w').write(o)
