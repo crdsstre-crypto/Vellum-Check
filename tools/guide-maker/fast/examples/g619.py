@@ -1,0 +1,18 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+o+=P('pvnew','[ภาพประกอบนิทาน โต๊ะช่างในร้านเครื่องมือทำสวน กรรไกรตัดกิ่งสองแบบวางเทียบ แบบใหม่มีสปริงสองชั้นไฮไลต์ ภาพร่างพิมพ์เขียว ต้นไม้กระถาง โทนเขียวใบไม้กับฟ้าพิมพ์เขียว แสงเช้า] กรรไกรสองอัน พิมพ์เขียว กระถาง นาก ช่างตื่นเต้น (น้องม้วนขวา)',
+ [bg('pv1','#dcfce7','#dbeafe','#a8a29e'), '<g transform="translate(236 62)"><rect width="70" height="44" fill="#1e40af"/>'+''.join(f'<path d="M0 {i*8}h70M{i*12} 0v44" stroke="#3b82f6" stroke-width=".6"/>' for i in range(6))+'<path d="M14 30l20 -16l20 16M34 14v20" stroke="#fff" stroke-width="2" fill="none"/></g>', '<g transform="translate(244 116)"><path d="M0 0l30 10M0 10l30 -10" stroke="#64748b" stroke-width="4"/><circle cx="0" cy="0" r="5" fill="none" stroke="#dc2626" stroke-width="3"/><circle cx="0" cy="10" r="5" fill="none" stroke="#dc2626" stroke-width="3"/></g>', '<g transform="translate(290 116)"><path d="M0 0l30 10M0 10l30 -10" stroke="#16a34a" stroke-width="4"/><path d="M12 5c4 -6 8 6 12 0" stroke="#facc15" stroke-width="2" fill="none"/><circle cx="0" cy="0" r="5" fill="none" stroke="#15803d" stroke-width="3"/><circle cx="0" cy="10" r="5" fill="none" stroke="#15803d" stroke-width="3"/></g>', plant(330,110,.6), OTTER(348,142,.32),
+  LETTER(122,64,'จดสิทธิบัตรได้ไหม',['ใหม่ + ขั้นการประดิษฐ์สูง ม.5','ช่างทั่วไปคิดไม่ได้ง่าย ม.7','เกษตร/หัตถกรรมก็นับ ม.8'],'#15803d',124,-2,1,12),
+  FLOOR('#14532d',.05), DUST(7,6191,'#fff',.4), vignette('pv1'), FG('r','#14532d',.12)]+person('M',60,'#22c55e','#d8a882','happy'))
+o+=P('pvstep','[ภาพประกอบนิทาน ห้องทดลองเล็ก โดรนฉีดพ่นต้นแบบ แฟ้มตราลับแดง ป้ายห้ามเปิดเผย กุญแจ โทนเทากรมท่ากับแดง แสงไฟห้องแล็บ] โดรน แฟ้มลับ กุญแจ หญิงกังวล (น้องม้วนซ้าย)',
+ [bg('pv2','#e2e8f0','#fecaca','#a8a29e'), '<g transform="translate(250 70)"><rect x="14" y="10" width="28" height="14" rx="4" fill="#334155"/><path d="M14 17h-14M42 17h14" stroke="#334155" stroke-width="3"/><ellipse cx="-2" cy="12" rx="10" ry="2" fill="#94a3b8"/><ellipse cx="58" cy="12" rx="10" ry="2" fill="#94a3b8"/><path d="M28 24v10M22 38l6 -4l6 4" stroke="#0ea5e9" stroke-width="2" fill="none"/></g>', '<g transform="translate(296 102)"><rect width="36" height="28" fill="#fde68a" stroke="#92400e"/><rect x="4" y="8" width="28" height="12" fill="#dc2626"/><text x="18" y="17" text-anchor="middle" font-size="7" fill="#fff" font-family="sans-serif" font-weight="900">ลับ</text></g>',
+  LETTER(56,64,'สั่งปกปิดเป็นความลับ',['เพื่อความมั่นคง อธิบดีสั่ง ม.23','ห้ามผู้ใดเปิดเผย','ฝ่าฝืน คุก ≤ 1 ปี ม.83'],'#b91c1c',146,-2,1,12),
+  FLOOR('#334155',.05), DUST(6,6192,'#fff',.4), vignette('pv2')]+person('W',318,'#ef4444','#e8b88f','worried'))
+o+=P('pvsecret','[ภาพประกอบนิทาน โกดังว่างเปล่าฝุ่นจับ ใบสิทธิบัตรใส่กรอบบนผนัง ป้ายราคาแพงเกินจริง นาฬิกาสองปี โทนเหลืองหม่นกับเทา แสงลอดหน้าต่าง] โกดังว่าง กรอบสิทธิบัตร ป้ายราคา ชายตกใจ (น้องม้วนกลาง)',
+ [bg('pv3','#fef9c3','#d6d3d1','#57534e'), '<g transform="translate(240 60)"><rect width="44" height="34" fill="#a16207"/><rect x="4" y="4" width="36" height="26" fill="#fffbeb"/><circle cx="30" cy="22" r="5" fill="#dc2626"/></g>', SIGN(292,70,46,'฿99,999','#dc2626','#fff',7,6), DAYRING(316,118,'2','ปี',.8,'#a16207',14),
+  STEPCARD(10,84,'1','2 ปีไม่ผลิต/ขายแพง','อาจเพิกถอน ม.55','#a16207',ICON('clock','#a16207')), ARROW(70,102,'#fef9c3'),
+  STEPCARD(80,84,'2','ก่อนเพิกถอน','สอบสวน/ให้ชี้แจง','#334155',ICON('pen','#334155')),
+  NOTEBAR(10,128,'ผลิตจริง ขายราคาสมเหตุผล','#a16207',140,-2),
+  FLOOR('#000',.12), DUST(7,6193,'#fef9c3',.45), vignette('pv3')]+person('M',292,'#eab308','#d8a882','worried'))
+open('/home/claude/work/s619.js','w').write(o)
