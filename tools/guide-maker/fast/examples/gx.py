@@ -987,3 +987,27 @@ def PRICETAG(x,y,t='฿107',sub='รวม VAT',c='#e11d48'):
   # ป้ายราคาแขวน มีเชือก ตัวเลขใหญ่
   return (f'<g transform="translate({x} {y}) rotate(-8)"><path d="M-30 -14h46l14 14-14 14h-46z" fill="#fff" stroke="{c}" stroke-width="2"/><circle cx="22" cy="0" r="3" fill="none" stroke="{c}"/><path d="M25 0q14 -10 18 -24" stroke="#a16207" stroke-width="1.4" fill="none"/>'
    f'<text x="-8" y="2" font-size="11" font-weight="900" text-anchor="middle" fill="{c}">{t}</text><text x="-8" y="11" font-size="6.5" font-weight="800" text-anchor="middle" fill="#64748b">{sub}</text></g>')
+
+def LIONCUB(x,y,s=1,c='#fbbf24'):
+  # ลูกสิงโตแผงขนส้มฟู หน้าเหลือง ตาวาว จมูกชมพู แก้มชมพู
+  mane=''.join(f'<circle cx="{13*__import__("math").cos(a*0.5236):.1f}" cy="{-5+13*__import__("math").sin(a*0.5236):.1f}" r="6" fill="#f97316"/>' for a in range(12))
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="0" cy="22" rx="16" ry="3" fill="#000" opacity=".12"/><ellipse cx="0" cy="12" rx="12" ry="11" fill="{c}" stroke="#b45309"/>'
+   +mane+f'<circle cx="0" cy="-5" r="11" fill="{c}" stroke="#b45309"/><circle cx="-8" cy="-14" r="3" fill="{c}" stroke="#b45309"/><circle cx="8" cy="-14" r="3" fill="{c}" stroke="#b45309"/>'
+   '<circle cx="-4.2" cy="-7" r="2" fill="#1c1917"/><circle cx="4.2" cy="-7" r="2" fill="#1c1917"/><circle cx="-3.6" cy="-7.7" r=".8" fill="#fff"/><circle cx="4.8" cy="-7.7" r=".8" fill="#fff"/>'
+   '<ellipse cx="0" cy="-1" rx="4.5" ry="3.4" fill="#fef3c7"/><path d="M-1.6 -2.4h3.2l-1.6 1.8z" fill="#f472b6"/><path d="M-2.4 0.6q2.4 1.8 4.8 0" stroke="#92400e" stroke-width=".8" fill="none"/>'
+   '<ellipse cx="-7.5" cy="-1" rx="2" ry="1.1" fill="#fb7185" opacity=".55"/><ellipse cx="7.5" cy="-1" rx="2" ry="1.1" fill="#fb7185" opacity=".55"/></g>')
+
+def STAMPSHEET(x,y,c='#16a34a',v='1',crossed=True):
+  # แสตมป์อากรขอบหยัก 2 ดวง ขีดฆ่าด้วยวันที่
+  def one(dx):
+    teeth=''.join(f'<circle cx="{dx-11+i*4.4}" cy="-15" r="1.3" fill="#f8fafc"/><circle cx="{dx-11+i*4.4}" cy="15" r="1.3" fill="#f8fafc"/>' for i in range(6))
+    return f'<rect x="{dx-12}" y="-15" width="24" height="30" fill="{c}"/><rect x="{dx-9}" y="-12" width="18" height="24" fill="none" stroke="#fff" stroke-width="1"/><text x="{dx}" y="5" font-size="11" font-weight="900" text-anchor="middle" fill="#fff">{v}</text>'+teeth
+  x_='<path d="M-30 -10l60 18M-30 4l60 -12" stroke="#1e3a8a" stroke-width="1.8"/><text x="0" y="28" font-size="6.5" font-weight="800" text-anchor="middle" fill="#1e3a8a">ขีดฆ่า 29/11</text>' if crossed else ''
+  return f'<g transform="translate({x} {y}) rotate(-4)"><rect x="-30" y="-20" width="60" height="40" rx="2" fill="#f8fafc" stroke="#cbd5e1"/>'+one(-14)+one(14)+x_+'</g>'
+
+def RECEIPTBOOK(x,y,c='#0891b2'):
+  # เล่มใบรับมีต้นขั้ว เลขเล่ม/เลขที่ รอยปรุ
+  return (f'<g transform="translate({x} {y})"><ellipse cy="28" rx="40" ry="3" fill="#000" opacity=".1"/><rect x="-40" y="-26" width="80" height="52" rx="3" fill="{c}"/>'
+   '<rect x="-36" y="-22" width="22" height="44" fill="#ecfeff"/><path d="M-14 -22v44" stroke="#64748b" stroke-dasharray="2 2"/><rect x="-14" y="-22" width="50" height="44" fill="#fff"/>'
+   f'<text x="-25" y="-12" font-size="6.5" font-weight="900" text-anchor="middle" fill="{c}">ต้นขั้ว</text><text x="11" y="-12" font-size="7" font-weight="900" text-anchor="middle" fill="{c}">ใบรับ</text>'
+   +''.join(f'<rect x="-8" y="{-4+i*7}" width="{38-(i%2)*10}" height="3" rx="1.5" fill="#bae6fd"/><rect x="-32" y="{-4+i*7}" width="14" height="3" rx="1.5" fill="#bae6fd"/>' for i in range(4))+'</g>')
