@@ -34,7 +34,7 @@ const SEED_TOPICS = {
   325398: ['court', 'contract'], 834090: ['court'], 780886: ['business'], 571251: ['finance'], 722980: ['finance'],
   777570: ['contract', 'business'], 829030: ['tax', 'property'], 510490: ['business'], 857329: ['digital'],
   774606: ['public'], 443287: ['public'],
-  393541: ['business'], 393573: ['consumer', 'business'], 395106: ['business', 'tax'], 734574: ['consumer', 'business'],
+  393541: ['business'], 393573: ['consumer', 'business'], 395106: ['business', 'tax'], 734574: ['consumer', 'business'], 617709: ['tax', 'business'],
 };
 
 const sha = s => createHash('sha256').update(s).digest('hex');
