@@ -1,0 +1,4 @@
+/* ปกแบบ "n27sproutedge" = ภาพในกรอบสีเขียวข้าวอ่อน มุมซ้ายล่างมีต้นกล้าข้าวสามใบสีเขียวงอกจากดินน้ำตาลวางใต้ขอบกรอบ (คู่มือ farm-tenant-dies-sold-sublease) */
+.gd-cover[data-layout="n27sproutedge"] .gd-cover-art { overflow: visible; border: 4px solid #dcebc6; border-radius: 6px; box-shadow: 0 5px 12px rgba(80,130,40,.2); }
+.gd-cover[data-layout="n27sproutedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n27sproutedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -15px; width: 22px; height: 20px; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 3px 8px at 11px 8px, #5aa05a 96%, transparent), radial-gradient(ellipse 3px 7px at 6px 10px, #7ac06a 96%, transparent), radial-gradient(ellipse 3px 7px at 16px 10px, #7ac06a 96%, transparent), radial-gradient(ellipse 11px 4px at 11px 18px, #8a5a3a 96%, transparent); filter: drop-shadow(0 1px 1px rgba(80,130,40,.45)); }
