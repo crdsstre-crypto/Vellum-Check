@@ -1116,3 +1116,16 @@ def UNIONFLAG(x,y,t='สหภาพแรงงาน',c='#dc2626'):
   # ธงสหภาพบนเสา + มือจับกัน
   return (f'<g transform="translate({x} {y})"><path d="M-30 34v-66" stroke="#78350f" stroke-width="3"/><path d="M-29 -32h60q-6 10 0 20h-60z" fill="{c}"/><text x="1" y="-19" font-size="7" font-weight="900" text-anchor="middle" fill="#fff">{t}</text>'
    '<g transform="translate(6 14)"><path d="M-16 0q8 -8 16 0q8 -8 16 0" stroke="#e8b896" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-16 0q8 -8 16 0q8 -8 16 0" stroke="#a16207" stroke-width="1" fill="none"/></g></g>')
+
+def SEALPUP(x,y,s=1):
+  # ลูกแมวน้ำขาวนวล ตาดำโตวาว หนวด จมูกชมพู ครีบเล็ก
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="0" cy="18" rx="20" ry="3" fill="#000" opacity=".12"/><path d="M14 12q10 -2 14 4q-8 4 -14 0z" fill="#e2e8f0" stroke="#94a3b8"/>'
+   '<ellipse cx="0" cy="6" rx="18" ry="12" fill="#f8fafc" stroke="#94a3b8"/><path d="M-10 14q-6 4 -2 6q4 -1 6 -4z" fill="#e2e8f0" stroke="#94a3b8"/>'
+   '<circle cx="-6" cy="-6" r="12" fill="#f8fafc" stroke="#94a3b8"/><circle cx="-11" cy="-8" r="3.4" fill="#1c1917"/><circle cx="-1" cy="-8" r="3.4" fill="#1c1917"/><circle cx="-12" cy="-9.4" r="1.2" fill="#fff"/><circle cx="-2" cy="-9.4" r="1.2" fill="#fff"/>'
+   '<ellipse cx="-6" cy="-2" rx="2.2" ry="1.4" fill="#f472b6"/><path d="M-8 1q2 2 4 0" stroke="#64748b" fill="none"/><path d="M-12 -1h-8M-12 1l-7 3M0 -1h8M0 1l7 3" stroke="#94a3b8" stroke-width=".7"/>'
+   '<ellipse cx="-15" cy="-3" rx="2" ry="1.2" fill="#fbcfe8" opacity=".9"/><ellipse cx="3" cy="-3" rx="2" ry="1.2" fill="#fbcfe8" opacity=".9"/></g>')
+
+def KIDS(x,y,n=3,c='#db2777'):
+  # เด็กเล็กเรียงตามความสูง พร้อมป้ายอายุ ≤15
+  return (f'<g transform="translate({x} {y})">'+''.join(f'<g transform="translate({-24+i*18} 0)"><rect x="-6" y="{-6-i*3}" width="12" height="{18+i*3}" rx="5" fill="{["#fda4af","#93c5fd","#fde68a","#c4b5fd"][i%4]}"/><circle cy="{-12-i*3}" r="6" fill="#e8b896"/><circle cx="-2" cy="{-13-i*3}" r=".9" fill="#1c1917"/><circle cx="2" cy="{-13-i*3}" r=".9" fill="#1c1917"/></g>' for i in range(n))+
+   f'<g transform="translate(0 22)"><rect x="-26" y="-6" width="52" height="12" rx="6" fill="#fff" stroke="{c}"/><text y="3" font-size="6.5" font-weight="900" text-anchor="middle" fill="{c}">ไม่เกิน 15 ปี</text></g></g>')
