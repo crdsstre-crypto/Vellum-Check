@@ -1281,3 +1281,11 @@ def PELICAN(x,y,s=1):
    '<path d="M-8 -24h-22l2 3h18z" fill="#fb923c" stroke="#c2410c" stroke-width=".8"/><path d="M-10 -21q-10 10 -18 0z" fill="#fdba74" stroke="#c2410c" stroke-width=".8"/>'
    '<circle cx="-3" cy="-26" r="1.6" fill="#1c1917"/><circle cx="-2.5" cy="-26.6" r=".5" fill="#fff"/><ellipse cx="0" cy="-21" rx="1.6" ry=".9" fill="#fda4af"/>'
    '<rect x="12" y="10" width="12" height="9" rx="2" fill="#0284c7"/><path d="M15 10v-2h6v2" stroke="#0369a1" fill="none"/></g>')
+
+def PORCUPINE(x,y,s=1):
+  # เม่นใหญ่ขนแหลมลายขาวดำ หน้าชมพู จมูกกลม
+  q=''.join(f'<path d="M{-14+i*3.2} {-2-abs(i-5)*0.6}l{-6+i*1.2} {-16+abs(i-5)*1.4}" stroke="{"#1f2937" if i%2 else "#f5f5f4"}" stroke-width="2.2" stroke-linecap="round"/>' for i in range(11))
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="20" rx="20" ry="3" fill="#000" opacity=".12"/>'+q+
+   '<ellipse cy="6" rx="18" ry="13" fill="#57534e" stroke="#292524" stroke-width="1.4"/><path d="M-6 16v5M8 16v5" stroke="#292524" stroke-width="3" stroke-linecap="round"/>'
+   '<ellipse cx="-14" cy="6" rx="9" ry="8" fill="#fbcfe8" stroke="#be185d" stroke-width="1"/><circle cx="-16" cy="3" r="1.8" fill="#1c1917"/><circle cx="-15.5" cy="2.4" r=".5" fill="#fff"/>'
+   '<ellipse cx="-22" cy="7" rx="2.6" ry="2" fill="#831843"/><path d="M-19 10q2 1.5 4 0" stroke="#831843" fill="none"/><ellipse cx="-10" cy="9" rx="1.8" ry="1" fill="#f472b6"/></g>')

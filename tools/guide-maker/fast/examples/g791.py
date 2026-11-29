@@ -1,0 +1,13 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+o+=P('ocservice','[ภาพประกอบนิทาน เช้าที่ศูนย์บริการรถ โทนฟ้าส้ม] หน้าปัดไมล์ 60,000 กับประวัติศูนย์ 180,000',
+ [bg('ze7','#e0f2fe','#ffedd5','#7a8aa8',wall_tex=False), '<g transform="translate(214 104)"><circle cx="-18" cy="0" r="22" fill="#0f172a" stroke="#475569" stroke-width="3"/><path d="M-36 0a18 18 0 0 1 36 0" stroke="#334155" stroke-width="3" fill="none"/><path d="M-18 0l10 -12" stroke="#f97316" stroke-width="2.4"/><rect x="-32" y="6" width="28" height="9" rx="2" fill="#1e293b"/><text x="-18" y="13" font-size="6" font-weight="900" text-anchor="middle" fill="#4ade80">060000</text><rect x="12" y="-22" width="32" height="40" rx="2" fill="#fff" stroke="#c2410c" stroke-width="2"/><text x="28" y="-10" font-size="5" font-weight="900" text-anchor="middle" fill="#c2410c">ประวัติศูนย์</text><text x="28" y="4" font-size="6.5" font-weight="900" text-anchor="middle" fill="#dc2626">180,000</text></g>', SEAL(128,104,'กลฉ้อฉล?','#c2410c',-8,48),
+  FLOOR('#0c4a6e',.06), DUST(7,791,'#fff',.5), vignette('ze7')]+person('W',318,'#ea580c','#e8b896','star'))
+o+=P('occhoice','[ภาพประกอบนิทาน บ่ายที่เต็นท์รถ โทนเหลืองม่วง] ทางแยกสองทาง คืนรถ กับ เรียกส่วนต่าง',
+ [bg('ze8','#fef9c3','#ede9fe','#9a9a7a'), '<g transform="translate(236 106)"><path d="M0 26v-18M0 8l-24 -20M0 8l24 -20" stroke="#78350f" stroke-width="4" stroke-linecap="round"/><rect x="-44" y="-30" width="34" height="14" rx="3" fill="#7c3aed"/><text x="-27" y="-20.5" font-size="5.5" font-weight="900" text-anchor="middle" fill="#fff">คืนรถ</text><rect x="10" y="-30" width="34" height="14" rx="3" fill="#16a34a"/><text x="27" y="-20.5" font-size="5.5" font-weight="900" text-anchor="middle" fill="#fff">เรียกส่วนต่าง</text></g>', '<g transform="translate(128 108)"><rect x="-26" y="-8" width="52" height="16" rx="6" fill="#ef4444"/><path d="M-18 -8l6 -10h24l6 10" fill="#fca5a5"/><circle cx="-14" cy="10" r="5" fill="#1f2937"/><circle cx="14" cy="10" r="5" fill="#1f2937"/></g>',
+  FLOOR('#3b0764',.07), vignette('ze8')]+person('M',60,'#7c3aed','#d8a882','laugh'))
+o+=P('occheck','[ภาพประกอบนิทาน เย็นที่บ้าน โทนเขียวชมพู] เช็กลิสต์ซื้อรถมือสอง เม่นใหญ่',
+ [bg('ze9','#dcfce7','#fce7f3','#8a9a8a'), desk(240,134,100,'#15803d'), LETTER(204,98,'ก่อนซื้อรถ',['ประวัติศูนย์','สภาพพวงมาลัย','ช่างอิสระตรวจ','ไมล์ในสัญญา'],'#15803d',82,-2,1,11), PORCUPINE(96,122,.8),
+  FLOOR('#14532d',.06), vignette('ze9')]+person('W',292,'#16a34a','#e8b896','relief'))
+open('/home/claude/work/s791.js','w').write(o)
