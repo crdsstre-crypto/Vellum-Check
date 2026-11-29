@@ -1,0 +1,4 @@
+/* ปกแบบ "o0wifiedge" = ภาพในกรอบสีฟ้าน้ำแข็ง มุมซ้ายล่างมีสัญลักษณ์คลื่นสัญญาณสามชั้นสีน้ำเงินพร้อมจุดฐาน เหมือนข้อความกำลังส่งออก (คู่มือ email-sent-received-time) */
+.gd-cover[data-layout="o0wifiedge"] .gd-cover-art { overflow: visible; border: 4px solid #cfe2f2; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,90,140,.2); }
+.gd-cover[data-layout="o0wifiedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o0wifiedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -15px; width: 24px; height: 16px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 12px 16px, #2e6aa8 2.6px, transparent 3px 6px, #2e6aa8 6.5px 8.5px, transparent 9px 12px, #2e6aa8 12.5px 14.5px, transparent 15px); filter: drop-shadow(0 1px 1px rgba(40,90,140,.35)); }

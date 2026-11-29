@@ -1,0 +1,4 @@
+/* ปกแบบ "w0envelopeedge" = ภาพในกรอบสีเขียวอ่อน มุมซ้ายล่างมีซองเงินเดือนสีน้ำตาลอ่อนพร้อมฝาพับสามเหลี่ยมวางเอียงใต้ขอบกรอบ (คู่มือ wage-payment-form-place) */
+.gd-cover[data-layout="w0envelopeedge"] .gd-cover-art { overflow: visible; border: 4px solid #d0e8c4; border-radius: 6px; box-shadow: 0 5px 12px rgba(50,110,60,.2); }
+.gd-cover[data-layout="w0envelopeedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="w0envelopeedge"] .gd-cover-art::after { content: ""; position: absolute; left: 10px; bottom: -14px; width: 28px; height: 18px; z-index: 3; pointer-events: none; border-radius: 2px; background: linear-gradient(to bottom right, transparent 48%, #b8945a 49% 52%, transparent 53%) 0 0 / 50% 60% no-repeat, linear-gradient(to bottom left, transparent 48%, #b8945a 49% 52%, transparent 53%) 100% 0 / 50% 60% no-repeat, #e8d4a8; box-shadow: 0 2px 3px rgba(50,110,60,.3); transform: rotate(-6deg); }
