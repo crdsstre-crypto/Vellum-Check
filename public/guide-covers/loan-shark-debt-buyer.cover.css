@@ -1,0 +1,4 @@
+/* ปกแบบ "b9chainedge" = ภาพในกรอบสีน้ำตาลทรายอ่อน ใต้ขอบล่างฝั่งขวามีโซ่ห่วงวงรีสีเทาสามห่วงต่อกัน เหมือนหนี้ที่ถูกส่งต่อ (คู่มือ loan-shark-debt-buyer) */
+.gd-cover[data-layout="b9chainedge"] .gd-cover-art { overflow: visible; border: 4px solid #e4d4c4; border-radius: 8px; box-shadow: 0 5px 12px rgba(110,70,40,.2); }
+.gd-cover[data-layout="b9chainedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b9chainedge"] .gd-cover-art::after { content: ""; position: absolute; right: 10px; bottom: -13px; width: 42px; height: 10px; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 7px 4px at 7px 5px, transparent 3.5px, #8a8a92 4px 6px, transparent 6.5px) 0 0 / 12px 10px repeat-x; filter: drop-shadow(0 1px 1px rgba(110,70,40,.4)); }

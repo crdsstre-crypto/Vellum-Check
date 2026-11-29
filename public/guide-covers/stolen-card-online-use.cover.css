@@ -1,0 +1,4 @@
+/* ปกแบบ "f9cardstripeedge" = ภาพในกรอบสีน้ำเงินอ่อน มุมซ้ายล่างมีบัตรสีน้ำเงินแถบแม่เหล็กดำและชิปทองวางเอียงใต้ขอบกรอบ (คู่มือ stolen-card-online-use) */
+.gd-cover[data-layout="f9cardstripeedge"] .gd-cover-art { overflow: visible; border: 4px solid #d0d6ee; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,60,130,.2); }
+.gd-cover[data-layout="f9cardstripeedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="f9cardstripeedge"] .gd-cover-art::after { content: ""; position: absolute; left: 10px; bottom: -13px; width: 30px; height: 19px; z-index: 3; pointer-events: none; border-radius: 3px; background: linear-gradient(#1a2a48, #1a2a48) 0 4px / 100% 4px no-repeat, linear-gradient(#f2c94c, #f2c94c) 4px 11px / 7px 5px no-repeat, #2e6aa8; box-shadow: 0 2px 3px rgba(40,60,130,.35); transform: rotate(-8deg); }

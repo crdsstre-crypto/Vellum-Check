@@ -1,0 +1,4 @@
+/* ปกแบบ "w9cupedge" = ภาพในกรอบสีส้มพีชอ่อน มุมซ้ายล่างมีแก้วกาแฟสีขาวมีหูจับวางใต้ขอบกรอบ เหมือนเวลาพักระหว่างงาน (คู่มือ work-break-weekly-off) */
+.gd-cover[data-layout="w9cupedge"] .gd-cover-art { overflow: visible; border: 4px solid #f2d4c4; border-radius: 6px; box-shadow: 0 5px 12px rgba(140,70,50,.2); }
+.gd-cover[data-layout="w9cupedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="w9cupedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -15px; width: 22px; height: 15px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 18px 7px, transparent 2.5px, #fff 3px 5px, transparent 5.5px), linear-gradient(#d8644a, #d8644a) 0 0 / 15px 3px no-repeat, linear-gradient(#fff, #fff) 0 0 / 15px 15px no-repeat; border-radius: 0 0 5px 5px; filter: drop-shadow(0 1px 1px rgba(140,70,50,.4)); }

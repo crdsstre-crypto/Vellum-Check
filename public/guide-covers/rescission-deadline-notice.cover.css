@@ -1,0 +1,4 @@
+/* ปกแบบ "o9hourglassedge" = ภาพในกรอบสีเหลืองนวล มุมขวาล่างมีนาฬิกาทรายสีทองเล็กวางใต้ขอบกรอบ เหมือนเส้นตายให้ตัดสินใจ (คู่มือ rescission-deadline-notice) */
+.gd-cover[data-layout="o9hourglassedge"] .gd-cover-art { overflow: visible; border: 4px solid #f0e4bc; border-radius: 6px; box-shadow: 0 5px 12px rgba(140,110,40,.2); }
+.gd-cover[data-layout="o9hourglassedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o9hourglassedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -16px; width: 14px; height: 20px; z-index: 3; pointer-events: none; background: linear-gradient(#8a6a4a, #8a6a4a) 0 0 / 100% 3px no-repeat, linear-gradient(#8a6a4a, #8a6a4a) 0 17px / 100% 3px no-repeat, #f2d48a; clip-path: polygon(0 0, 100% 0, 100% 15%, 58% 50%, 100% 85%, 100% 100%, 0 100%, 0 85%, 42% 50%, 0 15%); filter: drop-shadow(0 1px 1px rgba(140,110,40,.4)); }
