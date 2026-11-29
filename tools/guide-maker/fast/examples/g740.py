@@ -1,0 +1,13 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+o+=P('dmpost','[ภาพประกอบนิทาน เช้าที่โต๊ะครู โทนชมพูเทา] โพสต์ใส่ร้ายมีตราลบ ค้อนศาล',
+ [bg('ii1','#fce7f3','#e2e8f0','#9a8a8a',wall_tex=False), '<g transform="translate(214 110)"><rect x="-34" y="-28" width="68" height="52" rx="4" fill="#fff" stroke="#be185d" stroke-width="2"/><circle cx="-22" cy="-18" r="5" fill="#cbd5e1"/><rect x="-14" y="-20" width="30" height="4" rx="2" fill="#e2e8f0"/><rect x="-28" y="-8" width="56" height="20" rx="2" fill="#fecaca"/><g transform="rotate(-12)"><rect x="-22" y="-2" width="44" height="14" rx="3" fill="none" stroke="#dc2626" stroke-width="2.4"/><text y="8" font-size="7" font-weight="900" text-anchor="middle" fill="#dc2626">ทำลาย</text></g></g>', '<g transform="translate(130 106) rotate(-25)"><rect x="-4" y="-2" width="30" height="5" rx="2" fill="#92400e"/><rect x="-12" y="-8" width="14" height="16" rx="3" fill="#78350f"/></g>',
+  FLOOR('#831843',.06), DUST(7,740,'#fff',.5), vignette('ii1')]+person('W',318,'#db2777','#e8b896','hmm'))
+o+=P('dmonline','[ภาพประกอบนิทาน บ่ายที่หน้าจอ โทนฟ้าเหลือง] หนังสือพิมพ์คำพิพากษา คู่กับหน้าเพจ',
+ [bg('ii2','#e0f2fe','#fef9c3','#7a8aa8'), '<g transform="translate(236 102)"><rect x="-44" y="-24" width="40" height="48" rx="2" fill="#f8fafc" stroke="#334155" stroke-width="2"/><rect x="-40" y="-20" width="32" height="8" fill="#334155"/><path d="M-40 -6h32M-40 0h28M-40 6h32M-40 12h24" stroke="#94a3b8" stroke-width="2"/><rect x="4" y="-24" width="40" height="48" rx="4" fill="#fff" stroke="#0284c7" stroke-width="2"/><rect x="8" y="-20" width="32" height="10" fill="#bae6fd"/><text x="24" y="2" font-size="6" font-weight="900" text-anchor="middle" fill="#0369a1">คำพิพากษา</text></g>', FINESLIP(130,104,'จำเลยจ่าย','#0369a1'),
+  FLOOR('#0c4a6e',.07), vignette('ii2')]+person('M',60,'#0284c7','#d8a882','laugh'))
+o+=P('dmproof','[ภาพประกอบนิทาน เย็นที่โต๊ะ โทนเขียวส้ม] ภาพหน้าจอเรียง ลิงก์ ยอดแชร์ นาก',
+ [bg('ii3','#dcfce7','#ffedd5','#8a9a8a'), desk(240,134,100,'#15803d'), '<g transform="translate(206 112)">'+''.join(f'<rect x="{-34+i*22}" y="{-22+i*3}" width="20" height="34" rx="3" fill="#fff" stroke="#15803d"/><rect x="{-31+i*22}" y="{-18+i*3}" width="14" height="10" fill="#bbf7d0"/>' for i in range(3))+'<text x="0" y="26" font-size="6.5" font-weight="900" text-anchor="middle" fill="#15803d">แชร์ 3.2K</text></g>', OTTER(96,124,.72),
+  FLOOR('#14532d',.06), vignette('ii3')]+person('W',292,'#16a34a','#e8b896','shock'))
+open('/home/claude/work/s740.js','w').write(o)

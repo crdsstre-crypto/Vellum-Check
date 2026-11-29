@@ -1190,3 +1190,11 @@ def BADGER(x,y,s=1):
    '<ellipse cx="-6" cy="-3" rx="12" ry="10" fill="#f3f4f6" stroke="#4b5563"/><path d="M-12 -12q-2 8 2 14M0 -12q2 8 -2 14" stroke="#1f2937" stroke-width="4" fill="none"/>'
    '<circle cx="-10" cy="-4" r="2.2" fill="#fff"/><circle cx="-2" cy="-4" r="2.2" fill="#fff"/><circle cx="-10" cy="-4" r="1.4" fill="#111827"/><circle cx="-2" cy="-4" r="1.4" fill="#111827"/>'
    '<ellipse cx="-6" cy="3" rx="2.4" ry="1.6" fill="#111827"/><path d="M-8 6q2 2 4 0" stroke="#4b5563" fill="none"/><ellipse cx="-14" cy="2" rx="2" ry="1.2" fill="#fbcfe8"/><ellipse cx="2" cy="2" rx="2" ry="1.2" fill="#fbcfe8"/></g>')
+
+def PIGEON(x,y,s=1):
+  # นกพิราบอ้วนกลม สีเทาฟ้า คอเหลือบเขียวม่วง ตาส้มวาว แก้มชมพู
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="20" rx="15" ry="3" fill="#000" opacity=".12"/><path d="M-4 16l-2 5M4 16l2 5" stroke="#f472b6" stroke-width="2"/>'
+   '<path d="M8 4q14 2 16 12q-10 0 -16 -6z" fill="#94a3b8" stroke="#475569"/><ellipse cy="6" rx="14" ry="12" fill="#cbd5e1" stroke="#475569"/><path d="M-6 2q6 10 16 4" stroke="#94a3b8" stroke-width="3" fill="none"/>'
+   '<ellipse cx="-4" cy="-6" rx="8" ry="5" fill="#a78bfa" opacity=".55"/><ellipse cx="-2" cy="-4" rx="6" ry="3" fill="#34d399" opacity=".45"/>'
+   '<circle cx="-6" cy="-14" r="8" fill="#cbd5e1" stroke="#475569"/><circle cx="-9" cy="-15" r="2.6" fill="#fb923c"/><circle cx="-9" cy="-15" r="1.3" fill="#1c1917"/><circle cx="-8.4" cy="-15.6" r=".5" fill="#fff"/>'
+   '<path d="M-14 -13l-6 2 6 1z" fill="#f59e0b"/><ellipse cx="-11" cy="-10" rx="1.8" ry="1" fill="#fbcfe8"/></g>')
