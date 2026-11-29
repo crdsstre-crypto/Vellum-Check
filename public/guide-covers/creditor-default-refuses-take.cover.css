@@ -1,0 +1,4 @@
+/* ปกแบบ "o30stopedge" = ภาพในกรอบสีเขียวมิ้นต์อ่อน ใต้ขอบล่างฝั่งซ้ายมีฝ่ามือสีเนื้อยกขึ้นห้ามในวงกลมขาววางอยู่ เหมือนเจ้าหนี้ปฏิเสธไม่รับชำระ (คู่มือ creditor-default-refuses-take) */
+.gd-cover[data-layout="o30stopedge"] .gd-cover-art { overflow: visible; border: 4px solid #d2e8dc; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,110,80,.2); }
+.gd-cover[data-layout="o30stopedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o30stopedge"] .gd-cover-art::after { content: "✋"; position: absolute; left: 14px; bottom: -14px; width: 20px; height: 20px; z-index: 3; pointer-events: none; border-radius: 50%; background: #fff; font: 12px/20px sans-serif; text-align: center; filter: drop-shadow(0 1px 1px rgba(40,110,80,.45)); }
