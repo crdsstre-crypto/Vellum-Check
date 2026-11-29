@@ -1,6 +1,6 @@
 from playwright.sync_api import sync_playwright
 from PIL import Image; import io
-L=[('forced-labor-assembly-whistleblower-constitution','งานและ'),('bank-under-control-deposit-interest','เงินและ'),('big-project-near-home-community-hearing','ที่อยู่'),('fake-government-post-verify-right-to-info','ภัยออนไลน์'),('rice-field-tenant-improve-buy-right','สัญญาทั่วไป')]
+L=[('accused-theft-at-work-presumed-innocent','งานและ'),('elderly-poor-mother-state-help-health','เงินและ'),('state-housing-land-planning-duty','ที่อยู่'),('fake-foreign-court-summons-email','ภัยออน'),('consumer-group-court-interim-protection','สัญญาทั่ว')]
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
     ims=[]

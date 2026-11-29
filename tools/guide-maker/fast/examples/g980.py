@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+o+=P('o32org','[ภาพประกอบนิทาน เช้าหน้าฟิตเนสปิด ประตูม้วนลง ป้ายปิดสาขา กลุ่มลูกค้าถือรายชื่อ ดัมเบล โทนม่วงพาสเทลกับเขียวมิ้นต์ แสงเช้า] ฟิตเนสปิด ป้าย ดัมเบล กลุ่มคน ลูกโคอาลา ชายแว่นหัวเราะ (น้องม้วนขวา)',
+ [bg('c53','#ede9fe','#d1fae5','#94a3b8'), '<g transform="translate(234 50)"><rect width="84" height="60" fill="#cbd5e1" stroke="#6d28d9" stroke-width="2"/>'+''.join(f'<path d="M0 {8+i*8}h84" stroke="#94a3b8"/>' for i in range(7))+'<rect x="14" y="-12" width="56" height="12" fill="#7c3aed"/><text x="42" y="-3" text-anchor="middle" font-size="7" fill="#fff" font-family="sans-serif" font-weight="900">ปิดสาขา</text></g><g transform="translate(214 120)"><rect width="22" height="4" fill="#475569"/><rect x="-4" y="-4" width="6" height="12" fill="#1e293b"/><rect x="20" y="-4" width="6" height="12" fill="#1e293b"/></g>', CROWD(266,124,4,'#8b5cf6'), KOALA(336,148,.2),
+  LETTER(122,132,'ลูกค้า 200 คนรวมตัว',['ตั้งองค์กรผู้บริโภคได้ (ม.46)','องค์กรอิสระ รัฐสนับสนุน'],'#6d28d9',134,-2,1,12),
+  FLOOR('#4c1d95',.05), DUST(7,948,'#fff',.4), vignette('c53')]+person('M',60,'#8b5cf6','#d8a882','laugh',glasses=True))
+o+=P('o32interim','[ภาพประกอบนิทาน บ่ายหน้าศาล รถขนเครื่องออกกำลังกาย ป้ายขายทรัพย์ คำร้องขอคุ้มครอง ค้อนศาล โทนเหลืองมะนาวกับฟ้า แสงบ่าย] รถขนของ ป้ายขาย คำร้อง ค้อนศาล ลูกแรคคูน หญิงจดจ่อ (น้องม้วนซ้าย)',
+ [bg('c54','#fef9c3','#e0f2fe','#a8a29e'), '<g transform="translate(222 84)"><rect width="60" height="32" rx="3" fill="#f8fafc" stroke="#0369a1" stroke-width="2"/><rect x="60" y="10" width="22" height="22" rx="3" fill="#38bdf8"/><circle cx="14" cy="34" r="6" fill="#334155"/><circle cx="70" cy="34" r="6" fill="#334155"/><text x="30" y="20" text-anchor="middle" font-size="7" fill="#dc2626" font-family="sans-serif" font-weight="900">ขายด่วน</text></g>', doc(300,50,'คำร้องคุ้มครอง','#a16207',5,42,38), GAVEL(240,62,.4), RACCOON(176,148,.2),
+  LETTER(56,64,'กลัวบริษัทโอนทรัพย์หนี',['ขอวิธีการคุ้มครอง (ป.วิ.พ. ม.25)','ศาลสั่งโดยไม่ชักช้า','แนบหลักฐานความจำเป็น'],'#a16207',138,-2,1,12),
+  FLOOR('#713f12',.05), DUST(7,949,'#fff',.4), vignette('c54')]+person('W',318,'#eab308','#e8b88f','focus'))
+o+=P('o32object','[ภาพประกอบนิทาน เย็นในห้องพิจารณา โต๊ะบัลลังก์ รายงานกระบวนพิจารณา ปากกาจด ยกมือคัดค้าน โทนเขียวมะกอกกับครีม แสงเย็น] บัลลังก์ รายงาน ปากกา โล่ ลูกสลอธ หญิงครุ่นคิด (น้องม้วนกลาง)',
+ [bg('c55','#ecfccb','#fef3c7','#a8a29e'), '<g transform="translate(232 70)"><rect width="96" height="30" rx="3" fill="#a16207"/><rect x="34" y="-14" width="28" height="16" fill="#78350f"/><rect x="0" y="30" width="96" height="6" fill="#713f12"/></g>', doc(300,98,'รายงาน','#4d7c0f',-4,36,34), SLOTH(222,128,.2),
+  STEPCARD(10,84,'1','ศาลสั่งไม่ชอบ','คัดค้าน (ม.26)','#4d7c0f',ICON('pen','#4d7c0f')), ARROW(70,102,'#4d7c0f'),
+  STEPCARD(80,84,'2','จดลงรายงาน','ใช้ในชั้นสูงขึ้น','#a16207',ICON('shield','#a16207')),
+  NOTEBAR(10,128,'ไม่เห็นด้วย → คัดค้านให้จดไว้ อย่าเงียบ','#4d7c0f',140,-2),
+  FLOOR('#365314',.05), DUST(7,950,'#fff',.45), vignette('c55')]+person('W',292,'#84cc16','#e8b88f','hmm'))
+open('/home/claude/work/s980.js','w').write(o)
