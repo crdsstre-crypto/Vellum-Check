@@ -1198,3 +1198,13 @@ def PIGEON(x,y,s=1):
    '<ellipse cx="-4" cy="-6" rx="8" ry="5" fill="#a78bfa" opacity=".55"/><ellipse cx="-2" cy="-4" rx="6" ry="3" fill="#34d399" opacity=".45"/>'
    '<circle cx="-6" cy="-14" r="8" fill="#cbd5e1" stroke="#475569"/><circle cx="-9" cy="-15" r="2.6" fill="#fb923c"/><circle cx="-9" cy="-15" r="1.3" fill="#1c1917"/><circle cx="-8.4" cy="-15.6" r=".5" fill="#fff"/>'
    '<path d="M-14 -13l-6 2 6 1z" fill="#f59e0b"/><ellipse cx="-11" cy="-10" rx="1.8" ry="1" fill="#fbcfe8"/></g>')
+
+def REDPANDA(x,y,s=1):
+  # แพนด้าแดง ขนส้มแดง หน้ากากขาว หางลายวง
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="22" rx="20" ry="3" fill="#000" opacity=".12"/>'
+   '<path d="M10 10q22 -2 20 -22" stroke="#c2410c" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M18 8l6 -4M25 0l5 -5M28 -9l4 -4" stroke="#fde68a" stroke-width="3"/>'
+   '<ellipse cy="8" rx="14" ry="12" fill="#ea580c" stroke="#7c2d12"/><path d="M-8 18v4M8 18v4" stroke="#292524" stroke-width="5" stroke-linecap="round"/>'
+   '<path d="M-17 -18l-3 -9 9 4zM5 -18l3 -9 -9 4z" fill="#ea580c" stroke="#7c2d12"/><path d="M-16 -19l-2 -5 5 2zM4 -19l2 -5 -5 2z" fill="#fff"/>'
+   '<circle cx="-6" cy="-12" r="11" fill="#ea580c" stroke="#7c2d12"/><path d="M-15 -10q2 -8 6 -6q3 4 -1 8zM3 -10q-2 -8 -6 -6q-3 4 1 8z" fill="#fff"/>'
+   '<ellipse cx="-6" cy="-5" rx="5" ry="3.5" fill="#fff"/><circle cx="-10" cy="-12" r="1.8" fill="#1c1917"/><circle cx="-2" cy="-12" r="1.8" fill="#1c1917"/><circle cx="-9.5" cy="-12.6" r=".5" fill="#fff"/><circle cx="-1.5" cy="-12.6" r=".5" fill="#fff"/>'
+   '<ellipse cx="-6" cy="-7" rx="1.6" ry="1.1" fill="#1c1917"/><path d="M-8 -4q2 1.5 4 0" stroke="#1c1917" fill="none"/></g>')
