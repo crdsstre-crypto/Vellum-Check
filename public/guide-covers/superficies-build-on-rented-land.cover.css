@@ -1,0 +1,4 @@
+/* ปกแบบ "n19sproutedge" = ภาพในกรอบสีเขียวอ่อน มุมซ้ายล่างมีต้นอ่อนสองใบงอกจากดินสีน้ำตาลใต้ขอบกรอบ เหมือนสิ่งปลูกบนพื้นดินของคนอื่น (คู่มือ superficies-build-on-rented-land) */
+.gd-cover[data-layout="n19sproutedge"] .gd-cover-art { overflow: visible; border: 4px solid #d8eacc; border-radius: 6px; box-shadow: 0 5px 12px rgba(70,120,40,.2); }
+.gd-cover[data-layout="n19sproutedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n19sproutedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -15px; width: 22px; height: 18px; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 5px 3px at 6px 6px, #5aaa4a 92%, transparent), radial-gradient(ellipse 5px 3px at 16px 5px, #7ac06a 92%, transparent), linear-gradient(#3a8a3a, #3a8a3a) 10px 5px / 2px 9px no-repeat, radial-gradient(ellipse 11px 4px at 11px 16px, #8a6a4a 92%, transparent); filter: drop-shadow(0 1px 1px rgba(70,120,40,.45)); }
