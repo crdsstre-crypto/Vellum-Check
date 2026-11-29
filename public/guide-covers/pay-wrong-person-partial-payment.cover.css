@@ -1,0 +1,4 @@
+/* ปกแบบ "b22handedge" = ภาพในกรอบสีทรายทองอ่อน มุมขวาล่างมีเหรียญทองวางบนฝ่ามือสีผิวใต้ขอบกรอบ เหมือนการยื่นชำระหนี้ (คู่มือ pay-wrong-person-partial-payment) */
+.gd-cover[data-layout="b22handedge"] .gd-cover-art { overflow: visible; border: 4px solid #f2e2c0; border-radius: 8px; box-shadow: 0 5px 12px rgba(150,110,40,.2); }
+.gd-cover[data-layout="b22handedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b22handedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -14px; width: 24px; height: 18px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 12px 6px, #f2c94c 5px, #b8902a 5.4px 6px, transparent 6.4px), radial-gradient(ellipse 12px 5px at 12px 15px, #e8b896 96%, transparent); filter: drop-shadow(0 1px 1px rgba(150,110,40,.45)); }
