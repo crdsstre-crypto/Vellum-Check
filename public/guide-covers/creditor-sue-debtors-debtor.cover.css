@@ -1,0 +1,4 @@
+/* ปกแบบ "b15linkedge" = ภาพในกรอบสีฟ้าอ่อน มุมขวาล่างมีวงกลมสามวงสีเขียว ส้ม ฟ้า ต่อกันเป็นสาย เหมือนเจ้าหนี้ ลูกหนี้ และลูกหนี้ของลูกหนี้ (คู่มือ creditor-sue-debtors-debtor) */
+.gd-cover[data-layout="b15linkedge"] .gd-cover-art { overflow: visible; border: 4px solid #d6e0ee; border-radius: 8px; box-shadow: 0 5px 12px rgba(40,80,130,.2); }
+.gd-cover[data-layout="b15linkedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b15linkedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -11px; width: 30px; height: 10px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 5px 5px, #3a8a6a 4.5px, transparent 5px), radial-gradient(circle at 15px 5px, #c8643a 4.5px, transparent 5px), radial-gradient(circle at 25px 5px, #2e6aa8 4.5px, transparent 5px), linear-gradient(#2e5a8a, #2e5a8a) 5px 4px / 20px 2px no-repeat; filter: drop-shadow(0 1px 1px rgba(40,80,130,.45)); }

@@ -1,0 +1,4 @@
+/* ปกแบบ "f15bubbleedge" = ภาพในกรอบสีชมพูอ่อน มุมขวาล่างมีฟองคำพูดสีแดงหางแหลมห้อยใต้ขอบกรอบ เหมือนข้อความข่มขู่ในแชต (คู่มือ online-threat-insult-harassment) */
+.gd-cover[data-layout="f15bubbleedge"] .gd-cover-art { overflow: visible; border: 4px solid #f2d4de; border-radius: 6px; box-shadow: 0 5px 12px rgba(150,60,90,.2); }
+.gd-cover[data-layout="f15bubbleedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="f15bubbleedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -15px; width: 22px; height: 17px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 6px 6px, #fff 1.4px, transparent 1.8px), radial-gradient(circle at 11px 6px, #fff 1.4px, transparent 1.8px), radial-gradient(circle at 16px 6px, #fff 1.4px, transparent 1.8px), #d9363e; clip-path: polygon(0 0, 100% 0, 100% 70%, 40% 70%, 20% 100%, 22% 70%, 0 70%); border-radius: 3px; filter: drop-shadow(0 1px 1px rgba(150,60,90,.45)); }

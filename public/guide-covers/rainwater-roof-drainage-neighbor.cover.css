@@ -1,0 +1,4 @@
+/* ปกแบบ "n15dropedge" = ภาพในกรอบสีฟ้าอ่อน มุมซ้ายล่างมีหยดน้ำฝนสีฟ้าสามหยดเรียงเฉียงใต้ขอบกรอบ (คู่มือ rainwater-roof-drainage-neighbor) */
+.gd-cover[data-layout="n15dropedge"] .gd-cover-art { overflow: visible; border: 4px solid #d4e2ee; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,90,140,.2); }
+.gd-cover[data-layout="n15dropedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n15dropedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -14px; width: 26px; height: 16px; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 3px 4px at 4px 6px, #5a9ad8 96%, transparent), radial-gradient(ellipse 3px 4px at 13px 10px, #5a9ad8 96%, transparent), radial-gradient(ellipse 3px 4px at 22px 6px, #5a9ad8 96%, transparent); filter: drop-shadow(0 1px 1px rgba(40,90,140,.45)); }
