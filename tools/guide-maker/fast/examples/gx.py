@@ -1129,3 +1129,16 @@ def KIDS(x,y,n=3,c='#db2777'):
   # เด็กเล็กเรียงตามความสูง พร้อมป้ายอายุ ≤15
   return (f'<g transform="translate({x} {y})">'+''.join(f'<g transform="translate({-24+i*18} 0)"><rect x="-6" y="{-6-i*3}" width="12" height="{18+i*3}" rx="5" fill="{["#fda4af","#93c5fd","#fde68a","#c4b5fd"][i%4]}"/><circle cy="{-12-i*3}" r="6" fill="#e8b896"/><circle cx="-2" cy="{-13-i*3}" r=".9" fill="#1c1917"/><circle cx="2" cy="{-13-i*3}" r=".9" fill="#1c1917"/></g>' for i in range(n))+
    f'<g transform="translate(0 22)"><rect x="-26" y="-6" width="52" height="12" rx="6" fill="#fff" stroke="{c}"/><text y="3" font-size="6.5" font-weight="900" text-anchor="middle" fill="{c}">ไม่เกิน 15 ปี</text></g></g>')
+
+def CRAB(x,y,s=1):
+  # ปูน้อยสีส้มแดง ตาก้านยาววาว ก้ามชูทักทาย แก้มชมพู
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="16" rx="18" ry="3" fill="#000" opacity=".12"/>'
+   +''.join(f'<path d="M{sx*12} {6+i*3}l{sx*8} {4+i}" stroke="#c2410c" stroke-width="2.2" stroke-linecap="round"/>' for sx in (-1,1) for i in range(3))+
+   '<ellipse cy="4" rx="16" ry="11" fill="#f97316" stroke="#c2410c"/><path d="M-16 -2q-10 -6 -8 -16" stroke="#c2410c" stroke-width="3" fill="none"/><path d="M16 -2q10 -6 8 -16" stroke="#c2410c" stroke-width="3" fill="none"/>'
+   '<path d="M-24 -18q-6 -2 -4 -8q4 2 6 0q2 6 -2 8z" fill="#fb923c" stroke="#c2410c"/><path d="M24 -18q6 -2 4 -8q-4 2 -6 0q-2 6 2 8z" fill="#fb923c" stroke="#c2410c"/>'
+   '<path d="M-5 -6v-8M5 -6v-8" stroke="#c2410c" stroke-width="2"/><circle cx="-5" cy="-16" r="3.4" fill="#fff" stroke="#c2410c"/><circle cx="5" cy="-16" r="3.4" fill="#fff" stroke="#c2410c"/><circle cx="-5" cy="-16" r="1.8" fill="#1c1917"/><circle cx="5" cy="-16" r="1.8" fill="#1c1917"/><circle cx="-4.4" cy="-16.8" r=".6" fill="#fff"/><circle cx="5.6" cy="-16.8" r=".6" fill="#fff"/>'
+   '<path d="M-4 6q4 4 8 0" stroke="#7c2d12" stroke-width="1.4" fill="none"/><ellipse cx="-9" cy="3" rx="2.4" ry="1.4" fill="#fda4af"/><ellipse cx="9" cy="3" rx="2.4" ry="1.4" fill="#fda4af"/></g>')
+
+def BOTTLES(x,y,cols=('#22c55e','#f97316','#ef4444'),c='#334155'):
+  # ขวดซอสสามขวด ฉลากเล็ก
+  return (f'<g transform="translate({x} {y})">'+''.join(f'<g transform="translate({-24+i*24} 0)"><rect x="-4" y="-34" width="8" height="8" rx="1" fill="#e5e7eb" stroke="{c}"/><path d="M-9 -26h18v34a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" fill="{col}" stroke="{c}"/><rect x="-7" y="-14" width="14" height="10" rx="1" fill="#fff"/></g>' for i,col in enumerate(cols))+'</g>')
