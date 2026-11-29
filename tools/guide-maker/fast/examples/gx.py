@@ -1254,3 +1254,11 @@ def OCTOPUS(x,y,s=1):
    '<ellipse cy="-6" rx="16" ry="15" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><ellipse cx="-5" cy="-14" rx="5" ry="3" fill="#fff" opacity=".45"/>'
    '<circle cx="-6" cy="-4" r="4" fill="#fff"/><circle cx="6" cy="-4" r="4" fill="#fff"/><circle cx="-5.5" cy="-3.5" r="2.2" fill="#1c1917"/><circle cx="6.5" cy="-3.5" r="2.2" fill="#1c1917"/>'
    '<path d="M-3 4q3 2 6 0" stroke="#9a3412" fill="none" stroke-width="1.4"/><ellipse cx="-11" cy="2" rx="2" ry="1.2" fill="#f472b6"/><ellipse cx="11" cy="2" rx="2" ry="1.2" fill="#f472b6"/></g>')
+
+def SWAN(x,y,s=1):
+  # หงส์ขาวคู่หันหน้าเข้าหากันเป็นรูปหัวใจ ลอยบนน้ำ
+  def one(fl):
+    return (f'<g transform="scale({fl} 1)"><path d="M2 10q-2 -12 10 -14q14 0 14 12q-6 8 -24 2z" fill="#fff" stroke="#94a3b8" stroke-width="1.4"/>'
+      '<path d="M6 0q-4 -10 2 -18q6 -6 2 -12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6 0q-4 -10 2 -18q6 -6 2 -12" stroke="#94a3b8" stroke-width="6.4" fill="none" stroke-linecap="round" opacity=".3"/>'
+      '<circle cx="10" cy="-30" r="4" fill="#fff" stroke="#94a3b8"/><path d="M6 -30l-6 2 6 1z" fill="#f97316"/><circle cx="9" cy="-31" r="1" fill="#1c1917"/><ellipse cx="9" cy="-27.5" rx="1.3" ry=".8" fill="#fda4af"/></g>')
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="14" rx="30" ry="5" fill="#7dd3fc" opacity=".5"/>'+one(1)+one(-1)+'<path d="M0 -22c-2 -4 -8 -2 -6 2l6 6 6 -6c2 -4 -4 -6 -6 -2z" fill="#f472b6"/></g>')
