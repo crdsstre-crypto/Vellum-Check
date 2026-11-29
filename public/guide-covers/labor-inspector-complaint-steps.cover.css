@@ -1,0 +1,4 @@
+/* ปกแบบ "w20formedge" = ภาพในกรอบสีเขียวมะกอกอ่อน มุมซ้ายล่างมีแบบฟอร์มคำร้องสีขาวมุมพับวางใต้ขอบกรอบ (คู่มือ labor-inspector-complaint-steps) */
+.gd-cover[data-layout="w20formedge"] .gd-cover-art { overflow: visible; border: 4px solid #dce8c8; border-radius: 6px; box-shadow: 0 5px 12px rgba(90,110,40,.2); }
+.gd-cover[data-layout="w20formedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="w20formedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -16px; width: 16px; height: 20px; z-index: 3; pointer-events: none; background: linear-gradient(225deg, #c8d0b0 0 22%, transparent 22%), linear-gradient(#9aa88a, #9aa88a) 3px 7px / 9px 1.6px no-repeat, linear-gradient(#9aa88a, #9aa88a) 3px 11px / 7px 1.6px no-repeat, linear-gradient(#9aa88a, #9aa88a) 3px 15px / 9px 1.6px no-repeat, #fff; filter: drop-shadow(0 1px 1px rgba(90,110,40,.45)); }
