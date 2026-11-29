@@ -1,0 +1,4 @@
+/* ปกแบบ "w12scaleedge" = ภาพในกรอบสีทรายทองอ่อน มุมซ้ายล่างมีตาชั่งทองเล็ก ๆ สองจานห้อยใต้ขอบกรอบ (คู่มือ unfair-employment-terms) */
+.gd-cover[data-layout="w12scaleedge"] .gd-cover-art { overflow: visible; border: 4px solid #efe2c4; border-radius: 6px; box-shadow: 0 5px 12px rgba(150,120,50,.2); }
+.gd-cover[data-layout="w12scaleedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="w12scaleedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -14px; width: 26px; height: 16px; z-index: 3; pointer-events: none; background: linear-gradient(#8a6a2a, #8a6a2a) 12px 0 / 2px 100% no-repeat, linear-gradient(#8a6a2a, #8a6a2a) 0 2px / 100% 2px no-repeat, radial-gradient(ellipse 6px 3px at 5px 12px, #c8a04a 98%, transparent) , radial-gradient(ellipse 6px 3px at 21px 12px, #c8a04a 98%, transparent); filter: drop-shadow(0 1px 1px rgba(150,120,50,.45)); }

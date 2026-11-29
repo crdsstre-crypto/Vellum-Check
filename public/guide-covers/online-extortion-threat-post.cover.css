@@ -1,0 +1,4 @@
+/* ปกแบบ "f12padlockedge" = ภาพในกรอบสีม่วงอ่อน มุมขวาล่างมีแม่กุญแจสีแดงห้อยใต้ขอบกรอบ เหมือนบัญชีที่ถูกยึดไป (คู่มือ online-extortion-threat-post) */
+.gd-cover[data-layout="f12padlockedge"] .gd-cover-art { overflow: visible; border: 4px solid #e2d4ec; border-radius: 6px; box-shadow: 0 5px 12px rgba(100,60,140,.2); }
+.gd-cover[data-layout="f12padlockedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="f12padlockedge"] .gd-cover-art::after { content: ""; position: absolute; right: 14px; bottom: -16px; width: 16px; height: 20px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 8px 14px, #fff 1.8px, transparent 2.2px), radial-gradient(ellipse 5px 6px at 8px 7px, transparent 3px, #d9363e 3.4px 5px, transparent 5.4px) 0 0 / 100% 9px no-repeat, linear-gradient(#d9363e, #d9363e) 0 8px / 100% 12px no-repeat; border-radius: 0 0 3px 3px; filter: drop-shadow(0 1px 1px rgba(100,60,140,.45)); }

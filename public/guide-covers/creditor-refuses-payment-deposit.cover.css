@@ -1,0 +1,4 @@
+/* ปกแบบ "b12envelopeedge" = ภาพในกรอบสีเขียวอ่อน มุมขวาล่างมีซองเงินสีครีมพับฝาวางใต้ขอบกรอบ เหมือนเงินที่นำไปวางทรัพย์ (คู่มือ creditor-refuses-payment-deposit) */
+.gd-cover[data-layout="b12envelopeedge"] .gd-cover-art { overflow: visible; border: 4px solid #d4e4d4; border-radius: 8px; box-shadow: 0 5px 12px rgba(50,110,60,.2); }
+.gd-cover[data-layout="b12envelopeedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b12envelopeedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -12px; width: 24px; height: 15px; z-index: 3; pointer-events: none; border-radius: 2px; background: linear-gradient(to bottom right, transparent 48%, #b8945a 50%, transparent 54%) 0 0 / 50% 60% no-repeat, linear-gradient(to bottom left, transparent 48%, #b8945a 50%, transparent 54%) 100% 0 / 50% 60% no-repeat, #e8d4a8; filter: drop-shadow(0 1px 1px rgba(50,110,60,.45)); }
