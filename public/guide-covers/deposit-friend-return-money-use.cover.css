@@ -1,0 +1,4 @@
+/* ปกแบบ "b28keyedge" = ภาพในกรอบสีทรายส้มอ่อน มุมขวาล่างมีกล่องเก็บของสีน้ำตาลมีแม่กุญแจทองเล็กคล้องอยู่วางใต้ขอบกรอบ (คู่มือ deposit-friend-return-money-use) */
+.gd-cover[data-layout="b28keyedge"] .gd-cover-art { overflow: visible; border: 4px solid #f0e0c4; border-radius: 8px; box-shadow: 0 5px 12px rgba(160,110,40,.2); }
+.gd-cover[data-layout="b28keyedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b28keyedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -13px; width: 24px; height: 18px; z-index: 3; pointer-events: none; border-radius: 2px; background: radial-gradient(circle at 12px 9px, transparent 1.6px, #e8b830 2px 3.4px, transparent 3.8px), linear-gradient(#e8b830, #e8b830) 9px 10px / 6px 5px no-repeat, linear-gradient(#a8844a, #a8844a) 0 5px / 100% 1.6px no-repeat, #c8a46a; filter: drop-shadow(0 1px 1px rgba(160,110,40,.5)); }

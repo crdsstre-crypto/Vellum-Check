@@ -1,0 +1,4 @@
+/* ปกแบบ "o28bowedge" = ภาพในกรอบสีชมพูอ่อน ใต้ขอบล่างฝั่งซ้ายมีโบว์ของขวัญสีแดงสองห่วงปมกลางวางอยู่ (คู่มือ revoke-gift-ungrateful-child) */
+.gd-cover[data-layout="o28bowedge"] .gd-cover-art { overflow: visible; border: 4px solid #f0d6dc; border-radius: 6px; box-shadow: 0 5px 12px rgba(170,70,100,.2); }
+.gd-cover[data-layout="o28bowedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o28bowedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -11px; width: 26px; height: 12px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 13px 6px, #a8283a 2.6px, transparent 3px), radial-gradient(ellipse 6px 5px at 6px 6px, #d9363e 90%, transparent), radial-gradient(ellipse 6px 5px at 20px 6px, #d9363e 90%, transparent); filter: drop-shadow(0 1px 1px rgba(170,70,100,.5)); }

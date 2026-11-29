@@ -1,0 +1,4 @@
+/* ปกแบบ "f28boxedge" = ภาพในกรอบสีน้ำตาลอ่อน มุมขวาล่างมีกล่องพัสดุเปิดฝาสีน้ำตาลมีเครื่องหมายตกใจสีแดงลอยอยู่ใต้ขอบกรอบ (คู่มือ fake-rider-official-theft) */
+.gd-cover[data-layout="f28boxedge"] .gd-cover-art { overflow: visible; border: 4px solid #ecdccc; border-radius: 6px; box-shadow: 0 5px 12px rgba(130,80,40,.2); }
+.gd-cover[data-layout="f28boxedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="f28boxedge"] .gd-cover-art::after { content: "!"; position: absolute; right: 14px; bottom: -14px; width: 22px; height: 18px; z-index: 3; pointer-events: none; border-radius: 2px; background: linear-gradient(#a8844a, #a8844a) 0 5px / 100% 1.6px no-repeat, #c8a46a; color: #d9363e; font: 900 12px/16px sans-serif; text-align: center; filter: drop-shadow(0 1px 1px rgba(130,80,40,.5)); }

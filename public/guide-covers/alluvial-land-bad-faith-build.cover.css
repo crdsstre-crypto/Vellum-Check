@@ -1,0 +1,4 @@
+/* ปกแบบ "n28waveedge" = ภาพในกรอบสีฟ้าน้ำอ่อน มุมซ้ายล่างมีคลื่นน้ำสีฟ้าเข้มสองลูกบนแถบทรายวางใต้ขอบกรอบ เหมือนที่งอกริมน้ำ (คู่มือ alluvial-land-bad-faith-build) */
+.gd-cover[data-layout="n28waveedge"] .gd-cover-art { overflow: visible; border: 4px solid #d0e6f0; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,100,140,.2); }
+.gd-cover[data-layout="n28waveedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n28waveedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -12px; width: 30px; height: 14px; z-index: 3; pointer-events: none; border-radius: 3px; background: radial-gradient(circle at 7px 10px, transparent 4px, #4a8ab8 4.4px 6px, transparent 6.4px) 0 0 / 15px 14px repeat-x, linear-gradient(#d8c48a, #d8c48a) 0 10px / 100% 4px no-repeat, #eaf4f8; filter: drop-shadow(0 1px 1px rgba(40,100,140,.5)); }

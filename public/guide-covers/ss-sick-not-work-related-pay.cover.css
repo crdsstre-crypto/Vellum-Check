@@ -1,0 +1,4 @@
+/* ปกแบบ "w28bandageedge" = ภาพในกรอบสีเขียวมิ้นต์อ่อน มุมซ้ายล่างมีพลาสเตอร์ปิดแผลสีเนื้อมีจุดกลางวางเฉียงใต้ขอบกรอบ (คู่มือ ss-sick-not-work-related-pay) */
+.gd-cover[data-layout="w28bandageedge"] .gd-cover-art { overflow: visible; border: 4px solid #d0ecdf; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,130,100,.2); }
+.gd-cover[data-layout="w28bandageedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="w28bandageedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -11px; width: 28px; height: 10px; z-index: 3; pointer-events: none; transform: rotate(-20deg); border-radius: 5px; background: radial-gradient(circle at 11px 5px, #c8946a .8px, transparent 1px), radial-gradient(circle at 17px 5px, #c8946a .8px, transparent 1px), linear-gradient(#f2d4b4, #f2d4b4) 9px 1px / 10px 8px no-repeat, #e8b896; filter: drop-shadow(0 1px 1px rgba(40,130,100,.5)); }
