@@ -1,0 +1,4 @@
+/* ปกแบบ "b14batonedge" = ภาพในกรอบสีเขียวอ่อน มุมซ้ายล่างมีไม้ผลัดสีทองวางเอียงใต้ขอบกรอบ เหมือนการรับช่วงสิทธิต่อ (คู่มือ guarantor-paid-subrogation) */
+.gd-cover[data-layout="b14batonedge"] .gd-cover-art { overflow: visible; border: 4px solid #d6eacc; border-radius: 8px; box-shadow: 0 5px 12px rgba(50,110,50,.2); }
+.gd-cover[data-layout="b14batonedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b14batonedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -11px; width: 28px; height: 8px; z-index: 3; pointer-events: none; transform: rotate(-14deg); border-radius: 4px; background: linear-gradient(#8a6a2a, #8a6a2a) 12px 0 / 3px 100% no-repeat, #c8a04a; filter: drop-shadow(0 1px 1px rgba(50,110,50,.45)); }

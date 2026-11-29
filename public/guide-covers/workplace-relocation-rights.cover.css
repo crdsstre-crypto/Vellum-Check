@@ -1,0 +1,4 @@
+/* ปกแบบ "w14pinedge" = ภาพในกรอบสีฟ้าอ่อน มุมขวาล่างมีหมุดแผนที่สีแดงจุดขาวปักใต้ขอบกรอบ เหมือนที่ทำงานใหม่ (คู่มือ workplace-relocation-rights) */
+.gd-cover[data-layout="w14pinedge"] .gd-cover-art { overflow: visible; border: 4px solid #d6e2ee; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,80,130,.2); }
+.gd-cover[data-layout="w14pinedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="w14pinedge"] .gd-cover-art::after { content: ""; position: absolute; right: 14px; bottom: -16px; width: 16px; height: 20px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 8px 7px, #fff 2.6px, #d9363e 3px); clip-path: polygon(50% 100%, 10% 55%, 0 35%, 10% 12%, 30% 0, 70% 0, 90% 12%, 100% 35%, 90% 55%); filter: drop-shadow(0 1px 1px rgba(40,80,130,.45)); }

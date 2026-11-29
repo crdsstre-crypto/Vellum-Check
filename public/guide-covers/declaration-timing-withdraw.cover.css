@@ -1,0 +1,4 @@
+/* ปกแบบ "o14planeedge" = ภาพในกรอบสีฟ้าอ่อน มุมขวาล่างมีเครื่องบินกระดาษสีขาวขอบฟ้าวางใต้ขอบกรอบ เหมือนข้อความที่ส่งออกไป (คู่มือ declaration-timing-withdraw) */
+.gd-cover[data-layout="o14planeedge"] .gd-cover-art { overflow: visible; border: 4px solid #d4e0ee; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,80,130,.2); }
+.gd-cover[data-layout="o14planeedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o14planeedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -13px; width: 26px; height: 16px; z-index: 3; pointer-events: none; background: linear-gradient(to bottom right, transparent 49%, #9ab0c8 50%, transparent 56%), #fff; clip-path: polygon(0 55%, 100% 0, 62% 100%, 48% 70%); filter: drop-shadow(0 1px 1.5px rgba(40,80,130,.6)); }

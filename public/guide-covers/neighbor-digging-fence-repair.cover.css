@@ -1,0 +1,4 @@
+/* ปกแบบ "n14brickedge" = ภาพในกรอบสีทรายอ่อน มุมขวาล่างมีก้อนอิฐสีส้มแดงสองก้อนซ้อนใต้ขอบกรอบ เหมือนกำแพงแนวเขต (คู่มือ neighbor-digging-fence-repair) */
+.gd-cover[data-layout="n14brickedge"] .gd-cover-art { overflow: visible; border: 4px solid #e6dccc; border-radius: 6px; box-shadow: 0 5px 12px rgba(130,100,60,.2); }
+.gd-cover[data-layout="n14brickedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n14brickedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -14px; width: 24px; height: 16px; z-index: 3; pointer-events: none; background: linear-gradient(#f6e4d4, #f6e4d4) 0 7px / 100% 1.5px no-repeat, linear-gradient(#f6e4d4, #f6e4d4) 12px 0 / 1.5px 7px no-repeat, linear-gradient(#f6e4d4, #f6e4d4) 6px 8px / 1.5px 8px no-repeat, linear-gradient(#f6e4d4, #f6e4d4) 18px 8px / 1.5px 8px no-repeat, #c8643a; filter: drop-shadow(0 1px 1px rgba(130,100,60,.45)); }
