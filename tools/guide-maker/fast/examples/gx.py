@@ -1142,3 +1142,18 @@ def CRAB(x,y,s=1):
 def BOTTLES(x,y,cols=('#22c55e','#f97316','#ef4444'),c='#334155'):
   # ขวดซอสสามขวด ฉลากเล็ก
   return (f'<g transform="translate({x} {y})">'+''.join(f'<g transform="translate({-24+i*24} 0)"><rect x="-4" y="-34" width="8" height="8" rx="1" fill="#e5e7eb" stroke="{c}"/><path d="M-9 -26h18v34a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" fill="{col}" stroke="{c}"/><rect x="-7" y="-14" width="14" height="10" rx="1" fill="#fff"/></g>' for i,col in enumerate(cols))+'</g>')
+
+def MONKEY(x,y,s=1):
+  # ลิงน้อยหน้าหัวใจสีครีม หูกลม ตาโตวาว แก้มชมพู หางม้วน
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="24" rx="15" ry="3" fill="#000" opacity=".12"/><path d="M12 16q16 0 12 -14q-4 -6 -8 0" stroke="#92400e" stroke-width="3" fill="none"/>'
+   '<ellipse cy="12" rx="12" ry="11" fill="#b45309"/><ellipse cy="14" rx="7" ry="7" fill="#fde68a"/><path d="M-7 22v4M7 22v4" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>'
+   '<circle cx="-14" cy="-8" r="6" fill="#b45309"/><circle cx="14" cy="-8" r="6" fill="#b45309"/><circle cx="-14" cy="-8" r="3.4" fill="#fecaca"/><circle cx="14" cy="-8" r="3.4" fill="#fecaca"/>'
+   '<circle cy="-8" r="13" fill="#b45309"/><path d="M0 -12q-10 -8 -10 2q0 10 10 12q10 -2 10 -12q0 -10 -10 -2z" fill="#fde68a"/>'
+   '<circle cx="-4.4" cy="-8" r="2.6" fill="#1c1917"/><circle cx="4.4" cy="-8" r="2.6" fill="#1c1917"/><circle cx="-3.8" cy="-8.8" r=".9" fill="#fff"/><circle cx="5" cy="-8.8" r=".9" fill="#fff"/>'
+   '<path d="M-3 -1q3 3 6 0" stroke="#78350f" stroke-width="1.2" fill="none"/><ellipse cx="-8" cy="-3" rx="2" ry="1.2" fill="#f9a8d4"/><ellipse cx="8" cy="-3" rx="2" ry="1.2" fill="#f9a8d4"/></g>')
+
+def CONDOTOWER(x,y,c='#0369a1',shop='#f59e0b'):
+  # ตึกคอนโด ชั้นล่างเป็นโซนการค้า สีต่าง
+  return (f'<g transform="translate({x} {y})"><rect x="-26" y="-56" width="52" height="80" fill="#e2e8f0" stroke="{c}" stroke-width="2"/>'
+   +''.join(f'<rect x="{-20+(i%4)*11}" y="{-50+(i//4)*12}" width="7" height="8" fill="#bfdbfe"/>' for i in range(20))+
+   f'<rect x="-26" y="8" width="52" height="16" fill="{shop}"/><text y="19" font-size="6.5" font-weight="900" text-anchor="middle" fill="#fff">โซนการค้า</text></g>')

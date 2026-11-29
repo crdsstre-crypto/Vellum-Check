@@ -1,0 +1,13 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+o+=P('lcfilter','[ภาพประกอบนิทาน เช้าที่โรงงานที่กรองน้ำ โทนฟ้าเขียว] ใบอนุญาต 2 ใบซ้อน ลูกศรขอใช้ฉบับที่สอง',
+ [bg('gg1','#e0f2fe','#dcfce7','#7a9a9a',wall_tex=False), '<g transform="translate(222 108)"><rect x="-40" y="-20" width="38" height="30" rx="3" fill="#fff" stroke="#0369a1" stroke-width="2"/><text x="-21" y="-4" font-size="6" font-weight="900" text-anchor="middle" fill="#0369a1">ใบอนุญาต ม.46</text><rect x="6" y="-14" width="38" height="30" rx="3" fill="#fff" stroke="#be185d" stroke-width="2"/><text x="25" y="2" font-size="6" font-weight="900" text-anchor="middle" fill="#be185d">สิทธิบัตรอื่น</text><path d="M-2 0h8" stroke="#334155" stroke-width="2.4"/></g>', '<g transform="translate(132 108)"><rect x="-10" y="-24" width="20" height="40" rx="6" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/><path d="M-10 -8h20M-10 2h20" stroke="#0369a1"/><circle cy="22" r="3" fill="#38bdf8"/></g>',
+  FLOOR('#0c4a6e',.06), DUST(7,714,'#fff',.5), vignette('gg1')]+person('W',318,'#0284c7','#e8b896','laugh'))
+o+=P('lccancel','[ภาพประกอบนิทาน บ่ายที่กรมทรัพย์สินทางปัญญา โทนส้มม่วง] ใบอนุญาตมีตรายกเลิก ป้ายไม่กระทบสิทธิเดิม',
+ [bg('gg2','#ffedd5','#ede9fe','#a88a7a'), '<g transform="translate(236 98)"><rect x="-30" y="-28" width="60" height="54" rx="2" fill="#fff" stroke="#c2410c" stroke-width="2"/><text y="-14" font-size="7" font-weight="900" text-anchor="middle" fill="#c2410c">ใบอนุญาต</text><g transform="rotate(-12)"><rect x="-26" y="-2" width="52" height="14" rx="3" fill="none" stroke="#dc2626" stroke-width="2.4"/><text y="9" font-size="7" font-weight="900" text-anchor="middle" fill="#dc2626">ยกเลิก</text></g></g>', SEAL(140,104,'สิทธิเดิมยังอยู่','#7c3aed',-8,72),
+  FLOOR('#7c2d12',.07), vignette('gg2')]+person('M',60,'#ea580c','#d8a882','hmm'))
+o+=P('lcappeal','[ภาพประกอบนิทาน เย็นที่ห้องคณะกรรมการสิทธิบัตร โทนน้ำเงินชมพู] แฟ้มอุทธรณ์ กราฟความก้าวหน้า ลิงน้อย',
+ [bg('gg3','#dbeafe','#fce7f3','#7a8aa8'), desk(240,134,100,'#1d4ed8'), '<g transform="translate(206 112)"><rect x="-34" y="-22" width="68" height="44" rx="3" fill="#fff" stroke="#1d4ed8" stroke-width="2"/><rect x="-24" y="2" width="14" height="14" fill="#93c5fd"/><rect x="-4" y="-10" width="14" height="26" fill="#3b82f6"/><text x="16" y="-8" font-size="6" font-weight="900" fill="#1d4ed8">×2</text></g>', RABBIT(96,122,.75),
+  FLOOR('#1e3a8a',.06), vignette('gg3')]+person('W',292,'#2563eb','#e8b896','sleepy'))
+open('/home/claude/work/s714.js','w').write(o)
