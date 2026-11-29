@@ -1,0 +1,4 @@
+/* ปกแบบ "b18coinsedge" = ภาพในกรอบสีเขียวอ่อน มุมขวาล่างมีเหรียญทองเรียงซ้อนสามชั้นวางใต้ขอบกรอบ เหมือนเงินค่าจ้างที่ได้ก่อน (คู่มือ employer-bankrupt-wage-priority) */
+.gd-cover[data-layout="b18coinsedge"] .gd-cover-art { overflow: visible; border: 4px solid #d6eacc; border-radius: 8px; box-shadow: 0 5px 12px rgba(50,110,50,.2); }
+.gd-cover[data-layout="b18coinsedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b18coinsedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -14px; width: 20px; height: 16px; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 10px 3px at 10px 3px, #f6d870 92%, transparent), radial-gradient(ellipse 10px 3px at 10px 8px, #f2c94c 92%, transparent), radial-gradient(ellipse 10px 3px at 10px 13px, #e8b830 92%, transparent); filter: drop-shadow(0 1px 1px rgba(50,110,50,.45)); }

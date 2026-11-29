@@ -1,0 +1,4 @@
+/* ปกแบบ "w18folderedge" = ภาพในกรอบสีฟ้าอ่อน มุมซ้ายล่างมีแฟ้มเอกสารสีเหลืองมีหูแฟ้มวางใต้ขอบกรอบ เหมือนทะเบียนลูกจ้าง (คู่มือ employee-register-payslip-records) */
+.gd-cover[data-layout="w18folderedge"] .gd-cover-art { overflow: visible; border: 4px solid #d6e2ee; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,80,130,.2); }
+.gd-cover[data-layout="w18folderedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="w18folderedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -14px; width: 24px; height: 17px; z-index: 3; pointer-events: none; background: linear-gradient(#e8b830, #e8b830) 0 0 / 10px 4px no-repeat, linear-gradient(#f2c94c, #f2c94c) 0 3px / 100% 14px no-repeat; border-radius: 2px; filter: drop-shadow(0 1px 1px rgba(40,80,130,.45)); }

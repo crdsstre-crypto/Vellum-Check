@@ -1,0 +1,4 @@
+/* ปกแบบ "o18ribbonedge" = ภาพในกรอบสีพีชอ่อน ใต้ขอบล่างฝั่งซ้ายมีกล่องของขวัญสีแดงผูกริบบิ้นทอง เหมือนสัญญาเพื่อประโยชน์คนอื่น (คู่มือ exemption-clause-third-party-benefit) */
+.gd-cover[data-layout="o18ribbonedge"] .gd-cover-art { overflow: visible; border: 4px solid #f2dccc; border-radius: 6px; box-shadow: 0 5px 12px rgba(150,90,50,.2); }
+.gd-cover[data-layout="o18ribbonedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o18ribbonedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -15px; width: 18px; height: 18px; z-index: 3; pointer-events: none; background: linear-gradient(#f2c94c, #f2c94c) 7.5px 0 / 3px 100% no-repeat, linear-gradient(#f2c94c, #f2c94c) 0 5px / 100% 3px no-repeat, #d9363e; border-radius: 2px; filter: drop-shadow(0 1px 1px rgba(150,90,50,.45)); }
