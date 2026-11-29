@@ -1011,3 +1011,20 @@ def RECEIPTBOOK(x,y,c='#0891b2'):
    '<rect x="-36" y="-22" width="22" height="44" fill="#ecfeff"/><path d="M-14 -22v44" stroke="#64748b" stroke-dasharray="2 2"/><rect x="-14" y="-22" width="50" height="44" fill="#fff"/>'
    f'<text x="-25" y="-12" font-size="6.5" font-weight="900" text-anchor="middle" fill="{c}">ต้นขั้ว</text><text x="11" y="-12" font-size="7" font-weight="900" text-anchor="middle" fill="{c}">ใบรับ</text>'
    +''.join(f'<rect x="-8" y="{-4+i*7}" width="{38-(i%2)*10}" height="3" rx="1.5" fill="#bae6fd"/><rect x="-32" y="{-4+i*7}" width="14" height="3" rx="1.5" fill="#bae6fd"/>' for i in range(4))+'</g>')
+
+def ZEBRA(x,y,s=1):
+  # ม้าลายตัวน้อย ลายดำบนพื้นขาว แผงคอตั้ง ตาวาว แก้มชมพู จมูกเทา
+  st=''.join(f'<path d="M{-12+i*6} -2q2 8 0 18" stroke="#1f2937" stroke-width="2.2" fill="none"/>' for i in range(5))
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="0" cy="22" rx="16" ry="3" fill="#000" opacity=".12"/><ellipse cx="0" cy="10" rx="14" ry="12" fill="#fafafa" stroke="#6b7280"/>'+st+
+   '<path d="M-6 -22q6 -8 12 0" stroke="#1f2937" stroke-width="4" fill="none"/><ellipse cx="0" cy="-6" rx="10" ry="12" fill="#fafafa" stroke="#6b7280"/>'
+   '<path d="M-8 -12q4 2 0 5M8 -12q-4 2 0 5" stroke="#1f2937" stroke-width="2" fill="none"/><path d="M-9 -16l-3 -6 5 3M9 -16l3 -6 -5 3" fill="#fafafa" stroke="#6b7280"/>'
+   '<circle cx="-4" cy="-8" r="2" fill="#1c1917"/><circle cx="4" cy="-8" r="2" fill="#1c1917"/><circle cx="-3.4" cy="-8.7" r=".8" fill="#fff"/><circle cx="4.6" cy="-8.7" r=".8" fill="#fff"/>'
+   '<ellipse cx="0" cy="1" rx="6" ry="4" fill="#9ca3af"/><circle cx="-2" cy="1" r=".9" fill="#374151"/><circle cx="2" cy="1" r=".9" fill="#374151"/>'
+   '<ellipse cx="-7.5" cy="-3" rx="2" ry="1.1" fill="#fb7185" opacity=".55"/><ellipse cx="7.5" cy="-3" rx="2" ry="1.1" fill="#fb7185" opacity=".55"/></g>')
+
+def TAXCERT(x,y,c='#0f766e',t='หนังสือรับรอง',sub='หัก ณ ที่จ่าย',pct=None):
+  # หนังสือรับรองการหักภาษี 2 ฉบับซ้อน + ป้ายเปอร์เซ็นต์
+  p=f'<g transform="translate(28 -26)"><circle r="12" fill="#fff" stroke="{c}" stroke-width="2.4"/><text y="4" font-size="9" font-weight="900" text-anchor="middle" fill="{c}">{pct}</text></g>' if pct else ''
+  return (f'<g transform="translate({x} {y})"><ellipse cy="34" rx="36" ry="3" fill="#000" opacity=".1"/><rect x="-28" y="-30" width="56" height="64" rx="2" fill="#f1f5f9" stroke="#94a3b8" transform="rotate(6)"/>'
+   f'<rect x="-30" y="-32" width="56" height="64" rx="2" fill="#fff" stroke="{c}" stroke-width="2"/><rect x="-30" y="-32" width="56" height="13" rx="2" fill="{c}"/><text x="-2" y="-23" font-size="6.5" font-weight="900" text-anchor="middle" fill="#fff">{t}</text>'
+   f'<text x="-2" y="-8" font-size="6.5" font-weight="800" text-anchor="middle" fill="{c}">{sub}</text>'+''.join(f'<rect x="-22" y="{0+i*8}" width="{40-(i%2)*12}" height="3" rx="1.5" fill="{c}" opacity=".3"/>' for i in range(3))+p+'</g>')
