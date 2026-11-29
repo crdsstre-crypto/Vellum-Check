@@ -1,0 +1,4 @@
+/* ปกแบบ "w29rattleedge" = ภาพในกรอบสีชมพูอ่อน มุมซ้ายล่างมีของเล่นเขย่าเด็กหัวกลมชมพูด้ามสั้นวางเฉียงใต้ขอบกรอบ (คู่มือ ss-maternity-benefit-claim) */
+.gd-cover[data-layout="w29rattleedge"] .gd-cover-art { overflow: visible; border: 4px solid #f0d6e0; border-radius: 10px; box-shadow: 0 5px 12px rgba(190,80,120,.2); }
+.gd-cover[data-layout="w29rattleedge"] .gd-cover-art .gd-scene { border-radius: 6px; }
+.gd-cover[data-layout="w29rattleedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -14px; width: 24px; height: 14px; z-index: 3; pointer-events: none; transform: rotate(-24deg); background: radial-gradient(circle at 7px 7px, #fff 1.6px, #e87a9a 2px 6px, transparent 6.4px), linear-gradient(#f2c94c, #f2c94c) 12px 5.5px / 12px 3px no-repeat; filter: drop-shadow(0 1px 1px rgba(190,80,120,.5)); }
