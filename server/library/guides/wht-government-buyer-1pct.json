@@ -5,7 +5,7 @@
   "mood": "point+firm+mag+shake",
   "coverLayout": "whtgovpastel",
   "coverLines": [
-    "ขายให้หน่วยราชการ",
+    "ขายให้ราชการ",
     "โดนหัก 1%"
   ],
   "order": 676,
@@ -21,7 +21,7 @@
   ],
   "sections": [
     {
-      "title": "ขายให้หน่วยราชการ",
+      "title": "ขายให้ราชการ",
       "panel": {
         "scene": "wgschool",
         "mood": "cross+hmm+pen+breathe",
