@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+o+=P('n30search','[ภาพประกอบนิทาน คืนหน้าประตูห้องเช่า ช่องตาแมว คนยืนนอกประตูไม่มีหมาย ป้ายขอดูหมาย โทนกรมท่ากับเหลืองไฟทางเดิน แสงไฟหลอด] ประตู ตาแมว ป้ายขอดูหมาย โทรศัพท์ ลูกแรคคูน ชายจดจ่อ (น้องม้วนขวา)',
+ [bg('a47','#1e293b','#fef9c3','#57534e'), '<g transform="translate(262 60)"><rect width="46" height="76" fill="#78350f"/><circle cx="23" cy="20" r="4" fill="#fde68a"/><circle cx="38" cy="42" r="3" fill="#fde68a"/></g>', SIGN(214,70,42,'ขอดูหมาย','#ca8a04','#1e293b',7), RACCOON(320,148,.24),
+  LETTER(122,108,'คนอ้างเป็นเจ้าหน้าที่ขอค้น',['ค้นบ้านต้องมีหมาย/เหตุตามกฎหมาย','ม.33'],'#ca8a04',136,-2,1,12),
+  FLOOR('#000',.14), DUST(7,912,'#fef08a',.35), vignette('a47')]+person('M',60,'#eab308','#d8a882','focus',glasses=True))
+o+=P('n30landlord','[ภาพประกอบนิทาน บ่ายในห้องเช่า ประตูถูกไขเปิด พวงกุญแจเจ้าของห้อง กล้องหน้าห้อง สัญญาเช่า โทนชมพูพีชกับเขียวเซจ แสงบ่าย] ประตูเปิด พวงกุญแจ กล้อง สัญญาเช่า ลูกกระรอก หญิงมีหวัง (น้องม้วนซ้าย)',
+ [bg('a48','#ffe4e6','#dcfce7','#a8a29e'), '<g transform="translate(222 64)"><rect width="36" height="70" fill="#fda4af"/><path d="M36 0l14 6v64l-14 -6z" fill="#fb7185"/></g><g transform="translate(272 70)">'+''.join(f'<circle cx="{i*8}" cy="0" r="4" fill="none" stroke="#a16207" stroke-width="2"/>' for i in range(3))+'</g><g transform="translate(300 64)"><rect width="22" height="12" rx="3" fill="#475569"/><circle cx="24" cy="6" r="4" fill="#1e293b"/></g>', doc(272,96,'สัญญาเช่า','#be123c',4,36,36), SQUIRREL(170,146,.24),
+  LETTER(56,64,'เจ้าของห้องไขเข้ามาเอง',['ผู้เช่าคือผู้ครอบครอง (ม.33)','ยกรัฐธรรมนูญในศาลได้ (ม.25)','ระบุในสัญญาว่าต้องแจ้งก่อน'],'#be123c',140,-2,1,12),
+  FLOOR('#881337',.05), DUST(7,913,'#fff',.4), vignette('a48')]+person('W',318,'#f43f5e','#e8b88f','hopeful'))
+o+=P('n30expro','[ภาพประกอบนิทาน เย็นบ้านไม้ต่างจังหวัด เส้นแนวถนนใหม่พาดผ่าน หมุดสำรวจ ซองค่าทดแทน โทนเขียวนาข้าวกับส้ม แสงเย็น] บ้านไม้ เส้นแนวถนน หมุดสำรวจ ซองค่าทดแทน ลูกโคอาล่า หญิงสงบ (น้องม้วนกลาง)',
+ [bg('a49','#dcfce7','#ffedd5','#a8a29e'), '<g transform="translate(270 66)"><path d="M0 22l24 -18l24 18z" fill="#a16207"/><rect x="4" y="22" width="40" height="30" fill="#fde68a" stroke="#a16207"/></g><path d="M214 130l130 -50" stroke="#64748b" stroke-width="10" opacity=".5"/><path d="M214 130l130 -50" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>', '<g transform="translate(232 82)"><rect width="34" height="20" rx="2" fill="#fde68a" stroke="#a16207" stroke-width="2"/><text x="17" y="14" text-anchor="middle" font-size="9" fill="#a16207" font-family="sans-serif" font-weight="900">฿</text></g>', KOALA(330,96,.22),
+  STEPCARD(10,84,'1','เวนคืน','ต้องมีกฎหมายรองรับ','#15803d',ICON('pen','#15803d')), ARROW(70,102,'#15803d'),
+  STEPCARD(80,84,'2','ค่าทดแทน','เป็นธรรม ในเวลาอันควร','#c2410c',ICON('coin','#c2410c')),
+  NOTEBAR(10,128,'เก็บโฉนด รูปถ่าย ใบประเมินไว้ (ม.37)','#15803d',132,-2),
+  FLOOR('#14532d',.05), DUST(7,914,'#fff',.45), vignette('a49')]+person('W',292,'#22c55e','#e8b88f','calm'))
+open('/home/claude/work/s968.js','w').write(o)
