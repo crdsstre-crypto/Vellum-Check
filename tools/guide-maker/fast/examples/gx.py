@@ -1083,3 +1083,22 @@ def GROUPCHART(x,y,a='ผลิต',b='หน้าร้าน',c='#7c3aed'):
    f'<rect x="12" y="-16" width="36" height="30" rx="4" fill="#ede9fe" stroke="{c}" stroke-width="2"/><text x="30" y="3" font-size="7" font-weight="900" text-anchor="middle" fill="{c}">{b}</text>'
    f'<path d="M-10 -2h20l-5 -4M10 -2l-5 4" stroke="{c}" stroke-width="2.4" fill="none"/><text y="-8" font-size="6.5" font-weight="900" text-anchor="middle" fill="#dc2626">฿½</text>'
    f'<path d="M-30 14v10h60v-10" stroke="{c}" stroke-width="1.6" fill="none" stroke-dasharray="3 2"/><text y="32" font-size="6.5" font-weight="800" text-anchor="middle" fill="{c}">เครือเดียวกัน</text></g>')
+
+def FAWN(x,y,s=1):
+  # ลูกกวางจุดขาว หูยาว ตาโตวาว แก้มชมพู จมูกดำ
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="0" cy="26" rx="16" ry="3" fill="#000" opacity=".12"/><path d="M-8 14v12M-2 14v12M6 14v12M11 12v14" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>'
+   '<ellipse cx="2" cy="8" rx="15" ry="10" fill="#d97706" stroke="#92400e"/><circle cx="-2" cy="4" r="1.6" fill="#fff"/><circle cx="5" cy="8" r="1.4" fill="#fff"/><circle cx="9" cy="3" r="1.4" fill="#fff"/>'
+   '<path d="M-14 -16q-10 -6 -12 2q6 2 10 0z" fill="#d97706" stroke="#92400e"/><path d="M-2 -16q10 -6 12 2q-6 2 -10 0z" fill="#d97706" stroke="#92400e"/><path d="M-12 -14q-6 -2 -8 1" stroke="#fbcfe8" stroke-width="2"/>'
+   '<ellipse cx="-8" cy="-8" rx="10" ry="11" fill="#f59e0b" stroke="#92400e"/><ellipse cx="-8" cy="-3" rx="6" ry="5" fill="#fef3c7"/><circle cx="-12" cy="-10" r="3" fill="#1c1917"/><circle cx="-4" cy="-10" r="3" fill="#1c1917"/>'
+   '<circle cx="-11" cy="-11" r="1" fill="#fff"/><circle cx="-3" cy="-11" r="1" fill="#fff"/><ellipse cx="-8" cy="-4" rx="2" ry="1.4" fill="#1c1917"/><path d="M-10 -1q2 2 4 0" stroke="#78350f" fill="none"/><ellipse cx="-15" cy="-5" rx="2" ry="1.2" fill="#f9a8d4" opacity=".8"/><ellipse cx="-1" cy="-5" rx="2" ry="1.2" fill="#f9a8d4" opacity=".8"/></g>')
+
+def FXBOARD(x,y,c='#0f766e'):
+  # ป้ายเรตแลกเงิน 3 สกุล ตัวเลขดิจิทัล
+  rows=[('USD','35.20'),('EUR','38.10'),('JPY','0.23')]
+  return (f'<g transform="translate({x} {y})"><rect x="-38" y="-30" width="76" height="58" rx="4" fill="#0f172a" stroke="{c}" stroke-width="2.4"/><text y="-19" font-size="7" font-weight="900" text-anchor="middle" fill="#5eead4">เรตวันนี้</text>'
+   +''.join(f'<text x="-30" y="{-6+i*12}" font-size="7" font-weight="900" fill="#fde68a">{a}</text><text x="30" y="{-6+i*12}" font-size="7" font-weight="900" text-anchor="end" fill="#4ade80">{b}</text>' for i,(a,b) in enumerate(rows))+'</g>')
+
+def COOPBOOK(x,y,c='#16a34a'):
+  # สมุดสมาชิกสหกรณ์ + ป้ายยกเว้น
+  return (f'<g transform="translate({x} {y})"><ellipse cy="30" rx="34" ry="3" fill="#000" opacity=".1"/><rect x="-28" y="-28" width="56" height="54" rx="4" fill="{c}"/><rect x="-22" y="-22" width="44" height="14" rx="2" fill="#fff"/><text y="-12" font-size="7" font-weight="900" text-anchor="middle" fill="{c}">สมาชิกสหกรณ์</text>'
+   '<circle cy="8" r="9" fill="#fff"/><path d="M-7 12q7 -12 14 0" fill="#bbf7d0"/><circle cy="4" r="3.5" fill="#86efac"/><g transform="translate(22 20) rotate(-12)"><rect x="-16" y="-6" width="32" height="12" rx="3" fill="#fde047" stroke="#a16207"/><text y="3" font-size="6.5" font-weight="900" text-anchor="middle" fill="#713f12">ยกเว้น</text></g></g>')
