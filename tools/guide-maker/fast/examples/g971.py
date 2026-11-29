@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+o+=P('w31forced','[ภาพประกอบนิทาน เช้าที่ลานหมู่บ้าน ป้ายประกาศสั่งให้ส่งคนไปทำงานฟรีถูกขีด ธงห้าม เครื่องมือเกษตร โทนเหลืองมัสตาร์ดกับเขียว แสงเช้า] ป้ายประกาศ ธงห้าม จอบ เสียม ลูกวัว ชายหนักแน่น (น้องม้วนขวา)',
+ [bg('b41','#fef3c7','#dcfce7','#a8a29e'), '<g transform="translate(222 66)"><rect width="60" height="44" rx="3" fill="#fff" stroke="#a16207" stroke-width="2"/><text x="30" y="16" text-anchor="middle" font-size="7" fill="#a16207" font-family="sans-serif" font-weight="900">ทุกบ้านส่งคน</text><text x="30" y="28" text-anchor="middle" font-size="7" fill="#a16207" font-family="sans-serif" font-weight="900">ไม่มีค่าจ้าง</text><path d="M0 0l60 44M60 0l-60 44" stroke="#dc2626" stroke-width="2.4"/></g><g transform="translate(296 92)"><path d="M0 0v40" stroke="#78350f" stroke-width="3"/><path d="M0 6l20 6l-20 6" fill="#475569"/></g>', CALF(214,150,.22),
+  LETTER(122,132,'ถูกสั่งไปทำงานฟรี',['เกณฑ์แรงงานทำไม่ได้ (ม.30)'],'#a16207',128,-2,1,12),
+  FLOOR('#713f12',.05), DUST(7,921,'#fff',.45), vignette('b41')]+person('M',60,'#eab308','#d8a882','firm',glasses=True))
+o+=P('w31assembly','[ภาพประกอบนิทาน บ่ายหน้าประตูโรงงาน คนงานถือป้ายทวงค่าแรงอย่างสงบ โทรโข่ง ทางเดินโล่ง โทนฟ้าครามกับส้ม แสงบ่าย] ป้ายทวงค่าแรง โทรโข่ง ประตูโรงงาน กรวย ลูกเพนกวิน หญิงยิ้ม (น้องม้วนซ้าย)',
+ [bg('b42','#dbeafe','#ffedd5','#a8a29e'), ''.join(f'<g transform="translate({222+i*28} 76)"><path d="M10 0v40" stroke="#78350f" stroke-width="2"/><rect y="-4" width="22" height="16" rx="2" fill="#fff" stroke="#1d4ed8"/><text x="11" y="7" text-anchor="middle" font-size="5" fill="#1d4ed8" font-family="sans-serif" font-weight="900">ค่าแรง</text></g>' for i in range(3)), PENGUIN(170,144,.26),
+  LETTER(56,64,'ชุมนุมทวงค่าแรง',['สงบ ปราศจากอาวุธ (ม.44)','ไม่ปิดกั้นสิทธิผู้อื่น','ร้องตรวจแรงงานควบคู่'],'#1d4ed8',134,-2,1,12),
+  FLOOR('#1e3a8a',.05), DUST(7,922,'#fff',.4), vignette('b42')]+person('W',318,'#3b82f6','#e8b88f','smile'))
+o+=P('w31whistle','[ภาพประกอบนิทาน เย็นในห้องเก็บเอกสาร แฟ้มเบิกเงินผิดปกติ แว่นขยาย โล่คุ้มครอง กล่องรับเรื่องร้องเรียน โทนม่วงเข้มกับเขียวมิ้นต์ แสงเย็น] แฟ้มเบิกเงิน แว่นขยาย โล่ กล่องร้องเรียน ลูกจิ้งจอก ชายหนักแน่น (น้องม้วนกลาง)',
+ [bg('b43','#ede9fe','#d1fae5','#a8a29e'), doc(222,74,'ใบเบิก','#6d28d9',-4,40,46), '<g transform="translate(286 96)"><rect width="36" height="32" rx="3" fill="#047857"/><rect x="8" y="4" width="20" height="4" fill="#d1fae5"/></g><g transform="translate(296 62)"><path d="M14 0l14 6v11c0 9 -7 15 -14 18c-7 -3 -14 -9 -14 -18v-11z" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/></g>', FOX(330,148,.22),
+  STEPCARD(10,84,'1','ทุจริตเอกชน','รัฐต้องป้องกัน','#6d28d9',ICON('mag','#6d28d9')), ARROW(70,102,'#6d28d9'),
+  STEPCARD(80,84,'2','ชี้เบาะแส','คุ้มครองตามกฎหมาย','#047857',ICON('shield','#047857')),
+  NOTEBAR(10,128,'แจ้งผ่านช่องทางทางการ เก็บหลักฐาน (ม.63)','#6d28d9',138,-2),
+  FLOOR('#4c1d95',.05), DUST(7,923,'#fff',.45), vignette('b43')]+person('M',292,'#8b5cf6','#c99a74','firm'))
+open('/home/claude/work/s971.js','w').write(o)

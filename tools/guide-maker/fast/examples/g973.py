@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+o+=P('n31info','[ภาพประกอบนิทาน เช้าริมลำห้วยหมู่บ้าน ป้ายที่ตั้งโรงงานใหม่ แผนที่โครงการ ท่อประปาหมู่บ้าน โทนเขียวใบไม้กับฟ้าน้ำ แสงเช้า] ลำห้วย ป้ายโครงการ แผนที่ ท่อประปา ลูกนาก ชายภูมิใจ (น้องม้วนขวา)',
+ [bg('b47','#dcfce7','#cffafe','#a8a29e'), '<path d="M214 130q40 -14 70 0t60 -6" stroke="#38bdf8" stroke-width="10" fill="none" opacity=".7"/>', SIGN(276,68,50,'ที่ตั้งโรงงาน','#15803d','#fff',7), doc(222,76,'แผนที่','#0e7490',-4,36,36), OTTER(330,148,.22),
+  LETTER(122,132,'ไม่มีใครมาชี้แจง',['กระทบรุนแรง ต้องรับฟังก่อน (ม.58)'],'#15803d',132,-2,1,12),
+  FLOOR('#14532d',.05), DUST(7,927,'#fff',.45), vignette('b47')]+person('M',60,'#22c55e','#d8a882','proud',glasses=True))
+o+=P('n31petition','[ภาพประกอบนิทาน บ่ายที่ศาลาหมู่บ้าน แผ่นรายชื่อยาวลงลายมือชื่อ ใบไม้ ปากกา ซองยื่นอำเภอ โทนส้มอิฐกับครีม แสงบ่าย] แผ่นรายชื่อ ปากกา ใบไม้ ซองเอกสาร ลูกกระรอก หญิงหัวเราะ (น้องม้วนซ้าย)',
+ [bg('b48','#ffedd5','#fefce8','#a8a29e'), '<g transform="translate(222 64)"><rect width="50" height="70" rx="2" fill="#fff" stroke="#c2410c" stroke-width="2"/>'+''.join(f'<path d="M6 {12+i*8}h20M30 {12+i*8}q4 -4 8 0t6 0" stroke="#fed7aa" stroke-width="2" fill="none"/>' for i in range(7))+'</g><g transform="translate(286 104)"><rect width="36" height="24" rx="2" fill="#fde68a" stroke="#a16207" stroke-width="2"/><path d="M0 0l18 12l18 -12" stroke="#a16207" fill="none" stroke-width="2"/></g>', SQUIRREL(170,146,.24),
+  LETTER(56,64,'เข้าชื่อเสนอให้ทบทวน',['เข้าชื่อเสนอแนะได้ (ม.43)','ได้รับแจ้งผลโดยรวดเร็ว','ชุมชนจัดการทรัพยากรได้'],'#c2410c',136,-2,1,12),
+  FLOOR('#7c2d12',.05), DUST(7,928,'#fff',.4), vignette('b48')]+person('W',318,'#f97316','#e8b88f','laugh'))
+o+=P('n31move','[ภาพประกอบนิทาน เย็นหน้าบ้านใหม่ในหมู่บ้านอื่น รถกระบะขนของ กล่องย้ายบ้าน แผนที่ผังเมืองสีเขียวเหลือง โทนชมพูอ่อนกับฟ้า แสงเย็น] รถกระบะ กล่องย้ายบ้าน แผนที่ผังเมือง บ้านใหม่ ลูกโคอาล่า หญิงดีใจ (น้องม้วนกลาง)',
+ [bg('b49','#fce7f3','#dbeafe','#a8a29e'), '<g transform="translate(222 100)"><rect y="10" width="56" height="18" rx="4" fill="#60a5fa"/><path d="M36 10l6 -10h12l2 10z" fill="#93c5fd"/>'+''.join(f'<rect x="{4+i*12}" y="-4" width="10" height="14" fill="#fdba74" stroke="#c2410c"/>' for i in range(2))+'<circle cx="12" cy="30" r="5" fill="#1e293b"/><circle cx="44" cy="30" r="5" fill="#1e293b"/></g><g transform="translate(286 70)"><rect width="40" height="30" fill="#fff" stroke="#475569"/><rect x="2" y="2" width="18" height="13" fill="#bbf7d0"/><rect x="20" y="2" width="18" height="13" fill="#fef08a"/><rect x="2" y="15" width="36" height="13" fill="#fecaca"/></g>', KOALA(330,96,.2),
+  STEPCARD(10,84,'1','เลือกถิ่นที่อยู่','เป็นเสรีภาพ (ม.38)','#be185d',ICON('shield','#be185d')), ARROW(70,102,'#be185d'),
+  STEPCARD(80,84,'2','ผังเมือง','จำกัดได้โดยกฎหมาย','#0369a1',ICON('mag','#0369a1')),
+  NOTEBAR(10,128,'ตรวจผังเมืองก่อนซื้อที่หรือย้าย','#be185d',128,-2),
+  FLOOR('#831843',.05), DUST(7,929,'#fff',.45), vignette('b49')]+person('W',292,'#ec4899','#e8b88f','joy'))
+open('/home/claude/work/s973.js','w').write(o)
