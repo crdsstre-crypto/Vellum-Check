@@ -965,3 +965,25 @@ def CASHREG(x,y,c='#0f766e'):
   return (f'<g transform="translate({x} {y})"><ellipse cy="22" rx="32" ry="3" fill="#000" opacity=".12"/><rect x="-28" y="-2" width="56" height="24" rx="4" fill="{c}"/><rect x="-22" y="-20" width="30" height="18" rx="2" fill="#1e293b"/><text x="-7" y="-8" font-size="7" font-weight="900" text-anchor="middle" fill="#4ade80">฿107</text>'
    ''.join(f'<rect x="{-22+(i%4)*8}" y="{3+(i//4)*7}" width="6" height="5" rx="1" fill="#ccfbf1"/>' for i in range(8))+
    '<g transform="translate(18 -14) rotate(8)"><rect x="-8" y="-16" width="16" height="30" fill="#fff" stroke="#94a3b8"/>'+''.join(f'<rect x="-5" y="{-12+i*5}" width="{10-(i%2)*4}" height="2" fill="#94a3b8"/>' for i in range(5))+'</g></g>')
+
+def MOUSE(x,y,s=1,c='#e5e7eb'):
+  # หนูเทาอ่อน หูกลมใหญ่ด้านในชมพู ตาวาว จมูกชมพู หนวด หาง
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="0" cy="22" rx="15" ry="3" fill="#000" opacity=".12"/><path d="M12 16q14 2 10 -10" stroke="#f9a8d4" stroke-width="2" fill="none"/>'
+   f'<ellipse cx="0" cy="11" rx="13" ry="12" fill="{c}" stroke="#9ca3af"/>'
+   f'<circle cx="-11" cy="-13" r="8" fill="{c}" stroke="#9ca3af"/><circle cx="11" cy="-13" r="8" fill="{c}" stroke="#9ca3af"/><circle cx="-11" cy="-13" r="4.6" fill="#fbcfe8"/><circle cx="11" cy="-13" r="4.6" fill="#fbcfe8"/>'
+   f'<ellipse cx="0" cy="-3" rx="11" ry="10" fill="{c}" stroke="#9ca3af"/>'
+   '<circle cx="-4.4" cy="-5" r="2.1" fill="#1c1917"/><circle cx="4.4" cy="-5" r="2.1" fill="#1c1917"/><circle cx="-3.8" cy="-5.7" r=".8" fill="#fff"/><circle cx="5" cy="-5.7" r=".8" fill="#fff"/>'
+   '<circle cx="0" cy="1" r="1.8" fill="#f472b6"/><path d="M-3 1h-8M-3 3l-7 2M3 1h8M3 3l7 2" stroke="#9ca3af" stroke-width=".6"/>'
+   '<ellipse cx="-7.5" cy="2" rx="2" ry="1.1" fill="#fb7185" opacity=".55"/><ellipse cx="7.5" cy="2" rx="2" ry="1.1" fill="#fb7185" opacity=".55"/></g>')
+
+def CONTAINER(x,y,c='#2563eb',t='IMPORT'):
+  # ตู้คอนเทนเนอร์ลอน + ปั้นจั่นเล็ก
+  return (f'<g transform="translate({x} {y})"><ellipse cy="22" rx="44" ry="3" fill="#000" opacity=".1"/><rect x="-40" y="-14" width="80" height="34" rx="2" fill="{c}"/>'
+   +''.join(f'<path d="M{-34+i*8} -10v26" stroke="#fff" stroke-width="1.4" opacity=".35"/>' for i in range(9))+
+   f'<rect x="-18" y="-6" width="36" height="12" rx="2" fill="#fff"/><text y="3" font-size="7" font-weight="900" text-anchor="middle" fill="{c}">{t}</text>'
+   '<path d="M30 -14v-26h-30M0 -40v8" stroke="#f59e0b" stroke-width="3" fill="none"/></g>')
+
+def PRICETAG(x,y,t='฿107',sub='รวม VAT',c='#e11d48'):
+  # ป้ายราคาแขวน มีเชือก ตัวเลขใหญ่
+  return (f'<g transform="translate({x} {y}) rotate(-8)"><path d="M-30 -14h46l14 14-14 14h-46z" fill="#fff" stroke="{c}" stroke-width="2"/><circle cx="22" cy="0" r="3" fill="none" stroke="{c}"/><path d="M25 0q14 -10 18 -24" stroke="#a16207" stroke-width="1.4" fill="none"/>'
+   f'<text x="-8" y="2" font-size="11" font-weight="900" text-anchor="middle" fill="{c}">{t}</text><text x="-8" y="11" font-size="6.5" font-weight="800" text-anchor="middle" fill="#64748b">{sub}</text></g>')
