@@ -1,0 +1,18 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+o+=P('crwho','[ภาพประกอบนิทาน ร้านขนมไทยในห้องแถว ตู้ขนมชั้นและลูกชุบ ป้ายร้านใหม่ มือถือแสดงร้านออนไลน์ แบบฟอร์มจดทะเบียนพาณิชย์ โทนเขียวใบเตยกับชมพู แสงเช้า] ตู้ขนม มือถือ แบบฟอร์ม ลูกแมว หญิงสงสัย (น้องม้วนขวา)',
+ [bg('cr1','#dcfce7','#fce7f3','#a8a29e'), '<g transform="translate(232 60)"><rect width="70" height="40" rx="3" fill="#fef3c7" opacity=".7" stroke="#16a34a"/>'+''.join(f'<circle cx="{10+i*12}" cy="{14+(i%2)*12}" r="5" fill="{c}"/>' for i,c in enumerate(['#f472b6','#facc15','#4ade80','#fb923c','#a78bfa','#f87171']))+'</g>', '<g transform="translate(240 108)"><rect width="22" height="34" rx="4" fill="#1e293b"/><rect x="3" y="5" width="16" height="22" fill="#fce7f3"/><rect x="5" y="8" width="12" height="6" fill="#16a34a"/></g>', '<g transform="translate(280 104) rotate(4)"><rect width="38" height="36" fill="#fff" stroke="#16a34a" stroke-width="2"/><text x="19" y="12" text-anchor="middle" font-size="6" fill="#16a34a" font-family="sans-serif" font-weight="900">ทะเบียนพาณิชย์</text><path d="M6 20h26M6 27h20" stroke="#cbd5e1"/></g>', KITTEN(348,142,.34),
+  LETTER(122,64,'ต้องจดทะเบียนไหม',['ซื้อขาย รับจ้างทำ = พาณิชยกิจ ม.6','ต้องจดเมื่อมีประกาศ ม.8','จดใน 30 วันที่ท้องที่ ม.10–11'],'#15803d',124,-2,1,12),
+  FLOOR('#14532d',.05), DUST(7,6271,'#fff',.4), vignette('cr1'), FG('r','#14532d',.12)]+person('W',60,'#22c55e','#e8b88f','worried'))
+o+=P('crexempt','[ภาพประกอบนิทาน ตลาดเช้า แผงลอยร่มสีแดง รถเข็นขายของ ป้ายยกเว้นติดเครื่องหมายถูก ลูกศรชี้ไปห้องแถวถาวร โทนส้มตลาดกับฟ้า แสงเช้าตลาด] ร่มแผงลอย รถเข็น ป้ายยกเว้น ชายยิ้ม (น้องม้วนซ้าย)',
+ [bg('cr2','#ffedd5','#dbeafe','#a8a29e'), '<g transform="translate(236 66)"><path d="M0 18q24 -26 48 0z" fill="#dc2626"/><path d="M24 18v40" stroke="#57534e" stroke-width="3"/><rect x="2" y="44" width="44" height="14" fill="#d6b48a"/></g>', '<g transform="translate(296 90)"><rect width="36" height="22" fill="#78350f"/><circle cx="8" cy="26" r="5" fill="#1e293b"/><circle cx="28" cy="26" r="5" fill="#1e293b"/></g>', SEAL(268,118,'ยกเว้น','#16a34a',-8,44),
+  LETTER(56,64,'ใครไม่ต้องจด',['แผงลอย/ค้าเร่ ยกเว้น ม.7','กุศล มูลนิธิ สมาคม สหกรณ์','ย้ายเป็นร้านถาวร ข้อยกเว้นหมด'],'#ea580c',146,-2,1,12),
+  FLOOR('#7c2d12',.05), DUST(6,6272,'#fff',.4), vignette('cr2')]+person('M',318,'#f97316','#d8a882','happy'))
+o+=P('crfine','[ภาพประกอบนิทาน สำนักงานเขต เคาน์เตอร์ทะเบียนพาณิชย์ ปฏิทินสามสิบวัน ใบปรับสองพันพร้อมนับวันละร้อย โทนน้ำเงินราชการกับเหลือง แสงนีออน] เคาน์เตอร์ ปฏิทิน ใบปรับ หญิงรีบ (น้องม้วนกลาง)',
+ [bg('cr3','#dbeafe','#fef9c3','#57534e'), SIGN(236,60,70,'ทะเบียนพาณิชย์','#1e3a8a','#fff',7,0), CALGRID(240,80,'30 วัน',{1:'#93c5fd',30:'#dc2626'},None,'#1e3a8a',56), '<g transform="translate(304 90) rotate(5)"><rect width="34" height="40" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="17" y="16" text-anchor="middle" font-size="8" fill="#dc2626" font-family="sans-serif" font-weight="900">2,000</text><text x="17" y="30" text-anchor="middle" font-size="6" fill="#dc2626" font-family="sans-serif">+100/วัน</text></g>',
+  STEPCARD(10,84,'1','ไม่จด/กรอกเท็จ','ปรับ ≤ 2,000 ม.19','#dc2626',ICON('coin','#dc2626')), ARROW(70,102,'#dbeafe'),
+  STEPCARD(80,84,'2','ไม่จดต่อเนื่อง','วันละ ≤ 100','#1e3a8a',ICON('clock','#1e3a8a')),
+  NOTEBAR(10,128,'รายการจด: ชื่อร้าน ทุน ที่ตั้ง ม.12','#1e3a8a',150,-2),
+  FLOOR('#000',.12), DUST(7,6273,'#dbeafe',.45), vignette('cr3')]+person('W',292,'#3b82f6','#e8b88f','worried'))
+open('/home/claude/work/s627.js','w').write(o)
