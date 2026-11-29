@@ -1246,3 +1246,11 @@ def HERON(x,y,s=1):
    '<path d="M-10 -2q-6 -10 0 -18q6 -8 0 -16" stroke="#e2e8f0" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-10 -2q-6 -10 0 -18q6 -8 0 -16" stroke="#475569" stroke-width="7.4" fill="none" stroke-linecap="round" opacity=".25"/>'
    '<ellipse cx="0" cy="-38" rx="6" ry="5" fill="#f1f5f9" stroke="#475569"/><path d="M2 -42q8 -4 12 2" stroke="#1e293b" stroke-width="1.6" fill="none"/>'
    '<path d="M-5 -38l-16 2 16 2z" fill="#f59e0b" stroke="#b45309" stroke-width=".8"/><circle cx="-1" cy="-39" r="1.6" fill="#facc15"/><circle cx="-1" cy="-39" r=".8" fill="#1c1917"/><ellipse cx="-2" cy="-35.5" rx="1.4" ry=".8" fill="#fda4af"/></g>')
+
+def OCTOPUS(x,y,s=1):
+  # หมึกยักษ์สีพีช หนวดม้วน 6 เส้น ปุ่มดูด ตาโต
+  t=''.join(f'<path d="M{a} 6q{b} 12 {c} 18q-4 2 -6 -2" stroke="#fb923c" stroke-width="4.5" fill="none" stroke-linecap="round"/>' for a,b,c in [(-12,-8,-14),(-7,-4,-8),(-2,0,-3),(3,2,3),(8,6,9),(12,10,15)])
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="26" rx="20" ry="3" fill="#000" opacity=".12"/>'+t+
+   '<ellipse cy="-6" rx="16" ry="15" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><ellipse cx="-5" cy="-14" rx="5" ry="3" fill="#fff" opacity=".45"/>'
+   '<circle cx="-6" cy="-4" r="4" fill="#fff"/><circle cx="6" cy="-4" r="4" fill="#fff"/><circle cx="-5.5" cy="-3.5" r="2.2" fill="#1c1917"/><circle cx="6.5" cy="-3.5" r="2.2" fill="#1c1917"/>'
+   '<path d="M-3 4q3 2 6 0" stroke="#9a3412" fill="none" stroke-width="1.4"/><ellipse cx="-11" cy="2" rx="2" ry="1.2" fill="#f472b6"/><ellipse cx="11" cy="2" rx="2" ry="1.2" fill="#f472b6"/></g>')
