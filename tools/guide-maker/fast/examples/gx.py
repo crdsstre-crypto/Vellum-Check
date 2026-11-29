@@ -1173,3 +1173,12 @@ def POLARBEAR(x,y,s=1):
    '<circle cx="-10" cy="-18" r="5" fill="#f8fafc" stroke="#94a3b8"/><circle cx="10" cy="-18" r="5" fill="#f8fafc" stroke="#94a3b8"/><circle cx="-10" cy="-18" r="2.4" fill="#e2e8f0"/><circle cx="10" cy="-18" r="2.4" fill="#e2e8f0"/>'
    '<circle cy="-9" r="12" fill="#f8fafc" stroke="#94a3b8"/><ellipse cy="-4" rx="6" ry="4.4" fill="#fff"/><circle cx="-4.6" cy="-11" r="2.4" fill="#1c1917"/><circle cx="4.6" cy="-11" r="2.4" fill="#1c1917"/><circle cx="-4" cy="-11.8" r=".8" fill="#fff"/><circle cx="5.2" cy="-11.8" r=".8" fill="#fff"/>'
    '<ellipse cy="-6" rx="2.6" ry="1.8" fill="#1c1917"/><path d="M-2 -2q2 2 4 0" stroke="#475569" fill="none"/><ellipse cx="-8" cy="-5" rx="2.2" ry="1.3" fill="#fbcfe8"/><ellipse cx="8" cy="-5" rx="2.2" ry="1.3" fill="#fbcfe8"/></g>')
+
+def TIGERCUB(x,y,s=1):
+  # ลูกเสือส้มลายดำ ตาโตวาว แก้มขาวฟู จมูกชมพู หูมีขนขาว
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="22" rx="16" ry="3" fill="#000" opacity=".12"/><ellipse cy="10" rx="13" ry="11" fill="#fb923c" stroke="#c2410c"/>'
+   '<path d="M-6 2l3 6M0 1v7M6 2l-3 6" stroke="#1c1917" stroke-width="1.6"/><path d="M-8 20v3M8 20v3" stroke="#fb923c" stroke-width="6" stroke-linecap="round"/><path d="M12 14q12 -2 10 -12" stroke="#fb923c" stroke-width="4" fill="none"/>'
+   '<circle cx="-10" cy="-18" r="5" fill="#fb923c" stroke="#c2410c"/><circle cx="10" cy="-18" r="5" fill="#fb923c" stroke="#c2410c"/><circle cx="-10" cy="-18" r="2.4" fill="#fff"/><circle cx="10" cy="-18" r="2.4" fill="#fff"/>'
+   '<circle cy="-8" r="12" fill="#fb923c" stroke="#c2410c"/><path d="M-3 -19l1 4M3 -19l-1 4M0 -20v4M-11 -10h4M11 -10h-4M-11 -6h3M11 -6h-3" stroke="#1c1917" stroke-width="1.6"/>'
+   '<ellipse cx="-5" cy="-2" rx="5" ry="4" fill="#fff"/><ellipse cx="5" cy="-2" rx="5" ry="4" fill="#fff"/><circle cx="-4.6" cy="-9" r="2.6" fill="#1c1917"/><circle cx="4.6" cy="-9" r="2.6" fill="#1c1917"/><circle cx="-4" cy="-9.8" r=".9" fill="#fff"/><circle cx="5.2" cy="-9.8" r=".9" fill="#fff"/>'
+   '<path d="M-2 -4h4l-2 2.4z" fill="#f472b6"/><path d="M-2 0q2 2 4 0" stroke="#7c2d12" fill="none"/><ellipse cx="-9" cy="-3" rx="1.8" ry="1.1" fill="#fbcfe8"/><ellipse cx="9" cy="-3" rx="1.8" ry="1.1" fill="#fbcfe8"/></g>')

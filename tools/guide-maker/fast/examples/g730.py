@@ -1,0 +1,13 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+o+=P('fuhouse','[ภาพประกอบนิทาน เช้าหน้าบ้านคุณยาย โทนเทาฟ้า] ประตูรั้วปิด เงาคนแต่งชุดคล้ายตำรวจ',
+ [bg('ww1','#e2e8f0','#e0f2fe','#8a8a9a',wall_tex=False), '<g transform="translate(214 112)">'+''.join(f'<rect x="{-40+i*10}" y="-30" width="4" height="52" fill="#64748b"/>' for i in range(9))+'<path d="M-42 -18h84M-42 10h84" stroke="#64748b" stroke-width="3"/><g transform="translate(4 -4)" opacity=".75"><circle cy="-12" r="7" fill="#334155"/><rect x="-7" y="-14" width="14" height="4" fill="#1e3a8a"/><rect x="-9" y="-4" width="18" height="24" rx="4" fill="#78716c"/></g></g>', '<g transform="translate(128 104)"><circle r="16" fill="#fff" stroke="#dc2626" stroke-width="3.4"/><text y="5" font-size="11" font-weight="900" text-anchor="middle" fill="#dc2626">×1.5</text></g>',
+  FLOOR('#1e293b',.06), DUST(7,730,'#fff',.5), vignette('ww1')]+person('W',318,'#64748b','#e8b896','sleepy'))
+o+=P('fumoto','[ภาพประกอบนิทาน บ่ายถนนหน้าบ้าน โทนส้มเหลือง] มอเตอร์ไซค์หนี ป้ายทะเบียน',
+ [bg('ww2','#ffedd5','#fef9c3','#a8988a'), '<g transform="translate(236 112)"><circle cx="-22" cy="10" r="10" fill="none" stroke="#1e293b" stroke-width="3"/><circle cx="22" cy="10" r="10" fill="none" stroke="#1e293b" stroke-width="3"/><path d="M-22 10l12 -16h18l14 16M8 -6l4 -8h8" stroke="#ea580c" stroke-width="4" fill="none"/><rect x="-36" y="-4" width="16" height="9" rx="1" fill="#fff" stroke="#334155"/><text x="-28" y="3" font-size="5" font-weight="900" text-anchor="middle" fill="#334155">กข 123</text></g>', '<g transform="translate(136 100)">'+''.join(f'<path d="M{-20+i*6} {-6+i*6}h-16" stroke="#fb923c" stroke-width="2" opacity="{0.9-i*.2}"/>' for i in range(3))+'</g>',
+  FLOOR('#7c2d12',.07), vignette('ww2')]+person('M',60,'#ea580c','#d8a882','shock'))
+o+=P('fucall','[ภาพประกอบนิทาน เย็นในบ้าน โทนเขียวม่วง] โทรศัพท์โทร 191 กล้องวงจรปิด ลูกเป็ด',
+ [bg('ww3','#dcfce7','#ede9fe','#8a9a8a'), desk(240,134,100,'#15803d'), '<g transform="translate(206 112)"><rect x="-34" y="-24" width="28" height="46" rx="5" fill="#0f172a"/><rect x="-30" y="-18" width="20" height="32" rx="2" fill="#bbf7d0"/><text x="-20" y="2" font-size="8" font-weight="900" text-anchor="middle" fill="#15803d">191</text><g transform="translate(20 -10)"><rect x="-12" y="-6" width="24" height="12" rx="3" fill="#e2e8f0" stroke="#334155"/><circle cx="8" cy="0" r="3.4" fill="#0f172a"/><path d="M-6 6v10" stroke="#334155" stroke-width="2"/></g></g>', DUCKLING(96,124,.9),
+  FLOOR('#14532d',.06), vignette('ww3')]+person('W',292,'#16a34a','#e8b896','relief'))
+open('/home/claude/work/s730.js','w').write(o)
