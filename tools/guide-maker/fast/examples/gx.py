@@ -1229,3 +1229,11 @@ def AXOLOTL(x,y,s=1):
    + ''.join(f'<path d="M{a} {b}q{c} -4 {d} -10" stroke="#ec4899" stroke-width="3" fill="none" stroke-linecap="round"/>' for a,b,c,d in [(-20,-10,-6,-10),(-18,-14,-2,-6),(-14,-15,2,-2),(-4,-15,4,4),(0,-13,8,8),(2,-9,10,10)]) +
    '<circle cx="-15" cy="-7" r="1.8" fill="#1c1917"/><circle cx="-5" cy="-7" r="1.8" fill="#1c1917"/><path d="M-14 -1q4 3 8 0" stroke="#be185d" fill="none" stroke-width="1.3"/>'
    '<ellipse cx="-17" cy="-3" rx="2" ry="1.2" fill="#f472b6"/><ellipse cx="-3" cy="-3" rx="2" ry="1.2" fill="#f472b6"/></g>')
+
+def PUFFIN(x,y,s=1):
+  # นกพัฟฟิน ตัวดำหน้าขาว จะงอยปากลายส้มแดงเหลือง เท้าส้ม
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="22" rx="16" ry="3" fill="#000" opacity=".12"/><path d="M-6 18l-4 4h8zM6 18l-2 4h8z" fill="#f97316"/>'
+   '<ellipse cy="6" rx="13" ry="15" fill="#1f2937"/><ellipse cx="-3" cy="9" rx="8" ry="11" fill="#f8fafc"/><path d="M10 0q8 6 4 16" stroke="#111827" stroke-width="5" fill="none" stroke-linecap="round"/>'
+   '<circle cx="-2" cy="-14" r="10" fill="#1f2937"/><ellipse cx="-5" cy="-13" rx="6.5" ry="6" fill="#f1f5f9"/>'
+   '<path d="M-10 -16l-12 3 12 5z" fill="#f97316" stroke="#9a3412" stroke-width=".8"/><path d="M-12 -15.5l-4 1 4 2z" fill="#facc15"/><path d="M-10 -16v8" stroke="#475569" stroke-width="1.4"/>'
+   '<circle cx="-5" cy="-15" r="1.8" fill="#111827"/><circle cx="-4.4" cy="-15.6" r=".5" fill="#fff"/><path d="M-7 -12.5l4 1" stroke="#ef4444" stroke-width=".8"/><ellipse cx="-6" cy="-10" rx="1.6" ry=".9" fill="#fda4af"/></g>')

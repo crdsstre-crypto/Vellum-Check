@@ -1,0 +1,13 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+o+=P('psmarket','[ภาพประกอบนิทาน เช้าที่ตลาดนัด โทนส้มเหลือง] ร่มแผงตลาด มือถือถ่ายคลิป ป้ายไวรัล',
+ [bg('zi1','#ffedd5','#fef9c3','#a8988a',wall_tex=False), '<g transform="translate(214 106)"><path d="M-36 -14q18 -18 36 0q18 -18 36 0z" fill="#f97316"/><path d="M-36 -14h72" stroke="#c2410c" stroke-width="2"/><path d="M-30 -14v34M30 -14v34" stroke="#78350f" stroke-width="3"/><rect x="-28" y="6" width="56" height="10" fill="#fde68a"/>'+''.join(f'<circle cx="{-20+i*10}" cy="4" r="3.5" fill="{c}"/>' for i,c in enumerate(['#ef4444','#22c55e','#f59e0b','#a855f7','#ef4444']))+'</g>', '<g transform="translate(128 104)"><rect x="-14" y="-24" width="28" height="46" rx="4" fill="#0f172a"/><rect x="-11" y="-19" width="22" height="34" rx="2" fill="#fecaca"/><circle cy="-2" r="6" fill="#dc2626"/><text y="10" font-size="5" font-weight="900" text-anchor="middle" fill="#7f1d1d">1.2M วิว</text></g>',
+  FLOOR('#7c2d12',.06), DUST(7,760,'#fff',.5), vignette('zi1')]+person('W',318,'#ea580c','#e8b896','relief'))
+o+=P('pscamera','[ภาพประกอบนิทาน บ่ายในห้องตัดต่อ โทนม่วงชมพู] กล้อง ขาตั้ง อีเมลแบรนด์ขอคอนเทนต์',
+ [bg('zi2','#ede9fe','#fce7f3','#8a7aa8'), CHAT(198,62,[('l','ขอคลิปแรงๆ'),('l','ถอดเสื้อกลางตลาด'),('r','ไม่รับครับ')],84,92,'#3b0764'), '<g transform="translate(128 108)"><rect x="-16" y="-20" width="32" height="20" rx="3" fill="#334155"/><circle cy="-10" r="6" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/><path d="M0 0v22M0 4l-12 18M0 4l12 18" stroke="#475569" stroke-width="2.4"/></g>',
+  FLOOR('#3b0764',.07), vignette('zi2')]+person('M',60,'#7c3aed','#d8a882','cry'))
+o+=P('psdelete','[ภาพประกอบนิทาน เย็นที่โต๊ะ โทนฟ้าเขียว] ปุ่มลบคลิป หมายเรียกตำรวจ นกทูแคน',
+ [bg('zi3','#e0f2fe','#dcfce7','#7a8aa8'), desk(240,134,100,'#0369a1'), '<g transform="translate(206 112)"><rect x="-34" y="-24" width="30" height="46" rx="4" fill="#0f172a"/><rect x="-31" y="-19" width="24" height="34" rx="2" fill="#fff"/><rect x="-28" y="4" width="18" height="8" rx="3" fill="#dc2626"/><text x="-19" y="10" font-size="5" font-weight="900" text-anchor="middle" fill="#fff">ลบ</text><rect x="2" y="-16" width="32" height="30" rx="2" fill="#fff" stroke="#0369a1" stroke-width="2"/><text x="18" y="-6" font-size="5.5" font-weight="900" text-anchor="middle" fill="#0369a1">หมายเรียก</text><path d="M6 2h24M6 8h18" stroke="#bae6fd" stroke-width="2"/></g>', TOUCAN(96,120,.75),
+  FLOOR('#0c4a6e',.06), vignette('zi3')]+person('W',292,'#0284c7','#e8b896','shock'))
+open('/home/claude/work/s760.js','w').write(o)
