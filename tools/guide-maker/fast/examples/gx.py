@@ -1045,3 +1045,20 @@ def SUMMONS(x,y,c='#b91c1c',t='หมายเรียก',sub='ล่วงห
    '<path d="M-38 -24l38 26 38 -26" stroke="#a16207" stroke-width="1.6" fill="none"/><circle cx="0" cy="-6" r="7" fill="#fde68a" stroke="#a16207"/><path d="M-3 -8l3 -3 3 3M0 -11v8" stroke="#a16207" stroke-width="1.4" fill="none"/>'
    f'<rect x="-30" y="8" width="60" height="13" rx="2" fill="{c}"/><text y="17.5" font-size="7.5" font-weight="900" text-anchor="middle" fill="#fff">{t}</text>'
    f'<text x="22" y="-14" font-size="6.5" font-weight="800" text-anchor="middle" fill="{c}">{sub}</text></g>')
+
+def MEERKAT(x,y,s=1,c='#d6b48a'):
+  # เมียร์แคทยืนตัวตรง ปื้นดำรอบตา ตาวาว จมูกดำ แก้มชมพู มือพับหน้าอก
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="0" cy="24" rx="12" ry="3" fill="#000" opacity=".12"/>'
+   f'<ellipse cx="0" cy="10" rx="9" ry="15" fill="{c}" stroke="#92400e"/><ellipse cx="0" cy="12" rx="5" ry="10" fill="#fef3c7"/>'
+   '<path d="M-6 4q6 4 12 0" stroke="#92400e" stroke-width="2.4" fill="none"/>'
+   f'<ellipse cx="0" cy="-12" rx="8" ry="9" fill="{c}" stroke="#92400e"/><circle cx="-7" cy="-16" r="2.4" fill="#78350f"/><circle cx="7" cy="-16" r="2.4" fill="#78350f"/>'
+   '<ellipse cx="-3.4" cy="-13" rx="2.6" ry="2.8" fill="#3f2a1d"/><ellipse cx="3.4" cy="-13" rx="2.6" ry="2.8" fill="#3f2a1d"/>'
+   '<circle cx="-3.4" cy="-13" r="1.5" fill="#1c1917"/><circle cx="3.4" cy="-13" r="1.5" fill="#1c1917"/><circle cx="-2.9" cy="-13.6" r=".6" fill="#fff"/><circle cx="3.9" cy="-13.6" r=".6" fill="#fff"/>'
+   '<ellipse cx="0" cy="-7" rx="1.6" ry="1.2" fill="#1c1917"/><ellipse cx="-5.5" cy="-8" rx="1.6" ry="1" fill="#fb7185" opacity=".55"/><ellipse cx="5.5" cy="-8" rx="1.6" ry="1" fill="#fb7185" opacity=".55"/></g>')
+
+def BANKLOCK(x,y,c='#1d4ed8'):
+  # สมุดบัญชีธนาคาร + โซ่และแม่กุญแจ (อายัด)
+  return (f'<g transform="translate({x} {y})"><ellipse cy="28" rx="34" ry="3" fill="#000" opacity=".1"/><rect x="-30" y="-24" width="60" height="44" rx="3" fill="{c}"/><rect x="-24" y="-18" width="48" height="10" rx="2" fill="#fff" opacity=".9"/>'
+   f'<text y="-10.5" font-size="6.5" font-weight="900" text-anchor="middle" fill="{c}">บัญชีร้าน</text>'
+   '<path d="M-34 4q34 -12 68 0" stroke="#64748b" stroke-width="3" stroke-dasharray="5 2" fill="none"/>'
+   '<g transform="translate(0 8)"><rect x="-9" y="-2" width="18" height="15" rx="3" fill="#f59e0b" stroke="#92400e"/><path d="M-5 -2v-5a5 5 0 0 1 10 0v5" fill="none" stroke="#92400e" stroke-width="2.4"/><circle cy="5" r="2" fill="#78350f"/></g></g>')
