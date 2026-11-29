@@ -1,0 +1,21 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+T='font-family="sans-serif" font-weight="900"'
+o+=P('b36cost','[ภาพประกอบนิทาน เช้าไร่ข้าวโพดบนที่เช่า กระสอบปุ๋ยติดป้ายราคาขึ้น สมุดบัญชีต้นทุน เครื่องคิดเลข โทนเขียวข้าวโพดกับส้มอ่อน แสงเช้า] ไร่ข้าวโพด กระสอบปุ๋ย สมุดบัญชี เครื่องคิดเลข ลูกหมู ชายแว่นเศร้า (น้องม้วนขวา)',
+ [bg('g44','#ecfccb','#ffedd5','#94a3b8'), '<g transform="translate(224 56)">'+''.join(f'<g transform="translate({i*14} 0)"><path d="M6 56v-46" stroke="#16a34a" stroke-width="3"/><path d="M6 28q-8 -6 -10 -14M6 38q8 -6 10 -14" stroke="#22c55e" stroke-width="3" fill="none"/><ellipse cx="9" cy="22" rx="3" ry="6" fill="#facc15"/></g>' for i in range(4))+'</g><g transform="translate(290 90)"><path d="M0 6q16 -8 32 0v36h-32z" fill="#f5f5f4" stroke="#78350f" stroke-width="2"/><text x="16" y="24" text-anchor="middle" font-size="6.5" fill="#78350f" '+T+'>ปุ๋ย</text><rect x="-4" y="-10" width="40" height="12" rx="2" fill="#dc2626"/><text x="16" y="-1" text-anchor="middle" font-size="6.5" fill="#fff" '+T+'>+40%</text></g>', PIGLET(214,152,.22),
+  LETTER(122,132,'ปุ๋ยแพง ขายขาดทุน',['รัฐพึงมีกลไกต้นทุนต่ำ (ม.73)','ทำบัญชีต้นทุนต่อไร่'],'#4d7c0f',134,-2,1,12),
+  FLOOR('#365314',.05), DUST(7,999,'#fff',.4), vignette('g44')]+person('M',60,'#84cc16','#d8a882','worried',glasses=True))
+o+=P('b36debt','[ภาพประกอบนิทาน บ่ายหน้าร้านปุ๋ยในตลาด สมุดเชื่อดอกสูง ปฏิทินงวด กลุ่มเกษตรกรรวมซื้อ โทนน้ำตาลอ่อนกับฟ้า แสงบ่าย] ร้านปุ๋ย สมุดเชื่อ ปฏิทิน กลุ่มรวมซื้อ ลูกหนูแฮมสเตอร์ หญิงตกใจ (น้องม้วนซ้าย)',
+ [bg('g45','#f5e6d3','#e0f2fe','#a8a29e'), '<g transform="translate(228 92)"><rect width="56" height="40" fill="#fde68a" stroke="#92400e" stroke-width="2"/><path d="M-4 0h64l-6 -12h-52z" fill="#b45309"/><text x="28" y="-3" text-anchor="middle" font-size="6.5" fill="#fff" '+T+'>ร้านปุ๋ย</text><rect x="10" y="12" width="36" height="22" fill="#fff" stroke="#b91c1c"/><text x="28" y="26" text-anchor="middle" font-size="6.5" fill="#b91c1c" '+T+'>ดอก 3%/ด.</text></g>', CROWD(298,124,3,'#0284c7'), HAMSTER(194,152,.2),
+  LETTER(56,64,'กู้ร้านปุ๋ยดอกสูง',['รวมกลุ่มซื้อปัจจัย','สินเชื่อเกษตรที่ได้รับอนุญาต','เช็กดอกเบี้ยต่อปีในสัญญา'],'#b45309',138,-2,1,12),
+  FLOOR('#78350f',.05), DUST(7,1000,'#fff',.4), vignette('g45')]+person('W',318,'#d97706','#e8b88f','shock'))
+o+=P('b36land','[ภาพประกอบนิทาน เย็นที่ทำการปฏิรูปที่ดิน แผนที่แปลงที่ดิน ร่มกันแดด หลักหมุด แฟ้มคำขอ โทนเหลืองทองกับม่วงอ่อน แสงเย็น] แผนที่แปลง ร่ม หมุด แฟ้ม ลูกโคอาลา หญิงขยิบตา (น้องม้วนกลาง)',
+ [bg('g46','#fef3c7','#ede9fe','#a8a29e'), '<g transform="translate(232 84)">'+''.join(f'<rect x="{(i%3)*22}" y="{(i//3)*20}" width="20" height="18" fill="{c}" stroke="#fff" stroke-width="2"/>' for i,c in enumerate(['#bbf7d0','#fde68a','#bbf7d0','#fde68a','#86efac','#fde68a']))+'</g><g transform="translate(310 90)"><path d="M0 14q14 -18 28 0z" fill="#a78bfa"/><path d="M14 14v26" stroke="#4c1d95" stroke-width="2"/></g>', KOALA(342,150,.2),
+  STEPCARD(10,84,'1','ไม่มีที่ดิน','ถามปฏิรูปที่ดิน (ม.73)','#a16207',ICON('mag','#a16207')), ARROW(70,102,'#a16207'),
+  STEPCARD(80,84,'2','เตรียมเอกสาร','ทะเบียนเกษตรกร','#7c3aed',ICON('pen','#7c3aed')),
+  NOTEBAR(10,128,'รัฐพึงช่วยเกษตรกรผู้ยากไร้ให้มีที่ทำกิน','#a16207',140,-2),
+  FLOOR('#713f12',.05), DUST(7,1001,'#fff',.45), vignette('g46')]+person('W',292,'#eab308','#e8b88f','joy'))
+open('/home/claude/work/s997.js','w').write(o)
