@@ -1272,3 +1272,12 @@ def KANGAROO(x,y,s=1):
    '<path d="M-10 0q-6 4 -4 10M6 -2q4 6 0 10" stroke="#8b5e34" stroke-width="3" fill="none" stroke-linecap="round"/>'
    '<ellipse cx="-2" cy="-16" rx="8" ry="9" fill="#d4a373" stroke="#8b5e34" stroke-width="1.4"/><path d="M-8 -22l-4 -12 6 6zM4 -22l4 -12 -6 6z" fill="#d4a373" stroke="#8b5e34"/>'
    '<circle cx="-5" cy="-17" r="1.7" fill="#1c1917"/><circle cx="1" cy="-17" r="1.7" fill="#1c1917"/><ellipse cx="-2" cy="-12" rx="2" ry="1.3" fill="#3f2a1d"/><ellipse cx="-8" cy="-13" rx="1.6" ry="1" fill="#fda4af"/><ellipse cx="4" cy="-13" rx="1.6" ry="1" fill="#fda4af"/></g>')
+
+def PELICAN(x,y,s=1):
+  # นกกระทุงขาว ปากยาวสีส้มมีถุงใต้คอ ถือกระเป๋าเดินทางใบจิ๋ว
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="24" rx="16" ry="3" fill="#000" opacity=".12"/><path d="M-4 16v8M4 16v8" stroke="#f97316" stroke-width="2.4"/>'
+   '<ellipse cy="6" rx="14" ry="13" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/><path d="M8 0q10 4 8 14q-8 -2 -10 -8z" fill="#e2e8f0" stroke="#94a3b8"/>'
+   '<path d="M-4 -6q-2 -10 2 -16" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/><circle cx="-2" cy="-24" r="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>'
+   '<path d="M-8 -24h-22l2 3h18z" fill="#fb923c" stroke="#c2410c" stroke-width=".8"/><path d="M-10 -21q-10 10 -18 0z" fill="#fdba74" stroke="#c2410c" stroke-width=".8"/>'
+   '<circle cx="-3" cy="-26" r="1.6" fill="#1c1917"/><circle cx="-2.5" cy="-26.6" r=".5" fill="#fff"/><ellipse cx="0" cy="-21" rx="1.6" ry=".9" fill="#fda4af"/>'
+   '<rect x="12" y="10" width="12" height="9" rx="2" fill="#0284c7"/><path d="M15 10v-2h6v2" stroke="#0369a1" fill="none"/></g>')
