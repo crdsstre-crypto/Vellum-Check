@@ -1165,3 +1165,11 @@ def HAMSTER(x,y,s=1):
    '<circle cx="-5" cy="-1" r="2.6" fill="#1c1917"/><circle cx="5" cy="-1" r="2.6" fill="#1c1917"/><circle cx="-4.4" cy="-1.8" r=".9" fill="#fff"/><circle cx="5.6" cy="-1.8" r=".9" fill="#fff"/>'
    '<ellipse cy="3" rx="1.6" ry="1.1" fill="#f472b6"/><path d="M-2 5q2 2 4 0" stroke="#7c2d12" fill="none"/><ellipse cx="-9" cy="4" rx="3.4" ry="2.4" fill="#fbcfe8"/><ellipse cx="9" cy="4" rx="3.4" ry="2.4" fill="#fbcfe8"/>'
    '<ellipse cx="0" cy="12" rx="3" ry="4" fill="#a16207"/><ellipse cx="-3.4" cy="11" rx="2" ry="1.6" fill="#fdba74"/><ellipse cx="3.4" cy="11" rx="2" ry="1.6" fill="#fdba74"/></g>')
+
+def POLARBEAR(x,y,s=1):
+  # หมีขาวน้อย ขนฟู หูกลม จมูกดำมัน ตาวาว แก้มชมพู ผ้าพันคอฟ้า
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="22" rx="17" ry="3" fill="#000" opacity=".12"/><ellipse cy="8" rx="15" ry="13" fill="#f8fafc" stroke="#94a3b8"/>'
+   '<path d="M-9 18v4M9 18v4" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/><path d="M-12 -2q12 6 24 0v5q-12 6 -24 0z" fill="#38bdf8"/>'
+   '<circle cx="-10" cy="-18" r="5" fill="#f8fafc" stroke="#94a3b8"/><circle cx="10" cy="-18" r="5" fill="#f8fafc" stroke="#94a3b8"/><circle cx="-10" cy="-18" r="2.4" fill="#e2e8f0"/><circle cx="10" cy="-18" r="2.4" fill="#e2e8f0"/>'
+   '<circle cy="-9" r="12" fill="#f8fafc" stroke="#94a3b8"/><ellipse cy="-4" rx="6" ry="4.4" fill="#fff"/><circle cx="-4.6" cy="-11" r="2.4" fill="#1c1917"/><circle cx="4.6" cy="-11" r="2.4" fill="#1c1917"/><circle cx="-4" cy="-11.8" r=".8" fill="#fff"/><circle cx="5.2" cy="-11.8" r=".8" fill="#fff"/>'
+   '<ellipse cy="-6" rx="2.6" ry="1.8" fill="#1c1917"/><path d="M-2 -2q2 2 4 0" stroke="#475569" fill="none"/><ellipse cx="-8" cy="-5" rx="2.2" ry="1.3" fill="#fbcfe8"/><ellipse cx="8" cy="-5" rx="2.2" ry="1.3" fill="#fbcfe8"/></g>')
