@@ -1028,3 +1028,20 @@ def TAXCERT(x,y,c='#0f766e',t='หนังสือรับรอง',sub='ห
   return (f'<g transform="translate({x} {y})"><ellipse cy="34" rx="36" ry="3" fill="#000" opacity=".1"/><rect x="-28" y="-30" width="56" height="64" rx="2" fill="#f1f5f9" stroke="#94a3b8" transform="rotate(6)"/>'
    f'<rect x="-30" y="-32" width="56" height="64" rx="2" fill="#fff" stroke="{c}" stroke-width="2"/><rect x="-30" y="-32" width="56" height="13" rx="2" fill="{c}"/><text x="-2" y="-23" font-size="6.5" font-weight="900" text-anchor="middle" fill="#fff">{t}</text>'
    f'<text x="-2" y="-8" font-size="6.5" font-weight="800" text-anchor="middle" fill="{c}">{sub}</text>'+''.join(f'<rect x="-22" y="{0+i*8}" width="{40-(i%2)*12}" height="3" rx="1.5" fill="{c}" opacity=".3"/>' for i in range(3))+p+'</g>')
+
+def PUPPY(x,y,s=1,c='#f5d0a9'):
+  # ลูกหมาหูตก ขนครีม ปื้นน้ำตาลรอบตาข้างหนึ่ง ตาวาว จมูกดำ ลิ้นชมพู
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="0" cy="22" rx="16" ry="3" fill="#000" opacity=".12"/><path d="M12 12q12 -4 10 -14" stroke="{c}" stroke-width="4" fill="none" stroke-linecap="round"/>'
+   f'<ellipse cx="0" cy="11" rx="13" ry="11" fill="{c}" stroke="#a16207"/><circle cx="0" cy="-5" r="12" fill="{c}" stroke="#a16207"/>'
+   '<ellipse cx="-12" cy="-4" rx="4.5" ry="8" fill="#a16207" transform="rotate(18 -12 -4)"/><ellipse cx="12" cy="-4" rx="4.5" ry="8" fill="#a16207" transform="rotate(-18 12 -4)"/>'
+   '<ellipse cx="4.5" cy="-7" rx="4" ry="3.6" fill="#d6a76a"/>'
+   '<circle cx="-4.5" cy="-7" r="2.1" fill="#1c1917"/><circle cx="4.5" cy="-7" r="2.1" fill="#1c1917"/><circle cx="-3.9" cy="-7.7" r=".8" fill="#fff"/><circle cx="5.1" cy="-7.7" r=".8" fill="#fff"/>'
+   '<ellipse cx="0" cy="-1" rx="2.4" ry="1.8" fill="#1c1917"/><path d="M-3 1.6q3 2.4 6 0" stroke="#78350f" stroke-width=".9" fill="none"/><ellipse cx="0" cy="4" rx="1.6" ry="2.2" fill="#fb7185"/>'
+   '<ellipse cx="-8" cy="-1" rx="2" ry="1.1" fill="#fb7185" opacity=".5"/><ellipse cx="8" cy="-1" rx="2" ry="1.1" fill="#fb7185" opacity=".5"/></g>')
+
+def SUMMONS(x,y,c='#b91c1c',t='หมายเรียก',sub='ล่วงหน้า 7 วัน'):
+  # ซองหมายเรียกราชการ ตราครุฑวงกลม ประทับด่วน
+  return (f'<g transform="translate({x} {y}) rotate(-4)"><ellipse cy="30" rx="38" ry="3" fill="#000" opacity=".1"/><rect x="-38" y="-24" width="76" height="50" rx="3" fill="#fefce8" stroke="#a16207" stroke-width="2"/>'
+   '<path d="M-38 -24l38 26 38 -26" stroke="#a16207" stroke-width="1.6" fill="none"/><circle cx="0" cy="-6" r="7" fill="#fde68a" stroke="#a16207"/><path d="M-3 -8l3 -3 3 3M0 -11v8" stroke="#a16207" stroke-width="1.4" fill="none"/>'
+   f'<rect x="-30" y="8" width="60" height="13" rx="2" fill="{c}"/><text y="17.5" font-size="7.5" font-weight="900" text-anchor="middle" fill="#fff">{t}</text>'
+   f'<text x="22" y="-14" font-size="6.5" font-weight="800" text-anchor="middle" fill="{c}">{sub}</text></g>')
