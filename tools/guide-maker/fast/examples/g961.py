@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+o+=P('w29equal','[ภาพประกอบนิทาน เช้าหน้าบอร์ดประกาศรับสมัครงาน ป้ายอายุไม่เกิน 30 เพศหญิงเท่านั้นถูกวงแดง ตาชั่ง โทนครีมกับน้ำเงิน แสงเช้า] บอร์ดประกาศ ป้ายวงแดง ตาชั่ง แฟ้มใบสมัคร ลูกนาก หญิงโล่งใจ (น้องม้วนขวา)',
+ [bg('z41','#fefce8','#dbeafe','#a8a29e'), '<g transform="translate(222 66)"><rect width="64" height="50" rx="3" fill="#fff" stroke="#1d4ed8" stroke-width="2"/><text x="32" y="14" text-anchor="middle" font-size="7" fill="#1d4ed8" font-family="sans-serif" font-weight="900">รับสมัคร</text><text x="32" y="28" text-anchor="middle" font-size="6" fill="#475569" font-family="sans-serif">อายุ ≤ 30</text><text x="32" y="38" text-anchor="middle" font-size="6" fill="#475569" font-family="sans-serif">หญิงเท่านั้น</text><ellipse cx="32" cy="33" rx="26" ry="11" fill="none" stroke="#dc2626" stroke-width="2"/></g>', JSCALE(302,104,0,'#1d4ed8','',''), OTTER(214,148,.26),
+  LETTER(122,132,'ประกาศจำกัดอายุ/เพศ',['ห้ามเลือกปฏิบัติไม่เป็นธรรม (ม.27)'],'#1d4ed8',134,-2,1,12),
+  FLOOR('#1e3a8a',.05), DUST(7,891,'#fff',.45), vignette('z41')]+person('W',60,'#3b82f6','#e8b88f','relief'))
+o+=P('w29union','[ภาพประกอบนิทาน บ่ายลานพักโรงงาน คนงานยืนรวมกลุ่ม ธงสหภาพ หนังสือรัฐธรรมนูญเล่มใหญ่ โทนเขียวมะกอกกับส้ม แสงบ่าย] ธงสหภาพ หนังสือรัฐธรรมนูญ กลุ่มคนงาน ป้ายโรงงาน ลูกบีเวอร์ ชายยิ้ม (น้องม้วนซ้าย)',
+ [bg('z42','#ecfccb','#ffedd5','#a8a29e'), '<g transform="translate(222 70)"><rect width="44" height="56" rx="3" fill="#b91c1c"/><rect x="4" y="4" width="36" height="48" rx="2" fill="#fef3c7"/><text x="22" y="30" text-anchor="middle" font-size="7" fill="#b91c1c" font-family="sans-serif" font-weight="900">รธน.</text></g><g transform="translate(286 62)"><path d="M0 0v66" stroke="#78350f" stroke-width="3"/><path d="M2 2h36l-8 10l8 10h-36z" fill="#16a34a"/></g>', BEAVER(170,146,.26),
+  LETTER(56,64,'ห้ามรวมกลุ่มตั้งสหภาพ',['รวมเป็นสหภาพเป็นเสรีภาพ (ม.42)','จำกัดได้โดยกฎหมายเท่านั้น','รัฐพึงคุ้มครองแรงงาน (ม.74)'],'#4d7c0f',138,-2,1,12),
+  FLOOR('#365314',.05), DUST(7,892,'#fff',.4), vignette('z42')]+person('M',318,'#65a30d','#d8a882','smile',glasses=True))
+o+=P('w29job','[ภาพประกอบนิทาน เย็นในห้องเช่า โต๊ะแพ็กของขายออนไลน์ กล่องพัสดุ มือถือไลฟ์ขายของ นาฬิกาเลิกงาน โทนชมพูอ่อนกับฟ้า แสงเย็น] กล่องพัสดุ มือถือไลฟ์ นาฬิกา ป้ายขาย ลูกกระต่าย หญิงตกใจ (น้องม้วนกลาง)',
+ [bg('z43','#fce7f3','#e0f2fe','#a8a29e'), box(222,104,40,30,'#fdba74','#c2410c'), '<g transform="translate(276 66)"><rect width="30" height="50" rx="5" fill="#1e293b"/><rect x="3" y="6" width="24" height="34" fill="#fbcfe8"/><circle cx="15" cy="16" r="4" fill="#dc2626"/></g>', RABBIT(330,148,.26),
+  STEPCARD(10,84,'1','อาชีพเสริม','เสรีภาพประกอบอาชีพ','#be185d',ICON('coin','#be185d')), ARROW(70,102,'#be185d'),
+  STEPCARD(80,84,'2','รัฐจำกัด','ต้องมีกฎหมาย (ม.40)','#0369a1',ICON('pen','#0369a1')),
+  NOTEBAR(10,128,'ดูสัญญาจ้างเรื่องขัดผลประโยชน์ด้วย','#be185d',132,-2),
+  FLOOR('#831843',.05), DUST(7,893,'#fff',.45), vignette('z43')]+person('W',292,'#ec4899','#e8b88f','shock'))
+open('/home/claude/work/s961.js','w').write(o)
