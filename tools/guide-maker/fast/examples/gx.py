@@ -1182,3 +1182,11 @@ def TIGERCUB(x,y,s=1):
    '<circle cy="-8" r="12" fill="#fb923c" stroke="#c2410c"/><path d="M-3 -19l1 4M3 -19l-1 4M0 -20v4M-11 -10h4M11 -10h-4M-11 -6h3M11 -6h-3" stroke="#1c1917" stroke-width="1.6"/>'
    '<ellipse cx="-5" cy="-2" rx="5" ry="4" fill="#fff"/><ellipse cx="5" cy="-2" rx="5" ry="4" fill="#fff"/><circle cx="-4.6" cy="-9" r="2.6" fill="#1c1917"/><circle cx="4.6" cy="-9" r="2.6" fill="#1c1917"/><circle cx="-4" cy="-9.8" r=".9" fill="#fff"/><circle cx="5.2" cy="-9.8" r=".9" fill="#fff"/>'
    '<path d="M-2 -4h4l-2 2.4z" fill="#f472b6"/><path d="M-2 0q2 2 4 0" stroke="#7c2d12" fill="none"/><ellipse cx="-9" cy="-3" rx="1.8" ry="1.1" fill="#fbcfe8"/><ellipse cx="9" cy="-3" rx="1.8" ry="1.1" fill="#fbcfe8"/></g>')
+
+def BADGER(x,y,s=1):
+  # แบดเจอร์น้อย หน้าแถบขาวดำ ตาวาว แก้มชมพู ตัวเทานุ่ม
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="20" rx="18" ry="3" fill="#000" opacity=".12"/><ellipse cx="4" cy="8" rx="17" ry="11" fill="#9ca3af" stroke="#4b5563"/>'
+   '<path d="M-8 16v4M12 16v4" stroke="#374151" stroke-width="5" stroke-linecap="round"/><circle cx="-14" cy="-12" r="4" fill="#374151"/><circle cx="2" cy="-12" r="4" fill="#374151"/>'
+   '<ellipse cx="-6" cy="-3" rx="12" ry="10" fill="#f3f4f6" stroke="#4b5563"/><path d="M-12 -12q-2 8 2 14M0 -12q2 8 -2 14" stroke="#1f2937" stroke-width="4" fill="none"/>'
+   '<circle cx="-10" cy="-4" r="2.2" fill="#fff"/><circle cx="-2" cy="-4" r="2.2" fill="#fff"/><circle cx="-10" cy="-4" r="1.4" fill="#111827"/><circle cx="-2" cy="-4" r="1.4" fill="#111827"/>'
+   '<ellipse cx="-6" cy="3" rx="2.4" ry="1.6" fill="#111827"/><path d="M-8 6q2 2 4 0" stroke="#4b5563" fill="none"/><ellipse cx="-14" cy="2" rx="2" ry="1.2" fill="#fbcfe8"/><ellipse cx="2" cy="2" rx="2" ry="1.2" fill="#fbcfe8"/></g>')
