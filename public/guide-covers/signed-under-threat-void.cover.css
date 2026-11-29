@@ -1,0 +1,4 @@
+/* ปกแบบ "o6penedge" = ภาพในกรอบสีเขียวมิ้นต์อ่อน ใต้ขอบล่างฝั่งขวามีปากกาหมึกซึมสีน้ำเงินวางเอียง เหมือนปากกาที่ถูกบังคับให้เซ็น (คู่มือ signed-under-threat-void) */
+.gd-cover[data-layout="o6penedge"] .gd-cover-art { overflow: visible; border: 4px solid #cfe6e0; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,110,100,.2); }
+.gd-cover[data-layout="o6penedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o6penedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -10px; width: 30px; height: 6px; z-index: 3; pointer-events: none; transform: rotate(-14deg); background: linear-gradient(#c8a04a, #c8a04a) 20px 0 / 2px 100% no-repeat, linear-gradient(to right, #2e4a7a 0 84%, #c8c8d0 84%); clip-path: polygon(0 0, 84% 0, 100% 50%, 84% 100%, 0 100%); border-radius: 3px 0 0 3px; filter: drop-shadow(0 1px 1px rgba(40,110,100,.45)); }

@@ -1,0 +1,4 @@
+/* ปกแบบ "w6bagedge" = ภาพในกรอบสีทรายอ่อน มุมขวาล่างมีกระเป๋าเดินทางใบเล็กสีส้มมีหูจับห้อยใต้ขอบกรอบ เหมือนลางานไปทำธุระ (คู่มือ business-leave-maternity-pay) */
+.gd-cover[data-layout="w6bagedge"] .gd-cover-art { overflow: visible; border: 4px solid #f2e2c4; border-radius: 6px; box-shadow: 0 5px 12px rgba(150,110,50,.2); }
+.gd-cover[data-layout="w6bagedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="w6bagedge"] .gd-cover-art::after { content: ""; position: absolute; right: 14px; bottom: -14px; width: 20px; height: 18px; z-index: 3; pointer-events: none; background: linear-gradient(#b8843a, #b8843a) 6px 0 / 8px 2px no-repeat, linear-gradient(#b8843a, #b8843a) 6px 0 / 2px 5px no-repeat, linear-gradient(#b8843a, #b8843a) 12px 0 / 2px 5px no-repeat, linear-gradient(#e8843a, #e8843a) 0 5px / 100% 13px no-repeat; border-radius: 0 0 3px 3px; filter: drop-shadow(0 1px 1px rgba(150,110,50,.45)); }

@@ -1,0 +1,4 @@
+/* ปกแบบ "f6tagedge" = ภาพในกรอบสีชมพูอ่อน มุมซ้ายล่างมีป้ายราคาสีขาวหัวตัดมุมพร้อมรูร้อยเชือกห้อยใต้ขอบกรอบ (คู่มือ fake-brand-goods-online) */
+.gd-cover[data-layout="f6tagedge"] .gd-cover-art { overflow: visible; border: 4px solid #f2d4dc; border-radius: 6px; box-shadow: 0 5px 12px rgba(150,60,90,.2); }
+.gd-cover[data-layout="f6tagedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="f6tagedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -16px; width: 14px; height: 20px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 7px 5px, #a83a5a 1.6px, transparent 2px), linear-gradient(#d9363e, #d9363e) 3px 11px / 8px 2px no-repeat, linear-gradient(#d9363e, #d9363e) 3px 15px / 6px 2px no-repeat, #fff; clip-path: polygon(30% 0, 70% 0, 100% 22%, 100% 100%, 0 100%, 0 22%); filter: drop-shadow(0 1px 1px rgba(150,60,90,.5)); }

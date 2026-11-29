@@ -1,0 +1,4 @@
+/* ปกแบบ "b6boxedge" = ภาพในกรอบสีเทาทรายอ่อน มุมซ้ายล่างมีกล่องลังสีน้ำตาลฝาแง้มวางใต้ขอบกรอบ เหมือนทรัพย์ที่ถูกซ่อน (คู่มือ hide-assets-from-creditor) */
+.gd-cover[data-layout="b6boxedge"] .gd-cover-art { overflow: visible; border: 4px solid #e2dcd0; border-radius: 8px; box-shadow: 0 5px 12px rgba(100,80,50,.2); }
+.gd-cover[data-layout="b6boxedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b6boxedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -14px; width: 22px; height: 18px; z-index: 3; pointer-events: none; background: linear-gradient(#a8743a, #a8743a) 0 0 / 100% 5px no-repeat, linear-gradient(#6a4a2a, #6a4a2a) 7px 10px / 8px 2px no-repeat, #c8945a; clip-path: polygon(0 0, 100% 0, 92% 28%, 92% 100%, 8% 100%, 8% 28%); filter: drop-shadow(0 1px 1px rgba(100,80,50,.45)); }
