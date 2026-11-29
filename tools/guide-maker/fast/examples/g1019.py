@@ -1,0 +1,21 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+T='font-family="sans-serif" font-weight="900"'
+o+=P('f40chat','[ภาพประกอบนิทาน เช้าแชทกลุ่มครอบครัว ภาพประกาศด่วนปลอม ลิงก์แดงนับถอยหลัง 48 ชม. หนังสือราชกิจจานุเบกษา แว่นขยาย โทนแดงอ่อนกับครีม แสงเช้า] แชทกลุ่ม ประกาศปลอม นาฬิกา 48 ราชกิจจาฯ ลูกสลอธ ชายแว่นขยิบตา (น้องม้วนขวา)',
+ [bg('k50','#fee2e2','#fef9c3','#94a3b8'), '<g transform="translate(240 52)"><rect width="46" height="80" rx="7" fill="#0f172a"/><rect x="4" y="8" width="38" height="60" fill="#f0fdf4"/><rect x="8" y="14" width="30" height="22" rx="4" fill="#fee2e2"/><text x="23" y="24" text-anchor="middle" font-size="5" fill="#b91c1c" '+T+'>ด่วน! ถูกควบคุม</text><text x="23" y="32" text-anchor="middle" font-size="5" fill="#b91c1c" '+T+'>เวนคืน 48 ชม.</text><rect x="10" y="44" width="26" height="7" rx="3" fill="#dc2626"/></g>', doc(298,94,'ราชกิจจาฯ','#a16207',6,32,34), SLOTH(214,150,.16),
+  LETTER(122,132,'ข่าวด่วนในกลุ่มไลน์',['ควบคุมจริงต้องประกาศราชกิจจาฯ (ม.56)','ไม่มีเวนคืนผ่านลิงก์'],'#b91c1c',134,-2,1,12),
+  FLOOR('#7f1d1d',.05), DUST(7,1065,'#fff',.4), vignette('k50')]+person('M',60,'#ef4444','#d8a882','joy',glasses=True))
+o+=P('f40board','[ภาพประกอบนิทาน บ่ายห้องประชุมบริษัทประกัน คณะกรรมการควบคุม 3 ที่นั่ง ป้ายประธาน ประกาศแต่งตั้งบนผนัง โล่ โทนน้ำเงินอ่อนกับทอง แสงบ่าย] โต๊ะกรรมการ ป้ายประธาน ประกาศแต่งตั้ง ลูกนกกระเรียน หญิงร้องไห้ (น้องม้วนซ้าย)',
+ [bg('k51','#dbeafe','#fef3c7','#a8a29e'), '<g transform="translate(228 108)"><rect width="100" height="10" rx="3" fill="#78350f"/>'+''.join(f'<g transform="translate({14+i*28} -16)"><circle cx="6" cy="0" r="6" fill="{c}"/><rect y="6" width="12" height="10" rx="3" fill="{c}"/></g>' for i,c in enumerate(['#1d4ed8','#a16207','#1d4ed8']))+'</g><g transform="translate(250 72)"><rect width="56" height="20" rx="2" fill="#fff" stroke="#1d4ed8" stroke-width="2"/><text x="28" y="13" text-anchor="middle" font-size="5.5" fill="#1d4ed8" '+T+'>แต่งตั้งกรรมการควบคุม</text></g>', CRANE(192,150,.17),
+  LETTER(56,64,'ใครเข้ามาบริหาร',['รัฐมนตรีตั้งกรรมการ ≥ 3 คน (ม.57)','ประกาศราชกิจจาฯ','มอบหมายพนักงานเดิมได้'],'#1d4ed8',138,-2,1,12),
+  FLOOR('#1e3a8a',.05), DUST(7,1066,'#fff',.4), vignette('k51')]+person('W',318,'#3b82f6','#e8b88f','worried'))
+o+=P('f40steps','[ภาพประกอบนิทาน เย็นบันได 3 ขั้น สั่งแก้ ถอดถอน ควบคุม ป้ายสัญญาณข่าวปลอม แว่นขยาย โทนเขียวมิ้นต์กับม่วงอ่อน แสงเย็น] บันได 3 ขั้น ป้ายข่าวปลอม แว่นขยาย ลูกเม่น หญิงหัวเราะ (น้องม้วนกลาง)',
+ [bg('k52','#d1fae5','#ede9fe','#a8a29e'), '<g transform="translate(232 84)">'+''.join(f'<g transform="translate({i*24} {32-i*16})"><rect width="24" height="{16+i*16}" fill="{c}" stroke="#047857" stroke-width="1.6"/><text x="12" y="11" text-anchor="middle" font-size="5" fill="#064e3b" '+T+f'>{t}</text></g>' for i,(c,t) in enumerate([('#bbf7d0','แก้'),('#86efac','ถอด'),('#4ade80','คุม')]))+'</g>', HEDGEHOG(342,152,.18),
+  STEPCARD(10,84,'1','สั่งแก้ไม่ดีขึ้น','ควบคุม/เพิกถอน (ม.55)','#047857',ICON('shield','#047857')), ARROW(70,102,'#047857'),
+  STEPCARD(80,84,'2','ข่าวแปลก','ตรวจราชกิจจาฯ/คปภ.','#7c3aed',ICON('mag','#7c3aed')),
+  NOTEBAR(10,128,'ปิดประกาศที่สำนักงาน + หนังสือพิมพ์ ≥ 2 ฉบับ (ม.56)','#047857',140,-2),
+  FLOOR('#064e3b',.05), DUST(7,1067,'#fff',.45), vignette('k52')]+person('W',292,'#10b981','#e8b88f','laugh'))
+open('/home/claude/work/s1019.js','w').write(o)

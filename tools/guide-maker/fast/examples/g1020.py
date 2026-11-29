@@ -1,0 +1,21 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+T='font-family="sans-serif" font-weight="900"'
+o+=P('o40max','[ภาพประกอบนิทาน เช้าลานนวดข้าว กองข้าว 3 กองแบ่งสัดส่วน ทุน 1/3 ค่าเช่าครึ่งที่เหลือ ตาชั่ง โทนเหลืองฟางกับฟ้า แสงเช้า] กองข้าว 3 กอง ตาชั่ง ป้ายสัดส่วน ลูกเป็ด ชายแว่นตกใจ (น้องม้วนขวา)',
+ [bg('k53','#fef3c7','#dbeafe','#94a3b8'), '<g transform="translate(224 92)">'+''.join(f'<g transform="translate({i*38} 0)"><path d="M0 36q16 -40 32 0z" fill="{c}" stroke="#a16207" stroke-width="1.6"/><text x="16" y="48" text-anchor="middle" font-size="6" fill="#713f12" '+T+f'>{t}</text></g>' for i,(c,t) in enumerate([('#fde68a','ทุน ≥1/3'),('#facc15','ผู้เช่า'),('#eab308','ค่าเช่า')]))+'</g>', DUCK(214,152,.17),
+  LETTER(122,132,'ค่าเช่าสูงสุดคิดยังไง',['หักทุน ≥ 1/3 → ค่าเช่า ≤ ครึ่ง (ม.41)','คชก.ตำบลกำหนดตามพืชหลัก'],'#a16207',134,-2,1,12),
+  FLOOR('#713f12',.05), DUST(7,1068,'#fff',.4), vignette('k53')]+person('M',60,'#eab308','#d8a882','shock',glasses=True))
+o+=P('o40raise','[ภาพประกอบนิทาน บ่ายนาข้าวเขียวงาม เจ้าของนาชูป้ายเก็บเท่าตัวถูกกากบาท ป้าย +1/5 ปฏิทินปีถัดมา โทนเขียวข้าวกับชมพูอ่อน แสงบ่าย] นาข้าว ป้ายเท่าตัวกากบาท ป้าย +1/5 ปฏิทิน ลูกหมู หญิงหัวเราะ (น้องม้วนซ้าย)',
+ [bg('k54','#dcfce7','#fce7f3','#a8a29e'), '<g transform="translate(226 114)"><rect width="110" height="18" fill="#86efac" opacity=".5"/>'+''.join(f'<path d="M{6+i*12} 16q3 -12 6 -16" stroke="#16a34a" stroke-width="2.4" fill="none"/>' for i in range(9))+'</g><g transform="translate(240 82)"><rect width="34" height="18" rx="2" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="17" y="12" text-anchor="middle" font-size="6" fill="#b91c1c" '+T+'>x2</text><path d="M-2 -2l38 22" stroke="#b91c1c" stroke-width="2.4"/></g><g transform="translate(288 82)"><rect width="34" height="18" rx="2" fill="#fff" stroke="#15803d" stroke-width="2"/><text x="17" y="12" text-anchor="middle" font-size="6.5" fill="#15803d" '+T+'>+1/5</text></g>', PIGLET(192,150,.2),
+  LETTER(56,64,'ปีก่อนงด ปีนี้ขอเท่าตัว',['เพิ่มได้ ≤ 1/5 เฉพาะปีถัดมา (ม.44)','ต้องผ่าน คชก.ตำบล','ต้องได้ผลสมบูรณ์'],'#15803d',138,-2,1,12),
+  FLOOR('#14532d',.05), DUST(7,1069,'#fff',.4), vignette('k54')]+person('W',318,'#22c55e','#e8b88f','laugh'))
+o+=P('o40talk','[ภาพประกอบนิทาน เย็นใต้ต้นไม้หน้าบ้าน ผู้เช่ากับเจ้าของนาคุยกัน ตารางคำนวณค่าเช่า ใบรับค่าเช่า ปากกา โทนส้มอ่อนกับฟ้าอ่อน แสงเย็น] ตารางคำนวณ ใบรับ ปากกา ลูกวัว หญิงยิ้ม (น้องม้วนกลาง)',
+ [bg('k55','#ffedd5','#e0f2fe','#a8a29e'), '<g transform="translate(232 84)"><rect width="56" height="46" rx="2" fill="#fff" stroke="#c2410c" stroke-width="2"/>'+''.join(f'<path d="M0 {10+i*9}h56" stroke="#fed7aa"/>' for i in range(4))+'<path d="M28 0v46" stroke="#fed7aa"/><text x="28" y="8" text-anchor="middle" font-size="5.5" fill="#c2410c" '+T+'>ตารางค่าเช่า</text></g>', doc(298,96,'ใบรับค่าเช่า','#c2410c',6,30,30), CALF(214,152,.16),
+  STEPCARD(10,84,'1','ขอประกาศอัตรา','ของตำบล','#c2410c',ICON('mag','#c2410c')), ARROW(70,102,'#c2410c'),
+  STEPCARD(80,84,'2','จ่าย+ใบรับ','ทุกครั้ง','#0369a1',ICON('pen','#0369a1')),
+  NOTEBAR(10,128,'เพิ่มค่าเช่าปีถัดมาได้เมื่อ คชก. วินิจฉัยเท่านั้น','#c2410c',140,-2),
+  FLOOR('#7c2d12',.05), DUST(7,1070,'#fff',.45), vignette('k55')]+person('W',292,'#f97316','#e8b88f','joy'))
+open('/home/claude/work/s1020.js','w').write(o)
