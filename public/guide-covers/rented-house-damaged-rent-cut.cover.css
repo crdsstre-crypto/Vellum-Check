@@ -1,0 +1,4 @@
+/* ปกแบบ "n24dropedge" = ภาพในกรอบสีฟ้าอ่อน มุมซ้ายล่างมีหยดน้ำสีฟ้าเข้มประกายขาววางใต้ขอบกรอบ เหมือนบ้านเช่าน้ำท่วม (คู่มือ rented-house-damaged-rent-cut) */
+.gd-cover[data-layout="n24dropedge"] .gd-cover-art { overflow: visible; border: 4px solid #d6e4f0; border-radius: 6px; box-shadow: 0 5px 12px rgba(50,100,150,.2); }
+.gd-cover[data-layout="n24dropedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n24dropedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -16px; width: 16px; height: 16px; z-index: 3; pointer-events: none; border-radius: 0 50% 50% 50%; transform: rotate(45deg); background: radial-gradient(circle at 60% 60%, #fff 1.6px, transparent 2px), #5a9ad8; filter: drop-shadow(0 1px 1px rgba(50,100,150,.5)); }

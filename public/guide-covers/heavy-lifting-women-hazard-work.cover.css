@@ -1,0 +1,4 @@
+/* ปกแบบ "w24helmetedge" = ภาพในกรอบสีเหลืองทรายอ่อน มุมซ้ายล่างมีหมวกนิรภัยสีเหลืองปีกหมวกเข้มวางใต้ขอบกรอบ (คู่มือ heavy-lifting-women-hazard-work) */
+.gd-cover[data-layout="w24helmetedge"] .gd-cover-art { overflow: visible; border: 4px solid #f2e2b8; border-radius: 6px; box-shadow: 0 5px 12px rgba(180,130,30,.2); }
+.gd-cover[data-layout="w24helmetedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="w24helmetedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -12px; width: 26px; height: 15px; z-index: 3; pointer-events: none; background: linear-gradient(#e8b830, #e8b830) 0 100% / 100% 3px no-repeat, linear-gradient(#e8a820, #e8a820) 12px 1px / 2px 11px no-repeat, radial-gradient(ellipse 11px 12px at 13px 13px, #f2c94c 96%, transparent); filter: drop-shadow(0 1px 1px rgba(180,130,30,.5)); }

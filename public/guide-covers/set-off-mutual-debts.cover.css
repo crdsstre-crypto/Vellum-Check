@@ -1,0 +1,4 @@
+/* ปกแบบ "b24arrowsedge" = ภาพในกรอบสีเขียวอ่อน มุมขวาล่างมีป้ายวงรีขาวมีลูกศรสองทางสีเขียวสวนกันวางใต้ขอบกรอบ เหมือนหนี้สองฝ่ายหักกัน (คู่มือ set-off-mutual-debts) */
+.gd-cover[data-layout="b24arrowsedge"] .gd-cover-art { overflow: visible; border: 4px solid #d0eadc; border-radius: 8px; box-shadow: 0 5px 12px rgba(40,110,80,.2); }
+.gd-cover[data-layout="b24arrowsedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b24arrowsedge"] .gd-cover-art::after { content: "⇄"; position: absolute; right: 12px; bottom: -13px; width: 28px; height: 18px; z-index: 3; pointer-events: none; border-radius: 9px; background: #fff; color: #2e7a5a; font-size: 14px; font-weight: 900; line-height: 18px; text-align: center; filter: drop-shadow(0 1px 1px rgba(40,110,80,.45)); }
