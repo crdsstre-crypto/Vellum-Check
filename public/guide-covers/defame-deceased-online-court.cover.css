@@ -1,0 +1,4 @@
+/* ปกแบบ "f26ribbonedge" = ภาพในกรอบสีม่วงเทาอ่อน มุมขวาล่างมีริบบิ้นไว้ทุกข์สีดำพับเป็นห่วงวางใต้ขอบกรอบ (คู่มือ defame-deceased-online-court) */
+.gd-cover[data-layout="f26ribbonedge"] .gd-cover-art { overflow: visible; border: 4px solid #dcd8e6; border-radius: 6px; box-shadow: 0 5px 12px rgba(80,70,120,.2); }
+.gd-cover[data-layout="f26ribbonedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="f26ribbonedge"] .gd-cover-art::after { content: ""; position: absolute; right: 16px; bottom: -16px; width: 14px; height: 20px; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 3px 4px at 7px 5px, #dcd8e6 90%, transparent), #2a2a32; clip-path: polygon(50% 0, 90% 18%, 62% 48%, 100% 100%, 72% 100%, 50% 62%, 28% 100%, 0 100%, 38% 48%, 10% 18%); filter: drop-shadow(0 1px 1px rgba(80,70,120,.45)); }
