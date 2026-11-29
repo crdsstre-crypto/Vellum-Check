@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+o+=P('b24claim','[ภาพประกอบนิทาน เช้าในบ้านพ่อ กล่องเอกสารพ่อ สมุดบัญชีที่ถูกซ่อน บิลหนี้ร้านวัสดุ โทนส้มอิฐกับเทาฟ้า แสงเช้า] กล่องเอกสาร สมุดบัญชี บิลหนี้ นาฬิกาทราย ลูกม้า ชายตื่นตัว (น้องม้วนขวา)',
+ [bg('u59','#ffedd5','#e2e8f0','#a8a29e'), box(222,104,48,32,'#fed7aa','#c2410c'), doc(232,70,'สมุดบัญชี','#c2410c',-8,38,36), '<g transform="translate(296 92)"><path d="M0 0h24l-12 18z M0 36h24l-12 -18z" fill="#fde68a" stroke="#a16207" stroke-width="2"/></g>', HEDGEHOG(330,148,.32),
+  LETTER(122,132,'น้องซ่อนสมุดบัญชี',['ทายาทต้องบอกทรัพย์+หนี้ (ม.1735)'],'#c2410c',134,-2,1,12),
+  FLOOR('#7c2d12',.05), DUST(7,819,'#fff',.45), vignette('u59')]+person('M',60,'#f97316','#d8a882','alert'))
+o+=P('b24order','[ภาพประกอบนิทาน บ่ายในร้านกาแฟ โทรศัพท์เจ้าหนี้โทรทวง ใบเสร็จยาว ลูกศรแบ่งหนี้ตามส่วน โทนชมพูพีชกับเขียวมิ้นต์ แสงบ่าย] โทรศัพท์ ใบเสร็จยาว ลูกศร แก้วกาแฟ ฮิปโป หญิงจดจ่อ (น้องม้วนซ้าย)',
+ [bg('u60','#ffe4e6','#d1fae5','#a8a29e'), '<g transform="translate(224 70)"><rect width="30" height="52" rx="5" fill="#1e293b"/><rect x="3" y="6" width="24" height="38" fill="#fda4af"/><text x="15" y="28" text-anchor="middle" font-size="7" fill="#881337" font-family="sans-serif" font-weight="900">ทวง</text></g><g transform="translate(266 76)"><path d="M0 0h30v54l-5 -4l-5 4l-5 -4l-5 4l-5 -4l-5 4z" fill="#fff" stroke="#be123c" stroke-width="2"/></g>', cup(306,124,'#fff','#92400e'), HIPPO(170,148,.26),
+  LETTER(56,64,'ทวงลูกเต็มจำนวน',['ก่อนแบ่ง → เอาจากกองมรดก','หลังแบ่ง → ไม่เกินที่ได้รับ (ม.1738)','จ่ายเกินส่วน → ไล่เบี้ย'],'#be123c',136,-2,1,12),
+  FLOOR('#881337',.05), DUST(7,820,'#fff',.4), vignette('u60')]+person('W',318,'#f43f5e','#e8b88f','focus'))
+o+=P('b24sell','[ภาพประกอบนิทาน เย็นลานประมูล รถกระบะติดป้ายขายก่อน บ้านมีเครื่องหมายคิวที่สอง สมุดบัญชี โทนม่วงพลัมกับเหลืองนวล แสงเย็น] รถกระบะ บ้าน ป้ายลำดับ ค้อนประมูล ลูกแมว ชายสงบ (น้องม้วนกลาง)',
+ [bg('u61','#f3e8ff','#fef9c3','#a8a29e'), '<g transform="translate(220 100)"><rect y="12" width="56" height="18" rx="4" fill="#a78bfa"/><path d="M6 12l6 -10h18l4 10z" fill="#c4b5fd"/><circle cx="12" cy="32" r="5" fill="#1e293b"/><circle cx="44" cy="32" r="5" fill="#1e293b"/><circle cx="28" cy="-10" r="9" fill="#7e22ce"/><text x="28" y="-7" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif" font-weight="900">1</text></g><g transform="translate(290 86)"><path d="M0 18l18 -14l18 14z" fill="#e9d5ff"/><rect x="4" y="18" width="28" height="22" fill="#fff" stroke="#7e22ce"/><circle cx="34" cy="0" r="9" fill="#a855f7"/><text x="34" y="3" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif" font-weight="900">3</text></g>', KITTEN(330,148,.32),
+  STEPCARD(10,84,'1','ทรัพย์ไม่ใช่อสังหาฯ','ขายใช้หนี้ก่อน','#7e22ce',ICON('coin','#7e22ce')), ARROW(70,102,'#7e22ce'),
+  STEPCARD(80,84,'2','อยากเก็บบ้าน','จ่ายราคาที่ตีไว้','#ca8a04',ICON('shield','#ca8a04')),
+  NOTEBAR(10,128,'ลำดับทรัพย์ใช้หนี้ตาม ม.1740','#7e22ce',124,-2),
+  FLOOR('#3b0764',.05), DUST(7,821,'#fff',.45), vignette('u61')]+person('M',292,'#a855f7','#c99a74','calm',glasses=True))
+open('/home/claude/work/s937.js','w').write(o)
