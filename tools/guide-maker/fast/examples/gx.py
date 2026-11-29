@@ -1208,3 +1208,14 @@ def REDPANDA(x,y,s=1):
    '<circle cx="-6" cy="-12" r="11" fill="#ea580c" stroke="#7c2d12"/><path d="M-15 -10q2 -8 6 -6q3 4 -1 8zM3 -10q-2 -8 -6 -6q-3 4 1 8z" fill="#fff"/>'
    '<ellipse cx="-6" cy="-5" rx="5" ry="3.5" fill="#fff"/><circle cx="-10" cy="-12" r="1.8" fill="#1c1917"/><circle cx="-2" cy="-12" r="1.8" fill="#1c1917"/><circle cx="-9.5" cy="-12.6" r=".5" fill="#fff"/><circle cx="-1.5" cy="-12.6" r=".5" fill="#fff"/>'
    '<ellipse cx="-6" cy="-7" rx="1.6" ry="1.1" fill="#1c1917"/><path d="M-8 -4q2 1.5 4 0" stroke="#1c1917" fill="none"/></g>')
+
+def CHAMELEON(x,y,s=1):
+  # กิ้งก่าเปลี่ยนสี เขียวไล่ฟ้า หางม้วน ตาหมุน ยืนบนกิ่ง
+  return (f'<g transform="translate({x} {y}) scale({s})"><path d="M-26 18h52" stroke="#92400e" stroke-width="5" stroke-linecap="round"/><path d="M-20 18l-4 6M14 18l5 6" stroke="#78350f" stroke-width="2"/>'
+   '<path d="M14 6q16 2 14 14q-2 8 -8 4q-4 -4 2 -6" stroke="#22c55e" stroke-width="6" fill="none" stroke-linecap="round"/>'
+   '<path d="M-14 8q0 -16 16 -16q14 0 14 14q0 6 -6 6h-20q-4 0 -4 -4z" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/>'
+   '<path d="M-8 -4q6 4 14 0M-6 4q6 3 12 0" stroke="#38bdf8" stroke-width="2.4" fill="none"/><path d="M0 -8l3 -6 3 6" fill="#86efac" stroke="#15803d"/>'
+   '<path d="M-10 14v4M8 14v4" stroke="#15803d" stroke-width="3"/>'
+   '<path d="M-14 6q-14 -2 -14 -10q4 -8 14 -6z" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/>'
+   '<circle cx="-18" cy="-4" r="4.5" fill="#bbf7d0" stroke="#15803d"/><circle cx="-19" cy="-4.5" r="2" fill="#1c1917"/><circle cx="-18.4" cy="-5.2" r=".6" fill="#fff"/>'
+   '<path d="M-27 0q3 2 6 0" stroke="#15803d" fill="none"/><ellipse cx="-22" cy="1" rx="1.6" ry="1" fill="#fda4af"/></g>')
