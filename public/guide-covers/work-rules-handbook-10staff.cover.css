@@ -1,0 +1,4 @@
+/* ปกแบบ "w17bookedge" = ภาพในกรอบสีเขียวมิ้นต์อ่อน มุมซ้ายล่างมีสมุดคู่มือเล่มเขียวสันเข้มวางใต้ขอบกรอบ เหมือนข้อบังคับการทำงาน (คู่มือ work-rules-handbook-10staff) */
+.gd-cover[data-layout="w17bookedge"] .gd-cover-art { overflow: visible; border: 4px solid #d0e8dc; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,110,80,.2); }
+.gd-cover[data-layout="w17bookedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="w17bookedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -14px; width: 18px; height: 20px; z-index: 3; pointer-events: none; border-radius: 2px; background: linear-gradient(#fff, #fff) 6px 6px / 8px 1.6px no-repeat, linear-gradient(#fff, #fff) 6px 10px / 6px 1.6px no-repeat, linear-gradient(#2e6a4a, #2e6a4a) 0 0 / 3px 100% no-repeat, #3a8a6a; filter: drop-shadow(0 1px 1px rgba(40,110,80,.45)); }

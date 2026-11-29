@@ -1,0 +1,4 @@
+/* ปกแบบ "f17sirenedge" = ภาพในกรอบสีฟ้าอ่อน มุมขวาล่างมีไฟไซเรนสีแดงฐานเทาวางใต้ขอบกรอบ เหมือนการแจ้งตำรวจ (คู่มือ false-police-report-online) */
+.gd-cover[data-layout="f17sirenedge"] .gd-cover-art { overflow: visible; border: 4px solid #d4dcee; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,70,140,.2); }
+.gd-cover[data-layout="f17sirenedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="f17sirenedge"] .gd-cover-art::after { content: ""; position: absolute; right: 14px; bottom: -14px; width: 18px; height: 18px; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 6px 4px at 6px 6px, #fff 90%, transparent) , linear-gradient(#5a5a62, #5a5a62) 0 14px / 100% 4px no-repeat, radial-gradient(circle at 9px 14px, #d9363e 9px, transparent 9.4px) 0 0 / 100% 14px no-repeat; filter: drop-shadow(0 1px 1px rgba(40,70,140,.45)); }
