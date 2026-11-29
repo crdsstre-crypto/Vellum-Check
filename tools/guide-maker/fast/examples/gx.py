@@ -1237,3 +1237,12 @@ def PUFFIN(x,y,s=1):
    '<circle cx="-2" cy="-14" r="10" fill="#1f2937"/><ellipse cx="-5" cy="-13" rx="6.5" ry="6" fill="#f1f5f9"/>'
    '<path d="M-10 -16l-12 3 12 5z" fill="#f97316" stroke="#9a3412" stroke-width=".8"/><path d="M-12 -15.5l-4 1 4 2z" fill="#facc15"/><path d="M-10 -16v8" stroke="#475569" stroke-width="1.4"/>'
    '<circle cx="-5" cy="-15" r="1.8" fill="#111827"/><circle cx="-4.4" cy="-15.6" r=".5" fill="#fff"/><path d="M-7 -12.5l4 1" stroke="#ef4444" stroke-width=".8"/><ellipse cx="-6" cy="-10" rx="1.6" ry=".9" fill="#fda4af"/></g>')
+
+def HERON(x,y,s=1):
+  # นกกระสาเทาฟ้า ขายาว คอโค้ง หงอนดำ ยืนขาเดียว
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="26" rx="14" ry="3" fill="#000" opacity=".12"/>'
+   '<path d="M0 6v20M0 26l-5 0M0 26l5 0" stroke="#d97706" stroke-width="2"/><path d="M4 6l4 10 -6 2" stroke="#d97706" stroke-width="2" fill="none"/>'
+   '<path d="M-12 -2q8 -12 22 -4q8 6 4 14q-12 4 -26 -10z" fill="#cbd5e1" stroke="#475569" stroke-width="1.4"/><path d="M8 -4q10 2 14 10" stroke="#94a3b8" stroke-width="3" fill="none"/>'
+   '<path d="M-10 -2q-6 -10 0 -18q6 -8 0 -16" stroke="#e2e8f0" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-10 -2q-6 -10 0 -18q6 -8 0 -16" stroke="#475569" stroke-width="7.4" fill="none" stroke-linecap="round" opacity=".25"/>'
+   '<ellipse cx="0" cy="-38" rx="6" ry="5" fill="#f1f5f9" stroke="#475569"/><path d="M2 -42q8 -4 12 2" stroke="#1e293b" stroke-width="1.6" fill="none"/>'
+   '<path d="M-5 -38l-16 2 16 2z" fill="#f59e0b" stroke="#b45309" stroke-width=".8"/><circle cx="-1" cy="-39" r="1.6" fill="#facc15"/><circle cx="-1" cy="-39" r=".8" fill="#1c1917"/><ellipse cx="-2" cy="-35.5" rx="1.4" ry=".8" fill="#fda4af"/></g>')

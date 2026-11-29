@@ -1,0 +1,13 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+o+=P('rfcourt','[ภาพประกอบนิทาน เช้าหน้าทาวน์เฮาส์ โทนเขียวครีม] ทาวน์เฮาส์ กุญแจ คำพิพากษาให้คืน',
+ [bg('zm4','#dcfce7','#fef3c7','#8a9a7a',wall_tex=False), DOC(214,104,82,44,'คำพิพากษา',[('คืนบ้านเจ้าของเดิม','#15803d')],'#16a34a'), '<g transform="translate(128 106)"><rect x="-24" y="-14" width="48" height="34" fill="#fde68a" stroke="#92400e" stroke-width="2"/><path d="M-28 -14h56l-6 -10h-44z" fill="#c2410c"/><rect x="-18" y="-6" width="10" height="9" fill="#bae6fd"/><rect x="8" y="-6" width="10" height="9" fill="#bae6fd"/><rect x="-5" y="6" width="10" height="14" fill="#92400e"/><g transform="translate(24 22)"><circle r="4" fill="none" stroke="#a16207" stroke-width="2"/><path d="M4 0h10M10 0v3M13 0v3" stroke="#a16207" stroke-width="2"/></g></g>',
+  FLOOR('#14532d',.06), DUST(7,764,'#fff',.5), vignette('zm4')]+person('W',318,'#16a34a','#e8b896','relief'))
+o+=P('rfrent','[ภาพประกอบนิทาน บ่ายที่โต๊ะ โทนฟ้าชมพู] สมุดค่าเช่ารายเดือน เส้นแบ่งวันรู้คำพิพากษา',
+ [bg('zm5','#e0f2fe','#fce7f3','#7a8aa8'), '<g transform="translate(236 104)"><rect x="-40" y="-26" width="80" height="50" rx="3" fill="#fff" stroke="#0369a1" stroke-width="2"/>'+''.join(f'<rect x="{-36+i*9.5}" y="-20" width="7" height="{24+(i%3)*4}" fill="{"#bae6fd" if i<6 else "#fecaca"}"/>' for i in range(8))+'<path d="M18 -24v46" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/><text x="-10" y="20" font-size="5.5" font-weight="900" text-anchor="middle" fill="#0369a1">สุจริต: ดอกผล</text><text x="28" y="20" font-size="5" font-weight="900" text-anchor="middle" fill="#dc2626">หลังรู้</text></g>', SEAL(128,104,'ผู้สุจริต','#0369a1',-8,50),
+  FLOOR('#0c4a6e',.07), vignette('zm5')]+person('M',60,'#0284c7','#d8a882','cry'))
+o+=P('rfcrack','[ภาพประกอบนิทาน เย็นในบ้าน โทนส้มเหลือง] ผนังร้าว กล้องถ่ายรูป บันทึกส่งมอบ ฮิปโป',
+ [bg('zm6','#ffedd5','#fef9c3','#a8988a'), desk(240,134,100,'#c2410c'), '<g transform="translate(206 110)"><rect x="-34" y="-26" width="30" height="44" fill="#f5f5f4" stroke="#a8a29e" stroke-width="2"/><path d="M-24 -24l6 10 -4 8 6 10 -2 12" stroke="#57534e" stroke-width="2" fill="none"/><rect x="4" y="-16" width="32" height="30" rx="2" fill="#fff" stroke="#c2410c" stroke-width="2"/><text x="20" y="-6" font-size="5.5" font-weight="900" text-anchor="middle" fill="#c2410c">บันทึกส่งมอบ</text><path d="M8 2h24M8 8h18" stroke="#fed7aa" stroke-width="2"/></g>', HIPPO(96,124,.7),
+  FLOOR('#7c2d12',.06), vignette('zm6')]+person('W',292,'#ea580c','#e8b896','sad'))
+open('/home/claude/work/s764.js','w').write(o)
