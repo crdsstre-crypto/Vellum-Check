@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+o+=P('w34lawyer','[ภาพประกอบนิทาน เช้าหน้าโรงงานเย็บผ้าที่ปิด ประตูมีโซ่ ป้ายปิดกิจการ สลิปเงินเดือน จักรเย็บผ้า โทนชมพูอมม่วงกับเทาอ่อน แสงเช้า] โรงงานปิด โซ่ สลิป จักรเย็บผ้า ลูกนกฮูก ชายแว่นเศร้า (น้องม้วนขวา)',
+ [bg('e41','#fae8ff','#f1f5f9','#94a3b8'), '<g transform="translate(232 54)"><rect width="84" height="62" fill="#e2e8f0" stroke="#86198f" stroke-width="2"/><path d="M-4 0l46 -14l46 14z" fill="#a21caf"/><rect x="28" y="26" width="28" height="36" fill="#94a3b8"/><path d="M28 40q14 8 28 0" stroke="#475569" stroke-width="3" fill="none" stroke-dasharray="4 2"/><rect x="10" y="10" width="40" height="10" fill="#fff"/><text x="30" y="18" text-anchor="middle" font-size="6.5" fill="#be123c" font-family="sans-serif" font-weight="900">ปิดกิจการ</text></g>', doc(312,92,'สลิป','#86198f',8,24,28), OWL(214,150,.2),
+  LETTER(122,132,'ค้างค่าจ้าง ไม่มีทนาย',['รัฐพึงหาทนายให้ผู้ยากไร้ (ม.68)','เก็บสลิป+แชท'],'#86198f',134,-2,1,12),
+  FLOOR('#701a75',.05), DUST(7,966,'#fff',.4), vignette('e41')]+person('M',60,'#c026d3','#d8a882','worried',glasses=True))
+o+=P('w34cost','[ภาพประกอบนิทาน บ่ายโต๊ะในบ้าน กระปุกออมสินเหลือเหรียญน้อย ตาชั่งยุติธรรม ป้ายราคาค่าทนาย โทนเขียวมิ้นต์กับครีม แสงบ่าย] กระปุก ตาชั่ง ป้ายราคา ลูกหนู หญิงมุ่งมั่น (น้องม้วนซ้าย)',
+ [bg('e42','#d1fae5','#fef9c3','#a8a29e'), PIGGY(262,128,.45), JSCALE(300,112,6,'#047857'), '<g transform="translate(232 92)"><rect width="34" height="18" rx="3" fill="#fff" stroke="#047857" stroke-width="2"/><text x="17" y="12" text-anchor="middle" font-size="7" fill="#047857" font-family="sans-serif" font-weight="900">฿฿฿?</text></g>', HAMSTER(190,152,.2),
+  LETTER(56,64,'กลัวค่าใช้จ่ายแพง',['ไม่แพงเกินสมควร (ม.68)','ไม่เลือกปฏิบัติ','ถามศาลแรงงานก่อน'],'#047857',138,-2,1,12),
+  FLOOR('#064e3b',.05), DUST(7,967,'#fff',.4), vignette('e42')]+person('W',318,'#10b981','#e8b88f','firm'))
+o+=P('w34shield','[ภาพประกอบนิทาน เย็นหน้าสำนักงานรัฐ เจ้าหน้าที่ถือแฟ้ม โล่ปกป้อง มือใหญ่ดึงเชือก ถูกตัดขาด โทนฟ้าเหล็กกับส้มพีช แสงเย็น] สำนักงาน แฟ้ม โล่ เชือกขาด ลูกแพนด้า หญิงตกใจเล็กน้อย (น้องม้วนกลาง)',
+ [bg('e43','#e0f2fe','#ffedd5','#a8a29e'), '<g transform="translate(236 82)"><path d="M24 0l24 8v18q0 18 -24 28q-24 -10 -24 -28v-18z" fill="#bae6fd" stroke="#0369a1" stroke-width="2.4"/><path d="M14 24l8 8l14 -14" stroke="#0369a1" stroke-width="3" fill="none"/></g><g transform="translate(298 84)"><path d="M0 0q10 14 4 26" stroke="#78350f" stroke-width="2.4" fill="none"/><path d="M8 32q4 10 14 14" stroke="#78350f" stroke-width="2.4" fill="none"/><path d="M0 28l10 4" stroke="#dc2626" stroke-width="2"/></g>', PANDA(340,150,.2),
+  STEPCARD(10,84,'1','ร้องเรื่อง','ขอเลขรับ','#0369a1',ICON('pen','#0369a1')), ARROW(70,102,'#0369a1'),
+  STEPCARD(80,84,'2','เรื่องไม่เดิน','ติดตามเป็นหนังสือ','#ea580c',ICON('shield','#ea580c')),
+  NOTEBAR(10,128,'รัฐพึงคุ้มครองเจ้าหน้าที่จากการแทรกแซง (ม.68)','#0369a1',140,-2),
+  FLOOR('#0c4a6e',.05), DUST(7,968,'#fff',.45), vignette('e43')]+person('W',292,'#0ea5e9','#e8b88f','shock'))
+open('/home/claude/work/s986.js','w').write(o)

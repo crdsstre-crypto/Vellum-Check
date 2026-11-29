@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+o+=P('o34info','[ภาพประกอบนิทาน เช้าโต๊ะกินข้าว สัญญาผ่อน 0% ตัวหนังสือเล็ก แว่นขยายส่องเจอค่าธรรมเนียม ใบแจ้งหนี้ โทนเหลืองนวลกับม่วงอ่อน แสงเช้า] สัญญา แว่นขยาย ใบแจ้งหนี้ ลูกแมว ชายแว่นครุ่นคิด (น้องม้วนขวา)',
+ [bg('e53','#fef9c3','#ede9fe','#94a3b8'), '<g transform="translate(228 58) rotate(-4)"><rect width="56" height="70" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="28" y="12" text-anchor="middle" font-size="8" fill="#7c3aed" font-family="sans-serif" font-weight="900">ผ่อน 0%</text>'+''.join(f'<rect x="6" y="{18+i*5}" width="44" height="1.6" fill="#cbd5e1"/>' for i in range(9))+'</g><g transform="translate(286 104)"><circle r="12" fill="#fff" fill-opacity=".7" stroke="#7c3aed" stroke-width="3"/><text y="3" text-anchor="middle" font-size="5" fill="#dc2626" font-family="sans-serif" font-weight="900">+ค่าธรรมเนียม</text><path d="M8 8l10 10" stroke="#7c3aed" stroke-width="4"/></g>', KITTEN(340,150,.2),
+  LETTER(122,132,'ซ่อนค่าธรรมเนียม',['รัฐต้องคุ้มครองข้อมูลจริง (ม.61)','ความเป็นธรรมในสัญญา'],'#7c3aed',134,-2,1,12),
+  FLOOR('#4c1d95',.05), DUST(7,978,'#fff',.4), vignette('e53')]+person('M',60,'#8b5cf6','#d8a882','hmm',glasses=True))
+o+=P('o34safe','[ภาพประกอบนิทาน บ่ายในห้องน้ำ เครื่องทำน้ำอุ่นมีประกายไฟ เบรกเกอร์ปิด ป้ายอันตราย ใบรับรองแพทย์ โทนแดงอ่อนกับฟ้าน้ำ แสงบ่าย] เครื่องทำน้ำอุ่น ประกายไฟ เบรกเกอร์ ลูกกบ หญิงตกใจ (น้องม้วนซ้าย)',
+ [bg('e54','#fee2e2','#e0f2fe','#a8a29e'), '<g transform="translate(240 86)"><rect width="34" height="46" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="2"/><circle cx="17" cy="16" r="5" fill="#fca5a5"/><path d="M36 14l8 -4l-4 8l8 -2" stroke="#f59e0b" stroke-width="2.4" fill="none"/></g><g transform="translate(300 96)"><rect width="24" height="34" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><rect x="8" y="8" width="8" height="14" fill="#16a34a"/></g>', doc(326,104,'ใบแพทย์','#b91c1c',6,24,26), FROG(194,152,.2),
+  LETTER(56,64,'เครื่องไฟรั่ว ลูกโดนช็อต',['รัฐต้องคุ้มครองความปลอดภัย (ม.61)','ตัดไฟ เก็บเครื่องเป็นหลักฐาน','ใบรับรองแพทย์'],'#b91c1c',138,-2,1,12),
+  FLOOR('#7f1d1d',.05), DUST(7,979,'#fff',.4), vignette('e54')]+person('W',318,'#ef4444','#e8b88f','shock'))
+o+=P('o34push','[ภาพประกอบนิทาน เย็นหน้าหน่วยงานรัฐ แฟ้มหนังสือติดตาม ตรายางรับเรื่อง ปากกา โทนเขียวมะกอกกับครีม แสงเย็น] หน่วยงาน แฟ้มติดตาม ตรายาง ลูกคาปิบารา หญิงเศร้าแต่ไม่ยอม (น้องม้วนกลาง)',
+ [bg('e55','#ecfccb','#fef3c7','#a8a29e'), '<g transform="translate(232 84)"><rect width="56" height="46" fill="#fff7ed" stroke="#4d7c0f" stroke-width="2"/><path d="M-4 0l32 -12l32 12z" fill="#65a30d"/><rect x="20" y="20" width="16" height="26" fill="#a3a3a3"/></g>', doc(296,92,'ติดตาม ม.61+51','#4d7c0f',6,40,36), CAPY(214,152,.17),
+  STEPCARD(10,84,'1','ยื่นหนังสือ','อ้าง ม.61','#4d7c0f',ICON('pen','#4d7c0f')), ARROW(70,102,'#4d7c0f'),
+  STEPCARD(80,84,'2','ยังเงียบ','เร่งรัด/ฟ้อง (ม.51)','#a16207',ICON('shield','#a16207')),
+  NOTEBAR(10,128,'ขอเลขรับเรื่อง + กำหนดเวลาตอบทุกครั้ง','#4d7c0f',140,-2),
+  FLOOR('#365314',.05), DUST(7,980,'#fff',.45), vignette('e55')]+person('W',292,'#84cc16','#e8b88f','worried'))
+open('/home/claude/work/s990.js','w').write(o)
