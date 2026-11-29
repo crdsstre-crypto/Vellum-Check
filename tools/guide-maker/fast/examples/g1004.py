@@ -1,0 +1,21 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+T='font-family="sans-serif" font-weight="900"'
+o+=P('f37revoke','[ภาพประกอบนิทาน เช้าระเบียงบ้านต่างจังหวัด ป้ารับสายมือถือ ข้อความขู่ถอนสัญชาติ บัตรประชาชน สูติบัตร โล่ โทนส้มอิฐอ่อนกับฟ้า แสงเช้า] มือถือ บัตรประชาชน สูติบัตร โล่ ลูกจิ้งจอก ชายแว่นตกใจ (น้องม้วนขวา)',
+ [bg('h50','#ffedd5','#dbeafe','#94a3b8'), '<g transform="translate(246 54)"><rect width="42" height="74" rx="7" fill="#0f172a"/><rect x="4" y="8" width="34" height="54" fill="#fff7ed"/><text x="21" y="22" text-anchor="middle" font-size="5.5" fill="#b91c1c" '+T+'>ถอนสัญชาติ!</text><text x="21" y="32" text-anchor="middle" font-size="5.5" fill="#b91c1c" '+T+'>เนรเทศ!</text><text x="21" y="44" text-anchor="middle" font-size="5.5" fill="#b91c1c" '+T+'>โอน 120,000</text></g>', doc(298,92,'สูติบัตร','#1d4ed8',6,30,32), FOX(214,150,.18),
+  LETTER(122,132,'ขู่ถอนสัญชาติ+เนรเทศ',['คนไทยโดยการเกิด ถอนไม่ได้ (ม.39)','เนรเทศคนไทยไม่ได้'],'#c2410c',134,-2,1,12),
+  FLOOR('#7c2d12',.05), DUST(7,1020,'#fff',.4), vignette('h50')]+person('M',60,'#f97316','#d8a882','shock',glasses=True))
+o+=P('f37entry','[ภาพประกอบนิทาน บ่ายสนามบิน ประตูขาเข้าเปิดกว้าง หนังสือเดินทางไทย แว่นขยายส่องข้อความค่าปลดชื่อ โทนฟ้าน้ำแข็งกับชมพู แสงบ่าย] ประตูขาเข้า พาสปอร์ต แว่นขยาย ลูกนกกระเรียน หญิงร้องไห้ (น้องม้วนซ้าย)',
+ [bg('h51','#e0f2fe','#fce7f3','#a8a29e'), '<g transform="translate(228 88)"><rect width="60" height="46" fill="#f8fafc" stroke="#0369a1" stroke-width="2"/><rect x="4" y="-10" width="52" height="12" fill="#0369a1"/><text x="30" y="-1" text-anchor="middle" font-size="6.5" fill="#fff" '+T+'>ขาเข้า</text><rect x="10" y="10" width="16" height="36" fill="#bae6fd"/><rect x="34" y="10" width="16" height="36" fill="#bae6fd"/></g>', PASSPORT(300,104,'#7f1d1d'), CRANE(192,150,.18),
+  LETTER(56,64,'ลูกถูกขู่ห้ามกลับประเทศ',['ห้ามกันคนไทยเข้าประเทศไม่ได้ (ม.39)','ไม่มีค่าปลดชื่อ','ติดต่อสถานทูตช่องทางทางการ'],'#0369a1',138,-2,1,12),
+  FLOOR('#0c4a6e',.05), DUST(7,1021,'#fff',.4), vignette('h51')]+person('W',318,'#0ea5e9','#e8b88f','worried'))
+o+=P('f37teach','[ภาพประกอบนิทาน เย็นในบ้าน หลานเขียนประโยคเตือนบนกระดานเล็ก ป้ายวางสาย บัตรคำลับครอบครัว โทนเขียวใบเตยกับครีม แสงเย็น] กระดาน ป้ายวางสาย บัตรคำลับ ลูกแพะ หญิงหัวเราะ (น้องม้วนกลาง)',
+ [bg('h52','#dcfce7','#fef9c3','#a8a29e'), '<g transform="translate(228 84)"><rect width="70" height="46" rx="3" fill="#14532d" stroke="#78350f" stroke-width="3"/><text x="35" y="18" text-anchor="middle" font-size="6.5" fill="#fef9c3" '+T+'>ขู่สัญชาติ = โจร</text><text x="35" y="32" text-anchor="middle" font-size="6.5" fill="#bbf7d0" '+T+'>วางสายทันที</text></g><g transform="translate(310 102)"><rect width="28" height="18" rx="2" fill="#fff" stroke="#15803d" stroke-width="2"/><text x="14" y="12" text-anchor="middle" font-size="6" fill="#15803d" '+T+'>คำลับ</text></g>', GOAT(342,152,.17),
+  STEPCARD(10,84,'1','ถูกขู่สัญชาติ','วางสาย ไม่โอน','#15803d',ICON('shield','#15803d')), ARROW(70,102,'#15803d'),
+  STEPCARD(80,84,'2','โอนไปแล้ว','แจ้งธนาคาร+ตำรวจ','#dc2626',ICON('clock','#dc2626')),
+  NOTEBAR(10,128,'คนไทยโดยกำเนิด: ไม่มีใครถอนสัญชาติ/เนรเทศได้','#15803d',140,-2),
+  FLOOR('#14532d',.05), DUST(7,1022,'#fff',.45), vignette('h52')]+person('W',292,'#22c55e','#e8b88f','laugh'))
+open('/home/claude/work/s1004.js','w').write(o)

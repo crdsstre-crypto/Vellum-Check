@@ -1,0 +1,21 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+T='font-family="sans-serif" font-weight="900"'
+o+=P('w37board','[ภาพประกอบนิทาน เช้าห้องประชุมบริษัทเงินทุน โต๊ะยาว ป้ายคำสั่งควบคุม ป้ายชื่อกรรมการ 5 ที่ เหรียญซ้อน โทนน้ำเงินเข้มกับทองอ่อน แสงเช้า] ห้องประชุม ป้ายคำสั่ง ป้ายชื่อ เหรียญ ลูกนกฮูก ชายแว่นตกใจ (น้องม้วนขวา)',
+ [bg('h41','#dbeafe','#fef3c7','#94a3b8'), '<g transform="translate(222 98)"><rect width="110" height="12" rx="3" fill="#78350f"/>'+''.join(f'<g transform="translate({6+i*22} -12)"><rect width="16" height="10" rx="1" fill="#fff" stroke="#1e3a8a"/><path d="M3 5h10" stroke="#1e3a8a"/></g>' for i in range(5))+'</g><g transform="translate(250 54)"><rect width="64" height="30" rx="3" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="32" y="13" text-anchor="middle" font-size="6.5" fill="#b91c1c" '+T+'>คำสั่งควบคุม</text><text x="32" y="24" text-anchor="middle" font-size="6" fill="#1e3a8a" '+T+'>ธปท.</text></g>', OWL(340,150,.2),
+  LETTER(122,132,'กรรมการชุดใหม่คือใคร',['ธปท.ตั้ง ประธาน+2–4 คน (ม.102)','ต้องไม่ขัดผลประโยชน์ (ม.103)'],'#1e3a8a',134,-2,1,12),
+  FLOOR('#1e3a8a',.05), DUST(7,1011,'#fff',.4), vignette('h41')]+person('M',60,'#1d4ed8','#d8a882','shock',glasses=True))
+o+=P('w37cut','[ภาพประกอบนิทาน บ่ายโต๊ะทำงานผู้บริหาร หนังสือลดค่าตอบแทน กราฟเงินเดือนลดลง กล่องโบนัสถูกล็อก โทนชมพูอ่อนกับเทา แสงบ่าย] หนังสือลดเงิน กราฟลด กล่องล็อก ลูกจิ้งจอก หญิงโล่งใจ (น้องม้วนซ้าย)',
+ [bg('h42','#fce7f3','#f1f5f9','#a8a29e'), doc(230,96,'ลดค่าตอบแทน','#be123c',-4,40,34), '<g transform="translate(280 98)"><path d="M0 0l12 8l12 -2l12 18" stroke="#be123c" stroke-width="3" fill="none"/><path d="M30 22l6 2l-1 -6" stroke="#be123c" stroke-width="3" fill="none"/></g><g transform="translate(320 104)"><rect width="22" height="18" rx="2" fill="#fbcfe8" stroke="#9d174d" stroke-width="2"/><path d="M5 0v-6a6 6 0 0 1 12 0v6" stroke="#9d174d" stroke-width="2" fill="none"/></g>', FOX(192,152,.18),
+  LETTER(56,64,'ถูกลดเงิน ระงับโบนัส',['สัญญาไม่เหมาะสม/เกินสมควร (ม.107)','ใช้กับผู้บริหาร','ขอเหตุผลเป็นหนังสือ'],'#be123c',138,-2,1,12),
+  FLOOR('#881337',.05), DUST(7,1012,'#fff',.4), vignette('h42')]+person('W',318,'#f43f5e','#e8b88f','relief'))
+o+=P('w37fire','[ภาพประกอบนิทาน เย็นหน้าตึกสถาบันการเงิน กล่องของผู้บริหารถูกถือออก โล่ตรวจสอบ ตาชั่ง โทนเขียวมิ้นต์กับม่วงอ่อน แสงเย็น] ตึก กล่องของ โล่ ตาชั่ง ลูกวัว หญิงยิ้ม (น้องม้วนกลาง)',
+ [bg('h43','#d1fae5','#ede9fe','#a8a29e'), '<g transform="translate(232 82)"><rect width="50" height="50" fill="#e2e8f0" stroke="#047857" stroke-width="2"/>'+''.join(f'<rect x="{6+(i%3)*14}" y="{6+(i//3)*12}" width="9" height="8" fill="#ecfdf5"/>' for i in range(9))+'</g><g transform="translate(296 108)"><rect width="30" height="22" fill="#d6a76c" stroke="#92400e" stroke-width="2"/><path d="M0 6h30" stroke="#92400e"/></g>', JSCALE(318,96,6,'#7c3aed'), CALF(214,152,.17),
+  STEPCARD(10,84,'1','ก่อความเสียหาย','เลิกจ้างได้ (ม.107)','#047857',ICON('shield','#047857')), ARROW(70,102,'#047857'),
+  STEPCARD(80,84,'2','กรรมการขัดผลประโยชน์','แจ้ง ธปท.','#7c3aed',ICON('pen','#7c3aed')),
+  NOTEBAR(10,128,'กรรมการควบคุมมีอำนาจเหมือนกรรมการสถาบันการเงิน','#047857',140,-2),
+  FLOOR('#064e3b',.05), DUST(7,1013,'#fff',.45), vignette('h43')]+person('W',292,'#10b981','#e8b88f','joy'))
+open('/home/claude/work/s1001.js','w').write(o)

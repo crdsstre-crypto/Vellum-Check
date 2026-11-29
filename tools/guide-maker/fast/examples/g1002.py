@@ -1,0 +1,21 @@
+import sys; sys.path.insert(0,"/home/claude/tools"); sys.path.insert(0,"/home/claude/work")
+from pk import *; from fgk import *; from gx import *
+o=""
+def doc(x,y,t,c,r=-4,w=46,h=56): return f"<g transform=\"translate({x} {y}) rotate({r})\"><rect width=\"{w}\" height=\"{h}\" rx=\"2\" fill=\"#fff\" stroke=\"{c}\" stroke-width=\"2\"/><text x=\"{w/2}\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text>"+"".join(f"<rect x=\"7\" y=\"{22+i*7}\" width=\"{w-14}\" height=\"3\" fill=\"#e2e8f0\"/>" for i in range(4))+"</g>"
+def seal(x,y,c,t): return f"<g transform=\"translate({x} {y})\"><rect x=\"-6\" y=\"-26\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#78350f\"/><rect x=\"-14\" y=\"-8\" width=\"28\" height=\"8\" rx=\"2\" fill=\"{c}\"/><circle cy=\"14\" r=\"11\" fill=\"none\" stroke=\"{c}\" stroke-width=\"2\"/><text y=\"17\" text-anchor=\"middle\" font-size=\"7\" fill=\"{c}\" font-family=\"sans-serif\" font-weight=\"900\">{t}</text></g>"
+T='font-family="sans-serif" font-weight="900"'
+o+=P('b37seize','[ภาพประกอบนิทาน เช้าหน้าสำนักงานนายทะเบียน ตู้นิรภัยใหญ่มีป้ายหลักทรัพย์ประกัน เจ้าหน้าที่บังคับคดีถูกห้าม พันธบัตร โทนเขียวหยกกับครีม แสงเช้า] ตู้นิรภัย พันธบัตร ป้ายห้ามยึด ลูกเม่น ชายแว่นครุ่นคิด (น้องม้วนขวา)',
+ [bg('h44','#ccfbf1','#fef9c3','#94a3b8'), '<g transform="translate(240 56)"><rect width="56" height="66" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2.4"/><circle cx="28" cy="34" r="12" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><path d="M28 24v20M18 34h20" stroke="#334155" stroke-width="2"/><rect x="6" y="6" width="44" height="10" fill="#0f766e"/><text x="28" y="14" text-anchor="middle" font-size="5.5" fill="#fff" '+T+'>หลักทรัพย์ประกัน</text></g><g transform="translate(306 90)"><circle r="12" fill="#fff" stroke="#dc2626" stroke-width="3"/><path d="M-8 -8l16 16" stroke="#dc2626" stroke-width="3"/><text y="22" text-anchor="middle" font-size="6" fill="#dc2626" '+T+'>ห้ามยึด</text></g>', HEDGEHOG(214,152,.18),
+  LETTER(122,132,'บริษัทถูกเจ้าหนี้ฟ้อง',['ที่วางไว้ไม่อยู่ในการบังคับคดี (ม.26)','หลักทรัพย์ตามกฎกระทรวง (ม.20)'],'#0f766e',134,-2,1,12),
+  FLOOR('#134e4a',.05), DUST(7,1014,'#fff',.4), vignette('h44')]+person('M',60,'#14b8a6','#d8a882','hmm',glasses=True))
+o+=P('b37reserve','[ภาพประกอบนิทาน บ่ายห้องบัญชี กระปุกใสแยกช่องเงินสำรอง พันธบัตร กรมธรรม์ผูกริบบิ้น โทนม่วงพาสเทลกับเหลือง แสงบ่าย] กระปุกแยกช่อง พันธบัตร กรมธรรม์ ลูกหมู หญิงหัวเราะ (น้องม้วนซ้าย)',
+ [bg('h45','#ede9fe','#fef9c3','#a8a29e'), '<g transform="translate(232 92)"><rect width="56" height="42" rx="6" fill="#e0e7ff" fill-opacity=".7" stroke="#6d28d9" stroke-width="2"/><path d="M18 4v34M38 4v34" stroke="#6d28d9" stroke-width="1.4"/>'+''.join(f'<circle cx="{9+(i%3)*20}" cy="{30-(i//3)*8}" r="4" fill="#facc15" stroke="#a16207"/>' for i in range(6))+'</g>', doc(300,96,'พันธบัตร','#6d28d9',6,30,30), PIGLET(192,152,.22),
+  LETTER(56,64,'เงินสำรองของกรมธรรม์',['กันเบี้ยเป็นเงินสำรอง (ม.23)','เงินสด/พันธบัตร/ทรัพย์อื่น','อย่ารีบขายกรมธรรม์ถูกๆ'],'#6d28d9',138,-2,1,12),
+  FLOOR('#4c1d95',.05), DUST(7,1015,'#fff',.4), vignette('h45')]+person('W',318,'#8b5cf6','#e8b88f','laugh'))
+o+=P('b37priority','[ภาพประกอบนิทาน เย็นแถวรับชำระหนี้ ผู้ถือกรมธรรม์ยืนหน้าแถวมีป้ายลำดับ 1 เจ้าหนี้อื่นต่อท้าย ปฏิทิน โทนส้มพีชกับฟ้าอ่อน แสงเย็น] แถว ป้ายลำดับ 1 ปฏิทิน ลูกนาก หญิงง่วง (น้องม้วนกลาง)',
+ [bg('h46','#ffedd5','#e0f2fe','#a8a29e'), '<g transform="translate(232 100)">'+''.join(f'<g transform="translate({i*20} 0)"><circle cx="7" cy="0" r="6" fill="{c}"/><rect y="7" width="14" height="22" rx="5" fill="{c}"/></g>' for i,c in enumerate(['#ea580c','#94a3b8','#94a3b8','#94a3b8']))+'<g transform="translate(-2 -22)"><rect width="18" height="12" rx="2" fill="#fff" stroke="#ea580c" stroke-width="2"/><text x="9" y="9" text-anchor="middle" font-size="7" fill="#ea580c" '+T+'>1</text></g></g>', OTTER(342,150,.2),
+  STEPCARD(10,84,'1','บริษัทเลิกกัน','ผู้ถือกรมธรรม์ได้ก่อน','#ea580c',ICON('shield','#ea580c')), ARROW(70,102,'#ea580c'),
+  STEPCARD(80,84,'2','ถูกเพิกถอน','บุริมสิทธิเช่นกัน','#0369a1',ICON('coin','#0369a1')),
+  NOTEBAR(10,128,'ก่อนเจ้าหนี้บุริมสิทธิพิเศษอื่น (ม.26)','#ea580c',140,-2),
+  FLOOR('#7c2d12',.05), DUST(7,1016,'#fff',.45), vignette('h46')]+person('W',292,'#f97316','#e8b88f','calm'))
+open('/home/claude/work/s1002.js','w').write(o)
