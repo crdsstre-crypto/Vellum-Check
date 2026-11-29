@@ -1,0 +1,4 @@
+/* ปกแบบ "w16badgeedge" = ภาพในกรอบสีพีชอ่อน มุมซ้ายล่างมีบัตรพนักงานสีขาวหัวส้มพร้อมสายคล้องห้อยใต้ขอบกรอบ (คู่มือ outsource-equal-benefits) */
+.gd-cover[data-layout="w16badgeedge"] .gd-cover-art { overflow: visible; border: 4px solid #f2dec8; border-radius: 6px; box-shadow: 0 5px 12px rgba(150,90,50,.2); }
+.gd-cover[data-layout="w16badgeedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="w16badgeedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -18px; width: 14px; height: 22px; z-index: 3; pointer-events: none; background: linear-gradient(#e8843a, #e8843a) 6px 0 / 2px 5px no-repeat, linear-gradient(#e8843a, #e8843a) 0 5px / 100% 5px no-repeat, radial-gradient(circle at 7px 13px, #d8a882 2.6px, transparent 3px), linear-gradient(#c8d0d8, #c8d0d8) 3px 18px / 8px 1.5px no-repeat, linear-gradient(#fff, #fff) 0 5px / 100% 17px no-repeat; border-radius: 2px; filter: drop-shadow(0 1px 1px rgba(150,90,50,.45)); }

@@ -1,0 +1,4 @@
+/* ปกแบบ "b16arrowedge" = ภาพในกรอบสีเขียวอ่อน มุมขวาล่างมีลูกศรวงกลมย้อนกลับสีเขียววางใต้ขอบกรอบ เหมือนการเพิกถอนให้ทรัพย์กลับคืน (คู่มือ fraud-transfer-revoke-deadline) */
+.gd-cover[data-layout="b16arrowedge"] .gd-cover-art { overflow: visible; border: 4px solid #d6eacc; border-radius: 8px; box-shadow: 0 5px 12px rgba(50,110,50,.2); }
+.gd-cover[data-layout="b16arrowedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b16arrowedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -14px; width: 18px; height: 18px; z-index: 3; pointer-events: none; border-radius: 50%; border: 3px solid #3a7a3a; border-top-color: transparent; box-sizing: border-box; transform: rotate(-30deg); filter: drop-shadow(0 1px 1px rgba(50,110,50,.45)); }

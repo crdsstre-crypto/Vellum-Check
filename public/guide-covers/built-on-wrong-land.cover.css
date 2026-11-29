@@ -1,0 +1,4 @@
+/* ปกแบบ "n16stakeedge" = ภาพในกรอบสีทรายอ่อน มุมซ้ายล่างมีหมุดเขตสีแดงหัวธงปักใต้ขอบกรอบ เหมือนแนวเขตที่ดิน (คู่มือ built-on-wrong-land) */
+.gd-cover[data-layout="n16stakeedge"] .gd-cover-art { overflow: visible; border: 4px solid #ece2c8; border-radius: 6px; box-shadow: 0 5px 12px rgba(130,100,50,.2); }
+.gd-cover[data-layout="n16stakeedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n16stakeedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -18px; width: 14px; height: 22px; z-index: 3; pointer-events: none; background: linear-gradient(#d9363e, #d9363e) 0 0 / 3px 22px no-repeat, linear-gradient(to bottom right, #d9363e 50%, transparent 50%) 3px 0 / 11px 5px no-repeat, linear-gradient(to top right, #d9363e 50%, transparent 50%) 3px 5px / 11px 5px no-repeat; filter: drop-shadow(0 1px 1px rgba(130,100,50,.45)); }
