@@ -1,0 +1,4 @@
+/* ปกแบบ "b7scaleedge" = ภาพในกรอบสีน้ำเงินหม่น มุมขวาล่างมีตราชั่งเล็กสีทอง (คานพร้อมจานสองข้าง) ใต้ขอบกรอบ (คู่มือ bankruptcy-composition) */
+.gd-cover[data-layout="b7scaleedge"] .gd-cover-art { overflow: visible; border: 4px solid #ccd4e4; border-radius: 8px; box-shadow: 0 5px 12px rgba(40,60,110,.2); }
+.gd-cover[data-layout="b7scaleedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b7scaleedge"] .gd-cover-art::after { content: ""; position: absolute; right: 10px; bottom: -15px; width: 34px; height: 14px; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 7px 4px at 6px 11px, #f2d48a 98%, transparent) , radial-gradient(ellipse 7px 4px at 28px 11px, #f2d48a 98%, transparent), linear-gradient(#c8a04a, #c8a04a) 2px 2px / 30px 2px no-repeat, linear-gradient(#c8a04a, #c8a04a) 16px 0 / 2px 14px no-repeat; background-repeat: no-repeat; filter: drop-shadow(0 1px 1px rgba(40,60,110,.4)); }
