@@ -1,0 +1,4 @@
+/* ปกแบบ "o46coneedge2" = ภาพในกรอบสีฟ้าเทาอ่อน ใต้ขอบล่างฝั่งซ้ายมีป้ายสามเหลี่ยมเตือนอุบัติเหตุสีแดงขอบขาววางอยู่ เหมือนจุดเกิดเหตุรถชน (คู่มือ lend-car-friend-crash-owner-liable) */
+.gd-cover[data-layout="o46coneedge2"] .gd-cover-art { overflow: visible; border: 4px solid #d4dcec; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,70,120,.2); }
+.gd-cover[data-layout="o46coneedge2"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o46coneedge2"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -15px; width: 22px; height: 20px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 11px 13px, transparent 3px, transparent 3px), linear-gradient(#fff, #fff) 6px 9px / 10px 8px no-repeat, #d9363e; clip-path: polygon(50% 0, 100% 100%, 0 100%); filter: drop-shadow(0 1px 1px rgba(40,70,120,.55)); }
