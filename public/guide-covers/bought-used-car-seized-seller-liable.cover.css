@@ -1,0 +1,4 @@
+/* ปกแบบ "o39tireedge" = ภาพในกรอบสีทรายอ่อน ใต้ขอบล่างฝั่งซ้ายมียางรถสีดำดุมเงินวางอยู่ เหมือนรถมือสองที่ถูกยึด (คู่มือ bought-used-car-seized-seller-liable) */
+.gd-cover[data-layout="o39tireedge"] .gd-cover-art { overflow: visible; border: 4px solid #e8dcc8; border-radius: 6px; box-shadow: 0 5px 12px rgba(130,90,40,.2); }
+.gd-cover[data-layout="o39tireedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o39tireedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -15px; width: 20px; height: 20px; z-index: 3; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, #e8eaee 3px, #a8acb4 3.4px 5px, #2a2a32 5.4px 8.6px, #4a4a52 9px); filter: drop-shadow(0 1px 1px rgba(130,90,40,.55)); }
