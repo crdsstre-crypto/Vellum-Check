@@ -183,11 +183,18 @@
       const all = d.all || [];
       const sum = all.reduce((n, c) => n + c.count, 0);
       $main.classList.add('is-list');
+      const doneBy = {}; Object.values(progAll()).forEach(v => { if (v.p >= 100 && v.c?.category) doneBy[v.c.category] = (doneBy[v.c.category] || 0) + 1; });
+      const nSaved = savedList().length, nQs = qsList().length;
+      const catBtn = (name, icon, count, on) => { const dn = name ? doneBy[name] || 0 : Object.values(doneBy).reduce((x, y) => x + y, 0); const pc = count ? Math.min(100, dn / count * 100) : 0;
+        return `<button type="button" class="gd-side-c${on ? ' on' : ''}" aria-pressed="${on}" data-cat="${esc(name)}"><span class="ic" aria-hidden="true">${icon ? esc(icon) : '📚'}</span><span class="nm">${name ? esc(name) : 'ทั้งหมด'}${dn ? `<small>อ่านจบ ${toTh(dn)}</small>` : ''}</span><b>${toTh(count.toLocaleString('en-US'))}</b>${dn ? `<i class="pg" style="width:${pc.toFixed(1)}%"></i>` : ''}</button>`; };
       const side = all.length ? `<aside class="gd-side" aria-label="ค้นหาและเลือกหมวด">
-          <label class="gd-search"><span class="gd-sr">ค้นหาคู่มือ</span><input type="search" placeholder="ค้นหา เช่น ลาคลอด" autocomplete="off" maxlength="80"></label>
+          <div class="gd-side-hero">${mascot('wave', 44)}<p><b>อยากรู้เรื่องอะไร?</b><small>พิมพ์ด้วยคำของคุณเองได้เลย</small></p></div>
+          <label class="gd-search"><span class="gd-sr">ค้นหาคู่มือ</span><input type="search" placeholder="เช่น ไล่ออก เงินประกัน" autocomplete="off" maxlength="80"></label>
+          <div class="gd-side-hot">${HOT.slice(0, 6).map(t => `<button type="button" data-hot="${esc(t)}">${esc(t)}</button>`).join('')}</div>
           <p class="gd-side-h">หมวด</p>
-          <button type="button" class="gd-side-c on" aria-pressed="true" data-cat=""><span>ทั้งหมด</span><b>${toTh(sum.toLocaleString('en-US'))}</b></button>
-          ${all.map(c => `<button type="button" class="gd-side-c" aria-pressed="false" data-cat="${esc(c.name)}"><span>${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}</span><b>${toTh(c.count.toLocaleString('en-US'))}</b></button>`).join('')}
+          ${catBtn('', '', sum, true)}
+          ${all.map(c => catBtn(c.name, c.icon, c.count, false)).join('')}
+          <a class="gd-side-mine" href="/guide?mine=saved"><span aria-hidden="true">🗂️</span><span>ของฉัน<small>${nSaved || nQs ? `⭐ ${toTh(nSaved)} เรื่อง · 📌 ${toTh(nQs)} ข้อ` : 'ยังไม่ได้บันทึกอะไร'}</small></span><em aria-hidden="true">›</em></a>
         </aside>` : '';
       $main.innerHTML = `<h1 class="gd-lh">รู้ก่อนเซ็น<em>เรื่องที่คุณเจอ</em></h1>
         <p class="gd-lsub">อ่านง่าย ภาษาง่าย พร้อมตัวบทจริงทุกข้อ</p>
@@ -226,7 +233,8 @@
       let tq = 0;
       $qs.forEach(inp => inp.addEventListener('input', () => { $qs.forEach(o => { if (o !== inp) o.value = inp.value; }); clearTimeout(tq); tq = setTimeout(() => { const v = inp.value.trim(); if (v !== q) { q = v; reload(); } }, 300); }));
       $main.querySelector('.gd-auditbar')?.addEventListener('click', e => { const b = e.target.closest('[data-lvf]'); if (!b) return; lvF = lvF === b.dataset.lvf ? '' : b.dataset.lvf; $main.querySelectorAll('[data-lvf]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.lvf === lvF))); reload(); });
-      $main.querySelector('.gd-hot')?.addEventListener('click', e => { const b = e.target.closest('[data-hot]'); if (!b) return; const inp = $qs.find(x => x.offsetParent) || $qs[0]; inp.value = b.dataset.hot; inp.dispatchEvent(new Event('input')); });
+      $main.querySelectorAll('.gd-hot, .gd-side-hot').forEach(el => el.addEventListener('click', e => { const b = e.target.closest('[data-hot]'); if (!b) return; const inp = $qs.find(x => x.offsetParent) || $qs[0]; inp.value = b.dataset.hot; inp.dispatchEvent(new Event('input')); }));
+
       // ปุ่ม "ดูเพิ่ม" ของแต่ละหมวด: ขอการ์ดชุดถัดไปแล้วต่อท้าย
       $res.addEventListener('click', async e => {
         const pb = e.target.closest('[data-pub]');
@@ -1372,6 +1380,39 @@ html.gd-dark .gd-cta.gd-cta2 { background: linear-gradient(135deg, #16263D, #223
   html.gd-dark .gd-toc a.done .n { background: #F08A24; box-shadow: 0 0 0 2px #F08A24; color: #1b1006; }
   html.gd-dark .gd-toc a.flag .n { color: #FF9AA3; box-shadow: 0 0 0 2px #4E2329; }
   html.gd-dark .gd-toc-top { border-color: #2C3A50; color: #8592A6; }
+}
+/* ===== แผงค้นหา/หมวด หน้ารวม (สวยขึ้น) ===== */
+.gd-side-hero, .gd-side-hot, .gd-side-mine { display: none; }
+.gd-hot { padding-top: 6px; line-height: 1.6; }
+@media (min-width: 1024px) {
+  .gd-lay { grid-template-columns: 252px minmax(0, 1fr); }
+  .gd-main.is-list > .gd-hot { display: none; }
+  .gd-side { gap: 3px; padding: 14px 12px; border-radius: 20px; border-color: #E8E1D2; box-shadow: 0 10px 28px rgba(14, 26, 43, .07); top: 80px; max-height: calc(100vh - 100px); overflow: auto; scrollbar-width: thin; }
+  .gd-side-hero { display: flex; align-items: center; gap: 8px; padding: 2px 4px 10px; } .gd-side-hero svg { flex: none; }
+  .gd-side-hero p { margin: 0; line-height: 1.3; } .gd-side-hero b { display: block; font-size: 15px; } .gd-side-hero small { font-size: 12px; color: var(--ink-3); }
+  .gd-side .gd-search input { border-radius: 12px; padding-top: 10px; padding-bottom: 10px; }
+  .gd-side-hot { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 4px; line-height: 1.6; }
+  .gd-side-hot button { font: inherit; font-size: 12px; border: 1px dashed #E0C49A; background: #FFFaF3; color: #8a5a1e; border-radius: 999px; padding: 2px 9px; cursor: pointer; }
+  .gd-side-hot button:hover { border-style: solid; border-color: #E8791A; }
+  .gd-side-h { margin: 12px 4px 4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #9a8a6c; }
+  .gd-side-c { position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; line-height: 1.35; }
+  .gd-side-c .ic { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; background: #F6F2EA; transition: transform .15s; }
+  .gd-side-c:hover .ic { transform: scale(1.08) rotate(-4deg); }
+  .gd-side-c .nm { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .gd-side-c .nm small { font-size: 11px; color: #23946B; font-weight: 600; }
+  .gd-side-c b { flex: none; }
+  .gd-side-c .pg { position: absolute; left: 10px; bottom: 3px; height: 2px; border-radius: 2px; background: #23946B; opacity: .55; max-width: calc(100% - 20px); }
+  .gd-side-c.on { background: linear-gradient(90deg, #FFF1E3, #FFF8F0); box-shadow: inset 3px 0 0 #E8791A; }
+  .gd-side-c.on .ic { background: #fff; box-shadow: 0 2px 6px rgba(232, 121, 26, .25); }
+  .gd-side-mine { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border-radius: 14px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, #FFF6E8, #FFE7CC); border: 1px solid #F3C79A; }
+  .gd-side-mine > span:first-child { font-size: 20px; } .gd-side-mine > span:nth-child(2) { flex: 1; font-weight: 700; font-size: 14px; display: flex; flex-direction: column; }
+  .gd-side-mine small { font-weight: 500; font-size: 11.5px; color: #8a5a1e; } .gd-side-mine em { font-style: normal; color: #E8791A; font-size: 20px; }
+  .gd-side-mine:hover { border-color: #E8791A; }
+  html.gd-dark .gd-side { background: #111A27; border-color: #223044; box-shadow: 0 10px 28px rgba(0, 0, 0, .3); }
+  html.gd-dark .gd-side-c .ic { background: #1A2636; } html.gd-dark .gd-side-c.on { background: linear-gradient(90deg, #2A1F14, #18202D); } html.gd-dark .gd-side-c.on .ic { background: #2A1F14; box-shadow: none; }
+  html.gd-dark .gd-side-c .nm small { color: #6FD3AE; } html.gd-dark .gd-side-h { color: #8592A6; }
+  html.gd-dark .gd-side-hot button { background: #1E1710; border-color: #5A3D1D; color: #E0B878; }
+  html.gd-dark .gd-side-mine { background: linear-gradient(135deg, #1E1710, #2A1F14); border-color: #5A3D1D; color: var(--ink); } html.gd-dark .gd-side-mine small { color: #E0B878; }
 }
 @media (prefers-reduced-motion: reduce) { .gd-ctamid { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
