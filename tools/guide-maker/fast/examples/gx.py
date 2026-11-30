@@ -1327,3 +1327,12 @@ def BAT(x,y,s=1):
    '<circle cx="-4" cy="10" r="2.6" fill="#fff"/><circle cx="-4" cy="10.5" r="1.4" fill="#1c1917"/><circle cx="4" cy="10" r="2.6" fill="#fff"/><circle cx="4" cy="10.5" r="1.4" fill="#1c1917"/>'
    '<path d="M-2 15q2 2 4 0" stroke="#1c1917" stroke-width="1" fill="none"/><path d="M-1 15.5l.6 1.6M1 15.5l-.6 1.6" stroke="#fff" stroke-width=".8"/><ellipse cx="-7" cy="14" rx="1.6" ry=".9" fill="#f9a8d4"/><ellipse cx="7" cy="14" rx="1.6" ry=".9" fill="#f9a8d4"/>'
    '<circle cx="0" cy="-8" r="5" fill="#fdba74"/><path d="M0 -13q2 -3 4 -2" stroke="#16a34a" stroke-width="1.4" fill="none"/></g>')
+
+def SEAHORSE(x,y,s=1):
+  # ม้าน้ำสีส้มพาสเทล หางม้วน ครีบหลังโปร่ง มีฟองอากาศ
+  return (f'<g transform="translate({x} {y}) scale({s})"><path d="M2 -26q14 2 12 16q-2 12 -10 18q-6 6 -2 14q4 6 -2 10q-8 2 -8 -6q0 -6 6 -8" fill="none" stroke="#fb923c" stroke-width="9" stroke-linecap="round"/>'
+   '<path d="M2 -26q14 2 12 16q-2 12 -10 18q-6 6 -2 14q4 6 -2 10q-8 2 -8 -6q0 -6 6 -8" fill="none" stroke="#fed7aa" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 4"/>'
+   '<path d="M12 -8q10 -2 10 8q-6 0 -10 -2z" fill="#bae6fd" opacity=".8" stroke="#38bdf8"/>'
+   '<circle cx="0" cy="-26" r="9" fill="#fb923c"/><path d="M-8 -26q-12 0 -14 4q4 2 14 0z" fill="#fb923c"/><path d="M-2 -35l2 -6 3 5 3 -5 1 6" fill="#fdba74"/>'
+   '<circle cx="1" cy="-28" r="3" fill="#fff"/><circle cx="1.6" cy="-28" r="1.6" fill="#1c1917"/><ellipse cx="-2" cy="-22" rx="2" ry="1" fill="#f9a8d4"/>'
+   + ''.join(f'<circle cx="{-16+i*4}" cy="{-40-i*7}" r="{2+i%2}" fill="none" stroke="#7dd3fc" stroke-width="1.2"/>' for i in range(3)) + '</g>')
