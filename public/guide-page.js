@@ -4,6 +4,7 @@
 (() => {
   'use strict';
   const $main = document.getElementById('main');
+  const LS = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
   const TH = '๐๑๒๓๔๕๖๗๘๙';
   const toTh = s => String(s).replace(/[0-9]/g, d => TH[d]);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -132,7 +133,7 @@
             <div class="gd-grid">${G.items.map(lcard).join('')}</div>${moreBtn(G)}</section>`;
 
   async function viewList() {
-    document.querySelector('.gd-toc')?.remove(); document.body.classList.remove('gd-has-toc'); progOff?.();
+    document.querySelector('.gd-toc')?.remove(); document.body.classList.remove('gd-has-toc'); progOff?.(); spotOff?.();
     document.title = 'เรียนรู้กฎหมายแบบภาษาง่าย · Vellum';
     try {
       const d = await get(listUrl({}));
@@ -207,7 +208,7 @@
     catch (e) { $main.innerHTML = e.status === 404 ? `<div class="lb-band"><div><b>ไม่พบคู่มือนี้</b><br><a href="/guide">ดูเรื่องทั้งหมด</a></div></div>` : errBox(e); return; }
     await comicReady(g.sections.map(s => s.panel && s.panel.scene));
     document.title = g.title + ' · เรียนรู้ · Vellum';
-    let n = 0;
+    let n = 0, qn = 0;
     const coverMood = pickMood(g.mood, g.slug + '#c');
     let prevMood = coverMood;
     $main.innerHTML = `
@@ -229,7 +230,7 @@
       <div id="gd-body">
       ${g.sections.map(s => `<h2 class="gd-h2" id="gd-s${n + 1}" data-say><span class="gd-n" aria-hidden="true">${++n}</span>${esc(s.title)}</h2>
         ${s.panel && window.VCComic ? VCComic.panel(s.panel.scene, (prevMood = pickMood(s.panel.mood, g.slug + '#' + n, prevMood)), hlB(s.panel.say), 'ตอนที่ ' + n, 'p' + n, s.panel.layout, s.panel.bubble) : ''}
-        ${s.items.map(it => `<div class="gd-item" data-say><p class="gd-q">${esc(it.q)}</p><div class="gd-ans"><p class="gd-a">${hlA(it.a)}</p>
+        ${s.items.map(it => `<div class="gd-item" id="q${++qn}" data-say><p class="gd-q">${esc(it.q)}</p><div class="gd-ans"><p class="gd-a">${hlA(it.a)}</p>
           ${it.cite.length ? `<div class="gd-cites">${it.cite.map(citeBtn).join('')}</div>` : ''}</div></div>`).join('')}`).join('')}
       ${g.redFlags.length ? `<h2 class="gd-h2" id="gd-flags" data-say>🚩 เจอแบบนี้ในสัญญา ระวัง</h2>${g.redFlags.map(f => `<div class="gd-flag" data-say><b>${esc(f.text)}</b>${f.note ? `<br>${esc(f.note)}` : ''}</div>`).join('')}` : ''}
       </div>
@@ -240,9 +241,95 @@
     deskToc();
     readProgress();
     readNext(g);
+    qLinks(g);
+    resumeSpot(g);
   }
 
-  const LS = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  // ---------- ป้ายแจ้งเตือนเล็กๆ ล่างจอ ----------
+  let toastT = 0;
+  function toast(html, ms = 2600) {
+    let t = document.querySelector('.gd-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'gd-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.innerHTML = html; t.classList.add('on');
+    clearTimeout(toastT); if (ms) toastT = setTimeout(() => t.classList.remove('on'), ms);
+    return t;
+  }
+  const hideToast = () => { clearTimeout(toastT); document.querySelector('.gd-toast')?.classList.remove('on'); };
+
+  // ---------- ลิงก์ส่งทีละข้อ: ปุ่ม 🔗 มุมขวาของแต่ละคำถาม · เปิดลิงก์ #qN แล้วเลื่อนไปข้อนั้นพร้อมกะพริบ ----------
+  function qLinks(g) {
+    $main.querySelectorAll('.gd-item[id^="q"]').forEach(el => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'gd-qlink'; b.setAttribute('aria-label', 'คัดลอกลิงก์ข้อนี้'); b.title = 'คัดลอกลิงก์ข้อนี้';
+      b.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+      b.addEventListener('click', async () => {
+        const url = `${location.origin}/guide/${g.slug}#${el.id}`;
+        const q = el.querySelector('.gd-q')?.textContent || g.title;
+        if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: q, url }); } catch {} return; }
+        let ok = false;
+        try { await navigator.clipboard.writeText(url); ok = true; } catch {
+          const ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+          try { ok = document.execCommand('copy'); } catch {} ta.remove();
+        }
+        toast(ok ? '🔗 คัดลอกลิงก์ข้อนี้แล้ว ส่งให้เพื่อนได้เลย' : 'คัดลอกไม่ได้ ลองกดค้างที่ลิงก์ด้านบนแทน');
+      });
+      el.appendChild(b);
+    });
+    const m = /^#(q\d+)$/.exec(location.hash);
+    const el = m && document.getElementById(m[1]);
+    if (el) requestAnimationFrame(() => { el.scrollIntoView({ block: 'center' }); el.classList.add('gd-flash'); setTimeout(() => el.classList.remove('gd-flash'), 2400); });
+  }
+
+  // ---------- จำที่อ่านค้าง: กลับมาเปิดเรื่องเดิม ขึ้นป้าย "อ่านต่อ" (ไม่กดก็หายเอง) ----------
+  let spotOff = null;
+  function resumeSpot(g) {
+    spotOff?.();
+    const items = [...$main.querySelectorAll('.gd-item[id^="q"]')];
+    if (items.length < 3) return;
+    let all = {}; try { all = JSON.parse(LS.get('gdPos') || '{}') || {}; } catch {}
+    const saved = all[g.slug];
+    if (saved && !location.hash && saved.i >= 1 && saved.i < items.length && Date.now() - saved.t < 60 * 864e5) {
+      const q = (items[saved.i].querySelector('.gd-q')?.textContent || '').trim();
+      const t = toast(`<span>📖 อ่านค้างไว้ที่ “${esc(q.length > 34 ? q.slice(0, 34) + '…' : q)}”</span><button type="button" data-go>อ่านต่อ ›</button><button type="button" data-x aria-label="ปิด">✕</button>`, 12000);
+      t.querySelector('[data-go]').onclick = () => { hideToast(); items[saved.i].scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      t.querySelector('[data-x]').onclick = hideToast;
+    }
+    let raf = 0, last = -1;
+    const save = () => {
+      raf = 0;
+      let i = 0; items.forEach((el, k) => { if (el.getBoundingClientRect().top < innerHeight * 0.4) i = k; });
+      const end = document.getElementById('gd-body')?.getBoundingClientRect().bottom < innerHeight;
+      if (i === last && !end) return; last = i;
+      try { all = JSON.parse(LS.get('gdPos') || '{}') || {}; } catch { all = {}; }
+      if (end || i < 1) delete all[g.slug]; else all[g.slug] = { i, t: Date.now() };
+      const keys = Object.keys(all).sort((a, b) => all[b].t - all[a].t).slice(0, 40);
+      LS.set('gdPos', JSON.stringify(Object.fromEntries(keys.map(k => [k, all[k]]))));
+      if (scrollY > 600) { const t = document.querySelector('.gd-toast [data-go]'); if (t) hideToast(); }
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(save); };
+    addEventListener('scroll', on, { passive: true });
+    spotOff = () => { removeEventListener('scroll', on); hideToast(); spotOff = null; };
+  }
+
+  // ---------- โหมดมืด: ตามการตั้งค่าเครื่อง หรือกดปุ่ม 🌙 ในแถบเมนู (จำไว้ในเครื่อง) ----------
+  (() => {
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    const want = () => { const v = LS.get('gdTheme'); return v ? v === 'dark' : mq.matches; };
+    let btn = null;
+    const apply = () => {
+      const d = want(); document.documentElement.classList.toggle('gd-dark', d);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', d ? '#0B121C' : '#0E1A2B');
+      if (btn) { btn.textContent = d ? '☀️ สว่าง' : '🌙 มืด'; btn.setAttribute('aria-label', d ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด'); }
+    };
+    const nav = document.querySelector('.gd-subnav');
+    if (nav) {
+      btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gd-theme';
+      btn.addEventListener('click', () => { LS.set('gdTheme', want() ? 'light' : 'dark'); apply(); });
+      nav.appendChild(btn);
+    }
+    mq.addEventListener?.('change', apply);
+    apply();
+  })();
 
   // ---------- แถบความคืบหน้าการอ่าน + น้องม้วนเดินตาม (อ่านจบ = ดีใจ) ----------
   let progOff = null;
@@ -343,6 +430,57 @@
 .gd-next-h span { line-height: 0; }
 .gd-next .gd-grid { display: grid; gap: 12px; }
 @media (min-width: 720px) { .gd-next .gd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.gd-qlink { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: #a39377; cursor: pointer; opacity: .55; transition: opacity .15s, background .15s, color .15s; }
+.gd-item:hover .gd-qlink, .gd-qlink:focus-visible { opacity: 1; }
+.gd-qlink:hover { background: #fff3e2; color: #d9731a; opacity: 1; }
+.gd-item .gd-q { padding-right: 30px; }
+.gd-item { scroll-margin-top: 90px; }
+.gd-item.gd-flash { animation: gdFlash 2.2s ease-out; }
+@keyframes gdFlash { 0%, 35% { box-shadow: 0 0 0 4px rgba(240, 138, 36, .55), 0 3px 0 #efe6d2; } 100% { box-shadow: 0 3px 0 #efe6d2; } }
+.gd-toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); max-width: min(560px, calc(100vw - 24px)); box-sizing: border-box; display: flex; align-items: center; gap: 10px; background: #1f2a3a; color: #fff; font-size: 14px; padding: 9px 10px 9px 14px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+.gd-toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.gd-toast span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gd-toast button { font: inherit; font-size: 14px; border: 0; cursor: pointer; border-radius: 9px; padding: 5px 10px; white-space: nowrap; }
+.gd-toast [data-go] { background: #F08A24; color: #1b1006; font-weight: 700; }
+.gd-toast [data-x] { background: transparent; color: #aab4c3; padding: 5px 6px; }
+.gd-subnav { align-items: center; }
+.gd-theme { margin-left: auto; font: inherit; font-size: 13px; background: transparent; color: #A9B4C4; border: 1px solid #2A3B55; border-radius: 999px; padding: 2px 11px; cursor: pointer; }
+.gd-theme:hover { color: #fff; border-color: #F08A24; }
+html.gd-dark { color-scheme: dark; --navy-900: #0B121C; --navy-800: #131D2B; --navy-700: #1A2636; --line: #273447; --ink: #E4E9F0; --ink-2: #B4BECC; --ink-3: #8592A6; --o-soft: #2A1F14; --o-text: #F2A65A; --shadow: none; }
+html.gd-dark .gd-item { background: #131D2B; border-color: #273447; box-shadow: 0 3px 0 #070C13; }
+html.gd-dark .gd-item::before { background: #F08A24; color: #1b1006; }
+html.gd-dark .gd-n { background: #F08A24; color: #1b1006; }
+html.gd-dark .gd-a { background: #1A2636; color: #C3CCD8; }
+html.gd-dark .gd-hl, html.gd-dark .gd-sum .gd-hl { color: #FFE9C7; background: linear-gradient(transparent 58%, rgba(240, 138, 36, .42) 58%, rgba(240, 138, 36, .42) 94%, transparent 94%); }
+html.gd-dark .gd-a .gd-hl:nth-of-type(n+3), html.gd-dark .gd-sum li .gd-hl:nth-of-type(n+3) { background: none; }
+html.gd-dark .gd-sum { background: #1E1710; }
+html.gd-dark .gd-flag { background: #2B171B; border-color: #4E2329; color: var(--ink-2); }
+html.gd-dark .gd-flag b { color: #FF9AA3; }
+html.gd-dark .gd-draft { background: #2E2812; color: #F0D98A; border-color: #4A3F1A; }
+html.gd-dark .gd-chip.ok { background: #12302A; color: #6FD3AE; } html.gd-dark .gd-chip.wait { background: #2E2812; color: #F0D98A; }
+html.gd-dark .gd-law { border-color: #5A3D1D; }
+html.gd-dark .gd-cta { background: #131D2B; border: 1px solid #273447; }
+html.gd-dark .gd-grid .gd-lc { background: #131D2B; border-color: #273447; color: var(--ink); box-shadow: none; }
+html.gd-dark .gd-grid .gd-lc h3 { color: #E4E9F0; }
+html.gd-dark .gd-grid .gd-lc p { color: var(--ink-2); }
+html.gd-dark .gd-grid .gd-lc mark { background: rgba(240, 138, 36, .3); color: #FFE9C7; }
+html.gd-dark .gd-search input { background-color: #131D2B; border-color: #273447; color: var(--ink); }
+html.gd-dark .gd-sheet { background: #131D2B; color: var(--ink); }
+html.gd-dark .gd-toc b { color: #8592A6; } html.gd-dark .gd-toc a { color: #9AA6B6; border-left-color: #273447; }
+html.gd-dark .gd-toc a:hover { background: #131D2B; color: #fff; } html.gd-dark .gd-toc a.on { background: #1E1710; color: #fff; border-left-color: #F08A24; }
+html.gd-dark .gd-qlink { color: #7D8AA0; } html.gd-dark .gd-qlink:hover { background: #1E1710; color: #F2A65A; }
+html.gd-dark .gd-cover, html.gd-dark .gd-panel, html.gd-dark .gd-lc-img { filter: brightness(.92); }
+html.gd-dark { --char-800: #1A2636; }
+html.gd-dark .gd-stext { color: #D9DFE7; }
+html.gd-dark .gd-easy { background: #142338; color: var(--ink-2); } html.gd-dark .gd-easy b { color: #8DBBF2; }
+html.gd-dark .gd-src.warn { color: #F0C36A; }
+html.gd-dark .gd-x { color: var(--ink); }
+html.gd-dark .gd-sbtns > * { background: #1A2636; color: var(--ink); }
+html.gd-dark .gd-side { background: #131D2B; border-color: #273447; }
+html.gd-dark .gd-side-c { color: var(--ink-2); } html.gd-dark .gd-side-c b { background: #1A2636; color: var(--ink-3); }
+html.gd-dark .gd-side-c:hover { background: #1A2636; } html.gd-dark .gd-side-c.on { background: #2A1F14; color: #F2A65A; }
+html.gd-dark .gd-chips button { background: #131D2B; border-color: #273447; color: var(--ink-2); }
+html.gd-dark .gd-toast { background: #E4E9F0; color: #0B121C; } html.gd-dark .gd-toast [data-x] { color: #44526A; }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
   })();
