@@ -16,7 +16,17 @@
     : name.startsWith('พระราชกำหนดมาตรการป้องกันและปราบปรามอาชญากรรมทางเทคโนโลยี') ? 'พ.ร.ก.อาชญากรรมทางเทคโนโลยี'
     : name.replace(/^พระราชบัญญัติ\s*(ว่าด้วย)?/, 'พ.ร.บ.').replace(/^พระราชกำหนด\s*/, 'พ.ร.ก.').replace(/\s*(พ\.ศ\.|พุทธศักราช)\s*[0-9๐-๙]{4}.*$/, '');
 
+  // เปิดเรื่องเร็วขึ้น: ชี้/แตะการ์ดแล้วโหลดข้อมูลเรื่องนั้นล่วงหน้า เก็บไว้ 90 วินาที
+  const PF = 'gdPf:';
+  function prefetchGuide(slug) {
+    const k = PF + slug; try { const o = JSON.parse(sessionStorage.getItem(k) || 'null'); if (o && Date.now() - o.t < 60000) return; } catch {}
+    fetch('/api/guides/' + encodeURIComponent(slug), { credentials: 'same-origin' }).then(r => r.ok ? r.text() : null).then(t => { if (t) try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), d: t })); } catch {} }).catch(() => {});
+  }
+  document.addEventListener('pointerover', e => { const a = e.target.closest?.('a[href^="/guide/"]'); if (a) { const m = /^\/guide\/([a-z0-9-]+)/.exec(a.getAttribute('href')); if (m) prefetchGuide(m[1]); } }, { passive: true });
+  document.addEventListener('touchstart', e => { const a = e.target.closest?.('a[href^="/guide/"]'); if (a) { const m = /^\/guide\/([a-z0-9-]+)/.exec(a.getAttribute('href')); if (m) prefetchGuide(m[1]); } }, { passive: true });
   async function get(url) {
+    const pm = /^\/api\/guides\/([a-z0-9-]+)$/.exec(url);
+    if (pm) { try { const k = PF + pm[1], o = JSON.parse(sessionStorage.getItem(k) || 'null'); sessionStorage.removeItem(k); if (o && Date.now() - o.t < 90000) return JSON.parse(o.d); } catch {} }
     const res = await fetch(url, { credentials: 'same-origin' });
     let d = null; try { d = await res.json(); } catch {}
     if (!res.ok) throw Object.assign(new Error(d?.error || 'โหลดข้อมูลไม่สำเร็จ'), { status: res.status });
@@ -74,6 +84,14 @@
   // **คำ** ในข้อความการ์ด = ไฮไลต์ (escape ก่อนเสมอ แล้วค่อยแปลงเป็น <mark>)
   const hl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>');
   const hlA = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<mark class="gd-hl">$1</mark>');   // คำสำคัญในคำตอบ/สรุป
+  // ป้ายคำตอบ: คำถามแบบ "…ไหม?" ที่คำตอบขึ้นต้นด้วย ได้/ไม่ได้/ต้อง/ไม่ต้อง ตามด้วยเว้นวรรค → ป้ายสีนำหน้า แล้วตัดคำซ้ำออก
+  const VD = { 'ได้': ['ok', '✅ ได้'], 'ไม่ได้': ['no', '❌ ไม่ได้'], 'ต้อง': ['must', '⚠️ ต้อง'], 'ไม่ต้อง': ['free', '🆗 ไม่ต้อง'] };
+  const ansHtml = (q, a) => {
+    const m = /(ไหม|หรือไม่|หรือเปล่า)\s*[?？]?\s*$/.test(String(q || '')) && /^(\*\*)?(ไม่ได้|ได้|ไม่ต้อง|ต้อง)(\*\*)?(\s+|$)/.exec(String(a || ''));
+    if (!m) return hlA(a);
+    const rest = (m[1] && !m[3] ? '**' : '') + String(a).slice(m[0].length);
+    return `<span class="gd-vd ${VD[m[2]][0]}">${VD[m[2]][1]}</span>${hlA(rest)}`;
+  };
   const hlB = s => esc(s || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');   // กรอบคำพูดการ์ตูน
   // เลือกท่าผสมของน้องม้วนให้ไม่ซ้ำ (ชื่อท่าเดิม → ท่าผสมในตระกูลเดียวกัน แบบคงที่ตาม slug)
   const pickMood = (mood, seed, prev) => (window.VCMascot && VCMascot.pick) ? VCMascot.pick(mood || 'curious', seed, prev) : mood;
@@ -266,8 +284,11 @@
     ? `<button type="button" class="gd-law" data-law="${esc(c.law)}" data-sec="${esc(c.sec)}" data-easy="${esc(c.easy || '')}">${esc(lawShort(c.law))} มาตรา ${esc(toTh(c.sec))} ›</button>`
     : `<span class="gd-law ext" title="${esc(c.note || '')}">${esc(c.label)}</span>`;
 
+  const skel = () => `<div class="gd-skel" aria-hidden="true"><i class="w30"></i><div class="cv"><i class="art"></i><div><i class="w40"></i><i class="w80 big"></i><i class="w60 big"></i></div></div>
+    <i class="w50"></i><div class="box"><i class="w90"></i><i class="w80"></i><i class="w70"></i></div><i class="w40 big"></i><div class="box tall"></div><div class="box"><i class="w60"></i><i class="w90"></i></div></div>`;
   async function viewGuide(slug) {
     $main.classList.remove('is-list');
+    $main.innerHTML = skel();
     let g;
     try { g = await get('/api/guides/' + encodeURIComponent(slug)); }
     catch (e) { $main.innerHTML = e.status === 404 ? `<div class="lb-band"><div><b>ไม่พบคู่มือนี้</b><br><a href="/guide">ดูเรื่องทั้งหมด</a></div></div>` : errBox(e); return; }
@@ -296,10 +317,13 @@
       <div id="gd-body">
       ${g.sections.map(s => `<h2 class="gd-h2" id="gd-s${n + 1}" data-say><span class="gd-n" aria-hidden="true">${++n}</span>${esc(s.title)}</h2>
         ${s.panel && window.VCComic ? VCComic.panel(s.panel.scene, (prevMood = pickMood(s.panel.mood, g.slug + '#' + n, prevMood)), hlB(s.panel.say), 'ตอนที่ ' + n, 'p' + n, s.panel.layout, s.panel.bubble) : ''}
-        ${s.items.map(it => `<div class="gd-item" id="q${++qn}" data-say><p class="gd-q">${esc(it.q)}</p><div class="gd-ans"><p class="gd-a">${hlA(it.a)}</p>
+        ${s.items.map(it => `<div class="gd-item" id="q${++qn}" data-say><p class="gd-q">${esc(it.q)}</p><div class="gd-ans"><p class="gd-a">${ansHtml(it.q, it.a)}</p>
           ${it.cite.length ? `<div class="gd-cites">${it.cite.map(citeBtn).join('')}</div>` : ''}</div></div>`).join('')}`).join('')}
       ${g.redFlags.length ? `<h2 class="gd-h2" id="gd-flags" data-say>🚩 เจอแบบนี้ในสัญญา ระวัง</h2>${g.redFlags.map(f => `<div class="gd-flag" data-say><b>${esc(f.text)}</b>${f.note ? `<br>${esc(f.note)}` : ''}</div>`).join('')}` : ''}
       </div>
+      <section class="gd-fin" hidden aria-live="polite"><span class="gd-fin-m" aria-hidden="true"></span><div>
+        <h2>🎉 จบแล้ว! เก่งมาก</h2><p>คุณเพิ่งเข้าใจ <b>${toTh(qn)} คำถามสำคัญ</b> เรื่องนี้<span data-fin-n></span></p>
+        <div class="gd-fin-b"><button type="button" data-fin-save>⭐ เก็บไว้</button>${g.summary.length ? '<button type="button" data-fin-snap>📸 แชร์สรุป</button>' : ''}<button type="button" data-fin-next class="p">อ่านเรื่องถัดไป →</button></div></div></section>
       ${g.cta ? ctaHtml(g) : ''}
       <p class="gd-disc">ข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำปรึกษากฎหมาย · ตัวบทที่อ้างอิงดึงจากคลังกฎหมายของ Vellum (ฉบับรวมกฤษฎีกา) · หากมีข้อพิพาทควรปรึกษาทนายความ</p>`;
 
@@ -308,6 +332,8 @@
     readProgress(g);
     readNext(g);
     ctaMid(g);
+    stickyHead();
+    reveal();
     qLinks(g);
     $main.querySelector('[data-pubone]')?.addEventListener('click', async e => {
       const b = e.currentTarget; b.disabled = true;
@@ -505,6 +531,7 @@
     };
     $main.innerHTML = `<div class="gd-crumb"><a href="/guide">เรียนรู้</a> › ของฉัน</div>
       <h1 class="gd-mine-h">${mascot('happy', 64)}<span>ของฉัน<small>เก็บไว้ในเครื่องนี้ · ไม่ต้องล็อกอิน</small></span></h1>
+      <div class="gd-mstats"></div>
       <nav class="gd-mtabs" role="tablist"></nav>
       <div class="gd-mtools"><label class="gd-search"><span class="gd-sr">ค้นหาในของฉัน</span><input type="search" placeholder="ค้นหาในของที่บันทึกไว้" maxlength="80"></label>
         <select aria-label="เรียงลำดับ"><option value="new">บันทึกล่าสุดก่อน</option><option value="old">บันทึกเก่าสุดก่อน</option><option value="upd">มีอัปเดตก่อน</option></select></div>
@@ -512,8 +539,19 @@
       <p class="gd-mine-lib">ตัวบทมาตราที่บันทึกในคลังกฎหมาย → <a href="/library?saved=1">เปิดคลังกฎหมาย ของฉัน</a></p>`;
     const $tabs = $main.querySelector('.gd-mtabs'), $res = $main.querySelector('.gd-mres'), $q = $main.querySelector('.gd-mtools input'), $sort = $main.querySelector('.gd-mtools select');
     const match = (x) => !q || (x.title + ' ' + (x.q || '') + ' ' + (x.a || '') + ' ' + (x.cardText || '') + ' ' + x.category).toLowerCase().replace(/\*\*/g, '').includes(q);
+    const stats = d => {
+      const cats = {}; d.done.forEach(x => { cats[x.category] = (cats[x.category] || 0) + 1; });
+      const top = Object.entries(cats).sort((a, b) => b[1] - a[1]);
+      const badge = n => n >= 50 ? ['🏆', 'ผู้รู้กฎหมายประจำบ้าน'] : n >= 20 ? ['🥇', 'นักอ่านตัวยง'] : n >= 5 ? ['🥈', 'เริ่มคล่องแล้ว'] : n >= 1 ? ['🥉', 'มือใหม่ไฟแรง'] : ['🌱', 'เริ่มอ่านเรื่องแรกกัน'];
+      const [bi, bt] = badge(d.done.length), next = [1, 5, 20, 50].find(x => x > d.done.length);
+      return `<div class="gd-ms-k"><b>${d.done.length}</b><small>เรื่องที่อ่านจบ</small></div><div class="gd-ms-k"><b>${top.length}</b><small>หมวด</small></div><div class="gd-ms-k"><b>${d.qs.length}</b><small>ข้อที่บันทึก</small></div>
+        <div class="gd-ms-b"><span>${bi}</span><p><b>${bt}</b><small>${next ? `อ่านจบอีก ${toTh(next - d.done.length)} เรื่องเพื่อเลื่อนขั้น` : 'สุดยอด! ครบทุกขั้นแล้ว'}</small></p></div>
+        ${top.length ? `<div class="gd-ms-c">${top.slice(0, 6).map(([c, n]) => `<span>${esc(c)} <b>${toTh(n)}</b></span>`).join('')}</div>` : ''}`;
+    };
+    const $stats = $main.querySelector('.gd-mstats');
     const paint = () => {
       const d = data();
+      $stats.innerHTML = stats(d);
       $tabs.innerHTML = T.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-t="${k}">${l}<b>${toTh(d[k].length)}</b></button>`).join('');
       $sort.hidden = tab !== 'saved';
       let list = d[tab].filter(match);
@@ -559,7 +597,7 @@
   }
   const qItem = x => `<article class="gd-qs-i" data-k="${esc(qKey(x.slug, x.id))}">
         <div class="gd-qs-from"><a href="/guide/${esc(x.slug)}#${esc(x.id)}">${x.categoryIcon ? esc(x.categoryIcon) + ' ' : ''}${esc(x.title.length > 60 ? x.title.slice(0, 60) + '…' : x.title)}</a></div>
-        <p class="gd-q">${esc(x.q)}</p><p class="gd-a">${hlA(x.a)}</p>
+        <p class="gd-q">${esc(x.q)}</p><p class="gd-a">${ansHtml(x.q, x.a)}</p>
         <div class="gd-qs-row">${(x.cite || []).map(citeBtn).join('')}<a class="gd-qs-go" href="/guide/${esc(x.slug)}#${esc(x.id)}">อ่านในเรื่อง ›</a></div>
         <button type="button" class="gd-qstar on" data-unq="${esc(qKey(x.slug, x.id))}" aria-label="เอาข้อนี้ออก" title="เอาข้อนี้ออก">★</button></article>`;
   function qsSection(show) {
@@ -579,7 +617,8 @@
       const marks = [...a.querySelectorAll('.gd-hl')].map(m => m.textContent.trim()).filter(Boolean);
       if (!marks.length) return;
       const r = document.createElement('p'); r.className = 'gd-a gd-a-rush';
-      r.innerHTML = marks.map(t => `<b>${esc(t)}</b>`).join('<span aria-hidden="true"> · </span>');
+      const vd = a.querySelector('.gd-vd');
+      r.innerHTML = (vd ? vd.outerHTML : '') + marks.map(t => `<b>${esc(t)}</b>`).join('<span aria-hidden="true"> · </span>');
       a.classList.add('gd-a-full'); a.after(r);
     });
     const b = document.createElement('button'); b.type = 'button'; b.className = 'gd-rush';
@@ -652,6 +691,35 @@
     const on = () => { if (!raf) raf = requestAnimationFrame(check); };
     addEventListener('scroll', on, { passive: true });
     ctaOff = kill;
+  }
+
+  // หัวข้อติดบนจอ (จอเล็กที่ไม่มีสารบัญข้าง) + ส่วนต่างๆ ค่อยๆ ปรากฏตอนเลื่อนถึง
+  let stickOff = null;
+  function stickyHead() {
+    stickOff?.();
+    const hs = [...$main.querySelectorAll('.gd-h2[id]')]; if (hs.length < 2) return;
+    const bar = document.createElement('div'); bar.className = 'gd-stick'; bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    const top = () => (document.querySelector('.lb-top')?.getBoundingClientRect().bottom || 0);
+    let raf = 0, cur = -1;
+    const calc = () => {
+      raf = 0; const t = top() + 8; let k = -1;
+      hs.forEach((h, i) => { if (h.getBoundingClientRect().top < t) k = i; });
+      bar.style.top = Math.max(0, top()) + 'px';
+      if (k !== cur) { cur = k; if (k >= 0) { const h = hs[k]; const num = h.querySelector('.gd-n')?.textContent; bar.innerHTML = `${num ? `<span>${esc(num)}</span>` : ''}${esc([...h.childNodes].filter(x => !(x.classList && x.classList.contains('gd-n'))).map(x => x.textContent).join('').trim())}`; } }
+      bar.classList.toggle('on', k >= 0);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
+    addEventListener('scroll', on, { passive: true }); calc();
+    stickOff = () => { removeEventListener('scroll', on); bar.remove(); stickOff = null; };
+  }
+  function reveal() {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const els = [...$main.querySelectorAll('.gd-item, .gd-cm, .gd-flag, .gd-h2')].filter(el => el.getBoundingClientRect().top > innerHeight);
+    els.forEach(el => el.classList.add('gd-rv'));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => io.observe(el));
+    setTimeout(() => els.forEach(el => el.classList.add('in')), 20000);   // กันพลาด: แสดงทั้งหมดแน่นอน
   }
 
   // ---------- ป้ายแจ้งเตือนเล็กๆ ล่างจอ ----------
@@ -746,6 +814,17 @@
     const keys = Object.keys(a).sort((x, y) => a[y].t - a[x].t).slice(0, 300);
     LS.set('gdProg', JSON.stringify(Object.fromEntries(keys.map(k => [k, a[k]]))));
   }
+  function finish(g) {
+    const f = $main.querySelector('.gd-fin'); if (!f || !f.hidden) return;
+    const n = Object.values(progAll()).filter(v => v.p >= 100).length + (progOf(g.slug) >= 100 ? 0 : 1);
+    f.querySelector('[data-fin-n]').textContent = n > 1 ? ` · อ่านจบรวม ${toTh(n)} เรื่องแล้ว` : ' · เรื่องแรกของคุณ!';
+    f.querySelector('.gd-fin-m').innerHTML = mascot('party', 96);
+    const sv = f.querySelector('[data-fin-save]'); const paintS = () => { sv.textContent = isSaved(g.slug) ? '★ เก็บไว้แล้ว' : '⭐ เก็บไว้'; };
+    sv.onclick = () => { toggleSaved(g); paintS(); }; paintS();
+    f.querySelector('[data-fin-snap]')?.addEventListener('click', () => snapSummary(g));
+    f.querySelector('[data-fin-next]').onclick = () => { const a = $main.querySelector('.gd-next .gd-lc'); if (a) location.href = a.getAttribute('href'); else location.href = '/guide'; };
+    f.hidden = false; requestAnimationFrame(() => f.classList.add('on'));
+  }
   let progOff = null;
   function readProgress(g) {
     progOff?.();
@@ -764,7 +843,7 @@
       fill.style.width = (p * 100).toFixed(1) + '%';
       walker.style.left = `calc(${(p * 100).toFixed(1)}% - ${(p * 34).toFixed(1)}px)`;
       bar.classList.add('walk'); clearTimeout(idle); idle = setTimeout(() => bar.classList.remove('walk'), 220);
-      if (p >= 0.985 && !done) { done = true; walker.innerHTML = mascot('party', 34); bar.classList.add('done'); setTimeout(() => bar.classList.remove('done'), 3200); }
+      if (p >= 0.985 && !done) { done = true; walker.innerHTML = mascot('party', 34); bar.classList.add('done'); setTimeout(() => bar.classList.remove('done'), 3200); if (moved && g) finish(g); }
       else if (p < 0.9 && done) { done = false; walker.innerHTML = mascot('curious', 34); }
       if (moved && g) { const pc = Math.round(p * 100); if (pc > best + 4 || (pc >= 98 && best < 100)) { best = pc >= 98 ? 100 : pc; setProg(g.slug, best, g); } }
     };
@@ -1034,6 +1113,45 @@ html.gd-dark .gd-pubcat button { background: #131D2B; border-color: #273447; col
 html.gd-dark .gd-prob-g button { background: #131D2B; border-color: #273447; box-shadow: 0 2px 0 #070C13; } html.gd-dark .gd-prob-g button[aria-expanded="true"] { background: #2A1F14; border-color: #F08A24; }
 html.gd-dark .gd-prob-out { background: #10161F; border-color: #5A3D1D; }
 html.gd-dark .gd-ctamid { background: #131D2B; border-color: #5A3D1D; color: var(--ink); }
+.gd-vd { display: inline-block; font-weight: 800; font-size: .92em; border-radius: 8px; padding: 1px 9px; margin-right: 7px; vertical-align: 1px; white-space: nowrap; }
+.gd-vd.ok { background: #DDF3E8; color: #17734f; } .gd-vd.no { background: #FBE3E5; color: #B3303B; } .gd-vd.must { background: #FFEFD6; color: #9A4A06; } .gd-vd.free { background: #E4EEFB; color: #1d4f91; }
+html.gd-dark .gd-vd.ok { background: #12302A; color: #6FD3AE; } html.gd-dark .gd-vd.no { background: #3A1A1F; color: #FF9AA3; } html.gd-dark .gd-vd.must { background: #2E2210; color: #F2B66A; } html.gd-dark .gd-vd.free { background: #142338; color: #8DBBF2; }
+@media (max-width: 1023.98px) {
+  .gd-q { font-size: 16px; line-height: 1.55; }
+  .gd-a { font-size: 15.5px; line-height: 1.78; padding: 10px 12px; }
+  .gd-sum li { font-size: 15.5px; line-height: 1.75; margin: 3px 0; }
+  .gd-h2 { font-size: 20px; scroll-margin-top: 110px; }
+}
+.gd-a { color: #33415A; text-wrap: pretty; } .gd-q { text-wrap: pretty; } .gd-sum li { text-wrap: pretty; }
+html.gd-dark .gd-a { color: #C3CCD8; }
+.gd-stick { position: fixed; left: 0; right: 0; z-index: 19; display: flex; align-items: center; gap: 8px; padding: 7px clamp(16px, 4vw, 40px); background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid #E6EAF0; font-size: 14px; font-weight: 700; color: #14202E; transform: translateY(-110%); opacity: 0; transition: transform .2s, opacity .2s; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gd-stick.on { transform: none; opacity: 1; }
+.gd-stick span { flex: none; min-width: 22px; height: 22px; border-radius: 50%; background: #0E1A2B; color: #fff; font-size: 12px; display: grid; place-items: center; }
+@media (min-width: 1024px) { .gd-stick { display: none; } }
+html.gd-dark .gd-stick { background: rgba(11, 18, 28, .94); border-color: #273447; color: var(--ink); } html.gd-dark .gd-stick span { background: #F08A24; color: #1b1006; }
+.gd-skel i { display: block; height: 14px; border-radius: 7px; margin: 10px 0; background: linear-gradient(90deg, #E9ECF1 25%, #F4F6F9 50%, #E9ECF1 75%); background-size: 200% 100%; animation: gdSk 1.2s linear infinite; }
+.gd-skel i.big { height: 26px; } .gd-skel .w30 { width: 30%; } .gd-skel .w40 { width: 40%; } .gd-skel .w50 { width: 50%; } .gd-skel .w60 { width: 60%; } .gd-skel .w70 { width: 70%; } .gd-skel .w80 { width: 80%; } .gd-skel .w90 { width: 90%; }
+.gd-skel .cv { display: flex; gap: 14px; align-items: center; background: #FBF6EC; border-radius: 16px; padding: 14px; margin: 10px 0 16px; } .gd-skel .cv > div { flex: 1; }
+.gd-skel .art { width: 130px; height: 140px; border-radius: 12px; flex: none; margin: 0; }
+.gd-skel .box { background: #fff; border: 2px solid #EEE7D8; border-radius: 16px; padding: 8px 16px; margin: 12px 0; min-height: 40px; } .gd-skel .box.tall { height: 170px; }
+@keyframes gdSk { to { background-position: -200% 0; } }
+html.gd-dark .gd-skel i { background: linear-gradient(90deg, #1A2636 25%, #223047 50%, #1A2636 75%); background-size: 200% 100%; } html.gd-dark .gd-skel .cv { background: #131D2B; } html.gd-dark .gd-skel .box { background: #131D2B; border-color: #273447; }
+.gd-rv { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; } .gd-rv.in { opacity: 1; transform: none; }
+.gd-fin { display: flex; align-items: center; gap: 16px; margin: 28px 0 10px; padding: 18px 20px; border-radius: 20px; background: radial-gradient(circle at 15% 50%, #FFF4C9, transparent 55%), linear-gradient(135deg, #FFF6E8, #FFE3C4); border: 2px solid #F3C79A; opacity: 0; transform: translateY(16px) scale(.98); transition: opacity .45s, transform .45s cubic-bezier(.2, .9, .3, 1.3); }
+.gd-fin.on { opacity: 1; transform: none; }
+.gd-fin-m { flex: none; line-height: 0; }
+.gd-fin h2 { margin: 0 0 4px; font-size: 22px; color: #14202E; } .gd-fin p { margin: 0; color: #5a4a30; font-size: 15px; }
+.gd-fin-b { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.gd-fin-b button { font: inherit; font-size: 14px; font-weight: 700; border: 1.5px solid #E6CBA2; background: #fff; color: #5a3a10; border-radius: 12px; padding: 8px 14px; cursor: pointer; }
+.gd-fin-b button.p { background: #F08A24; border-color: #F08A24; color: #1b1006; }
+@media (max-width: 520px) { .gd-fin { flex-direction: column; text-align: center; } .gd-fin-b { justify-content: center; } }
+html.gd-dark .gd-fin { background: linear-gradient(135deg, #1E1710, #2A1F14); border-color: #5A3D1D; } html.gd-dark .gd-fin h2 { color: #FFE9C7; } html.gd-dark .gd-fin p { color: #E0C49A; } html.gd-dark .gd-fin-b button { background: #131D2B; color: var(--ink); border-color: #5A3D1D; } html.gd-dark .gd-fin-b button.p { background: #F08A24; color: #1b1006; }
+.gd-mstats { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+.gd-ms-k { flex: 1 1 90px; background: #fff; border: 1px solid #E6EAF0; border-radius: 14px; padding: 10px 14px; } .gd-ms-k b { display: block; font-size: 26px; color: #E8791A; line-height: 1.2; } .gd-ms-k small { color: var(--ink-3); font-size: 12.5px; }
+.gd-ms-b { flex: 2 1 240px; display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #FFF6E8, #FFE7CC); border: 1px solid #F3C79A; border-radius: 14px; padding: 10px 14px; } .gd-ms-b > span { font-size: 34px; } .gd-ms-b p { margin: 0; } .gd-ms-b b { display: block; font-size: 16px; } .gd-ms-b small { color: #8a5a1e; font-size: 12.5px; }
+.gd-ms-c { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 6px; } .gd-ms-c span { font-size: 12.5px; background: #F1F3F6; border-radius: 999px; padding: 3px 10px; color: var(--ink-2); } .gd-ms-c b { color: #E8791A; }
+html.gd-dark .gd-ms-k { background: #131D2B; border-color: #273447; } html.gd-dark .gd-ms-b { background: linear-gradient(135deg, #1E1710, #2A1F14); border-color: #5A3D1D; } html.gd-dark .gd-ms-b small { color: #E0B878; } html.gd-dark .gd-ms-c span { background: #1A2636; }
+@media (prefers-reduced-motion: reduce) { .gd-rv { opacity: 1 !important; transform: none !important; } .gd-fin { transition: none; } .gd-skel i { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .gd-ctamid { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
