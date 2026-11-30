@@ -132,6 +132,7 @@
             <div class="gd-grid">${G.items.map(lcard).join('')}</div>${moreBtn(G)}</section>`;
 
   async function viewList() {
+    document.querySelector('.gd-toc')?.remove();
     document.title = 'เรียนรู้กฎหมายแบบภาษาง่าย · Vellum';
     try {
       const d = await get(listUrl({}));
@@ -226,16 +227,65 @@
       </div>
       ${g.summary.length ? `<div class="gd-sum" data-say><h2>สรุปใน 30 วินาที</h2><ul>${g.summary.map(s => `<li>${hlA(s)}</li>`).join('')}</ul></div>` : ''}
       <div id="gd-body">
-      ${g.sections.map(s => `<h2 class="gd-h2" data-say><span class="gd-n" aria-hidden="true">${++n}</span>${esc(s.title)}</h2>
+      ${g.sections.map(s => `<h2 class="gd-h2" id="gd-s${n + 1}" data-say><span class="gd-n" aria-hidden="true">${++n}</span>${esc(s.title)}</h2>
         ${s.panel && window.VCComic ? VCComic.panel(s.panel.scene, (prevMood = pickMood(s.panel.mood, g.slug + '#' + n, prevMood)), hlB(s.panel.say), 'ตอนที่ ' + n, 'p' + n, s.panel.layout, s.panel.bubble) : ''}
         ${s.items.map(it => `<div class="gd-item" data-say><p class="gd-q">${esc(it.q)}</p><p class="gd-a">${hlA(it.a)}</p>
           ${it.cite.length ? `<div class="gd-cites">${it.cite.map(citeBtn).join('')}</div>` : ''}</div>`).join('')}`).join('')}
-      ${g.redFlags.length ? `<h2 class="gd-h2" data-say>🚩 เจอแบบนี้ในสัญญา ระวัง</h2>${g.redFlags.map(f => `<div class="gd-flag" data-say><b>${esc(f.text)}</b>${f.note ? `<br>${esc(f.note)}` : ''}</div>`).join('')}` : ''}
+      ${g.redFlags.length ? `<h2 class="gd-h2" id="gd-flags" data-say>🚩 เจอแบบนี้ในสัญญา ระวัง</h2>${g.redFlags.map(f => `<div class="gd-flag" data-say><b>${esc(f.text)}</b>${f.note ? `<br>${esc(f.note)}` : ''}</div>`).join('')}` : ''}
       </div>
       ${g.cta ? `<div class="gd-cta"><p>${esc(g.cta.text)}</p><a href="${esc(g.cta.href)}">${esc(g.cta.button)}</a></div>` : ''}
       <p class="gd-disc">ข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำปรึกษากฎหมาย · ตัวบทที่อ้างอิงดึงจากคลังกฎหมายของ Vellum (ฉบับรวมกฤษฎีกา) · หากมีข้อพิพาทควรปรึกษาทนายความ</p>`;
 
     $main.addEventListener('click', e => { const b = e.target.closest('button.gd-law'); if (b) openCite(b); });
+    deskToc();
+  }
+
+  // ---------- จอคอม: ตัวใหญ่ขึ้น ไฮไลต์น้อยลง ปกใหญ่ขึ้น สารบัญข้างซ้าย (มือถือไม่เปลี่ยน) ----------
+  (() => {
+    const st = document.createElement('style');
+    st.textContent = `@media (min-width: 1024px) {
+  .gd-main { max-width: 820px; }
+  .gd-q { font-size: 18px; line-height: 1.6; }
+  .gd-a { font-size: 17.5px; line-height: 1.85; padding: 12px 16px; margin-top: 10px; }
+  .gd-item { padding: 18px 22px 18px 58px; margin-bottom: 14px; }
+  .gd-sum { padding: 16px 22px; } .gd-sum h2 { font-size: 18px; } .gd-sum li { font-size: 17.5px; line-height: 1.85; margin: 2px 0; }
+  .gd-h2 { font-size: 24px; margin: 36px 0 14px; scroll-margin-top: 80px; }
+  .gd-flag { font-size: 16.5px; line-height: 1.7; padding: 14px 18px; }
+  .gd-cta p, .gd-disc { font-size: 16px; }
+  .gd-a .gd-hl:nth-of-type(n+3), .gd-sum li .gd-hl:nth-of-type(n+3) { background: none; padding: 0; }
+  .gd-a .gd-hl { font-weight: 600; }
+  .gd-cover { padding: 20px 24px; gap: 24px; border-radius: 20px; }
+  .gd-cover h1 { font-size: 34px; line-height: 1.3; }
+  .gd-cover small { font-size: 14px; padding: 2px 12px; margin-bottom: 10px; }
+  .gd-cover:not([data-layout="banner"]) .gd-cover-art { zoom: 1.4; }
+  .gd-cover[data-layout="banner"] .gd-cover-art { height: 230px; }
+  .gd-cover > .gd-cover-m { zoom: 1.3; }
+}
+.gd-toc { display: none; }
+@media (min-width: 1280px) {
+  .gd-toc { display: block; position: fixed; top: 130px; left: calc(50% - 410px - 250px); width: 220px; max-height: calc(100vh - 160px); overflow: auto; font-size: 14.5px; line-height: 1.45; }
+  .gd-toc b { display: block; font-size: 13px; color: #8a7a5c; letter-spacing: .02em; margin: 0 0 8px 12px; }
+  .gd-toc a { display: block; padding: 7px 12px; border-left: 3px solid #eadfc8; color: #5b5140; text-decoration: none; }
+  .gd-toc a:hover { color: #1f2a3a; background: #fbf6ea; }
+  .gd-toc a.on { border-left-color: #d9731a; color: #1f2a3a; font-weight: 700; background: #fff6ea; }
+}`;
+    document.head.appendChild(st);
+  })();
+  let tocObs = null;
+  function deskToc() {
+    document.querySelector('.gd-toc')?.remove(); tocObs?.disconnect();
+    const hs = [...$main.querySelectorAll('.gd-h2[id]')];
+    if (hs.length < 2) return;
+    const nav = document.createElement('nav');
+    nav.className = 'gd-toc'; nav.setAttribute('aria-label', 'สารบัญ');
+    nav.innerHTML = '<b>ในเรื่องนี้</b>' + hs.map(h => `<a href="#${esc(h.id)}">${esc([...h.childNodes].filter(x => !(x.classList && x.classList.contains('gd-n'))).map(x => x.textContent).join('').trim())}</a>`).join('');
+    nav.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    document.body.appendChild(nav);
+    const as = [...nav.querySelectorAll('a')];
+    const mark = () => { let k = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) k = i; }); as.forEach((x, i) => x.classList.toggle('on', i === k)); };
+    let raf = 0; const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; mark(); }); };
+    addEventListener('scroll', onScroll, { passive: true }); mark();
+    tocObs = { disconnect: () => removeEventListener('scroll', onScroll) };
   }
 
   // ---------- แผ่นตัวบท ----------
