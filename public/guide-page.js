@@ -126,23 +126,32 @@
   function syncSaved(g) { const a = savedList(); const x = a.find(y => y.slug === g.slug); if (!x) return; x.updated = g.updated; x.title = g.title; x.cardText = g.cardText; LS.set('gdSaved', JSON.stringify(a)); synced = true; }
   let synced = false;
   function markSeen(g) { const a = savedList(); const x = a.find(y => y.slug === g.slug); if (!x) return; x.seenUpd = g.updated || ''; x.updated = g.updated || x.updated; LS.set('gdSaved', JSON.stringify(a)); }
+  const pubTotal = n => { const el = document.querySelector('[data-pubtotal]'); if (el && n != null) el.textContent = toTh(Number(n).toLocaleString('en-US')); };
+  const pubPill = g => `<button type="button" class="gd-pub${g.published ? ' on' : ''}" data-pub="${esc(g.slug)}" aria-pressed="${g.published}">${g.published ? '👁 เผยแพร่แล้ว' : '🔒 ร่าง · กดเพื่อเผยแพร่'}</button>`;
+  async function setPublish(body) {
+    const res = await fetch('/api/guides/admin/publish', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    let d = null; try { d = await res.json(); } catch {}
+    if (!res.ok) throw new Error(d?.error || 'บันทึกไม่สำเร็จ');
+    return d;
+  }
   const cardData = new Map();   // slug → ข้อมูลการ์ด (ใช้ตอนกดดาวบนการ์ด)
   const isSaved = slug => savedList().some(x => x.slug === slug);
   const lcard = g => (cardData.set(g.slug, g), `<a class="gd-lc" href="/guide/${esc(g.slug)}">
           <button type="button" class="gd-lcstar${isSaved(g.slug) ? ' on' : ''}" data-star="${esc(g.slug)}" aria-pressed="${isSaved(g.slug)}" aria-label="${isSaved(g.slug) ? 'เอาออกจากที่บันทึกไว้' : 'เก็บไว้อ่านทีหลัง'}" title="เก็บไว้อ่านทีหลัง">${isSaved(g.slug) ? '★' : '☆'}</button>
           <div class="gd-lc-img" aria-hidden="true" data-sc="${esc(g.scene)}" data-mz="${esc(pickMood(g.mood, g.slug + '#c'))}" data-k="${++cardK}"></div>
           <div class="gd-lc-body">
-            <span class="gd-lc-tag"><span class="gd-lc-cat">${g.categoryIcon ? esc(g.categoryIcon) + ' ' : ''}${esc(g.category)}</span>คู่มือ${g.minutes ? ` · ${toTh(g.minutes)} นาที` : ''}${g.reviewed ? '' : '<span class="gd-lc-draft">ฉบับร่าง</span>'}</span>
+            <span class="gd-lc-tag"><span class="gd-lc-cat">${g.categoryIcon ? esc(g.categoryIcon) + ' ' : ''}${esc(g.category)}</span>คู่มือ${g.minutes ? ` · ${toTh(g.minutes)} นาที` : ''}${g.reviewed || g.published !== false ? '' : '<span class="gd-lc-draft">ฉบับร่าง</span>'}</span>
             <h3>${esc(g.title)}</h3>
             <p>${hl(g.cardText || g.intro)}</p>
             <span class="gd-lc-foot"><span class="gd-lc-go">อ่านคู่มือ →</span>${g.updated ? `<span class="gd-lc-upd">อัปเดต ${esc(thDate(g.updated))}</span>` : ''}</span>
-          </div>${cardExtra(g)}</a>`);
+          </div>${typeof g.published === 'boolean' ? pubPill(g) : ''}${cardExtra(g)}</a>`);
   const moreBtn = G => {
     const left = G.count - G.offset - G.items.length;
     return left > 0 ? `<button type="button" class="gd-more" data-more="${esc(G.name)}" data-next="${G.offset + G.items.length}"><span>ดูเพิ่มอีก ${toTh(Math.min(PAGE, left).toLocaleString('en-US'))} เรื่อง <span aria-hidden="true">↓</span></span>${left > PAGE ? `<small>เหลืออีก ${toTh(left.toLocaleString('en-US'))} เรื่อง</small>` : ''}</button>` : '';
   };
+  let pubInfo = null;   // แอดมิน: จำนวนที่เผยแพร่แล้ว
   const secHtml = G => `<section class="gd-sec" data-sec="${esc(G.name)}">
-            <h2>${G.icon ? `<span class="gd-ic" aria-hidden="true">${esc(G.icon)}</span>` : ''}${esc(G.name)}<span class="gd-sec-n">${toTh(G.count.toLocaleString('en-US'))} เรื่อง</span></h2>
+            <h2>${G.icon ? `<span class="gd-ic" aria-hidden="true">${esc(G.icon)}</span>` : ''}${esc(G.name)}<span class="gd-sec-n">${toTh(G.count.toLocaleString('en-US'))} เรื่อง</span>${pubInfo ? `<span class="gd-pubcat">👁 ${toTh(pubInfo.byCat[G.name] || 0)}/${toTh(G.count)} <button type="button" data-pubcat="${esc(G.name)}" data-on="1">เผยแพร่ทั้งหมวด</button><button type="button" data-pubcat="${esc(G.name)}" data-on="0">ซ่อนทั้งหมวด</button></span>` : ''}</h2>
             ${G.note ? `<p class="gd-sec-d">${esc(G.note)}</p>` : ''}
             <div class="gd-grid">${G.items.map(lcard).join('')}</div>${moreBtn(G)}</section>`;
 
@@ -151,6 +160,7 @@
     document.title = 'เรียนรู้กฎหมายแบบภาษาง่าย · Vellum';
     try {
       const d = await get(listUrl({}));
+      pubInfo = d.isAdmin ? (d.pub || { total: 0, all: 0, byCat: {} }) : null;
       const all = d.all || [];
       const sum = all.reduce((n, c) => n + c.count, 0);
       $main.classList.add('is-list');
@@ -162,7 +172,7 @@
         </aside>` : '';
       $main.innerHTML = `<h1 class="gd-lh">รู้ก่อนเซ็น<em>เรื่องที่คุณเจอ</em></h1>
         <p class="gd-lsub">อ่านง่าย ภาษาง่าย พร้อมตัวบทจริงทุกข้อ</p>
-        ${d.isAdmin ? '<div class="gd-draft">คุณเห็นคู่มือฉบับร่างด้วยเพราะเป็นแอดมิน · คนทั่วไปจะเห็นเฉพาะเรื่องที่ตั้ง "reviewed": true แล้ว</div>' : ''}
+        ${d.isAdmin ? `<div class="gd-draft gd-adminbar">🛠️ แอดมิน · คนทั่วไปเห็น <b data-pubtotal>${toTh((d.pub?.total || 0).toLocaleString('en-US'))}</b> จาก ${toTh((d.pub?.all || 0).toLocaleString('en-US'))} เรื่อง · กด 🔒/👁 บนการ์ด หรือปุ่มข้างชื่อหมวด เพื่อเปิด/ปิดให้คนทั่วไปอ่าน${d.pub && !d.pub.ready ? ' · ⚠️ ฐานข้อมูลยังไม่พร้อม' : ''}<br><small>เปิดให้อ่านได้ ≠ ตรวจโดยนักกฎหมาย — เรื่องที่ยังไม่ตรวจจะขึ้นป้าย "รอนักกฎหมายตรวจ" ให้ผู้อ่านเห็นเสมอ</small></div>` : ''}
         ${all.length > 1 ? `<nav class="gd-chips" aria-label="เลือกหมวด"><button type="button" class="on" aria-pressed="true" data-cat="">ทั้งหมด</button>${all.map(c => `<button type="button" aria-pressed="false" data-cat="${esc(c.name)}">${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}</button>`).join('')}</nav>` : ''}
         <div class="gd-lay">${side}<div class="gd-lmain"><div class="gd-res"></div></div></div>`;
       const $res = $main.querySelector('.gd-res');
@@ -174,7 +184,7 @@
       document.addEventListener('gd-saved', onSaved);
       const render = r => {
         const savedHtml = savedSec(!cat && !q);
-        $res.innerHTML = savedHtml + (r.cats.length ? r.cats.map(secHtml).join('')
+        $res.innerHTML = (!cat && !q ? problemsHtml() : '') + savedHtml + (r.cats.length ? r.cats.map(secHtml).join('')
           : (sum ? '<p class="gd-empty gd-nofind">ไม่พบคู่มือที่ตรงกับคำค้น ลองคำอื่นดูนะครับ</p>' : '<p class="gd-empty">ยังไม่มีเรื่องที่เผยแพร่ เร็ว ๆ นี้จะมีเพิ่มครับ</p>'));
         lazyCards();
         if (synced) { synced = false; onSaved(); }
@@ -195,7 +205,33 @@
       let tq = 0;
       if ($q) $q.addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(() => { const v = $q.value.trim(); if (v !== q) { q = v; reload(); } }, 300); });
       // ปุ่ม "ดูเพิ่ม" ของแต่ละหมวด: ขอการ์ดชุดถัดไปแล้วต่อท้าย
-      $res.addEventListener('click', e => {
+      $res.addEventListener('click', async e => {
+        const pb = e.target.closest('[data-pub]');
+        if (pb) {
+          e.preventDefault(); e.stopPropagation(); if (pb.disabled) return; pb.disabled = true;
+          const on = !pb.classList.contains('on');
+          try {
+            const r = await setPublish({ slugs: [pb.dataset.pub], on });
+            document.querySelectorAll(`[data-pub="${CSS.escape(pb.dataset.pub)}"]`).forEach(x => { x.classList.toggle('on', on); x.textContent = on ? '👁 เผยแพร่แล้ว' : '🔒 ร่าง · กดเพื่อเผยแพร่'; x.closest('.gd-lc')?.querySelector('.gd-lc-draft')?.toggleAttribute('hidden', on); });
+            const cat = cardData.get(pb.dataset.pub)?.category; if (cat && pubInfo) pubInfo.byCat[cat] = (pubInfo.byCat[cat] || 0) + (on ? 1 : -1);
+            pubTotal(r.total); toast(on ? '👁 เปิดให้คนทั่วไปอ่านแล้ว' : '🔒 ซ่อนจากคนทั่วไปแล้ว');
+          } catch (err) { toast('⚠️ ' + err.message); } finally { pb.disabled = false; }
+          return;
+        }
+        const pc = e.target.closest('[data-pubcat]');
+        if (pc) {
+          const on = pc.dataset.on === '1', name = pc.dataset.pubcat;
+          const t = toast(`<span>${on ? 'เปิดให้คนทั่วไปอ่าน' : 'ซ่อนจากคนทั่วไป'} ทุกเรื่องในหมวด “${esc(name)}”?</span><button type="button" data-go>ยืนยัน</button><button type="button" data-x aria-label="ยกเลิก">✕</button>`, 10000);
+          t.querySelector('[data-x]').onclick = hideToast;
+          t.querySelector('[data-go]').onclick = async () => {
+            hideToast();
+            try { const r = await setPublish({ category: name, on }); pubTotal(r.total); toast(`${on ? '👁 เปิด' : '🔒 ซ่อน'}แล้ว ${toTh(r.count)} เรื่อง`); setTimeout(() => location.reload(), 900); }
+            catch (err) { toast('⚠️ ' + err.message); }
+          };
+          return;
+        }
+        const pr = e.target.closest('[data-prob]'); if (pr) { showProblem(pr.closest('.gd-prob'), +pr.dataset.prob, pr); return; }
+        const pm = e.target.closest('.gd-prob-more'); if (pm && $q) { $q.value = pm.dataset.q; $q.dispatchEvent(new Event('input')); $q.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
         const law = e.target.closest('.gd-qs button.gd-law'); if (law) { e.stopPropagation(); openCite(law); return; }
         const all = e.target.closest('.gd-qs-all'); if (all) { const t = all.nextElementSibling; all.previousElementSibling.insertAdjacentHTML('beforeend', t.innerHTML); t.remove(); all.remove(); return; }
         const un = e.target.closest('[data-unq]'); if (un) {
@@ -241,7 +277,8 @@
     const coverMood = pickMood(g.mood, g.slug + '#c');
     let prevMood = coverMood;
     $main.innerHTML = `
-      ${g.reviewed ? '' : `<div class="gd-draft" role="note">ฉบับร่าง · ยังไม่ผ่านการตรวจโดยนักกฎหมาย${g.isAdmin ? ' · ตอนนี้เห็นเฉพาะแอดมิน' : ''}</div>`}
+      ${g.isAdmin ? `<div class="gd-draft gd-adminbar" role="note">🛠️ ${g.published ? '👁 เปิดให้คนทั่วไปอ่านแล้ว' : '🔒 ฉบับร่าง · ตอนนี้เห็นเฉพาะแอดมิน'}${g.reviewed ? ' · ✓ ตรวจโดยนักกฎหมายแล้ว' : ' · ยังไม่ผ่านการตรวจโดยนักกฎหมาย'}
+        ${g.reviewed ? '' : `<button type="button" class="gd-pub${g.published ? ' on' : ''}" data-pubone="${esc(g.slug)}">${g.published ? 'ซ่อนจากคนทั่วไป' : 'เปิดให้คนทั่วไปอ่านเรื่องนี้'}</button>`}</div>` : ''}
       <div class="gd-crumb"><a href="/guide">เรียนรู้</a> › ${esc(g.category)}</div>
       ${g.coverLines.length ? `<div class="gd-cover"${window.VCComic ? ` data-bg="${esc(g.scene)}"` : ''}${g.coverLayout ? ` data-layout="${esc(g.coverLayout)}"` : ''}>${window.VCComic ? VCComic.coverBg(g.scene) : ''}
         ${g.coverLayout === 'banner' && window.VCComic && VCComic.coverWide && VCComic.coverWide(g.scene) ? `<div class="gd-cover-art" aria-hidden="true">${VCComic.coverWide(g.scene, 'cw')}<span class="gd-cover-m">${mascot(coverMood, 78)}</span></div>`
@@ -263,14 +300,20 @@
           ${it.cite.length ? `<div class="gd-cites">${it.cite.map(citeBtn).join('')}</div>` : ''}</div></div>`).join('')}`).join('')}
       ${g.redFlags.length ? `<h2 class="gd-h2" id="gd-flags" data-say>🚩 เจอแบบนี้ในสัญญา ระวัง</h2>${g.redFlags.map(f => `<div class="gd-flag" data-say><b>${esc(f.text)}</b>${f.note ? `<br>${esc(f.note)}` : ''}</div>`).join('')}` : ''}
       </div>
-      ${g.cta ? `<div class="gd-cta"><p>${esc(g.cta.text)}</p><a href="${esc(g.cta.href)}">${esc(g.cta.button)}</a></div>` : ''}
+      ${g.cta ? ctaHtml(g) : ''}
       <p class="gd-disc">ข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำปรึกษากฎหมาย · ตัวบทที่อ้างอิงดึงจากคลังกฎหมายของ Vellum (ฉบับรวมกฤษฎีกา) · หากมีข้อพิพาทควรปรึกษาทนายความ</p>`;
 
     $main.addEventListener('click', e => { const b = e.target.closest('button.gd-law'); if (b) openCite(b); });
     deskToc();
     readProgress(g);
     readNext(g);
+    ctaMid(g);
     qLinks(g);
+    $main.querySelector('[data-pubone]')?.addEventListener('click', async e => {
+      const b = e.currentTarget; b.disabled = true;
+      try { await setPublish({ slugs: [g.slug], on: !g.published }); toast(!g.published ? '👁 เปิดให้คนทั่วไปอ่านแล้ว' : '🔒 ซ่อนแล้ว'); setTimeout(() => location.reload(), 800); }
+      catch (err) { toast('⚠️ ' + err.message); b.disabled = false; }
+    });
     saveBtn(g);
     qStars(g);
     markSeen(g);
@@ -391,6 +434,39 @@
     const paint = () => { const on = savedList().some(x => x.slug === g.slug); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '⭐ บันทึกไว้แล้ว' : '☆ เก็บไว้อ่านทีหลัง'; };
     b.addEventListener('click', () => { toggleSaved(g); paint(); });
     meta.appendChild(b); paint();
+  }
+
+  // ---------- เริ่มจากปัญหาของคุณ: ปุ่มสถานการณ์ → ค้นหลายคำพร้อมกัน แล้วรวมเรื่องที่ตรงหลายคำขึ้นก่อน ----------
+  const PROBLEMS = [
+    ['💼', 'โดนเลิกจ้าง / ให้ออก', ['เลิกจ้าง', 'ค่าชดเชย', 'ไล่ออก']],
+    ['💸', 'นายจ้างไม่จ่าย / หักเงิน', ['ค้างจ่าย', 'หักค่าจ้าง', 'ค่าจ้าง']],
+    ['🏠', 'เช่าห้อง / คืนเงินประกัน', ['เงินประกัน', 'มัดจำ', 'ผู้เช่า']],
+    ['🚨', 'โดนหลอก / โอนเงินผิด', ['มิจฉาชีพ', 'หลอก', 'โอนเงิน']],
+    ['📞', 'โดนทวงหนี้', ['ทวงหนี้', 'ดอกเบี้ย', 'บัตรเครดิต']],
+    ['🤝', 'ค้ำประกัน / ให้ยืมเงิน', ['ค้ำประกัน', 'ยืมเงิน', 'กู้']],
+    ['👪', 'มรดก / พินัยกรรม', ['มรดก', 'พินัยกรรม', 'ทายาท']],
+    ['🛒', 'ซื้อของแล้วมีปัญหา', ['ชำรุด', 'ผู้บริโภค', 'คืนเงิน']],
+  ];
+  function problemsHtml() {
+    return `<section class="gd-prob" aria-label="เริ่มจากปัญหาของคุณ"><h2>${mascot('wave', 40)}<span>เริ่มจากปัญหาของคุณ<small>เลือกเรื่องที่ตรงที่สุด เดี๋ยวน้องม้วนหาคู่มือที่ควรอ่านก่อนให้</small></span></h2>
+      <div class="gd-prob-g">${PROBLEMS.map((p, i) => `<button type="button" data-prob="${i}" aria-expanded="false"><span aria-hidden="true">${p[0]}</span>${esc(p[1])}</button>`).join('')}</div>
+      <div class="gd-prob-out" hidden></div></section>`;
+  }
+  async function showProblem(sec, i, btn) {
+    const out = sec.querySelector('.gd-prob-out'), was = btn.getAttribute('aria-expanded') === 'true';
+    sec.querySelectorAll('[data-prob]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    if (was) { out.hidden = true; return; }
+    btn.setAttribute('aria-expanded', 'true'); out.hidden = false;
+    const [ic, name, terms] = PROBLEMS[i];
+    out.innerHTML = `<p class="gd-prob-load">${mascot('inspect', 46)} กำลังหาคู่มือเรื่อง “${esc(name)}”…</p>`;
+    const hits = new Map();
+    const res = await Promise.all(terms.map((t, k) => get(listUrl({ q: t, limit: 20 })).then(d => [d, terms.length - k]).catch(() => null)));
+    if (btn.getAttribute('aria-expanded') !== 'true') return;
+    res.forEach(r => r && (r[0].cats || []).forEach(G => G.items.forEach((x, pos) => { const h = hits.get(x.slug) || { x, n: 0 }; h.n += r[1] * 10 + Math.max(0, 10 - pos) / 10; hits.set(x.slug, h); })));
+    const top = [...hits.values()].sort((a, b) => b.n - a.n).slice(0, 6).map(h => h.x);
+    out.innerHTML = top.length ? `<div class="gd-prob-h"><b>${ic} ${esc(name)}</b> · อ่าน ${toTh(top.length)} เรื่องนี้ก่อน<button type="button" class="gd-prob-more" data-q="${esc(terms[0])}">ดูทั้งหมดที่เกี่ยวข้อง ›</button></div><div class="gd-grid">${top.map(lcard).join('')}</div>`
+      : `<p class="gd-prob-load">${mascot('sad', 46)} ยังไม่มีคู่มือเรื่องนี้ที่เปิดให้อ่าน ลองค้นหาด้วยคำของคุณเองด้านบนได้เลย</p>`;
+    lazyCards();
   }
 
   // ---------- ชั้น "ของฉัน" บนหน้ารวม: แถวเดียว ปัดซ้ายขวา การ์ดย่อ · ทั้งหมดอยู่ที่ /guide?mine=1 ----------
@@ -535,6 +611,48 @@
   document.addEventListener('gd-saved', () => {
     document.querySelectorAll('.gd-lcstar').forEach(b => { const on = isSaved(b.dataset.star); b.classList.toggle('on', on); b.textContent = on ? '★' : '☆'; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'เอาออกจากที่บันทึกไว้' : 'เก็บไว้อ่านทีหลัง'); });
   });
+
+  // ---------- ชวนตรวจเอกสารให้ตรงเรื่องที่อ่าน (ท้ายเรื่อง + โผล่ครั้งเดียวตอนอ่านได้ครึ่งเรื่อง) ----------
+  const CTA = {
+    'งานและนายจ้าง': ['📄', 'มีสัญญาจ้าง หนังสือเลิกจ้าง หรือสลิปเงินเดือนอยู่ในมือไหม?', 'ตรวจเอกสารงานของฉัน'],
+    'ที่อยู่อาศัย': ['🏠', 'กำลังจะเซ็นสัญญาเช่า หรือมีสัญญาซื้อขายบ้าน/คอนโด?', 'ตรวจสัญญาบ้านของฉัน'],
+    'เงินและหนี้': ['💳', 'มีสัญญากู้ หนังสือค้ำประกัน หรือจดหมายทวงหนี้?', 'ตรวจเอกสารหนี้ของฉัน'],
+    'ภัยออนไลน์': ['🚨', 'มีแชต ลิงก์ หรือเอกสารที่ส่งมาแล้วไม่แน่ใจว่าหลอกไหม?', 'ตรวจเอกสารที่น่าสงสัย'],
+    'ค้าขายและแบรนด์': ['🏪', 'มีสัญญากับคู่ค้า สัญญาแฟรนไชส์ หรือเงื่อนไขแพลตฟอร์ม?', 'ตรวจสัญญาร้านของฉัน'],
+    'สัญญาทั่วไป': ['📝', 'มีสัญญาที่ต้องเซ็นเร็วๆ นี้ไหม?', 'ตรวจสัญญาของฉัน'],
+  };
+  const ctaHref = g => `${g.cta?.href || '/'}${(g.cta?.href || '/').includes('?') ? '&' : '?'}from=guide&g=${encodeURIComponent(g.slug)}`;
+  function ctaHtml(g) {
+    const c = CTA[g.category] || CTA['สัญญาทั่วไป'];
+    return `<div class="gd-cta gd-cta2"><span class="gd-cta-m" aria-hidden="true">${mascot('point+smile+clip+bob', 84) || mascot('happy', 84)}</span><div>
+      <p class="gd-cta-k">${c[0]} ${esc(c[1])}</p><p>${esc(g.cta.text)}</p>
+      <a href="${esc(ctaHref(g))}">${esc(c[2])} →</a><small>อัปโหลดแล้ว Vellum ไฮไลต์ข้อที่ควรระวังให้ · สมัครฟรี</small></div></div>`;
+  }
+  let ctaOff = null;
+  function ctaMid(g) {
+    ctaOff?.();
+    if (!g.cta) return;
+    let shown = false; try { shown = sessionStorage.getItem('gdCtaMid') === '1'; } catch {}
+    if (shown) return;
+    const body = document.getElementById('gd-body'); if (!body) return;
+    const c = CTA[g.category] || CTA['สัญญาทั่วไป'];
+    const el = document.createElement('div'); el.className = 'gd-ctamid'; el.setAttribute('role', 'complementary');
+    el.innerHTML = `<span aria-hidden="true">${mascot('wave', 44)}</span><p><b>${c[0]} ${esc(c[1])}</b><small>ให้ Vellum ช่วยดูเอกสารจริงของคุณ</small></p><a href="${esc(ctaHref(g))}">${esc(c[2])}</a><button type="button" aria-label="ปิด">✕</button>`;
+    const kill = () => { removeEventListener('scroll', on); el.classList.remove('on'); setTimeout(() => el.remove(), 300); ctaOff = null; };
+    el.querySelector('button').onclick = () => { try { sessionStorage.setItem('gdCtaMid', '1'); } catch {} kill(); };
+    el.querySelector('a').onclick = () => { try { sessionStorage.setItem('gdCtaMid', '1'); } catch {} };
+    document.body.appendChild(el);
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const r = body.getBoundingClientRect(), p = -r.top / Math.max(1, r.height - innerHeight * 0.6);
+      if (p > 0.45 && p < 0.9 && !el.classList.contains('on')) { el.classList.add('on'); try { sessionStorage.setItem('gdCtaMid', '1'); } catch {} setTimeout(() => el.classList.contains('on') && kill(), 14000); }
+      if (p >= 0.92) kill();
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(check); };
+    addEventListener('scroll', on, { passive: true });
+    ctaOff = kill;
+  }
 
   // ---------- ป้ายแจ้งเตือนเล็กๆ ล่างจอ ----------
   let toastT = 0;
@@ -874,6 +992,49 @@ html.gd-dark .gd-mc, html.gd-dark .gd-mtabs button, html.gd-dark .gd-mtools inpu
 html.gd-dark .gd-mc-more { background: #1E1710; border-color: #5A3D1D; } html.gd-dark .gd-mc-img { background: #1A2636; }
 html.gd-dark .gd-mtabs button[aria-selected="true"] { background: #F08A24; color: #1b1006; } html.gd-dark .gd-mtabs button[aria-selected="true"] b { background: #1b1006; color: #F08A24; }
 html.gd-dark .gd-mc-p { background: #273447; }
+.gd-pub { font: inherit; font-size: 12px; font-weight: 700; border: 1.5px solid #E0B44A; background: #FFF7D6; color: #6b5000; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.gd-pub.on { border-color: #23946B; background: #E4F4EE; color: #17734f; }
+.gd-lc .gd-pub { position: absolute; z-index: 6; top: 10px; left: 10px; }
+@media (max-width: 1023.98px) { .gd-lc .gd-pub { left: 50px; } }
+.gd-adminbar .gd-pub { margin-left: 8px; }
+.gd-adminbar small { color: #8a6d1e; }
+.gd-pubcat { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+.gd-sec > h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.gd-pubcat button { font: inherit; font-size: 12px; border: 1px solid #DCE1E8; background: #fff; color: var(--ink-2); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+.gd-pubcat button[data-on="1"] { border-color: #23946B; color: #17734f; }
+html.gd-dark .gd-pub { background: #2E2812; color: #F0D98A; } html.gd-dark .gd-pub.on { background: #12302A; color: #6FD3AE; }
+html.gd-dark .gd-pubcat button { background: #131D2B; border-color: #273447; color: var(--ink-2); }
+.gd-prob { margin: 4px 0 18px; }
+.gd-prob h2 { display: flex; align-items: center; gap: 10px; font-size: 20px; margin: 0 0 10px; }
+.gd-prob h2 span { display: flex; flex-direction: column; } .gd-prob h2 small { font-size: 13px; font-weight: 500; color: var(--ink-3); }
+.gd-prob-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 720px) { .gd-prob-g { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.gd-prob-g button { display: flex; align-items: center; gap: 8px; text-align: left; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background: #fff; border: 1.5px solid #E6DCC6; border-radius: 14px; padding: 10px 12px; cursor: pointer; box-shadow: 0 2px 0 #efe6d2; transition: transform .12s, border-color .12s, background .12s; line-height: 1.35; }
+.gd-prob-g button span { font-size: 22px; flex: none; }
+.gd-prob-g button:hover { transform: translateY(-2px); border-color: #F0A55A; }
+.gd-prob-g button[aria-expanded="true"] { background: #FFF1E3; border-color: #E8791A; box-shadow: 0 2px 0 #f3c79a; }
+.gd-prob-out { margin-top: 12px; background: #FFFaF3; border: 1.5px dashed #F3C79A; border-radius: 16px; padding: 12px; animation: gdPop2 .25s ease-out; }
+@keyframes gdPop2 { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.gd-prob-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-2); margin: 0 0 10px; }
+.gd-prob-more { margin-left: auto; font: inherit; font-size: 13px; font-weight: 700; color: #E8791A; background: none; border: 0; cursor: pointer; }
+.gd-prob-load { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--ink-2); font-size: 14px; }
+.gd-cta2 { display: flex; gap: 14px; align-items: center; background: linear-gradient(135deg, #16263D, #24395A); padding: 18px; border-radius: 18px; }
+.gd-cta2 .gd-cta-m { flex: none; line-height: 0; }
+.gd-cta2 p { margin: 0 0 4px; color: #C9D3E0; font-size: 14px; } .gd-cta2 .gd-cta-k { color: #fff; font-weight: 700; font-size: 16.5px; }
+.gd-cta2 a { display: inline-block; margin-top: 8px; padding: 10px 18px; }
+.gd-cta2 small { display: block; color: #8FA0B6; font-size: 12px; margin-top: 6px; }
+@media (max-width: 520px) { .gd-cta2 { flex-direction: column; align-items: flex-start; } .gd-cta2 a { display: block; text-align: center; } }
+.gd-ctamid { position: fixed; z-index: 45; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translate(-50%, 140%); width: min(560px, calc(100vw - 20px)); box-sizing: border-box; display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid #F3C79A; border-radius: 18px; padding: 8px 10px; box-shadow: 0 14px 40px rgba(14, 26, 43, .22); transition: transform .35s cubic-bezier(.2, .9, .3, 1.2); }
+.gd-ctamid.on { transform: translate(-50%, 0); }
+.gd-ctamid > span { line-height: 0; flex: none; }
+.gd-ctamid p { margin: 0; flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.35; } .gd-ctamid p small { display: block; color: var(--ink-3); font-size: 12px; }
+.gd-ctamid a { flex: none; background: #F08A24; color: #1b1006; font-weight: 700; font-size: 13.5px; text-decoration: none; border-radius: 10px; padding: 8px 12px; }
+.gd-ctamid button { flex: none; border: 0; background: none; color: var(--ink-3); font-size: 15px; cursor: pointer; padding: 4px; }
+@media (max-width: 520px) { .gd-ctamid a { padding: 7px 9px; font-size: 12.5px; } .gd-ctamid > span { display: none; } }
+html.gd-dark .gd-prob-g button { background: #131D2B; border-color: #273447; box-shadow: 0 2px 0 #070C13; } html.gd-dark .gd-prob-g button[aria-expanded="true"] { background: #2A1F14; border-color: #F08A24; }
+html.gd-dark .gd-prob-out { background: #10161F; border-color: #5A3D1D; }
+html.gd-dark .gd-ctamid { background: #131D2B; border-color: #5A3D1D; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .gd-ctamid { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
   })();

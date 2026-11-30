@@ -125,12 +125,12 @@ export function readGuide(index, slug) {
 // ตอบ { cats:[{name,icon,note,count,offset,items}], total, all:[{name,icon,count}] }
 //   cats = หมวดที่มีผลลัพธ์ (ถ้าระบุ cat จะมีหมวดเดียว) · items = การ์ดช่วง offset..offset+limit ของหมวดนั้น
 //   all = ทุกหมวดพร้อมจำนวนทั้งหมด (ไม่สนคำค้น) ใช้ทำปุ่มเลือกหมวด
-export function searchGuides(index, { q = '', cat = '', offset = 0, limit = 24, admin = false } = {}) {
+export function searchGuides(index, { q = '', cat = '', offset = 0, limit = 24, admin = false, pub = new Set() } = {}) {
   const terms = plain(q).split(/\s+/).filter(Boolean).slice(0, 8);
   const groups = new Map(), all = new Map();
   for (const x of index.list) {
     const c = x.card;
-    if (!admin && !c.reviewed) continue;
+    if (!admin && !c.reviewed && !pub.has(c.slug)) continue;
     if (!all.has(c.category)) all.set(c.category, { name: c.category, icon: '', count: 0 });
     const A = all.get(c.category); A.count++; if (!A.icon && c.categoryIcon) A.icon = c.categoryIcon;
     if (cat && c.category !== cat) continue;
@@ -139,7 +139,7 @@ export function searchGuides(index, { q = '', cat = '', offset = 0, limit = 24, 
     const G = groups.get(c.category);
     if (!G.icon && c.categoryIcon) G.icon = c.categoryIcon;
     if (!G.note && c.categoryNote) G.note = c.categoryNote;
-    if (G.count >= offset && G.items.length < limit) G.items.push(c);
+    if (G.count >= offset && G.items.length < limit) G.items.push(admin ? { ...c, published: c.reviewed || pub.has(c.slug) } : c);
     G.count++;
   }
   const cats = [...groups.values()];
@@ -165,8 +165,24 @@ function sendJson(req, res, obj, status = 200) {
   res.end(body);
 }
 
-export function mountGuides(app, { getUserFromRequest, isAdmin }) {
+export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
   const index = buildIndex();
+  // เปิดให้คนทั่วไปอ่าน (แอดมินกดจากหน้าเว็บ) — เก็บในตาราง lib_guide_publish เพราะไฟล์บน Render หายทุกครั้งที่ deploy
+  // แยกจาก "reviewed" (ตรวจโดยนักกฎหมาย) · เรื่องที่เปิดแต่ยังไม่ตรวจ หน้าเว็บยังขึ้นป้าย "รอนักกฎหมายตรวจ" ตามจริง
+  const pub = new Set();
+  let pubReady = false;
+  (async () => {
+    if (!pool) return;
+    for (let i = 1; i <= 5; i++) {
+      try {
+        await pool.query(`CREATE TABLE IF NOT EXISTS lib_guide_publish (slug TEXT PRIMARY KEY, published BOOLEAN NOT NULL, by_email TEXT, at TIMESTAMPTZ NOT NULL DEFAULT now())`);
+        const r = await pool.query('SELECT slug FROM lib_guide_publish WHERE published');
+        r.rows.forEach(x => pub.add(x.slug)); pubReady = true;
+        console.log(`[guides] เปิดให้คนทั่วไปอ่าน ${pub.size} เรื่อง (จากฐานข้อมูล)`); return;
+      } catch (e) { console.error(`[guides] อ่านสถานะเผยแพร่ไม่ได้ (${i}/5):`, e.message); await new Promise(r => setTimeout(r, i * 4000)); }
+    }
+  })();
+  const visible = c => !!c && (c.reviewed || pub.has(c.slug));
   const viewerIsAdmin = async req => { try { const u = await getUserFromRequest(req); return !!u && isAdmin(u); } catch { return false; } };
   const int = (v, d, lo, hi) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d; };
 
@@ -176,8 +192,13 @@ export function mountGuides(app, { getUserFromRequest, isAdmin }) {
     const qs = req.query || {};
     const out = searchGuides(index, {
       q: str(qs.q, 80), cat: str(qs.cat, 80),
-      offset: int(qs.offset, 0, 0, 1e7), limit: int(qs.limit, 24, 1, 60), admin,
+      offset: int(qs.offset, 0, 0, 1e7), limit: int(qs.limit, 24, 1, 60), admin, pub,
     });
+    if (admin) {   // แอดมิน: จำนวนที่เปิดให้คนทั่วไปอ่านแล้ว (รวม/รายหมวด)
+      const byCat = {}; let n = 0;
+      for (const x of index.list) if (visible(x.card)) { n++; byCat[x.card.category] = (byCat[x.card.category] || 0) + 1; }
+      out.pub = { total: n, all: index.list.length, byCat, ready: pubReady };
+    }
     sendJson(req, res, { ...out, isAdmin: admin });
   });
 
@@ -185,8 +206,31 @@ export function mountGuides(app, { getUserFromRequest, isAdmin }) {
     res.setHeader('Cache-Control', 'no-store');
     const g = readGuide(index, String(req.params.slug));
     const admin = await viewerIsAdmin(req);
-    if (!g || (!g.reviewed && !admin)) return sendJson(req, res, { error: 'ไม่พบคู่มือนี้' }, 404);
-    sendJson(req, res, { ...g, isAdmin: admin });
+    if (!g || (!visible(g) && !admin)) return sendJson(req, res, { error: 'ไม่พบคู่มือนี้' }, 404);
+    sendJson(req, res, { ...g, published: visible(g), isAdmin: admin });
+  });
+
+  // แอดมิน: เปิด/ปิดให้คนทั่วไปอ่าน · body { slugs:[...] } หรือ { category:"..." } และ { on:true|false }
+  app.post('/api/guides/admin/publish', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const origin = String(req.headers.origin || '');
+    if (origin && origin.replace(/^https?:\/\//, '') !== String(req.headers.host || '')) return res.status(403).json({ error: 'คำขอไม่ได้มาจากหน้าเว็บนี้' });
+    let user = null; try { user = await getUserFromRequest(req); } catch {}
+    if (!user) return res.status(401).json({ error: 'ยังไม่ได้เข้าสู่ระบบ' });
+    if (!isAdmin(user)) return res.status(403).json({ error: 'บัญชีนี้ไม่มีสิทธิ์แอดมิน' });
+    if (!pool || !pubReady) return res.status(503).json({ error: 'ฐานข้อมูลยังไม่พร้อม ลองใหม่อีกสักครู่' });
+    const b = req.body || {}, on = b.on === true;
+    let slugs = Array.isArray(b.slugs) ? b.slugs.map(x => str(x, 60)).filter(x => index.bySlug.has(x)) : [];
+    const cat = str(b.category, 60);
+    if (cat) slugs = index.list.filter(x => x.card.category === cat).map(x => x.card.slug);
+    slugs = [...new Set(slugs)].slice(0, 5000);
+    if (!slugs.length) return res.status(400).json({ error: 'ไม่พบเรื่องที่เลือก' });
+    try {
+      await pool.query(`INSERT INTO lib_guide_publish (slug, published, by_email, at) SELECT unnest($1::text[]), $2, $3, now()
+                        ON CONFLICT (slug) DO UPDATE SET published = EXCLUDED.published, by_email = EXCLUDED.by_email, at = now()`, [slugs, on, String(user.email || '')]);
+      slugs.forEach(x => on ? pub.add(x) : pub.delete(x));
+      res.json({ ok: true, count: slugs.length, on, total: index.list.filter(x => visible(x.card)).length });
+    } catch (e) { console.error('[guides] publish:', e.message); res.status(500).json({ error: 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง' }); }
   });
 
   mountComic(app, path.dirname(GUIDE_PAGE));
@@ -209,7 +253,7 @@ export function mountGuides(app, { getUserFromRequest, isAdmin }) {
     const origin = (req.secure || /^https/.test(String(req.headers['x-forwarded-proto'] || '')) || !/^localhost|^127\./.test(host) ? 'https://' : 'http://') + host;
     const slug = req.params.slug ? String(req.params.slug) : '';
     const x = slug ? index.bySlug.get(slug) : null;
-    const c = x && x.card.reviewed ? x.card : null;
+    const c = x && visible(x.card) ? x.card : null;
     const title = c ? `${c.title} · เรียนรู้ · Vellum` : 'เรียนรู้กฎหมายแบบภาษาง่าย · Vellum';
     const desc = c ? plain(c.cardText || c.intro).replace(/\s+/g, ' ').slice(0, 180) || 'คู่มือกฎหมายภาษาง่าย พร้อมตัวบทจริงทุกข้อ'
       : 'คู่มือกฎหมายภาษาง่ายตามเรื่องในชีวิตจริง อ่านง่าย พร้อมลิงก์ไปตัวบทจริงทุกข้อ';

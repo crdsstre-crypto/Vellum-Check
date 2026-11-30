@@ -370,5 +370,5 @@ export function mountLibrary(app, { pool, getUserFromRequest, isAdmin }) {
   app.get('/library/:slug', page);
 
   // คู่มือ (/guide, /api/guides) — เนื้อหาเป็นไฟล์ JSON ไม่ใช้ฐานข้อมูล จึงไม่ติด 503 ของคลัง
-  mountGuides(app, { getUserFromRequest, isAdmin });
+  mountGuides(app, { getUserFromRequest, isAdmin, pool });
 }
