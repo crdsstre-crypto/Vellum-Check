@@ -1,0 +1,4 @@
+/* ปกแบบ "o47ribbonedge" = ภาพในกรอบสีครีมทราย มุมบนขวามีโบว์ริบบิ้นสีน้ำเงินเข้มสองหางห้อย เหมือนตราผูกเอกสารโฉนด (คู่มือ seller-died-before-land-transfer) */
+.gd-cover[data-layout="o47ribbonedge"] .gd-cover-art { overflow: visible; border: 4px solid #e8dcc4; border-radius: 4px; box-shadow: 0 5px 12px rgba(110,90,40,.2); }
+.gd-cover[data-layout="o47ribbonedge"] .gd-cover-art .gd-scene { border-radius: 1px; }
+.gd-cover[data-layout="o47ribbonedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; top: -8px; width: 16px; height: 26px; z-index: 3; pointer-events: none; background: #2e3a6a; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); filter: drop-shadow(0 1px 1px rgba(110,90,40,.5)); }

@@ -1,0 +1,4 @@
+/* ปกแบบ "n47dropedge" = ภาพในกรอบสีฟ้าหม่นอ่อน ขอบบนตรงกลางมีหยดน้ำสีฟ้าห้อยลงมา เหมือนหลังคาที่รั่ว (คู่มือ used-house-hidden-defect-one-year) */
+.gd-cover[data-layout="n47dropedge"] .gd-cover-art { overflow: visible; border: 4px solid #d4dcec; border-radius: 6px; box-shadow: 0 5px 12px rgba(50,80,130,.2); }
+.gd-cover[data-layout="n47dropedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n47dropedge"] .gd-cover-art::after { content: ""; position: absolute; left: 50%; top: -6px; width: 14px; height: 14px; margin-left: -7px; z-index: 3; pointer-events: none; background: #5a8ab8; border-radius: 0 50% 50% 50%; transform: rotate(45deg); box-shadow: inset -2px -2px 0 rgba(255,255,255,.35); filter: drop-shadow(0 1px 1px rgba(50,80,130,.5)); }
