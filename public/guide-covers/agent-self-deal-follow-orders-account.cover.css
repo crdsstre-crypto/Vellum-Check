@@ -1,0 +1,4 @@
+/* ปกแบบ "o35tagedge" = ภาพในกรอบสีทรายอ่อน ใต้ขอบล่างฝั่งซ้ายมีป้ายแขวนสีเหลืองทองมีรูร้อยเชือกเอียงเล็กน้อย เหมือนป้ายฝากซื้อ (คู่มือ agent-self-deal-follow-orders-account) */
+.gd-cover[data-layout="o35tagedge"] .gd-cover-art { overflow: visible; border: 4px solid #e8e0c8; border-radius: 6px; box-shadow: 0 5px 12px rgba(120,100,40,.2); }
+.gd-cover[data-layout="o35tagedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o35tagedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -14px; width: 24px; height: 14px; z-index: 3; pointer-events: none; transform: rotate(-10deg); background: radial-gradient(circle at 6px 7px, #fff 2px, transparent 2.4px), #e8c060; clip-path: polygon(0 50%, 25% 0, 100% 0, 100% 100%, 25% 100%); filter: drop-shadow(0 1px 1px rgba(120,100,40,.55)); }

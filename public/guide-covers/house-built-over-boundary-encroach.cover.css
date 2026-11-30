@@ -1,0 +1,4 @@
+/* ปกแบบ "n35pegedge" = ภาพในกรอบสีเขียวใบไม้อ่อน มุมซ้ายล่างมีหมุดเขตที่ดินหัวแดงตัวขาวปักใต้ขอบกรอบ (คู่มือ house-built-over-boundary-encroach) */
+.gd-cover[data-layout="n35pegedge"] .gd-cover-art { overflow: visible; border: 4px solid #d8ecd4; border-radius: 6px; box-shadow: 0 5px 12px rgba(60,120,70,.2); }
+.gd-cover[data-layout="n35pegedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n35pegedge"] .gd-cover-art::after { content: ""; position: absolute; left: 16px; bottom: -17px; width: 10px; height: 22px; z-index: 3; pointer-events: none; background: linear-gradient(#d9363e, #d9363e) 0 0 / 10px 7px no-repeat, linear-gradient(#f4f4f0, #f4f4f0) 2px 7px / 6px 12px no-repeat; clip-path: polygon(0 0, 100% 0, 100% 32%, 80% 32%, 80% 86%, 50% 100%, 20% 86%, 20% 32%, 0 32%); filter: drop-shadow(0 1px 1px rgba(60,120,70,.55)); }
