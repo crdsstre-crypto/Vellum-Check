@@ -1,0 +1,4 @@
+/* ปกแบบ "f45hook2edge" = ภาพในกรอบสีฟ้าเทาอ่อน มุมขวาล่างมีป้ายราคาสีเหลืองผูกเชือกที่มีเบ็ดเงินห้อยอยู่วางใต้ขอบกรอบ เหมือนผู้ซื้อปลอมที่หลอกผู้ขาย (คู่มือ fake-buyer-receive-money-link-seller) */
+.gd-cover[data-layout="f45hook2edge"] .gd-cover-art { overflow: visible; border: 4px solid #d8dcec; border-radius: 8px; box-shadow: 0 5px 12px rgba(60,70,140,.2); }
+.gd-cover[data-layout="f45hook2edge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="f45hook2edge"] .gd-cover-art::after { content: ""; position: absolute; right: 14px; bottom: -14px; width: 24px; height: 16px; z-index: 3; pointer-events: none; transform: rotate(8deg); background: radial-gradient(circle at 6px 8px, #fff 2px, transparent 2.4px), #f2c94c; clip-path: polygon(0 50%, 25% 0, 100% 0, 100% 100%, 25% 100%); box-shadow: inset 0 0 0 1px #c8a030; filter: drop-shadow(0 1px 1px rgba(60,70,140,.55)); }
