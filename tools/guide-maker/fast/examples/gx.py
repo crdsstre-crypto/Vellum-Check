@@ -1317,3 +1317,13 @@ def BEE(x,y,s=1):
    '<ellipse cy="-2" rx="14" ry="11" fill="#facc15" stroke="#a16207" stroke-width="1.4"/><path d="M-6 -12q-2 10 0 20M4 -12q2 10 0 20" stroke="#1c1917" stroke-width="4" fill="none"/><path d="M14 -2l5 1-5 1" fill="#1c1917"/>'
    '<circle cx="-10" cy="-4" r="2.2" fill="#fff"/><circle cx="-10" cy="-4" r="1.1" fill="#1c1917"/><circle cx="-4" cy="-5" r="2.2" fill="#fff"/><circle cx="-4" cy="-5" r="1.1" fill="#1c1917"/><path d="M-9 2q2 2 4 0" stroke="#1c1917" stroke-width="1" fill="none"/><ellipse cx="-12" cy="0" rx="1.6" ry=".9" fill="#fb7185"/>'
    '<path d="M-9 -12q-3 -8 -7 -8M-5 -12q0 -8 3 -9" stroke="#1c1917" stroke-width="1.2" fill="none"/><circle cx="-16" cy="-20" r="1.5" fill="#1c1917"/><circle cx="-2" cy="-21" r="1.5" fill="#1c1917"/></g>')
+
+def BAT(x,y,s=1):
+  # ค้างคาวผลไม้ตัวกลม ห้อยหัวจากกิ่ง กอดลูกท้อ
+  return (f'<g transform="translate({x} {y}) scale({s})"><path d="M-26 -30h52" stroke="#78350f" stroke-width="3.4" stroke-linecap="round"/><path d="M-4 -30v6M4 -30v6" stroke="#44403c" stroke-width="2"/>'
+   '<path d="M-6 -20q-22 -6 -26 10q8 -4 10 4q6 -6 12 0z" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.2"/><path d="M6 -20q22 -6 26 10q-8 -4 -10 4q-6 -6 -12 0z" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.2"/>'
+   '<ellipse cy="-6" rx="11" ry="15" fill="#8b5cf6"/><ellipse cy="-4" rx="7" ry="10" fill="#c4b5fd"/><circle cy="12" r="10" fill="#8b5cf6"/>'
+   '<path d="M-8 18l-3 8 6 -4zM8 18l3 8 -6 -4z" fill="#6d28d9"/>'
+   '<circle cx="-4" cy="10" r="2.6" fill="#fff"/><circle cx="-4" cy="10.5" r="1.4" fill="#1c1917"/><circle cx="4" cy="10" r="2.6" fill="#fff"/><circle cx="4" cy="10.5" r="1.4" fill="#1c1917"/>'
+   '<path d="M-2 15q2 2 4 0" stroke="#1c1917" stroke-width="1" fill="none"/><path d="M-1 15.5l.6 1.6M1 15.5l-.6 1.6" stroke="#fff" stroke-width=".8"/><ellipse cx="-7" cy="14" rx="1.6" ry=".9" fill="#f9a8d4"/><ellipse cx="7" cy="14" rx="1.6" ry=".9" fill="#f9a8d4"/>'
+   '<circle cx="0" cy="-8" r="5" fill="#fdba74"/><path d="M0 -13q2 -3 4 -2" stroke="#16a34a" stroke-width="1.4" fill="none"/></g>')
