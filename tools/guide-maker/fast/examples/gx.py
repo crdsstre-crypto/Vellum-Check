@@ -1345,3 +1345,11 @@ def DOLPHIN(x,y,s=1):
    '<path d="M0 -24l6 -10 4 9z" fill="#3b82f6"/><path d="M-22 14l-8 4 4 -10M-22 14l-2 9 -4 -6" fill="#3b82f6"/><path d="M2 -2l-6 8 8 -3z" fill="#3b82f6"/>'
    '<circle cx="20" cy="-14" r="2.4" fill="#fff"/><circle cx="20.6" cy="-14" r="1.3" fill="#1c1917"/><path d="M26 -9q4 2 8 -1" stroke="#1e3a8a" stroke-width="1" fill="none"/><ellipse cx="22" cy="-8" rx="1.8" ry="1" fill="#f9a8d4"/>'
    + ''.join(f'<circle cx="{-28+i*7}" cy="{10-i*4}" r="1.6" fill="#bae6fd"/>' for i in range(3)) + '</g>')
+
+def CAPYBARA(x,y,s=1):
+  # คาปิบาราตัวกลมนั่งแช่น้ำ มีส้มบนหัว ใบหน้านิ่งสบาย
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cy="18" rx="30" ry="6" fill="#7dd3fc" opacity=".7"/><path d="M-26 16q6 -3 12 0t12 0t12 0t12 0" stroke="#fff" stroke-width="1.6" fill="none"/>'
+   '<ellipse cx="-2" cy="4" rx="24" ry="15" fill="#b08055" stroke="#7c5230" stroke-width="1.4"/><ellipse cx="16" cy="-6" rx="13" ry="11" fill="#b08055" stroke="#7c5230" stroke-width="1.4"/>'
+   '<rect x="18" y="-10" width="12" height="12" rx="5" fill="#9a6b43"/><ellipse cx="9" cy="-15" rx="3.4" ry="2.6" fill="#9a6b43"/><ellipse cx="22" cy="-16" rx="3" ry="2.4" fill="#9a6b43"/>'
+   '<path d="M10 -7q2 -1.6 4 0" stroke="#2b1a0e" stroke-width="1.4" fill="none"/><path d="M19 -8q2 -1.6 4 0" stroke="#2b1a0e" stroke-width="1.4" fill="none"/><ellipse cx="27" cy="-5" rx="1.2" ry=".8" fill="#2b1a0e"/><ellipse cx="9" cy="-2" rx="2" ry="1" fill="#f9a8d4"/>'
+   '<circle cx="15" cy="-21" r="6" fill="#fb923c"/><path d="M15 -27q2 -3 5 -2" stroke="#16a34a" stroke-width="1.6" fill="none"/><ellipse cx="13" cy="-23" rx="1.6" ry=".8" fill="#fed7aa"/></g>')
