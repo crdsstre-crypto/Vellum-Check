@@ -1,0 +1,4 @@
+/* ปกแบบ "f54bubbleedge" = ภาพในกรอบสีเขียวอ่อน มุมบนขวามีกล่องข้อความแชตสีเขียวมีหางชี้ลง เหมือนข้อความในแอปแชต (คู่มือ notice-by-line-chat-legal-effect) */
+.gd-cover[data-layout="f54bubbleedge"] .gd-cover-art { overflow: visible; border: 4px solid #d4e8d4; border-radius: 12px; box-shadow: 0 5px 12px rgba(40,90,60,.2); }
+.gd-cover[data-layout="f54bubbleedge"] .gd-cover-art .gd-scene { border-radius: 8px; }
+.gd-cover[data-layout="f54bubbleedge"] .gd-cover-art::after { content: ""; position: absolute; right: 10px; top: -14px; width: 30px; height: 22px; z-index: 3; pointer-events: none; background: linear-gradient(#2a5a3a, #2a5a3a) 7px 6px / 16px 2px no-repeat, linear-gradient(#2a5a3a, #2a5a3a) 7px 11px / 10px 2px no-repeat, #6ac86a; border-radius: 8px 8px 8px 2px; clip-path: polygon(0 0, 100% 0, 100% 75%, 30% 75%, 8% 100%, 12% 75%, 0 75%); filter: drop-shadow(0 1px 1px rgba(40,90,60,.5)); }

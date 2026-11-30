@@ -1,0 +1,4 @@
+/* ปกแบบ "b54bottleedge" = ภาพในกรอบสีชมพูม่วงอ่อน มุมล่างขวามีขวดนมเด็กสีขาวจุกชมพู เหมือนค่าเลี้ยงดูลูก (คู่มือ sue-father-acknowledge-child-support) */
+.gd-cover[data-layout="b54bottleedge"] .gd-cover-art { overflow: visible; border: 4px solid #e6d6e2; border-radius: 12px; box-shadow: 0 5px 12px rgba(120,50,100,.2); }
+.gd-cover[data-layout="b54bottleedge"] .gd-cover-art .gd-scene { border-radius: 8px; }
+.gd-cover[data-layout="b54bottleedge"] .gd-cover-art::after { content: ""; position: absolute; right: 14px; bottom: -14px; width: 14px; height: 28px; z-index: 3; pointer-events: none; transform: rotate(12deg); background: linear-gradient(#e88aa8, #e88aa8) 3px 0 / 8px 7px no-repeat, linear-gradient(#f6eadc, #f6eadc) 1px 16px / 12px 10px no-repeat, linear-gradient(#fff, #fff) 0 6px / 14px 22px no-repeat; border-radius: 0 0 5px 5px; filter: drop-shadow(0 1px 1px rgba(120,50,100,.55)); }

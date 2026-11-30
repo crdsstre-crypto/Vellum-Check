@@ -1,0 +1,4 @@
+/* ปกแบบ "o54stampedge" = ภาพในกรอบสีฟ้าครามอ่อน มุมล่างซ้ายมีตรายางกลมสีแดงพร้อมด้ามจับน้ำตาล เหมือนตราประทับจดทะเบียนรับรองบุตร (คู่มือ father-register-child-mother-refuses) */
+.gd-cover[data-layout="o54stampedge"] .gd-cover-art { overflow: visible; border: 4px solid #d6dcee; border-radius: 8px; box-shadow: 0 5px 12px rgba(50,60,120,.2); }
+.gd-cover[data-layout="o54stampedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="o54stampedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -14px; width: 22px; height: 26px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 11px 5px, #8a5a3a 5px, transparent 5.5px), linear-gradient(#8a5a3a, #8a5a3a) 8px 8px / 6px 8px no-repeat, linear-gradient(#d9363e, #d9363e) 0 16px / 22px 10px no-repeat; border-radius: 0 0 3px 3px; filter: drop-shadow(0 1px 1px rgba(50,60,120,.5)); }
