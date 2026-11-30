@@ -1,0 +1,4 @@
+/* ปกแบบ "f40floatedge" = ภาพในกรอบสีฟ้าน้ำทะเลอ่อน มุมขวาล่างมีห่วงยางลายแดงขาววางใต้ขอบกรอบ เหมือนทริปบ้านพักที่ไม่มีอยู่จริง (คู่มือ fake-pool-villa-booking-deposit-scam) */
+.gd-cover[data-layout="f40floatedge"] .gd-cover-art { overflow: visible; border: 4px solid #d0e6ec; border-radius: 8px; box-shadow: 0 5px 12px rgba(40,100,130,.2); }
+.gd-cover[data-layout="f40floatedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="f40floatedge"] .gd-cover-art::after { content: ""; position: absolute; right: 14px; bottom: -14px; width: 20px; height: 20px; z-index: 3; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, transparent 4.4px, transparent 4.4px), conic-gradient(#e85a5a 0 25%, #fff 0 50%, #e85a5a 0 75%, #fff 0); -webkit-mask: radial-gradient(circle, transparent 4.4px, #000 4.8px); mask: radial-gradient(circle, transparent 4.4px, #000 4.8px); filter: drop-shadow(0 1px 1px rgba(40,100,130,.55)); }
