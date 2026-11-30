@@ -1308,3 +1308,12 @@ def LADYBUG(x,y,s=1):
    '<ellipse cx="-4" cy="-4" rx="4" ry="2" fill="#fff" opacity=".4"/>'
    '<circle cx="-15" cy="-6" r="7" fill="#1c1917"/><circle cx="-18" cy="-8" r="2.2" fill="#fff"/><circle cx="-18" cy="-8" r="1.1" fill="#1c1917"/><circle cx="-13" cy="-8" r="2.2" fill="#fff"/><circle cx="-13" cy="-8" r="1.1" fill="#1c1917"/>'
    '<path d="M-18 -12q-4 -8 -8 -6M-13 -12q0 -8 4 -8" stroke="#1c1917" stroke-width="1.2" fill="none"/><circle cx="-26" cy="-18" r="1.4" fill="#1c1917"/><circle cx="-9" cy="-20" r="1.4" fill="#1c1917"/><ellipse cx="-19" cy="-3" rx="1.4" ry=".8" fill="#fda4af"/></g>')
+
+def BEE(x,y,s=1):
+  # ผึ้งกลมลายเหลืองดำ ปีกใส บนดอกไม้
+  return (f'<g transform="translate({x} {y}) scale({s})"><path d="M0 30v-14" stroke="#16a34a" stroke-width="2.4"/><path d="M0 24q-10 -4 -12 2q8 4 12 -2z" fill="#4ade80"/>'
+   + ''.join(f'<ellipse cx="{a}" cy="{b}" rx="5" ry="3.4" fill="#f9a8d4" transform="rotate({r} {a} {b})"/>' for a,b,r in [(0,10,0),(-5,14,60),(5,14,-60),(-3,19,120),(3,19,-120)]) + '<circle cy="15" r="3" fill="#facc15"/>'
+   '<ellipse cx="-6" cy="-12" rx="8" ry="11" fill="#e0f2fe" opacity=".85" stroke="#7dd3fc" transform="rotate(-25 -6 -12)"/><ellipse cx="6" cy="-12" rx="8" ry="11" fill="#e0f2fe" opacity=".85" stroke="#7dd3fc" transform="rotate(25 6 -12)"/>'
+   '<ellipse cy="-2" rx="14" ry="11" fill="#facc15" stroke="#a16207" stroke-width="1.4"/><path d="M-6 -12q-2 10 0 20M4 -12q2 10 0 20" stroke="#1c1917" stroke-width="4" fill="none"/><path d="M14 -2l5 1-5 1" fill="#1c1917"/>'
+   '<circle cx="-10" cy="-4" r="2.2" fill="#fff"/><circle cx="-10" cy="-4" r="1.1" fill="#1c1917"/><circle cx="-4" cy="-5" r="2.2" fill="#fff"/><circle cx="-4" cy="-5" r="1.1" fill="#1c1917"/><path d="M-9 2q2 2 4 0" stroke="#1c1917" stroke-width="1" fill="none"/><ellipse cx="-12" cy="0" rx="1.6" ry=".9" fill="#fb7185"/>'
+   '<path d="M-9 -12q-3 -8 -7 -8M-5 -12q0 -8 3 -9" stroke="#1c1917" stroke-width="1.2" fill="none"/><circle cx="-16" cy="-20" r="1.5" fill="#1c1917"/><circle cx="-2" cy="-21" r="1.5" fill="#1c1917"/></g>')
