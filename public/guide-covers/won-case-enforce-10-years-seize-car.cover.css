@@ -1,0 +1,4 @@
+/* ปกแบบ "b36sealedge" = ภาพในกรอบสีทรายทองอ่อน มุมขวาล่างมีตราครั่งวงกลมสีแดงเข้มขอบหยักมีจุดกลางวางใต้ขอบกรอบ เหมือนตราคำพิพากษา (คู่มือ won-case-enforce-10-years-seize-car) */
+.gd-cover[data-layout="b36sealedge"] .gd-cover-art { overflow: visible; border: 4px solid #e8dcc4; border-radius: 8px; box-shadow: 0 5px 12px rgba(140,100,40,.2); }
+.gd-cover[data-layout="b36sealedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b36sealedge"] .gd-cover-art::after { content: ""; position: absolute; right: 14px; bottom: -14px; width: 20px; height: 20px; z-index: 3; pointer-events: none; background: radial-gradient(circle, #f2c0a0 2.4px, #a82a32 2.8px 6px, #c8343e 6.4px); clip-path: polygon(50% 0, 63% 10%, 79% 6%, 84% 21%, 98% 30%, 92% 46%, 100% 60%, 88% 70%, 86% 86%, 70% 88%, 58% 100%, 44% 92%, 28% 98%, 22% 83%, 6% 78%, 10% 62%, 0 50%, 10% 37%, 6% 22%, 22% 16%, 30% 2%, 44% 8%); filter: drop-shadow(0 1px 1px rgba(140,100,40,.55)); }
