@@ -238,43 +238,11 @@
 
     $main.addEventListener('click', e => { const b = e.target.closest('button.gd-law'); if (b) openCite(b); });
     deskToc();
-    guessMode();
     readProgress();
     readNext(g);
   }
 
-  // ---------- ทายก่อนอ่าน: คำถามแบบ "…ได้ไหม?" ซ่อนคำตอบไว้ ให้กดทายก่อนแล้วค่อยเฉลย (ปิดได้ จำไว้ในเครื่อง) ----------
   const LS = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
-  const YN = /(ได้ไหม|ไหม|หรือเปล่า|หรือไม่)\s*[?？]?\s*$/;
-  function guessMode() {
-    const items = [...$main.querySelectorAll('.gd-item')].filter(el => YN.test(el.querySelector('.gd-q')?.textContent || ''));
-    if (!items.length) return;
-    let on = LS.get('gdGuess') !== 'off';
-    const meta = $main.querySelector('.gd-meta');
-    const sw = document.createElement('button');
-    sw.type = 'button'; sw.className = 'gd-gsw';
-    const paint = () => { sw.textContent = on ? '🎯 โหมดทายก่อนอ่าน: เปิด' : '🎯 โหมดทายก่อนอ่าน: ปิด'; sw.setAttribute('aria-pressed', String(on)); };
-    meta?.appendChild(sw);
-    const reveal = (el, pick) => {
-      el.classList.remove('gd-guess'); el.classList.add('gd-shown');
-      el.querySelector('.gd-gbox')?.remove();
-      if (pick) { const t = document.createElement('p'); t.className = 'gd-gpick'; t.textContent = `คุณทายว่า "${pick}" · ลองเทียบกับคำตอบ 👇`; el.querySelector('.gd-ans')?.before(t); }
-    };
-    const arm = el => {
-      if (el.querySelector('.gd-gbox')) return;
-      const q = el.querySelector('.gd-q').textContent;
-      const [y, n] = /ได้ไหม\s*[?？]?\s*$/.test(q) ? ['ได้', 'ไม่ได้'] : ['ใช่', 'ไม่ใช่'];
-      el.classList.add('gd-guess');
-      const box = document.createElement('div');
-      box.className = 'gd-gbox';
-      box.innerHTML = `<span>🤔 คุณคิดว่า…</span><button type="button" data-g="${y}">👍 ${y}</button><button type="button" data-g="${n}">👎 ${n}</button><button type="button" class="skip" data-g="">ดูคำตอบเลย</button>`;
-      box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) reveal(el, b.dataset.g); });
-      el.querySelector('.gd-q').after(box);
-    };
-    const apply = () => { items.forEach(el => { if (on) { if (!el.classList.contains('gd-shown')) arm(el); } else { el.classList.remove('gd-guess'); el.querySelector('.gd-gbox')?.remove(); } }); paint(); };
-    sw.addEventListener('click', () => { on = !on; LS.set('gdGuess', on ? 'on' : 'off'); if (on) items.forEach(el => { el.classList.remove('gd-shown'); el.querySelector('.gd-gpick')?.remove(); }); apply(); });
-    apply();
-  }
 
   // ---------- แถบความคืบหน้าการอ่าน + น้องม้วนเดินตาม (อ่านจบ = ดีใจ) ----------
   let progOff = null;
@@ -362,18 +330,6 @@
   .gd-toc a:hover { color: #1f2a3a; background: #fbf6ea; }
   .gd-toc a.on { border-left-color: #d9731a; color: #1f2a3a; font-weight: 700; background: #fff6ea; }
 }
-.gd-gsw { font: inherit; font-size: 12.5px; border: 1px dashed #e0b98a; background: #fffaf2; color: #8a4a0e; border-radius: 999px; padding: 3px 11px; cursor: pointer; }
-.gd-gsw[aria-pressed="false"] { color: #7b8494; border-color: #d5dbe3; background: #fff; }
-.gd-item.gd-guess .gd-ans { display: none; }
-.gd-gbox { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 2px; }
-.gd-gbox span { font-size: 14px; color: #6b5a3e; margin-right: 2px; }
-.gd-gbox button { font: inherit; font-size: 14.5px; font-weight: 700; border: 2px solid #e6dcc6; background: #fff; color: #1f2a3a; border-radius: 12px; padding: 7px 14px; cursor: pointer; box-shadow: 0 2px 0 #efe6d2; transition: transform .12s ease, border-color .12s ease; }
-.gd-gbox button:hover { border-color: #f0a55a; transform: translateY(-1px); }
-.gd-gbox button:active { transform: translateY(1px); box-shadow: none; }
-.gd-gbox button.skip { font-weight: 500; font-size: 13px; color: #7b8494; border-style: dashed; box-shadow: none; }
-.gd-gpick { margin: 8px 0 0; font-size: 13px; color: #9a4a06; }
-.gd-item.gd-shown .gd-ans { animation: gdPop .35s ease-out; }
-@keyframes gdPop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .gd-prog { position: fixed; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(217, 115, 26, .12); z-index: 40; pointer-events: none; padding-bottom: env(safe-area-inset-bottom); }
 .gd-prog i { display: block; height: 5px; width: 0; background: linear-gradient(90deg, #f6b26b, #d9731a); border-radius: 0 3px 3px 0; }
 .gd-prog-m { position: absolute; bottom: 4px; left: 0; line-height: 0; transition: left .15s linear; filter: drop-shadow(0 2px 2px rgba(60, 30, 0, .2)); }
@@ -387,7 +343,7 @@
 .gd-next-h span { line-height: 0; }
 .gd-next .gd-grid { display: grid; gap: 12px; }
 @media (min-width: 720px) { .gd-next .gd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (prefers-reduced-motion: reduce) { .gd-prog-m, .gd-item.gd-shown .gd-ans { animation: none !important; transition: none !important; } }`;
+@media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
   })();
   let tocObs = null;
