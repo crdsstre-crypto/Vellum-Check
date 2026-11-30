@@ -1,0 +1,4 @@
+/* ปกแบบ "n43keyholeedge" = ภาพในกรอบสีอิฐอ่อน ใต้ขอบล่างฝั่งซ้ายมีแผ่นรูกุญแจทองเหลืองมีช่องรูกุญแจสีดำวางอยู่ เหมือนประตูห้องเช่าที่ถูกเปลี่ยนกุญแจ (คู่มือ landlord-lockout-remove-tenant-items) */
+.gd-cover[data-layout="n43keyholeedge"] .gd-cover-art { overflow: visible; border: 4px solid #ecdccc; border-radius: 6px; box-shadow: 0 5px 12px rgba(140,90,60,.2); }
+.gd-cover[data-layout="n43keyholeedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n43keyholeedge"] .gd-cover-art::after { content: ""; position: absolute; left: 16px; bottom: -16px; width: 14px; height: 22px; z-index: 3; pointer-events: none; border-radius: 7px; background: radial-gradient(circle at 7px 9px, #2a2a32 2.4px, transparent 2.8px), linear-gradient(#2a2a32, #2a2a32) 6px 10px / 2px 6px no-repeat, #d8a830; filter: drop-shadow(0 1px 1px rgba(140,90,60,.55)); }
