@@ -169,12 +169,12 @@
       const chips = [...$main.querySelectorAll('.gd-chips button, .gd-side-c')];
       const $q = $main.querySelector('.gd-search input');
       let cat = '', q = '', ticket = 0;
-      const savedSec = show => { const sv = show ? savedList() : []; return sv.length ? `<section class="gd-sec gd-saved"><h2><span class="gd-ic" aria-hidden="true">⭐</span>ที่บันทึกไว้<span class="gd-sec-n">${toTh(sv.length)} เรื่อง</span></h2><p class="gd-sec-d">เก็บไว้ในเครื่องนี้ · กดดาวอีกครั้งเพื่อเอาออก</p><div class="gd-grid">${sv.slice(0, 6).map(x => lcard({ ...x, _snap: 1 })).join('')}</div></section>` : ''; };
+      const savedSec = show => shelves(show);
       const onSaved = () => { if (!$res.isConnected) return document.removeEventListener('gd-saved', onSaved); if (cat || q) return; const old = $res.querySelector('.gd-saved'); const html = savedSec(true); if (old) { if (html) old.outerHTML = html; else old.remove(); } else if (html) $res.insertAdjacentHTML('afterbegin', html); lazyCards(); };
       document.addEventListener('gd-saved', onSaved);
       const render = r => {
         const savedHtml = savedSec(!cat && !q);
-        $res.innerHTML = qsSection(!cat && !q) + savedHtml + (r.cats.length ? r.cats.map(secHtml).join('')
+        $res.innerHTML = savedHtml + (r.cats.length ? r.cats.map(secHtml).join('')
           : (sum ? '<p class="gd-empty gd-nofind">ไม่พบคู่มือที่ตรงกับคำค้น ลองคำอื่นดูนะครับ</p>' : '<p class="gd-empty">ยังไม่มีเรื่องที่เผยแพร่ เร็ว ๆ นี้จะมีเพิ่มครับ</p>'));
         lazyCards();
         if (synced) { synced = false; onSaved(); }
@@ -393,6 +393,75 @@
     meta.appendChild(b); paint();
   }
 
+  // ---------- ชั้น "ของฉัน" บนหน้ารวม: แถวเดียว ปัดซ้ายขวา การ์ดย่อ · ทั้งหมดอยู่ที่ /guide?mine=1 ----------
+  let mk = 0;
+  const mcard = (g, extra = '') => `<a class="gd-mc" href="/guide/${esc(g.slug)}"><span class="gd-mc-img" aria-hidden="true">${scene(g.scene, 'm' + (++mk)) || mascot(g.mood, 56)}</span>
+      <span class="gd-mc-b"><small>${g.categoryIcon ? esc(g.categoryIcon) + ' ' : ''}${esc(g.category)}</small><b>${esc(g.title)}</b>${extra}</span></a>`;
+  const mprog = slug => { const pc = progOf(slug); return pc >= 3 ? `<span class="gd-mc-p${pc >= 100 ? ' done' : ''}"><i style="width:${Math.min(100, pc)}%"></i></span>` : ''; };
+  const qcard = x => `<a class="gd-mc gd-mq" href="/guide/${esc(x.slug)}#${esc(x.id)}"><span class="gd-mq-q">Q</span><span class="gd-mc-b"><small>${x.categoryIcon ? esc(x.categoryIcon) + ' ' : ''}${esc(x.title.length > 40 ? x.title.slice(0, 40) + '…' : x.title)}</small><b>${esc(x.q)}</b></span></a>`;
+  function shelves(show) {
+    if (!show) return '';
+    const sv = savedList(), qs = qsList(), reading = Object.entries(progAll()).filter(([, v]) => v.p >= 3 && v.p < 100 && v.c).sort((a, b) => b[1].t - a[1].t).map(([, v]) => v.c);
+    if (!sv.length && !qs.length && !reading.length) return '';
+    const more = (n, tab) => `<a class="gd-mc gd-mc-more" href="/guide?mine=${tab}"><b>ดูทั้งหมด</b><small>${toTh(n)} รายการ →</small></a>`;
+    const row = (icon, title, n, tab, cards) => `<div class="gd-shelf"><h3><span aria-hidden="true">${icon}</span>${title}<span class="gd-sec-n">${toTh(n)}</span><a href="/guide?mine=${tab}">ดูทั้งหมด ›</a></h3><div class="gd-shelf-row" tabindex="0">${cards}</div></div>`;
+    return `<section class="gd-sec gd-saved gd-mine"><h2><span class="gd-ic" aria-hidden="true">🗂️</span>ของฉัน<a class="gd-mine-all" href="/guide?mine=saved">จัดการทั้งหมด ›</a></h2>
+      ${reading.length ? row('📖', 'อ่านค้างไว้', reading.length, 'reading', reading.slice(0, 8).map(g => mcard(g, mprog(g.slug))).join('') + (reading.length > 8 ? more(reading.length, 'reading') : '')) : ''}
+      ${sv.length ? row('⭐', 'เรื่องที่บันทึก', sv.length, 'saved', sv.slice(0, 8).map(g => mcard(g, mprog(g.slug))).join('') + (sv.length > 8 ? more(sv.length, 'saved') : '')) : ''}
+      ${qs.length ? row('📌', 'ข้อที่บันทึก', qs.length, 'qs', qs.slice(0, 8).map(qcard).join('') + (qs.length > 8 ? more(qs.length, 'qs') : '')) : ''}</section>`;
+  }
+
+  // ---------- หน้า "ของฉัน" (/guide?mine=saved|qs|reading|done) ----------
+  async function viewMine(tab) {
+    document.title = 'ของฉัน · เรียนรู้ · Vellum';
+    $main.classList.add('is-list', 'is-mine');
+    document.querySelectorAll('.gd-subnav a').forEach(a => { if (/mine=/.test(a.getAttribute('href') || '')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    const T = [['saved', '⭐ เรื่องที่บันทึก'], ['qs', '📌 ข้อที่บันทึก'], ['reading', '📖 อ่านค้างไว้'], ['done', '✓ อ่านจบแล้ว']];
+    if (!T.some(t => t[0] === tab)) tab = 'saved';
+    let q = '', sort = 'new';
+    const data = () => {
+      const pa = progAll();
+      return {
+        saved: savedList(), qs: qsList(),
+        reading: Object.entries(pa).filter(([, v]) => v.p >= 3 && v.p < 100 && v.c).sort((a, b) => b[1].t - a[1].t).map(([, v]) => v.c),
+        done: Object.entries(pa).filter(([, v]) => v.p >= 100 && v.c).sort((a, b) => b[1].t - a[1].t).map(([, v]) => v.c),
+      };
+    };
+    $main.innerHTML = `<div class="gd-crumb"><a href="/guide">เรียนรู้</a> › ของฉัน</div>
+      <h1 class="gd-mine-h">${mascot('happy', 64)}<span>ของฉัน<small>เก็บไว้ในเครื่องนี้ · ไม่ต้องล็อกอิน</small></span></h1>
+      <nav class="gd-mtabs" role="tablist"></nav>
+      <div class="gd-mtools"><label class="gd-search"><span class="gd-sr">ค้นหาในของฉัน</span><input type="search" placeholder="ค้นหาในของที่บันทึกไว้" maxlength="80"></label>
+        <select aria-label="เรียงลำดับ"><option value="new">บันทึกล่าสุดก่อน</option><option value="old">บันทึกเก่าสุดก่อน</option><option value="upd">มีอัปเดตก่อน</option></select></div>
+      <div class="gd-mres"></div>
+      <p class="gd-mine-lib">ตัวบทมาตราที่บันทึกในคลังกฎหมาย → <a href="/library?saved=1">เปิดคลังกฎหมาย ของฉัน</a></p>`;
+    const $tabs = $main.querySelector('.gd-mtabs'), $res = $main.querySelector('.gd-mres'), $q = $main.querySelector('.gd-mtools input'), $sort = $main.querySelector('.gd-mtools select');
+    const match = (x) => !q || (x.title + ' ' + (x.q || '') + ' ' + (x.a || '') + ' ' + (x.cardText || '') + ' ' + x.category).toLowerCase().replace(/\*\*/g, '').includes(q);
+    const paint = () => {
+      const d = data();
+      $tabs.innerHTML = T.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-t="${k}">${l}<b>${toTh(d[k].length)}</b></button>`).join('');
+      $sort.hidden = tab !== 'saved';
+      let list = d[tab].filter(match);
+      if (tab === 'saved') {
+        if (sort === 'old') list = [...list].reverse();
+        if (sort === 'upd') list = [...list].sort((a, b) => ((b.updated > (b.seenUpd || '')) - (a.updated > (a.seenUpd || ''))));
+      }
+      const empty = { saved: 'ยังไม่มีเรื่องที่บันทึก · กด ☆ บนการ์ดหรือในหน้าคู่มือ', qs: 'ยังไม่มีข้อที่บันทึก · กด ☆ ข้างคำถามในหน้าคู่มือ', reading: 'ยังไม่มีเรื่องที่อ่านค้าง', done: 'ยังไม่มีเรื่องที่อ่านจบ' }[tab];
+      $res.innerHTML = !list.length ? `<div class="gd-mempty">${mascot(q ? 'curious' : 'sleep', 90)}<p>${q ? 'ไม่พบในของที่บันทึกไว้' : empty}</p><a href="/guide">ไปดูคู่มือทั้งหมด →</a></div>`
+        : tab === 'qs' ? `<div class="gd-qs-list">${list.map(qItem).join('')}</div>`
+        : `<div class="gd-grid">${list.map(x => lcard({ ...x, _snap: 1 })).join('')}</div>`;
+      lazyCards();
+    };
+    $tabs.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; tab = b.dataset.t; history.replaceState(null, '', '/guide?mine=' + tab); paint(); });
+    let tq = 0; $q.addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(() => { q = $q.value.trim().toLowerCase(); paint(); }, 200); });
+    $sort.addEventListener('change', () => { sort = $sort.value; paint(); });
+    $res.addEventListener('click', e => {
+      const law = e.target.closest('button.gd-law'); if (law) { openCite(law); return; }
+      const un = e.target.closest('[data-unq]'); if (un) { LS.set('gdQs', JSON.stringify(qsList().filter(x => qKey(x.slug, x.id) !== un.dataset.unq))); toast('เอาข้อนี้ออกแล้ว'); paint(); }
+    });
+    document.addEventListener('gd-saved', () => { if ($res.isConnected) paint(); });
+    paint();
+  }
+
   // ---------- 📌 บันทึกทีละข้อ (localStorage gdQs) · รวมไว้ที่หน้ารวม "ข้อที่บันทึกไว้" ----------
   const qsList = () => { try { const a = JSON.parse(LS.get('gdQs') || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } };
   const qKey = (slug, id) => slug + '#' + id;
@@ -412,14 +481,15 @@
       el.appendChild(b); paint();
     });
   }
-  function qsSection(show) {
-    const a = show ? qsList() : [];
-    if (!a.length) return '';
-    const one = x => `<article class="gd-qs-i" data-k="${esc(qKey(x.slug, x.id))}">
+  const qItem = x => `<article class="gd-qs-i" data-k="${esc(qKey(x.slug, x.id))}">
         <div class="gd-qs-from"><a href="/guide/${esc(x.slug)}#${esc(x.id)}">${x.categoryIcon ? esc(x.categoryIcon) + ' ' : ''}${esc(x.title.length > 60 ? x.title.slice(0, 60) + '…' : x.title)}</a></div>
         <p class="gd-q">${esc(x.q)}</p><p class="gd-a">${hlA(x.a)}</p>
         <div class="gd-qs-row">${(x.cite || []).map(citeBtn).join('')}<a class="gd-qs-go" href="/guide/${esc(x.slug)}#${esc(x.id)}">อ่านในเรื่อง ›</a></div>
         <button type="button" class="gd-qstar on" data-unq="${esc(qKey(x.slug, x.id))}" aria-label="เอาข้อนี้ออก" title="เอาข้อนี้ออก">★</button></article>`;
+  function qsSection(show) {
+    const a = show ? qsList() : [];
+    if (!a.length) return '';
+    const one = qItem;
     return `<section class="gd-sec gd-qs"><h2><span class="gd-ic" aria-hidden="true">📌</span>ข้อที่บันทึกไว้<span class="gd-sec-n">${toTh(a.length)} ข้อ</span></h2>
       <p class="gd-sec-d">คำตอบจากหลายเรื่องรวมไว้ที่เดียว · กด ☆ ข้างคำถามในหน้าคู่มือเพื่อเพิ่ม</p>
       <div class="gd-qs-list">${a.slice(0, 4).map(one).join('')}</div>
@@ -552,8 +622,9 @@
   // ความคืบหน้าการอ่านต่อเรื่อง (เก็บค่าสูงสุด 0–100) · ใช้แสดงบนการ์ด
   const progAll = () => { try { return JSON.parse(LS.get('gdProg') || '{}') || {}; } catch { return {}; } };
   const progOf = slug => (slug && progAll()[slug]?.p) || 0;
-  function setProg(slug, pc) {
-    const a = progAll(); a[slug] = { p: Math.max(pc, a[slug]?.p || 0), t: Date.now() };
+  const snapOf = g => ({ slug: g.slug, title: g.title, category: g.category, categoryIcon: g.categoryIcon, scene: g.scene, mood: g.mood, cardText: g.cardText, intro: g.intro, minutes: g.minutes, updated: g.updated, reviewed: g.reviewed });
+  function setProg(slug, pc, g) {
+    const a = progAll(); a[slug] = { p: Math.max(pc, a[slug]?.p || 0), t: Date.now(), c: g ? snapOf(g) : a[slug]?.c };
     const keys = Object.keys(a).sort((x, y) => a[y].t - a[x].t).slice(0, 300);
     LS.set('gdProg', JSON.stringify(Object.fromEntries(keys.map(k => [k, a[k]]))));
   }
@@ -577,7 +648,7 @@
       bar.classList.add('walk'); clearTimeout(idle); idle = setTimeout(() => bar.classList.remove('walk'), 220);
       if (p >= 0.985 && !done) { done = true; walker.innerHTML = mascot('party', 34); bar.classList.add('done'); setTimeout(() => bar.classList.remove('done'), 3200); }
       else if (p < 0.9 && done) { done = false; walker.innerHTML = mascot('curious', 34); }
-      if (moved && g) { const pc = Math.round(p * 100); if (pc > best + 4 || (pc >= 98 && best < 100)) { best = pc >= 98 ? 100 : pc; setProg(g.slug, best); } }
+      if (moved && g) { const pc = Math.round(p * 100); if (pc > best + 4 || (pc >= 98 && best < 100)) { best = pc >= 98 ? 100 : pc; setProg(g.slug, best, g); } }
     };
     let moved = false, best = progOf(g?.slug);
     const on = () => { moved = true; if (!raf) raf = requestAnimationFrame(calc); };
@@ -768,6 +839,41 @@ html.gd-dark .gd-qs-i { background: #131D2B; border-color: #273447; box-shadow: 
 html.gd-dark .gd-qs-from a { background: #2A1F14; color: #F2A65A; }
 html.gd-dark .gd-qstar:hover { background: #1E1710; }
 html.gd-dark .gd-lcprog b { background: rgba(19, 29, 43, .92); color: #F2A65A; } html.gd-dark .gd-lcprog.done b { color: #6FD3AE; }
+.gd-mine h2 { display: flex; align-items: center; }
+.gd-mine-all, .gd-shelf h3 a { margin-left: auto; font-size: 13px; font-weight: 600; color: #E8791A; text-decoration: none; }
+.gd-shelf { margin: 6px 0 12px; }
+.gd-shelf h3 { display: flex; align-items: center; gap: 6px; font-size: 15px; margin: 8px 0 6px; }
+.gd-shelf-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.gd-mc { flex: 0 0 236px; scroll-snap-align: start; display: flex; gap: 10px; align-items: center; min-height: 76px; box-sizing: border-box; background: #fff; border: 1px solid #E6EAF0; border-radius: 14px; padding: 8px 10px 8px 8px; text-decoration: none; color: var(--ink); box-shadow: 0 2px 8px rgba(14, 26, 43, .05); transition: transform .15s, border-color .15s; position: relative; overflow: hidden; }
+.gd-mc:hover { transform: translateY(-2px); border-color: #F3C79A; }
+.gd-mc-img { flex: none; width: 60px; height: 60px; border-radius: 10px; overflow: hidden; background: #FFF4E6; display: grid; place-items: center; position: relative; }
+.gd-mc-img svg { width: 100%; height: 100%; }
+.gd-mc-b { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gd-mc-b small { font-size: 11px; color: #9A4A06; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gd-mc-b b { font-size: 13.5px; line-height: 1.4; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gd-mc-p { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #F1E6D6; }
+.gd-mc-p i { display: block; height: 100%; background: #E8791A; } .gd-mc-p.done i { background: #23946B; }
+.gd-mq-q { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #16263D; color: #ffd84d; font-weight: 800; display: grid; place-items: center; margin-left: 4px; }
+.gd-mc-more { flex-basis: 150px; justify-content: center; flex-direction: column; align-items: flex-start; background: #FFF6EA; border-style: dashed; border-color: #F3C79A; padding-left: 16px; }
+.gd-mc-more b { color: #E8791A; font-size: 15px; } .gd-mc-more small { color: #9A4A06; font-size: 12.5px; }
+.gd-mine-h { display: flex; align-items: center; gap: 12px; font-size: 28px; margin: 10px 0 14px; }
+.gd-mine-h span { display: flex; flex-direction: column; } .gd-mine-h small { font-size: 13px; font-weight: 500; color: var(--ink-3); }
+.gd-mtabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; }
+.gd-mtabs button { flex: none; font: inherit; font-size: 14px; border: 1px solid #DCE1E8; background: #fff; color: var(--ink-2); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.gd-mtabs button b { font-size: 12px; background: #F1F3F6; border-radius: 999px; padding: 0 8px; color: var(--ink-3); }
+.gd-mtabs button[aria-selected="true"] { background: #1f2a3a; border-color: #1f2a3a; color: #fff; } .gd-mtabs button[aria-selected="true"] b { background: #F08A24; color: #1b1006; }
+.gd-mtools { display: flex; gap: 8px; margin-bottom: 14px; align-items: center; }
+.gd-mtools .gd-search { flex: 1; display: block; position: relative; }
+.gd-mtools .gd-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; border: 1.5px solid #DCE1E8; border-radius: 10px; padding: 8px 12px; background: #fff; }
+.gd-mtools select { font: inherit; font-size: 13.5px; border: 1.5px solid #DCE1E8; border-radius: 10px; padding: 8px; background: #fff; color: var(--ink); }
+.gd-mempty { text-align: center; padding: 30px 10px; color: var(--ink-3); } .gd-mempty a { color: #E8791A; font-weight: 700; text-decoration: none; }
+.gd-mine-lib { font-size: 13px; color: var(--ink-3); margin-top: 24px; } .gd-mine-lib a { color: #E8791A; }
+.is-mine .gd-grid { display: grid; gap: 12px; }
+@media (min-width: 1024px) { .is-mine { max-width: 1100px; } .is-mine .gd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+html.gd-dark .gd-mc, html.gd-dark .gd-mtabs button, html.gd-dark .gd-mtools input, html.gd-dark .gd-mtools select { background: #131D2B; border-color: #273447; color: var(--ink); }
+html.gd-dark .gd-mc-more { background: #1E1710; border-color: #5A3D1D; } html.gd-dark .gd-mc-img { background: #1A2636; }
+html.gd-dark .gd-mtabs button[aria-selected="true"] { background: #F08A24; color: #1b1006; } html.gd-dark .gd-mtabs button[aria-selected="true"] b { background: #1b1006; color: #F08A24; }
+html.gd-dark .gd-mc-p { background: #273447; }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
   })();
@@ -822,5 +928,6 @@ html.gd-dark .gd-lcprog b { background: rgba(19, 29, 43, .92); color: #F2A65A; }
 
   // ---------- เริ่ม ----------
   const parts = location.pathname.replace(/\/+$/, '').split('/');
-  if (parts[1] === 'guide' && parts[2]) viewGuide(decodeURIComponent(parts[2])); else viewList();
+  const mine = new URLSearchParams(location.search).get('mine');
+  if (parts[1] === 'guide' && parts[2]) viewGuide(decodeURIComponent(parts[2])); else if (mine != null) viewMine(mine); else viewList();
 })();
