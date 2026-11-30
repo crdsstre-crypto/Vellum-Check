@@ -1,0 +1,4 @@
+/* ปกแบบ "n33gaveledge" = ภาพในกรอบสีม่วงเทาอ่อน มุมซ้ายล่างมีค้อนประธานที่ประชุมสีน้ำตาลวางเฉียงบนฐานกลมใต้ขอบกรอบ (คู่มือ condo-committee-call-meeting) */
+.gd-cover[data-layout="n33gaveledge"] .gd-cover-art { overflow: visible; border: 4px solid #dcd8ec; border-radius: 6px; box-shadow: 0 5px 12px rgba(70,70,140,.2); }
+.gd-cover[data-layout="n33gaveledge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n33gaveledge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -14px; width: 26px; height: 18px; z-index: 3; pointer-events: none; background: linear-gradient(135deg, transparent 42%, #6a4a2a 42% 54%, transparent 54%) 8px 2px / 14px 14px no-repeat, linear-gradient(45deg, transparent 30%, #8a5a3a 30% 70%, transparent 70%) 0 0 / 14px 12px no-repeat, radial-gradient(ellipse 10px 3px at 15px 15px, #a8844a 96%, transparent); filter: drop-shadow(0 1px 1px rgba(70,70,140,.5)); }
