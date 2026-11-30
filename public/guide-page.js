@@ -156,8 +156,10 @@
       const $q = $main.querySelector('.gd-search input');
       let cat = '', q = '', ticket = 0;
       const render = r => {
-        $res.innerHTML = r.cats.length ? r.cats.map(secHtml).join('')
-          : (sum ? '<p class="gd-empty gd-nofind">ไม่พบคู่มือที่ตรงกับคำค้น ลองคำอื่นดูนะครับ</p>' : '<p class="gd-empty">ยังไม่มีเรื่องที่เผยแพร่ เร็ว ๆ นี้จะมีเพิ่มครับ</p>');
+        const sv = !cat && !q ? savedList() : [];
+        const savedHtml = sv.length ? `<section class="gd-sec gd-saved"><h2><span class="gd-ic" aria-hidden="true">⭐</span>ที่บันทึกไว้<span class="gd-sec-n">${toTh(sv.length)} เรื่อง</span></h2><p class="gd-sec-d">เก็บไว้ในเครื่องนี้ · กด ⭐ ในหน้าคู่มือเพื่อเอาออก</p><div class="gd-grid">${sv.slice(0, 6).map(lcard).join('')}</div></section>` : '';
+        $res.innerHTML = savedHtml + (r.cats.length ? r.cats.map(secHtml).join('')
+          : (sum ? '<p class="gd-empty gd-nofind">ไม่พบคู่มือที่ตรงกับคำค้น ลองคำอื่นดูนะครับ</p>' : '<p class="gd-empty">ยังไม่มีเรื่องที่เผยแพร่ เร็ว ๆ นี้จะมีเพิ่มครับ</p>'));
         lazyCards();
       };
       const reload = async () => {
@@ -242,6 +244,8 @@
     readProgress();
     readNext(g);
     qLinks(g);
+    saveBtn(g);
+    rushMode();
     $main.querySelector('[data-snap]')?.addEventListener('click', () => snapSummary(g));
     resumeSpot(g);
   }
@@ -343,6 +347,50 @@
     document.body.appendChild(bgEl);
   }
 
+  async function copyText(t) {
+    try { await navigator.clipboard.writeText(t); return true; } catch {
+      const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok;
+    }
+  }
+
+  // ---------- ⭐ เก็บเรื่องไว้อ่านทีหลัง (localStorage gdSaved · แสดงบนหน้ารวม) ----------
+  const savedList = () => { try { const a = JSON.parse(LS.get('gdSaved') || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } };
+  function saveBtn(g) {
+    const meta = $main.querySelector('.gd-meta'); if (!meta) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'gd-star';
+    const paint = () => { const on = savedList().some(x => x.slug === g.slug); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '⭐ บันทึกไว้แล้ว' : '☆ เก็บไว้อ่านทีหลัง'; };
+    b.addEventListener('click', () => {
+      let a = savedList(); const on = a.some(x => x.slug === g.slug);
+      if (on) a = a.filter(x => x.slug !== g.slug);
+      else a.unshift({ slug: g.slug, title: g.title, category: g.category, categoryIcon: g.categoryIcon, scene: g.scene, mood: g.mood, cardText: g.cardText, intro: g.intro, minutes: g.minutes, reviewed: g.reviewed, t: Date.now() });
+      LS.set('gdSaved', JSON.stringify(a.slice(0, 60))); paint();
+      toast(on ? 'เอาออกจากที่บันทึกไว้แล้ว' : '⭐ เก็บไว้แล้ว · ดูได้ที่หน้ารวม หมวด "ที่บันทึกไว้"');
+    });
+    meta.appendChild(b); paint();
+  }
+
+  // ---------- ⚡ โหมดรีบ: ซ่อนการ์ตูนและคำอธิบาย เหลือสรุป คำถาม ใจความตัวหนา และจุดระวัง (จำไว้ในเครื่อง) ----------
+  function rushMode() {
+    const meta = $main.querySelector('.gd-meta'); if (!meta) return;
+    $main.querySelectorAll('.gd-a').forEach(a => {
+      const marks = [...a.querySelectorAll('.gd-hl')].map(m => m.textContent.trim()).filter(Boolean);
+      if (!marks.length) return;
+      const r = document.createElement('p'); r.className = 'gd-a gd-a-rush';
+      r.innerHTML = marks.map(t => `<b>${esc(t)}</b>`).join('<span aria-hidden="true"> · </span>');
+      a.classList.add('gd-a-full'); a.after(r);
+    });
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'gd-rush';
+    const apply = on => { $main.classList.toggle('gd-rushing', on); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '⚡ โหมดรีบ: เปิด · ดูแบบเต็ม' : '⚡ โหมดรีบ (อ่าน 1 นาที)'; };
+    b.addEventListener('click', () => { const on = !$main.classList.contains('gd-rushing'); LS.set('gdRush', on ? '1' : ''); apply(on); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    meta.appendChild(b); apply(LS.get('gdRush') === '1');
+  }
+
+  // ---------- ติดตั้งเป็นแอป + อ่านเรื่องที่เคยเปิดได้ตอนไม่มีเน็ต ----------
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    addEventListener('load', () => { navigator.serviceWorker.register('/guide-sw.js', { scope: '/guide' }).catch(() => {}); });
+  }
+
   // ---------- ป้ายแจ้งเตือนเล็กๆ ล่างจอ ----------
   let toastT = 0;
   function toast(html, ms = 2600) {
@@ -364,11 +412,7 @@
         const url = `${location.origin}/guide/${g.slug}#${el.id}`;
         const q = el.querySelector('.gd-q')?.textContent || g.title;
         if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: q, url }); } catch {} return; }
-        let ok = false;
-        try { await navigator.clipboard.writeText(url); ok = true; } catch {
-          const ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
-          try { ok = document.execCommand('copy'); } catch {} ta.remove();
-        }
+        const ok = await copyText(url);
         toast(ok ? '🔗 คัดลอกลิงก์ข้อนี้แล้ว ส่งให้เพื่อนได้เลย' : 'คัดลอกไม่ได้ ลองกดค้างที่ลิงก์ด้านบนแทน');
       });
       el.appendChild(b);
@@ -590,6 +634,18 @@ html.gd-dark .gd-toast { background: #E4E9F0; color: #0B121C; } html.gd-dark .gd
 @media (min-width: 720px) { .gd-snapbg { align-items: center; } .gd-snapsheet { border-radius: 16px; } }
 html.gd-dark .gd-snap { background: #131D2B; border-color: #5A3D1D; color: #F2A65A; }
 html.gd-dark .gd-snapbtns > * { background: #1A2636; color: var(--ink); } html.gd-dark .gd-snapbtns .p { background: #F08A24; color: #1b1006; }
+.gd-star, .gd-rush { font: inherit; font-size: 12.5px; border: 1px solid #e3d2b4; background: #fffaf2; color: #8a5a1e; border-radius: 999px; padding: 2px 11px; cursor: pointer; }
+.gd-star.on { background: #FFF1C9; border-color: #F0C24A; color: #7a5200; font-weight: 600; }
+.gd-rush[aria-pressed="true"] { background: #1f2a3a; border-color: #1f2a3a; color: #fff; }
+.gd-a-rush { display: none; }
+.gd-rushing .gd-a-rush { display: block; }
+.gd-rushing .gd-a-rush + .gd-cites, .gd-rushing .gd-cm, .gd-rushing .gd-a-full { display: none; }
+.gd-a-rush b { color: var(--ink); }
+.gd-rushing .gd-h2 { margin-top: 22px; }
+.gd-rushing .gd-item { padding-top: 10px; padding-bottom: 10px; }
+html.gd-dark .gd-star, html.gd-dark .gd-rush { background: #131D2B; border-color: #3A3020; color: #E0B878; }
+html.gd-dark .gd-star.on { background: #3A2E10; color: #F6D27A; }
+html.gd-dark .gd-rush[aria-pressed="true"] { background: #F08A24; color: #1b1006; border-color: #F08A24; }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
   })();
@@ -630,8 +686,13 @@ html.gd-dark .gd-snapbtns > * { background: #1A2636; color: var(--ink); } html.g
       $c.innerHTML = `<p class="gd-src${d.isCurrent ? '' : ' warn'}">${esc(d.title)} · ${d.isCurrent ? 'ตัวบทจากคลัง · ฉบับปัจจุบัน ✓' : 'ตัวบทจากคลัง · ⚠️ ยังไม่ยืนยันว่าเป็นฉบับปัจจุบัน'}</p>
         <div class="gd-stext"></div>
         ${easy ? `<div class="gd-easy"><b>แปลง่าย ๆ:</b> ${esc(easy)}</div>` : ''}
-        <div class="gd-sbtns"><a class="p" href="/library/${esc(d.slug)}#${esc(keyId(d.key))}">เปิดในคลังกฎหมาย</a></div>`;
+        <div class="gd-sbtns"><button type="button" data-copysec>📋 คัดลอกมาตรานี้</button><a class="p" href="/library/${esc(d.slug)}#${esc(keyId(d.key))}">เปิดในคลังกฎหมาย</a></div>`;
       $c.querySelector('.gd-stext').textContent = `${d.number} ${d.body}`;
+      $c.querySelector('[data-copysec]').addEventListener('click', async e => {
+        const ok = await copyText(`${d.title} ${d.number}\n${d.body}\n\n(ที่มา: คลังกฎหมาย Vellum · ${location.origin}/library/${d.slug})`);
+        e.currentTarget.textContent = ok ? '✓ คัดลอกแล้ว' : 'คัดลอกไม่ได้';
+        setTimeout(() => { if (e.currentTarget) e.currentTarget.textContent = '📋 คัดลอกมาตรานี้'; }, 2000);
+      });
     } catch (e) {
       $c.innerHTML = `<p class="gd-src warn">${esc(e.message)}</p>${easy ? `<div class="gd-easy"><b>แปลง่าย ๆ:</b> ${esc(easy)}</div>` : ''}`;
     }
