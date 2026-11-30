@@ -115,14 +115,17 @@
   const PAGE = 24;
   let cardK = 0;
   const listUrl = (o) => '/api/guides?' + new URLSearchParams(Object.entries({ limit: PAGE, ...o }).filter(([, v]) => v !== '' && v != null)).toString();
-  const lcard = g => `<a class="gd-lc" href="/guide/${esc(g.slug)}">
+  const cardData = new Map();   // slug → ข้อมูลการ์ด (ใช้ตอนกดดาวบนการ์ด)
+  const isSaved = slug => savedList().some(x => x.slug === slug);
+  const lcard = g => (cardData.set(g.slug, g), `<a class="gd-lc" href="/guide/${esc(g.slug)}">
+          <button type="button" class="gd-lcstar${isSaved(g.slug) ? ' on' : ''}" data-star="${esc(g.slug)}" aria-pressed="${isSaved(g.slug)}" aria-label="${isSaved(g.slug) ? 'เอาออกจากที่บันทึกไว้' : 'เก็บไว้อ่านทีหลัง'}" title="เก็บไว้อ่านทีหลัง">${isSaved(g.slug) ? '★' : '☆'}</button>
           <div class="gd-lc-img" aria-hidden="true" data-sc="${esc(g.scene)}" data-mz="${esc(pickMood(g.mood, g.slug + '#c'))}" data-k="${++cardK}"></div>
           <div class="gd-lc-body">
             <span class="gd-lc-tag"><span class="gd-lc-cat">${g.categoryIcon ? esc(g.categoryIcon) + ' ' : ''}${esc(g.category)}</span>คู่มือ${g.minutes ? ` · ${toTh(g.minutes)} นาที` : ''}${g.reviewed ? '' : '<span class="gd-lc-draft">ฉบับร่าง</span>'}</span>
             <h3>${esc(g.title)}</h3>
             <p>${hl(g.cardText || g.intro)}</p>
-            <span class="gd-lc-go">อ่านคู่มือ →</span>
-          </div></a>`;
+            <span class="gd-lc-foot"><span class="gd-lc-go">อ่านคู่มือ →</span>${g.updated ? `<span class="gd-lc-upd">อัปเดต ${esc(thDate(g.updated))}</span>` : ''}</span>
+          </div></a>`);
   const moreBtn = G => {
     const left = G.count - G.offset - G.items.length;
     return left > 0 ? `<button type="button" class="gd-more" data-more="${esc(G.name)}" data-next="${G.offset + G.items.length}"><span>ดูเพิ่มอีก ${toTh(Math.min(PAGE, left).toLocaleString('en-US'))} เรื่อง <span aria-hidden="true">↓</span></span>${left > PAGE ? `<small>เหลืออีก ${toTh(left.toLocaleString('en-US'))} เรื่อง</small>` : ''}</button>` : '';
@@ -155,9 +158,11 @@
       const chips = [...$main.querySelectorAll('.gd-chips button, .gd-side-c')];
       const $q = $main.querySelector('.gd-search input');
       let cat = '', q = '', ticket = 0;
+      const savedSec = show => { const sv = show ? savedList() : []; return sv.length ? `<section class="gd-sec gd-saved"><h2><span class="gd-ic" aria-hidden="true">⭐</span>ที่บันทึกไว้<span class="gd-sec-n">${toTh(sv.length)} เรื่อง</span></h2><p class="gd-sec-d">เก็บไว้ในเครื่องนี้ · กดดาวอีกครั้งเพื่อเอาออก</p><div class="gd-grid">${sv.slice(0, 6).map(lcard).join('')}</div></section>` : ''; };
+      const onSaved = () => { if (!$res.isConnected) return document.removeEventListener('gd-saved', onSaved); if (cat || q) return; const old = $res.querySelector('.gd-saved'); const html = savedSec(true); if (old) { if (html) old.outerHTML = html; else old.remove(); } else if (html) $res.insertAdjacentHTML('afterbegin', html); lazyCards(); };
+      document.addEventListener('gd-saved', onSaved);
       const render = r => {
-        const sv = !cat && !q ? savedList() : [];
-        const savedHtml = sv.length ? `<section class="gd-sec gd-saved"><h2><span class="gd-ic" aria-hidden="true">⭐</span>ที่บันทึกไว้<span class="gd-sec-n">${toTh(sv.length)} เรื่อง</span></h2><p class="gd-sec-d">เก็บไว้ในเครื่องนี้ · กด ⭐ ในหน้าคู่มือเพื่อเอาออก</p><div class="gd-grid">${sv.slice(0, 6).map(lcard).join('')}</div></section>` : '';
+        const savedHtml = savedSec(!cat && !q);
         $res.innerHTML = savedHtml + (r.cats.length ? r.cats.map(secHtml).join('')
           : (sum ? '<p class="gd-empty gd-nofind">ไม่พบคู่มือที่ตรงกับคำค้น ลองคำอื่นดูนะครับ</p>' : '<p class="gd-empty">ยังไม่มีเรื่องที่เผยแพร่ เร็ว ๆ นี้จะมีเพิ่มครับ</p>'));
         lazyCards();
@@ -360,13 +365,7 @@
     const meta = $main.querySelector('.gd-meta'); if (!meta) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'gd-star';
     const paint = () => { const on = savedList().some(x => x.slug === g.slug); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '⭐ บันทึกไว้แล้ว' : '☆ เก็บไว้อ่านทีหลัง'; };
-    b.addEventListener('click', () => {
-      let a = savedList(); const on = a.some(x => x.slug === g.slug);
-      if (on) a = a.filter(x => x.slug !== g.slug);
-      else a.unshift({ slug: g.slug, title: g.title, category: g.category, categoryIcon: g.categoryIcon, scene: g.scene, mood: g.mood, cardText: g.cardText, intro: g.intro, minutes: g.minutes, reviewed: g.reviewed, t: Date.now() });
-      LS.set('gdSaved', JSON.stringify(a.slice(0, 60))); paint();
-      toast(on ? 'เอาออกจากที่บันทึกไว้แล้ว' : '⭐ เก็บไว้แล้ว · ดูได้ที่หน้ารวม หมวด "ที่บันทึกไว้"');
-    });
+    b.addEventListener('click', () => { toggleSaved(g); paint(); });
     meta.appendChild(b); paint();
   }
 
@@ -390,6 +389,25 @@
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     addEventListener('load', () => { navigator.serviceWorker.register('/guide-sw.js', { scope: '/guide' }).catch(() => {}); });
   }
+
+  function toggleSaved(g) {
+    let a = savedList(); const on = a.some(x => x.slug === g.slug);
+    if (on) a = a.filter(x => x.slug !== g.slug);
+    else a.unshift({ slug: g.slug, title: g.title, category: g.category, categoryIcon: g.categoryIcon, scene: g.scene, mood: g.mood, cardText: g.cardText, intro: g.intro, minutes: g.minutes, updated: g.updated, reviewed: g.reviewed, t: Date.now() });
+    LS.set('gdSaved', JSON.stringify(a.slice(0, 60)));
+    toast(on ? 'เอาออกจากที่บันทึกไว้แล้ว' : '⭐ เก็บไว้แล้ว · ดูได้ที่หน้ารวม หมวด "ที่บันทึกไว้"');
+    document.dispatchEvent(new CustomEvent('gd-saved'));
+    return !on;
+  }
+  // ดาวบนการ์ด (หน้ารวม/อ่านต่อ): กดแล้วไม่เปิดเรื่อง
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.gd-lcstar'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const g = cardData.get(b.dataset.star); if (g) toggleSaved(g);
+  }, true);
+  document.addEventListener('gd-saved', () => {
+    document.querySelectorAll('.gd-lcstar').forEach(b => { const on = isSaved(b.dataset.star); b.classList.toggle('on', on); b.textContent = on ? '★' : '☆'; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'เอาออกจากที่บันทึกไว้' : 'เก็บไว้อ่านทีหลัง'); });
+  });
 
   // ---------- ป้ายแจ้งเตือนเล็กๆ ล่างจอ ----------
   let toastT = 0;
@@ -646,6 +664,18 @@ html.gd-dark .gd-snapbtns > * { background: #1A2636; color: var(--ink); } html.g
 html.gd-dark .gd-star, html.gd-dark .gd-rush { background: #131D2B; border-color: #3A3020; color: #E0B878; }
 html.gd-dark .gd-star.on { background: #3A2E10; color: #F6D27A; }
 html.gd-dark .gd-rush[aria-pressed="true"] { background: #F08A24; color: #1b1006; border-color: #F08A24; }
+.gd-lc { position: relative; }
+.gd-lcstar { position: absolute; top: 10px; right: 10px; z-index: 5; width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; font-size: 22px; line-height: 1; color: #9a7a4a; background: rgba(255, 255, 255, .88); box-shadow: 0 2px 8px rgba(30, 20, 0, .18); cursor: pointer; transition: transform .15s, background .15s, color .15s; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.gd-lcstar:hover { transform: scale(1.08); color: #E8A400; }
+.gd-lcstar.on { color: #F2B200; background: #fff; }
+.gd-lcstar.on { animation: gdStar .35s ease-out; }
+@keyframes gdStar { 0% { transform: scale(.7); } 60% { transform: scale(1.2); } 100% { transform: none; } }
+@media (max-width: 1023.98px) { .gd-lcstar { left: 8px; right: auto; top: 8px; width: 34px; height: 34px; font-size: 19px; } }
+.gd-lc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.gd-lc-upd { font-size: 11.5px; color: #8592A6; white-space: nowrap; }
+.gd-grid .gd-lc-upd { color: #6A768A; }
+html.gd-dark .gd-lcstar { background: rgba(19, 29, 43, .88); color: #B4BECC; } html.gd-dark .gd-lcstar.on { color: #F6C445; }
+html.gd-dark .gd-grid .gd-lc-upd { color: #8592A6; }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
   })();
