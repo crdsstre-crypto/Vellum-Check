@@ -226,7 +226,7 @@
         ${g.updated ? `<span class="gd-chip">อัปเดต ${esc(thDate(g.updated))}</span>` : ''}
         ${g.reviewed ? `<span class="gd-chip ok">✓ ตรวจโดยนักกฎหมาย${g.reviewer ? ' · ' + esc(g.reviewer) : ''}</span>` : '<span class="gd-chip wait">⏳ รอนักกฎหมายตรวจ</span>'}
       </div>
-      ${g.summary.length ? `<div class="gd-sum" data-say><h2>สรุปใน 30 วินาที</h2><ul>${g.summary.map(s => `<li>${hlA(s)}</li>`).join('')}</ul></div>` : ''}
+      ${g.summary.length ? `<div class="gd-sum" data-say><h2>สรุปใน 30 วินาที</h2><ul>${g.summary.map(s => `<li>${hlA(s)}</li>`).join('')}</ul><button type="button" class="gd-snap" data-snap>📸 บันทึกสรุปเป็นรูป · แชร์ต่อได้</button></div>` : ''}
       <div id="gd-body">
       ${g.sections.map(s => `<h2 class="gd-h2" id="gd-s${n + 1}" data-say><span class="gd-n" aria-hidden="true">${++n}</span>${esc(s.title)}</h2>
         ${s.panel && window.VCComic ? VCComic.panel(s.panel.scene, (prevMood = pickMood(s.panel.mood, g.slug + '#' + n, prevMood)), hlB(s.panel.say), 'ตอนที่ ' + n, 'p' + n, s.panel.layout, s.panel.bubble) : ''}
@@ -242,7 +242,105 @@
     readProgress();
     readNext(g);
     qLinks(g);
+    $main.querySelector('[data-snap]')?.addEventListener('click', () => snapSummary(g));
     resumeSpot(g);
+  }
+
+  // ---------- บันทึกสรุปเป็นรูป (วาดบน canvas ในเครื่อง ไม่ส่งข้อมูลออก) → มือถือแชร์ได้ทันที คอมดาวน์โหลด ----------
+  const svgImg = svgText => new Promise(ok => {
+    if (!svgText) return ok(null);
+    const t = /xmlns=/.test(svgText) ? svgText : svgText.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+    const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null);
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t);
+  });
+  const seg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
+  // ตัดคำไทย (มี **ตัวหนา**) ให้พอดีความกว้าง → คืนบรรทัด แต่ละบรรทัดเป็นชิ้น [ข้อความ, หนาไหม]
+  function wrapRuns(ctx, text, width, font, bold) {
+    const runs = []; String(text).split(/(\*\*.+?\*\*)/).forEach(p => { if (!p) return; const b = /^\*\*.+\*\*$/.test(p); const t = b ? p.slice(2, -2) : p; (seg ? [...seg.segment(t)].map(x => x.segment) : t.split(/(?<=\s)/)).forEach(w => runs.push([w, b])); });
+    const lines = []; let line = [], w = 0;
+    for (const [t, b] of runs) {
+      ctx.font = b ? bold : font; const tw = ctx.measureText(t).width;
+      if (w + tw > width && line.length && t.trim()) { lines.push(line); line = []; w = 0; if (!t.trim()) continue; }
+      if (!line.length && !t.trim()) continue;
+      line.push([t, b]); w += tw;
+    }
+    if (line.length) lines.push(line);
+    return lines;
+  }
+  async function snapSummary(g) {
+    const W = 1080, H = 1350, P = 84;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    const F = "'IBM Plex Sans Thai', 'Sukhumvit Set', 'Thonburi', sans-serif";
+    try { await Promise.all(['500 40px', '700 40px'].map(w => document.fonts.load(`${w} 'IBM Plex Sans Thai'`, 'กขค'))); } catch {}
+    // พื้นพาสเทลมีมิติ + เส้นกระดาษ
+    const bg = ctx.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#FFF6E8'); bg.addColorStop(1, '#FFE2C2'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W * .82, 230, 10, W * .82, 230, 420); glow.addColorStop(0, 'rgba(255,255,255,.85)'); glow.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(160,120,60,.07)'; ctx.lineWidth = 1.5; for (let y = 40; y < H; y += 44) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    // หัว: โลโก้
+    ctx.fillStyle = '#F08A24'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(P, 70, 64, 64, 16) : ctx.rect(P, 70, 64, 64); ctx.fill();
+    ctx.fillStyle = '#1b1006'; ctx.font = '800 40px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('V', P + 32, 104);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#14202E'; ctx.font = `700 34px ${F}`; ctx.fillText('Vellum', P + 84, 104);
+    ctx.fillStyle = '#6A768A'; ctx.font = `500 34px ${F}`; ctx.fillText('เรียนรู้', P + 84 + ctx.measureText('Vellum ').width + 12, 104);
+    // น้องม้วน
+    const m = await svgImg(mascot(pickMood(g.mood, g.slug + '#snap'), 260));
+    if (m) { ctx.save(); ctx.shadowColor = 'rgba(60,30,0,.18)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 12; ctx.drawImage(m, W - P - 250, 92, 250, 250 * (m.height / m.width || 1)); ctx.restore(); }
+    // หมวด + ชื่อเรื่อง (ใช้ข้อความปกถ้ามี)
+    let y = 200;
+    ctx.font = `500 28px ${F}`; const tag = `${g.categoryIcon ? g.categoryIcon + ' ' : ''}คู่มือ · ${g.category}`; const tw = ctx.measureText(tag).width + 40;
+    ctx.fillStyle = '#FFF6EA'; ctx.strokeStyle = '#F3C79A'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(P, y, tw, 48, 24) : ctx.rect(P, y, tw, 48); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#B95E0E'; ctx.textBaseline = 'middle'; ctx.fillText(tag, P + 20, y + 25);
+    y += 92; ctx.textBaseline = 'alphabetic';
+    const head = g.coverLines.length ? g.coverLines : [g.title];
+    head.forEach((t, i) => {
+      const font = `700 ${g.coverLines.length ? 76 : 54}px ${F}`;
+      wrapRuns(ctx, t, W - P * 2 - 270, font, font).forEach(line => { ctx.font = font; ctx.fillStyle = i ? '#D9731A' : '#14202E'; ctx.fillText(line.map(x => x[0]).join(''), P, y + 60); y += g.coverLines.length ? 96 : 70; });
+    });
+    y = Math.max(y + 24, 520);
+    // กล่องสรุป
+    const boxTop = y; const BX = P - 20, BW = W - (P - 20) * 2;
+    const items = g.summary.slice(0, 4); const fN = `500 34px ${F}`, fB = `700 34px ${F}`, LH = 54;
+    const wrapped = items.map(t => wrapRuns(ctx, t, BW - 120, fN, fB));
+    let total = 96; const fit = []; for (const L of wrapped) { const room = Math.floor((H - 200 - boxTop - total - 30) / LH); if (room < 1) break; const take = L.slice(0, Math.min(4, room)); fit.push(take); total += take.length * LH + 22; if (take.length < Math.min(4, L.length)) break; }
+    ctx.save(); ctx.shadowColor = 'rgba(80,50,10,.12)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10; ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(BX, boxTop, BW, total + 10, 28) : ctx.rect(BX, boxTop, BW, total + 10); ctx.fill(); ctx.restore();
+    ctx.fillStyle = '#F08A24'; ctx.fillRect(BX, boxTop + 28, 8, total - 46);
+    ctx.fillStyle = '#B95E0E'; ctx.font = `700 32px ${F}`; ctx.fillText('สรุปใน 30 วินาที', BX + 48, boxTop + 66);
+    y = boxTop + 120;
+    fit.forEach((lines, k) => {
+      ctx.fillStyle = '#F08A24'; ctx.beginPath(); ctx.arc(BX + 60, y - 12, 8, 0, Math.PI * 2); ctx.fill();
+      lines.forEach((line, li) => {
+        let x = BX + 88;
+        line.forEach(([t, b]) => {
+          ctx.font = b ? fB : fN; const w = ctx.measureText(t).width;
+          if (b) { ctx.fillStyle = 'rgba(255,215,122,.75)'; ctx.fillRect(x - 1, y - 12, w + 2, 18); }
+          ctx.fillStyle = b ? '#14202E' : '#44526A'; ctx.fillText(t, x, y); x += w;
+        });
+        if (li === lines.length - 1 && wrapped[k].length > lines.length) { ctx.fillStyle = '#44526A'; ctx.fillText('…', x, y); }
+        y += LH;
+      });
+      y += 22;
+    });
+    // ท้าย: ชวนอ่านต่อ
+    ctx.fillStyle = '#14202E'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(0, H - 120, W, 120, 0) : ctx.rect(0, H - 120, W, 120); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.font = `700 32px ${F}`; ctx.fillText('อ่านฉบับเต็ม พร้อมตัวบทจริงทุกข้อ', P, H - 66);
+    ctx.fillStyle = '#F2A65A'; ctx.font = `500 26px ${F}`; ctx.fillText(`${location.host}/guide/${g.slug}`.slice(0, 64), P, H - 28);
+    ctx.fillStyle = '#8A6A45'; ctx.font = `500 22px ${F}`; ctx.textAlign = 'center'; ctx.fillText('ข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำปรึกษากฎหมาย', W / 2, H - 150); ctx.textAlign = 'left';
+    const blob = await new Promise(ok => cv.toBlob(ok, 'image/png'));
+    if (!blob) return toast('สร้างรูปไม่สำเร็จ ลองอีกครั้ง');
+    const name = `vellum-${g.slug}.png`, url = URL.createObjectURL(blob);
+    const file = new File([blob], name, { type: 'image/png' });
+    // แสดงตัวอย่าง + ปุ่มแชร์/บันทึก (iPhone กดค้างที่รูปเพื่อบันทึกได้ด้วย)
+    document.querySelector('.gd-sheet-bg')?.remove();
+    const bgEl = document.createElement('div'); bgEl.className = 'gd-sheet-bg gd-snapbg';
+    const canShare = navigator.canShare && navigator.canShare({ files: [file] });
+    bgEl.innerHTML = `<div class="gd-sheet gd-snapsheet" role="dialog" aria-modal="true" aria-label="รูปสรุป"><div class="gd-sheet-h"><h2>รูปสรุปพร้อมแชร์ 🎉</h2><button type="button" class="gd-x" data-close aria-label="ปิด">✕</button></div>
+      <img src="${url}" alt="รูปสรุปคู่มือ ${esc(g.title)}"><div class="gd-snapbtns">${canShare ? '<button type="button" data-share class="p">แชร์รูปนี้</button>' : ''}<a href="${url}" download="${esc(name)}" class="${canShare ? '' : 'p'}">บันทึกรูป</a></div>
+      <p class="gd-snaphint">บน iPhone กดค้างที่รูปแล้วเลือก "บันทึกไปยังรูปภาพ" ได้เลย</p></div>`;
+    const close = () => { bgEl.remove(); URL.revokeObjectURL(url); };
+    bgEl.addEventListener('click', e => { if (e.target === bgEl || e.target.closest('[data-close]')) close(); });
+    bgEl.querySelector('[data-share]')?.addEventListener('click', async () => { try { await navigator.share({ files: [file], title: g.title, text: `${g.title}\n${location.origin}/guide/${g.slug}` }); } catch {} });
+    document.body.appendChild(bgEl);
   }
 
   // ---------- ป้ายแจ้งเตือนเล็กๆ ล่างจอ ----------
@@ -481,6 +579,17 @@ html.gd-dark .gd-side-c { color: var(--ink-2); } html.gd-dark .gd-side-c b { bac
 html.gd-dark .gd-side-c:hover { background: #1A2636; } html.gd-dark .gd-side-c.on { background: #2A1F14; color: #F2A65A; }
 html.gd-dark .gd-chips button { background: #131D2B; border-color: #273447; color: var(--ink-2); }
 html.gd-dark .gd-toast { background: #E4E9F0; color: #0B121C; } html.gd-dark .gd-toast [data-x] { color: #44526A; }
+.gd-snap { display: block; width: 100%; margin: 12px 0 2px; font: inherit; font-size: 14px; font-weight: 600; color: #9A4A06; background: #fff; border: 1.5px dashed #F3C79A; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.gd-snap:hover { border-style: solid; border-color: #F08A24; }
+.gd-snapsheet { max-width: 520px; }
+.gd-snapsheet img { display: block; width: 100%; max-height: 62vh; object-fit: contain; border-radius: 12px; margin: 8px 0 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, .15); -webkit-touch-callout: default; }
+.gd-snapbtns { display: flex; gap: 8px; }
+.gd-snapbtns > * { flex: 1; text-align: center; font: inherit; font-size: 15px; font-weight: 600; border: 1px solid var(--line); border-radius: 10px; padding: 10px 0; background: #fff; color: var(--ink); text-decoration: none; cursor: pointer; }
+.gd-snapbtns .p { background: #F08A24; border-color: #F08A24; color: #1b1006; }
+.gd-snaphint { font-size: 12.5px; color: var(--ink-3); text-align: center; margin: 10px 0 0; }
+@media (min-width: 720px) { .gd-snapbg { align-items: center; } .gd-snapsheet { border-radius: 16px; } }
+html.gd-dark .gd-snap { background: #131D2B; border-color: #5A3D1D; color: #F2A65A; }
+html.gd-dark .gd-snapbtns > * { background: #1A2636; color: var(--ink); } html.gd-dark .gd-snapbtns .p { background: #F08A24; color: #1b1006; }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
   })();

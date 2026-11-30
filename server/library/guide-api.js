@@ -192,7 +192,38 @@ export function mountGuides(app, { getUserFromRequest, isAdmin }) {
   mountComic(app, path.dirname(GUIDE_PAGE));
   mountParts(app, path.dirname(GUIDE_PAGE));   // ภาพการ์ด/ปกแยกรายเรื่อง (/guide-cards.js, /guide-covers.css)   // ภาพการ์ตูนแยกรายฉาก (/guide-comic-core.js, /guide-comic-scenes.js)
 
-  const page = (req, res) => { res.setHeader('Cache-Control', 'no-cache'); res.sendFile(GUIDE_PAGE); };
+  // หน้าคู่มือ: ใส่ชื่อเรื่อง/คำอธิบาย/รูปพรีวิวของเรื่องนั้นลงใน <head> → ส่งลิงก์ใน LINE/Facebook แล้วขึ้นชื่อเรื่องจริง
+  // (เรื่องที่ยังไม่ผ่านการตรวจใช้ข้อมูลกลางของหน้าเรียนรู้ ไม่เปิดเผยชื่อฉบับร่าง) · อ่านไม่ได้ก็ส่งไฟล์เดิม
+  const OG_IMG = { 'ค้าขายและแบรนด์': 'trade', 'เงินและหนี้': 'money', 'งานและนายจ้าง': 'work', 'ที่อยู่อาศัย': 'home', 'ภัยออนไลน์': 'scam', 'สัญญาทั่วไป': 'contract' };
+  const ha = t => String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let tpl = null, tplAt = 0;
+  const template = () => {
+    try { const st = fs.statSync(GUIDE_PAGE); if (!tpl || st.mtimeMs !== tplAt) { tpl = fs.readFileSync(GUIDE_PAGE, 'utf8'); tplAt = st.mtimeMs; } } catch { tpl = null; }
+    return tpl;
+  };
+  const page = (req, res) => {
+    res.setHeader('Cache-Control', 'no-cache');
+    const html = template();
+    if (!html) return res.sendFile(GUIDE_PAGE);
+    const host = /^[a-z0-9.-]+(:\d+)?$/i.test(String(req.headers.host || '')) ? req.headers.host : 'vellumcheck.com';
+    const origin = (req.secure || /^https/.test(String(req.headers['x-forwarded-proto'] || '')) || !/^localhost|^127\./.test(host) ? 'https://' : 'http://') + host;
+    const slug = req.params.slug ? String(req.params.slug) : '';
+    const x = slug ? index.bySlug.get(slug) : null;
+    const c = x && x.card.reviewed ? x.card : null;
+    const title = c ? `${c.title} · เรียนรู้ · Vellum` : 'เรียนรู้กฎหมายแบบภาษาง่าย · Vellum';
+    const desc = c ? plain(c.cardText || c.intro).replace(/\s+/g, ' ').slice(0, 180) || 'คู่มือกฎหมายภาษาง่าย พร้อมตัวบทจริงทุกข้อ'
+      : 'คู่มือกฎหมายภาษาง่ายตามเรื่องในชีวิตจริง อ่านง่าย พร้อมลิงก์ไปตัวบทจริงทุกข้อ';
+    const img = `${origin}/og-guide-${(c && OG_IMG[c.category]) || 'all'}.jpg`;
+    const url = `${origin}/guide${c ? '/' + c.slug : ''}`;
+    const meta = `<meta property="og:type" content="${c ? 'article' : 'website'}">\n<meta property="og:site_name" content="Vellum เรียนรู้">\n<meta property="og:locale" content="th_TH">\n`
+      + `<meta property="og:title" content="${ha(c ? c.title : 'รู้ก่อนเซ็น เรื่องที่คุณเจอ · Vellum เรียนรู้')}">\n<meta property="og:description" content="${ha(desc)}">\n`
+      + `<meta property="og:url" content="${ha(url)}">\n<meta property="og:image" content="${ha(img)}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n`
+      + `<meta name="twitter:card" content="summary_large_image">\n<link rel="canonical" href="${ha(url)}">\n`;
+    const out = html.replace(/<title>[^<]*<\/title>/, `<title>${ha(title)}</title>`)
+      .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${ha(desc)}">\n${meta}`);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.end(out);
+  };
   app.get('/guide', page);
   app.get('/guide/:slug', page);
 }
