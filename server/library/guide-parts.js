@@ -53,22 +53,20 @@ export function listParts(publicDir, kind) {
 }
 
 // อ่านไฟล์ + จำผลรายไฟล์ (ข้อความ ชื่อ และ syntax ถูกไหม) ตาม mtime/size — เพิ่มเรื่องใหม่ อ่านเฉพาะไฟล์ใหม่
-const fileMemo = new Map();   // path → { key, text, names, ok }
+const fileMemo = new Map();   // path → { key, names, ok } (ไม่เก็บข้อความไว้ในหน่วยความจำ — ฉากการ์ตูนรวมกว่า 45MB · อ่านจากดิสก์เมื่อใช้)
+const readText = p => { try { return fs.readFileSync(p, 'utf8'); } catch { return ''; } };
 function fileInfo(x, checkSyntax) {
   const key = x.mtime + ':' + x.size;
   let m = fileMemo.get(x.path);
-  if (!m || m.key !== key) {
-    let text = '';
-    try { text = fs.readFileSync(x.path, 'utf8'); } catch {}
-    m = { key, text, names: null, ok: undefined };
-    fileMemo.set(x.path, m);
-  }
-  if (!m.names) m.names = [...new Set([...m.text.matchAll(KEY_RE)].map(r => r[1]))];
+  if (!m || m.key !== key) { m = { key, names: null, ok: undefined }; fileMemo.set(x.path, m); }
+  let text = null;
+  const get = () => (text ??= readText(x.path));
+  if (!m.names) m.names = [...new Set([...get().matchAll(KEY_RE)].map(r => r[1]))];
   if (checkSyntax && m.ok === undefined) {
-    try { new vm.Script(m.text, { filename: x.file }); m.ok = true; }
+    try { new vm.Script(get(), { filename: x.file }); m.ok = true; }
     catch (e) { m.ok = false; console.error('[guide-parts] ไฟล์มี syntax ผิด ข้ามไฟล์นี้', x.file, e.message); }
   }
-  return m;
+  return { names: m.names, ok: m.ok, get text() { return get(); } };
 }
 const readAll = l => l.files.map(x => ({ ...x, text: fileInfo(x).text }));
 
@@ -99,7 +97,7 @@ export function partSource(x, fnName, name) {
   if (!m || m.key !== key) {
     m = { key, src: evalParts([{ file: x.file, text: fileInfo(x).text }], fnName) };
     fnMemo.set(x.path, m);
-    if (fnMemo.size > 3000) fnMemo.delete(fnMemo.keys().next().value);
+    if (fnMemo.size > 300) fnMemo.delete(fnMemo.keys().next().value);
   }
   return m.src.get(name);
 }

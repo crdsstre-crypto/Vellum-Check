@@ -65,7 +65,7 @@ export function mountComic(app, publicDir) {
     if (!z) {
       const raw = Buffer.from(makeBody());
       z = { raw, br: zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 6 } }), gz: zlib.gzipSync(raw, { level: 6 }) };
-      if (zcache.size > 400) zcache.clear();
+      if (zcache.size > 150) zcache.delete(zcache.keys().next().value);
       zcache.set(key, z);
     }
     const ae = String(req.headers['accept-encoding'] || '');
