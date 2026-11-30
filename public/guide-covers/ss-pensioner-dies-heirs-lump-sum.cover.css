@@ -1,0 +1,4 @@
+/* ปกแบบ "w53envelopeedge" = ภาพในกรอบสีทรายอ่อน มุมล่างขวามีซองเงินสีครีมฝาพับเส้นทอง เหมือนซองบำเหน็จที่ทายาทได้รับ (คู่มือ ss-pensioner-dies-heirs-lump-sum) */
+.gd-cover[data-layout="w53envelopeedge"] .gd-cover-art { overflow: visible; border: 4px solid #e8dcc0; border-radius: 8px; box-shadow: 0 5px 12px rgba(110,90,40,.2); }
+.gd-cover[data-layout="w53envelopeedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="w53envelopeedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -12px; width: 28px; height: 18px; z-index: 3; pointer-events: none; transform: rotate(-6deg); border-radius: 2px; background: linear-gradient(32deg, transparent 49%, #c8943a 49% 53%, transparent 53%) left / 50% 100% no-repeat, linear-gradient(-32deg, transparent 49%, #c8943a 49% 53%, transparent 53%) right / 50% 100% no-repeat, #f2e4c0; filter: drop-shadow(0 1px 1px rgba(110,90,40,.5)); }

@@ -1,0 +1,4 @@
+/* ปกแบบ "n53blockedge" = ภาพในกรอบสีเหลืองนวล ขอบล่างซ้ายมีบล็อกตัวต่อของเล่นเด็กสามก้อนสีแดงฟ้าเหลือง เหมือนบ้านของลูกที่ยังเป็นผู้เยาว์ (คู่มือ buy-house-owned-by-minor-court-permission) */
+.gd-cover[data-layout="n53blockedge"] .gd-cover-art { overflow: visible; border: 4px solid #e6e0c0; border-radius: 6px; box-shadow: 0 5px 12px rgba(110,100,40,.2); }
+.gd-cover[data-layout="n53blockedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n53blockedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; bottom: -14px; width: 30px; height: 22px; z-index: 3; pointer-events: none; background: linear-gradient(#e85a5a, #e85a5a) 0 11px / 14px 11px no-repeat, linear-gradient(#5a9ac8, #5a9ac8) 15px 11px / 14px 11px no-repeat, linear-gradient(#f2c94c, #f2c94c) 7px 0 / 14px 10px no-repeat; filter: drop-shadow(0 1px 1px rgba(110,100,40,.5)); }
