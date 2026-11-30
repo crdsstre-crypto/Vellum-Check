@@ -1353,3 +1353,13 @@ def CAPYBARA(x,y,s=1):
    '<rect x="18" y="-10" width="12" height="12" rx="5" fill="#9a6b43"/><ellipse cx="9" cy="-15" rx="3.4" ry="2.6" fill="#9a6b43"/><ellipse cx="22" cy="-16" rx="3" ry="2.4" fill="#9a6b43"/>'
    '<path d="M10 -7q2 -1.6 4 0" stroke="#2b1a0e" stroke-width="1.4" fill="none"/><path d="M19 -8q2 -1.6 4 0" stroke="#2b1a0e" stroke-width="1.4" fill="none"/><ellipse cx="27" cy="-5" rx="1.2" ry=".8" fill="#2b1a0e"/><ellipse cx="9" cy="-2" rx="2" ry="1" fill="#f9a8d4"/>'
    '<circle cx="15" cy="-21" r="6" fill="#fb923c"/><path d="M15 -27q2 -3 5 -2" stroke="#16a34a" stroke-width="1.6" fill="none"/><ellipse cx="13" cy="-23" rx="1.6" ry=".8" fill="#fed7aa"/></g>')
+
+def ELEPHANT(x,y,s=1):
+  # ลูกช้างสีเทาอมฟ้า หูใหญ่ งวงชูถือดอกไม้ ผ้าคลุมหลังลายจุด
+  return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="2" cy="6" rx="22" ry="16" fill="#a5b4c8" stroke="#64748b" stroke-width="1.4"/>'
+   '<path d="M-6 -6q10 -6 22 0v10q-10 6 -22 0z" fill="#f9a8d4" stroke="#db2777" stroke-width="1"/>' + ''.join(f'<circle cx="{-2+i*6}" cy="0" r="1.4" fill="#fff"/>' for i in range(3)) +
+   '<rect x="-14" y="16" width="8" height="10" rx="3" fill="#94a3b8"/><rect x="10" y="16" width="8" height="10" rx="3" fill="#94a3b8"/>'
+   '<ellipse cx="-20" cy="-8" rx="10" ry="12" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/><ellipse cx="-20" cy="-8" rx="6" ry="8" fill="#fbcfe8"/>'
+   '<circle cx="-24" cy="-4" r="12" fill="#a5b4c8" stroke="#64748b" stroke-width="1.2"/><path d="M-34 0q-8 4 -8 -10q0 -8 4 -12" stroke="#a5b4c8" stroke-width="6" fill="none" stroke-linecap="round"/>'
+   '<g transform="translate(-38 -24)"><circle r="3" fill="#facc15"/>' + ''.join(f'<ellipse cx="{a}" cy="{b}" rx="2.6" ry="1.8" fill="#f472b6"/>' for a,b in [(0,-4),(4,0),(0,4),(-4,0)]) + '</g>'
+   '<circle cx="-28" cy="-7" r="2.4" fill="#fff"/><circle cx="-28.4" cy="-7" r="1.3" fill="#1c1917"/><ellipse cx="-22" cy="0" rx="2.2" ry="1.2" fill="#f9a8d4"/><path d="M-16 10l4 6" stroke="#fff" stroke-width="2"/></g>')
