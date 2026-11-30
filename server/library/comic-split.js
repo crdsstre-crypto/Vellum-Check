@@ -10,7 +10,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
-import { listParts, panelSources } from './guide-parts.js';
+import { partIndex, partSource } from './guide-parts.js';
 
 const NAME = /^[a-z0-9]{1,40}$/;
 const MAX_SCENES = 12;
@@ -22,13 +22,15 @@ export function mountComic(app, publicDir) {
   const zcache = new Map(); // key → { raw, br, gz }
 
   function build() {
-    // ภาพช่องการ์ตูนของเรื่องใหม่อยู่ใน public/guide-panels/*.panels.js (ดู guide-parts.js) รวมเข้ามาด้วย
-    const m = fs.statSync(SRC).mtimeMs + '|' + listParts(publicDir, 'panels').sig;
+    // ภาพช่องการ์ตูนของเรื่องใหม่อยู่ใน public/guide-panels/*.panels.js (ดู guide-parts.js)
+    // v5: ไม่รันไฟล์ภาพทุกไฟล์ตอนสร้าง — ทำแค่ "ชื่อฉาก → ไฟล์" แล้วรันเฉพาะไฟล์ที่มีคนขอ (เดิมคนแรกหลังเปิดเครื่องรอนาน)
+    const idx = partIndex(publicDir, 'panels');
+    const m = fs.statSync(SRC).mtimeMs + '|' + idx.sig;
     if (st && st.mtime === m) return st;
     // อัปโหลดผ่าน GitHub บางครั้งได้บรรทัดแบบ CRLF ทำให้หา \n};\nvar BG={ ไม่เจอ → แปลงเป็น LF ก่อน
-    const text = fs.readFileSync(SRC, 'utf8').replace(/\r\n/g, '\n'), parts = panelSources(publicDir);
-    const hash = crypto.createHash('sha1').update(text).update(parts.text).digest('hex').slice(0, 10);
-    let core = text, src = new Map(), helpers = [];
+    const text = fs.readFileSync(SRC, 'utf8').replace(/\r\n/g, '\n');
+    const hash = crypto.createHash('sha1').update(text).update(idx.sig).digest('hex').slice(0, 10);
+    let core = text, base = new Map(), helpers = [];
     try {
       const a = text.indexOf('\nvar P={'), b = text.indexOf('\n};\nvar BG={', a);
       if (a < 0 || b < 0) throw new Error('ไม่พบช่วง var P={ … };');
@@ -37,23 +39,24 @@ export function mountComic(app, publicDir) {
       const C = win.VCComic;
       if (!C || !C._P || !C._h) throw new Error('ไฟล์ไม่มี VCComic._P/_h');
       helpers = Object.keys(C._h).filter(n => /^[A-Za-z_$][\w$]*$/.test(n));
-      for (const n of Object.keys(C._P)) src.set(n, String(C._P[n]));
-      for (const [n, s2] of parts.src) src.set(n, s2);
+      for (const n of Object.keys(C._P)) base.set(n, String(C._P[n]));
       core = text.slice(0, a) + '\nvar P={' + text.slice(b) +
         `\nwindow.VCComic && (window.VCComic.ver = ${JSON.stringify(hash)});\n`;
     } catch (e) {
       console.error('[comic] แยกไฟล์ไม่สำเร็จ ส่งไฟล์เต็มแทน:', e.message);
       globalThis.__vcComicErr = e.message;
       // ส่งไฟล์เต็มเป็นแกน แต่ภาพของเรื่องใหม่ (ไฟล์แยกรายเรื่อง) ยังส่งผ่าน /guide-comic-scenes.js เหมือนเดิม
-      //   → เพิ่มเรื่องใหม่แล้วแกนไม่เปลี่ยน แคชในเครื่องผู้ใช้ไม่ค้างภาพเก่า
-      src = new Map(parts.src); helpers = ['I', 'coins', 'bg', 'desk', 'spark', 'person'];
+      base = new Map(); helpers = ['I', 'coins', 'bg', 'desk', 'spark', 'person'];
       const th = crypto.createHash('sha1').update(text).digest('hex').slice(0, 10);
       core = text + `\nwindow.VCComic && (window.VCComic.ver = ${JSON.stringify(th + '-' + hash)});\n`;
     }
     zcache.clear();
-    st = { mtime: m, hash, core, src, helpers };
-    globalThis.__vcComicState = { at: new Date().toISOString(), mode: src.size ? 'split' : 'full', scenes: src.size, coreKB: Math.round(Buffer.byteLength(core) / 1024), partScenes: [...parts.src.keys()], hash, err: globalThis.__vcComicErr || null, version: 4, partErrors: globalThis.__vcPartErr || [] };
-    console.log(`[comic] แกน ${(Buffer.byteLength(core) / 1024).toFixed(0)}KB · ${src.size} ฉาก · ver ${hash}`);
+    // ฉากในไฟล์แยกรายเรื่องทับฉากเดิมที่ชื่อซ้ำ (เหมือนเดิม)
+    const has = n => idx.names.has(n) || base.has(n);
+    const get = n => { const x = idx.names.get(n); const s2 = x ? partSource(x, 'VCPanels', n) : null; return s2 || base.get(n); };
+    st = { mtime: m, hash, core, has, get, helpers };
+    globalThis.__vcComicState = { at: new Date().toISOString(), mode: base.size ? 'split' : 'full', scenes: new Set([...base.keys(), ...idx.names.keys()]).size, coreKB: Math.round(Buffer.byteLength(core) / 1024), partScenes: idx.names.size, hash, err: globalThis.__vcComicErr || null, version: 5, partErrors: globalThis.__vcPartErr || [] };
+    console.log(`[comic] แกน ${(Buffer.byteLength(core) / 1024).toFixed(0)}KB · ${globalThis.__vcComicState.scenes} ฉาก · ver ${hash}`);
     return st;
   }
 
@@ -87,10 +90,12 @@ export function mountComic(app, publicDir) {
   app.get('/guide-comic-scenes.js', (req, res) => {
     let s; try { s = build(); } catch (e) { res.statusCode = 500; return res.end('// ' + e.message); }
     const q = qs(req);
-    const names = [...new Set(String(q.get('s') || '').split(','))].filter(n => NAME.test(n) && s.src.has(n)).sort().slice(0, MAX_SCENES);
+    const names = [...new Set(String(q.get('s') || '').split(','))].filter(n => NAME.test(n) && s.has(n)).sort().slice(0, MAX_SCENES);
     const cache = q.get('v') === s.hash ? LONG : 'no-cache';
     send(req, res, 'sc:' + s.hash + ':' + names.join(','), () =>
       '(function(){var C=window.VCComic;if(!C||!C.add)return;var h=C._h' + (s.helpers.length ? ',' + s.helpers.map(n => `${n}=h.${n}`).join(',') : '') + ';\n' +
-      'C.add({' + names.map(n => JSON.stringify(n) + ':' + s.src.get(n)).join(',\n') + '});})();\n', cache);
+      'C.add({' + names.map(n => [n, s.get(n)]).filter(([, v]) => v).map(([n, v]) => JSON.stringify(n) + ':' + v).join(',\n') + '});})();\n', cache);
   });
+  // เตรียมแกนไว้ตั้งแต่เปิดเครื่อง
+  setTimeout(() => { try { build(); } catch (e) { console.error('[comic] เตรียมไม่สำเร็จ', e.message); } }, 400).unref?.();
 }
