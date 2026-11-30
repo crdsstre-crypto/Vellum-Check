@@ -1,0 +1,4 @@
+/* ปกแบบ "n37brickedge" = ภาพในกรอบสีอิฐอ่อน ใต้ขอบล่างฝั่งซ้ายมีก้อนอิฐแดงสองก้อนวางซ้อนเหลื่อมกัน เหมือนกำแพงกั้นเขต (คู่มือ boundary-fence-wall-shared-repair) */
+.gd-cover[data-layout="n37brickedge"] .gd-cover-art { overflow: visible; border: 4px solid #ecdccc; border-radius: 6px; box-shadow: 0 5px 12px rgba(140,90,60,.2); }
+.gd-cover[data-layout="n37brickedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n37brickedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -13px; width: 28px; height: 15px; z-index: 3; pointer-events: none; background: linear-gradient(#c8704a, #c8704a) 0 8px / 18px 7px no-repeat, linear-gradient(#b8603a, #b8603a) 9px 0 / 18px 7px no-repeat; filter: drop-shadow(0 1px 0 #8a4a2a) drop-shadow(0 1px 1px rgba(140,90,60,.5)); }
