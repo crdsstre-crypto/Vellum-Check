@@ -1,0 +1,4 @@
+/* ปกแบบ "o32umbrellaedge" = ภาพในกรอบสีฟ้าอ่อน ใต้ขอบล่างฝั่งซ้ายมีร่มกางสีน้ำเงินด้ามโค้งวางอยู่ เหมือนความคุ้มครองของประกันภัย (คู่มือ insurance-nondisclosure-claim-deny) */
+.gd-cover[data-layout="o32umbrellaedge"] .gd-cover-art { overflow: visible; border: 4px solid #d4e2ee; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,80,130,.2); }
+.gd-cover[data-layout="o32umbrellaedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o32umbrellaedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -14px; width: 24px; height: 20px; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 12px 9px at 12px 10px, #5a8ab8 96%, transparent) 0 0 / 24px 10px no-repeat, linear-gradient(#5a5a62, #5a5a62) 11px 9px / 2px 9px no-repeat, radial-gradient(circle at 9px 17px, transparent 1.6px, #5a5a62 2px 3px, transparent 3.4px) 0 0 / 24px 20px no-repeat; filter: drop-shadow(0 1px 1px rgba(40,80,130,.5)); }

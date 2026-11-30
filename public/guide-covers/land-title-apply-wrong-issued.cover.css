@@ -1,0 +1,4 @@
+/* ปกแบบ "n32compassedge" = ภาพในกรอบสีทรายเหลืองอ่อน มุมซ้ายล่างมีเข็มทิศรังวัดวงกลมขาวเข็มแดงชี้ขึ้นวางใต้ขอบกรอบ (คู่มือ land-title-apply-wrong-issued) */
+.gd-cover[data-layout="n32compassedge"] .gd-cover-art { overflow: visible; border: 4px solid #e6e0c4; border-radius: 6px; box-shadow: 0 5px 12px rgba(130,110,40,.2); }
+.gd-cover[data-layout="n32compassedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n32compassedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -14px; width: 20px; height: 20px; z-index: 3; pointer-events: none; border-radius: 50%; background: linear-gradient(to top, transparent 50%, #d9363e 50%) 8px 3px / 4px 14px no-repeat, linear-gradient(#5a5a62, #5a5a62) 8px 10px / 4px 7px no-repeat, #fff; box-shadow: 0 0 0 2px #a8844a inset; filter: drop-shadow(0 1px 1px rgba(130,110,40,.5)); }
