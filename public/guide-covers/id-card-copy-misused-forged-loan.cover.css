@@ -1,0 +1,4 @@
+/* ปกแบบ "f44stampedge2" = ภาพในกรอบสีชมพูอ่อน มุมขวาล่างมีตรายางวงรีสีแดงคำว่าปลอมจาง ๆ วางเอียงใต้ขอบกรอบ เหมือนเอกสารที่ถูกปลอม (คู่มือ id-card-copy-misused-forged-loan) */
+.gd-cover[data-layout="f44stampedge2"] .gd-cover-art { overflow: visible; border: 4px solid #ecd8e2; border-radius: 8px; box-shadow: 0 5px 12px rgba(140,60,110,.2); }
+.gd-cover[data-layout="f44stampedge2"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="f44stampedge2"] .gd-cover-art::after { content: "ปลอม"; position: absolute; right: 12px; bottom: -13px; width: 34px; height: 16px; z-index: 3; pointer-events: none; transform: rotate(-12deg); border-radius: 50%; border: 2px solid #d9363e; color: #d9363e; background: #fff; font: 900 8px/12px sans-serif; text-align: center; filter: drop-shadow(0 1px 1px rgba(140,60,110,.5)); }

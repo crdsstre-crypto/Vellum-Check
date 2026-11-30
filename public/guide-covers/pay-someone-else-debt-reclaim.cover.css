@@ -1,0 +1,4 @@
+/* ปกแบบ "o44clipedge2" = ภาพในกรอบสีเขียวอ่อน ใต้ขอบล่างฝั่งซ้ายมีใบเสร็จพับครึ่งสีขาวติดคลิปเขียววางอยู่ เหมือนหลักฐานการจ่ายหนี้แทน (คู่มือ pay-someone-else-debt-reclaim) */
+.gd-cover[data-layout="o44clipedge2"] .gd-cover-art { overflow: visible; border: 4px solid #d0e8d8; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,110,70,.2); }
+.gd-cover[data-layout="o44clipedge2"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o44clipedge2"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -15px; width: 22px; height: 20px; z-index: 3; pointer-events: none; background: linear-gradient(#3a8a5a, #3a8a5a) 4px 0 / 4px 8px no-repeat, linear-gradient(#c8d8cc, #c8d8cc) 4px 11px / 14px 1.4px no-repeat, linear-gradient(#c8d8cc, #c8d8cc) 4px 15px / 10px 1.4px no-repeat, linear-gradient(135deg, #fff 85%, #e0e8e2 85%) 0 3px / 22px 17px no-repeat; filter: drop-shadow(0 1px 1px rgba(40,110,70,.55)); }
