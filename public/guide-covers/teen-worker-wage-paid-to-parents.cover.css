@@ -1,0 +1,4 @@
+/* ปกแบบ "w49capedge" = ภาพในกรอบสีเหลืองมัสตาร์ดอ่อน มุมบนขวามีหมวกแก๊ปพนักงานพาร์ตไทม์สีเขียววางเอียง เหมือนหมวกของเด็กที่ทำงานพิเศษ (คู่มือ teen-worker-wage-paid-to-parents) */
+.gd-cover[data-layout="w49capedge"] .gd-cover-art { overflow: visible; border: 4px solid #ecdcbc; border-radius: 8px; box-shadow: 0 5px 12px rgba(130,100,40,.2); }
+.gd-cover[data-layout="w49capedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="w49capedge"] .gd-cover-art::after { content: ""; position: absolute; right: 10px; top: -12px; width: 28px; height: 16px; z-index: 3; pointer-events: none; transform: rotate(10deg); background: radial-gradient(ellipse at 10px 16px, #3a8a6a 10px, transparent 10.5px), linear-gradient(#2e6a52, #2e6a52) 14px 12px / 14px 4px no-repeat; filter: drop-shadow(0 1px 1px rgba(130,100,40,.5)); }
