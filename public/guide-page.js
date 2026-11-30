@@ -1339,6 +1339,40 @@ html.gd-dark .gd-vote-b button { background: #1A2636; border-color: #2C3A50; box
 .gd-cta2::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(240, 138, 36, .35), transparent 65%); pointer-events: none; }
 .gd-cta2 a { border-radius: 999px; box-shadow: 0 6px 16px rgba(240, 138, 36, .35); }
 html.gd-dark .gd-cta.gd-cta2 { background: linear-gradient(135deg, #16263D, #22385A); border: 1px solid #2C4266; }
+/* ===== สารบัญข้าง (สวยขึ้น) ===== */
+@media (min-width: 1024px) {
+  .gd-toc { background: #fff; border: 1px solid #E8E1D2; border-radius: 18px; padding: 14px 12px 12px; box-shadow: 0 10px 28px rgba(14, 26, 43, .08); font-size: 14px; }
+  .gd-toc-h { display: flex; align-items: center; gap: 8px; padding: 0 4px; }
+  .gd-toc-h > div { flex: 1; min-width: 0; } .gd-toc-h b { display: block; margin: 0; font-size: 15px; color: #14202E; letter-spacing: 0; }
+  .gd-toc-h small { display: block; font-size: 11.5px; color: #8a7a5c; white-space: nowrap; }
+  .gd-toc-m { line-height: 0; flex: none; }
+  .gd-toc-p { flex: none; min-width: 38px; text-align: center; font-size: 12px; font-weight: 800; color: #B45A0C; background: #FFF1E3; border-radius: 999px; padding: 2px 8px; }
+  .gd-toc.fin .gd-toc-p { background: #DDF3E8; color: #17734f; }
+  .gd-toc-bar { height: 4px; border-radius: 4px; background: #F3EDE2; margin: 10px 4px 8px; overflow: hidden; } .gd-toc-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #f6b26b, #e8791a); transition: width .2s; }
+  .gd-toc.fin .gd-toc-bar i { background: #23946B; }
+  .gd-toc ol { list-style: none; margin: 0; padding: 0; position: relative; }
+  .gd-toc ol::before { content: ""; position: absolute; left: 17px; top: 14px; bottom: 14px; width: 2px; background: #EFE7D8; }
+  .gd-toc a { display: flex; align-items: flex-start; gap: 10px; padding: 7px 8px; border: 0; border-radius: 12px; color: #5b5140; text-decoration: none; position: relative; line-height: 1.4; }
+  .gd-toc a .n { flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; background: #fff; color: #8a7a5c; box-shadow: 0 0 0 2px #E6DCC6; position: relative; z-index: 1; transition: background .2s, color .2s, box-shadow .2s; }
+  .gd-toc a.flag .n { color: #C23845; box-shadow: 0 0 0 2px #F3C6CA; }
+  .gd-toc a:hover { background: #FBF6EA; color: #1f2a3a; }
+  .gd-toc a.done .n { background: #E8791A; color: #fff; box-shadow: 0 0 0 2px #E8791A; font-size: 0; }
+  .gd-toc a.done .n::after { content: "✓"; font-size: 11px; }
+  .gd-toc a.on { background: #FFF1E3; color: #14202E; font-weight: 700; border: 0; }
+  .gd-toc a.on .n { background: #14202E; color: #fff; box-shadow: 0 0 0 3px rgba(232, 121, 26, .45); }
+  .gd-toc-top { display: block; width: 100%; margin-top: 8px; font: inherit; font-size: 12.5px; color: #8a7a5c; background: none; border: 1px dashed #E6DCC6; border-radius: 10px; padding: 6px; cursor: pointer; }
+  .gd-toc-top:hover { color: #E8791A; border-color: #F0A55A; }
+  html.gd-dark .gd-toc { background: #111A27; border-color: #223044; box-shadow: 0 10px 28px rgba(0, 0, 0, .3); }
+  html.gd-dark .gd-toc-h b { color: #E4E9F0; } html.gd-dark .gd-toc-h small { color: #8592A6; }
+  html.gd-dark .gd-toc-p { background: #2A1F14; color: #F2A65A; } html.gd-dark .gd-toc.fin .gd-toc-p { background: #12302A; color: #6FD3AE; }
+  html.gd-dark .gd-toc-bar, html.gd-dark .gd-toc ol::before { background: #223044; }
+  html.gd-dark .gd-toc a { color: #9AA6B6; } html.gd-dark .gd-toc a:hover { background: #172233; color: #fff; }
+  html.gd-dark .gd-toc a .n { background: #111A27; color: #8592A6; box-shadow: 0 0 0 2px #2C3A50; }
+  html.gd-dark .gd-toc a.on { background: #1E1710; color: #fff; } html.gd-dark .gd-toc a.on .n { background: #F08A24; color: #1b1006; }
+  html.gd-dark .gd-toc a.done .n { background: #F08A24; box-shadow: 0 0 0 2px #F08A24; color: #1b1006; }
+  html.gd-dark .gd-toc a.flag .n { color: #FF9AA3; box-shadow: 0 0 0 2px #4E2329; }
+  html.gd-dark .gd-toc-top { border-color: #2C3A50; color: #8592A6; }
+}
 @media (prefers-reduced-motion: reduce) { .gd-ctamid { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
@@ -1348,17 +1382,39 @@ html.gd-dark .gd-cta.gd-cta2 { background: linear-gradient(135deg, #16263D, #223
     document.querySelector('.gd-toc')?.remove(); tocObs?.disconnect();
     const hs = [...$main.querySelectorAll('.gd-h2[id]')];
     if (hs.length < 2) return;
+    const title = h => esc([...h.childNodes].filter(x => !(x.classList && x.classList.contains('gd-n'))).map(x => x.textContent).join('').replace(/^🚩\s*/, '').trim());
+    const mins = Number(($main.querySelector('.gd-meta .gd-chip')?.textContent || '').replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d)).match(/\d+/)?.[0] || 0);
     const nav = document.createElement('nav');
     nav.className = 'gd-toc'; nav.setAttribute('aria-label', 'สารบัญ');
-    nav.innerHTML = '<b>ในเรื่องนี้</b>' + hs.map(h => `<a href="#${esc(h.id)}">${esc([...h.childNodes].filter(x => !(x.classList && x.classList.contains('gd-n'))).map(x => x.textContent).join('').trim())}</a>`).join('');
-    nav.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    nav.innerHTML = `<div class="gd-toc-h"><span class="gd-toc-m" aria-hidden="true">${mascot('curious', 34)}</span><div><b>ในเรื่องนี้</b><small data-tleft>${mins ? `อ่าน ~${toTh(mins)} นาที` : ''}</small></div><span class="gd-toc-p" data-tp>0%</span></div>
+      <div class="gd-toc-bar" aria-hidden="true"><i data-tbar></i></div>
+      <ol>${hs.map(h => { const n = h.querySelector('.gd-n')?.textContent; return `<li><a href="#${esc(h.id)}"${n ? '' : ' class="flag"'}><span class="n">${n ? esc(n) : '!'}</span><span class="t">${title(h)}</span></a></li>`; }).join('')}</ol>
+      <button type="button" class="gd-toc-top">↑ กลับขึ้นบนสุด</button>`;
+    nav.addEventListener('click', e => {
+      if (e.target.closest('.gd-toc-top')) { scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      const a = e.target.closest('a'); if (!a) return; e.preventDefault(); document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     document.body.appendChild(nav); document.body.classList.add('gd-has-toc');
-    const as = [...nav.querySelectorAll('a')];
-    const mark = () => { let k = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) k = i; }); as.forEach((x, i) => x.classList.toggle('on', i === k)); };
+    const as = [...nav.querySelectorAll('a')], $p = nav.querySelector('[data-tp]'), $bar = nav.querySelector('[data-tbar]'), $left = nav.querySelector('[data-tleft]'), $m = nav.querySelector('.gd-toc-m');
+    const body = document.getElementById('gd-body');
+    let lastMood = 'curious';
+    const mark = () => {
+      let k = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) k = i; });
+      as.forEach((x, i) => { x.classList.toggle('on', i === k); x.classList.toggle('done', i < k); });
+      if (body) {
+        const r = body.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight * 0.6)));
+        const pc = Math.round(p * 100); $p.textContent = pc >= 100 ? '✓' : pc + '%'; $bar.style.width = pc + '%';
+        if (mins) $left.textContent = pc >= 100 ? 'อ่านจบแล้ว!' : pc < 3 ? `อ่าน ~${toTh(mins)} นาที` : `เหลือ ~${toTh(Math.max(1, Math.ceil(mins * (1 - p))))} นาที`;
+        const mood = pc >= 100 ? 'party' : pc > 50 ? 'happy' : 'curious';
+        if (mood !== lastMood) { lastMood = mood; $m.innerHTML = mascot(mood, 34); }
+        nav.classList.toggle('fin', pc >= 100);
+      }
+    };
     let raf = 0; const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; mark(); }); };
     addEventListener('scroll', onScroll, { passive: true }); mark();
     tocObs = { disconnect: () => removeEventListener('scroll', onScroll) };
   }
+
 
   // ---------- แผ่นตัวบท ----------
   let lastFocus = null;
