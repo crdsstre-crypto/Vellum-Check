@@ -1299,3 +1299,12 @@ def CAMEL(x,y,s=1):
    '<path d="M-18 4q-8 -6 -8 -18" stroke="#d9b48a" stroke-width="6" fill="none" stroke-linecap="round"/>'
    '<ellipse cx="-28" cy="-16" rx="7" ry="5" fill="#d9b48a" stroke="#8b6a45" stroke-width="1.2"/><path d="M-26 -21l2 -4" stroke="#8b6a45" stroke-width="2"/>'
    '<circle cx="-29" cy="-17" r="1.5" fill="#1c1917"/><path d="M-31 -19l-1 -1M-29 -19.5v-1.2M-27 -19l1 -1" stroke="#1c1917" stroke-width=".7"/><ellipse cx="-34" cy="-15" rx="1" ry="1.4" fill="#5b4632"/><ellipse cx="-27" cy="-13" rx="1.4" ry=".8" fill="#fda4af"/></g>')
+
+def LADYBUG(x,y,s=1):
+  # เต่าทองแดงจุดดำ หัวดำตาโต หนวดม้วน บนใบไม้
+  return (f'<g transform="translate({x} {y}) scale({s})"><path d="M-24 16q24 -12 48 0q-24 10 -48 0z" fill="#4ade80" stroke="#15803d"/><path d="M-20 16h40" stroke="#15803d" stroke-width="1"/>'
+   '<ellipse cy="2" rx="16" ry="13" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.4"/><path d="M0 -11v26" stroke="#1c1917" stroke-width="1.4"/>'
+   + ''.join(f'<circle cx="{a}" cy="{b}" r="{r}" fill="#1c1917"/>' for a,b,r in [(-8,-2,3),(8,-2,3),(-9,8,2.4),(9,8,2.4),(-4,-7,1.8),(4,-7,1.8)]) +
+   '<ellipse cx="-4" cy="-4" rx="4" ry="2" fill="#fff" opacity=".4"/>'
+   '<circle cx="-15" cy="-6" r="7" fill="#1c1917"/><circle cx="-18" cy="-8" r="2.2" fill="#fff"/><circle cx="-18" cy="-8" r="1.1" fill="#1c1917"/><circle cx="-13" cy="-8" r="2.2" fill="#fff"/><circle cx="-13" cy="-8" r="1.1" fill="#1c1917"/>'
+   '<path d="M-18 -12q-4 -8 -8 -6M-13 -12q0 -8 4 -8" stroke="#1c1917" stroke-width="1.2" fill="none"/><circle cx="-26" cy="-18" r="1.4" fill="#1c1917"/><circle cx="-9" cy="-20" r="1.4" fill="#1c1917"/><ellipse cx="-19" cy="-3" rx="1.4" ry=".8" fill="#fda4af"/></g>')
