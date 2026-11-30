@@ -115,6 +115,17 @@
   const PAGE = 24;
   let cardK = 0;
   const listUrl = (o) => '/api/guides?' + new URLSearchParams(Object.entries({ limit: PAGE, ...o }).filter(([, v]) => v !== '' && v != null)).toString();
+  // แถบอ่านแล้ว/อ่านจบ + ป้ายมีอัปเดต (เฉพาะเรื่องที่กดดาวไว้ แล้วคู่มือถูกแก้หลังจากเปิดอ่าน/กดดาวครั้งล่าสุด)
+  const cardExtra = g => {
+    const pc = progOf(g.slug), sv = savedList().find(x => x.slug === g.slug);
+    if (sv && g.updated && sv.updated !== g.updated && !g._snap) syncSaved(g);
+    const upd = sv && g.updated && sv.seenUpd && g.updated > sv.seenUpd;
+    return (pc >= 3 ? `<span class="gd-lcprog${pc >= 100 ? ' done' : ''}" aria-label="${pc >= 100 ? 'อ่านจบแล้ว' : 'อ่านแล้ว ' + pc + '%'}"><i style="width:${Math.min(100, pc)}%"></i><b>${pc >= 100 ? '✓ อ่านจบแล้ว' : 'อ่านแล้ว ' + toTh(pc) + '%'}</b></span>` : '')
+      + (upd ? '<span class="gd-lcnew">🆕 มีอัปเดต</span>' : '');
+  };
+  function syncSaved(g) { const a = savedList(); const x = a.find(y => y.slug === g.slug); if (!x) return; x.updated = g.updated; x.title = g.title; x.cardText = g.cardText; LS.set('gdSaved', JSON.stringify(a)); synced = true; }
+  let synced = false;
+  function markSeen(g) { const a = savedList(); const x = a.find(y => y.slug === g.slug); if (!x) return; x.seenUpd = g.updated || ''; x.updated = g.updated || x.updated; LS.set('gdSaved', JSON.stringify(a)); }
   const cardData = new Map();   // slug → ข้อมูลการ์ด (ใช้ตอนกดดาวบนการ์ด)
   const isSaved = slug => savedList().some(x => x.slug === slug);
   const lcard = g => (cardData.set(g.slug, g), `<a class="gd-lc" href="/guide/${esc(g.slug)}">
@@ -125,7 +136,7 @@
             <h3>${esc(g.title)}</h3>
             <p>${hl(g.cardText || g.intro)}</p>
             <span class="gd-lc-foot"><span class="gd-lc-go">อ่านคู่มือ →</span>${g.updated ? `<span class="gd-lc-upd">อัปเดต ${esc(thDate(g.updated))}</span>` : ''}</span>
-          </div></a>`);
+          </div>${cardExtra(g)}</a>`);
   const moreBtn = G => {
     const left = G.count - G.offset - G.items.length;
     return left > 0 ? `<button type="button" class="gd-more" data-more="${esc(G.name)}" data-next="${G.offset + G.items.length}"><span>ดูเพิ่มอีก ${toTh(Math.min(PAGE, left).toLocaleString('en-US'))} เรื่อง <span aria-hidden="true">↓</span></span>${left > PAGE ? `<small>เหลืออีก ${toTh(left.toLocaleString('en-US'))} เรื่อง</small>` : ''}</button>` : '';
@@ -158,14 +169,15 @@
       const chips = [...$main.querySelectorAll('.gd-chips button, .gd-side-c')];
       const $q = $main.querySelector('.gd-search input');
       let cat = '', q = '', ticket = 0;
-      const savedSec = show => { const sv = show ? savedList() : []; return sv.length ? `<section class="gd-sec gd-saved"><h2><span class="gd-ic" aria-hidden="true">⭐</span>ที่บันทึกไว้<span class="gd-sec-n">${toTh(sv.length)} เรื่อง</span></h2><p class="gd-sec-d">เก็บไว้ในเครื่องนี้ · กดดาวอีกครั้งเพื่อเอาออก</p><div class="gd-grid">${sv.slice(0, 6).map(lcard).join('')}</div></section>` : ''; };
+      const savedSec = show => { const sv = show ? savedList() : []; return sv.length ? `<section class="gd-sec gd-saved"><h2><span class="gd-ic" aria-hidden="true">⭐</span>ที่บันทึกไว้<span class="gd-sec-n">${toTh(sv.length)} เรื่อง</span></h2><p class="gd-sec-d">เก็บไว้ในเครื่องนี้ · กดดาวอีกครั้งเพื่อเอาออก</p><div class="gd-grid">${sv.slice(0, 6).map(x => lcard({ ...x, _snap: 1 })).join('')}</div></section>` : ''; };
       const onSaved = () => { if (!$res.isConnected) return document.removeEventListener('gd-saved', onSaved); if (cat || q) return; const old = $res.querySelector('.gd-saved'); const html = savedSec(true); if (old) { if (html) old.outerHTML = html; else old.remove(); } else if (html) $res.insertAdjacentHTML('afterbegin', html); lazyCards(); };
       document.addEventListener('gd-saved', onSaved);
       const render = r => {
         const savedHtml = savedSec(!cat && !q);
-        $res.innerHTML = savedHtml + (r.cats.length ? r.cats.map(secHtml).join('')
+        $res.innerHTML = qsSection(!cat && !q) + savedHtml + (r.cats.length ? r.cats.map(secHtml).join('')
           : (sum ? '<p class="gd-empty gd-nofind">ไม่พบคู่มือที่ตรงกับคำค้น ลองคำอื่นดูนะครับ</p>' : '<p class="gd-empty">ยังไม่มีเรื่องที่เผยแพร่ เร็ว ๆ นี้จะมีเพิ่มครับ</p>'));
         lazyCards();
+        if (synced) { synced = false; onSaved(); }
       };
       const reload = async () => {
         const my = ++ticket;
@@ -183,8 +195,18 @@
       let tq = 0;
       if ($q) $q.addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(() => { const v = $q.value.trim(); if (v !== q) { q = v; reload(); } }, 300); });
       // ปุ่ม "ดูเพิ่ม" ของแต่ละหมวด: ขอการ์ดชุดถัดไปแล้วต่อท้าย
+      $res.addEventListener('click', e => {
+        const law = e.target.closest('.gd-qs button.gd-law'); if (law) { e.stopPropagation(); openCite(law); return; }
+        const all = e.target.closest('.gd-qs-all'); if (all) { const t = all.nextElementSibling; all.previousElementSibling.insertAdjacentHTML('beforeend', t.innerHTML); t.remove(); all.remove(); return; }
+        const un = e.target.closest('[data-unq]'); if (un) {
+          LS.set('gdQs', JSON.stringify(qsList().filter(x => qKey(x.slug, x.id) !== un.dataset.unq)));
+          const sec = un.closest('.gd-qs'); un.closest('.gd-qs-i').remove();
+          const n = qsList().length; if (!n) sec.remove(); else sec.querySelector('.gd-sec-n').textContent = toTh(n) + ' ข้อ';
+          toast('เอาข้อนี้ออกแล้ว');
+        }
+      });
       $res.addEventListener('click', async e => {
-        const btn = e.target.closest('.gd-more');
+        const btn = e.target.closest('.gd-more:not(.gd-qs-all)');
         if (!btn || btn.disabled) return;
         btn.disabled = true;
         const my = ticket;
@@ -246,10 +268,12 @@
 
     $main.addEventListener('click', e => { const b = e.target.closest('button.gd-law'); if (b) openCite(b); });
     deskToc();
-    readProgress();
+    readProgress(g);
     readNext(g);
     qLinks(g);
     saveBtn(g);
+    qStars(g);
+    markSeen(g);
     rushMode();
     $main.querySelector('[data-snap]')?.addEventListener('click', () => snapSummary(g));
     resumeSpot(g);
@@ -369,6 +393,39 @@
     meta.appendChild(b); paint();
   }
 
+  // ---------- 📌 บันทึกทีละข้อ (localStorage gdQs) · รวมไว้ที่หน้ารวม "ข้อที่บันทึกไว้" ----------
+  const qsList = () => { try { const a = JSON.parse(LS.get('gdQs') || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } };
+  const qKey = (slug, id) => slug + '#' + id;
+  function qStars(g) {
+    const flat = g.sections.flatMap(s => s.items.map(it => ({ it, sec: s.title })));
+    $main.querySelectorAll('.gd-item[id^="q"]').forEach((el, k) => {
+      const d = flat[k]; if (!d) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'gd-qstar';
+      const paint = () => { const on = qsList().some(x => qKey(x.slug, x.id) === qKey(g.slug, el.id)); b.classList.toggle('on', on); b.textContent = on ? '★' : '☆'; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'เอาข้อนี้ออกจากที่บันทึกไว้' : 'บันทึกข้อนี้'); b.title = on ? 'บันทึกข้อนี้ไว้แล้ว' : 'บันทึกข้อนี้'; };
+      b.addEventListener('click', () => {
+        let a = qsList(); const k2 = qKey(g.slug, el.id), on = a.some(x => qKey(x.slug, x.id) === k2);
+        if (on) a = a.filter(x => qKey(x.slug, x.id) !== k2);
+        else a.unshift({ slug: g.slug, id: el.id, title: g.title, category: g.category, categoryIcon: g.categoryIcon, sec: d.sec, q: d.it.q, a: d.it.a, cite: d.it.cite, t: Date.now() });
+        LS.set('gdQs', JSON.stringify(a.slice(0, 120))); paint();
+        toast(on ? 'เอาข้อนี้ออกแล้ว' : '📌 บันทึกข้อนี้แล้ว · ดูรวมได้ที่หน้ารวม "ข้อที่บันทึกไว้"');
+      });
+      el.appendChild(b); paint();
+    });
+  }
+  function qsSection(show) {
+    const a = show ? qsList() : [];
+    if (!a.length) return '';
+    const one = x => `<article class="gd-qs-i" data-k="${esc(qKey(x.slug, x.id))}">
+        <div class="gd-qs-from"><a href="/guide/${esc(x.slug)}#${esc(x.id)}">${x.categoryIcon ? esc(x.categoryIcon) + ' ' : ''}${esc(x.title.length > 60 ? x.title.slice(0, 60) + '…' : x.title)}</a></div>
+        <p class="gd-q">${esc(x.q)}</p><p class="gd-a">${hlA(x.a)}</p>
+        <div class="gd-qs-row">${(x.cite || []).map(citeBtn).join('')}<a class="gd-qs-go" href="/guide/${esc(x.slug)}#${esc(x.id)}">อ่านในเรื่อง ›</a></div>
+        <button type="button" class="gd-qstar on" data-unq="${esc(qKey(x.slug, x.id))}" aria-label="เอาข้อนี้ออก" title="เอาข้อนี้ออก">★</button></article>`;
+    return `<section class="gd-sec gd-qs"><h2><span class="gd-ic" aria-hidden="true">📌</span>ข้อที่บันทึกไว้<span class="gd-sec-n">${toTh(a.length)} ข้อ</span></h2>
+      <p class="gd-sec-d">คำตอบจากหลายเรื่องรวมไว้ที่เดียว · กด ☆ ข้างคำถามในหน้าคู่มือเพื่อเพิ่ม</p>
+      <div class="gd-qs-list">${a.slice(0, 4).map(one).join('')}</div>
+      ${a.length > 4 ? `<button type="button" class="gd-more gd-qs-all"><span>ดูทั้งหมด ${toTh(a.length)} ข้อ</span></button><template>${a.slice(4).map(one).join('')}</template>` : ''}</section>`;
+  }
+
   // ---------- ⚡ โหมดรีบ: ซ่อนการ์ตูนและคำอธิบาย เหลือสรุป คำถาม ใจความตัวหนา และจุดระวัง (จำไว้ในเครื่อง) ----------
   function rushMode() {
     const meta = $main.querySelector('.gd-meta'); if (!meta) return;
@@ -393,7 +450,7 @@
   function toggleSaved(g) {
     let a = savedList(); const on = a.some(x => x.slug === g.slug);
     if (on) a = a.filter(x => x.slug !== g.slug);
-    else a.unshift({ slug: g.slug, title: g.title, category: g.category, categoryIcon: g.categoryIcon, scene: g.scene, mood: g.mood, cardText: g.cardText, intro: g.intro, minutes: g.minutes, updated: g.updated, reviewed: g.reviewed, t: Date.now() });
+    else a.unshift({ slug: g.slug, title: g.title, category: g.category, categoryIcon: g.categoryIcon, scene: g.scene, mood: g.mood, cardText: g.cardText, intro: g.intro, minutes: g.minutes, updated: g.updated, seenUpd: g.updated || '', reviewed: g.reviewed, t: Date.now() });
     LS.set('gdSaved', JSON.stringify(a.slice(0, 60)));
     toast(on ? 'เอาออกจากที่บันทึกไว้แล้ว' : '⭐ เก็บไว้แล้ว · ดูได้ที่หน้ารวม หมวด "ที่บันทึกไว้"');
     document.dispatchEvent(new CustomEvent('gd-saved'));
@@ -492,8 +549,16 @@
   })();
 
   // ---------- แถบความคืบหน้าการอ่าน + น้องม้วนเดินตาม (อ่านจบ = ดีใจ) ----------
+  // ความคืบหน้าการอ่านต่อเรื่อง (เก็บค่าสูงสุด 0–100) · ใช้แสดงบนการ์ด
+  const progAll = () => { try { return JSON.parse(LS.get('gdProg') || '{}') || {}; } catch { return {}; } };
+  const progOf = slug => (slug && progAll()[slug]?.p) || 0;
+  function setProg(slug, pc) {
+    const a = progAll(); a[slug] = { p: Math.max(pc, a[slug]?.p || 0), t: Date.now() };
+    const keys = Object.keys(a).sort((x, y) => a[y].t - a[x].t).slice(0, 300);
+    LS.set('gdProg', JSON.stringify(Object.fromEntries(keys.map(k => [k, a[k]]))));
+  }
   let progOff = null;
-  function readProgress() {
+  function readProgress(g) {
     progOff?.();
     const body = document.getElementById('gd-body');
     if (!body) return;
@@ -512,8 +577,10 @@
       bar.classList.add('walk'); clearTimeout(idle); idle = setTimeout(() => bar.classList.remove('walk'), 220);
       if (p >= 0.985 && !done) { done = true; walker.innerHTML = mascot('party', 34); bar.classList.add('done'); setTimeout(() => bar.classList.remove('done'), 3200); }
       else if (p < 0.9 && done) { done = false; walker.innerHTML = mascot('curious', 34); }
+      if (moved && g) { const pc = Math.round(p * 100); if (pc > best + 4 || (pc >= 98 && best < 100)) { best = pc >= 98 ? 100 : pc; setProg(g.slug, best); } }
     };
-    const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
+    let moved = false, best = progOf(g?.slug);
+    const on = () => { moved = true; if (!raf) raf = requestAnimationFrame(calc); };
     addEventListener('scroll', on, { passive: true }); addEventListener('resize', on);
     calc(); bar.classList.remove('walk');
     progOff = () => { removeEventListener('scroll', on); removeEventListener('resize', on); bar.remove(); progOff = null; };
@@ -676,6 +743,31 @@ html.gd-dark .gd-rush[aria-pressed="true"] { background: #F08A24; color: #1b1006
 .gd-grid .gd-lc-upd { color: #6A768A; }
 html.gd-dark .gd-lcstar { background: rgba(19, 29, 43, .88); color: #B4BECC; } html.gd-dark .gd-lcstar.on { color: #F6C445; }
 html.gd-dark .gd-grid .gd-lc-upd { color: #8592A6; }
+.gd-lcprog { position: absolute; left: 0; right: 0; top: 0; z-index: 4; height: 5px; background: rgba(255, 255, 255, .55); pointer-events: none; }
+.gd-lcprog i { display: block; height: 100%; background: linear-gradient(90deg, #f6b26b, #e8791a); }
+.gd-lcprog.done i { background: #23946B; }
+.gd-lcprog b { position: absolute; left: 10px; top: 10px; font-size: 11.5px; font-weight: 700; color: #7a4a10; background: rgba(255, 255, 255, .92); border-radius: 999px; padding: 2px 9px; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); white-space: nowrap; }
+.gd-lcprog.done b { color: #17734f; }
+@media (max-width: 1023.98px) { .gd-lcprog b { left: auto; right: auto; top: auto; bottom: 8px; left: 8px; } }
+.gd-lcnew { position: absolute; z-index: 5; top: 14px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 700; color: #fff; background: #E8791A; border-radius: 999px; padding: 3px 11px; box-shadow: 0 3px 10px rgba(232, 121, 26, .4); pointer-events: none; white-space: nowrap; animation: gdStar .4s ease-out; }
+.gd-qstar { position: absolute; top: 8px; right: 42px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: #a39377; font-size: 19px; line-height: 1; cursor: pointer; opacity: .6; transition: opacity .15s, background .15s, color .15s; }
+.gd-item:hover .gd-qstar, .gd-qstar:focus-visible, .gd-qstar.on { opacity: 1; }
+.gd-qstar:hover { background: #fff3e2; color: #E8A400; }
+.gd-qstar.on { color: #F2B200; animation: gdStar .35s ease-out; }
+.gd-item .gd-q { padding-right: 64px; }
+.gd-qs-list { display: grid; gap: 10px; }
+@media (min-width: 1024px) { .gd-qs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gd-qs-i { position: relative; background: #fff; border: 2px solid #e6dcc6; border-radius: 16px; padding: 12px 14px; box-shadow: 0 3px 0 #efe6d2; }
+.gd-qs-i .gd-qstar { top: 6px; right: 6px; opacity: 1; }
+.gd-qs-i .gd-q { padding-right: 34px; margin-top: 4px; }
+.gd-qs-from a { font-size: 12px; color: #9A4A06; text-decoration: none; background: #FFF1E3; border-radius: 999px; padding: 2px 9px; display: inline-block; max-width: calc(100% - 40px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gd-qs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.gd-qs-go { margin-left: auto; font-size: 13px; font-weight: 700; color: #E8791A; text-decoration: none; }
+.gd-qs .gd-more { margin-top: 10px; }
+html.gd-dark .gd-qs-i { background: #131D2B; border-color: #273447; box-shadow: 0 3px 0 #070C13; }
+html.gd-dark .gd-qs-from a { background: #2A1F14; color: #F2A65A; }
+html.gd-dark .gd-qstar:hover { background: #1E1710; }
+html.gd-dark .gd-lcprog b { background: rgba(19, 29, 43, .92); color: #F2A65A; } html.gd-dark .gd-lcprog.done b { color: #6FD3AE; }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
   })();
