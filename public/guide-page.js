@@ -132,7 +132,7 @@
             <div class="gd-grid">${G.items.map(lcard).join('')}</div>${moreBtn(G)}</section>`;
 
   async function viewList() {
-    document.querySelector('.gd-toc')?.remove();
+    document.querySelector('.gd-toc')?.remove(); document.body.classList.remove('gd-has-toc');
     document.title = 'เรียนรู้กฎหมายแบบภาษาง่าย · Vellum';
     try {
       const d = await get(listUrl({}));
@@ -262,7 +262,11 @@
   .gd-cover > .gd-cover-m { zoom: 1.3; }
 }
 .gd-toc { display: none; }
-@media (min-width: 1280px) {
+@media (min-width: 1024px) and (max-width: 1359.98px) {
+  body.gd-has-toc .gd-main { margin-left: 250px; margin-right: 24px; max-width: none; }
+  body.gd-has-toc .gd-toc { left: 16px !important; width: 210px !important; }
+}
+@media (min-width: 1024px) {
   .gd-toc { display: block; position: fixed; top: 130px; left: calc(50% - 410px - 250px); width: 220px; max-height: calc(100vh - 160px); overflow: auto; font-size: 14.5px; line-height: 1.45; }
   .gd-toc b { display: block; font-size: 13px; color: #8a7a5c; letter-spacing: .02em; margin: 0 0 8px 12px; }
   .gd-toc a { display: block; padding: 7px 12px; border-left: 3px solid #eadfc8; color: #5b5140; text-decoration: none; }
@@ -280,7 +284,7 @@
     nav.className = 'gd-toc'; nav.setAttribute('aria-label', 'สารบัญ');
     nav.innerHTML = '<b>ในเรื่องนี้</b>' + hs.map(h => `<a href="#${esc(h.id)}">${esc([...h.childNodes].filter(x => !(x.classList && x.classList.contains('gd-n'))).map(x => x.textContent).join('').trim())}</a>`).join('');
     nav.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    document.body.appendChild(nav);
+    document.body.appendChild(nav); document.body.classList.add('gd-has-toc');
     const as = [...nav.querySelectorAll('a')];
     const mark = () => { let k = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) k = i; }); as.forEach((x, i) => x.classList.toggle('on', i === k)); };
     let raf = 0; const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; mark(); }); };
