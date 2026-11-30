@@ -1336,3 +1336,12 @@ def SEAHORSE(x,y,s=1):
    '<circle cx="0" cy="-26" r="9" fill="#fb923c"/><path d="M-8 -26q-12 0 -14 4q4 2 14 0z" fill="#fb923c"/><path d="M-2 -35l2 -6 3 5 3 -5 1 6" fill="#fdba74"/>'
    '<circle cx="1" cy="-28" r="3" fill="#fff"/><circle cx="1.6" cy="-28" r="1.6" fill="#1c1917"/><ellipse cx="-2" cy="-22" rx="2" ry="1" fill="#f9a8d4"/>'
    + ''.join(f'<circle cx="{-16+i*4}" cy="{-40-i*7}" r="{2+i%2}" fill="none" stroke="#7dd3fc" stroke-width="1.2"/>' for i in range(3)) + '</g>')
+
+def DOLPHIN(x,y,s=1):
+  # โลมาฟ้าพาสเทลกระโดดเหนือคลื่น ยิ้ม มีละอองน้ำ
+  return (f'<g transform="translate({x} {y}) scale({s})"><path d="M-30 22q8 -6 15 0t15 0t15 0t15 0" stroke="#38bdf8" stroke-width="3" fill="none"/><path d="M-30 28q8 -6 15 0t15 0t15 0t15 0" stroke="#7dd3fc" stroke-width="2" fill="none"/>'
+   '<path d="M-22 14q4 -30 30 -32q12 0 18 6q-6 2 -8 6q-14 -4 -24 10q-6 8 -8 16z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.4"/>'
+   '<path d="M-20 14q6 -18 22 -22q-10 10 -12 26z" fill="#bfdbfe"/><path d="M26 -12q8 0 10 3q-6 2 -10 1z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.2"/>'
+   '<path d="M0 -24l6 -10 4 9z" fill="#3b82f6"/><path d="M-22 14l-8 4 4 -10M-22 14l-2 9 -4 -6" fill="#3b82f6"/><path d="M2 -2l-6 8 8 -3z" fill="#3b82f6"/>'
+   '<circle cx="20" cy="-14" r="2.4" fill="#fff"/><circle cx="20.6" cy="-14" r="1.3" fill="#1c1917"/><path d="M26 -9q4 2 8 -1" stroke="#1e3a8a" stroke-width="1" fill="none"/><ellipse cx="22" cy="-8" rx="1.8" ry="1" fill="#f9a8d4"/>'
+   + ''.join(f'<circle cx="{-28+i*7}" cy="{10-i*4}" r="1.6" fill="#bae6fd"/>' for i in range(3)) + '</g>')
