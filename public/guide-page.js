@@ -1,4 +1,4 @@
-/* Vellum เรียนรู้ — /guide (รายการ) และ /guide/<slug> (อ่าน/ฟัง/ดูคลิป)
+/* Vellum เรียนรู้ — /guide (รายการ) และ /guide/<slug> (อ่าน — ปิดฟัง/ดูคลิปไว้ก่อน)
    เนื้อหามาจาก /api/guides · ตัวบทมาตรามาจาก /api/lib/cite · ใส่ลงหน้าด้วย esc() เสมอ
    เสียงอ่านใช้ Web Speech API ของเบราว์เซอร์ (ไม่มีค่าใช้จ่าย ไม่ส่งข้อมูลออกนอกเครื่อง) */
 (() => {
@@ -145,7 +145,7 @@
           ${all.map(c => `<button type="button" class="gd-side-c" aria-pressed="false" data-cat="${esc(c.name)}"><span>${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}</span><b>${toTh(c.count.toLocaleString('en-US'))}</b></button>`).join('')}
         </aside>` : '';
       $main.innerHTML = `<h1 class="gd-lh">รู้ก่อนเซ็น<em>เรื่องที่คุณเจอ</em></h1>
-        <p class="gd-lsub">อ่าน ฟัง หรือดูคลิป ภาษาง่าย พร้อมตัวบทจริงทุกข้อ</p>
+        <p class="gd-lsub">อ่านง่าย ภาษาง่าย พร้อมตัวบทจริงทุกข้อ</p>
         ${d.isAdmin ? '<div class="gd-draft">คุณเห็นคู่มือฉบับร่างด้วยเพราะเป็นแอดมิน · คนทั่วไปจะเห็นเฉพาะเรื่องที่ตั้ง "reviewed": true แล้ว</div>' : ''}
         ${all.length > 1 ? `<nav class="gd-chips" aria-label="เลือกหมวด"><button type="button" class="on" aria-pressed="true" data-cat="">ทั้งหมด</button>${all.map(c => `<button type="button" aria-pressed="false" data-cat="${esc(c.name)}">${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}</button>`).join('')}</nav>` : ''}
         <div class="gd-lay">${side}<div class="gd-lmain"><div class="gd-res"></div></div></div>`;
@@ -224,28 +224,6 @@
         ${g.updated ? `<span class="gd-chip">อัปเดต ${esc(thDate(g.updated))}</span>` : ''}
         ${g.reviewed ? `<span class="gd-chip ok">✓ ตรวจโดยนักกฎหมาย${g.reviewer ? ' · ' + esc(g.reviewer) : ''}</span>` : '<span class="gd-chip wait">⏳ รอนักกฎหมายตรวจ</span>'}
       </div>
-      <section class="gd-media" aria-label="ฟัง ดูคลิป หรืออ่าน">
-        <div class="gd-tabs" role="tablist">
-          <button role="tab" aria-selected="true" data-tab="listen">🔊 ฟัง</button>
-          <button role="tab" aria-selected="false" data-tab="video">▶ ดูคลิป</button>
-          <button role="tab" aria-selected="false" data-tab="read">📖 อ่าน</button>
-        </div>
-        <div data-pane="listen">
-          ${tts.ok ? `<div class="gd-player">
-            <button class="gd-play" type="button" data-play aria-label="เล่นเสียงอ่าน">▶</button>
-            <div class="gd-bar"><div class="gd-track"><i data-prog></i></div><div class="gd-tm"><span data-t1>0:00</span><span data-t2>0:00</span></div></div>
-            <button class="gd-spd" type="button" data-rate aria-label="ความเร็วเสียง">1.0×</button>
-            <button class="gd-stop" type="button" data-stop aria-label="หยุดและเริ่มใหม่">■</button>
-          </div>
-          <div class="gd-ainote" data-ttsnote>🤖 เสียงอ่านโดยเบราว์เซอร์ จากข้อความในหน้านี้ · ไม่ใช่เสียงทนายจริง</div>`
-          : '<p class="gd-empty">เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง</p>'}
-        </div>
-        <div data-pane="video" hidden>
-          ${g.video ? `<div class="gd-video"><video controls preload="none" playsinline src="${esc(g.video.url)}"${g.video.poster ? ` poster="${esc(g.video.poster)}"` : ''}></video></div>
-            <div class="gd-ainote">🤖 คลิปสร้างด้วย AI จากเนื้อหาในหน้านี้ · ไม่ใช่ทนายจริง</div>` : '<p class="gd-empty">ยังไม่มีคลิปสำหรับเรื่องนี้ ลองฟังเสียงอ่านหรืออ่านด้านล่างได้เลย</p>'}
-        </div>
-        <div data-pane="read" hidden><p class="gd-empty">เลื่อนลงอ่านด้านล่างได้เลย ⬇</p></div>
-      </section>
       ${g.summary.length ? `<div class="gd-sum" data-say><h2>สรุปใน 30 วินาที</h2><ul>${g.summary.map(s => `<li>${hlA(s)}</li>`).join('')}</ul></div>` : ''}
       <div id="gd-body">
       ${g.sections.map(s => `<h2 class="gd-h2" data-say><span class="gd-n" aria-hidden="true">${++n}</span>${esc(s.title)}</h2>
@@ -256,34 +234,6 @@
       </div>
       ${g.cta ? `<div class="gd-cta"><p>${esc(g.cta.text)}</p><a href="${esc(g.cta.href)}">${esc(g.cta.button)}</a></div>` : ''}
       <p class="gd-disc">ข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำปรึกษากฎหมาย · ตัวบทที่อ้างอิงดึงจากคลังกฎหมายของ Vellum (ฉบับรวมกฤษฎีกา) · หากมีข้อพิพาทควรปรึกษาทนายความ</p>`;
-
-    // แท็บ
-    const tabs = [...$main.querySelectorAll('[data-tab]')];
-    tabs.forEach(b => b.addEventListener('click', () => {
-      tabs.forEach(x => x.setAttribute('aria-selected', String(x === b)));
-      $main.querySelectorAll('[data-pane]').forEach(p => { p.hidden = p.dataset.pane !== b.dataset.tab; });
-      if (b.dataset.tab !== 'listen') tts.stop();
-      if (b.dataset.tab !== 'video') $main.querySelector('video')?.pause();
-      if (b.dataset.tab === 'read') document.getElementById('gd-body')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }));
-
-    // เสียงอ่าน: อ่านทุกกล่องที่มี data-say ตามลำดับ (ไม่อ่านป้ายมาตรา)
-    if (tts.ok) {
-      const $play = $main.querySelector('[data-play]'), $prog = $main.querySelector('[data-prog]'), $t1 = $main.querySelector('[data-t1]'), $t2 = $main.querySelector('[data-t2]'), $note = $main.querySelector('[data-ttsnote]');
-      tts.bind({
-        progress(p, a, b, playing) { $prog.style.width = Math.round(p * 100) + '%'; $t1.textContent = a; $t2.textContent = b; $play.textContent = playing ? '❚❚' : '▶'; $play.setAttribute('aria-label', playing ? 'หยุดชั่วคราว' : 'เล่นเสียงอ่าน'); },
-        noVoice(missing) { if (missing) $note.textContent = '⚠️ เครื่องนี้อาจไม่มีเสียงภาษาไทย ถ้าไม่ได้ยินเสียง ลองเปิดใน Safari หรือ Chrome หรือเพิ่มเสียงภาษาไทยในการตั้งค่าของเครื่อง'; },
-        fail() { $note.textContent = '⚠️ เล่นเสียงไม่สำเร็จ ลองกดอีกครั้ง หรือเปิดในเบราว์เซอร์อื่น'; },
-      });
-      tts.load([...$main.querySelectorAll('[data-say]')].map(el => {
-        const c = el.cloneNode(true); c.querySelectorAll('.gd-cites,.gd-n').forEach(x => x.remove()); c.querySelectorAll('li,p,h2,b,br').forEach(x => x.after(' '));
-        return { text: c.textContent.replace(/\s+/g, ' ').trim(), el };
-      }));
-      $play.addEventListener('click', () => tts.toggle());
-      $main.querySelector('[data-stop]').addEventListener('click', () => tts.stop());
-      const rates = [1, 1.25, 0.8]; let ri = 0;
-      $main.querySelector('[data-rate]').addEventListener('click', e => { ri = (ri + 1) % rates.length; e.currentTarget.textContent = rates[ri].toFixed(rates[ri] === 1.25 ? 2 : 1) + '×'; tts.setRate(rates[ri]); });
-    }
 
     $main.addEventListener('click', e => { const b = e.target.closest('button.gd-law'); if (b) openCite(b); });
   }
@@ -308,9 +258,8 @@
       $c.innerHTML = `<p class="gd-src${d.isCurrent ? '' : ' warn'}">${esc(d.title)} · ${d.isCurrent ? 'ตัวบทจากคลัง · ฉบับปัจจุบัน ✓' : 'ตัวบทจากคลัง · ⚠️ ยังไม่ยืนยันว่าเป็นฉบับปัจจุบัน'}</p>
         <div class="gd-stext"></div>
         ${easy ? `<div class="gd-easy"><b>แปลง่าย ๆ:</b> ${esc(easy)}</div>` : ''}
-        <div class="gd-sbtns">${tts.ok ? '<button type="button" data-say1>🔊 ฟังมาตรานี้</button>' : ''}<a class="p" href="/library/${esc(d.slug)}#${esc(keyId(d.key))}">เปิดในคลังกฎหมาย</a></div>`;
+        <div class="gd-sbtns"><a class="p" href="/library/${esc(d.slug)}#${esc(keyId(d.key))}">เปิดในคลังกฎหมาย</a></div>`;
       $c.querySelector('.gd-stext').textContent = `${d.number} ${d.body}`;
-      $c.querySelector('[data-say1]')?.addEventListener('click', () => tts.once(`${d.number} ${d.body}`));
     } catch (e) {
       $c.innerHTML = `<p class="gd-src warn">${esc(e.message)}</p>${easy ? `<div class="gd-easy"><b>แปลง่าย ๆ:</b> ${esc(easy)}</div>` : ''}`;
     }
