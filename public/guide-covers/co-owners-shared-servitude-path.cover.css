@@ -1,0 +1,4 @@
+/* ปกแบบ "n50gateedge" = ภาพในกรอบสีเขียวมะกอกอ่อน ขอบล่างขวามีประตูรั้วไม้สีน้ำตาลสามซี่เปิดอยู่ เหมือนทางผ่านที่ใช้ร่วมกัน (คู่มือ co-owners-shared-servitude-path) */
+.gd-cover[data-layout="n50gateedge"] .gd-cover-art { overflow: visible; border: 4px solid #dce2c4; border-radius: 6px; box-shadow: 0 5px 12px rgba(80,90,40,.2); }
+.gd-cover[data-layout="n50gateedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n50gateedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -14px; width: 26px; height: 20px; z-index: 3; pointer-events: none; background: linear-gradient(#a8744a, #a8744a) 0 5px / 26px 3px no-repeat, linear-gradient(#a8744a, #a8744a) 0 13px / 26px 3px no-repeat, linear-gradient(90deg, #8a5a3a 0 4px, transparent 4px 11px, #8a5a3a 11px 15px, transparent 15px 22px, #8a5a3a 22px 26px); filter: drop-shadow(0 1px 1px rgba(80,90,40,.5)); }

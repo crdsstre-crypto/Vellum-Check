@@ -1,0 +1,4 @@
+/* ปกแบบ "f50speakeredge" = ภาพในกรอบสีฟ้าเทาอ่อน มุมบนซ้ายมีโทรโข่งสีส้มหันออกนอกกรอบ เหมือนการประกาศคำพิพากษาให้คนรู้ (คู่มือ online-defamation-court-order-remove-publish) */
+.gd-cover[data-layout="f50speakeredge"] .gd-cover-art { overflow: visible; border: 4px solid #d6dce8; border-radius: 12px; box-shadow: 0 5px 12px rgba(40,60,110,.2); }
+.gd-cover[data-layout="f50speakeredge"] .gd-cover-art .gd-scene { border-radius: 8px; }
+.gd-cover[data-layout="f50speakeredge"] .gd-cover-art::after { content: ""; position: absolute; left: 8px; top: -12px; width: 26px; height: 18px; z-index: 3; pointer-events: none; transform: rotate(-12deg); background: linear-gradient(#5a5a62, #5a5a62) 0 6px / 6px 6px no-repeat, #f28a3a; clip-path: polygon(0 30%, 30% 30%, 100% 0, 100% 100%, 30% 70%, 0 70%); filter: drop-shadow(0 1px 1px rgba(40,60,110,.5)); }
