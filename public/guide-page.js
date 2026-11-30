@@ -333,10 +333,11 @@
         ${s.panel && window.VCComic ? VCComic.panel(s.panel.scene, (prevMood = pickMood(s.panel.mood, g.slug + '#' + n, prevMood)), hlB(s.panel.say), 'ตอนที่ ' + n, 'p' + n, s.panel.layout, s.panel.bubble) : ''}
         ${s.items.map(it => `<div class="gd-item" id="q${++qn}" data-say><p class="gd-q">${esc(it.q)}</p><div class="gd-ans"><p class="gd-a">${ansHtml(it.q, it.a)}</p>
           ${it.cite.length ? `<div class="gd-cites">${it.cite.map(citeBtn).join('')}</div>` : ''}</div></div>`).join('')}`).join('')}
-      ${g.redFlags.length ? `<h2 class="gd-h2" id="gd-flags" data-say>🚩 เจอแบบนี้ในสัญญา ระวัง</h2>${g.redFlags.map(f => `<div class="gd-flag" data-say><b>${esc(f.text)}</b>${f.note ? `<br>${esc(f.note)}` : ''}</div>`).join('')}` : ''}
+      ${g.redFlags.length ? `<h2 class="gd-h2" id="gd-flags" data-say>🚩 เจอแบบนี้ในสัญญา ระวัง</h2><div class="gd-flags">${g.redFlags.map((f, i) => `<div class="gd-flag" data-say><span class="gd-flag-i" aria-hidden="true">${toTh(i + 1)}</span><div><b>${esc(f.text)}</b>${f.note ? `<small>${esc(f.note)}</small>` : ''}</div></div>`).join('')}</div>` : ''}
       </div>
       <section class="gd-fin" hidden aria-live="polite"><span class="gd-fin-m" aria-hidden="true"></span><div>
-        <h2>🎉 จบแล้ว! เก่งมาก</h2><p>คุณเพิ่งเข้าใจ <b>${toTh(qn)} คำถามสำคัญ</b> เรื่องนี้<span data-fin-n></span></p>
+        <small class="gd-fin-k">อ่านจบแล้ว</small><h2>เก่งมาก! 🎉</h2>
+        <div class="gd-fin-s"><span>✓ เข้าใจ <b>${toTh(qn)}</b> คำถามสำคัญ</span><span data-fin-n></span></div>
         <div class="gd-fin-b"><button type="button" data-fin-save>⭐ เก็บไว้</button>${g.summary.length ? '<button type="button" data-fin-snap>📸 แชร์สรุป</button>' : ''}<button type="button" data-fin-next class="p">อ่านเรื่องถัดไป →</button></div></div></section>
       ${g.cta ? ctaHtml(g) : ''}
       <p class="gd-disc">ข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำปรึกษากฎหมาย · ตัวบทที่อ้างอิงดึงจากคลังกฎหมายของ Vellum (ฉบับรวมกฤษฎีกา) · หากมีข้อพิพาทควรปรึกษาทนายความ</p>`;
@@ -927,8 +928,9 @@
   function finish(g) {
     const f = $main.querySelector('.gd-fin'); if (!f || !f.hidden) return;
     const n = Object.values(progAll()).filter(v => v.p >= 100).length + (progOf(g.slug) >= 100 ? 0 : 1);
-    f.querySelector('[data-fin-n]').textContent = n > 1 ? ` · อ่านจบรวม ${toTh(n)} เรื่องแล้ว` : ' · เรื่องแรกของคุณ!';
-    f.querySelector('.gd-fin-m').innerHTML = mascot('party', 96);
+    f.querySelector('[data-fin-n]').innerHTML = n > 1 ? `📚 อ่านจบรวม <b>${toTh(n)}</b> เรื่อง` : '🌱 เรื่องแรกของคุณ!';
+    f.querySelector('.gd-fin-m').innerHTML = mascot('party', 104);
+    const vb = $main.querySelector('.gd-vote'); if (vb) { vb.classList.add('in-fin'); f.after(vb); }
     const sv = f.querySelector('[data-fin-save]'); const paintS = () => { sv.textContent = isSaved(g.slug) ? '★ เก็บไว้แล้ว' : '⭐ เก็บไว้'; };
     sv.onclick = () => { toggleSaved(g); paintS(); }; paintS();
     f.querySelector('[data-fin-snap]')?.addEventListener('click', () => snapSummary(g));
@@ -1299,6 +1301,44 @@ html.gd-dark .gd-vote-b button[aria-pressed="true"] { background: #2A1F14; borde
 .gd-audit a { color: #1d4f91; } .gd-audit small { color: var(--ink-3); }
 .gd-item.gd-flagged.lv-red { box-shadow: 0 0 0 3px rgba(207, 70, 81, .45), 0 3px 0 #efe6d2; } .gd-item.gd-flagged.lv-yellow { box-shadow: 0 0 0 3px rgba(224, 180, 74, .5), 0 3px 0 #efe6d2; }
 html.gd-dark .gd-audit, html.gd-dark .gd-auditbar button { background: #131D2B; border-color: #4A3F1A; color: var(--ink-2); } html.gd-dark .gd-audit summary { color: #F0D98A; } html.gd-dark .gd-audit li.lv-red { color: #FF9AA3; } html.gd-dark .gd-audit a { color: #8DBBF2; }
+/* ===== ท้ายเรื่อง: จุดระวัง · การ์ดอ่านจบ · ให้คะแนน (ปรับให้สวยขึ้น) ===== */
+.gd-flags { background: #fff; border: 1.5px solid #F3D3D6; border-radius: 18px; padding: 6px; display: grid; gap: 4px; }
+.gd-flags .gd-flag { display: flex; gap: 12px; align-items: flex-start; margin: 0; background: transparent; border: 0; border-radius: 12px; padding: 12px 14px; font-size: inherit; }
+.gd-flags .gd-flag + .gd-flag { border-top: 1px dashed #F1D9DB; border-radius: 0 0 12px 12px; }
+.gd-flag-i { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #FCEBEC; color: #C23845; font-weight: 800; font-size: 13px; display: grid; place-items: center; margin-top: 1px; }
+.gd-flags .gd-flag b { display: block; color: #9B1C27; font-weight: 700; font-size: 1.02em; line-height: 1.45; }
+.gd-flags .gd-flag small { display: inline-block; margin-top: 4px; font-size: 12.5px; color: #8A5A5F; background: #FBF1F2; border-radius: 999px; padding: 1px 10px; }
+html.gd-dark .gd-flags { background: #131D2B; border-color: #3A2328; }
+html.gd-dark .gd-flags .gd-flag { background: transparent; border-color: transparent; } html.gd-dark .gd-flags .gd-flag + .gd-flag { border-top-color: #2E2329; }
+html.gd-dark .gd-flag-i { background: #3A1A1F; color: #FF9AA3; } html.gd-dark .gd-flags .gd-flag b { color: #FFB3B9; } html.gd-dark .gd-flags .gd-flag small { background: #241A20; color: #D7A7AC; }
+.gd-fin { position: relative; overflow: hidden; padding: 22px 24px; gap: 20px; border-radius: 22px; border: 0;
+  background: radial-gradient(circle at 12% 30%, rgba(255, 214, 102, .55), transparent 40%), radial-gradient(circle at 92% 110%, rgba(240, 138, 36, .35), transparent 45%), linear-gradient(135deg, #FFF8EC, #FFE6C9);
+  box-shadow: 0 12px 30px rgba(180, 90, 12, .14), inset 0 0 0 1.5px rgba(240, 138, 36, .35); }
+.gd-fin::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background-image: radial-gradient(circle, #F08A24 0 2px, transparent 2.6px), radial-gradient(circle, #23946B 0 1.6px, transparent 2.2px), radial-gradient(circle, #E65A7A 0 1.6px, transparent 2.2px);
+  background-size: 90px 70px, 120px 90px, 150px 110px; background-position: 10px 12px, 50px 40px, 80px 20px; }
+.gd-fin > * { position: relative; }
+.gd-fin-m { width: 124px; height: 124px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #fff 55%, rgba(255, 255, 255, 0) 70%); }
+.gd-fin-k { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #B45A0C; background: rgba(255, 255, 255, .75); border-radius: 999px; padding: 2px 10px; }
+.gd-fin h2 { font-size: 26px; margin: 4px 0 6px; }
+.gd-fin-s { display: flex; flex-wrap: wrap; gap: 6px; } .gd-fin-s span { font-size: 13.5px; color: #5a4a30; background: rgba(255, 255, 255, .7); border-radius: 999px; padding: 3px 11px; } .gd-fin-s span:empty { display: none; }
+@media (max-width: 520px) { .gd-fin-s { justify-content: center; } .gd-fin h2 { font-size: 24px; } }
+.gd-fin-b button { border-radius: 999px; padding: 9px 16px; box-shadow: 0 2px 0 rgba(120, 70, 10, .12); transition: transform .12s; } .gd-fin-b button:hover { transform: translateY(-2px); }
+html.gd-dark .gd-fin { background: radial-gradient(circle at 12% 30%, rgba(240, 138, 36, .28), transparent 42%), radial-gradient(circle at 95% 110%, rgba(126, 87, 255, .25), transparent 45%), linear-gradient(135deg, #1A2740, #1E1A33); box-shadow: 0 12px 30px rgba(0, 0, 0, .35), inset 0 0 0 1.5px rgba(240, 138, 36, .35); }
+html.gd-dark .gd-fin::before { opacity: .35; } html.gd-dark .gd-fin-m { background: radial-gradient(circle, rgba(255, 233, 199, .18) 55%, transparent 70%); }
+html.gd-dark .gd-fin h2 { color: #FFF2DE; } html.gd-dark .gd-fin-k { background: rgba(240, 138, 36, .18); color: #F6B26B; } html.gd-dark .gd-fin-s span { background: rgba(255, 255, 255, .08); color: #E6D3B8; }
+html.gd-dark .gd-fin-b button { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); color: #F3E6D3; } html.gd-dark .gd-fin-b button.p { background: #F08A24; border-color: #F08A24; color: #1b1006; }
+.gd-vote { border-radius: 20px; padding: 18px; background: #fff; border: 1.5px solid #E6EAF0; }
+.gd-vote.in-fin { margin-top: -6px; border-top-left-radius: 0; border-top-right-radius: 0; border-style: dashed; border-color: #F3C79A; background: #FFFCF7; }
+.gd-vote-b button { border-radius: 999px; padding: 10px 22px; min-width: 130px; box-shadow: 0 2px 0 #E6EAF0; }
+.gd-vote-b button[aria-pressed="true"] { box-shadow: 0 0 0 3px rgba(240, 138, 36, .25); }
+.gd-vote-s { opacity: .8; }
+html.gd-dark .gd-vote { background: #111A27; border-color: #223044; } html.gd-dark .gd-vote.in-fin { background: #151C2C; border-color: #5A3D1D; }
+html.gd-dark .gd-vote-b button { background: #1A2636; border-color: #2C3A50; box-shadow: none; }
+.gd-cta2 { position: relative; overflow: hidden; border-radius: 22px; box-shadow: 0 14px 34px rgba(14, 26, 43, .22); }
+.gd-cta2::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(240, 138, 36, .35), transparent 65%); pointer-events: none; }
+.gd-cta2 a { border-radius: 999px; box-shadow: 0 6px 16px rgba(240, 138, 36, .35); }
+html.gd-dark .gd-cta.gd-cta2 { background: linear-gradient(135deg, #16263D, #22385A); border: 1px solid #2C4266; }
 @media (prefers-reduced-motion: reduce) { .gd-ctamid { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
