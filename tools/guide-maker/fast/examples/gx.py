@@ -1363,3 +1363,12 @@ def ELEPHANT(x,y,s=1):
    '<circle cx="-24" cy="-4" r="12" fill="#a5b4c8" stroke="#64748b" stroke-width="1.2"/><path d="M-34 0q-8 4 -8 -10q0 -8 4 -12" stroke="#a5b4c8" stroke-width="6" fill="none" stroke-linecap="round"/>'
    '<g transform="translate(-38 -24)"><circle r="3" fill="#facc15"/>' + ''.join(f'<ellipse cx="{a}" cy="{b}" rx="2.6" ry="1.8" fill="#f472b6"/>' for a,b in [(0,-4),(4,0),(0,4),(-4,0)]) + '</g>'
    '<circle cx="-28" cy="-7" r="2.4" fill="#fff"/><circle cx="-28.4" cy="-7" r="1.3" fill="#1c1917"/><ellipse cx="-22" cy="0" rx="2.2" ry="1.2" fill="#f9a8d4"/><path d="M-16 10l4 6" stroke="#fff" stroke-width="2"/></g>')
+
+def PEACOCK(x,y,s=1):
+  # นกยูงน้อยรำแพน หางพัดลายตา สีฟ้าเขียวพาสเทล
+  return (f'<g transform="translate({x} {y}) scale({s})">'
+   + ''.join(f'<g transform="rotate({a})"><path d="M0 0q-5 -18 0 -34q5 16 0 34z" fill="#5eead4" stroke="#0f766e" stroke-width=".8"/><circle cy="-28" r="4" fill="#2563eb"/><circle cy="-28" r="2" fill="#facc15"/></g>' for a in range(-70,71,20)) +
+   '<ellipse cy="6" rx="10" ry="12" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.2"/><path d="M-3 18l-2 8M3 18l2 8" stroke="#a16207" stroke-width="1.6"/>'
+   '<path d="M0 -4q-2 -10 2 -14" stroke="#3b82f6" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="2" cy="-18" r="5.5" fill="#3b82f6" stroke="#1e3a8a"/>'
+   '<path d="M7 -18l5 1 -5 2z" fill="#f59e0b"/><circle cx="3.5" cy="-19" r="1.7" fill="#fff"/><circle cx="3.8" cy="-19" r=".9" fill="#1c1917"/><ellipse cx="1" cy="-15.5" rx="1.4" ry=".8" fill="#f9a8d4"/>'
+   + ''.join(f'<path d="M{-1+i*2} -23v-5" stroke="#1e3a8a" stroke-width=".8"/><circle cx="{-1+i*2}" cy="-28.5" r="1" fill="#5eead4"/>' for i in range(3)) + '</g>')
