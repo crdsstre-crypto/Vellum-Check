@@ -1,0 +1,4 @@
+/* ปกแบบ "w51flagedge" = ภาพในกรอบสีเทาชมพูอ่อน มุมบนซ้ายมีธงสามเหลี่ยมสีแดงอิฐปักเสาเล็ก เหมือนธงสหภาพแรงงาน (คู่มือ union-dismissal-complaint-lrc-reinstate) */
+.gd-cover[data-layout="w51flagedge"] .gd-cover-art { overflow: visible; border: 4px solid #e2d8dc; border-radius: 8px; box-shadow: 0 5px 12px rgba(120,50,50,.2); }
+.gd-cover[data-layout="w51flagedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="w51flagedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; top: -18px; width: 22px; height: 26px; z-index: 3; pointer-events: none; background: linear-gradient(#6a6a72, #6a6a72) 0 0 / 2px 26px no-repeat, linear-gradient(#c8443a, #c8443a) 2px 0 / 20px 12px no-repeat; clip-path: polygon(0 0, 100% 0, 75% 23%, 100% 46%, 9% 46%, 9% 100%, 0 100%); filter: drop-shadow(0 1px 1px rgba(120,50,50,.5)); }

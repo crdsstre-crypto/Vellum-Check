@@ -1,0 +1,4 @@
+/* ปกแบบ "o51ribbonedge" = ภาพในกรอบสีชมพูอ่อน ขอบบนซ้ายมีโบว์ผูกสีชมพูเข้มสองปีก เหมือนของขวัญวันแต่งงาน (คู่มือ minor-marriage-parent-consent-void) */
+.gd-cover[data-layout="o51ribbonedge"] .gd-cover-art { overflow: visible; border: 4px solid #ecd8e0; border-radius: 10px; box-shadow: 0 5px 12px rgba(130,50,80,.2); }
+.gd-cover[data-layout="o51ribbonedge"] .gd-cover-art .gd-scene { border-radius: 6px; }
+.gd-cover[data-layout="o51ribbonedge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; top: -10px; width: 30px; height: 16px; z-index: 3; pointer-events: none; background: radial-gradient(circle at 15px 8px, #c8446a 3.5px, transparent 4px), linear-gradient(#e85a8a, #e85a8a); clip-path: polygon(0 0, 50% 40%, 100% 0, 100% 100%, 50% 60%, 0 100%); filter: drop-shadow(0 1px 1px rgba(130,50,80,.5)); }

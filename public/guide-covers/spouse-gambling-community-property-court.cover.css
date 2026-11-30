@@ -1,0 +1,4 @@
+/* ปกแบบ "b51chipedge" = ภาพในกรอบสีม่วงอ่อน มุมล่างขวามีเหรียญชิปพนันสีทองขอบลายวางเอียง เหมือนสินสมรสที่ถูกเอาไปเล่นพนัน (คู่มือ spouse-gambling-community-property-court) */
+.gd-cover[data-layout="b51chipedge"] .gd-cover-art { overflow: visible; border: 4px solid #ddd4ec; border-radius: 12px; box-shadow: 0 5px 12px rgba(70,50,120,.2); }
+.gd-cover[data-layout="b51chipedge"] .gd-cover-art .gd-scene { border-radius: 8px; }
+.gd-cover[data-layout="b51chipedge"] .gd-cover-art::after { content: ""; position: absolute; right: 14px; bottom: -12px; width: 22px; height: 22px; z-index: 3; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, #f2c94c 0 5px, #c8943a 5.5px 6.5px, #f2c94c 7px 8px, transparent 8.5px), repeating-conic-gradient(#4a3a7a 0 20deg, #f2c94c 20deg 40deg); filter: drop-shadow(0 1px 1px rgba(70,50,120,.5)); }
