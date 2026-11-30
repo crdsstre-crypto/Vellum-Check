@@ -1,0 +1,4 @@
+/* ปกแบบ "b42lotusedge" = ภาพในกรอบสีครีมชมพูอ่อน มุมขวาล่างมีดอกบัวสีชมพูกลีบซ้อนวางใต้ขอบกรอบ เหมือนงานศพที่ต้องจัดการ (คู่มือ funeral-costs-reclaim-from-estate) */
+.gd-cover[data-layout="b42lotusedge"] .gd-cover-art { overflow: visible; border: 4px solid #ece0d8; border-radius: 6px; box-shadow: 0 5px 12px rgba(120,90,70,.2); }
+.gd-cover[data-layout="b42lotusedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="b42lotusedge"] .gd-cover-art::after { content: ""; position: absolute; right: 14px; bottom: -14px; width: 22px; height: 18px; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 4px 8px at 11px 8px, #e88aa8 95%, transparent 100%), radial-gradient(ellipse 4px 7px at 5px 11px, #f2b4c8 95%, transparent 100%), radial-gradient(ellipse 4px 7px at 17px 11px, #f2b4c8 95%, transparent 100%), linear-gradient(#5aa86a, #5aa86a) 2px 16px / 18px 2px no-repeat; filter: drop-shadow(0 1px 1px rgba(120,90,70,.5)); }

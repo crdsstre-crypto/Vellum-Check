@@ -1,0 +1,4 @@
+/* ปกแบบ "n42rulededge" = ภาพในกรอบสีฟ้าอ่อน ใต้ขอบล่างฝั่งซ้ายมีม้วนพิมพ์เขียวสีน้ำเงินคาดเชือกขาววางอยู่ เหมือนแบบแปลนที่ได้รับอนุญาต (คู่มือ house-built-not-match-permit-plan) */
+.gd-cover[data-layout="n42rulededge"] .gd-cover-art { overflow: visible; border: 4px solid #d4e2ec; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,90,140,.2); }
+.gd-cover[data-layout="n42rulededge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="n42rulededge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -12px; width: 30px; height: 10px; z-index: 3; pointer-events: none; border-radius: 5px; transform: rotate(-8deg); background: linear-gradient(#fff, #fff) 13px 0 / 3px 10px no-repeat, radial-gradient(ellipse 3px 5px at 27px 5px, #9ac0e0 95%, transparent 100%), #3a6a9a; filter: drop-shadow(0 1px 1px rgba(40,90,140,.55)); }
