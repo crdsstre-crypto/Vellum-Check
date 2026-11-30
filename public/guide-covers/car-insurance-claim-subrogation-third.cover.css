@@ -1,0 +1,4 @@
+/* ปกแบบ "o41coneedge" = ภาพในกรอบสีฟ้าอ่อน ใต้ขอบล่างฝั่งซ้ายมีกรวยจราจรสีส้มคาดแถบขาววางอยู่ เหมือนจุดเกิดอุบัติเหตุรถชน (คู่มือ car-insurance-claim-subrogation-third) */
+.gd-cover[data-layout="o41coneedge"] .gd-cover-art { overflow: visible; border: 4px solid #d4e2ec; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,90,120,.2); }
+.gd-cover[data-layout="o41coneedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="o41coneedge"] .gd-cover-art::after { content: ""; position: absolute; left: 16px; bottom: -16px; width: 18px; height: 22px; z-index: 3; pointer-events: none; background: linear-gradient(#f2843a, #f2843a) 0 19px / 18px 3px no-repeat, linear-gradient(to bottom, #f2843a 0 35%, #fff 35% 52%, #f2843a 52%) 3px 0 / 12px 19px no-repeat; clip-path: polygon(40% 0, 60% 0, 85% 86%, 100% 86%, 100% 100%, 0 100%, 0 86%, 15% 86%); filter: drop-shadow(0 1px 1px rgba(40,90,120,.55)); }

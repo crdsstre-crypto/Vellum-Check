@@ -1,0 +1,4 @@
+/* ปกแบบ "b41featheredge" = ภาพในกรอบสีทรายทองอ่อน มุมขวาล่างมีขนนกสีครีมก้านน้ำตาลวางเอียงใต้ขอบกรอบ เหมือนปากกาเซ็นหนังสือสละมรดก (คู่มือ renounce-inheritance-avoid-debt-rules) */
+.gd-cover[data-layout="b41featheredge"] .gd-cover-art { overflow: visible; border: 4px solid #e8dcc4; border-radius: 8px; box-shadow: 0 5px 12px rgba(140,100,40,.2); }
+.gd-cover[data-layout="b41featheredge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="b41featheredge"] .gd-cover-art::after { content: ""; position: absolute; right: 14px; bottom: -13px; width: 28px; height: 10px; z-index: 3; pointer-events: none; transform: rotate(-20deg); border-radius: 0 100% 0 100%; background: linear-gradient(#8a5a2a, #8a5a2a) 0 4.4px / 28px 1.4px no-repeat, #f6ead4; box-shadow: inset 0 0 0 1px #d8c8a4; filter: drop-shadow(0 1px 1px rgba(140,100,40,.55)); }
