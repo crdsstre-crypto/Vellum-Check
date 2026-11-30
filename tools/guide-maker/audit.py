@@ -25,7 +25,7 @@ LAWS = {}
 for L in seed['laws']:
     text = L['text'].translate(TH)
     secs = collections.defaultdict(list)
-    ms = list(re.finditer(r'\nมาตรา\s+(\d+(?:/\d+)?)(?:\s*(ทวิ|ตรี|จัตวา|เบญจ|ฉ|สัตต|อัฏฐ|นว|ทศ|เอกาทศ|ทวาทศ|เตรส|จตุทศ|ปัณรส|โสฬส|สัตตรส|อัฏฐารส|เอกูนวีสติ|วีสติ|เอกวีสติ))?(?=[\s\[])(?![\s\xa0]*(?:และ|หรือ|ถึง|วรรค|แห่ง|ประกอบ|,|ซึ่ง|ให้นำ))', text))
+    ms = list(re.finditer(r'\nมาตรา\s+(\d+(?:/\d+)?)(?:\s*(ทวิ|ตรี|จัตวา|เบญจ|ฉ|สัตต|อัฏฐ|นว|ทศ|เอกาทศ|ทวาทศ|เตรส|จตุทศ|ปัณรส|โสฬส|สัตตรส|อัฏฐารส|เอกูนวีสติ|วีสติ|เอกวีสติ))?(?=[\s\[])(?![\s\xa0]*(?:และ|หรือ|ถึง|วรรค|แห่ง|ประกอบ|,|ซึ่ง|ให้นำ|มาตรา))', text))
     for i, m in enumerate(ms):
         key = m.group(1) + (' ' + m.group(2) if m.group(2) else '')
         end = ms[i + 1].start() if i + 1 < len(ms) else len(text)
@@ -58,6 +58,15 @@ def nums_in(text):
     for m in WORD.finditer(text):
         v = th_words(m.group())
         if v: out.add(float(v))
+    # "หนึ่งเท่าครึ่ง" = 1.5 · "ศูนย์จุดหนึ่งห้า" = 0.15 (ทศนิยมเขียนเป็นคำ)
+    for m in re.finditer('(' + WORD.pattern + r')?\s*เท่าครึ่ง', text):
+        out.add((th_words(m.group(1)) if m.group(1) else 1) + 0.5)
+    DG = {'ศูนย์': '0', 'หนึ่ง': '1', 'เอ็ด': '1', 'สอง': '2', 'สาม': '3', 'สี่': '4', 'ห้า': '5', 'หก': '6', 'เจ็ด': '7', 'แปด': '8', 'เก้า': '9'}
+    for m in re.finditer('(ศูนย์|' + WORD.pattern + ')จุด((?:ศูนย์|หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า)+)', text):
+        ip = 0 if m.group(1) == 'ศูนย์' else th_words(m.group(1))
+        fr = ''.join(DG[t] for t in re.findall('ศูนย์|หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า', m.group(2)))
+        try: out.add(float(f'{ip}.{fr}'))
+        except ValueError: pass
     return out
 UNIT = r'(วัน|เดือน|ปี|บาท|เท่า|ชั่วโมง|ครั้ง|คน|%|ร้อยละ|เปอร์เซ็นต์)'
 def claims(ans, q=''):
@@ -72,7 +81,8 @@ def claims(ans, q=''):
         if 2400 <= v <= 2700 and m.group(3) == 'ปี': continue
         if v in qnums: continue
         out.append((v, m.group(3), m.group(0).strip()))
-    for m in re.finditer(r'ร้อยละ\s*(\d+(?:\.\d+)?)', a): out.append((float(m.group(1)), '%', m.group(0)))
+    for m in re.finditer(r'ร้อยละ\s*(\d+(?:\.\d+)?)', a):
+        if float(m.group(1)) not in qnums and not re.search(r'(เท่ากับ|คิดเป็น|รวมเป็น)\s*$', a[max(0, m.start() - 15):m.start()]): out.append((float(m.group(1)), '%', m.group(0)))
     return out
 EQUIV = {7: [1], 30: [1], 365: [1], 12: [1]}   # สัปดาห์/เดือน/ปี เขียนได้หลายแบบ — ใช้ลดสัญญาณหลอก
 
@@ -93,6 +103,8 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'server/library/guides/*.json'))):
     except Exception as e: print('อ่านไม่ได้', f, e, file=sys.stderr)
 
 report, stats = {}, collections.Counter()
+# มาตราที่ทราบว่าแก้ไขหลังสำเนาปี 2564 — ตัวเลขไม่ตรงสำเนาไม่ได้แปลว่าผิด แต่ต้องเทียบฉบับปัจจุบัน
+KNOWN_NEW = {('คุ้มครองแรงงาน', '41'), ('คุ้มครองแรงงาน', '23/1'), ('ประมวลกฎหมายอาญา', '73'), ('คุ้มครองแรงงาน', '57/1'), ('แพ่งและพาณิชย์', '1099')}
 KNOWN_SHORT = {('ประมวลกฎหมายแพ่งและพาณิชย์', '1506'), ('ประมวลกฎหมายแพ่งและพาณิชย์', '1521'), ('ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์', '16')}
 
 for g in guides:
@@ -125,12 +137,18 @@ for g in guides:
             if bodies:
                 have = set()
                 for _, b in bodies: have |= nums_in(b)
+                plain_a = a.replace('**', '')
+                quoted = [m.span() for m in re.finditer(r'["“][^"”]{8,}["”]', plain_a)]
+                mine = re.search(r'(ของผม|คำแนะนำ|ตัวอย่าง|ความเห็น|ตีความ)', plain_a)
                 for v, unit, raw in claims(a, q):
                     if v in have or (unit in ('วัน', 'เดือน', 'ปี') and v <= 1): continue
+                    at = plain_a.translate(TH).find(raw.split()[-2] if len(raw.split()) > 1 else raw)
+                    if any(x <= at < y for x, y in quoted): continue   # ตัวเลขในข้อความตัวอย่าง (ร่างจดหมาย/ข้อสัญญา)
                     if unit == 'บาท' and v < 100: continue
                     ctx = a.replace('**', '')[:a.replace('**', '').find(raw.split()[0]) if raw.split()[0] in a.replace('**', '') else 0]
-                    advice = re.search(r'(ควร|แนะนำ|เช่น|ตัวอย่าง|สมมุติ|สมมติ|ประมาณ|ผม|ในสัญญา|ตกลง)', ctx[-60:])
-                    issues.append({'lv': 'yellow' if advice else 'red', 'k': 'num', 'q': qid,
+                    advice = re.search(r'(ควร|แนะนำ|เช่น|ตัวอย่าง|สมมุติ|สมมติ|ประมาณ|ผม|ในสัญญา|ตกลง|เท่ากับ|คิดเป็น|รวมเป็น)', ctx[-60:]) or 'ดู "' in plain_a
+                    newer = any(c.get('label') for c in cites) or any(k[0] in c['law'] and str(c['sec']).translate(TH).strip() == k[1] for c, _ in bodies for k in KNOWN_NEW)
+                    issues.append({'lv': 'yellow' if (advice or mine or newer) else 'red', 'k': 'num', 'q': qid,
                                    'm': f'"{raw}" ไม่พบเลข {v:g} ในมาตราที่อ้าง — อาจอ้างผิดมาตรา ตัวเลขผิด หรือกฎหมายแก้หลังปี 2564 ({", ".join(c["law"][:24] + " ม." + str(c["sec"]) for c, _ in bodies)})'})
             # (3) ไม่มีมาตรารองรับ
             if not cites and not OPINION.search(a):
