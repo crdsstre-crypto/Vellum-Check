@@ -1,0 +1,4 @@
+/* ปกแบบ "b52brokenedge" = ภาพในกรอบสีชมพูม่วงอ่อน มุมบนซ้ายมีหัวใจแตกสองซีกแยกจากกันเล็กน้อย เหมือนความสัมพันธ์ที่ถูกนอกใจ (คู่มือ adultery-divorce-compensation-paramour) */
+.gd-cover[data-layout="b52brokenedge"] .gd-cover-art { overflow: visible; border: 4px solid #e6d6e2; border-radius: 12px; box-shadow: 0 5px 12px rgba(120,50,100,.2); }
+.gd-cover[data-layout="b52brokenedge"] .gd-cover-art .gd-scene { border-radius: 8px; }
+.gd-cover[data-layout="b52brokenedge"] .gd-cover-art::after { content: ""; position: absolute; left: 12px; top: -12px; width: 26px; height: 22px; z-index: 3; pointer-events: none; background: linear-gradient(110deg, transparent 47%, rgba(255,255,255,0) 47%, rgba(255,255,255,0) 53%, transparent 53%), #e85a7a; clip-path: polygon(48% 30%, 40% 55%, 50% 70%, 44% 100%, 0 45%, 8% 10%, 30% 2%, 48% 22%, 52% 22%, 70% 2%, 92% 10%, 100% 45%, 56% 100%, 60% 70%, 52% 55%, 58% 30%); filter: drop-shadow(0 1px 1px rgba(120,50,100,.5)); }

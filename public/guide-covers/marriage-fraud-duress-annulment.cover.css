@@ -1,0 +1,4 @@
+/* ปกแบบ "o52maskedge" = ภาพในกรอบสีม่วงอ่อน ขอบบนกลางมีหน้ากากปิดตาสีม่วงเข้ม เหมือนการปิดบังตัวตนเพื่อหลอกให้แต่งงาน (คู่มือ marriage-fraud-duress-annulment) */
+.gd-cover[data-layout="o52maskedge"] .gd-cover-art { overflow: visible; border: 4px solid #e2d6e8; border-radius: 8px; box-shadow: 0 5px 12px rgba(100,50,120,.2); }
+.gd-cover[data-layout="o52maskedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="o52maskedge"] .gd-cover-art::after { content: ""; position: absolute; left: 50%; top: -9px; width: 36px; height: 14px; margin-left: -18px; z-index: 3; pointer-events: none; border-radius: 40% 40% 50% 50%; background: radial-gradient(ellipse 5px 3.5px at 11px 7px, #f4eef6 98%, transparent), radial-gradient(ellipse 5px 3.5px at 25px 7px, #f4eef6 98%, transparent), #6a4a8a; filter: drop-shadow(0 1px 1px rgba(100,50,120,.5)); }
