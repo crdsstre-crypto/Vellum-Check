@@ -1,0 +1,4 @@
+/* ปกแบบ "b38candleedge" = ภาพในกรอบสีทรายทองอ่อน มุมขวาล่างมีเทียนสีครีมเปลวไฟส้มวางใต้ขอบกรอบ เหมือนคำสั่งเสียยามวิกฤต (คู่มือ oral-will-emergency-witness-inherit) */
+.gd-cover[data-layout="b38candleedge"] .gd-cover-art { overflow: visible; border: 4px solid #e8dcc4; border-radius: 6px; box-shadow: 0 5px 12px rgba(140,100,40,.2); }
+.gd-cover[data-layout="b38candleedge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="b38candleedge"] .gd-cover-art::after { content: ""; position: absolute; right: 16px; bottom: -17px; width: 10px; height: 24px; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 3px 5px at 5px 5px, #f2a43a 90%, transparent 100%), linear-gradient(#f6ead4, #f6ead4) 1px 10px / 8px 14px no-repeat, linear-gradient(#2a2a32, #2a2a32) 4.5px 8px / 1px 3px no-repeat; filter: drop-shadow(0 0 2px rgba(242,164,58,.6)) drop-shadow(0 1px 1px rgba(140,100,40,.5)); }

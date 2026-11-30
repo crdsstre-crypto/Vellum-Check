@@ -1,0 +1,4 @@
+/* ปกแบบ "w38pilledge" = ภาพในกรอบสีเขียวมิ้นต์อ่อน มุมซ้ายล่างมีเม็ดยาแคปซูลสองสีขาวเขียววางเอียงใต้ขอบกรอบ เหมือนสิทธิรักษาพยาบาล (คู่มือ ss-medical-hospital-emergency-other) */
+.gd-cover[data-layout="w38pilledge"] .gd-cover-art { overflow: visible; border: 4px solid #d0e8dc; border-radius: 8px; box-shadow: 0 5px 12px rgba(40,120,90,.2); }
+.gd-cover[data-layout="w38pilledge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="w38pilledge"] .gd-cover-art::after { content: ""; position: absolute; left: 14px; bottom: -11px; width: 26px; height: 11px; z-index: 3; pointer-events: none; border-radius: 6px; transform: rotate(-20deg); background: linear-gradient(90deg, #fff 50%, #3a9a6a 50%); box-shadow: inset 0 0 0 1px rgba(40,120,90,.4); filter: drop-shadow(0 1px 1px rgba(40,120,90,.5)); }
