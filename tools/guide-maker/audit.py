@@ -20,20 +20,38 @@ def norm_title(t):
     return re.sub(r'\s+', ' ', t).strip()
 def base_title(t): return re.sub(r'\s*พ\.ศ\.\s*\d{4}.*$', '', norm_title(t)).strip()
 
+SEC_RE = r'\nมาตรา\s+(\d+(?:/\d+)?)(?:\s*(ทวิ|ตรี|จัตวา|เบญจ|ฉ|สัตต|อัฏฐ|นว|ทศ|เอกาทศ|ทวาทศ|เตรส|จตุทศ|ปัณรส|โสฬส|สัตตรส|อัฏฐารส|เอกูนวีสติ|วีสติ|เอกวีสติ))?(?=[\s\[])(?![\s\xa0]*(?:(?:และ|หรือ|ถึง)[\s\xa0]*(?:มาตรา|\d)|วรรค|แห่ง|ประกอบ|,|มาตรา))'
 seed = json.load(open(SEED))
 LAWS = {}
 for L in seed['laws']:
     text = L['text'].translate(TH)
     secs = collections.defaultdict(list)
-    ms = list(re.finditer(r'\nมาตรา\s+(\d+(?:/\d+)?)(?:\s*(ทวิ|ตรี|จัตวา|เบญจ|ฉ|สัตต|อัฏฐ|นว|ทศ|เอกาทศ|ทวาทศ|เตรส|จตุทศ|ปัณรส|โสฬส|สัตตรส|อัฏฐารส|เอกูนวีสติ|วีสติ|เอกวีสติ))?(?=[\s\[])(?![\s\xa0]*(?:และ|หรือ|ถึง|วรรค|แห่ง|ประกอบ|,|ซึ่ง|ให้นำ|มาตรา))', text))
+    ms = list(re.finditer(r'\nมาตรา\s+(\d+(?:/\d+)?)(?:\s*(ทวิ|ตรี|จัตวา|เบญจ|ฉ|สัตต|อัฏฐ|นว|ทศ|เอกาทศ|ทวาทศ|เตรส|จตุทศ|ปัณรส|โสฬส|สัตตรส|อัฏฐารส|เอกูนวีสติ|วีสติ|เอกวีสติ))?(?=[\s\[])(?![\s\xa0]*(?:(?:และ|หรือ|ถึง)[\s\xa0]*(?:มาตรา|\d)|วรรค|แห่ง|ประกอบ|,|มาตรา))', text))
     for i, m in enumerate(ms):
         key = m.group(1) + (' ' + m.group(2) if m.group(2) else '')
         end = ms[i + 1].start() if i + 1 < len(ms) else len(text)
         secs[key].append(text[m.end():end][:6000])
     LAWS[base_title(L['title'])] = {'title': L['title'], 'secs': secs}
 
+# ตัวบทฉบับปัจจุบันจากกฤษฎีกา (tools/guide-maker/laws/*.txt) ใช้ก่อน · ไม่มีค่อยใช้สำเนาปี 2564
+def parse_secs(text):
+    secs = collections.defaultdict(list)
+    ms = list(re.finditer(SEC_RE, text))
+    for i, m in enumerate(ms):
+        key = m.group(1) + (' ' + m.group(2) if m.group(2) else '')
+        end = ms[i + 1].start() if i + 1 < len(ms) else len(text)
+        secs[key].append(text[m.end():end][:6000])
+    return secs
+CUR = []
+for fp in sorted(glob.glob(os.path.join(ROOT, 'tools/guide-maker/laws/*.txt'))):
+    name = os.path.basename(fp)
+    key = re.sub(r'\d+$', '', re.sub(r'^(พรบ\.|พรก\.)', '', name.split('-')[0]).replace('ฯ', '')).strip()
+    if any(k == key for k, _ in CUR): continue
+    CUR.append((key, {'title': name, 'secs': parse_secs('\n' + open(fp, encoding='utf-8', errors='ignore').read().translate(TH)), 'current': True}))
 def law_of(name):
     b = base_title(name)
+    hit = sorted([(len(k), v) for k, v in CUR if k in b], key=lambda x: -x[0])
+    if hit: return hit[0][1]
     if b in LAWS: return LAWS[b]
     for k, v in LAWS.items():
         if k.startswith(b) or b.startswith(k): return v
@@ -123,10 +141,10 @@ for g in guides:
                 if not L: unknown.append(c['law']); continue
                 cand = L['secs'].get(sec) or L['secs'].get(sec.replace(' ', ''))
                 if not cand:
-                    issues.append({'lv': 'yellow', 'k': 'cite', 'q': qid, 'm': f'ไม่พบ {c["law"]} มาตรา {c["sec"]} ในสำเนาตัวบทปี 2564 (อาจเป็นมาตราที่เพิ่มภายหลัง หรืออ้างเลขผิด) ควรตรวจ'}); continue
+                    issues.append({'lv': 'yellow', 'k': 'cite', 'q': qid, 'm': f'ไม่พบ {c["law"]} มาตรา {c["sec"]} ในตัวบท{"ฉบับปัจจุบัน" if L.get("current") else "สำเนาปี 2564"} (อาจอ้างเลขผิด) ควรตรวจ'}); continue
                 body = ' '.join(cand)
                 bodies.append((c, body))
-                if any(k[1] == sec and k[0] in c['law'] for k in KNOWN_SHORT) or all(len(re.sub(r'\s+', '', b)) < 60 for b in cand):
+                if not L.get('current') and (any(k[1] == sec and k[0] in c['law'] for k in KNOWN_SHORT) or all(len(re.sub(r'\s+', '', b)) < 60 for b in cand)):
                     issues.append({'lv': 'yellow', 'k': 'seed', 'q': qid, 'm': f'ตัวบท {c["law"][:30]} มาตรา {c["sec"]} ในสำเนาอาจไม่ครบ ควรเทียบกับฉบับกฤษฎีกา'})
             # (1) ความเกี่ยวกัน
             if bodies:
@@ -149,7 +167,7 @@ for g in guides:
                     advice = re.search(r'(ควร|แนะนำ|เช่น|ตัวอย่าง|สมมุติ|สมมติ|ประมาณ|ผม|ในสัญญา|ตกลง|เท่ากับ|คิดเป็น|รวมเป็น)', ctx[-60:]) or 'ดู "' in plain_a
                     newer = any(c.get('label') for c in cites) or any(k[0] in c['law'] and str(c['sec']).translate(TH).strip() == k[1] for c, _ in bodies for k in KNOWN_NEW)
                     issues.append({'lv': 'yellow' if (advice or mine or newer) else 'red', 'k': 'num', 'q': qid,
-                                   'm': f'"{raw}" ไม่พบเลข {v:g} ในมาตราที่อ้าง — อาจอ้างผิดมาตรา ตัวเลขผิด หรือกฎหมายแก้หลังปี 2564 ({", ".join(c["law"][:24] + " ม." + str(c["sec"]) for c, _ in bodies)})'})
+                                   'm': f'"{raw}" ไม่พบเลข {v:g} ในมาตราที่อ้าง — {"อาจอ้างผิดมาตรา หรือตัวเลขผิด (เทียบตัวบทฉบับปัจจุบันแล้ว)" if all(law_of(c["law"]).get("current") for c, _ in bodies) else "อาจอ้างผิดมาตรา ตัวเลขผิด หรือกฎหมายแก้หลังปี 2564"} ({", ".join(c["law"][:24] + " ม." + str(c["sec"]) for c, _ in bodies)})'})
             # (3) ไม่มีมาตรารองรับ
             if not cites and not OPINION.search(a):
                 issues.append({'lv': 'yellow', 'k': 'nocite', 'q': qid, 'm': 'คำตอบไม่มีมาตราอ้างอิง และไม่ได้บอกว่าเป็นความเห็น'})
