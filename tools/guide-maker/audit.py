@@ -36,7 +36,7 @@ for L in seed['laws']:
 # ตัวบทฉบับปัจจุบันจากกฤษฎีกา (tools/guide-maker/laws/*.txt) ใช้ก่อน · ไม่มีค่อยใช้สำเนาปี 2564
 def parse_secs(text):
     secs = collections.defaultdict(list)
-    ms = list(re.finditer(SEC_RE, text))
+    ms = list(re.finditer(SEC_RE.replace(r'\nมาตรา', r'\n[ \t\xa0]*\n[ \t\xa0]*มาตรา', 1), text))   # ฉบับกฤษฎีกา: หัวมาตราขึ้นย่อหน้าใหม่ (มีบรรทัดว่างก่อน) กันบรรทัดที่ตัดคำมาขึ้นต้นด้วย "มาตรา"
     for i, m in enumerate(ms):
         key = m.group(1) + (' ' + m.group(2) if m.group(2) else '')
         end = ms[i + 1].start() if i + 1 < len(ms) else len(text)
@@ -69,6 +69,8 @@ def th_words(s):
         else: cur += (digit if digit is not None else 1) * U[tok]; digit = None
     return total + cur + (digit or 0)
 def nums_in(text):
+    text = text.replace('หมี่น', 'หมื่น')
+    text = re.sub(r'(?<=[ก-๙])[ \t\n]+(?=(?:หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|ร้อย|พัน|หมื่น|แสน|ล้าน|ยี่|เอ็ด|บาท|วัน|เดือน|ปี))', '', text)
     out = set()
     for m in re.finditer(r'\d[\d,]*(?:\.\d+)?', text):
         try: out.add(float(m.group().replace(',', '')))
