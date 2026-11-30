@@ -1,0 +1,4 @@
+/* ปกแบบ "o55heartedge" = ภาพในกรอบสีชมพูเทาอ่อน ขอบบนกลางมีหัวใจสีแดงอมชมพูคู่หนึ่งใหญ่หนึ่งเล็ก เหมือนผู้ใหญ่กับเด็กที่รับเป็นลูก (คู่มือ adopt-child-age-consent-register) */
+.gd-cover[data-layout="o55heartedge"] .gd-cover-art { overflow: visible; border: 4px solid #e8d8dc; border-radius: 8px; box-shadow: 0 5px 12px rgba(120,50,70,.2); }
+.gd-cover[data-layout="o55heartedge"] .gd-cover-art .gd-scene { border-radius: 4px; }
+.gd-cover[data-layout="o55heartedge"] .gd-cover-art::after { content: ""; position: absolute; left: 50%; top: -12px; width: 20px; height: 18px; margin-left: -12px; z-index: 3; pointer-events: none; background: #e85a7a; clip-path: path("M10 18 L1 9 A4.6 4.6 0 0 1 10 3 A4.6 4.6 0 0 1 19 9 Z"); filter: drop-shadow(0 1px 1px rgba(120,50,70,.5)); }

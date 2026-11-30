@@ -1,0 +1,4 @@
+/* ปกแบบ "b55leafedge" = ภาพในกรอบสีเขียวมะกอกอ่อน มุมบนซ้ายมีใบไม้สีเขียวสองใบติดกิ่ง เหมือนต้นไม้ครอบครัวที่สืบต่อรุ่น (คู่มือ grandchild-inherit-by-representation) */
+.gd-cover[data-layout="b55leafedge"] .gd-cover-art { overflow: visible; border: 4px solid #dae2c4; border-radius: 12px; box-shadow: 0 5px 12px rgba(70,90,40,.2); }
+.gd-cover[data-layout="b55leafedge"] .gd-cover-art .gd-scene { border-radius: 8px; }
+.gd-cover[data-layout="b55leafedge"] .gd-cover-art::after { content: ""; position: absolute; left: 10px; top: -12px; width: 30px; height: 18px; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 7px 4px at 9px 7px, #6a9a4a 98%, transparent), radial-gradient(ellipse 7px 4px at 21px 11px, #8ab86a 98%, transparent), linear-gradient(#7a5a3a, #7a5a3a) 2px 9px / 26px 2px no-repeat; transform: rotate(-12deg); filter: drop-shadow(0 1px 1px rgba(70,90,40,.5)); }

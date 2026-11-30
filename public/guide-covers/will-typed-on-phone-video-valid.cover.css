@@ -1,0 +1,4 @@
+/* ปกแบบ "f55recedge" = ภาพในกรอบสีทรายอ่อน มุมบนขวามีป้าย REC สีแดงพร้อมจุดวงกลม เหมือนการอัดคลิปวิดีโอสั่งเสีย (คู่มือ will-typed-on-phone-video-valid) */
+.gd-cover[data-layout="f55recedge"] .gd-cover-art { overflow: visible; border: 4px solid #e8dcc8; border-radius: 10px; box-shadow: 0 5px 12px rgba(110,80,40,.2); }
+.gd-cover[data-layout="f55recedge"] .gd-cover-art .gd-scene { border-radius: 6px; }
+.gd-cover[data-layout="f55recedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; top: -10px; width: 30px; height: 14px; z-index: 3; pointer-events: none; border-radius: 4px; background: radial-gradient(circle at 8px 7px, #d9363e 3.5px, transparent 4px), linear-gradient(#fff, #fff) 15px 5px / 10px 4px no-repeat, #2a2a3a; filter: drop-shadow(0 1px 1px rgba(110,80,40,.55)); }
