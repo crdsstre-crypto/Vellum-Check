@@ -1,0 +1,4 @@
+/* ปกแบบ "w48gaveledge" = ภาพในกรอบสีเทาฟ้าอ่อน มุมล่างขวามีค้อนผู้พิพากษาสีไม้วางเอียงอยู่บนฐาน เหมือนห้องพิจารณาคดี (คู่มือ lay-judge-labour-court-workday) */
+.gd-cover[data-layout="w48gaveledge"] .gd-cover-art { overflow: visible; border: 4px solid #d8e0ea; border-radius: 6px; box-shadow: 0 5px 12px rgba(40,60,100,.2); }
+.gd-cover[data-layout="w48gaveledge"] .gd-cover-art .gd-scene { border-radius: 2px; }
+.gd-cover[data-layout="w48gaveledge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -14px; width: 28px; height: 18px; z-index: 3; pointer-events: none; background: linear-gradient(#8a5a3a, #8a5a3a) 2px 14px / 24px 4px no-repeat, linear-gradient(#a8744a, #a8744a) 4px 2px / 14px 8px no-repeat, linear-gradient(#7a4a2a, #7a4a2a) 16px 5px / 12px 3px no-repeat; transform: rotate(-12deg); filter: drop-shadow(0 1px 1px rgba(40,60,100,.5)); }

@@ -1,0 +1,4 @@
+/* ปกแบบ "f48heartedge" = ภาพในกรอบสีม่วงชมพูอ่อน มุมล่างขวามีหัวใจสีชมพูเข้มที่มีรอยแตกสีขาวผ่ากลาง เหมือนหัวใจที่ถูกหลอก (คู่มือ romance-scam-online-lover-transfer) */
+.gd-cover[data-layout="f48heartedge"] .gd-cover-art { overflow: visible; border: 4px solid #e6d6e8; border-radius: 12px; box-shadow: 0 5px 12px rgba(110,50,110,.2); }
+.gd-cover[data-layout="f48heartedge"] .gd-cover-art .gd-scene { border-radius: 8px; }
+.gd-cover[data-layout="f48heartedge"] .gd-cover-art::after { content: ""; position: absolute; right: 12px; bottom: -14px; width: 22px; height: 20px; z-index: 3; pointer-events: none; background: linear-gradient(115deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%), #e85a7a; clip-path: path("M11 20 L2 11 A5.5 5.5 0 0 1 11 4 A5.5 5.5 0 0 1 20 11 Z"); filter: drop-shadow(0 1px 1px rgba(110,50,110,.5)); }
