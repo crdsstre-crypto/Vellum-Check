@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import crypto from 'node:crypto';
 import { mountComic } from './comic-split.js';
 import { mountParts, partNames } from './guide-parts.js';
 import { fileURLToPath } from 'node:url';
@@ -125,8 +126,19 @@ export function readGuide(index, slug) {
 // ตอบ { cats:[{name,icon,note,count,offset,items}], total, all:[{name,icon,count}] }
 //   cats = หมวดที่มีผลลัพธ์ (ถ้าระบุ cat จะมีหมวดเดียว) · items = การ์ดช่วง offset..offset+limit ของหมวดนั้น
 //   all = ทุกหมวดพร้อมจำนวนทั้งหมด (ไม่สนคำค้น) ใช้ทำปุ่มเลือกหมวด
-export function searchGuides(index, { q = '', cat = '', offset = 0, limit = 24, admin = false, pub = new Set() } = {}) {
-  const terms = plain(q).split(/\s+/).filter(Boolean).slice(0, 8);
+// คำพ้อง: พิมพ์คำไหนในกลุ่มก็เจอเรื่องที่ใช้อีกคำ (เช่น "ไล่ออก" เจอ "เลิกจ้าง")
+const SYN = [
+  ['เลิกจ้าง', 'ไล่ออก', 'ให้ออก', 'ปลดออก', 'โดนไล่'], ['ค่าจ้าง', 'เงินเดือน', 'ค่าแรง'], ['เงินประกัน', 'มัดจำ', 'เงินค้ำ'],
+  ['ห้องเช่า', 'หอพัก', 'อพาร์ตเมนต์', 'อพาร์ทเมนท์', 'เช่าห้อง'], ['มิจฉาชีพ', 'แก๊งคอลเซ็นเตอร์', 'คอลเซ็นเตอร์', 'หลอกลวง', 'สแกม', 'scam'],
+  ['ทวงหนี้', 'ตามหนี้', 'ทวงเงิน'], ['ลาคลอด', 'คลอดลูก', 'ตั้งครรภ์', 'ท้อง'], ['บัตรเครดิต', 'บัตรกดเงินสด'], ['คอนโด', 'ห้องชุด', 'อาคารชุด'],
+  ['มอเตอร์ไซค์', 'มอไซค์', 'จักรยานยนต์'], ['ค้ำประกัน', 'คนค้ำ', 'ผู้ค้ำ'], ['สามี', 'ผัว'], ['ภรรยา', 'เมีย'], ['แฟน', 'คู่รัก'],
+  ['ขายออนไลน์', 'ขายของออนไลน์', 'แม่ค้าออนไลน์', 'ร้านออนไลน์'], ['ประกันสังคม', 'สปส'], ['โอนเงินผิด', 'โอนผิด', 'โอนผิดบัญชี'],
+  ['ล่วงเวลา', 'โอที', 'ot'], ['ลาออก', 'ออกจากงาน', 'ใบลาออก'], ['พินัยกรรม', 'สั่งเสีย'], ['ชำรุด', 'ของเสีย', 'พัง'],
+];
+const SYN_OF = new Map(); SYN.forEach(g => g.forEach(w => SYN_OF.set(w, g)));
+const alts = t => SYN_OF.get(t) || [t];
+export function searchGuides(index, { q = '', cat = '', offset = 0, limit = 24, admin = false, pub = new Set(), loose = false, votesOf = null } = {}) {
+  const terms = plain(q).split(/\s+/).filter(Boolean).slice(0, 8).map(alts);
   const groups = new Map(), all = new Map();
   for (const x of index.list) {
     const c = x.card;
@@ -134,12 +146,12 @@ export function searchGuides(index, { q = '', cat = '', offset = 0, limit = 24, 
     if (!all.has(c.category)) all.set(c.category, { name: c.category, icon: '', count: 0 });
     const A = all.get(c.category); A.count++; if (!A.icon && c.categoryIcon) A.icon = c.categoryIcon;
     if (cat && c.category !== cat) continue;
-    if (terms.length && !terms.every(t => x.find.includes(t))) continue;
+    if (terms.length && !(loose ? terms.some(g => g.some(t => x.find.includes(t))) : terms.every(g => g.some(t => x.find.includes(t))))) continue;
     if (!groups.has(c.category)) groups.set(c.category, { name: c.category, icon: '', note: '', count: 0, offset, items: [] });
     const G = groups.get(c.category);
     if (!G.icon && c.categoryIcon) G.icon = c.categoryIcon;
     if (!G.note && c.categoryNote) G.note = c.categoryNote;
-    if (G.count >= offset && G.items.length < limit) G.items.push(admin ? { ...c, published: c.reviewed || pub.has(c.slug) } : c);
+    if (G.count >= offset && G.items.length < limit) G.items.push(admin ? { ...c, published: c.reviewed || pub.has(c.slug), votes: votesOf ? votesOf(c.slug) : undefined } : c);
     G.count++;
   }
   const cats = [...groups.values()];
@@ -183,6 +195,54 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
     }
   })();
   const visible = c => !!c && (c.reviewed || pub.has(c.slug));
+  // 👍👎 ช่วยได้ไหม — กันกดมั่ว: 1 เครื่อง 1 เสียงต่อเรื่อง (เปลี่ยนใจได้), จำกัดต่อ IP, ต้องอยู่ในหน้าอย่างน้อย 20 วิ,
+  // เก็บแค่รหัสแฮช (ไม่เก็บ IP จริง) · แสดงผลต่อสาธารณะเมื่อมีอย่างน้อย 10 เสียง
+  const votes = new Map();   // slug → { up, down, why: {reason: n} }
+  const SALT = process.env.VOTE_SALT || process.env.SESSION_SECRET || 'vellum-guide-votes';
+  const hash = t => crypto.createHash('sha256').update(SALT + '|' + t).digest('hex').slice(0, 32);
+  const ipHits = new Map();   // ipHash → [เวลา] (ในหน่วยความจำ ล้างทุกชั่วโมง)
+  setInterval(() => ipHits.clear(), 3600e3).unref?.();
+  const tally = (slug, v, why, d = 1) => { const t = votes.get(slug) || { up: 0, down: 0, why: {} }; if (v > 0) t.up += d; else { t.down += d; if (why) t.why[why] = (t.why[why] || 0) + d; } votes.set(slug, t); };
+  let votesReady = false;
+  (async () => {
+    if (!pool) return;
+    for (let i = 1; i <= 5; i++) {
+      try {
+        await pool.query(`CREATE TABLE IF NOT EXISTS lib_guide_votes (slug TEXT NOT NULL, voter TEXT NOT NULL, ip TEXT, vote SMALLINT NOT NULL, reason TEXT, at TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (slug, voter))`);
+        const r = await pool.query('SELECT slug, vote, reason FROM lib_guide_votes');
+        r.rows.forEach(x => tally(x.slug, x.vote, x.reason)); votesReady = true; return;
+      } catch (e) { console.error(`[guides] อ่านโหวตไม่ได้ (${i}/5):`, e.message); await new Promise(r => setTimeout(r, i * 4000)); }
+    }
+  })();
+  const WHY = ['อ่านยาก', 'ไม่ตรงปัญหา', 'ข้อมูลน่าจะผิด', 'สั้นไป'];
+  app.post('/api/guides/:slug/vote', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const origin = String(req.headers.origin || '');
+    if (origin && origin.replace(/^https?:\/\//, '') !== String(req.headers.host || '')) return res.status(403).json({ error: 'คำขอไม่ถูกต้อง' });
+    const slug = String(req.params.slug), x = index.bySlug.get(slug);
+    if (!x || !visible(x.card)) return res.status(404).json({ error: 'ไม่พบคู่มือนี้' });
+    if (!pool || !votesReady) return res.status(503).json({ error: 'ยังบันทึกไม่ได้ ลองใหม่อีกสักครู่' });
+    const b = req.body || {}, v = b.v === 1 ? 1 : b.v === -1 ? -1 : 0;
+    const vid = /^[a-z0-9]{16,40}$/.test(String(b.vid || '')) ? String(b.vid) : '';
+    if (!v || !vid) return res.status(400).json({ error: 'ข้อมูลไม่ครบ' });
+    if (!(Number(b.secs) >= 20)) return res.status(429).json({ error: 'อ่านอีกสักนิดก่อนนะ แล้วค่อยให้คะแนน' });
+    const ip = hash(String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim());
+    const hits = (ipHits.get(ip) || []).filter(t => Date.now() - t < 3600e3);
+    if (hits.length >= 30) return res.status(429).json({ error: 'ให้คะแนนถี่เกินไป ลองใหม่ภายหลัง' });
+    hits.push(Date.now()); ipHits.set(ip, hits);
+    const why = v < 0 && WHY.includes(b.why) ? b.why : null, voter = hash('v|' + vid);
+    try {
+      const old = await pool.query('SELECT vote, reason FROM lib_guide_votes WHERE slug = $1 AND voter = $2', [slug, voter]);
+      // IP เดียวกันโหวตเรื่องเดียวกันได้ไม่เกิน 3 เครื่อง (บ้าน/ออฟฟิศใช้เน็ตร่วมกันได้ แต่ปั๊มด้วยการล้างเครื่องไม่ได้)
+      if (!old.rows.length) { const c = await pool.query('SELECT count(*)::int AS n FROM lib_guide_votes WHERE slug = $1 AND ip = $2', [slug, ip]); if (c.rows[0].n >= 3) return res.status(429).json({ error: 'เครือข่ายนี้ให้คะแนนเรื่องนี้ครบแล้ว ขอบคุณครับ' }); }
+      await pool.query(`INSERT INTO lib_guide_votes (slug, voter, ip, vote, reason, at) VALUES ($1, $2, $3, $4, $5, now())
+                        ON CONFLICT (slug, voter) DO UPDATE SET vote = EXCLUDED.vote, reason = EXCLUDED.reason, at = now()`, [slug, voter, ip, v, why]);
+      if (old.rows.length) tally(slug, old.rows[0].vote, old.rows[0].reason, -1);
+      tally(slug, v, why);
+      res.json({ ok: true });
+    } catch (e) { console.error('[guides] vote:', e.message); res.status(500).json({ error: 'บันทึกไม่สำเร็จ' }); }
+  });
+  const voteOut = (slug, admin) => { const t = votes.get(slug) || { up: 0, down: 0, why: {} }; const n = t.up + t.down; return admin ? t : n >= 10 ? { up: t.up, down: t.down } : { few: true }; };
   const viewerIsAdmin = async req => { try { const u = await getUserFromRequest(req); return !!u && isAdmin(u); } catch { return false; } };
   const int = (v, d, lo, hi) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d; };
 
@@ -190,10 +250,9 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
     res.setHeader('Cache-Control', 'no-store');
     const admin = await viewerIsAdmin(req);
     const qs = req.query || {};
-    const out = searchGuides(index, {
-      q: str(qs.q, 80), cat: str(qs.cat, 80),
-      offset: int(qs.offset, 0, 0, 1e7), limit: int(qs.limit, 24, 1, 60), admin, pub,
-    });
+    const opt = { q: str(qs.q, 80), cat: str(qs.cat, 80), offset: int(qs.offset, 0, 0, 1e7), limit: int(qs.limit, 24, 1, 60), admin, pub, votesOf: s => votes.get(s) };
+    let out = searchGuides(index, opt);
+    if (!out.total && /\s/.test(opt.q.trim())) { out = searchGuides(index, { ...opt, loose: true }); out.loose = true; }   // หลายคำแล้วไม่เจอ → เอาเรื่องที่ตรงบางคำ
     if (admin) {   // แอดมิน: จำนวนที่เปิดให้คนทั่วไปอ่านแล้ว (รวม/รายหมวด)
       const byCat = {}; let n = 0;
       for (const x of index.list) if (visible(x.card)) { n++; byCat[x.card.category] = (byCat[x.card.category] || 0) + 1; }
@@ -207,7 +266,7 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
     const g = readGuide(index, String(req.params.slug));
     const admin = await viewerIsAdmin(req);
     if (!g || (!visible(g) && !admin)) return sendJson(req, res, { error: 'ไม่พบคู่มือนี้' }, 404);
-    sendJson(req, res, { ...g, published: visible(g), isAdmin: admin });
+    sendJson(req, res, { ...g, published: visible(g), votes: voteOut(g.slug, admin), isAdmin: admin });
   });
 
   // แอดมิน: เปิด/ปิดให้คนทั่วไปอ่าน · body { slugs:[...] } หรือ { category:"..." } และ { on:true|false }

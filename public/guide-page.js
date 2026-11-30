@@ -191,18 +191,20 @@
       $main.innerHTML = `<h1 class="gd-lh">รู้ก่อนเซ็น<em>เรื่องที่คุณเจอ</em></h1>
         <p class="gd-lsub">อ่านง่าย ภาษาง่าย พร้อมตัวบทจริงทุกข้อ</p>
         ${d.isAdmin ? `<div class="gd-draft gd-adminbar">🛠️ แอดมิน · คนทั่วไปเห็น <b data-pubtotal>${toTh((d.pub?.total || 0).toLocaleString('en-US'))}</b> จาก ${toTh((d.pub?.all || 0).toLocaleString('en-US'))} เรื่อง · กด 🔒/👁 บนการ์ด หรือปุ่มข้างชื่อหมวด เพื่อเปิด/ปิดให้คนทั่วไปอ่าน${d.pub && !d.pub.ready ? ' · ⚠️ ฐานข้อมูลยังไม่พร้อม' : ''}<br><small>เปิดให้อ่านได้ ≠ ตรวจโดยนักกฎหมาย — เรื่องที่ยังไม่ตรวจจะขึ้นป้าย "รอนักกฎหมายตรวจ" ให้ผู้อ่านเห็นเสมอ</small></div>` : ''}
+        <div class="gd-msearch"><label class="gd-search"><span class="gd-sr">ค้นหาคู่มือ</span><input type="search" placeholder="ค้นหา เช่น ไล่ออก เงินประกัน" autocomplete="off" maxlength="80"></label></div>
+        <div class="gd-hot" aria-label="คำค้นยอดนิยม"><span>ค้นบ่อย:</span>${HOT.map(t => `<button type="button" data-hot="${esc(t)}">${esc(t)}</button>`).join('')}</div>
         ${all.length > 1 ? `<nav class="gd-chips" aria-label="เลือกหมวด"><button type="button" class="on" aria-pressed="true" data-cat="">ทั้งหมด</button>${all.map(c => `<button type="button" aria-pressed="false" data-cat="${esc(c.name)}">${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}</button>`).join('')}</nav>` : ''}
         <div class="gd-lay">${side}<div class="gd-lmain"><div class="gd-res"></div></div></div>`;
       const $res = $main.querySelector('.gd-res');
       const chips = [...$main.querySelectorAll('.gd-chips button, .gd-side-c')];
-      const $q = $main.querySelector('.gd-search input');
+      const $qs = [...$main.querySelectorAll('.gd-search input')], $q = $qs.find(x => x.offsetParent) || $qs[0];
       let cat = '', q = '', ticket = 0;
       const savedSec = show => shelves(show);
       const onSaved = () => { if (!$res.isConnected) return document.removeEventListener('gd-saved', onSaved); if (cat || q) return; const old = $res.querySelector('.gd-saved'); const html = savedSec(true); if (old) { if (html) old.outerHTML = html; else old.remove(); } else if (html) $res.insertAdjacentHTML('afterbegin', html); lazyCards(); };
       document.addEventListener('gd-saved', onSaved);
       const render = r => {
         const savedHtml = savedSec(!cat && !q);
-        $res.innerHTML = (!cat && !q ? problemsHtml() : '') + savedHtml + (r.cats.length ? r.cats.map(secHtml).join('')
+        $res.innerHTML = (r.loose ? '<p class="gd-loose">🔎 ไม่พบเรื่องที่ตรงทุกคำ · แสดงเรื่องที่ตรงบางคำแทน</p>' : '') + (!cat && !q ? problemsHtml() : '') + savedHtml + (r.cats.length ? r.cats.map(secHtml).join('')
           : (sum ? '<p class="gd-empty gd-nofind">ไม่พบคู่มือที่ตรงกับคำค้น ลองคำอื่นดูนะครับ</p>' : '<p class="gd-empty">ยังไม่มีเรื่องที่เผยแพร่ เร็ว ๆ นี้จะมีเพิ่มครับ</p>'));
         lazyCards();
         if (synced) { synced = false; onSaved(); }
@@ -221,7 +223,8 @@
         reload();
       }));
       let tq = 0;
-      if ($q) $q.addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(() => { const v = $q.value.trim(); if (v !== q) { q = v; reload(); } }, 300); });
+      $qs.forEach(inp => inp.addEventListener('input', () => { $qs.forEach(o => { if (o !== inp) o.value = inp.value; }); clearTimeout(tq); tq = setTimeout(() => { const v = inp.value.trim(); if (v !== q) { q = v; reload(); } }, 300); }));
+      $main.querySelector('.gd-hot')?.addEventListener('click', e => { const b = e.target.closest('[data-hot]'); if (!b) return; const inp = $qs.find(x => x.offsetParent) || $qs[0]; inp.value = b.dataset.hot; inp.dispatchEvent(new Event('input')); });
       // ปุ่ม "ดูเพิ่ม" ของแต่ละหมวด: ขอการ์ดชุดถัดไปแล้วต่อท้าย
       $res.addEventListener('click', async e => {
         const pb = e.target.closest('[data-pub]');
@@ -249,7 +252,7 @@
           return;
         }
         const pr = e.target.closest('[data-prob]'); if (pr) { showProblem(pr.closest('.gd-prob'), +pr.dataset.prob, pr); return; }
-        const pm = e.target.closest('.gd-prob-more'); if (pm && $q) { $q.value = pm.dataset.q; $q.dispatchEvent(new Event('input')); $q.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+        const pm = e.target.closest('.gd-prob-more'); if (pm) { const $q = $qs.find(x => x.offsetParent) || $qs[0]; $q.value = pm.dataset.q; $q.dispatchEvent(new Event('input')); $q.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
         const law = e.target.closest('.gd-qs button.gd-law'); if (law) { e.stopPropagation(); openCite(law); return; }
         const all = e.target.closest('.gd-qs-all'); if (all) { const t = all.nextElementSibling; all.previousElementSibling.insertAdjacentHTML('beforeend', t.innerHTML); t.remove(); all.remove(); return; }
         const un = e.target.closest('[data-unq]'); if (un) {
@@ -333,6 +336,8 @@
     readNext(g);
     ctaMid(g);
     stickyHead();
+    deadlines(g);
+    voteBox(g);
     reveal();
     qLinks(g);
     $main.querySelector('[data-pubone]')?.addEventListener('click', async e => {
@@ -463,6 +468,7 @@
   }
 
   // ---------- เริ่มจากปัญหาของคุณ: ปุ่มสถานการณ์ → ค้นหลายคำพร้อมกัน แล้วรวมเรื่องที่ตรงหลายคำขึ้นก่อน ----------
+  const HOT = ['เลิกจ้าง', 'เงินประกัน', 'โอนเงินผิด', 'ทวงหนี้', 'ลาคลอด', 'มรดก', 'ค้ำประกัน'];
   const PROBLEMS = [
     ['💼', 'โดนเลิกจ้าง / ให้ออก', ['เลิกจ้าง', 'ค่าชดเชย', 'ไล่ออก']],
     ['💸', 'นายจ้างไม่จ่าย / หักเงิน', ['ค้างจ่าย', 'หักค่าจ้าง', 'ค่าจ้าง']],
@@ -720,6 +726,95 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     els.forEach(el => io.observe(el));
     setTimeout(() => els.forEach(el => el.classList.add('in')), 20000);   // กันพลาด: แสดงทั้งหมดแน่นอน
+  }
+
+  // ---------- ⏰ เตือนฉัน: คำตอบที่มี "ภายใน N วัน/เดือน/ปี" → เลือกวันเริ่มนับ แล้วเพิ่มลงปฏิทิน (.ics หรือ Google) ----------
+  const DL = /ภายใน\s*([0-9๐-๙]+)\s*(วัน|เดือน|ปี)/g;
+  const thNum = t => Number(String(t).replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d)));
+  const addSpan = (d, n, u) => { const x = new Date(d); if (u === 'วัน') x.setDate(x.getDate() + n); else if (u === 'เดือน') x.setMonth(x.getMonth() + n); else x.setFullYear(x.getFullYear() + n); return x; };
+  const ymd = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  const thLong = d => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear() + 543}`;
+  function deadlines(g) {
+    const flat = g.sections.flatMap(s => s.items);
+    $main.querySelectorAll('.gd-item[id^="q"]').forEach((el, k) => {
+      const it = flat[k]; if (!it) return;
+      const found = [...String(it.a).replace(/\*\*/g, '').matchAll(DL)].map(m => ({ n: thNum(m[1]), u: m[2], label: m[0].replace(/\s+/g, ' ') })).filter(x => x.n > 0 && x.n < 4000);
+      if (!found.length) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'gd-remind'; b.textContent = '⏰ เตือนฉัน';
+      b.addEventListener('click', () => remindSheet(g, it, found, b));
+      (el.querySelector('.gd-cites') || el.querySelector('.gd-ans') || el).appendChild(b);
+    });
+  }
+  function remindSheet(g, it, found, btn) {
+    lastFocus = btn; closeSheet(); lastFocus = btn;
+    const today = new Date(); const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    const bg = document.createElement('div'); bg.className = 'gd-sheet-bg';
+    bg.innerHTML = `<div class="gd-sheet gd-remsheet" role="dialog" aria-modal="true" aria-labelledby="gd-rm-t"><div class="gd-grab" aria-hidden="true"></div>
+      <div class="gd-sheet-h"><h2 id="gd-rm-t">⏰ เตือนก่อนครบกำหนด</h2><button class="gd-x" type="button" aria-label="ปิด">✕</button></div>
+      <p class="gd-rm-q">${esc(it.q)}</p>
+      ${found.length > 1 ? `<div class="gd-rm-pick">${found.map((f, i) => `<label><input type="radio" name="gdrm" value="${i}"${i ? '' : ' checked'}> ${esc(f.label)}</label>`).join('')}</div>` : `<p class="gd-rm-span">กำหนด: <b>${esc(found[0].label)}</b></p>`}
+      <label class="gd-rm-d">นับจากวันที่ <input type="date" value="${iso}"></label>
+      <p class="gd-rm-due">ครบกำหนด <b data-due></b></p>
+      <div class="gd-sbtns"><button type="button" class="p" data-ics>เพิ่มลงปฏิทินในเครื่อง</button><a data-gcal target="_blank" rel="noopener">Google Calendar</a></div>
+      <p class="gd-rm-note">ปฏิทินจะเตือน 1 วันก่อน และเช้าวันครบกำหนด · วิธีนับวันบางเรื่องไม่นับวันแรก ถ้าสำคัญมากควรถามเจ้าหน้าที่หรือทนายอีกครั้ง</p></div>`;
+    bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.gd-x')) closeSheet(); });
+    document.body.appendChild(bg); document.addEventListener('keydown', onKey);
+    const $d = bg.querySelector('input[type=date]'), $due = bg.querySelector('[data-due]'), $g = bg.querySelector('[data-gcal]');
+    const pick = () => found[+(bg.querySelector('input[name=gdrm]:checked')?.value || 0)];
+    const due = () => { const [y, m, d] = ($d.value || iso).split('-').map(Number); const f = pick(); return addSpan(new Date(y, m - 1, d), f.n, f.u); };
+    const title = () => `ครบกำหนด: ${it.q.length > 60 ? it.q.slice(0, 60) + '…' : it.q}`;
+    const details = () => `${pick().label} นับจากวันที่ ${thLong(new Date($d.value || iso))}\n${location.origin}/guide/${g.slug}\n(เตือนจาก Vellum เรียนรู้ · ข้อมูลทั่วไป ไม่ใช่คำปรึกษากฎหมาย)`;
+    const paint = () => { const d = due(), e = new Date(d); e.setDate(e.getDate() + 1); $due.textContent = thLong(d); $g.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title())}&dates=${ymd(d)}/${ymd(e)}&details=${encodeURIComponent(details())}`; };
+    bg.querySelectorAll('input').forEach(i => i.addEventListener('input', paint)); bg.querySelectorAll('input[type=radio]').forEach(i => i.addEventListener('change', paint)); paint();
+    bg.querySelector('[data-ics]').addEventListener('click', () => {
+      const d = due(), e = new Date(d); e.setDate(e.getDate() + 1);
+      const escI = t => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vellum//Guide//TH', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+        `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@vellumcheck.com`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')}`,
+        `DTSTART;VALUE=DATE:${ymd(d)}`, `DTEND;VALUE=DATE:${ymd(e)}`, `SUMMARY:${escI(title())}`, `DESCRIPTION:${escI(details())}`, `URL:${location.origin}/guide/${g.slug}`,
+        'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escI(title())}`, 'TRIGGER:-PT15H', 'END:VALARM',
+        'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escI(title())}`, 'TRIGGER:PT9H', 'END:VALARM',
+        'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      const a = document.createElement('a'); a.href = url; a.download = `vellum-${g.slug}.ics`; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      toast('⏰ เปิดไฟล์ปฏิทินแล้ว กด "เพิ่ม" ในแอปปฏิทินได้เลย');
+    });
+  }
+
+  // ---------- 👍👎 ช่วยได้ไหม (ท้ายเรื่อง) ----------
+  const T0 = Date.now();
+  const vid = () => { let v = LS.get('gdVid'); if (!/^[a-z0-9]{16,40}$/.test(v || '')) { v = (crypto.randomUUID?.() || Math.random().toString(36) + Math.random().toString(36)).replace(/[^a-z0-9]/g, '').slice(0, 32); LS.set('gdVid', v); } return v; };
+  function voteBox(g) {
+    const body = document.getElementById('gd-body'); if (!body || !g.published) return;
+    let mine = {}; try { mine = JSON.parse(LS.get('gdVotes') || '{}') || {}; } catch {}
+    const box = document.createElement('section'); box.className = 'gd-vote';
+    const v = g.votes || {}, n = (v.up || 0) + (v.down || 0);
+    const stat = g.isAdmin ? `<p class="gd-vote-s">🛠️ แอดมิน: 👍 ${v.up || 0} · 👎 ${v.down || 0}${Object.keys(v.why || {}).length ? ' · ' + Object.entries(v.why).map(([k, c]) => `${esc(k)} ${c}`).join(' · ') : ''}</p>`
+      : n >= 10 ? `<p class="gd-vote-s">👍 ${Math.round(v.up / n * 100)}% บอกว่าช่วยได้ (จาก ${n.toLocaleString('en-US')} คน)</p>` : '';
+    const paint = () => {
+      const my = mine[g.slug];
+      box.innerHTML = `<h3>เรื่องนี้ช่วยคุณได้ไหม?</h3>
+        <div class="gd-vote-b"><button type="button" data-v="1" aria-pressed="${my === 1}">👍 ช่วยได้</button><button type="button" data-v="-1" aria-pressed="${my === -1}">👎 ยังไม่ช่วย</button></div>
+        <div class="gd-vote-why" hidden><span>บอกเราหน่อย ไม่ช่วยเพราะ…</span>${['อ่านยาก', 'ไม่ตรงปัญหา', 'ข้อมูลน่าจะผิด', 'สั้นไป'].map(w => `<button type="button" data-why="${w}">${w}</button>`).join('')}</div>
+        ${my ? '<p class="gd-vote-ty">ขอบคุณครับ 🙏 คะแนนของคุณช่วยให้คู่มือดีขึ้น</p>' : ''}${stat}`;
+    };
+    const send = async (val, why) => {
+      const secs = Math.round((Date.now() - T0) / 1000);
+      try {
+        const r = await fetch(`/api/guides/${encodeURIComponent(g.slug)}/vote`, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ v: val, vid: vid(), why, secs }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) { toast('⚠️ ' + (d.error || 'ส่งไม่สำเร็จ')); return false; }
+        mine[g.slug] = val; LS.set('gdVotes', JSON.stringify(mine)); return true;
+      } catch { toast('⚠️ ส่งไม่สำเร็จ ลองใหม่อีกครั้ง'); return false; }
+    };
+    box.addEventListener('click', async e => {
+      const b = e.target.closest('[data-v]'); const w = e.target.closest('[data-why]');
+      if (b) { const val = +b.dataset.v; if (await send(val)) { paint(); if (val < 0) box.querySelector('.gd-vote-why').hidden = false; } }
+      if (w) { if (await send(-1, w.dataset.why)) { paint(); toast('ขอบคุณครับ เราจะปรับเรื่องนี้ให้ดีขึ้น'); } }
+    });
+    paint();
+    const fin = $main.querySelector('.gd-fin'); (fin || body).after(box);
   }
 
   // ---------- ป้ายแจ้งเตือนเล็กๆ ล่างจอ ----------
@@ -1152,6 +1247,34 @@ html.gd-dark .gd-fin { background: linear-gradient(135deg, #1E1710, #2A1F14); bo
 .gd-ms-c { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 6px; } .gd-ms-c span { font-size: 12.5px; background: #F1F3F6; border-radius: 999px; padding: 3px 10px; color: var(--ink-2); } .gd-ms-c b { color: #E8791A; }
 html.gd-dark .gd-ms-k { background: #131D2B; border-color: #273447; } html.gd-dark .gd-ms-b { background: linear-gradient(135deg, #1E1710, #2A1F14); border-color: #5A3D1D; } html.gd-dark .gd-ms-b small { color: #E0B878; } html.gd-dark .gd-ms-c span { background: #1A2636; }
 @media (prefers-reduced-motion: reduce) { .gd-rv { opacity: 1 !important; transform: none !important; } .gd-fin { transition: none; } .gd-skel i { animation: none; } }
+.gd-msearch { margin: 0 0 8px; } .gd-msearch .gd-search { display: block; position: relative; }
+.gd-msearch input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; border: 1.5px solid #DCE1E8; border-radius: 12px; padding: 10px 12px 10px 38px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2378859a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") 13px 50% no-repeat; }
+.gd-msearch input:focus { outline: none; border-color: #E8791A; box-shadow: 0 0 0 3px rgba(232, 121, 26, .15); }
+@media (min-width: 1024px) { .gd-msearch { display: none; } }
+.gd-hot { display: flex; gap: 6px; align-items: center; overflow-x: auto; padding: 2px 0 10px; font-size: 13px; color: var(--ink-3); }
+.gd-hot span { flex: none; } .gd-hot button { flex: none; font: inherit; font-size: 13px; border: 1px dashed #E0C49A; background: #FFFaF3; color: #8a5a1e; border-radius: 999px; padding: 3px 11px; cursor: pointer; }
+.gd-hot button:hover { border-style: solid; border-color: #E8791A; }
+.gd-loose { font-size: 13.5px; color: #8a5a1e; background: #FFF6EA; border-radius: 10px; padding: 8px 12px; }
+.gd-remind { font: inherit; font-size: 12.5px; font-weight: 700; border: 1.5px solid #BFD3F2; color: #1d4f91; background: #EEF5FF; border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.gd-ans > .gd-remind { margin-top: 8px; }
+.gd-rm-q { font-weight: 600; margin: 4px 0 10px; } .gd-rm-span, .gd-rm-due { margin: 6px 0; } .gd-rm-due b { color: #E8791A; font-size: 18px; }
+.gd-rm-pick { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 10px; } .gd-rm-pick label { display: flex; gap: 8px; align-items: center; }
+.gd-rm-d { display: flex; align-items: center; gap: 10px; margin: 8px 0; } .gd-rm-d input { font: inherit; font-size: 16px; border: 1.5px solid #DCE1E8; border-radius: 10px; padding: 6px 10px; }
+.gd-rm-note { font-size: 12.5px; color: var(--ink-3); margin: 12px 0 0; }
+.gd-remsheet .gd-sbtns .p, .gd-remsheet [data-ics] { background: #F08A24; border-color: #F08A24; color: #1b1006; font-weight: 700; cursor: pointer; }
+.gd-vote { margin: 22px 0 8px; text-align: center; background: #fff; border: 1.5px solid #E6EAF0; border-radius: 18px; padding: 16px; }
+.gd-vote h3 { margin: 0 0 10px; font-size: 17px; }
+.gd-vote-b { display: flex; justify-content: center; gap: 10px; }
+.gd-vote-b button { font: inherit; font-size: 15px; font-weight: 700; border: 1.5px solid #DCE1E8; background: #fff; border-radius: 12px; padding: 8px 18px; cursor: pointer; transition: transform .12s; }
+.gd-vote-b button:hover { transform: translateY(-2px); } .gd-vote-b button[aria-pressed="true"] { background: #FFF1E3; border-color: #E8791A; color: #9A4A06; }
+.gd-vote-why { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; font-size: 13px; color: var(--ink-3); }
+.gd-vote-why button { font: inherit; font-size: 13px; border: 1px solid #DCE1E8; background: #F7F8FA; border-radius: 999px; padding: 3px 11px; cursor: pointer; }
+.gd-vote-ty { margin: 10px 0 0; font-size: 13.5px; color: #17734f; } .gd-vote-s { margin: 8px 0 0; font-size: 13px; color: var(--ink-3); }
+html.gd-dark .gd-msearch input, html.gd-dark .gd-rm-d input { background-color: #131D2B; border-color: #273447; color: var(--ink); }
+html.gd-dark .gd-hot button, html.gd-dark .gd-loose { background: #1E1710; border-color: #5A3D1D; color: #E0B878; }
+html.gd-dark .gd-remind { background: #142338; border-color: #2A4A78; color: #8DBBF2; }
+html.gd-dark .gd-vote, html.gd-dark .gd-vote-b button, html.gd-dark .gd-vote-why button { background: #131D2B; border-color: #273447; color: var(--ink); }
+html.gd-dark .gd-vote-b button[aria-pressed="true"] { background: #2A1F14; border-color: #F08A24; color: #F2A65A; }
 @media (prefers-reduced-motion: reduce) { .gd-ctamid { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
