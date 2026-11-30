@@ -145,7 +145,8 @@
   let synced = false;
   function markSeen(g) { const a = savedList(); const x = a.find(y => y.slug === g.slug); if (!x) return; x.seenUpd = g.updated || ''; x.updated = g.updated || x.updated; LS.set('gdSaved', JSON.stringify(a)); }
   const pubTotal = n => { const el = document.querySelector('[data-pubtotal]'); if (el && n != null) el.textContent = toTh(Number(n).toLocaleString('en-US')); };
-  const pubPill = g => `<button type="button" class="gd-pub${g.published ? ' on' : ''}" data-pub="${esc(g.slug)}" aria-pressed="${g.published}">${g.published ? '👁 เผยแพร่แล้ว' : '🔒 ร่าง · กดเพื่อเผยแพร่'}</button>`;
+  const LVI = { red: '🔴', yellow: '🟡', green: '🟢' }, LVT = { red: 'ผลตรวจอัตโนมัติ: ต้องแก้ก่อนเผยแพร่', yellow: 'ผลตรวจอัตโนมัติ: ควรดู', green: 'ผลตรวจอัตโนมัติ: ไม่พบปัญหา' };
+  const pubPill = g => `<button type="button" class="gd-pub${g.published ? ' on' : ''}" data-pub="${esc(g.slug)}" data-lv="${esc(g.lv || '')}" aria-pressed="${g.published}" title="${esc(LVT[g.lv] || '')}">${g.lv ? LVI[g.lv] + ' ' : ''}${g.published ? '👁 เผยแพร่แล้ว' : '🔒 ร่าง · กดเพื่อเผยแพร่'}</button>`;
   async function setPublish(body) {
     const res = await fetch('/api/guides/admin/publish', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     let d = null; try { d = await res.json(); } catch {}
@@ -169,7 +170,7 @@
   };
   let pubInfo = null;   // แอดมิน: จำนวนที่เผยแพร่แล้ว
   const secHtml = G => `<section class="gd-sec" data-sec="${esc(G.name)}">
-            <h2>${G.icon ? `<span class="gd-ic" aria-hidden="true">${esc(G.icon)}</span>` : ''}${esc(G.name)}<span class="gd-sec-n">${toTh(G.count.toLocaleString('en-US'))} เรื่อง</span>${pubInfo ? `<span class="gd-pubcat">👁 ${toTh(pubInfo.byCat[G.name] || 0)}/${toTh(G.count)} <button type="button" data-pubcat="${esc(G.name)}" data-on="1">เผยแพร่ทั้งหมวด</button><button type="button" data-pubcat="${esc(G.name)}" data-on="0">ซ่อนทั้งหมวด</button></span>` : ''}</h2>
+            <h2>${G.icon ? `<span class="gd-ic" aria-hidden="true">${esc(G.icon)}</span>` : ''}${esc(G.name)}<span class="gd-sec-n">${toTh(G.count.toLocaleString('en-US'))} เรื่อง</span>${pubInfo ? `<span class="gd-pubcat">👁 ${toTh(pubInfo.byCat[G.name] || 0)}/${toTh(G.count)} <button type="button" data-pubcat="${esc(G.name)}" data-on="1" data-green="1">เผยแพร่เฉพาะ 🟢</button><button type="button" data-pubcat="${esc(G.name)}" data-on="1">เผยแพร่ทั้งหมวด</button><button type="button" data-pubcat="${esc(G.name)}" data-on="0">ซ่อนทั้งหมวด</button></span>` : ''}</h2>
             ${G.note ? `<p class="gd-sec-d">${esc(G.note)}</p>` : ''}
             <div class="gd-grid">${G.items.map(lcard).join('')}</div>${moreBtn(G)}</section>`;
 
@@ -190,7 +191,7 @@
         </aside>` : '';
       $main.innerHTML = `<h1 class="gd-lh">รู้ก่อนเซ็น<em>เรื่องที่คุณเจอ</em></h1>
         <p class="gd-lsub">อ่านง่าย ภาษาง่าย พร้อมตัวบทจริงทุกข้อ</p>
-        ${d.isAdmin ? `<div class="gd-draft gd-adminbar">🛠️ แอดมิน · คนทั่วไปเห็น <b data-pubtotal>${toTh((d.pub?.total || 0).toLocaleString('en-US'))}</b> จาก ${toTh((d.pub?.all || 0).toLocaleString('en-US'))} เรื่อง · กด 🔒/👁 บนการ์ด หรือปุ่มข้างชื่อหมวด เพื่อเปิด/ปิดให้คนทั่วไปอ่าน${d.pub && !d.pub.ready ? ' · ⚠️ ฐานข้อมูลยังไม่พร้อม' : ''}<br><small>เปิดให้อ่านได้ ≠ ตรวจโดยนักกฎหมาย — เรื่องที่ยังไม่ตรวจจะขึ้นป้าย "รอนักกฎหมายตรวจ" ให้ผู้อ่านเห็นเสมอ</small></div>` : ''}
+        ${d.isAdmin ? `<div class="gd-draft gd-adminbar">🛠️ แอดมิน · คนทั่วไปเห็น <b data-pubtotal>${toTh((d.pub?.total || 0).toLocaleString('en-US'))}</b> จาก ${toTh((d.pub?.all || 0).toLocaleString('en-US'))} เรื่อง · กด 🔒/👁 บนการ์ด หรือปุ่มข้างชื่อหมวด เพื่อเปิด/ปิดให้คนทั่วไปอ่าน${d.pub && !d.pub.ready ? ' · ⚠️ ฐานข้อมูลยังไม่พร้อม' : ''}${d.audit ? `<div class="gd-auditbar">ผลตรวจอัตโนมัติ (${esc(thDate(d.audit.at))}):${['red', 'yellow', 'green'].map(k => `<button type="button" data-lvf="${k}">${LVI[k]} ${toTh((d.audit.levels[k] || 0).toLocaleString('en-US'))} ${{ red: 'ต้องแก้', yellow: 'ควรดู', green: 'ผ่าน' }[k]}</button>`).join('')}</div>` : ''}<br><small>เปิดให้อ่านได้ ≠ ตรวจโดยนักกฎหมาย — เรื่องที่ยังไม่ตรวจจะขึ้นป้าย "รอนักกฎหมายตรวจ" ให้ผู้อ่านเห็นเสมอ</small></div>` : ''}
         <div class="gd-msearch"><label class="gd-search"><span class="gd-sr">ค้นหาคู่มือ</span><input type="search" placeholder="ค้นหา เช่น ไล่ออก เงินประกัน" autocomplete="off" maxlength="80"></label></div>
         <div class="gd-hot" aria-label="คำค้นยอดนิยม"><span>ค้นบ่อย:</span>${HOT.map(t => `<button type="button" data-hot="${esc(t)}">${esc(t)}</button>`).join('')}</div>
         ${all.length > 1 ? `<nav class="gd-chips" aria-label="เลือกหมวด"><button type="button" class="on" aria-pressed="true" data-cat="">ทั้งหมด</button>${all.map(c => `<button type="button" aria-pressed="false" data-cat="${esc(c.name)}">${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}</button>`).join('')}</nav>` : ''}
@@ -198,13 +199,13 @@
       const $res = $main.querySelector('.gd-res');
       const chips = [...$main.querySelectorAll('.gd-chips button, .gd-side-c')];
       const $qs = [...$main.querySelectorAll('.gd-search input')], $q = $qs.find(x => x.offsetParent) || $qs[0];
-      let cat = '', q = '', ticket = 0;
+      let cat = '', q = '', ticket = 0, lvF = '';
       const savedSec = show => shelves(show);
       const onSaved = () => { if (!$res.isConnected) return document.removeEventListener('gd-saved', onSaved); if (cat || q) return; const old = $res.querySelector('.gd-saved'); const html = savedSec(true); if (old) { if (html) old.outerHTML = html; else old.remove(); } else if (html) $res.insertAdjacentHTML('afterbegin', html); lazyCards(); };
       document.addEventListener('gd-saved', onSaved);
       const render = r => {
-        const savedHtml = savedSec(!cat && !q);
-        $res.innerHTML = (r.loose ? '<p class="gd-loose">🔎 ไม่พบเรื่องที่ตรงทุกคำ · แสดงเรื่องที่ตรงบางคำแทน</p>' : '') + (!cat && !q ? problemsHtml() : '') + savedHtml + (r.cats.length ? r.cats.map(secHtml).join('')
+        const savedHtml = savedSec(!cat && !q && !lvF);
+        $res.innerHTML = (r.loose ? '<p class="gd-loose">🔎 ไม่พบเรื่องที่ตรงทุกคำ · แสดงเรื่องที่ตรงบางคำแทน</p>' : '') + (!cat && !q && !lvF ? problemsHtml() : '') + savedHtml + (r.cats.length ? r.cats.map(secHtml).join('')
           : (sum ? '<p class="gd-empty gd-nofind">ไม่พบคู่มือที่ตรงกับคำค้น ลองคำอื่นดูนะครับ</p>' : '<p class="gd-empty">ยังไม่มีเรื่องที่เผยแพร่ เร็ว ๆ นี้จะมีเพิ่มครับ</p>'));
         lazyCards();
         if (synced) { synced = false; onSaved(); }
@@ -212,7 +213,7 @@
       const reload = async () => {
         const my = ++ticket;
         $res.setAttribute('aria-busy', 'true');
-        try { const r = await get(listUrl({ cat, q })); if (my === ticket) render(r); }
+        try { const r = await get(listUrl({ cat, q, lv: lvF })); if (my === ticket) render(r); }
         catch (e) { if (my === ticket) $res.innerHTML = errBox(e); }
         finally { if (my === ticket) $res.removeAttribute('aria-busy'); }
       };
@@ -224,6 +225,7 @@
       }));
       let tq = 0;
       $qs.forEach(inp => inp.addEventListener('input', () => { $qs.forEach(o => { if (o !== inp) o.value = inp.value; }); clearTimeout(tq); tq = setTimeout(() => { const v = inp.value.trim(); if (v !== q) { q = v; reload(); } }, 300); }));
+      $main.querySelector('.gd-auditbar')?.addEventListener('click', e => { const b = e.target.closest('[data-lvf]'); if (!b) return; lvF = lvF === b.dataset.lvf ? '' : b.dataset.lvf; $main.querySelectorAll('[data-lvf]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.lvf === lvF))); reload(); });
       $main.querySelector('.gd-hot')?.addEventListener('click', e => { const b = e.target.closest('[data-hot]'); if (!b) return; const inp = $qs.find(x => x.offsetParent) || $qs[0]; inp.value = b.dataset.hot; inp.dispatchEvent(new Event('input')); });
       // ปุ่ม "ดูเพิ่ม" ของแต่ละหมวด: ขอการ์ดชุดถัดไปแล้วต่อท้าย
       $res.addEventListener('click', async e => {
@@ -231,9 +233,15 @@
         if (pb) {
           e.preventDefault(); e.stopPropagation(); if (pb.disabled) return; pb.disabled = true;
           const on = !pb.classList.contains('on');
+          if (on && pb.dataset.lv === 'red' && !pb.dataset.sure) {
+            pb.disabled = false;
+            const t = toast('<span>🔴 เรื่องนี้ผลตรวจอัตโนมัติบอกว่าต้องแก้ก่อน ยังจะเผยแพร่ไหม?</span><button type="button" data-go>เผยแพร่</button><button type="button" data-x aria-label="ยกเลิก">✕</button>', 10000);
+            t.querySelector('[data-x]').onclick = hideToast; t.querySelector('[data-go]').onclick = () => { hideToast(); pb.dataset.sure = '1'; pb.click(); };
+            return;
+          }
           try {
             const r = await setPublish({ slugs: [pb.dataset.pub], on });
-            document.querySelectorAll(`[data-pub="${CSS.escape(pb.dataset.pub)}"]`).forEach(x => { x.classList.toggle('on', on); x.textContent = on ? '👁 เผยแพร่แล้ว' : '🔒 ร่าง · กดเพื่อเผยแพร่'; x.closest('.gd-lc')?.querySelector('.gd-lc-draft')?.toggleAttribute('hidden', on); });
+            document.querySelectorAll(`[data-pub="${CSS.escape(pb.dataset.pub)}"]`).forEach(x => { x.classList.toggle('on', on); x.textContent = (x.dataset.lv ? LVI[x.dataset.lv] + ' ' : '') + (on ? '👁 เผยแพร่แล้ว' : '🔒 ร่าง · กดเพื่อเผยแพร่'); x.closest('.gd-lc')?.querySelector('.gd-lc-draft')?.toggleAttribute('hidden', on); });
             const cat = cardData.get(pb.dataset.pub)?.category; if (cat && pubInfo) pubInfo.byCat[cat] = (pubInfo.byCat[cat] || 0) + (on ? 1 : -1);
             pubTotal(r.total); toast(on ? '👁 เปิดให้คนทั่วไปอ่านแล้ว' : '🔒 ซ่อนจากคนทั่วไปแล้ว');
           } catch (err) { toast('⚠️ ' + err.message); } finally { pb.disabled = false; }
@@ -241,12 +249,12 @@
         }
         const pc = e.target.closest('[data-pubcat]');
         if (pc) {
-          const on = pc.dataset.on === '1', name = pc.dataset.pubcat;
-          const t = toast(`<span>${on ? 'เปิดให้คนทั่วไปอ่าน' : 'ซ่อนจากคนทั่วไป'} ทุกเรื่องในหมวด “${esc(name)}”?</span><button type="button" data-go>ยืนยัน</button><button type="button" data-x aria-label="ยกเลิก">✕</button>`, 10000);
+          const on = pc.dataset.on === '1', name = pc.dataset.pubcat, green = !!pc.dataset.green;
+          const t = toast(`<span>${on ? 'เปิดให้คนทั่วไปอ่าน' : 'ซ่อนจากคนทั่วไป'} ${green ? 'เฉพาะเรื่อง 🟢' : 'ทุกเรื่อง'}ในหมวด “${esc(name)}”?</span><button type="button" data-go>ยืนยัน</button><button type="button" data-x aria-label="ยกเลิก">✕</button>`, 10000);
           t.querySelector('[data-x]').onclick = hideToast;
           t.querySelector('[data-go]').onclick = async () => {
             hideToast();
-            try { const r = await setPublish({ category: name, on }); pubTotal(r.total); toast(`${on ? '👁 เปิด' : '🔒 ซ่อน'}แล้ว ${toTh(r.count)} เรื่อง`); setTimeout(() => location.reload(), 900); }
+            try { const r = await setPublish({ category: name, on, onlyGreen: green }); pubTotal(r.total); toast(`${on ? '👁 เปิด' : '🔒 ซ่อน'}แล้ว ${toTh(r.count)} เรื่อง`); setTimeout(() => location.reload(), 900); }
             catch (err) { toast('⚠️ ' + err.message); }
           };
           return;
@@ -268,7 +276,7 @@
         btn.disabled = true;
         const my = ticket;
         try {
-          const r = await get(listUrl({ cat: btn.dataset.more, q, offset: btn.dataset.next }));
+          const r = await get(listUrl({ cat: btn.dataset.more, q, lv: lvF, offset: btn.dataset.next }));
           if (my !== ticket) return;
           const G = r.cats[0];
           const sec = btn.closest('.gd-sec');
@@ -302,7 +310,10 @@
     let prevMood = coverMood;
     $main.innerHTML = `
       ${g.isAdmin ? `<div class="gd-draft gd-adminbar" role="note">🛠️ ${g.published ? '👁 เปิดให้คนทั่วไปอ่านแล้ว' : '🔒 ฉบับร่าง · ตอนนี้เห็นเฉพาะแอดมิน'}${g.reviewed ? ' · ✓ ตรวจโดยนักกฎหมายแล้ว' : ' · ยังไม่ผ่านการตรวจโดยนักกฎหมาย'}
-        ${g.reviewed ? '' : `<button type="button" class="gd-pub${g.published ? ' on' : ''}" data-pubone="${esc(g.slug)}">${g.published ? 'ซ่อนจากคนทั่วไป' : 'เปิดให้คนทั่วไปอ่านเรื่องนี้'}</button>`}</div>` : ''}
+        ${g.reviewed ? '' : `<button type="button" class="gd-pub${g.published ? ' on' : ''}" data-pubone="${esc(g.slug)}">${g.published ? 'ซ่อนจากคนทั่วไป' : 'เปิดให้คนทั่วไปอ่านเรื่องนี้'}</button>`}
+        ${g.audit ? `<details class="gd-audit"${g.audit.lv === 'red' ? ' open' : ''}><summary>${LVI[g.audit.lv]} ผลตรวจอัตโนมัติ (${esc(thDate(g.auditAt))}): ${g.audit.n ? toTh(g.audit.n) + ' จุดควรดู' : 'ไม่พบปัญหา'}</summary>
+          ${g.audit.issues.length ? `<ul>${g.audit.issues.map(i => `<li class="lv-${esc(i.lv)}">${LVI[i.lv] || ''} ${i.q ? `<a href="#${esc(i.q)}" data-goq="${esc(i.q)}">ข้อ ${toTh(i.q.slice(1))}</a> · ` : ''}${esc(i.m)}${i.other ? ` · <a href="/guide/${esc(i.other)}">เปิดอีกเรื่อง ›</a>` : ''}</li>`).join('')}</ul>` : ''}
+          <small>ตรวจอัตโนมัติ ช่วยหาจุดน่าสงสัยเท่านั้น ไม่ใช่การตรวจโดยนักกฎหมาย</small></details>` : ''}</div>` : ''}
       <div class="gd-crumb"><a href="/guide">เรียนรู้</a> › ${esc(g.category)}</div>
       ${g.coverLines.length ? `<div class="gd-cover"${window.VCComic ? ` data-bg="${esc(g.scene)}"` : ''}${g.coverLayout ? ` data-layout="${esc(g.coverLayout)}"` : ''}>${window.VCComic ? VCComic.coverBg(g.scene) : ''}
         ${g.coverLayout === 'banner' && window.VCComic && VCComic.coverWide && VCComic.coverWide(g.scene) ? `<div class="gd-cover-art" aria-hidden="true">${VCComic.coverWide(g.scene, 'cw')}<span class="gd-cover-m">${mascot(coverMood, 78)}</span></div>`
@@ -340,6 +351,10 @@
     voteBox(g);
     reveal();
     qLinks(g);
+    if (g.isAdmin && g.audit) {
+      g.audit.issues.forEach(i => { if (i.q) document.getElementById(i.q)?.classList.add('gd-flagged', 'lv-' + i.lv); });
+      $main.querySelector('.gd-audit')?.addEventListener('click', e => { const a = e.target.closest('[data-goq]'); if (!a) return; e.preventDefault(); const el = document.getElementById(a.dataset.goq); el?.scrollIntoView({ behavior: 'smooth', block: 'center' }); el?.classList.add('gd-flash'); setTimeout(() => el?.classList.remove('gd-flash'), 2400); });
+    }
     $main.querySelector('[data-pubone]')?.addEventListener('click', async e => {
       const b = e.currentTarget; b.disabled = true;
       try { await setPublish({ slugs: [g.slug], on: !g.published }); toast(!g.published ? '👁 เปิดให้คนทั่วไปอ่านแล้ว' : '🔒 ซ่อนแล้ว'); setTimeout(() => location.reload(), 800); }
@@ -1275,6 +1290,15 @@ html.gd-dark .gd-hot button, html.gd-dark .gd-loose { background: #1E1710; borde
 html.gd-dark .gd-remind { background: #142338; border-color: #2A4A78; color: #8DBBF2; }
 html.gd-dark .gd-vote, html.gd-dark .gd-vote-b button, html.gd-dark .gd-vote-why button { background: #131D2B; border-color: #273447; color: var(--ink); }
 html.gd-dark .gd-vote-b button[aria-pressed="true"] { background: #2A1F14; border-color: #F08A24; color: #F2A65A; }
+.gd-auditbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.gd-auditbar button { font: inherit; font-size: 12.5px; border: 1px solid #E0C97A; background: #fff; border-radius: 999px; padding: 2px 10px; cursor: pointer; color: #5a4600; }
+.gd-auditbar button[aria-pressed="true"] { background: #1f2a3a; color: #fff; border-color: #1f2a3a; }
+.gd-audit { margin-top: 8px; background: #fff; border: 1px solid #F0E2A8; border-radius: 10px; padding: 6px 10px; color: var(--ink-2); }
+.gd-audit summary { cursor: pointer; font-weight: 700; color: #5a4600; }
+.gd-audit ul { margin: 6px 0; padding-left: 18px; font-size: 13px; line-height: 1.55; } .gd-audit li { margin: 4px 0; } .gd-audit li.lv-red { color: #9b1c27; }
+.gd-audit a { color: #1d4f91; } .gd-audit small { color: var(--ink-3); }
+.gd-item.gd-flagged.lv-red { box-shadow: 0 0 0 3px rgba(207, 70, 81, .45), 0 3px 0 #efe6d2; } .gd-item.gd-flagged.lv-yellow { box-shadow: 0 0 0 3px rgba(224, 180, 74, .5), 0 3px 0 #efe6d2; }
+html.gd-dark .gd-audit, html.gd-dark .gd-auditbar button { background: #131D2B; border-color: #4A3F1A; color: var(--ink-2); } html.gd-dark .gd-audit summary { color: #F0D98A; } html.gd-dark .gd-audit li.lv-red { color: #FF9AA3; } html.gd-dark .gd-audit a { color: #8DBBF2; }
 @media (prefers-reduced-motion: reduce) { .gd-ctamid { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);

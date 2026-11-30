@@ -137,7 +137,7 @@ const SYN = [
 ];
 const SYN_OF = new Map(); SYN.forEach(g => g.forEach(w => SYN_OF.set(w, g)));
 const alts = t => SYN_OF.get(t) || [t];
-export function searchGuides(index, { q = '', cat = '', offset = 0, limit = 24, admin = false, pub = new Set(), loose = false, votesOf = null } = {}) {
+export function searchGuides(index, { q = '', cat = '', offset = 0, limit = 24, admin = false, pub = new Set(), loose = false, votesOf = null, lvOf = null, lv = '' } = {}) {
   const terms = plain(q).split(/\s+/).filter(Boolean).slice(0, 8).map(alts);
   const groups = new Map(), all = new Map();
   for (const x of index.list) {
@@ -146,12 +146,13 @@ export function searchGuides(index, { q = '', cat = '', offset = 0, limit = 24, 
     if (!all.has(c.category)) all.set(c.category, { name: c.category, icon: '', count: 0 });
     const A = all.get(c.category); A.count++; if (!A.icon && c.categoryIcon) A.icon = c.categoryIcon;
     if (cat && c.category !== cat) continue;
+    if (lv && admin && lvOf && lvOf(c.slug) !== lv) continue;
     if (terms.length && !(loose ? terms.some(g => g.some(t => x.find.includes(t))) : terms.every(g => g.some(t => x.find.includes(t))))) continue;
     if (!groups.has(c.category)) groups.set(c.category, { name: c.category, icon: '', note: '', count: 0, offset, items: [] });
     const G = groups.get(c.category);
     if (!G.icon && c.categoryIcon) G.icon = c.categoryIcon;
     if (!G.note && c.categoryNote) G.note = c.categoryNote;
-    if (G.count >= offset && G.items.length < limit) G.items.push(admin ? { ...c, published: c.reviewed || pub.has(c.slug), votes: votesOf ? votesOf(c.slug) : undefined } : c);
+    if (G.count >= offset && G.items.length < limit) G.items.push(admin ? { ...c, published: c.reviewed || pub.has(c.slug), votes: votesOf ? votesOf(c.slug) : undefined, lv: lvOf ? lvOf(c.slug) : '' } : c);
     G.count++;
   }
   const cats = [...groups.values()];
@@ -179,6 +180,10 @@ function sendJson(req, res, obj, status = 200) {
 
 export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
   const index = buildIndex();
+  // ผลตรวจอัตโนมัติ (tools/guide-maker/audit.py → guides-audit.json) แสดงเฉพาะแอดมิน
+  let audit = { guides: {}, summary: null, at: '' };
+  try { audit = JSON.parse(fs.readFileSync(path.join(__dirname, 'guides-audit.json'), 'utf8')); } catch {}
+  const lvOf = slug => audit.guides?.[slug]?.lv || '';
   // เปิดให้คนทั่วไปอ่าน (แอดมินกดจากหน้าเว็บ) — เก็บในตาราง lib_guide_publish เพราะไฟล์บน Render หายทุกครั้งที่ deploy
   // แยกจาก "reviewed" (ตรวจโดยนักกฎหมาย) · เรื่องที่เปิดแต่ยังไม่ตรวจ หน้าเว็บยังขึ้นป้าย "รอนักกฎหมายตรวจ" ตามจริง
   const pub = new Set();
@@ -250,13 +255,14 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
     res.setHeader('Cache-Control', 'no-store');
     const admin = await viewerIsAdmin(req);
     const qs = req.query || {};
-    const opt = { q: str(qs.q, 80), cat: str(qs.cat, 80), offset: int(qs.offset, 0, 0, 1e7), limit: int(qs.limit, 24, 1, 60), admin, pub, votesOf: s => votes.get(s) };
+    const opt = { q: str(qs.q, 80), cat: str(qs.cat, 80), offset: int(qs.offset, 0, 0, 1e7), limit: int(qs.limit, 24, 1, 60), admin, pub, votesOf: s => votes.get(s), lvOf, lv: ['red', 'yellow', 'green'].includes(qs.lv) ? qs.lv : '' };
     let out = searchGuides(index, opt);
     if (!out.total && /\s/.test(opt.q.trim())) { out = searchGuides(index, { ...opt, loose: true }); out.loose = true; }   // หลายคำแล้วไม่เจอ → เอาเรื่องที่ตรงบางคำ
     if (admin) {   // แอดมิน: จำนวนที่เปิดให้คนทั่วไปอ่านแล้ว (รวม/รายหมวด)
       const byCat = {}; let n = 0;
       for (const x of index.list) if (visible(x.card)) { n++; byCat[x.card.category] = (byCat[x.card.category] || 0) + 1; }
       out.pub = { total: n, all: index.list.length, byCat, ready: pubReady };
+      out.audit = audit.summary ? { at: audit.at, levels: audit.summary.levels } : null;
     }
     sendJson(req, res, { ...out, isAdmin: admin });
   });
@@ -266,7 +272,7 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
     const g = readGuide(index, String(req.params.slug));
     const admin = await viewerIsAdmin(req);
     if (!g || (!visible(g) && !admin)) return sendJson(req, res, { error: 'ไม่พบคู่มือนี้' }, 404);
-    sendJson(req, res, { ...g, published: visible(g), votes: voteOut(g.slug, admin), isAdmin: admin });
+    sendJson(req, res, { ...g, published: visible(g), votes: voteOut(g.slug, admin), ...(admin ? { audit: audit.guides?.[g.slug] || null, auditAt: audit.at } : {}), isAdmin: admin });
   });
 
   // แอดมิน: เปิด/ปิดให้คนทั่วไปอ่าน · body { slugs:[...] } หรือ { category:"..." } และ { on:true|false }
@@ -281,7 +287,7 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
     const b = req.body || {}, on = b.on === true;
     let slugs = Array.isArray(b.slugs) ? b.slugs.map(x => str(x, 60)).filter(x => index.bySlug.has(x)) : [];
     const cat = str(b.category, 60);
-    if (cat) slugs = index.list.filter(x => x.card.category === cat).map(x => x.card.slug);
+    if (cat) slugs = index.list.filter(x => x.card.category === cat && (!b.onlyGreen || lvOf(x.card.slug) === 'green')).map(x => x.card.slug);
     slugs = [...new Set(slugs)].slice(0, 5000);
     if (!slugs.length) return res.status(400).json({ error: 'ไม่พบเรื่องที่เลือก' });
     try {
