@@ -398,7 +398,7 @@
       })().finally(() => { loading = null; });
       return loading;
     };
-    const ensure = async (ord) => { while (more && next < ord && tok === viewToken) await loadMore(); };
+    const ensure = async (ord) => { let n = 0; while (more && next <= ord && tok === viewToken && n++ < 60) { if (n === 2) toast('กำลังโหลดเนื้อหาส่วนนี้…'); await loadMore(); } };
     try {
       await loadMore();
       if (hash) {
@@ -427,7 +427,10 @@
       const a = e.target.closest('a[data-ord]'); if (!a) return;
       e.preventDefault(); sheet(false); const ord = Number(a.dataset.ord);
       await ensure(ord); history.replaceState({}, '', '#h-' + ord);
-      document.getElementById('h-' + ord)?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      const hEl = document.getElementById('h-' + ord) || [...textEl.querySelectorAll('.lb-head')].find(h => Number(h.id.slice(2)) >= ord);
+      if (!hEl) { toast('ไม่พบหัวข้อนี้ในเนื้อหา'); return; }
+      hEl.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      hEl.classList.add('hit'); setTimeout(() => hEl.classList.remove('hit'), 1600);
     });
     // เลื่อนอ่านต่อ: ใกล้ล่างสุดแล้วโหลดเพิ่มเอง
     const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting) && more) loadMore().catch(() => {}); }, { rootMargin: '800px' });
