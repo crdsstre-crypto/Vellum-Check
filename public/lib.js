@@ -65,6 +65,13 @@
     let el = document.querySelector('.lb-toast'); if (!el) { el = document.createElement('div'); el.className = 'lb-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
     el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2200);
   }
+  // หมวด: สี อีโมจิ และตัวอย่างเรื่องในชีวิตจริง
+  const TOPIC_LOOK = {
+    property: ['#2E8B57', '🏠', 'ซื้อบ้าน เช่าห้อง คอนโด ที่ดิน'], court: ['#5B4BA8', '🏛️', 'ฟ้องศาล ไกล่เกลี่ย บังคับคดี'], contract: ['#8A5A1E', '📜', 'ยืมเงิน ค้ำประกัน ผิดสัญญา'],
+    finance: ['#7A3E9D', '💳', 'ดอกเบี้ย ประกันชีวิต ล้มละลาย'], business: ['#D9731A', '🏪', 'เปิดร้าน จดบริษัท แข่งขันทางการค้า'], labor: ['#2F6FB5', '💼', 'เลิกจ้าง โอที ลาคลอด ประกันสังคม'],
+    consumer: ['#E0503C', '🛒', 'ของชำรุด โฆษณาเกินจริง ขอคืนเงิน'], ip: ['#1F8A8A', '💡', 'ลิขสิทธิ์ เครื่องหมายการค้า สิทธิบัตร'], digital: ['#3567C9', '💻', 'ธุรกรรมออนไลน์ ลายเซ็นอิเล็กทรอนิกส์'],
+    public: ['#B23A48', '⚖️', 'สิทธิพื้นฐาน ความผิดอาญา'], tax: ['#3C6E47', '🧾', 'ภาษีเงินได้ VAT ภาษีที่ดิน'],
+  };
   const TOPIC_IC = {
     contract: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>', consumer: '<path d="M5 8h14l-1.5 11h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
     labor: '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2"/>', property: '<path d="M4 11l8-6 8 6v9H4z"/><path d="M10 20v-5h4v5"/>',
@@ -176,7 +183,7 @@
       const q = sel => $main.querySelector(sel);
       q('[data-n]').textContent = toTh(d.total.laws);
       q('[data-types]').innerHTML = d.docTypes.map(t => `<a class="lb-chip" href="/library?type=${esc(t.key)}" data-nav>${esc(t.label)}<span class="n">${toTh(t.n)}</span></a>`).join('');
-      q('[data-topics]').innerHTML = d.topics.length ? d.topics.map(t => `<a class="lb-topic2" href="/library?topic=${esc(t.key)}" data-nav>${ic(TOPIC_IC[t.key] || TOPIC_IC.contract)}<b>${esc(t.label)}</b><span>${toTh(t.n)} ฉบับ</span></a>`).join('') : '<p class="lb-empty">ยังไม่มีหมวดหมู่</p>';
+      q('[data-topics]').innerHTML = d.topics.length ? d.topics.map(t => { const [c, e, ex] = TOPIC_LOOK[t.key] || ['#4A5A73', '📘', '']; return `<a class="lb-topic3" href="/library?topic=${esc(t.key)}" data-nav style="--tc:${c}"><span class="lb-topic3-e" aria-hidden="true">${e}</span><span class="lb-topic3-b"><b>${esc(t.label)}</b>${ex ? `<small>${esc(ex)}</small>` : ''}<span class="lb-topic3-n">${toTh(t.n)} ฉบับ</span></span></a>`; }).join('') : '<p class="lb-empty">ยังไม่มีหมวดหมู่</p>';
       q('[data-popular]').innerHTML = d.popular.length ? d.popular.slice(0, 8).map(bookCard).join('') : '<p class="lb-empty">คลังยังว่าง</p>';
       setTimeout(() => markCounts($main), 0);
       q('[data-latest]').innerHTML = d.latest.length ? d.latest.map(lawRow).join('') : '<li class="lb-empty">คลังยังว่าง แอดมินนำเข้าข้อมูลได้ที่หน้า "จัดการข้อมูล"</li>';
