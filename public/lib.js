@@ -104,7 +104,7 @@
     <form class="lb-search${big ? ' big' : ''}" role="search" data-search>
       <label for="q" class="lb-skip">ค้นหากฎหมาย</label>
       ${ic('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', 'lb-search-ic')}
-      <input id="q" name="q" type="search" value="${esc(val)}" placeholder="ชื่อกฎหมาย มาตรา หรือคำค้น" autocomplete="off" maxlength="100" enterkeyhint="search">
+      <input id="q" name="q" type="search" value="${esc(val)}" placeholder="${big ? 'เล่าปัญหาของคุณ เช่น นายจ้างไม่จ่ายโอที' : 'เล่าปัญหา หรือพิมพ์ชื่อกฎหมาย/มาตรา'}" autocomplete="off" maxlength="100" enterkeyhint="search">
       <button type="submit">ค้นหา</button>
     </form>`;
   const bindSearch = () => $main.querySelectorAll('[data-search]').forEach(f => f.addEventListener('submit', e => {
@@ -114,18 +114,26 @@
       <span class="lb-card-t">${esc(l.title)}</span>
       <span class="lb-card-m">${esc(l.docTypeLabel)}${l.sections != null ? ` · ${toTh(l.sections)} มาตรา` : ''}</span>
       ${status(l.status, l.statusLabel)}</a>`;
+  // การ์ดกฎหมายแบบ "หนังสือบนชั้น" สีตามเนื้อหา
+  const BOOK = [[/แรงงาน|ประกันสังคม|เงินทดแทน|กองทุนสำรอง/, '#2F6FB5', '💼'], [/ที่ดิน|อาคาร|หอพัก|เช่า|จัดสรร/, '#2E8B57', '🏠'], [/อาญา|คอมพิวเตอร์|อาชญากรรม/, '#B23A48', '⚖️'], [/แพ่งและพาณิชย์/, '#8A5A1E', '📜'],
+    [/วิธีพิจารณา|ศาล|ไกล่เกลี่ย|อนุญาโต/, '#5B4BA8', '🏛️'], [/ล้มละลาย|สถาบันการเงิน|ดอกเบี้ย|ทวงถาม|หลักประกัน/, '#7A3E9D', '💳'], [/ผู้บริโภค|อาหาร|เครื่องสำอาง|ขายตรง/, '#D9731A', '🛒'], [/ลิขสิทธิ์|เครื่องหมายการค้า|สิทธิบัตร/, '#1F8A8A', '©️'], [/รัษฎากร|ภาษี|บัญชี/, '#3C6E47', '🧾']];
+  const bookOf = t => BOOK.find(b => b[0].test(t)) || [null, '#4A5A73', '📘'];
+  const bookCard = l => { const [, c, i] = bookOf(l.title); return `<a class="lb-book" href="/library/${esc(l.slug)}" data-nav style="--bk:${c}"><span class="lb-book-sp" aria-hidden="true"></span><span class="lb-book-i" aria-hidden="true">${i}</span>
+      <span class="lb-book-t">${esc(l.title.replace(/\s*\(.*$/, ''))}</span><span class="lb-book-m">${esc(l.docTypeLabel)}${l.sections != null ? ` · ${toTh(l.sections)} มาตรา` : ''}</span>${status(l.status, l.statusLabel)}</a>`; };
   async function viewHome(tok) {
     document.title = 'คลังกฎหมาย · Vellum Legal Library';
     const last = store.d.last, nSaved = Object.keys(store.d.laws).length + Object.values(store.d.secs).filter(x => x.saved).length,
       nHl = Object.values(store.d.secs).reduce((n, x) => n + (x.hl?.length || 0), 0), nNote = Object.values(store.d.secs).filter(x => x.note).length;
     $main.innerHTML = `
-      <section class="lb-hero2">
-        <p class="lb-eyebrow">Vellum Legal Library</p>
-        <h1>ค้นกฎหมายไทย<span>ตรงถึงมาตรา</span></h1>
-        ${searchForm()}
-        <div class="lb-try"><span>ลองค้น</span>
-          ${['มาตรา 420', 'ปพพ มาตรา 538', 'เงินประกัน', 'เลิกจ้าง', 'ผิดสัญญา'].map(x => `<a class="lb-chip" href="/library?q=${encodeURIComponent(x)}" data-nav>${esc(x)}</a>`).join('')}
+      <section class="lb-hero3">
+        <div class="lb-hero3-t">
+          <p class="lb-eyebrow3">📚 คลังกฎหมาย Vellum</p>
+          <h1>มีปัญหาเรื่องอะไร?<span>เล่ามาเป็นภาษาคนได้เลย</span></h1>
+          <p class="lb-hero3-s">เราหาให้ทั้ง <b>คู่มือภาษาง่าย</b> และ <b>มาตราจริง</b> ที่เกี่ยวข้อง · หรือพิมพ์ชื่อกฎหมาย/เลขมาตราก็ได้</p>
+          ${searchForm()}
+          <div class="lb-try3">${[['💸', 'นายจ้างไม่จ่ายโอที'], ['🏠', 'เจ้าของหอไม่คืนเงินประกัน'], ['🚨', 'โดนหลอกโอนเงิน'], ['🤝', 'เพื่อนยืมเงินไม่คืน'], ['🛒', 'ซื้อของออนไลน์ได้ของปลอม'], ['📜', 'ปพพ มาตรา 420']].map(([i, x]) => `<a href="/library?q=${encodeURIComponent(x)}" data-nav><span aria-hidden="true">${i}</span>${esc(x)}</a>`).join('')}</div>
         </div>
+        <div class="lb-hero3-m" aria-hidden="true">${window.VCMascot ? VCMascot.svg('point+smile+mag+bob', 170) : ''}<span class="lb-bub">พิมพ์มาได้เลย<br>เดี๋ยวช่วยหาให้!</span></div>
       </section>
       <div class="lb-trust" data-trust>
         <div><b data-n>—</b><span>ฉบับในคลัง</span></div>
@@ -141,7 +149,7 @@
         ${nSaved || nHl || nNote ? `<a class="lb-resume alt" href="/library?saved=1" data-nav>${ic('<path d="M6 3h12v18l-6-4-6 4z"/>')}
           <span><small>บันทึกของฉัน</small><b>${toTh(nSaved)} บันทึก · ${toTh(nHl)} ไฮไลต์ · ${toTh(nNote)} โน้ต</b></span><i>›</i></a>` : ''}
       </div>` : ''}
-      <section class="lb-sec"><h2>กฎหมายที่ใช้บ่อย</h2><div class="lb-cards" data-popular>${'<span class="sk" style="height:108px"></span>'.repeat(4)}</div></section>
+      <section class="lb-sec"><h2>📖 ชั้นหนังสือ: กฎหมายที่ใช้บ่อย</h2><div class="lb-cards lb-shelf" data-popular>${'<span class="sk" style="height:108px"></span>'.repeat(4)}</div></section>
       <section class="lb-sec"><h2>เลือกตามหมวด</h2><div class="lb-topics2" data-topics></div></section>
       <section class="lb-sec"><h2>ประเภทกฎหมาย</h2><div class="lb-quick" data-types></div></section>
       <section class="lb-sec"><h2>เพิ่มเข้าคลังล่าสุด <a class="lb-more" href="/library?browse=1" data-nav>ดูทั้งหมด ›</a></h2><ul class="lb-list" data-latest>${skRows(5)}</ul></section>`;
@@ -161,7 +169,7 @@
       q('[data-n]').textContent = toTh(d.total.laws);
       q('[data-types]').innerHTML = d.docTypes.map(t => `<a class="lb-chip" href="/library?type=${esc(t.key)}" data-nav>${esc(t.label)}<span class="n">${toTh(t.n)}</span></a>`).join('');
       q('[data-topics]').innerHTML = d.topics.length ? d.topics.map(t => `<a class="lb-topic2" href="/library?topic=${esc(t.key)}" data-nav>${ic(TOPIC_IC[t.key] || TOPIC_IC.contract)}<b>${esc(t.label)}</b><span>${toTh(t.n)} ฉบับ</span></a>`).join('') : '<p class="lb-empty">ยังไม่มีหมวดหมู่</p>';
-      q('[data-popular]').innerHTML = d.popular.length ? d.popular.slice(0, 6).map(lawCard).join('') : '<p class="lb-empty">คลังยังว่าง</p>';
+      q('[data-popular]').innerHTML = d.popular.length ? d.popular.slice(0, 8).map(bookCard).join('') : '<p class="lb-empty">คลังยังว่าง</p>';
       q('[data-latest]').innerHTML = d.latest.length ? d.latest.map(lawRow).join('') : '<li class="lb-empty">คลังยังว่าง แอดมินนำเข้าข้อมูลได้ที่หน้า "จัดการข้อมูล"</li>';
     } catch (e) { if (tok === viewToken) $main.querySelector('[data-latest]').innerHTML = `<li>${errBox(e)}</li>`; }
   }
@@ -172,11 +180,24 @@
     for (const w of list) { const re = new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'); if (re.test(h)) { h = h.replace(re, m => `<mark>${m}</mark>`); break; } }
     return h;
   }
+  async function askGuides(tok, q) {
+    const box = $main.querySelector('[data-ask]'); if (!box) return;
+    box.innerHTML = `<section class="lb-ask"><div class="lb-ask-h"><span class="lb-ask-m" aria-hidden="true">${window.VCMascot ? VCMascot.svg('inspect', 56) : '🔎'}</span><div><b>กำลังหาคำตอบให้…</b></div></div><span class="sk" style="height:70px"></span></section>`;
+    let d; try { const r = await fetch('/api/guides/ask?q=' + encodeURIComponent(q), { credentials: 'same-origin' }); d = await r.json(); } catch { box.innerHTML = ''; return; }
+    if (tok !== viewToken) return;
+    if (!d.guides?.length) { box.innerHTML = ''; return; }
+    const short = t => t.replace(/\s*\(.*$/, '').replace(/^พระราชบัญญัติ/, 'พ.ร.บ.').replace(/^พระราชกำหนด/, 'พ.ร.ก.').replace(/^ประมวลกฎหมายแพ่งและพาณิชย์$/, 'ป.พ.พ.').replace(/^ประมวลกฎหมายอาญา$/, 'ป.อ.').replace(/\s*พ\.ศ\..*$/, '');
+    box.innerHTML = `<section class="lb-ask">
+      <div class="lb-ask-h"><span class="lb-ask-m" aria-hidden="true">${window.VCMascot ? VCMascot.svg('happy', 56) : '😊'}</span><div><b>น่าจะเป็นเรื่องนี้</b>${d.terms?.length ? `<small>เข้าใจว่าคุณถามเรื่อง: ${d.terms.slice(0, 4).map(esc).join(' · ')}</small>` : ''}</div></div>
+      <div class="lb-ask-g">${d.guides.slice(0, 4).map((g, i) => `<a class="lb-ask-c${i ? '' : ' top'}" href="/guide/${esc(g.slug)}"><small>${esc(g.categoryIcon || '📘')} คู่มือภาษาง่าย · ${esc(g.category)}</small><b>${esc(g.title)}</b><span>อ่านคู่มือ ›</span></a>`).join('')}</div>
+      ${d.secs?.length ? `<div class="lb-ask-s"><span>⚖️ มาตราที่คู่มือเหล่านี้อ้าง:</span>${d.secs.map(x => `<a href="/library?q=${encodeURIComponent(short(x.law) + ' มาตรา ' + x.sec)}" data-nav>${esc(short(x.law))} ม.${esc(toTh(x.sec))}</a>`).join('')}</div>` : ''}
+      ${d.total > 4 ? `<a class="lb-ask-more" href="/guide?q=${encodeURIComponent(q)}">ดูคู่มือที่เกี่ยวข้องเพิ่มเติม ›</a>` : ''}</section>`;
+  }
   async function viewSearch(tok, q) {
     document.title = q + ' · ค้นหา · คลังกฎหมาย';
     const pq = parseQuery(q);
     $main.innerHTML = `${searchForm(q, false)}
-      <div class="lb-res" data-res><div data-best></div>
+      <div class="lb-res" data-res><div data-best></div><div data-ask></div>
         <section class="lb-sec"><h2>กฎหมายที่ชื่อตรง <small data-c1></small></h2><ul class="lb-list" data-laws>${skRows(3)}</ul></section>
         <section class="lb-sec"><h2 data-h2>มาตราที่เกี่ยวข้อง <small data-c2></small></h2><div class="lb-hits" data-hits>${'<span class="sk" style="height:96px;margin-bottom:10px"></span>'.repeat(3)}</div></section>
       </div>`;
@@ -184,6 +205,7 @@
     const qs = sel => $main.querySelector(sel);
     const lawsP = pq.name ? api('/laws?q=' + encodeURIComponent(pq.name)).catch(e => ({ err: e })) : Promise.resolve({ items: [], total: 0 });
     const hitsP = api('/search?q=' + encodeURIComponent(pq.sec ? 'มาตรา ' + pq.sec : q)).catch(e => ({ err: e }));
+    if (!pq.sec) askGuides(tok, q);
     const [laws, hits] = await Promise.all([lawsP, hitsP]);
     if (tok !== viewToken) return;
     // ตรงที่สุด: ชื่อกฎหมาย + มาตรา → เปิดไปที่มาตรานั้นเลย

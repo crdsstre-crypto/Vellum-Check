@@ -135,11 +135,11 @@ export function readGuide(index, slug) {
 // คำพ้อง: พิมพ์คำไหนในกลุ่มก็เจอเรื่องที่ใช้อีกคำ (เช่น "ไล่ออก" เจอ "เลิกจ้าง")
 const SYN = [
   ['เลิกจ้าง', 'ไล่ออก', 'ให้ออก', 'ปลดออก', 'โดนไล่'], ['ค่าจ้าง', 'เงินเดือน', 'ค่าแรง'], ['เงินประกัน', 'มัดจำ', 'เงินค้ำ'],
-  ['ห้องเช่า', 'หอพัก', 'อพาร์ตเมนต์', 'อพาร์ทเมนท์', 'เช่าห้อง'], ['มิจฉาชีพ', 'แก๊งคอลเซ็นเตอร์', 'คอลเซ็นเตอร์', 'หลอกลวง', 'สแกม', 'scam'],
+  ['ห้องเช่า', 'หอพัก', 'อพาร์ตเมนต์', 'อพาร์ทเมนท์', 'เช่าห้อง', 'เจ้าของหอ', 'ผู้ให้เช่า'], ['มิจฉาชีพ', 'แก๊งคอลเซ็นเตอร์', 'คอลเซ็นเตอร์', 'หลอกลวง', 'สแกม', 'scam'],
   ['ทวงหนี้', 'ตามหนี้', 'ทวงเงิน'], ['ลาคลอด', 'คลอดลูก', 'ตั้งครรภ์', 'ท้อง'], ['บัตรเครดิต', 'บัตรกดเงินสด'], ['คอนโด', 'ห้องชุด', 'อาคารชุด'],
   ['มอเตอร์ไซค์', 'มอไซค์', 'จักรยานยนต์'], ['ค้ำประกัน', 'คนค้ำ', 'ผู้ค้ำ'], ['สามี', 'ผัว'], ['ภรรยา', 'เมีย'], ['แฟน', 'คู่รัก'],
   ['ขายออนไลน์', 'ขายของออนไลน์', 'แม่ค้าออนไลน์', 'ร้านออนไลน์'], ['ประกันสังคม', 'สปส'], ['โอนเงินผิด', 'โอนผิด', 'โอนผิดบัญชี'],
-  ['ล่วงเวลา', 'โอที', 'ot'], ['ลาออก', 'ออกจากงาน', 'ใบลาออก'], ['พินัยกรรม', 'สั่งเสีย'], ['ชำรุด', 'ของเสีย', 'พัง'],
+  ['ล่วงเวลา', 'โอที', 'ot', 'ค่าล่วงเวลา'], ['ลาออก', 'ออกจากงาน', 'ใบลาออก'], ['พินัยกรรม', 'สั่งเสีย'], ['ชำรุด', 'ของเสีย', 'พัง'],
 ];
 const SYN_OF = new Map(); SYN.forEach(g => g.forEach(w => SYN_OF.set(w, g)));
 const alts = t => SYN_OF.get(t) || [t];
@@ -263,7 +263,12 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
     const qs = req.query || {};
     const opt = { q: str(qs.q, 80), cat: str(qs.cat, 80), offset: int(qs.offset, 0, 0, 1e7), limit: int(qs.limit, 24, 1, 60), admin, pub, votesOf: s => votes.get(s), lvOf, lv: ['red', 'yellow', 'green'].includes(qs.lv) ? qs.lv : '' };
     let out = searchGuides(index, opt);
-    if (!out.total && /\s/.test(opt.q.trim())) { out = searchGuides(index, { ...opt, loose: true }); out.loose = true; }   // หลายคำแล้วไม่เจอ → เอาเรื่องที่ตรงบางคำ
+    if (!out.total && /\s/.test(opt.q.trim())) { out = searchGuides(index, { ...opt, loose: true }); out.loose = true; }
+    if (!out.total && opt.q.trim().length >= 4 && !opt.cat) {   // พิมพ์เป็นประโยคติดกัน → ใช้การจับคำแบบถามด้วยภาษาคน
+      const { scored } = rankAsk(opt.q, admin);
+      if (scored.length) { const items = scored.slice(opt.offset, opt.offset + opt.limit).map(([, x]) => x.card);
+        out = { cats: [{ name: 'ที่ตรงกับปัญหาของคุณ', icon: '🔎', note: 'เรียงจากเรื่องที่น่าจะตรงที่สุด', count: items.length, offset: opt.offset, items }], total: items.length, all: out.all, loose: true }; }
+    }   // หลายคำแล้วไม่เจอ → เอาเรื่องที่ตรงบางคำ
     if (admin) {   // แอดมิน: จำนวนที่เปิดให้คนทั่วไปอ่านแล้ว (รวม/รายหมวด)
       const byCat = {}; let n = 0;
       for (const x of index.list) if (visible(x.card)) { n++; byCat[x.card.category] = (byCat[x.card.category] || 0) + 1; }
@@ -271,6 +276,50 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
       out.audit = audit.summary ? { at: audit.at, levels: audit.summary.levels } : null;
     }
     sendJson(req, res, { ...out, isAdmin: admin });
+  });
+
+  // ถามด้วยภาษาคน: "นายจ้างไม่จ่ายโอที" → ตัดคำไทย + คำพ้อง → คู่มือที่ตรงที่สุด + มาตราที่คู่มือเหล่านั้นอ้างบ่อย
+  const SEG = (() => { try { return new Intl.Segmenter('th', { granularity: 'word' }); } catch { return null; } })();
+  const STOP = new Set(['ไม่', 'ทำ', 'ไง', 'ดี', 'ได้', 'ไหม', 'มั้ย', 'จะ', 'ยังไง', 'อย่างไร', 'คือ', 'มี', 'ให้', 'ของ', 'ที่', 'เรา', 'ผม', 'ฉัน', 'หนู', 'เขา', 'แล้ว', 'ก็', 'กับ', 'และ', 'หรือ', 'แต่', 'เป็น', 'อยู่', 'ไป', 'มา', 'ว่า', 'โดน', 'ถูก', 'ช่วย', 'หน่อย', 'ครับ', 'ค่ะ', 'คะ', 'นะ', 'บ้าง', 'อะไร', 'ทำไม', 'เมื่อไร', 'เท่าไร', 'กี่', 'ต้อง', 'ควร', 'อยาก', 'เลย', 'ยัง', 'จริง', 'คน', 'เรื่อง', 'กรณี']);
+  const askTerms = q => {
+    const raw = plain(q).replace(/[?？!.,"'“”()]/g, ' ');
+    const groups = [], seen = new Set();
+    const add = (g, w) => { const k = g.join('|'); if (!seen.has(k)) { seen.add(k); groups.push({ alts: g, w }); } };
+    for (const g of SYN) if (g.some(w => raw.includes(w))) add(g, 3);   // วลีที่รู้จัก (กันตัดคำผิด เช่น โอที)
+    const words = SEG ? [...SEG.segment(raw)].filter(x => x.isWordLike).map(x => x.segment.trim()) : raw.split(/\s+/);
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i]; if (!w || STOP.has(w)) continue;
+      if (w.length >= 2 && !SYN.some(g => g.some(x => x.includes(w)) && groups.some(G => G.alts === g))) add(alts(w), w.length >= 4 ? 2 : 1);
+      const pair = w + (words[i + 1] || ''); if (words[i + 1] && pair.length >= 4 && !STOP.has(words[i + 1])) add([pair], 2.5);
+    }
+    return groups.slice(0, 12);
+  };
+  const rankAsk = (q, admin) => {
+    const groups = askTerms(q);
+    const scored = [];
+    for (const x of index.list) {
+      if (!admin && !visible(x.card)) continue;
+      let sc = 0, strong = 0;
+      const tt = plain(x.card.title + ' ' + (x.card.cardText || ''));
+      for (const G of groups) if (G.alts.some(a => x.find.includes(a))) { sc += G.w * (G.alts.some(a => tt.includes(a)) ? 2.2 : 1); if (G.w >= 2) strong++; }
+      sc *= 1 + 0.25 * strong;
+      if (sc && strong) scored.push([sc, x]);
+    }
+    scored.sort((a, b) => b[0] - a[0] || a[1].order - b[1].order);
+    return { groups, scored };
+  };
+  app.get('/api/guides/ask', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const admin = await viewerIsAdmin(req);
+    const q = str((req.query || {}).q, 120); if (!q) return sendJson(req, res, { guides: [], secs: [], terms: [] });
+    const { groups, scored } = rankAsk(q, admin);
+    const top = scored.slice(0, 15);
+    const secs = new Map();
+    // มาตราที่คู่มือชุดบนอ้าง (ถ่วงตามคะแนนคู่มือ)
+    const topSet = new Map(top.map(([sc, x]) => [x.card.slug, sc]));
+    for (const [k, arr] of index.cites) for (const [slug] of arr) if (topSet.has(slug)) { const v = secs.get(k) || { n: 0, g: new Set() }; if (!v.g.has(slug)) { v.g.add(slug); v.n += topSet.get(slug); } secs.set(k, v); }
+    const secOut = [...secs].sort((a, b) => b[1].n - a[1].n).slice(0, 6).map(([k, v]) => { const [law, sec] = k.split('|'); return { law, sec, guides: v.g.size }; });
+    sendJson(req, res, { terms: (() => { const syn = groups.filter(g => g.w === 3).map(g => g.alts[0]); const w = groups.filter(g => g.w === 2 && g.alts[0].length >= 4 && !syn.some(x => x.includes(g.alts[0]) || g.alts[0].includes(x))).map(g => g.alts[0]); return [...new Set([...syn, ...w])].slice(0, 5); })(), total: Math.min(scored.length, 60), guides: top.slice(0, 6).map(([, x]) => x.card), secs: secOut });
   });
 
   // คลังกฎหมาย ↔ คู่มือ: กฎหมายฉบับนี้/มาตรานี้ มีคู่มือภาษาง่ายเรื่องไหนอธิบาย

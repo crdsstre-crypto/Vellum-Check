@@ -537,3 +537,44 @@ mark.hl { cursor: pointer; padding: 1px 0; border-radius: 0; }
 .lb-subnav a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 9px; border-radius: 999px; }
 .lb-subnav a[aria-current="page"] { background: #fff; color: #14202E; box-shadow: none; font-weight: 700; }
 .lb-nv-i { font-size: 15px; line-height: 1; }
+
+/* ===== v8 · หน้าแรกคลังกฎหมายแบบของเราเอง + ค้นด้วยภาษาคน ===== */
+.lb-hero3 { position: relative; overflow: hidden; display: flex; align-items: center; gap: 24px; padding: 40px clamp(20px, 5vw, 56px); border-radius: 28px; margin: 8px 0 18px;
+  background: radial-gradient(circle at 8% 0%, rgba(255, 214, 102, .55), transparent 40%), radial-gradient(circle at 100% 100%, rgba(240, 138, 36, .28), transparent 45%), linear-gradient(135deg, #FFF8EC, #FFE9CF);
+  border: 1.5px solid #F3D3A8; box-shadow: 0 18px 40px rgba(180, 90, 12, .12); }
+.lb-hero3::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 30px, rgba(160, 120, 60, .07) 30px 31px); }
+.lb-hero3 > * { position: relative; }
+.lb-hero3-t { flex: 1; min-width: 0; }
+.lb-eyebrow3 { display: inline-block; margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #9A4A06; background: rgba(255, 255, 255, .75); border: 1px solid #F3C79A; border-radius: 999px; padding: 3px 12px; }
+.lb-hero3 h1 { margin: 0; font-size: clamp(28px, 4.4vw, 46px); line-height: 1.2; color: #14202E; }
+.lb-hero3 h1 span { display: block; color: #D9731A; }
+.lb-hero3-s { margin: 10px 0 18px; color: #5a4a30; font-size: 15.5px; } .lb-hero3-s b { color: #14202E; }
+.lb-hero3 .lb-search { background: #fff; border: 2px solid #F0B276; border-radius: 18px; box-shadow: 0 8px 22px rgba(180, 90, 12, .14); padding: 6px; }
+.lb-hero3 .lb-search input { color: #14202E; font-size: 17px; background: transparent; }
+.lb-hero3 .lb-search input::placeholder { color: #9a8a6c; }
+.lb-hero3 .lb-search button { border-radius: 13px; background: #F08A24; color: #1b1006; font-weight: 800; }
+.lb-try3 { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; line-height: 1.6; }
+.lb-try3 a { display: inline-flex; gap: 6px; align-items: center; font-size: 13.5px; text-decoration: none; color: #5a3a10; background: rgba(255, 255, 255, .8); border: 1px solid #F1D2A8; border-radius: 999px; padding: 4px 12px; transition: transform .12s, border-color .12s; }
+.lb-try3 a:hover { transform: translateY(-2px); border-color: #E8791A; }
+.lb-hero3-m { flex: none; position: relative; width: 210px; display: grid; place-items: center; filter: drop-shadow(0 12px 14px rgba(120, 60, 0, .18)); }
+.lb-bub { position: absolute; top: -6px; right: -6px; background: #14202E; color: #fff; font-size: 13px; font-weight: 700; line-height: 1.4; padding: 8px 12px; border-radius: 14px 14px 14px 4px; box-shadow: 0 6px 14px rgba(0, 0, 0, .18); }
+@media (max-width: 760px) { .lb-hero3 { flex-direction: column-reverse; align-items: stretch; padding: 22px 18px; gap: 4px; } .lb-hero3-m { width: auto; height: 120px; justify-content: start; grid-template-columns: auto auto; gap: 8px; align-items: center; } .lb-hero3-m svg { width: 100px; height: auto; } .lb-bub { position: static; } }
+.lb-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.lb-book { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 150px; padding: 16px 14px 14px 26px; border-radius: 6px 16px 16px 6px; text-decoration: none; color: var(--ink);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bk) 14%, #fff), #fff 70%); border: 1px solid color-mix(in srgb, var(--bk) 25%, #E6EAF0); box-shadow: 0 6px 16px rgba(14, 26, 43, .07); transition: transform .18s, box-shadow .18s; }
+.lb-book:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 14px 28px rgba(14, 26, 43, .14); }
+.lb-book-sp { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; border-radius: 6px 0 0 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--bk) 80%, #000), var(--bk)); }
+.lb-book-sp::after { content: ""; position: absolute; left: 3px; right: 3px; top: 14px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .55); box-shadow: 0 6px 0 rgba(255, 255, 255, .35); }
+.lb-book-i { font-size: 22px; }
+.lb-book-t { font-weight: 700; font-size: 15px; line-height: 1.4; } .lb-book-m { font-size: 12.5px; color: var(--ink-3); margin-top: auto; }
+.lb-ask { margin: 6px 0 22px; padding: 16px; border-radius: 22px; background: linear-gradient(135deg, #FFF8EC, #FFEEDA); border: 1.5px solid #F3C79A; box-shadow: 0 10px 26px rgba(180, 90, 12, .1); }
+.lb-ask-h { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; } .lb-ask-h b { display: block; font-size: 18px; color: #14202E; } .lb-ask-h small { color: #8a5a1e; font-size: 13px; }
+.lb-ask-m { flex: none; line-height: 0; }
+.lb-ask-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.lb-ask-c { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 16px; background: #fff; border: 1px solid #F1D9B8; text-decoration: none; color: var(--ink); transition: transform .15s, border-color .15s; }
+.lb-ask-c:hover { transform: translateY(-2px); border-color: #E8791A; }
+.lb-ask-c.top { border: 2px solid #F08A24; box-shadow: 0 6px 16px rgba(240, 138, 36, .2); }
+.lb-ask-c small { font-size: 12px; color: #9A4A06; } .lb-ask-c b { font-size: 14.5px; line-height: 1.45; } .lb-ask-c span { margin-top: auto; font-size: 13px; font-weight: 700; color: #E8791A; }
+.lb-ask-s { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; color: #5a4a30; }
+.lb-ask-s a { text-decoration: none; font-weight: 700; font-size: 12.5px; color: #1d4f91; background: #EEF5FF; border: 1px solid #BFD3F2; border-radius: 999px; padding: 2px 10px; }
+.lb-ask-more { display: block; margin-top: 12px; text-align: center; font-size: 13.5px; font-weight: 700; color: #E8791A; text-decoration: none; padding: 8px; border-radius: 12px; border: 1px dashed #F3C79A; background: rgba(255, 255, 255, .6); }
