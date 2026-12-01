@@ -934,3 +934,16 @@ html.lb-bg-dark.lb-focus .lb-acts { background: #141B26; border-color: #263244; 
 .lb-brow .m-sec::before { content: "§"; font-weight: 800; }
 .lb-brow .lb-brow-g { color: #8A5A2B !important; background: #FBF3EA !important; border-color: #F1E1CC !important; }
 .lb-cover .lb-law-meta > * { font-weight: 600; }
+
+/* ===== v26 · ชิปพาสเทลบนชั้นหนังสือและหมวด ===== */
+.lb-book-m { display: flex; flex-wrap: wrap; gap: 5px; }
+.lb-book-m > span, .lb-brow .lb-row-m > span { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; line-height: 1; padding: 4px 8px; border-radius: 999px; border: 1px solid transparent; }
+.lb-book-m .m-type, .lb-brow .m-type { color: #4B5A78; background: #EEF1F7; border-color: #E0E5EF; }
+.lb-book-m .m-type::before { content: "📜"; font-size: 10.5px; }
+.lb-book-m .m-sec { color: #6A5A85; background: #F3F0F8; border-color: #E6E0F0; }
+.lb-book-m .m-sec::before { content: "§"; font-weight: 800; }
+.lb-book .lb-st { font-size: 11.5px; color: #4E6B57; background: #EEF5F0; border: 1px solid #DDEBE1; border-radius: 999px; padding: 3px 9px 3px 7px; align-self: flex-start; }
+.lb-topic3-n { color: #6A5A85 !important; background: #F3F0F8 !important; border-color: #E6E0F0 !important; font-weight: 600 !important; padding: 3px 9px !important; }
+.lb-topic3-n::before { content: "📚 "; font-size: 10.5px; }
+.lb-topic3-b small { color: #7C8597; }
+.lb-topic3-b b { color: color-mix(in srgb, var(--tc) 55%, #2b2f3a) !important; }

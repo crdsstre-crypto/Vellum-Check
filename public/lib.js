@@ -132,10 +132,10 @@
       ${status(l.status, l.statusLabel)}</a>`;
   // การ์ดกฎหมายแบบ "หนังสือบนชั้น" สีตามเนื้อหา
   const BOOK = [[/ไซเบอร์|คอมพิวเตอร์|อิเล็กทรอนิกส์|ข้อมูลส่วนบุคคล|เทคโนโลยี|ดิจิทัล/, '#3567C9', '💻'], [/สถานพยาบาล|การแพทย์|ยา |สาธารณสุข|โรคติดต่อ/, '#0F8B8D', '🏥'], [/รถยนต์|จราจร|ขนส่ง|ผู้ประสบภัยจากรถ/, '#C2571A', '🚗'], [/ครอบครัว|ทะเบียนราษฎร|มรดก|ผู้สูงอายุ|เด็ก/, '#C2477A', '👪'], [/ฟอกเงิน|ยาเสพติด|อาวุธ/, '#8B2E3C', '🚔'], [/นำเที่ยว|ท่องเที่ยว|โรงแรม/, '#1F8A6E', '✈️'], [/รัฐธรรมนูญ|เลือกตั้ง|ข้าราชการ|เจ้าหน้าที่|ปกครอง/, '#4A4E8C', '🏛️'],[/แรงงาน|ประกันสังคม|เงินทดแทน|กองทุนสำรอง/, '#2F6FB5', '💼'], [/ที่ดิน|อาคาร|หอพัก|เช่า|จัดสรร/, '#2E8B57', '🏠'], [/อาญา|อาชญากรรม/, '#B23A48', '⚖️'], [/แพ่งและพาณิชย์/, '#8A5A1E', '📜'],
-    [/วิธีพิจารณา|ศาล|ไกล่เกลี่ย|อนุญาโต/, '#5B4BA8', '🏛️'], [/ล้มละลาย|สถาบันการเงิน|ดอกเบี้ย|ทวงถาม|หลักประกัน/, '#7A3E9D', '💳'], [/ผู้บริโภค|อาหาร|เครื่องสำอาง|ขายตรง/, '#D9731A', '🛒'], [/ลิขสิทธิ์|เครื่องหมายการค้า|สิทธิบัตร/, '#1F8A8A', '©️'], [/รัษฎากร|ภาษี|บัญชี/, '#3C6E47', '🧾']];
+    [/วิธีพิจารณา|ศาล|ไกล่เกลี่ย|อนุญาโต/, '#5B4BA8', '🏛️'], [/ล้มละลาย|สถาบันการเงิน|ดอกเบี้ย|ทวงถาม|หลักประกัน|ประกันวินาศภัย|ประกันชีวิต/, '#7A3E9D', '💳'], [/ผู้บริโภค|อาหาร|เครื่องสำอาง|ขายตรง/, '#D9731A', '🛒'], [/ลิขสิทธิ์|เครื่องหมายการค้า|สิทธิบัตร/, '#1F8A8A', '©️'], [/รัษฎากร|ภาษี|บัญชี/, '#3C6E47', '🧾']];
   const bookOf = t => BOOK.find(b => b[0].test(t)) || [null, '#4A5A73', '📘'];
   const bookCard = l => { const [, c, i] = bookOf(l.title); return `<a class="lb-book" href="/library/${esc(l.slug)}" data-nav style="--bk:${c}"><span class="lb-book-sp" aria-hidden="true"></span><span class="lb-book-i" aria-hidden="true">${i}</span>
-      <span class="lb-book-t">${esc(l.title.replace(/\s*\(.*$/, ''))}</span><span class="lb-book-m">${esc(l.docTypeLabel)}${l.sections != null ? ` · ${toTh(l.sections)} มาตรา` : ''}</span>${status(l.status, l.statusLabel)}</a>`; };
+      <span class="lb-book-t">${esc(l.title.replace(/\s*\(.*$/, ''))}</span><span class="lb-book-m"><span class="m-type">${esc(l.docTypeLabel)}</span>${l.sections != null ? `<span class="m-sec">${toTh(l.sections)} มาตรา</span>` : ''}</span>${status(l.status, l.statusLabel)}</a>`; };
   async function viewHome(tok) {
     document.title = 'คลังกฎหมาย · Vellum Legal Library';
     const last = store.d.last, nSaved = Object.keys(store.d.laws).length + Object.values(store.d.secs).filter(x => x.saved).length,
