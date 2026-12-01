@@ -591,23 +591,27 @@
       let pn = acts.querySelector('.lb-aa'); if (pn) { pn.remove(); aa.setAttribute('aria-expanded', 'false'); return; }
       pn = document.createElement('div'); pn.className = 'lb-aa'; pn.setAttribute('role', 'dialog');
       const paint = () => { const r = RS.get();
-        pn.innerHTML = `<div class="lb-aa-sz"><div class="lb-aa-r"><span>ขนาดตัวอักษร</span><b>${rsz(r) + 1}/${SIZES.length}</b></div>
-            <div class="lb-aa-sl"><span style="font-size:13px">ก</span><input type="range" min="0" max="${SIZES.length - 1}" step="1" value="${rsz(r)}" aria-label="ขนาดตัวอักษร"><span style="font-size:22px">ก</span></div>
-            <p class="lb-aa-pv">ตัวอย่าง: ลูกจ้างมีสิทธิลาป่วยได้เท่าที่ป่วยจริง</p></div>
-          <div class="lb-aa-r"><span>ระยะบรรทัด</span><div class="lb-seg"><button type="button" data-l="0" aria-pressed="${(r.l ?? 1) === 0}">กระชับ</button><button type="button" data-l="1" aria-pressed="${(r.l ?? 1) === 1}">โปร่ง</button></div></div>
-          <div class="lb-aa-r"><span>ตัวอักษร</span><div class="lb-seg"><button type="button" data-f="serif" aria-pressed="${r.f !== 'sans'}" class="ff-serif">แบบหนังสือ</button><button type="button" data-f="sans" aria-pressed="${r.f === 'sans'}" class="ff-sans">แบบเว็บ</button></div></div>
-          <div class="lb-aa-r lb-aa-bgr"><span>พื้นหลัง</span><div class="lb-bgs">${[['', 'ขาว', '#fff'], ['warm', 'กระดาษ', '#FBF4E4'], ['green', 'เขียวอ่อน', '#E9F3E4'], ['dark', 'มืด', '#141B26']].map(([k, t, c]) => `<button type="button" data-w="${k}" aria-pressed="${rbg(r) === k}" style="--sw:${c}"><i></i>${t}</button>`).join('')}</div></div>
-          <div class="lb-aa-r"><span>ตัวเลข</span><div class="lb-seg"><button type="button" data-d="th" aria-pressed="${r.d !== 'ar'}">เลขไทย ๑๒๓</button><button type="button" data-d="ar" aria-pressed="${r.d === 'ar'}">อารบิก 123</button></div></div>
-          <div class="lb-aa-r"><span>โหมดโฟกัส<small>ซ่อนสารบัญและแถบข้าง</small></span><button type="button" class="lb-sw" data-fo aria-pressed="${!!r.fo}"><i></i></button></div>
-          <button type="button" class="lb-aa-reset">คืนค่าเริ่มต้น</button>`; };
+        const BGC = { '': ['#FFFFFF', '#14202E'], warm: ['#FBF4E4', '#3A2F22'], green: ['#EEF5E9', '#23301F'], dark: ['#141B26', '#D8DEE7'] }[rbg(r)];
+        pn.innerHTML = `<div class="lb-aa-h"><b>Aa ปรับการอ่าน</b><button type="button" class="lb-aa-x" data-close aria-label="ปิด">✕</button></div>
+          <div class="lb-aa-pv2 ${r.f === 'sans' ? 'sans' : ''}" style="background:${BGC[0]};color:${BGC[1]};line-height:${LHS[r.l ?? 1]}"><small style="color:${rbg(r) === 'dark' ? '#F2A65A' : '#D9731A'}">มาตรา ${r.d === 'ar' ? '118' : '๑๑๘'}</small><span style="font-size:${SIZES[rsz(r)]}px">นายจ้างต้องจ่ายค่าชดเชยให้แก่ลูกจ้างซึ่งเลิกจ้าง</span></div>
+          <section class="lb-aa-g"><div class="lb-aa-gh"><span>🔠</span>ขนาดตัวอักษร<b>${rsz(r) + 1}/${SIZES.length}</b></div>
+            <div class="lb-aa-sl"><button type="button" class="lb-aa-st" data-step="-1" aria-label="เล็กลง">ก−</button><input type="range" min="0" max="${SIZES.length - 1}" step="1" value="${rsz(r)}" aria-label="ขนาดตัวอักษร" style="--p:${rsz(r) / (SIZES.length - 1) * 100}%"><button type="button" class="lb-aa-st big" data-step="1" aria-label="ใหญ่ขึ้น">ก+</button></div></section>
+          <section class="lb-aa-g two"><div><div class="lb-aa-gh"><span>↕️</span>ระยะบรรทัด</div><div class="lb-seg"><button type="button" data-l="0" aria-pressed="${(r.l ?? 1) === 0}">กระชับ</button><button type="button" data-l="1" aria-pressed="${(r.l ?? 1) === 1}">โปร่ง</button></div></div>
+            <div><div class="lb-aa-gh"><span>✒️</span>ตัวอักษร</div><div class="lb-seg"><button type="button" data-f="serif" aria-pressed="${r.f !== 'sans'}" class="ff-serif">หนังสือ</button><button type="button" data-f="sans" aria-pressed="${r.f === 'sans'}" class="ff-sans">เว็บ</button></div></div></section>
+          <section class="lb-aa-g"><div class="lb-aa-gh"><span>🎨</span>พื้นหลัง</div><div class="lb-bgs2">${[['', 'ขาว', '#fff', '#14202E'], ['warm', 'กระดาษ', '#FBF4E4', '#3A2F22'], ['green', 'เขียวอ่อน', '#EEF5E9', '#23301F'], ['dark', 'มืด', '#141B26', '#D8DEE7']].map(([k, t, c, f]) => `<button type="button" data-w="${k}" aria-pressed="${rbg(r) === k}"><i style="background:${c};color:${f}">กข</i>${t}</button>`).join('')}</div></section>
+          <section class="lb-aa-g two"><div><div class="lb-aa-gh"><span>🔢</span>ตัวเลข</div><div class="lb-seg"><button type="button" data-d="th" aria-pressed="${r.d !== 'ar'}">๑๒๓</button><button type="button" data-d="ar" aria-pressed="${r.d === 'ar'}">123</button></div></div>
+            <div><div class="lb-aa-gh"><span>🎯</span>โหมดโฟกัส</div><button type="button" class="lb-sw" data-fo aria-pressed="${!!r.fo}" aria-label="โหมดโฟกัส"><i></i></button></div></section>
+          <button type="button" class="lb-aa-reset">↺ คืนค่าเริ่มต้น</button>`; };
       paint();
       pn.addEventListener('click', e2 => { e2.stopPropagation(); const b = e2.target.closest('button'); if (!b) return; const r = RS.get();
+        if (b.hasAttribute('data-close')) { pn.remove(); aa.setAttribute('aria-expanded', 'false'); return; }
+        if (b.dataset.step) { r.s = Math.max(0, Math.min(SIZES.length - 1, rsz(r) + +b.dataset.step)); r.v = 2; RS.set(r); applyRead(); paint(); return; }
         const prevD = r.d;
         if (b.dataset.l) r.l = +b.dataset.l; if (b.dataset.f) r.f = b.dataset.f; if (b.dataset.w != null) r.w = b.dataset.w; if (b.dataset.d) r.d = b.dataset.d; if (b.hasAttribute('data-fo')) r.fo = !r.fo;
         if (b.classList.contains('lb-aa-reset')) { RS.set({}); if (prevD === 'ar') return location.reload(); } else RS.set(r);
         applyRead(); paint();
         if (b.dataset.d && b.dataset.d !== (prevD || 'th')) { if (r.d === 'ar') { arabize($main.querySelector('[data-text]')); arabize($main.querySelector('.lb-toc')); } else location.reload(); } });
-      pn.addEventListener('input', e2 => { if (e2.target.type !== 'range') return; const r = RS.get(); r.s = +e2.target.value; r.v = 2; RS.set(r); applyRead(); pn.querySelector('.lb-aa-sz b').textContent = `${r.s + 1}/${SIZES.length}`; });
+      pn.addEventListener('input', e2 => { if (e2.target.type !== 'range') return; const r = RS.get(); r.s = +e2.target.value; r.v = 2; RS.set(r); applyRead(); pn.querySelector('.lb-aa-gh b').textContent = `${r.s + 1}/${SIZES.length}`; e2.target.style.setProperty('--p', r.s / (SIZES.length - 1) * 100 + '%'); pn.querySelector('.lb-aa-pv2 span').style.fontSize = SIZES[r.s] + 'px'; });
       acts.appendChild(pn); aa.setAttribute('aria-expanded', 'true');
       const off = ev => { if (!pn.contains(ev.target) && ev.target !== aa) { pn.remove(); aa.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', off); } };
       setTimeout(() => document.addEventListener('click', off));
