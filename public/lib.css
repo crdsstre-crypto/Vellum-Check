@@ -764,3 +764,23 @@ mark.hl { cursor: pointer; padding: 1px 0; border-radius: 0; }
   .lb-cover .lb-band { padding: 8px 12px; font-size: 13px; }
   .lb-sum30 { padding: 10px 14px; }
 }
+
+/* ===== v18 · สารบัญ: ลำดับชั้นชัด ตัวเลขอารบิก ===== */
+.lb-toc a { padding: 6px 8px !important; }
+.lb-toc li.tg { margin: 14px 0 4px; } .lb-toc li.tg:first-child { margin-top: 2px; }
+.lb-toc li.tg a { display: block !important; padding: 8px 10px !important; border-radius: 12px; background: color-mix(in srgb, var(--bk) 8%, #fff); border: 1px solid color-mix(in srgb, var(--bk) 18%, #ECE6DA); }
+.lb-toc li.tg a small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .04em; color: color-mix(in srgb, var(--bk) 80%, #000); }
+.lb-toc li.tg a span { display: block; font-weight: 700; color: #14202E; line-height: 1.4; }
+.lb-toc li.tg a.on { background: var(--bk) !important; } .lb-toc li.tg a.on small, .lb-toc li.tg a.on span { color: #fff; }
+.lb-toc a .tn { min-width: 26px !important; width: 26px; height: 26px !important; border-radius: 50% !important; padding: 0 !important; font-size: 12px !important; font-variant-numeric: tabular-nums; font-family: var(--ui); }
+.lb-toc a .tn small { display: none !important; }
+.lb-toc a .tn.ti { font-size: 13px !important; background: #F6F2EA !important; border-color: #ECE6DA !important; }
+.lb-toc a .tt { padding-top: 3px !important; font-size: 13.5px; }
+.lb-toc a .tt small { display: block; font-size: 10.5px; font-weight: 700; color: #9a8a6c; letter-spacing: .02em; line-height: 1.3; }
+.lb-toc li.td0 > a .tt { font-weight: 600; color: #2b2f3a; }
+.lb-toc li.td1 { position: relative; } .lb-toc li.td1 > a { padding-left: 26px !important; } .lb-toc li.td1 > a .tn { width: 22px; min-width: 22px !important; height: 22px !important; font-size: 11px !important; }
+.lb-toc li.td1 > a .tt small { display: none; }
+.lb-toc li.td2 > a { padding-left: 44px !important; } .lb-toc li.td2 > a .tn { width: 18px; min-width: 18px !important; height: 18px !important; font-size: 10px !important; background: transparent !important; } .lb-toc li.td2 > a .tt { font-size: 12.5px; } .lb-toc li.td2 > a .tt small { display: none; }
+.lb-toc li.td1::before, .lb-toc li.td2::before { content: ""; position: absolute; left: 20px; top: -2px; bottom: -2px; width: 2px; background: color-mix(in srgb, var(--bk) 15%, #EEE8DC); }
+.lb-toc li.td2 { position: relative; } .lb-toc li.td2::before { left: 38px; }
+.lb-toc a.on .tt small { color: color-mix(in srgb, var(--bk) 80%, #000); }

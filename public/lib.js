@@ -497,26 +497,41 @@
   // สารบัญสวย: แยก "หมวด ๕" เป็นป้ายเลข + ชื่อ, รวมหัวที่ถูกตัดเป็น 2 บรรทัด (หมวด ๑ / บททั่วไป), ไอคอนบทพิเศษ
   function prettyToc(tocEl, title) {
     const [, bc] = bookOf(title); tocEl.closest('.lb-toc')?.style.setProperty('--bk', bc);
+    const AR = t => String(t).replace(/[๐-๙]/g, d => TH.indexOf(d)).replace(/\s+/g, '');
     const RE = /^(ภาค|บรรพ|ลักษณะ|หมวด|ส่วนที่|ส่วน)\s*([๐-๙0-9]+(?:\s*\/\s*[๐-๙0-9]+)?)\s*(.*)$/;
-    const SPECIAL = [[/กำหนดโทษ/, '⚖️'], [/เฉพาะกาล/, '⏳'], [/ทั่วไป/, '📖'], [/นิยาม|บทวิเคราะห์ศัพท์/, '🔤']];
+    const ORDER = ['ภาค', 'บรรพ', 'ลักษณะ', 'หมวด', 'ส่วน'];
+    const SPECIAL = [[/กำหนดโทษ/, '⚖️'], [/เฉพาะกาล/, '⏳'], [/นิยาม|บทวิเคราะห์ศัพท์/, '🔤'], [/ท้าย|บัญชี|อัตรา/, '📎']];
     const as = [...tocEl.querySelectorAll('a')];
+    const rows = [];
     as.forEach((a, i) => {
       if (a.dataset.merged) return;
       const t = a.textContent.trim(), m = RE.exec(t);
+      // หัวปลอมจากคำปรารภ เช่น "บรรพ ๑ และ ๒ ที่ได้ตรวจชำระใหม่" → ซ่อน
+      if (m && /^(และ|ถึง|,|ที่ได้)/.test(m[3].trim())) { a.closest('li').hidden = true; return; }
       if (m) {
-        let name = m[3].trim();
-        const nx = as[i + 1];
+        let name = m[3].trim(); const nx = as[i + 1];
         if (!name && nx && !RE.test(nx.textContent.trim())) { name = nx.textContent.trim(); nx.dataset.merged = '1'; nx.closest('li').hidden = true; }
-        a.innerHTML = `<span class="tn"><small>${esc(m[1])}</small>${esc(m[2].replace(/\s+/g, ''))}</span><span class="tt">${esc(name || m[1] + ' ' + m[2])}</span>`;
-        a.classList.add('tk-' + (m[1] === 'ส่วนที่' || m[1] === 'ส่วน' ? 'sub' : 'main'));
-      } else {
-        const sp = SPECIAL.find(x => x[0].test(t));
-        a.innerHTML = `<span class="tn ti">${sp ? sp[1] : '•'}</span><span class="tt">${esc(t)}</span>`; a.classList.add('tk-main');
-      }
+        rows.push({ a, type: m[1] === 'ส่วนที่' ? 'ส่วน' : m[1], no: AR(m[2]), name: name || `${m[1]} ${AR(m[2])}` });
+      } else rows.push({ a, type: '', no: '', name: t, icon: (SPECIAL.find(x => x[0].test(t)) || [, ''])[1] });
     });
-    const n = as.filter(a => !a.dataset.merged).length;
-    const h = tocEl.closest('.lb-toc')?.querySelector('.lb-toc-h h2'); if (h) h.innerHTML = `สารบัญ <small>${toTh(n)} หัวข้อ</small>`;
+    const present = ORDER.filter(o => rows.some(r => r.type === o));
+    const top = present.length > 2 ? present[0] : null;   // ระดับบนสุดใช้เป็นหัวกลุ่ม เมื่อกฎหมายมีหลายชั้น
+    rows.forEach(r => {
+      const li = r.a.closest('li'); li.className = '';
+      if (r.type && r.type === top) {
+        li.className = 'tg';
+        r.a.innerHTML = `<small>${esc(r.type)} ${esc(r.no)}</small><span>${esc(r.name)}</span>`;
+        return;
+      }
+      const depth = r.type ? present.filter(o => o !== top).indexOf(r.type) : 0;
+      li.className = 'td' + Math.max(0, depth);
+      r.a.innerHTML = r.type
+        ? `<span class="tn" title="${esc(r.type)} ${esc(r.no)}">${esc(r.no)}</span><span class="tt"><small>${esc(r.type)} ${esc(r.no)}</small>${esc(r.name)}</span>`
+        : `<span class="tn ti">${r.icon || '•'}</span><span class="tt">${esc(r.name)}</span>`;
+    });
+    const h = tocEl.closest('.lb-toc')?.querySelector('.lb-toc-h h2'); if (h) h.innerHTML = `สารบัญ <small>${rows.length} หัวข้อ</small>`;
   }
+
 
   // หน้าอ่านกฎหมาย: แถบความคืบหน้าบนจอ + ไฮไลต์หัวข้อในสารบัญตามที่อ่าน
   function lawSpy(tok) {
