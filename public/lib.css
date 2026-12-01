@@ -922,3 +922,15 @@ html.lb-bg-dark.lb-focus .lb-acts { background: #141B26; border-color: #263244; 
 .lb-aa .lb-sw { margin-top: 2px; }
 .lb-aa-reset { display: block; width: calc(100% - 32px); margin: 4px 16px 14px; border-radius: 12px; padding: 8px; }
 .lb-aa-reset:hover { border-color: #F08A24; color: #D9731A; }
+
+/* ===== v25 · ชิปข้อมูลกฎหมาย สีพาสเทลนุ่ม ไม่แสบตา ===== */
+.lb-brow .lb-row-m { gap: 6px !important; margin-top: 2px; }
+.lb-brow .lb-row-m > span { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; line-height: 1; padding: 4px 9px; border-radius: 999px; border: 1px solid transparent; }
+.lb-brow .m-type { color: #4B5A78; background: #EEF1F7; border-color: #E0E5EF; }
+.lb-brow .m-type::before { content: "📜"; font-size: 11px; }
+.lb-brow .m-year { color: #4E6B57; background: #EEF5F0; border-color: #DDEBE1; }
+.lb-brow .m-year::before { content: "🗓"; font-size: 11px; }
+.lb-brow .m-sec { color: #6A5A85; background: #F3F0F8; border-color: #E6E0F0; }
+.lb-brow .m-sec::before { content: "§"; font-weight: 800; }
+.lb-brow .lb-brow-g { color: #8A5A2B !important; background: #FBF3EA !important; border-color: #F1E1CC !important; }
+.lb-cover .lb-law-meta > * { font-weight: 600; }

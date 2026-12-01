@@ -22,7 +22,7 @@
   const lawRow = l => { const [, c, i] = bookOf(l.title); return `<li class="lb-row lb-brow" style="--bk:${c}"><a href="/library/${esc(l.slug)}" data-nav data-lt="${esc(l.title)}">
       <span class="lb-brow-sp" aria-hidden="true"></span><span class="lb-brow-i" aria-hidden="true">${i}</span>
       <span class="lb-brow-b"><span class="lb-row-t">${esc(l.title.replace(/\s*\(ฉบับ.*$/, ''))}</span>
-      <span class="lb-row-m"><span>${esc(l.docTypeLabel)}</span>${l.yearBE ? `<span>พ.ศ. ${toTh(l.yearBE)}</span>` : ''}${l.sections != null ? `<span>${toTh(l.sections)} มาตรา</span>` : ''}<span class="lb-brow-g" hidden></span></span></span>
+      <span class="lb-row-m"><span class="m-type">${esc(l.docTypeLabel)}</span>${l.yearBE ? `<span class="m-year">พ.ศ. ${toTh(l.yearBE)}</span>` : ''}${l.sections != null ? `<span class="m-sec">${toTh(l.sections)} มาตรา</span>` : ''}<span class="lb-brow-g" hidden></span></span></span>
       ${status(l.status, l.statusLabel)}<em class="lb-brow-go" aria-hidden="true">›</em></a></li>`; };
   // ป้าย "📘 คู่มือ N เรื่อง" บนรายการกฎหมาย
   let lawCounts = null;
