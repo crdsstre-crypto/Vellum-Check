@@ -350,6 +350,9 @@
         <aside class="lb-aside" data-aside></aside>
       </div>`;
     $main.querySelector('.lb-law-h h1').textContent = law.title;
+    { const [, bc, bi] = bookOf(law.title), hd = $main.querySelector('.lb-law-h'); hd.classList.add('lb-cover'); hd.style.setProperty('--bk', bc);
+      hd.insertAdjacentHTML('afterbegin', `<span class="lb-cover-sp" aria-hidden="true"></span><span class="lb-cover-i" aria-hidden="true">${bi}</span>`); }
+    lawSpy(tok);
     cur = { slug, title: law.title, law, v };
     renderAside(law, v);
     loadGuides(tok, law);
@@ -461,6 +464,23 @@
     const p = document.createElement('div'); p.className = 'lb-fnpop'; p.dataset.for = b.textContent; p.textContent = `เชิงอรรถ [${b.textContent}] ${b.dataset.fn}`;
     host.after(p); b.setAttribute('aria-expanded', 'true');
   });
+
+  // หน้าอ่านกฎหมาย: แถบความคืบหน้าบนจอ + ไฮไลต์หัวข้อในสารบัญตามที่อ่าน
+  function lawSpy(tok) {
+    document.querySelector('.lb-rprog')?.remove();
+    const bar = document.createElement('div'); bar.className = 'lb-rprog'; bar.innerHTML = '<i></i>'; document.body.appendChild(bar);
+    let raf = 0;
+    const calc = () => {
+      raf = 0;
+      if (tok !== viewToken || !document.body.contains($main.querySelector('[data-text]'))) { bar.remove(); removeEventListener('scroll', on); return; }
+      const t = $main.querySelector('[data-text]').getBoundingClientRect(), p = Math.max(0, Math.min(1, -t.top / Math.max(1, t.height - innerHeight * 0.7)));
+      bar.firstChild.style.width = (p * 100).toFixed(1) + '%';
+      const hs = [...$main.querySelectorAll('.lb-head')]; let k = null; for (const h of hs) { if (h.getBoundingClientRect().top < 140) k = h.id; else break; }
+      $main.querySelectorAll('.lb-toc a[data-ord]').forEach(a => a.classList.toggle('on', 'h-' + a.dataset.ord === k));
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
+    addEventListener('scroll', on, { passive: true });
+  }
 
   // ---------- คู่มือภาษาง่ายที่อธิบายกฎหมาย/มาตรานี้ (จากหน้าเรียนรู้) ----------
   const sk = k => String(k || '').replace(/[๐-๙]/g, d => TH.indexOf(d)).replace(/^\s*(มาตรา|ม\.)\s*/, '').replace(/\s+/g, '');
