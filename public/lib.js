@@ -252,11 +252,26 @@
         ${x.hl?.length ? `<span class="lb-sv-q">${x.hl.map(h => `<mark class="c${esc(h.c)}">${esc(h.t || '')}</mark>`).join(' … ')}</span>` : ''}
         ${x.note ? `<span class="lb-sv-n">${esc(x.note)}</span>` : ''}
         <span class="lb-sv-tag">${x.saved ? '★ บันทึก' : ''}${x.hl?.length ? ` · ไฮไลต์ ${toTh(x.hl.length)}` : ''}${x.note ? ' · โน้ต' : ''}</span></a></li>`;
-    $main.innerHTML = `<div class="lb-browse-h"><h1>บันทึกของฉัน</h1><span class="lb-count">เก็บไว้ในเครื่องนี้เท่านั้น</span></div>
-      <section class="lb-sec"><h2>กฎหมายที่บันทึก <small>${toTh(laws.length)}</small></h2>
-        ${laws.length ? `<ul class="lb-list">${laws.map(l => `<li class="lb-row"><a href="/library/${esc(l.slug)}" data-nav><span class="lb-row-t">${esc(l.title)}</span><span class="lb-row-m">บันทึกเมื่อ ${thDate(l.at)}</span></a></li>`).join('')}</ul>` : '<p class="lb-empty">ยังไม่มี กด ☆ ที่หัวกฎหมายเพื่อบันทึก</p>'}</section>
-      <section class="lb-sec"><h2>มาตรา ไฮไลต์ และโน้ต <small>${toTh(secs.length)}</small></h2>
-        ${secs.length ? `<ul class="lb-svs">${secs.map(card).join('')}</ul>` : '<p class="lb-empty">ยังไม่มี แตะเลขมาตราในหน้าอ่าน แล้วเลือก "บันทึก" "ไฮไลต์" หรือ "โน้ต"</p>'}</section>`;
+    let gS = 0, gQ = 0; try { gS = (JSON.parse(localStorage.getItem('gdSaved') || '[]') || []).length; gQ = (JSON.parse(localStorage.getItem('gdQs') || '[]') || []).length; } catch {}
+    const nHl = secs.reduce((n, x) => n + (x.hl?.length || 0), 0), nNote = secs.filter(x => x.note).length;
+    const M = (m, z) => window.VCMascot ? VCMascot.svg(m, z) : '';
+    const empty = (mood, title, steps) => `<div class="lb-mempty"><span aria-hidden="true">${M(mood, 84)}</span><div><b>${title}</b><ol>${steps.map(t => `<li>${t}</li>`).join('')}</ol></div></div>`;
+    $main.innerHTML = `<div class="lb-browse-h2 lb-mine-h"><span class="lb-browse-m" aria-hidden="true">${M('happy', 72)}</span>
+        <div><h1>ของฉันในคลังกฎหมาย</h1><p>กฎหมาย มาตรา ไฮไลต์ และโน้ตที่คุณเก็บไว้ · อยู่ในเครื่องนี้เท่านั้น ไม่ต้องล็อกอิน</p></div></div>
+      <div class="lb-mstat">
+        <div style="--tc:#2F6FB5"><span>📚</span><b>${(laws.length)}</b><small>กฎหมายที่บันทึก</small></div>
+        <div style="--tc:#D9731A"><span>⭐</span><b>${(secs.filter(x => x.saved).length)}</b><small>มาตราที่บันทึก</small></div>
+        <div style="--tc:#C99512"><span>🖍️</span><b>${(nHl)}</b><small>ไฮไลต์</small></div>
+        <div style="--tc:#23946B"><span>📝</span><b>${(nNote)}</b><small>โน้ต</small></div>
+        <a href="/guide?mine=saved" style="--tc:#7A3E9D"><span>🎓</span><b>${(gS + gQ)}</b><small>จากหน้าเรียนรู้ ›</small></a>
+      </div>
+      <section class="lb-sec"><h2>📚 กฎหมายที่บันทึก <small>${toTh(laws.length)}</small></h2>
+        ${laws.length ? `<ul class="lb-list">${laws.map(l => lawRow({ slug: l.slug, title: l.title, docTypeLabel: 'บันทึกเมื่อ ' + thDate(l.at) })).join('')}</ul>`
+          : empty('curious', 'ยังไม่มีกฎหมายที่บันทึก', ['เปิดกฎหมายที่สนใจจาก <a href="/library?browse=1" data-nav>ชั้นหนังสือ</a>', 'กดปุ่ม <b>☆ บันทึกกฎหมายนี้</b> ใต้ชื่อกฎหมาย', 'กลับมาเปิดจากหน้านี้ได้ทุกเมื่อ'])}</section>
+      <section class="lb-sec"><h2>⭐ มาตรา ไฮไลต์ และโน้ต <small>${toTh(secs.length)}</small></h2>
+        ${secs.length ? `<ul class="lb-svs">${secs.map(card).join('')}</ul>`
+          : empty('point+smile+pen+bob', 'ยังไม่มีมาตราที่เก็บไว้', ['แตะ<b>เลขมาตรา</b>ในหน้าอ่านกฎหมาย', 'เลือก <b>บันทึก</b> · <b>ไฮไลต์</b> ข้อความ · หรือเขียน <b>โน้ต</b>', 'ทุกอย่างจะมารวมอยู่ตรงนี้'])}</section>
+      <p class="lb-mine-tip">💡 ล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่องแล้ว ของที่บันทึกไว้จะหายไป</p>`;
   }
 
   // ---------- รายการทั้งหมด ----------
