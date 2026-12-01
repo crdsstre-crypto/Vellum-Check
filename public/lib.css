@@ -947,3 +947,48 @@ html.lb-bg-dark.lb-focus .lb-acts { background: #141B26; border-color: #263244; 
 .lb-topic3-n::before { content: "📚 "; font-size: 10.5px; }
 .lb-topic3-b small { color: #7C8597; }
 .lb-topic3-b b { color: color-mix(in srgb, var(--tc) 55%, #2b2f3a) !important; }
+
+/* ===== v27 · มือถือ: หน้าแรกคลังกระชับ เลื่อนน้อยลง ===== */
+@media (max-width: 600px) {
+  .lb-main { padding-top: 14px; }
+  /* กล่องค้นหาด้านบน: น้องม้วนเล็กอยู่ข้างหัวข้อ ซ่อนคำอธิบาย ปุ่มตัวอย่างเลื่อนแนวนอนแถวเดียว */
+  .lb-hero3 { flex-direction: row; align-items: flex-start; flex-wrap: wrap; padding: 16px 14px 14px; gap: 0; border-radius: 22px; margin-top: 0; }
+  .lb-hero3-t { order: 1; flex: 1 1 100%; }
+  .lb-hero3-m { position: absolute; right: 8px; top: 6px; width: 74px; height: 86px; }
+  .lb-hero3-m svg { width: 70px !important; } .lb-bub { display: none; }
+  .lb-eyebrow3 { font-size: 11.5px; margin-bottom: 6px; padding: 2px 10px; }
+  .lb-hero3 h1 { font-size: 24px; padding-right: 76px; } .lb-hero3 h1 span { font-size: 20px; }
+  .lb-hero3-s { display: none; }
+  .lb-hero3 .lb-search { margin-top: 12px; border-radius: 14px; } .lb-hero3 .lb-search input { font-size: 16px; }
+  .lb-try3 { flex-wrap: nowrap; overflow-x: auto; margin: 10px -14px 0; padding: 0 14px 2px; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .lb-try3::-webkit-scrollbar { display: none; } .lb-try3 a { flex: none; font-size: 13px; padding: 5px 11px; scroll-snap-align: start; }
+  /* แถบสถานะ: เหลือแค่จำนวนฉบับ */
+  .lb-trust { padding: 8px 2px; gap: 6px 14px; font-size: 13px; } .lb-trust .lb-legend { display: none; }
+  .lb-resume { padding: 10px 12px; } .lb-resume small { font-size: 11.5px; }
+  .lb-sec { margin-top: 20px; } .lb-sec > h2 { font-size: 17px; margin-bottom: 10px; }
+  /* ชั้นหนังสือ: แถวเลื่อนแนวนอน การ์ดเล็ก */
+  .lb-shelf { display: flex; overflow-x: auto; gap: 10px; margin: 0 -16px; padding: 2px 16px 10px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .lb-shelf::-webkit-scrollbar { display: none; }
+  .lb-book { flex: 0 0 64%; min-height: 0; padding: 12px 12px 12px 22px; gap: 5px; scroll-snap-align: start; }
+  .lb-book-i { font-size: 18px; } .lb-book-t { font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .lb-book-m { flex-wrap: nowrap; overflow: hidden; } .lb-book-m > span { font-size: 11px; padding: 3px 7px; white-space: nowrap; }
+  .lb-book .lb-st { font-size: 11px; padding: 2px 8px 2px 6px; }
+  /* หมวด: 2 คอลัมน์แบบชิปแนวนอน */
+  .lb-topics2:has(.lb-topic3) { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lb-topic3 { flex-direction: row !important; align-items: center !important; gap: 8px !important; padding: 9px 10px !important; border-radius: 14px; }
+  .lb-topic3::after { display: none; }
+  .lb-topic3-e { width: 34px !important; height: 34px !important; font-size: 17px !important; border-radius: 10px; }
+  .lb-topic3-b b { font-size: 13px !important; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .lb-topic3-n { margin-top: 3px !important; font-size: 10.5px !important; padding: 2px 7px !important; } .lb-topic3-n::before { content: ""; }
+  /* รายการกฎหมาย (ทั้งหมด/ล่าสุด/ค้นหา): กระชับ */
+  .lb-list:has(.lb-brow) { gap: 8px; }
+  .lb-brow > a { padding: 10px 12px 10px 18px !important; gap: 4px 10px; }
+  .lb-brow-i { width: 32px; height: 32px; font-size: 16px; border-radius: 10px; }
+  .lb-brow .lb-row-t { font-size: 14.5px; }
+  .lb-brow .lb-row-m { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .lb-brow .lb-row-m::-webkit-scrollbar { display: none; }
+  .lb-brow .lb-row-m > span { flex: none; font-size: 11px; padding: 3px 7px; }
+  .lb-brow > a > .lb-st { margin-left: 42px !important; font-size: 12px; }
+  .lb-quick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 4px; } .lb-quick::-webkit-scrollbar { display: none; } .lb-quick .lb-chip { flex: none; }
+  .lb-browse-h2 { padding: 12px 14px; margin-bottom: 10px; } .lb-browse-h2 p { display: none; } .lb-browse-m svg { width: 44px !important; }
+  .lb-filters { padding: 8px; gap: 6px; } .lb-filters select { flex: 1 1 calc(50% - 6px); min-width: 0; }
+}
