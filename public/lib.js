@@ -342,6 +342,8 @@
         <div class="lb-acts" data-acts>
           <button type="button" class="lb-btn lb-tocbtn" data-tocbtn>${ic('<path d="M4 6h16M4 12h16M4 18h10"/>')}สารบัญ</button>
           <form class="lb-jump" data-jump><label for="jump">ไปที่มาตรา</label><input id="jump" name="n" inputmode="numeric" placeholder="420" maxlength="12" autocomplete="off"><button type="submit" aria-label="ไป">›</button></form>
+          <button type="button" class="lb-btn lb-findbtn" data-findbtn aria-expanded="false">🔎<span>ค้นในฉบับนี้</span></button>
+          <button type="button" class="lb-btn lb-aabtn" data-aabtn aria-expanded="false" aria-label="ปรับการอ่าน"><b>Aa</b><span>ปรับการอ่าน</span></button>
           <button type="button" class="lb-btn lb-savelaw" data-savelaw aria-pressed="false">${ic('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>')}<span>บันทึกกฎหมายนี้</span></button>
         </div>
       <div class="lb-reader">
@@ -360,6 +362,7 @@
     const sv = $main.querySelector('[data-savelaw]');
     const paintSave = () => { const on = !!store.law(slug)?.saved; sv.setAttribute('aria-pressed', on); sv.querySelector('span').textContent = on ? 'บันทึกแล้ว' : 'บันทึกกฎหมายนี้'; };
     paintSave();
+    readTools(tok);
     sv.addEventListener('click', () => { toast(store.toggleLaw(slug, law.title) ? 'บันทึกกฎหมายนี้แล้ว · ดูได้ที่ "บันทึกของฉัน"' : 'เอาออกจากบันทึกแล้ว'); paintSave(); });
     const navEl = $main.querySelector('[data-tocnav]');
     const sheet = on => { navEl.classList.toggle('open', on); document.body.classList.toggle('lb-lock', on); };
@@ -398,6 +401,7 @@
       })().finally(() => { loading = null; });
       return loading;
     };
+    cur.loadAll = async () => { let n = 0; while (more && tok === viewToken && n++ < 80) await loadMore(); };
     const ensure = async (ord) => { let n = 0; while (more && next <= ord && tok === viewToken && n++ < 60) { if (n === 2) toast('กำลังโหลดเนื้อหาส่วนนี้…'); await loadMore(); } };
     try {
       await loadMore();
@@ -458,16 +462,30 @@
   // ข้อความมาตรา: แทนเครื่องหมายเชิงอรรถ [๑๒] ด้วยปุ่มเล็ก กดแล้วแสดงเชิงอรรถจากต้นฉบับ
   function bodyNode(text, footnotes) {
     const div = document.createElement('div'); div.className = 'lb-s-b';
-    const re = /\[([๐-๙0-9]+)\]/g; let last = 0, m;
-    while ((m = re.exec(text))) {
-      addXref(div, text.slice(last, m.index));
-      const n = m[1].replace(/[๐-๙]/g, d => TH.indexOf(d));
-      if (footnotes[n]) { const sup = document.createElement('sup'); sup.appendChild(fnButton(n, footnotes[n])); div.appendChild(sup); }
-      last = re.lastIndex;
-    }
-    addXref(div, text.slice(last));
+    // แยกบรรทัด: อนุมาตรา (๑) (ก) เยื้องเป็นข้อ · วรรคเว้นระยะ · คง "\n" ไว้ท้ายบรรทัด ไฮไลต์เดิมจึงตำแหน่งไม่เลื่อน
+    const lines = String(text).split('\n');
+    let p = null;
+    lines.forEach((ln, i) => {
+      if (!ln.trim() && p) { p.appendChild(document.createTextNode('\n' + ln)); return; }
+      p = document.createElement('p'); p.className = 'lb-ln';
+      const t = ln.trimStart();
+      if (/^\([๐-๙0-9]+(\/[๐-๙0-9]+)?\)/.test(t)) p.classList.add('it');
+      else if (/^\([ก-ฮ]\)/.test(t)) p.classList.add('it2');
+      else if (i) p.classList.add('vk');
+      const re = /\[([๐-๙0-9]+)\]/g; let last = 0, m;
+      while ((m = re.exec(ln))) {
+        addXref(p, ln.slice(last, m.index));
+        const n = m[1].replace(/[๐-๙]/g, d => TH.indexOf(d));
+        if (footnotes[n]) { const sup = document.createElement('sup'); sup.appendChild(fnButton(n, footnotes[n])); p.appendChild(sup); }
+        last = re.lastIndex;
+      }
+      addXref(p, ln.slice(last));
+      if (i < lines.length - 1) p.appendChild(document.createTextNode('\n'));
+      div.appendChild(p);
+    });
     return div;
   }
+
   // "มาตรา ๔๗" ในตัวบท → ลิงก์ไปมาตรานั้นในฉบับเดียวกัน (ข้ามเมื่อตามด้วย "แห่ง…" ซึ่งเป็นกฎหมายอื่น)
   const XREF = /มาตรา\s*([๐-๙0-9]+(?:\s*\/\s*[๐-๙0-9]+)?)(\s*(?:ทวิ|ตรี|จัตวา|เบญจ|ฉ|สัตต|อัฏฐ|นว|ทศ)(?![ก-๙]))?/g;
   function addXref(div, t) {
@@ -551,6 +569,71 @@
   }
 
 
+  // ---------- ปรับการอ่าน (Aa) + ค้นในฉบับนี้ ----------
+  const RS = { get() { try { return JSON.parse(localStorage.getItem('lbRead') || '{}') || {}; } catch { return {}; } }, set(v) { try { localStorage.setItem('lbRead', JSON.stringify(v)); } catch {} } };
+  const SIZES = [15.5, 17.5, 19.5, 22], LHS = [1.8, 2.1];
+  function applyRead() { const r = RS.get(), el = document.documentElement; el.style.setProperty('--rf', (SIZES[r.s ?? 1]) + 'px'); el.style.setProperty('--rlh', LHS[r.l ?? 1]); el.classList.toggle('lb-sans', r.f === 'sans'); el.classList.toggle('lb-warm', !!r.w); }
+  applyRead();
+  function readTools(tok) {
+    const acts = $main.querySelector('[data-acts]'); if (!acts) return;
+    // แผงปรับการอ่าน
+    const aa = acts.querySelector('[data-aabtn]');
+    aa.addEventListener('click', e => {
+      e.stopPropagation();
+      let pn = acts.querySelector('.lb-aa'); if (pn) { pn.remove(); aa.setAttribute('aria-expanded', 'false'); return; }
+      pn = document.createElement('div'); pn.className = 'lb-aa'; pn.setAttribute('role', 'dialog');
+      const paint = () => { const r = RS.get();
+        pn.innerHTML = `<div class="lb-aa-r"><span>ขนาดตัวอักษร</span><div class="lb-seg">${SIZES.map((z, i) => `<button type="button" data-s="${i}" aria-pressed="${(r.s ?? 1) === i}" style="font-size:${12 + i * 2}px">ก</button>`).join('')}</div></div>
+          <div class="lb-aa-r"><span>ระยะบรรทัด</span><div class="lb-seg"><button type="button" data-l="0" aria-pressed="${(r.l ?? 1) === 0}">กระชับ</button><button type="button" data-l="1" aria-pressed="${(r.l ?? 1) === 1}">โปร่ง</button></div></div>
+          <div class="lb-aa-r"><span>ตัวอักษร</span><div class="lb-seg"><button type="button" data-f="serif" aria-pressed="${r.f !== 'sans'}" class="ff-serif">แบบหนังสือ</button><button type="button" data-f="sans" aria-pressed="${r.f === 'sans'}" class="ff-sans">แบบเว็บ</button></div></div>
+          <div class="lb-aa-r"><span>พื้นหลัง</span><div class="lb-seg"><button type="button" data-w="0" aria-pressed="${!r.w}">ขาว</button><button type="button" data-w="1" aria-pressed="${!!r.w}">กระดาษอุ่น</button></div></div>
+          <button type="button" class="lb-aa-reset">คืนค่าเริ่มต้น</button>`; };
+      paint();
+      pn.addEventListener('click', e2 => { e2.stopPropagation(); const b = e2.target.closest('button'); if (!b) return; const r = RS.get();
+        if (b.dataset.s) r.s = +b.dataset.s; if (b.dataset.l) r.l = +b.dataset.l; if (b.dataset.f) r.f = b.dataset.f; if (b.dataset.w) r.w = b.dataset.w === '1';
+        if (b.classList.contains('lb-aa-reset')) RS.set({}); else RS.set(r); applyRead(); paint(); });
+      acts.appendChild(pn); aa.setAttribute('aria-expanded', 'true');
+      const off = ev => { if (!pn.contains(ev.target) && ev.target !== aa) { pn.remove(); aa.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', off); } };
+      setTimeout(() => document.addEventListener('click', off));
+    });
+    // ค้นในฉบับนี้
+    const fb = acts.querySelector('[data-findbtn]');
+    fb.addEventListener('click', () => {
+      let bar = acts.querySelector('.lb-find'); if (bar) { bar.querySelector('input').focus(); return; }
+      bar = document.createElement('form'); bar.className = 'lb-find'; bar.setAttribute('role', 'search');
+      bar.innerHTML = `<input type="search" placeholder="ค้นคำในฉบับนี้ เช่น ค่าชดเชย" maxlength="60" aria-label="ค้นคำในฉบับนี้"><span class="lb-find-n" aria-live="polite"></span><button type="button" data-p aria-label="ก่อนหน้า">↑</button><button type="button" data-n aria-label="ถัดไป">↓</button><button type="button" data-x aria-label="ปิดการค้น">✕</button>`;
+      acts.appendChild(bar); fb.setAttribute('aria-expanded', 'true');
+      const inp = bar.querySelector('input'), cnt = bar.querySelector('.lb-find-n'); inp.focus();
+      let hits = [], k = -1, tq = 0, ticket = 0;
+      const clear = () => { $main.querySelectorAll('mark.lb-fm').forEach(m => { const p = m.parentNode; m.replaceWith(...m.childNodes); p.normalize(); }); hits = []; k = -1; };
+      const go = d => { if (!hits.length) return; hits[k]?.classList.remove('cur'); k = (k + d + hits.length) % hits.length; const h = hits[k]; h.classList.add('cur'); h.scrollIntoView({ block: 'center', behavior: 'smooth' }); cnt.textContent = `${k + 1} / ${hits.length}`; };
+      const run = async () => {
+        const q = inp.value.trim(), my = ++ticket; clear();
+        if (q.length < 2) { cnt.textContent = ''; return; }
+        cnt.textContent = 'กำลังค้น…';
+        await cur.loadAll?.(); if (my !== ticket || tok !== viewToken) return;
+        const alt = s2 => s2.replace(/[0-9]/g, d => TH[d]), arab = s2 => s2.replace(/[๐-๙]/g, d => TH.indexOf(d));
+        const forms = [...new Set([q, alt(q), arab(q)])].map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        const re = new RegExp(forms.join('|'), 'g');
+        for (const b of $main.querySelectorAll('[data-text] .lb-s-b')) {
+          for (const t of textNodes(b)) {
+            const str = t.data; re.lastIndex = 0; let m, last = 0, frag = null;
+            while ((m = re.exec(str))) { frag = frag || document.createDocumentFragment(); frag.append(str.slice(last, m.index)); const mk = document.createElement('mark'); mk.className = 'lb-fm'; mk.textContent = m[0]; frag.append(mk); last = re.lastIndex; if (!m[0].length) break; }
+            if (frag) { frag.append(str.slice(last)); t.replaceWith(frag); }
+          }
+        }
+        hits = [...$main.querySelectorAll('mark.lb-fm')];
+        if (!hits.length) { cnt.textContent = 'ไม่พบ'; return; }
+        k = -1; go(1);
+      };
+      inp.addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(run, 350); });
+      bar.addEventListener('submit', e => { e.preventDefault(); go(1); });
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(e.shiftKey ? -1 : 1); } if (e.key === 'Escape') bar.querySelector('[data-x]').click(); });
+      bar.querySelector('[data-n]').onclick = () => go(1); bar.querySelector('[data-p]').onclick = () => go(-1);
+      bar.querySelector('[data-x]').onclick = () => { ticket++; clear(); bar.remove(); fb.setAttribute('aria-expanded', 'false'); };
+    });
+  }
+
   // หน้าอ่านกฎหมาย: แถบความคืบหน้าบนจอ + ไฮไลต์หัวข้อในสารบัญตามที่อ่าน
   function lawSpy(tok) {
     document.querySelector('.lb-rprog')?.remove();
@@ -624,6 +707,7 @@
     const frag = document.createDocumentFragment();
     for (const u of units) {
       if (u.kind === 'heading') {
+        if (/^(ภาค|บรรพ|ลักษณะ|หมวด)\s*[๐-๙0-9]+\s*(และ|ถึง|,)/.test(u.heading || '')) continue;   // หัวปลอมจากคำปรารภ
         const h = document.createElement('h2'); h.className = 'lb-head l-' + (u.level || ''); h.id = 'h-' + u.ord; h.textContent = u.heading;
         frag.appendChild(h); continue;
       }

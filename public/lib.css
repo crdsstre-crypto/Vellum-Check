@@ -834,3 +834,28 @@ mark.hl { cursor: pointer; padding: 1px 0; border-radius: 0; }
 .lb-toc .tsub li.td1 > a { padding-left: 8px !important; } .lb-toc .tsub li.td2 > a { padding-left: 22px !important; }
 .lb-toc .tsub li.td2 .tl::before { content: "↳ "; opacity: .55; }
 .lb-toc .tsub li.td2 .tl { width: 62px; }
+
+/* ===== v22 · ปรับการอ่าน · ค้นในฉบับ · แยกอนุมาตรา ===== */
+.lb-s-b { white-space: normal !important; font-size: var(--rf, 17.5px) !important; line-height: var(--rlh, 2.1) !important; }
+.lb-sans .lb-s-b { font-family: var(--ui) !important; }
+.lb-ln { margin: 0; }
+.lb-ln.vk { margin-top: .55em; text-indent: 1.6em; }
+.lb-ln.it { padding-left: 2.1em; text-indent: -1.7em; margin-top: .15em; }
+.lb-ln.it2 { padding-left: 3.6em; text-indent: -1.6em; margin-top: .1em; }
+.lb-warm .lb-text { background: #FBF4E4 !important; border-color: #EADBBE !important; } .lb-warm .lb-s-b { color: #3A2F22; } .lb-warm .lb-s:hover { background: #F7ECD6; }
+.lb-acts { position: sticky; flex-wrap: wrap; }
+.lb-findbtn, .lb-aabtn { gap: 6px; } .lb-aabtn b { font-family: var(--read); font-size: 16px; }
+@media (max-width: 700px) { .lb-findbtn span, .lb-aabtn span { display: none; } }
+.lb-aa { position: absolute; right: 8px; top: calc(100% + 6px); z-index: 30; width: min(340px, calc(100vw - 32px)); background: #fff; border: 1px solid #ECE6DA; border-radius: 18px; padding: 12px 14px; box-shadow: 0 18px 40px rgba(14, 26, 43, .18); animation: lbPop .16s ease-out; }
+.lb-aa-r { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: 13.5px; color: var(--ink-2); }
+.lb-seg { display: inline-flex; background: #F4F1EA; border-radius: 999px; padding: 3px; gap: 2px; }
+.lb-seg button { font: inherit; font-size: 12.5px; border: 0; background: none; border-radius: 999px; padding: 4px 10px; cursor: pointer; color: var(--ink-2); min-width: 32px; }
+.lb-seg button[aria-pressed="true"] { background: #fff; color: #14202E; font-weight: 700; box-shadow: 0 2px 6px rgba(14, 26, 43, .12); }
+.lb-seg .ff-serif { font-family: var(--read); } .lb-seg .ff-sans { font-family: var(--ui); }
+.lb-aa-reset { margin-top: 6px; width: 100%; font: inherit; font-size: 12.5px; border: 1px dashed #E0D4BC; background: none; border-radius: 10px; padding: 6px; color: var(--ink-3); cursor: pointer; }
+.lb-find { flex: 1 1 100%; display: flex; align-items: center; gap: 6px; margin-top: 4px; padding: 6px; border-radius: 999px; background: #FFF8EC; border: 1px solid #F3D3A8; animation: lbPop .16s ease-out; }
+.lb-find input { flex: 1; min-width: 0; font: inherit; font-size: 15px; border: 0; background: transparent; outline: none; padding: 4px 10px; }
+.lb-find-n { flex: none; font-size: 12.5px; font-weight: 700; color: #9A4A06; font-variant-numeric: tabular-nums; }
+.lb-find button { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #F1D9B8; background: #fff; cursor: pointer; font-size: 14px; }
+mark.lb-fm { background: #FFE08A; color: inherit; border-radius: 3px; padding: 0 1px; }
+mark.lb-fm.cur { background: #F08A24; color: #fff; box-shadow: 0 0 0 2px rgba(240, 138, 36, .35); }
