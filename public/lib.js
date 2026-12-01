@@ -130,7 +130,7 @@
       <span class="lb-card-m">${esc(l.docTypeLabel)}${l.sections != null ? ` · ${toTh(l.sections)} มาตรา` : ''}</span>
       ${status(l.status, l.statusLabel)}</a>`;
   // การ์ดกฎหมายแบบ "หนังสือบนชั้น" สีตามเนื้อหา
-  const BOOK = [[/แรงงาน|ประกันสังคม|เงินทดแทน|กองทุนสำรอง/, '#2F6FB5', '💼'], [/ที่ดิน|อาคาร|หอพัก|เช่า|จัดสรร/, '#2E8B57', '🏠'], [/อาญา|คอมพิวเตอร์|อาชญากรรม/, '#B23A48', '⚖️'], [/แพ่งและพาณิชย์/, '#8A5A1E', '📜'],
+  const BOOK = [[/ไซเบอร์|คอมพิวเตอร์|อิเล็กทรอนิกส์|ข้อมูลส่วนบุคคล|เทคโนโลยี|ดิจิทัล/, '#3567C9', '💻'], [/สถานพยาบาล|การแพทย์|ยา |สาธารณสุข|โรคติดต่อ/, '#0F8B8D', '🏥'], [/รถยนต์|จราจร|ขนส่ง|ผู้ประสบภัยจากรถ/, '#C2571A', '🚗'], [/ครอบครัว|ทะเบียนราษฎร|มรดก|ผู้สูงอายุ|เด็ก/, '#C2477A', '👪'], [/ฟอกเงิน|ยาเสพติด|อาวุธ/, '#8B2E3C', '🚔'], [/นำเที่ยว|ท่องเที่ยว|โรงแรม/, '#1F8A6E', '✈️'], [/รัฐธรรมนูญ|เลือกตั้ง|ข้าราชการ|เจ้าหน้าที่|ปกครอง/, '#4A4E8C', '🏛️'],[/แรงงาน|ประกันสังคม|เงินทดแทน|กองทุนสำรอง/, '#2F6FB5', '💼'], [/ที่ดิน|อาคาร|หอพัก|เช่า|จัดสรร/, '#2E8B57', '🏠'], [/อาญา|อาชญากรรม/, '#B23A48', '⚖️'], [/แพ่งและพาณิชย์/, '#8A5A1E', '📜'],
     [/วิธีพิจารณา|ศาล|ไกล่เกลี่ย|อนุญาโต/, '#5B4BA8', '🏛️'], [/ล้มละลาย|สถาบันการเงิน|ดอกเบี้ย|ทวงถาม|หลักประกัน/, '#7A3E9D', '💳'], [/ผู้บริโภค|อาหาร|เครื่องสำอาง|ขายตรง/, '#D9731A', '🛒'], [/ลิขสิทธิ์|เครื่องหมายการค้า|สิทธิบัตร/, '#1F8A8A', '©️'], [/รัษฎากร|ภาษี|บัญชี/, '#3C6E47', '🧾']];
   const bookOf = t => BOOK.find(b => b[0].test(t)) || [null, '#4A5A73', '📘'];
   const bookCard = l => { const [, c, i] = bookOf(l.title); return `<a class="lb-book" href="/library/${esc(l.slug)}" data-nav style="--bk:${c}"><span class="lb-book-sp" aria-hidden="true"></span><span class="lb-book-i" aria-hidden="true">${i}</span>
@@ -353,6 +353,7 @@
     { const [, bc, bi] = bookOf(law.title), hd = $main.querySelector('.lb-law-h'); hd.classList.add('lb-cover'); hd.style.setProperty('--bk', bc);
       hd.insertAdjacentHTML('afterbegin', `<span class="lb-cover-sp" aria-hidden="true"></span><span class="lb-cover-i" aria-hidden="true">${bi}</span>`); }
     lawSpy(tok);
+    $main.querySelector('[data-acts]')?.insertAdjacentHTML('afterbegin', `<span class="lb-acts-t" aria-hidden="true"><i>${bookOf(law.title)[2]}</i>${esc(law.title.replace(/\s*\(.*$/, ''))}</span>`);
     cur = { slug, title: law.title, law, v };
     renderAside(law, v);
     loadGuides(tok, law);
@@ -370,6 +371,14 @@
     tocEl.innerHTML = toc.heads.length ? toc.heads.map(h => `<li><a href="#h-${h.ord}" class="l-${esc(h.level || '')}" data-ord="${h.ord}"></a></li>`).join('') : '<li class="lb-empty" style="padding:4px 8px">ฉบับนี้ไม่มีการแบ่งหมวด</li>';
     tocEl.querySelectorAll('a').forEach((a, i) => { a.textContent = toc.heads[i].heading; });
     const keyOrd = new Map(toc.keys);
+    cur.jump = async (key, from) => {
+      const ord = keyOrd.get(key); if (!ord && ord !== 0) { toast('ไม่พบมาตรา ' + toTh(key) + ' ในฉบับนี้'); return; }
+      await ensure(ord); const el = document.getElementById(keyId(key)); if (!el) return;
+      const back = from?.closest('.lb-s');
+      history.pushState({}, '', '#' + el.id); el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 1800);
+      if (back && back !== el) { document.querySelector('.lb-xback')?.remove(); const b = document.createElement('button'); b.type = 'button'; b.className = 'lb-xback'; b.textContent = '↩ กลับไป ' + (back.dataset.num || 'มาตราเดิม'); b.onclick = () => { back.scrollIntoView({ block: 'start', behavior: 'smooth' }); b.remove(); }; document.body.appendChild(b); setTimeout(() => b.remove(), 12000); }
+    };
 
     // เนื้อหา: โหลดทีละชุด และโหลดเพิ่มจนถึงมาตราที่ลิงก์มา
     const textEl = $main.querySelector('[data-text]');
@@ -447,14 +456,33 @@
     const div = document.createElement('div'); div.className = 'lb-s-b';
     const re = /\[([๐-๙0-9]+)\]/g; let last = 0, m;
     while ((m = re.exec(text))) {
-      div.appendChild(document.createTextNode(text.slice(last, m.index)));
+      addXref(div, text.slice(last, m.index));
       const n = m[1].replace(/[๐-๙]/g, d => TH.indexOf(d));
       if (footnotes[n]) { const sup = document.createElement('sup'); sup.appendChild(fnButton(n, footnotes[n])); div.appendChild(sup); }
       last = re.lastIndex;
     }
-    div.appendChild(document.createTextNode(text.slice(last)));
+    addXref(div, text.slice(last));
     return div;
   }
+  // "มาตรา ๔๗" ในตัวบท → ลิงก์ไปมาตรานั้นในฉบับเดียวกัน (ข้ามเมื่อตามด้วย "แห่ง…" ซึ่งเป็นกฎหมายอื่น)
+  const XREF = /มาตรา\s*([๐-๙0-9]+(?:\s*\/\s*[๐-๙0-9]+)?)(\s*(?:ทวิ|ตรี|จัตวา|เบญจ|ฉ|สัตต|อัฏฐ|นว|ทศ)(?![ก-๙]))?/g;
+  function addXref(div, t) {
+    let last = 0, m;
+    XREF.lastIndex = 0;
+    while ((m = XREF.exec(t))) {
+      const after = t.slice(XREF.lastIndex, XREF.lastIndex + 40);
+      if (/^\s*(?:วรรค[ก-๙]*\s*)?(?:\([๐-๙0-9]+\)\s*)?แห่ง(?!นี้)/.test(after)) continue;
+      const key = (m[1].replace(/[๐-๙]/g, d => TH.indexOf(d)).replace(/\s+/g, '') + (m[2] ? ' ' + m[2].trim() : ''));
+      div.appendChild(document.createTextNode(t.slice(last, m.index)));
+      const a = document.createElement('a'); a.className = 'lb-xref'; a.href = '#' + keyId(key); a.dataset.xref = key; a.textContent = m[0];
+      div.appendChild(a); last = XREF.lastIndex;
+    }
+    div.appendChild(document.createTextNode(t.slice(last)));
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-xref]'); if (!a || !cur?.jump) return;
+    e.preventDefault(); cur.jump(a.dataset.xref, a);
+  });
   document.addEventListener('click', e => {
     const b = e.target.closest('button.lb-fn'); if (!b) return;
     const host = b.closest('.lb-s')?.querySelector('.lb-s-b'); if (!host) return;
@@ -477,6 +505,7 @@
       bar.firstChild.style.width = (p * 100).toFixed(1) + '%';
       const hs = [...$main.querySelectorAll('.lb-head')]; let k = null; for (const h of hs) { if (h.getBoundingClientRect().top < 140) k = h.id; else break; }
       $main.querySelectorAll('.lb-toc a[data-ord]').forEach(a => a.classList.toggle('on', 'h-' + a.dataset.ord === k));
+      const cv = $main.querySelector('.lb-cover'); if (cv) $main.querySelector('[data-acts]')?.classList.toggle('stuck', cv.getBoundingClientRect().bottom < 70);
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
     addEventListener('scroll', on, { passive: true });
@@ -491,6 +520,14 @@
     const head = $main.querySelector('.lb-law-h');
     head?.insertAdjacentHTML('beforeend', `<a class="lb-gband" href="#lb-gbox"><span class="lb-gband-i" aria-hidden="true">📘</span><span><b>มีคู่มือภาษาง่าย ${toTh(d.total.toLocaleString('en-US'))} เรื่อง</b> อธิบายกฎหมายฉบับนี้ด้วยเรื่องในชีวิตจริง<small>มาตราที่มีป้าย 📘 กดดูได้เลยว่าใช้กับเรื่องอะไร</small></span><em aria-hidden="true">›</em></a>`);
     head?.querySelector('.lb-gband')?.addEventListener('click', e => { const b = document.getElementById('lb-gbox'); if (b) { e.preventDefault(); b.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    // สรุปฉบับนี้ใน 30 วินาที: ใช้กับเรื่องอะไร (จากหมวดของคู่มือ) + มาตราที่คู่มืออ้างบ่อยสุด
+    { const cats = {}; d.guides.forEach(g => { cats[g.category] = (cats[g.category] || 0) + 1; });
+      const top = Object.entries(d.secs).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const nSec = Object.keys(d.secs).length;
+      head?.insertAdjacentHTML('afterend', `<section class="lb-sum30"><div class="lb-sum30-h"><span aria-hidden="true">${window.VCMascot ? VCMascot.svg('point+smile+clip', 54) : '⚡'}</span><div><b>สรุปฉบับนี้ใน 30 วินาที</b><small>จากคู่มือภาษาง่าย ${toTh(d.total)} เรื่องที่อ้างกฎหมายนี้</small></div></div>
+        <div class="lb-sum30-g"><div><small>คนมักเจอกฎหมายนี้ในเรื่อง</small><p>${Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c]) => `<span class="lb-sum30-c">${esc(c)}</span>`).join('')}</p>
+          <p class="lb-sum30-ex">เช่น ${d.guides.slice(0, 2).map(g => `<a href="/guide/${esc(g.slug)}">${esc(g.title.length > 48 ? g.title.slice(0, 48) + '…' : g.title)}</a>`).join(' · ')}</p></div>
+        <div><small>มาตราที่ควรอ่านก่อน (ถูกอ้างบ่อยสุด จาก ${toTh(nSec)} มาตรา)</small><ol>${top.map(([k, n]) => `<li><a href="#${esc(keyId(k))}" data-xref="${esc(k)}">มาตรา ${esc(toTh(k))}</a><span>📘 ${toTh(n)} เรื่อง</span></li>`).join('')}</ol></div></div></section>`); }
     const aside = $main.querySelector('[data-aside]');
     aside?.insertAdjacentHTML('afterbegin', `<section class="lb-box lb-gbox" id="lb-gbox"><h2>📘 ใช้กับเรื่องอะไรในชีวิตจริง</h2>
       <p class="lb-gbox-s">คู่มือภาษาง่ายที่อ้างกฎหมายนี้บ่อยที่สุด</p>
@@ -685,10 +722,10 @@
         </dl>
         ${v?.quality?.gaps ? `<p style="margin-top:10px">เลขมาตราในข้อมูลชุดนี้ขาดช่วง ${toTh(v.quality.gaps)} เลข ตรวจกับต้นฉบับก่อนอ้างอิง</p>` : ''}
       </section>
-      <section class="lb-box"><h2>ประวัติการประกาศและแก้ไข</h2>
+      ${ev.length ? '' : '<!--'}<section class="lb-box"><h2>ประวัติการประกาศและแก้ไข</h2>
         ${ev.length ? `<ol class="lb-tl">${ev.map((e, i) => `<li class="${esc(e.kind)}"><time>${thDate(e.date)}</time><span data-ev="${i}"></span></li>`).join('')}</ol>
           <p style="margin-top:6px;font-size:13px">ดึงจากเชิงอรรถในข้อมูลต้นฉบับ ยังไม่ได้ตรวจยืนยัน</p>` : '<p>ยังไม่มีข้อมูล</p>'}
-      </section>`;
+      </section>${ev.length ? '' : '-->'}`;
     el.querySelector('[data-src]').textContent = src.name || '—';
     el.querySelector('[data-lic]').textContent = src.license || '—';
     if (v?.gazette) el.querySelector('[data-gaz]').textContent = v.gazette;

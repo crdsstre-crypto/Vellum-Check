@@ -682,3 +682,29 @@ mark.hl { cursor: pointer; padding: 1px 0; border-radius: 0; }
 .lb-box { background: #fff; border-radius: 18px; border-color: #ECE6DA; box-shadow: 0 6px 16px rgba(14, 26, 43, .04); }
 .lb-box h2 { display: flex; align-items: center; gap: 6px; color: #14202E !important; font-size: 14px !important; }
 .lb-tl li::before { background: #E8791A !important; }
+
+/* ===== v15 · หน้าอ่าน: หัวกระชับ · สรุป 30 วิ · ลิงก์มาตรา ===== */
+.lb-cover h1 { font-size: clamp(22px, 2.6vw, 30px) !important; line-height: 1.35 !important; margin-bottom: 8px !important; }
+.lb-cover-i { width: 52px; height: 52px; font-size: 26px; border-radius: 14px; }
+.lb-law-h.lb-cover { padding: 16px 20px 14px 36px; }
+.lb-acts-t { display: none; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: #14202E; min-width: 0; flex: 1 1 200px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; order: -1; padding: 0 6px; }
+.lb-acts-t i { font-style: normal; }
+.lb-acts.stuck { box-shadow: 0 10px 24px rgba(14, 26, 43, .12); border-color: #F3D3A8; }
+.lb-acts.stuck .lb-acts-t { display: inline-flex; }
+@media (max-width: 700px) { .lb-acts.stuck .lb-acts-t { display: none; } }
+.lb-sum30 { margin: 14px 0 4px; padding: 16px 18px; border-radius: 20px; background: linear-gradient(135deg, #FFFDF8, #FFF4E6); border: 1.5px solid #F3D3A8; box-shadow: 0 8px 22px rgba(180, 90, 12, .07); }
+.lb-sum30-h { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; } .lb-sum30-h span { line-height: 0; } .lb-sum30-h b { display: block; font-size: 17px; } .lb-sum30-h small { color: #8a5a1e; font-size: 12.5px; }
+.lb-sum30-g { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } @media (max-width: 760px) { .lb-sum30-g { grid-template-columns: 1fr; } }
+.lb-sum30-g small { display: block; font-size: 12.5px; font-weight: 700; color: #9a8a6c; margin-bottom: 6px; }
+.lb-sum30-g p { margin: 0 0 6px; } .lb-sum30-c { display: inline-block; margin: 0 6px 6px 0; font-size: 13px; font-weight: 700; color: #9A4A06; background: #fff; border: 1px solid #F3C79A; border-radius: 999px; padding: 2px 11px; }
+.lb-sum30-ex { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; } .lb-sum30-ex a { color: #1d4f91; }
+.lb-sum30 ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; counter-reset: s; }
+.lb-sum30 li { display: flex; align-items: center; gap: 8px; counter-increment: s; } .lb-sum30 li::before { content: counter(s); width: 20px; height: 20px; border-radius: 50%; background: #E8791A; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+.lb-sum30 li a { font-weight: 700; color: #14202E; text-decoration: none; border-bottom: 2px solid #F3C79A; } .lb-sum30 li a:hover { border-color: #E8791A; }
+.lb-sum30 li span { font-size: 12px; color: #8a5a1e; }
+.lb-xref { color: #1d4f91; text-decoration: none; border-bottom: 1.5px dashed #9DB9E3; border-radius: 3px; transition: background .12s; }
+.lb-xref:hover { background: #EEF5FF; border-bottom-style: solid; }
+.lb-xback { position: fixed; z-index: 60; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); font: inherit; font-size: 14px; font-weight: 700; color: #fff; background: #14202E; border: 0; border-radius: 999px; padding: 10px 18px; box-shadow: 0 10px 26px rgba(0, 0, 0, .25); cursor: pointer; animation: lbPop .2s ease-out; }
+.lb-sum30 { padding: 12px 16px; } .lb-sum30-h { margin-bottom: 6px; } .lb-sum30-h span svg { width: 40px; height: auto; }
+.lb-sum30 ol { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.lb-sum30-g { gap: 10px 20px; }
