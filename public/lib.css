@@ -859,3 +859,38 @@ mark.hl { cursor: pointer; padding: 1px 0; border-radius: 0; }
 .lb-find button { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #F1D9B8; background: #fff; cursor: pointer; font-size: 14px; }
 mark.lb-fm { background: #FFE08A; color: inherit; border-radius: 3px; padding: 0 1px; }
 mark.lb-fm.cur { background: #F08A24; color: #fff; box-shadow: 0 0 0 2px rgba(240, 138, 36, .35); }
+
+/* ===== v23 · ปรับการอ่าน: แถบเลื่อนขนาด · พื้นหลัง 4 แบบ · เลขอารบิก · โหมดโฟกัส ===== */
+.lb-aa { width: min(380px, calc(100vw - 32px)); }
+.lb-aa-r span small { display: block; font-size: 11.5px; color: var(--ink-3); }
+.lb-aa-sz { padding: 4px 0 8px; border-bottom: 1px solid #F1ECE2; margin-bottom: 4px; }
+.lb-aa-sz b { font-size: 12px; color: #9A4A06; background: #FFF1E3; border-radius: 999px; padding: 1px 8px; }
+.lb-aa-sl { display: flex; align-items: center; gap: 10px; } .lb-aa-sl span { color: var(--ink-2); font-family: var(--read); line-height: 1; }
+.lb-aa-sl input { flex: 1; accent-color: #F08A24; height: 26px; cursor: pointer; }
+.lb-aa-pv { margin: 4px 0 0; padding: 8px 10px; border-radius: 10px; background: #FBF8F2; font-family: var(--read); font-size: var(--rf, 17.5px); line-height: 1.6; color: #14202E; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lb-sans .lb-aa-pv { font-family: var(--ui); }
+.lb-aa-bgr { align-items: flex-start; }
+.lb-bgs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.lb-bgs button { display: flex; flex-direction: column; align-items: center; gap: 4px; font: inherit; font-size: 11px; color: var(--ink-2); background: none; border: 0; cursor: pointer; padding: 2px; }
+.lb-bgs i { width: 30px; height: 30px; border-radius: 50%; background: var(--sw); border: 1.5px solid #DCD3C2; box-sizing: border-box; }
+.lb-bgs button[aria-pressed="true"] i { border: 3px solid #F08A24; } .lb-bgs button[aria-pressed="true"] { color: #14202E; font-weight: 700; }
+.lb-sw { position: relative; width: 44px; height: 26px; border-radius: 999px; border: 0; background: #DCD6CA; cursor: pointer; flex: none; transition: background .2s; }
+.lb-sw i { position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: left .2s; }
+.lb-sw[aria-pressed="true"] { background: #F08A24; } .lb-sw[aria-pressed="true"] i { left: 21px; }
+/* พื้นหลัง */
+.lb-bg-warm .lb-text { background: #FBF4E4 !important; border-color: #EADBBE !important; } .lb-bg-warm .lb-s-b { color: #3A2F22; } .lb-bg-warm .lb-s:hover { background: #F7ECD6; }
+.lb-bg-green .lb-text { background: #EEF5E9 !important; border-color: #D3E3C9 !important; } .lb-bg-green .lb-s-b { color: #23301F; } .lb-bg-green .lb-s:hover { background: #E3EEDC; } .lb-bg-green .lb-head { background: #E1EDD8; border-color: #CFE0C3; }
+.lb-bg-dark .lb-text { background: #141B26 !important; border-color: #263244 !important; box-shadow: none !important; }
+.lb-bg-dark .lb-s-b { color: #D8DEE7; } .lb-bg-dark .lb-s:hover { background: #1A2332; } .lb-bg-dark .lb-s-n small { color: #7D8AA0; }
+.lb-bg-dark .lb-head { background: #1C2534; border-color: #2B3749; color: #F2E6D3; } .lb-bg-dark .lb-xref { color: #8DBBF2; border-bottom-color: #3B5B86; } .lb-bg-dark .lb-xref:hover { background: #1C2B42; }
+.lb-bg-dark .lb-preamble, .lb-bg-dark .lb-text p { color: #C9D1DC; } .lb-bg-dark mark.lb-fm { background: #6B5310; color: #fff; }
+/* เลขอารบิกในเลขมาตรา: ใช้ฟอนต์ที่อ่านเลขชัด */
+.lb-ar .lb-s-n { font-family: var(--ui); font-weight: 700; }
+/* โหมดโฟกัส */
+.lb-focus .lb-toc, .lb-focus .lb-aside, .lb-focus .lb-sum30, .lb-focus .lb-gband { display: none !important; }
+.lb-focus .lb-reader { grid-template-columns: minmax(0, 820px) !important; justify-content: center; }
+.lb-focus .lb-tocbtn { display: none !important; }
+.lb-focus-x { display: none; position: fixed; z-index: 55; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); font: inherit; font-size: 13.5px; font-weight: 700; color: #fff; background: #14202E; border: 0; border-radius: 999px; padding: 9px 16px; box-shadow: 0 8px 22px rgba(0, 0, 0, .25); cursor: pointer; }
+.lb-focus .lb-focus-x { display: block; }
+html.lb-bg-dark.lb-focus, html.lb-bg-dark.lb-focus body { background: #0B121C; }
+html.lb-bg-dark.lb-focus .lb-acts { background: #141B26; border-color: #263244; } html.lb-bg-dark.lb-focus .lb-acts-t { color: #E4E9F0; }

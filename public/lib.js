@@ -105,6 +105,7 @@
   function route() {
     const u = new URL(location.href), parts = u.pathname.replace(/\/+$/, '').split('/');
     const tok = ++viewToken;
+    document.documentElement.classList.remove('lb-focus');
     window.scrollTo(0, 0);
     if (parts[2] === 'admin') { markNav('admin'); return viewAdmin(tok); }
     if (parts[2]) { markNav(''); return viewLaw(tok, decodeURIComponent(parts[2]), u.hash.slice(1)); }
@@ -362,7 +363,8 @@
     const sv = $main.querySelector('[data-savelaw]');
     const paintSave = () => { const on = !!store.law(slug)?.saved; sv.setAttribute('aria-pressed', on); sv.querySelector('span').textContent = on ? 'บันทึกแล้ว' : 'บันทึกกฎหมายนี้'; };
     paintSave();
-    readTools(tok);
+    readTools(tok); applyRead();
+    if (!document.querySelector('.lb-focus-x')) { const fx = document.createElement('button'); fx.type = 'button'; fx.className = 'lb-focus-x'; fx.textContent = '✕ ออกจากโหมดโฟกัส'; fx.onclick = () => { const r = RS.get(); r.fo = false; RS.set(r); applyRead(); }; document.body.appendChild(fx); }
     sv.addEventListener('click', () => { toast(store.toggleLaw(slug, law.title) ? 'บันทึกกฎหมายนี้แล้ว · ดูได้ที่ "บันทึกของฉัน"' : 'เอาออกจากบันทึกแล้ว'); paintSave(); });
     const navEl = $main.querySelector('[data-tocnav]');
     const sheet = on => { navEl.classList.toggle('open', on); document.body.classList.toggle('lb-lock', on); };
@@ -373,7 +375,7 @@
     const tocEl = $main.querySelector('[data-toc]');
     tocEl.innerHTML = toc.heads.length ? toc.heads.map(h => `<li><a href="#h-${h.ord}" class="l-${esc(h.level || '')}" data-ord="${h.ord}"></a></li>`).join('') : '<li class="lb-empty" style="padding:4px 8px">ฉบับนี้ไม่มีการแบ่งหมวด</li>';
     tocEl.querySelectorAll('a').forEach((a, i) => { a.textContent = toc.heads[i].heading; });
-    prettyToc(tocEl, law.title);
+    prettyToc(tocEl, law.title); arabize(tocEl);
     const keyOrd = new Map(toc.keys);
     cur.jump = async (key, from) => {
       const ord = keyOrd.get(key); if (!ord && ord !== 0) { toast('ไม่พบมาตรา ' + toTh(key) + ' ในฉบับนี้'); return; }
@@ -571,9 +573,15 @@
 
   // ---------- ปรับการอ่าน (Aa) + ค้นในฉบับนี้ ----------
   const RS = { get() { try { return JSON.parse(localStorage.getItem('lbRead') || '{}') || {}; } catch { return {}; } }, set(v) { try { localStorage.setItem('lbRead', JSON.stringify(v)); } catch {} } };
-  const SIZES = [15.5, 17.5, 19.5, 22], LHS = [1.8, 2.1];
-  function applyRead() { const r = RS.get(), el = document.documentElement; el.style.setProperty('--rf', (SIZES[r.s ?? 1]) + 'px'); el.style.setProperty('--rlh', LHS[r.l ?? 1]); el.classList.toggle('lb-sans', r.f === 'sans'); el.classList.toggle('lb-warm', !!r.w); }
+  const SIZES = [14.5, 16, 17.5, 19, 20.5, 22, 24], LHS = [1.8, 2.1], BGS = ['', 'warm', 'green', 'dark'];
+  const rsz = r => (r.s == null ? 2 : r.s > 3 && r.v !== 2 ? r.s : r.v === 2 ? r.s : [0, 2, 4, 5][r.s] ?? 2);   // ค่าเก่า (4 ระดับ) → 7 ระดับ
+  const rbg = r => (r.w === true ? 'warm' : BGS.includes(r.w) ? r.w : '');
+  function applyRead() { const r = RS.get(), el = document.documentElement; el.style.setProperty('--rf', SIZES[rsz(r)] + 'px'); el.style.setProperty('--rlh', LHS[r.l ?? 1]); el.classList.toggle('lb-sans', r.f === 'sans');
+    BGS.slice(1).forEach(b => el.classList.toggle('lb-bg-' + b, rbg(r) === b)); el.classList.toggle('lb-warm', false); el.classList.toggle('lb-focus', !!r.fo && !!document.querySelector('.lb-reader')); el.classList.toggle('lb-ar', r.d === 'ar'); }
+  // เลขไทย → อารบิก (เฉพาะในเนื้อหา/สารบัญ · ความยาวเท่าเดิม ไฮไลต์จึงไม่เลื่อน)
+  function arabize(root) { if (RS.get().d !== 'ar' || !root) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (/[๐-๙]/.test(n.data)) n.data = n.data.replace(/[๐-๙]/g, d => TH.indexOf(d)); }
   applyRead();
+  addEventListener('keydown', e => { if (e.key === 'Escape' && document.documentElement.classList.contains('lb-focus')) { const r = RS.get(); r.fo = false; RS.set(r); applyRead(); } });
   function readTools(tok) {
     const acts = $main.querySelector('[data-acts]'); if (!acts) return;
     // แผงปรับการอ่าน
@@ -583,15 +591,23 @@
       let pn = acts.querySelector('.lb-aa'); if (pn) { pn.remove(); aa.setAttribute('aria-expanded', 'false'); return; }
       pn = document.createElement('div'); pn.className = 'lb-aa'; pn.setAttribute('role', 'dialog');
       const paint = () => { const r = RS.get();
-        pn.innerHTML = `<div class="lb-aa-r"><span>ขนาดตัวอักษร</span><div class="lb-seg">${SIZES.map((z, i) => `<button type="button" data-s="${i}" aria-pressed="${(r.s ?? 1) === i}" style="font-size:${12 + i * 2}px">ก</button>`).join('')}</div></div>
+        pn.innerHTML = `<div class="lb-aa-sz"><div class="lb-aa-r"><span>ขนาดตัวอักษร</span><b>${rsz(r) + 1}/${SIZES.length}</b></div>
+            <div class="lb-aa-sl"><span style="font-size:13px">ก</span><input type="range" min="0" max="${SIZES.length - 1}" step="1" value="${rsz(r)}" aria-label="ขนาดตัวอักษร"><span style="font-size:22px">ก</span></div>
+            <p class="lb-aa-pv">ตัวอย่าง: ลูกจ้างมีสิทธิลาป่วยได้เท่าที่ป่วยจริง</p></div>
           <div class="lb-aa-r"><span>ระยะบรรทัด</span><div class="lb-seg"><button type="button" data-l="0" aria-pressed="${(r.l ?? 1) === 0}">กระชับ</button><button type="button" data-l="1" aria-pressed="${(r.l ?? 1) === 1}">โปร่ง</button></div></div>
           <div class="lb-aa-r"><span>ตัวอักษร</span><div class="lb-seg"><button type="button" data-f="serif" aria-pressed="${r.f !== 'sans'}" class="ff-serif">แบบหนังสือ</button><button type="button" data-f="sans" aria-pressed="${r.f === 'sans'}" class="ff-sans">แบบเว็บ</button></div></div>
-          <div class="lb-aa-r"><span>พื้นหลัง</span><div class="lb-seg"><button type="button" data-w="0" aria-pressed="${!r.w}">ขาว</button><button type="button" data-w="1" aria-pressed="${!!r.w}">กระดาษอุ่น</button></div></div>
+          <div class="lb-aa-r lb-aa-bgr"><span>พื้นหลัง</span><div class="lb-bgs">${[['', 'ขาว', '#fff'], ['warm', 'กระดาษ', '#FBF4E4'], ['green', 'เขียวอ่อน', '#E9F3E4'], ['dark', 'มืด', '#141B26']].map(([k, t, c]) => `<button type="button" data-w="${k}" aria-pressed="${rbg(r) === k}" style="--sw:${c}"><i></i>${t}</button>`).join('')}</div></div>
+          <div class="lb-aa-r"><span>ตัวเลข</span><div class="lb-seg"><button type="button" data-d="th" aria-pressed="${r.d !== 'ar'}">เลขไทย ๑๒๓</button><button type="button" data-d="ar" aria-pressed="${r.d === 'ar'}">อารบิก 123</button></div></div>
+          <div class="lb-aa-r"><span>โหมดโฟกัส<small>ซ่อนสารบัญและแถบข้าง</small></span><button type="button" class="lb-sw" data-fo aria-pressed="${!!r.fo}"><i></i></button></div>
           <button type="button" class="lb-aa-reset">คืนค่าเริ่มต้น</button>`; };
       paint();
       pn.addEventListener('click', e2 => { e2.stopPropagation(); const b = e2.target.closest('button'); if (!b) return; const r = RS.get();
-        if (b.dataset.s) r.s = +b.dataset.s; if (b.dataset.l) r.l = +b.dataset.l; if (b.dataset.f) r.f = b.dataset.f; if (b.dataset.w) r.w = b.dataset.w === '1';
-        if (b.classList.contains('lb-aa-reset')) RS.set({}); else RS.set(r); applyRead(); paint(); });
+        const prevD = r.d;
+        if (b.dataset.l) r.l = +b.dataset.l; if (b.dataset.f) r.f = b.dataset.f; if (b.dataset.w != null) r.w = b.dataset.w; if (b.dataset.d) r.d = b.dataset.d; if (b.hasAttribute('data-fo')) r.fo = !r.fo;
+        if (b.classList.contains('lb-aa-reset')) { RS.set({}); if (prevD === 'ar') return location.reload(); } else RS.set(r);
+        applyRead(); paint();
+        if (b.dataset.d && b.dataset.d !== (prevD || 'th')) { if (r.d === 'ar') { arabize($main.querySelector('[data-text]')); arabize($main.querySelector('.lb-toc')); } else location.reload(); } });
+      pn.addEventListener('input', e2 => { if (e2.target.type !== 'range') return; const r = RS.get(); r.s = +e2.target.value; r.v = 2; RS.set(r); applyRead(); pn.querySelector('.lb-aa-sz b').textContent = `${r.s + 1}/${SIZES.length}`; });
       acts.appendChild(pn); aa.setAttribute('aria-expanded', 'true');
       const off = ev => { if (!pn.contains(ev.target) && ev.target !== aa) { pn.remove(); aa.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', off); } };
       setTimeout(() => document.addEventListener('click', off));
@@ -726,6 +742,7 @@
       if (cur?.gsecs) gChip(s);
       frag.appendChild(s);
     }
+    arabize(frag);
     el.appendChild(frag);
   }
 
