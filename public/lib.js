@@ -77,6 +77,9 @@
   addEventListener('popstate', route);
   $main.addEventListener('click', e => { if (e.target.closest('[data-retry]')) route(); });
 
+  // ไอคอนเมนู (เข้าชุดกับหน้าเรียนรู้)
+  (() => { const I = { '/library': '📚', '/library?browse=1': '🗂️', '/library?saved=1': '🔖', '/guide': '🎓', '/library/admin': '🛠️', '/': '📄' };
+    document.querySelectorAll('.lb-topnav a, .lb-subnav a').forEach(a => { const i = I[a.getAttribute('href')]; if (i && !a.querySelector('.lb-nv-i')) a.insertAdjacentHTML('afterbegin', `<span class="lb-nv-i" aria-hidden="true">${i}</span> `); }); })();
   function markNav(which) {
     document.querySelectorAll('.lb-topnav a, .lb-subnav a').forEach(a => a.removeAttribute('aria-current'));
     const sel = { home: '.lb-topnav a[href="/library"]', browse: '.lb-topnav a[href="/library?browse=1"]', saved: '.lb-topnav a[href="/library?saved=1"]', admin: '.lb-admin-link' }[which];
@@ -294,6 +297,7 @@
     $main.querySelector('.lb-law-h h1').textContent = law.title;
     cur = { slug, title: law.title, law, v };
     renderAside(law, v);
+    loadGuides(tok, law);
     const sv = $main.querySelector('[data-savelaw]');
     const paintSave = () => { const on = !!store.law(slug)?.saved; sv.setAttribute('aria-pressed', on); sv.querySelector('span').textContent = on ? 'บันทึกแล้ว' : 'บันทึกกฎหมายนี้'; };
     paintSave();
@@ -403,6 +407,48 @@
     host.after(p); b.setAttribute('aria-expanded', 'true');
   });
 
+  // ---------- คู่มือภาษาง่ายที่อธิบายกฎหมาย/มาตรานี้ (จากหน้าเรียนรู้) ----------
+  const sk = k => String(k || '').replace(/[๐-๙]/g, d => TH.indexOf(d)).replace(/^\s*(มาตรา|ม\.)\s*/, '').replace(/\s+/g, '');
+  async function loadGuides(tok, law) {
+    let d; try { const r = await fetch('/api/guides/by-law?law=' + encodeURIComponent(law.title), { credentials: 'same-origin' }); d = await r.json(); } catch { return; }
+    if (tok !== viewToken || !d || !d.total) return;
+    cur.gsecs = d.secs;
+    const head = $main.querySelector('.lb-law-h');
+    head?.insertAdjacentHTML('beforeend', `<a class="lb-gband" href="#lb-gbox"><span class="lb-gband-i" aria-hidden="true">📘</span><span><b>มีคู่มือภาษาง่าย ${toTh(d.total.toLocaleString('en-US'))} เรื่อง</b> อธิบายกฎหมายฉบับนี้ด้วยเรื่องในชีวิตจริง<small>มาตราที่มีป้าย 📘 กดดูได้เลยว่าใช้กับเรื่องอะไร</small></span><em aria-hidden="true">›</em></a>`);
+    head?.querySelector('.lb-gband')?.addEventListener('click', e => { const b = document.getElementById('lb-gbox'); if (b) { e.preventDefault(); b.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    const aside = $main.querySelector('[data-aside]');
+    aside?.insertAdjacentHTML('afterbegin', `<section class="lb-box lb-gbox" id="lb-gbox"><h2>📘 ใช้กับเรื่องอะไรในชีวิตจริง</h2>
+      <p class="lb-gbox-s">คู่มือภาษาง่ายที่อ้างกฎหมายนี้บ่อยที่สุด</p>
+      <ol>${d.guides.map(g => `<li><a href="/guide/${esc(g.slug)}"><span aria-hidden="true">${esc(g.categoryIcon || '📘')}</span><span>${esc(g.title)}</span></a></li>`).join('')}</ol>
+      ${d.total > d.guides.length ? `<a class="lb-gbox-all" href="/guide?q=${encodeURIComponent(law.title.replace(/\s*\(.*$/, '').replace(/\s*(พ\.ศ\.|พุทธศักราช).*$/, ''))}">ดูคู่มือทั้งหมด ${toTh(d.total.toLocaleString('en-US'))} เรื่อง ›</a>` : ''}</section>`);
+    $main.querySelectorAll('.lb-s').forEach(gChip);
+  }
+  function gChip(sEl) {
+    if (sEl.querySelector('.lb-gchip')) return;
+    const n = cur?.gsecs?.[sk(sEl.dataset.key)]; if (!n) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'lb-gchip'; b.dataset.gsec = sk(sEl.dataset.key);
+    b.title = `มีคู่มือภาษาง่าย ${n} เรื่องอธิบายมาตรานี้`; b.setAttribute('aria-label', b.title);
+    b.innerHTML = `<span aria-hidden="true">📘</span>${toTh(n)}`;
+    b.addEventListener('click', e => { e.stopPropagation(); gPop(b); });
+    sEl.querySelector('.lb-s-g')?.appendChild(b);
+  }
+  async function gPop(btn) {
+    document.querySelector('.lb-gpop')?.remove();
+    const pop = document.createElement('div'); pop.className = 'lb-gpop'; pop.setAttribute('role', 'dialog');
+    const num = btn.closest('.lb-s')?.dataset.num || ('มาตรา ' + btn.dataset.gsec);
+    pop.innerHTML = `<div class="lb-gpop-h"><b>📘 ${esc(num)} ใช้กับเรื่องเหล่านี้</b><button type="button" aria-label="ปิด">×</button></div><div class="lb-gpop-b"><span class="sk" style="height:14px;width:80%"></span><span class="sk" style="height:14px;width:60%;margin-top:8px"></span></div>`;
+    btn.closest('.lb-s').appendChild(pop);
+    const close = () => { pop.remove(); document.removeEventListener('click', out, true); };
+    const out = e => { if (!pop.contains(e.target) && e.target !== btn) close(); };
+    setTimeout(() => document.addEventListener('click', out, true));
+    pop.querySelector('button').onclick = close;
+    try {
+      const r = await fetch(`/api/guides/by-law?law=${encodeURIComponent(cur.title)}&sec=${encodeURIComponent(btn.dataset.gsec)}`, { credentials: 'same-origin' });
+      const d = await r.json();
+      pop.querySelector('.lb-gpop-b').innerHTML = (d.items || []).length ? `<ul>${d.items.slice(0, 12).map(x => `<li><a href="/guide/${esc(x.slug)}#${esc(x.id)}"><small>${esc(x.categoryIcon || '')} ${esc(x.title.length > 70 ? x.title.slice(0, 70) + '…' : x.title)}</small>${x.q ? `<span>${esc(x.q)}</span>` : ''}</a></li>`).join('')}</ul>${d.items.length > 12 ? `<p class="lb-gpop-more">และอีก ${toTh(d.items.length - 12)} ข้อ</p>` : ''}` : '<p>ยังไม่มีคู่มือที่เปิดให้อ่าน</p>';
+    } catch { pop.querySelector('.lb-gpop-b').innerHTML = '<p>โหลดไม่สำเร็จ ลองอีกครั้ง</p>'; }
+  }
+
   function renderUnits(el, units, footnotes) {
     const frag = document.createDocumentFragment();
     for (const u of units) {
@@ -422,6 +468,7 @@
       s.append(g, bodyNode(u.body, footnotes));
       s.dataset.key = u.key || u.ord; s.dataset.num = u.number || '';
       if (cur && u.main !== false) decorate(s);
+      if (cur?.gsecs) gChip(s);
       frag.appendChild(s);
     }
     el.appendChild(frag);

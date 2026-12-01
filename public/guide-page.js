@@ -232,6 +232,7 @@
       }));
       let tq = 0;
       $qs.forEach(inp => inp.addEventListener('input', () => { $qs.forEach(o => { if (o !== inp) o.value = inp.value; }); clearTimeout(tq); tq = setTimeout(() => { const v = inp.value.trim(); if (v !== q) { q = v; reload(); } }, 300); }));
+      { const q0 = new URLSearchParams(location.search).get('q'); if (q0) { const inp = $qs.find(x => x.offsetParent) || $qs[0]; if (inp) { inp.value = q0.slice(0, 80); inp.dispatchEvent(new Event('input')); } } }
       $main.querySelector('.gd-auditbar')?.addEventListener('click', e => { const b = e.target.closest('[data-lvf]'); if (!b) return; lvF = lvF === b.dataset.lvf ? '' : b.dataset.lvf; $main.querySelectorAll('[data-lvf]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.lvf === lvF))); reload(); });
       $main.querySelectorAll('.gd-hot, .gd-side-hot').forEach(el => el.addEventListener('click', e => { const b = e.target.closest('[data-hot]'); if (!b) return; const inp = $qs.find(x => x.offsetParent) || $qs[0]; inp.value = b.dataset.hot; inp.dispatchEvent(new Event('input')); }));
 
@@ -905,7 +906,7 @@
 
   // ---------- แถบบน + เมนูย่อย: ไอคอน แคปซูล ตัวนับของฉัน (แต่งจาก JS ไม่แตะ guide.html) ----------
   (() => {
-    const ICON = { '/library': '📚', '/guide': '🎓', '/guide?mine=saved': '🗂️' };
+    const ICON = { '/library': '📚', '/guide': '🎓', '/guide?mine=saved': '🗂️', '/library?saved=1': '🔖' };
     document.querySelectorAll('.gd-subnav a').forEach(a => {
       const h = a.getAttribute('href') || '';
       if (ICON[h] && !a.querySelector('.gd-nv-i')) a.insertAdjacentHTML('afterbegin', `<span class="gd-nv-i" aria-hidden="true">${ICON[h]}</span>`);

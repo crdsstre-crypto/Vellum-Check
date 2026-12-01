@@ -82,11 +82,15 @@ function cleanGuide(g, file) {
 // แล้วทิ้งเนื้อหาเต็มไป · เนื้อหาเต็มอ่านจากไฟล์เฉพาะตอนมีคนเปิด และจำไว้ล่าสุด CACHE_MAX เรื่อง
 // (ถ้าวันหนึ่งย้ายไป Postgres แก้แค่ buildIndex/readGuide หน้าเว็บไม่ต้องแก้)
 const CACHE_MAX = 200;
+// ชื่อกฎหมาย/เลขมาตราแบบเทียบกันได้ระหว่างคู่มือกับคลัง (ตัดปี พ.ศ. วงเล็บ ช่องว่าง เลขไทย)
+const TDIG = s => String(s || '').replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d));
+export const lawKey = t => TDIG(t).replace(/\(.*?\)/g, '').replace(/พุทธศักราช/g, 'พ.ศ.').replace(/\s*พ\.ศ\.\s*\d{4}.*$/, '').replace(/[\s"“”]+/g, '');
+export const secKey = t => TDIG(t).replace(/^\s*(มาตรา|ม\.)\s*/, '').replace(/\s+/g, '');
 const plain = t => String(t || '').replace(/\*\*/g, '').toLowerCase();
 const cardOf = g => ({ slug: g.slug, title: g.title, category: g.category, categoryIcon: g.categoryIcon, categoryNote: g.categoryNote, scene: g.scene, mood: g.mood, cardText: g.cardText, minutes: g.minutes, updated: g.updated, reviewed: g.reviewed, intro: g.intro || g.summary[0] || '', hasVideo: !!g.video });
 
 export function buildIndex() {
-  const list = [];
+  const list = [], cites = new Map();   // cites: "ชื่อกฎหมาย|มาตรา" → [[slug, ข้อที่]]
   const seen = new Set();
   let files = [];
   try { files = fs.readdirSync(DIR).filter(f => f.endsWith('.json')); }
@@ -98,14 +102,16 @@ export function buildIndex() {
       seen.add(g.slug);
       // คำค้น: ชื่อเรื่อง ข้อความการ์ด บทนำ สรุป หัวข้อตอน และคำถามทุกข้อ
       const words = [g.title, g.cardText, g.intro, ...g.summary, ...g.sections.flatMap(s => [s.title, ...(s.items || []).map(i => i.q)])];
-      list.push({ card: cardOf(g), order: g.order, file: f, find: plain(words.join(' ')).slice(0, 2000) });   // จำกัดขนาดคำค้นต่อเรื่อง กันหน่วยความจำบวมเมื่อมีหลายหมื่นเรื่อง
+      list.push({ card: cardOf(g), order: g.order, file: f, find: plain(words.join(' ')).slice(0, 2000) });
+      let qn = 0;
+      for (const sec of g.sections) for (const it of sec.items) { qn++; for (const c of it.cite) if (c.law && c.sec) { const k = lawKey(c.law) + '|' + secKey(c.sec); if (!cites.has(k)) cites.set(k, []); cites.get(k).push([g.slug, qn]); } }   // จำกัดขนาดคำค้นต่อเรื่อง กันหน่วยความจำบวมเมื่อมีหลายหมื่นเรื่อง
     } catch (e) { console.error('[guides] ข้ามไฟล์', f, '—', e.message); }
   }
   // ในแต่ละหมวด เรื่องใหม่ (order มาก) ขึ้นก่อน
   list.sort((a, b) => a.card.category.localeCompare(b.card.category, 'th') || b.order - a.order || a.card.title.localeCompare(b.card.title, 'th'));
   const bySlug = new Map(list.map(x => [x.card.slug, x]));
   console.log(`[guides] สารบัญคู่มือ ${list.length} เรื่อง`);
-  return { list, bySlug };
+  return { list, bySlug, cites };
 }
 
 const cache = new Map();   // slug → เนื้อหาเต็ม (จำล่าสุด CACHE_MAX เรื่อง)
@@ -265,6 +271,36 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
       out.audit = audit.summary ? { at: audit.at, levels: audit.summary.levels } : null;
     }
     sendJson(req, res, { ...out, isAdmin: admin });
+  });
+
+  // คลังกฎหมาย ↔ คู่มือ: กฎหมายฉบับนี้/มาตรานี้ มีคู่มือภาษาง่ายเรื่องไหนอธิบาย
+  // ?law=ชื่อกฎหมาย → { total, secs:{มาตรา:จำนวนเรื่อง}, guides:[การ์ด 8 เรื่องที่อ้างบ่อยสุด] }
+  // ?law=…&sec=… → { items:[{ slug, title, category, categoryIcon, q, id }] }
+  app.get('/api/guides/by-law', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const admin = await viewerIsAdmin(req);
+    const lk = lawKey(str((req.query || {}).law, 200)), sk = secKey(str((req.query || {}).sec, 30));
+    if (!lk) return sendJson(req, res, { error: 'ไม่ได้ระบุกฎหมาย' }, 400);
+    const ok = slug => { const x = index.bySlug.get(slug); return x && (admin || visible(x.card)) ? x.card : null; };
+    const qOf = (slug, n) => { const g = readGuide(index, slug); return g ? g.sections.flatMap(s => s.items)[n - 1]?.q || '' : ''; };
+    if (sk) {
+      const seen = new Set(), items = [];
+      for (const [slug, n] of index.cites.get(lk + '|' + sk) || []) {
+        const c = ok(slug); if (!c || seen.has(slug + n)) continue; seen.add(slug + n);
+        items.push({ slug, title: c.title, category: c.category, categoryIcon: c.categoryIcon, id: 'q' + n, q: items.length < 12 ? qOf(slug, n) : '' });
+        if (items.length >= 30) break;
+      }
+      return sendJson(req, res, { items });
+    }
+    const secs = {}, per = new Map();
+    for (const [k, arr] of index.cites) {
+      if (!k.startsWith(lk + '|')) continue;
+      const set = new Set(arr.map(a => a[0]).filter(ok)); if (!set.size) continue;
+      secs[k.slice(lk.length + 1)] = set.size;
+      set.forEach(sl => per.set(sl, (per.get(sl) || 0) + 1));
+    }
+    const guides = [...per].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([sl]) => ok(sl));
+    sendJson(req, res, { total: per.size, secs, guides });
   });
 
   app.get('/api/guides/:slug', async (req, res) => {
