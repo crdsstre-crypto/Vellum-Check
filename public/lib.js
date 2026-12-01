@@ -531,8 +531,21 @@
       const lbl = (r.type === 'ส่วน' ? 'ส่วนที่' : r.type) + ' ' + r.no;
       r.a.innerHTML = r.type
         ? (depth === 0 ? `<span class="tn" aria-hidden="true">${esc(r.no)}</span><span class="tt"><small>${esc(lbl)}</small>${esc(r.name)}</span>`
-          : `<span class="tb" aria-hidden="true"></span><span class="tt"><small>${esc(lbl)}</small>${esc(r.name)}</span>`)
+          : `<span class="tl">${esc(r.type === 'ส่วน' ? 'ส่วนที่' : r.type)} ${esc(r.no)}</span><span class="tt">${esc(r.name)}</span>`)
         : `<span class="tn ti">${r.icon || '•'}</span><span class="tt">${esc(r.name)}</span>`;
+    });
+    // พับเก็บ: หัวข้อย่อย (หมวด/ส่วนที่) อยู่ใต้หัวข้อหลัก กดลูกศรเพื่อเปิด · หัวข้อที่กำลังอ่านเปิดเอง
+    [...tocEl.children].forEach(li => {
+      if (!li.classList.contains('td0')) return;
+      const kids = []; let n = li.nextElementSibling;
+      while (n && (n.classList.contains('td1') || n.classList.contains('td2') || n.hidden)) { kids.push(n); n = n.nextElementSibling; }
+      const vis = kids.filter(k => !k.hidden); if (!vis.length) return;
+      const ul = document.createElement('ol'); ul.className = 'tsub'; kids.forEach(k => ul.appendChild(k));
+      li.classList.add('hasSub'); li.appendChild(ul);
+      const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'tx'; bt.setAttribute('aria-label', 'เปิด/ปิดหัวข้อย่อย'); bt.setAttribute('aria-expanded', 'false');
+      bt.innerHTML = `<span>${vis.length}</span><i aria-hidden="true">›</i>`;
+      bt.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); const o = !li.classList.contains('open'); li.classList.toggle('open', o); bt.setAttribute('aria-expanded', String(o)); });
+      li.querySelector(':scope > a').after(bt);
     });
     const h = tocEl.closest('.lb-toc')?.querySelector('.lb-toc-h h2'); if (h) h.innerHTML = `สารบัญ <small>${rows.length} หัวข้อ</small>`;
   }
@@ -550,7 +563,7 @@
       bar.firstChild.style.width = (p * 100).toFixed(1) + '%';
       const hs = [...$main.querySelectorAll('.lb-head')]; let k = null; for (const h of hs) { if (h.getBoundingClientRect().top < 140) k = h.id; else break; }
       let onA = null; $main.querySelectorAll('.lb-toc a[data-ord]').forEach(a => { const on = 'h-' + a.dataset.ord === k; a.classList.toggle('on', on); if (on) onA = a; });
-      if (onA && onA !== lastOn) { lastOn = onA; const box = onA.closest('.lb-toc'); if (box && box.scrollHeight > box.clientHeight) { const r = onA.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top + 40 || r.bottom > b.bottom - 40) box.scrollTo({ top: onA.offsetTop - box.clientHeight / 2, behavior: 'smooth' }); } }
+      if (onA && onA !== lastOn) { const pl = onA.closest('.tsub')?.closest('li.hasSub'); $main.querySelectorAll('.lb-toc li.hasSub.cur').forEach(x => x.classList.remove('cur')); if (pl) { pl.classList.add('open', 'cur'); pl.querySelector('.tx')?.setAttribute('aria-expanded', 'true'); } lastOn = onA; const box = onA.closest('.lb-toc'); if (box && box.scrollHeight > box.clientHeight) { const r = onA.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top + 40 || r.bottom > b.bottom - 40) box.scrollTo({ top: onA.offsetTop - box.clientHeight / 2, behavior: 'smooth' }); } }
       const cv = $main.querySelector('.lb-cover'); if (cv) $main.querySelector('[data-acts]')?.classList.toggle('stuck', cv.getBoundingClientRect().bottom < 70);
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(calc); };

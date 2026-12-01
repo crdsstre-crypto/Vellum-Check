@@ -810,3 +810,27 @@ mark.hl { cursor: pointer; padding: 1px 0; border-radius: 0; }
 .lb-toc li.td2 > a .tt small { color: #a89878; font-weight: 600; }
 .lb-head, .lb-s { scroll-margin-top: 150px; }
 .lb-head.hit { box-shadow: 0 0 0 3px rgba(240, 138, 36, .45); transition: box-shadow .3s; }
+
+/* ===== v21 · สารบัญแบบพับเก็บ (แทนเส้นนำ/จุด) ===== */
+.lb-toc li.td1::before, .lb-toc li.td2::before, .lb-toc li.td2::after { display: none !important; }
+.lb-toc li.hasSub { position: relative; }
+.lb-toc li.td0 > a { padding-right: 46px !important; }
+.lb-toc .tx { position: absolute; right: 6px; top: 7px; display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 6px 0 8px; border: 1px solid #ECE6DA; border-radius: 999px; background: #fff; font: inherit; font-size: 11px; font-weight: 700; color: #9a8a6c; cursor: pointer; }
+.lb-toc .tx i { font-style: normal; font-size: 14px; line-height: 1; transition: transform .2s; display: inline-block; }
+.lb-toc li.open > .tx i { transform: rotate(90deg); }
+.lb-toc .tx:hover { border-color: color-mix(in srgb, var(--bk) 45%, #ECE6DA); color: color-mix(in srgb, var(--bk) 85%, #000); }
+.lb-toc .tsub { display: none; list-style: none; margin: 2px 0 8px 18px; padding: 4px; border-radius: 14px; background: color-mix(in srgb, var(--bk) 5%, #FBF9F5); border: 1px solid color-mix(in srgb, var(--bk) 12%, #EFEAE0); }
+.lb-toc li.open > .tsub { display: block; animation: lbIn .18s ease-out; }
+.lb-toc li.cur > a .tn { background: color-mix(in srgb, var(--bk) 20%, #fff); }
+.lb-toc .tsub a { display: flex !important; align-items: baseline; gap: 8px; padding: 6px 8px !important; border-radius: 10px; }
+.lb-toc .tsub li.td2 > a { padding-left: 20px !important; }
+.lb-toc .tsub .tl { flex: none; width: 52px; font-size: 11px; font-weight: 700; color: color-mix(in srgb, var(--bk) 70%, #6b6250); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lb-toc .tsub li.td2 .tl { width: 48px; color: #a89878; font-weight: 600; }
+.lb-toc .tsub .tt { padding-top: 0 !important; font-size: 13px; font-weight: 500; color: var(--ink-2); line-height: 1.45; display: block !important; }
+.lb-toc .tsub li.td1 .tt { font-weight: 600; color: #2b2f3a; }
+.lb-toc .tsub a:hover { background: #fff; }
+.lb-toc .tsub a.on { background: #fff !important; box-shadow: inset 3px 0 0 var(--bk), 0 2px 8px rgba(14, 26, 43, .06) !important; }
+.lb-toc .tsub a.on .tt { color: #14202E; font-weight: 700; } .lb-toc .tsub a.on .tl { color: var(--bk); }
+.lb-toc .tsub li.td1 > a { padding-left: 8px !important; } .lb-toc .tsub li.td2 > a { padding-left: 22px !important; }
+.lb-toc .tsub li.td2 .tl::before { content: "↳ "; opacity: .55; }
+.lb-toc .tsub li.td2 .tl { width: 62px; }
