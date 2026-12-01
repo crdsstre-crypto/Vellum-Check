@@ -525,8 +525,10 @@
       }
       const depth = r.type ? present.filter(o => o !== top).indexOf(r.type) : 0;
       li.className = 'td' + Math.max(0, depth);
+      const lbl = (r.type === 'ส่วน' ? 'ส่วนที่' : r.type) + ' ' + r.no;
       r.a.innerHTML = r.type
-        ? `<span class="tn" title="${esc(r.type)} ${esc(r.no)}">${esc(r.no)}</span><span class="tt"><small>${esc(r.type)} ${esc(r.no)}</small>${esc(r.name)}</span>`
+        ? (depth === 0 ? `<span class="tn" aria-hidden="true">${esc(r.no)}</span><span class="tt"><small>${esc(lbl)}</small>${esc(r.name)}</span>`
+          : `<span class="tb" aria-hidden="true"></span><span class="tt"><small>${esc(lbl)}</small>${esc(r.name)}</span>`)
         : `<span class="tn ti">${r.icon || '•'}</span><span class="tt">${esc(r.name)}</span>`;
     });
     const h = tocEl.closest('.lb-toc')?.querySelector('.lb-toc-h h2'); if (h) h.innerHTML = `สารบัญ <small>${rows.length} หัวข้อ</small>`;

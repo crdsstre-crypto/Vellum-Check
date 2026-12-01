@@ -784,3 +784,14 @@ mark.hl { cursor: pointer; padding: 1px 0; border-radius: 0; }
 .lb-toc li.td1::before, .lb-toc li.td2::before { content: ""; position: absolute; left: 20px; top: -2px; bottom: -2px; width: 2px; background: color-mix(in srgb, var(--bk) 15%, #EEE8DC); }
 .lb-toc li.td2 { position: relative; } .lb-toc li.td2::before { left: 38px; }
 .lb-toc a.on .tt small { color: color-mix(in srgb, var(--bk) 80%, #000); }
+
+/* ===== v19 · สารบัญ: ชั้นย่อยใช้ป้ายข้อความแทนเลขซ้ำ ===== */
+.lb-toc li.td1 > a, .lb-toc li.td2 > a { padding-left: 30px !important; gap: 8px; }
+.lb-toc li.td2 > a { padding-left: 48px !important; }
+.lb-toc li.td1::before { left: 21px; } .lb-toc li.td2::before { left: 39px; }
+.lb-toc a .tb { flex: none; width: 9px; height: 9px; margin-top: 9px; border-radius: 50%; background: #fff; border: 2px solid color-mix(in srgb, var(--bk) 55%, #ccc); position: relative; z-index: 1; margin-left: -12px; transition: background .15s; }
+.lb-toc li.td2 > a .tb { width: 7px; height: 7px; border-width: 2px; border-color: color-mix(in srgb, var(--bk) 30%, #ddd); }
+.lb-toc li.td1 > a .tt small, .lb-toc li.td2 > a .tt small { display: inline-block !important; margin: 0 0 2px; padding: 0 7px; border-radius: 6px; font-size: 10.5px; font-weight: 700; color: color-mix(in srgb, var(--bk) 75%, #000); background: color-mix(in srgb, var(--bk) 9%, #fff); }
+.lb-toc li.td2 > a .tt small { background: transparent; padding: 0; color: #9a8a6c; }
+.lb-toc li.td1 > a .tt, .lb-toc li.td2 > a .tt { display: flex; flex-direction: column; align-items: flex-start; padding-top: 2px !important; }
+.lb-toc li.td1 > a.on .tb, .lb-toc li.td2 > a.on .tb { background: var(--bk); border-color: var(--bk); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bk) 25%, transparent); }
