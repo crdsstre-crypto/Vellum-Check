@@ -370,6 +370,7 @@
     const tocEl = $main.querySelector('[data-toc]');
     tocEl.innerHTML = toc.heads.length ? toc.heads.map(h => `<li><a href="#h-${h.ord}" class="l-${esc(h.level || '')}" data-ord="${h.ord}"></a></li>`).join('') : '<li class="lb-empty" style="padding:4px 8px">ฉบับนี้ไม่มีการแบ่งหมวด</li>';
     tocEl.querySelectorAll('a').forEach((a, i) => { a.textContent = toc.heads[i].heading; });
+    prettyToc(tocEl, law.title);
     const keyOrd = new Map(toc.keys);
     cur.jump = async (key, from) => {
       const ord = keyOrd.get(key); if (!ord && ord !== 0) { toast('ไม่พบมาตรา ' + toTh(key) + ' ในฉบับนี้'); return; }
@@ -493,18 +494,43 @@
     host.after(p); b.setAttribute('aria-expanded', 'true');
   });
 
+  // สารบัญสวย: แยก "หมวด ๕" เป็นป้ายเลข + ชื่อ, รวมหัวที่ถูกตัดเป็น 2 บรรทัด (หมวด ๑ / บททั่วไป), ไอคอนบทพิเศษ
+  function prettyToc(tocEl, title) {
+    const [, bc] = bookOf(title); tocEl.closest('.lb-toc')?.style.setProperty('--bk', bc);
+    const RE = /^(ภาค|บรรพ|ลักษณะ|หมวด|ส่วนที่|ส่วน)\s*([๐-๙0-9]+(?:\s*\/\s*[๐-๙0-9]+)?)\s*(.*)$/;
+    const SPECIAL = [[/กำหนดโทษ/, '⚖️'], [/เฉพาะกาล/, '⏳'], [/ทั่วไป/, '📖'], [/นิยาม|บทวิเคราะห์ศัพท์/, '🔤']];
+    const as = [...tocEl.querySelectorAll('a')];
+    as.forEach((a, i) => {
+      if (a.dataset.merged) return;
+      const t = a.textContent.trim(), m = RE.exec(t);
+      if (m) {
+        let name = m[3].trim();
+        const nx = as[i + 1];
+        if (!name && nx && !RE.test(nx.textContent.trim())) { name = nx.textContent.trim(); nx.dataset.merged = '1'; nx.closest('li').hidden = true; }
+        a.innerHTML = `<span class="tn"><small>${esc(m[1])}</small>${esc(m[2].replace(/\s+/g, ''))}</span><span class="tt">${esc(name || m[1] + ' ' + m[2])}</span>`;
+        a.classList.add('tk-' + (m[1] === 'ส่วนที่' || m[1] === 'ส่วน' ? 'sub' : 'main'));
+      } else {
+        const sp = SPECIAL.find(x => x[0].test(t));
+        a.innerHTML = `<span class="tn ti">${sp ? sp[1] : '•'}</span><span class="tt">${esc(t)}</span>`; a.classList.add('tk-main');
+      }
+    });
+    const n = as.filter(a => !a.dataset.merged).length;
+    const h = tocEl.closest('.lb-toc')?.querySelector('.lb-toc-h h2'); if (h) h.innerHTML = `สารบัญ <small>${toTh(n)} หัวข้อ</small>`;
+  }
+
   // หน้าอ่านกฎหมาย: แถบความคืบหน้าบนจอ + ไฮไลต์หัวข้อในสารบัญตามที่อ่าน
   function lawSpy(tok) {
     document.querySelector('.lb-rprog')?.remove();
     const bar = document.createElement('div'); bar.className = 'lb-rprog'; bar.innerHTML = '<i></i>'; document.body.appendChild(bar);
-    let raf = 0;
+    let raf = 0, lastOn = null;
     const calc = () => {
       raf = 0;
       if (tok !== viewToken || !document.body.contains($main.querySelector('[data-text]'))) { bar.remove(); removeEventListener('scroll', on); return; }
       const t = $main.querySelector('[data-text]').getBoundingClientRect(), p = Math.max(0, Math.min(1, -t.top / Math.max(1, t.height - innerHeight * 0.7)));
       bar.firstChild.style.width = (p * 100).toFixed(1) + '%';
       const hs = [...$main.querySelectorAll('.lb-head')]; let k = null; for (const h of hs) { if (h.getBoundingClientRect().top < 140) k = h.id; else break; }
-      $main.querySelectorAll('.lb-toc a[data-ord]').forEach(a => a.classList.toggle('on', 'h-' + a.dataset.ord === k));
+      let onA = null; $main.querySelectorAll('.lb-toc a[data-ord]').forEach(a => { const on = 'h-' + a.dataset.ord === k; a.classList.toggle('on', on); if (on) onA = a; });
+      if (onA && onA !== lastOn) { lastOn = onA; const box = onA.closest('.lb-toc'); if (box && box.scrollHeight > box.clientHeight) { const r = onA.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top + 40 || r.bottom > b.bottom - 40) box.scrollTo({ top: onA.offsetTop - box.clientHeight / 2, behavior: 'smooth' }); } }
       const cv = $main.querySelector('.lb-cover'); if (cv) $main.querySelector('[data-acts]')?.classList.toggle('stuck', cv.getBoundingClientRect().bottom < 70);
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
