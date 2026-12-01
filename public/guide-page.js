@@ -903,6 +903,19 @@
     spotOff = () => { removeEventListener('scroll', on); hideToast(); spotOff = null; };
   }
 
+  // ---------- แถบบน + เมนูย่อย: ไอคอน แคปซูล ตัวนับของฉัน (แต่งจาก JS ไม่แตะ guide.html) ----------
+  (() => {
+    const ICON = { '/library': '📚', '/guide': '🎓', '/guide?mine=saved': '🗂️' };
+    document.querySelectorAll('.gd-subnav a').forEach(a => {
+      const h = a.getAttribute('href') || '';
+      if (ICON[h] && !a.querySelector('.gd-nv-i')) a.insertAdjacentHTML('afterbegin', `<span class="gd-nv-i" aria-hidden="true">${ICON[h]}</span>`);
+      if (/mine=/.test(h)) { const n = savedList().length + qsList().length; if (n) a.insertAdjacentHTML('beforeend', `<span class="gd-nv-n">${n > 99 ? '99+' : n}</span>`); }
+    });
+    const name = document.querySelector('.lb-name');
+    if (name && !name.querySelector('.gd-nv-tag')) { const t = [...name.childNodes].find(x => x.nodeType === 3 && x.textContent.trim()); if (t) { t.remove(); name.insertAdjacentHTML('beforeend', '<span class="gd-nv-tag">เรียนรู้</span>'); } }
+    document.querySelector('.lb-back')?.insertAdjacentHTML('afterbegin', '<span aria-hidden="true">📄 </span>');
+  })();
+
   // ---------- โหมดมืด: ตามการตั้งค่าเครื่อง หรือกดปุ่ม 🌙 ในแถบเมนู (จำไว้ในเครื่อง) ----------
   (() => {
     const mq = matchMedia('(prefers-color-scheme: dark)');
@@ -1414,6 +1427,27 @@ html.gd-dark .gd-cta.gd-cta2 { background: linear-gradient(135deg, #16263D, #223
   html.gd-dark .gd-side-hot button { background: #1E1710; border-color: #5A3D1D; color: #E0B878; }
   html.gd-dark .gd-side-mine { background: linear-gradient(135deg, #1E1710, #2A1F14); border-color: #5A3D1D; color: var(--ink); } html.gd-dark .gd-side-mine small { color: #E0B878; }
 }
+/* ===== แถบบน + เมนูย่อย (สวยขึ้น) ===== */
+.lb-top { background: linear-gradient(180deg, #0E1A2B, #12203A) !important; }
+.lb-mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(145deg, #FFB25C, #EE7A12); box-shadow: 0 4px 12px rgba(240, 138, 36, .35), inset 0 1px 0 rgba(255, 255, 255, .45); font-size: 19px; transition: transform .2s; }
+.lb-brand:hover .lb-mark { transform: rotate(-6deg) scale(1.05); }
+.lb-name b { font-size: 17px; letter-spacing: .01em; color: #fff; }
+.gd-nv-tag { display: inline-block; margin-left: 2px; font-size: 12.5px; font-weight: 700; color: #1b1006; background: #FFD7A8; border-radius: 999px; padding: 1px 10px; vertical-align: 2px; }
+.lb-back { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14) !important; border-radius: 999px !important; padding: 6px 14px !important; transition: background .15s, border-color .15s; }
+.lb-back:hover { background: #F08A24 !important; border-color: #F08A24 !important; color: #1b1006 !important; }
+.gd-subnav { gap: 6px !important; padding: 8px clamp(12px, 4vw, 40px) !important; background: #16263D !important; border-bottom: 1px solid rgba(255, 255, 255, .06); overflow-x: auto; scrollbar-width: none; }
+.gd-subnav::-webkit-scrollbar { display: none; }
+.gd-subnav a { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 6px 14px 6px 10px !important; border-radius: 999px; color: #B3BDCB !important; font-size: 14px; transition: background .15s, color .15s; box-shadow: none !important; }
+.gd-subnav a:hover { background: rgba(255, 255, 255, .07); color: #fff !important; }
+.gd-subnav a[aria-current="page"] { background: #fff; color: #14202E !important; font-weight: 700; box-shadow: 0 2px 10px rgba(0, 0, 0, .25) !important; }
+.gd-nv-i { font-size: 15px; line-height: 1; }
+.gd-nv-n { min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #F08A24; color: #1b1006; font-size: 11px; font-weight: 800; display: inline-grid; place-items: center; }
+.gd-theme { flex: none; border-radius: 999px !important; background: rgba(255, 255, 255, .06) !important; border-color: rgba(255, 255, 255, .14) !important; padding: 5px 12px !important; }
+.gd-theme:hover { border-color: #F08A24 !important; color: #fff !important; }
+html.gd-dark .lb-top { background: linear-gradient(180deg, #070D16, #0B1420) !important; }
+html.gd-dark .gd-subnav { background: #0F1826 !important; }
+html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b1006 !important; }
+@media (max-width: 520px) { .gd-subnav a { padding: 5px 11px 5px 8px !important; font-size: 13.5px; } .gd-nv-tag { font-size: 11.5px; padding: 1px 8px; } }
 @media (prefers-reduced-motion: reduce) { .gd-ctamid { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
