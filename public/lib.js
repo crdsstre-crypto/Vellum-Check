@@ -19,10 +19,18 @@
     return data;
   }
   const status = (s, label) => `<span class="lb-st ${esc(s)}">${esc(label || '')}</span>`;
-  const lawRow = l => `<li class="lb-row"><a href="/library/${esc(l.slug)}" data-nav>
-      <span class="lb-row-t">${esc(l.title)}</span>
-      <span class="lb-row-m"><span>${esc(l.docTypeLabel)}</span>${l.yearBE ? `<span>พ.ศ. ${toTh(l.yearBE)}</span>` : ''}${l.sections != null ? `<span>${toTh(l.sections)} มาตรา</span>` : ''}</span>
-      ${status(l.status, l.statusLabel)}</a></li>`;
+  const lawRow = l => { const [, c, i] = bookOf(l.title); return `<li class="lb-row lb-brow" style="--bk:${c}"><a href="/library/${esc(l.slug)}" data-nav data-lt="${esc(l.title)}">
+      <span class="lb-brow-sp" aria-hidden="true"></span><span class="lb-brow-i" aria-hidden="true">${i}</span>
+      <span class="lb-brow-b"><span class="lb-row-t">${esc(l.title.replace(/\s*\(ฉบับ.*$/, ''))}</span>
+      <span class="lb-row-m"><span>${esc(l.docTypeLabel)}</span>${l.yearBE ? `<span>พ.ศ. ${toTh(l.yearBE)}</span>` : ''}${l.sections != null ? `<span>${toTh(l.sections)} มาตรา</span>` : ''}<span class="lb-brow-g" hidden></span></span></span>
+      ${status(l.status, l.statusLabel)}<em class="lb-brow-go" aria-hidden="true">›</em></a></li>`; };
+  // ป้าย "📘 คู่มือ N เรื่อง" บนรายการกฎหมาย
+  let lawCounts = null;
+  const lkey = t => String(t || '').replace(/[๐-๙]/g, d => TH.indexOf(d)).replace(/\(.*?\)/g, '').replace(/พุทธศักราช/g, 'พ.ศ.').replace(/\s*พ\.ศ\.\s*\d{4}.*$/, '').replace(/[\s"“”]+/g, '');
+  async function markCounts(root) {
+    if (!lawCounts) { try { const r = await fetch('/api/guides/law-counts', { credentials: 'same-origin' }); lawCounts = (await r.json()).counts || {}; } catch { lawCounts = {}; } }
+    (root || document).querySelectorAll('a[data-lt]').forEach(a => { const n = lawCounts[lkey(a.dataset.lt)]; const g = a.querySelector('.lb-brow-g'); if (n && g) { g.hidden = false; g.textContent = `📘 คู่มือ ${toTh(n.toLocaleString('en-US'))} เรื่อง`; } });
+  }
   const skRows = n => Array.from({ length: n }, () => '<li class="lb-row" style="padding:14px 4px"><span class="sk" style="height:14px;width:70%"></span><span class="sk" style="height:10px;width:35%;margin-top:8px"></span></li>').join('');
   const errBox = (e, retry = true) => `<div class="lb-band" role="alert"><div><b>${esc(e.message)}</b>${retry ? '<br><button class="lb-btn" data-retry style="margin-top:8px">ลองอีกครั้ง</button>' : ''}</div></div>`;
 
@@ -170,6 +178,7 @@
       q('[data-types]').innerHTML = d.docTypes.map(t => `<a class="lb-chip" href="/library?type=${esc(t.key)}" data-nav>${esc(t.label)}<span class="n">${toTh(t.n)}</span></a>`).join('');
       q('[data-topics]').innerHTML = d.topics.length ? d.topics.map(t => `<a class="lb-topic2" href="/library?topic=${esc(t.key)}" data-nav>${ic(TOPIC_IC[t.key] || TOPIC_IC.contract)}<b>${esc(t.label)}</b><span>${toTh(t.n)} ฉบับ</span></a>`).join('') : '<p class="lb-empty">ยังไม่มีหมวดหมู่</p>';
       q('[data-popular]').innerHTML = d.popular.length ? d.popular.slice(0, 8).map(bookCard).join('') : '<p class="lb-empty">คลังยังว่าง</p>';
+      setTimeout(() => markCounts($main), 0);
       q('[data-latest]').innerHTML = d.latest.length ? d.latest.map(lawRow).join('') : '<li class="lb-empty">คลังยังว่าง แอดมินนำเข้าข้อมูลได้ที่หน้า "จัดการข้อมูล"</li>';
     } catch (e) { if (tok === viewToken) $main.querySelector('[data-latest]').innerHTML = `<li>${errBox(e)}</li>`; }
   }
@@ -215,7 +224,7 @@
       qs('[data-best] b').textContent = l.title;
     }
     if (laws.err) qs('[data-laws]').innerHTML = `<li>${errBox(laws.err)}</li>`;
-    else { qs('[data-c1]').textContent = toTh(laws.total || 0) + ' ฉบับ'; qs('[data-laws]').innerHTML = laws.items.length ? laws.items.slice(0, 8).map(lawRow).join('') : '<li class="lb-empty">ไม่มีกฎหมายที่ชื่อตรงกับคำค้น</li>'; }
+    else { qs('[data-c1]').textContent = toTh(laws.total || 0) + ' ฉบับ'; setTimeout(() => markCounts($main), 0); qs('[data-laws]').innerHTML = laws.items.length ? laws.items.slice(0, 8).map(lawRow).join('') : '<li class="lb-empty">ไม่มีกฎหมายที่ชื่อตรงกับคำค้น</li>'; }
     if (hits.err) { qs('[data-hits]').innerHTML = errBox(hits.err); return; }
     // ค้น "ชื่อ + มาตรา": เหลือเฉพาะมาตราของกฎหมายที่ชื่อตรง (ถ้ามี)
     if (pq.sec && pq.name && laws.items?.length) { const ok = new Set(laws.items.map(l => l.slug)); const f = hits.items.filter(h => ok.has(h.slug)); if (f.length) hits.items = f; }
@@ -250,9 +259,10 @@
     const cur = k => sp.get(k) || '';
     const opt = (obj, val, all) => `<option value="">${all}</option>` + Object.entries(obj).map(([k, v]) => `<option value="${esc(k)}"${k === val ? ' selected' : ''}>${esc(v)}</option>`).join('');
     $main.innerHTML = `
-      <div class="lb-browse-h"><h1>กฎหมายทั้งหมด</h1><span class="lb-count" data-count></span></div>
+      <div class="lb-browse-h2"><span class="lb-browse-m" aria-hidden="true">${window.VCMascot ? VCMascot.svg('wave', 72) : '📚'}</span>
+        <div><h1>ชั้นหนังสือกฎหมาย</h1><p>หยิบฉบับที่ต้องการ · ป้าย <b>📘</b> บอกว่ามีคู่มือภาษาง่ายอธิบายกี่เรื่อง</p></div><span class="lb-count" data-count></span></div>
       <form class="lb-filters" data-f>
-        <input name="q" type="search" placeholder="ค้นชื่อกฎหมาย" value="${esc(cur('q'))}" maxlength="100" aria-label="ค้นชื่อกฎหมาย">
+        <input name="q" type="search" placeholder="🔎 ค้นชื่อกฎหมาย เช่น แรงงาน หอพัก" value="${esc(cur('q'))}" maxlength="100" aria-label="ค้นชื่อกฎหมาย">
         <select name="type" aria-label="ประเภท">${opt(meta.docTypes, cur('type'), 'ทุกประเภท')}</select>
         <select name="topic" aria-label="หมวดหมู่">${opt(meta.topics, cur('topic'), 'ทุกหมวด')}</select>
         <select name="status" aria-label="สถานะ">${opt(meta.statuses, cur('status'), 'ทุกสถานะ')}</select>
@@ -273,6 +283,7 @@
       const d = await api('/laws?' + qs);
       if (tok !== viewToken) return;
       $main.querySelector('[data-count]').textContent = `พบ ${toTh(d.total)} ฉบับ`;
+      setTimeout(() => markCounts($main), 0);
       $main.querySelector('[data-list]').innerHTML = d.items.length ? d.items.map(lawRow).join('')
         : `<li class="lb-empty">ไม่พบกฎหมายที่ตรงกับเงื่อนไข ลองลดตัวกรองหรือค้นด้วยคำที่สั้นลง${cur('q') ? ' (ตอนนี้ค้นได้เฉพาะชื่อกฎหมาย)' : ''}</li>`;
       const pages = Math.ceil(d.total / d.pageSize);

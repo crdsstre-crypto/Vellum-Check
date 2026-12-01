@@ -578,3 +578,26 @@ mark.hl { cursor: pointer; padding: 1px 0; border-radius: 0; }
 .lb-ask-s { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; color: #5a4a30; }
 .lb-ask-s a { text-decoration: none; font-weight: 700; font-size: 12.5px; color: #1d4f91; background: #EEF5FF; border: 1px solid #BFD3F2; border-radius: 999px; padding: 2px 10px; }
 .lb-ask-more { display: block; margin-top: 12px; text-align: center; font-size: 13.5px; font-weight: 700; color: #E8791A; text-decoration: none; padding: 8px; border-radius: 12px; border: 1px dashed #F3C79A; background: rgba(255, 255, 255, .6); }
+
+/* ===== v9 · หน้ากฎหมายทั้งหมด: ชั้นหนังสือ ===== */
+.lb-browse-h2 { display: flex; align-items: center; gap: 14px; padding: 18px 22px; margin: 6px 0 14px; border-radius: 22px;
+  background: radial-gradient(circle at 0% 0%, rgba(255, 214, 102, .45), transparent 45%), linear-gradient(135deg, #FFF8EC, #FFEBD3); border: 1.5px solid #F3D3A8; }
+.lb-browse-h2 h1 { margin: 0; font-size: clamp(22px, 3vw, 30px); } .lb-browse-h2 p { margin: 2px 0 0; color: #5a4a30; font-size: 14px; }
+.lb-browse-h2 > div { flex: 1; min-width: 0; } .lb-browse-m { flex: none; line-height: 0; }
+.lb-browse-h2 .lb-count { flex: none; font-weight: 700; color: #9A4A06; background: #fff; border: 1px solid #F3C79A; border-radius: 999px; padding: 4px 12px; }
+.lb-filters { background: #fff; border: 1px solid #E8E1D2; border-radius: 18px; padding: 10px; gap: 8px; box-shadow: 0 6px 18px rgba(14, 26, 43, .05); }
+.lb-filters input, .lb-filters select { border-radius: 999px !important; border: 1.5px solid #E8E1D2 !important; background-color: #FBF8F2 !important; padding-left: 14px !important; }
+.lb-filters input:focus, .lb-filters select:focus { border-color: #F08A24 !important; outline: none; box-shadow: 0 0 0 3px rgba(240, 138, 36, .15); }
+.lb-list:has(.lb-brow) { border-top: 0; display: grid; gap: 10px; margin-top: 14px; }
+.lb-brow { border: 0 !important; }
+.lb-brow > a { position: relative; display: flex !important; align-items: center; gap: 14px; padding: 14px 16px 14px 26px !important; border-radius: 6px 16px 16px 6px; overflow: hidden;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bk) 9%, #fff), #fff 45%); border: 1px solid color-mix(in srgb, var(--bk) 20%, #E6EAF0); box-shadow: 0 3px 10px rgba(14, 26, 43, .05); transition: transform .15s, box-shadow .15s; }
+.lb-brow > a:hover { transform: translateX(4px); box-shadow: 0 10px 22px rgba(14, 26, 43, .1); background: linear-gradient(90deg, color-mix(in srgb, var(--bk) 14%, #fff), #fff 55%); }
+.lb-brow-sp { position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: linear-gradient(90deg, color-mix(in srgb, var(--bk) 80%, #000), var(--bk)); }
+.lb-brow-i { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 21px; background: #fff; box-shadow: 0 2px 8px color-mix(in srgb, var(--bk) 25%, transparent); }
+.lb-brow-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.lb-brow .lb-row-t { font-weight: 700; font-size: 15.5px; color: #14202E; }
+.lb-brow .lb-row-m { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.lb-brow-g { font-weight: 700; color: #9A4A06 !important; background: #FFF1E3; border-radius: 999px; padding: 0 9px; }
+.lb-brow-go { flex: none; font-style: normal; font-size: 22px; color: color-mix(in srgb, var(--bk) 70%, #999); transition: transform .15s; } .lb-brow > a:hover .lb-brow-go { transform: translateX(3px); }
+@media (max-width: 600px) { .lb-brow > a { flex-wrap: wrap; align-items: flex-start; padding-left: 20px !important; gap: 4px 12px; } .lb-brow-i { width: 36px; height: 36px; font-size: 18px; } .lb-brow-b { flex: 1 1 calc(100% - 52px); } .lb-brow > a > :not(.lb-brow-sp):not(.lb-brow-i):not(.lb-brow-b):not(.lb-brow-go) { margin-left: 48px; } .lb-brow-go { display: none; } .lb-browse-h2 { flex-wrap: wrap; padding: 14px 16px; gap: 8px 12px; } .lb-browse-m svg { width: 52px; height: auto; } .lb-browse-h2 > div { flex: 1 1 calc(100% - 70px); } .lb-browse-h2 .lb-count { margin-left: 64px; } .lb-filters input { flex: 1 1 100%; } }

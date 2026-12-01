@@ -322,6 +322,19 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
     sendJson(req, res, { terms: (() => { const syn = groups.filter(g => g.w === 3).map(g => g.alts[0]); const w = groups.filter(g => g.w === 2 && g.alts[0].length >= 4 && !syn.some(x => x.includes(g.alts[0]) || g.alts[0].includes(x))).map(g => g.alts[0]); return [...new Set([...syn, ...w])].slice(0, 5); })(), total: Math.min(scored.length, 60), guides: top.slice(0, 6).map(([, x]) => x.card), secs: secOut });
   });
 
+  // จำนวนคู่มือต่อกฎหมาย (ใช้ติดป้ายในรายการคลังกฎหมาย) · { lawKey: จำนวนเรื่อง }
+  let lcCache = { at: 0, pub: null, adm: null };
+  app.get('/api/guides/law-counts', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const admin = await viewerIsAdmin(req), k = admin ? 'adm' : 'pub';
+    if (!lcCache[k] || Date.now() - lcCache.at > 60e3) {
+      const per = new Map();
+      for (const [key, arr] of index.cites) { const lk = key.split('|')[0]; for (const [slug] of arr) { const x = index.bySlug.get(slug); if (!x || !(admin || visible(x.card))) continue; if (!per.has(lk)) per.set(lk, new Set()); per.get(lk).add(slug); } }
+      lcCache = { ...lcCache, at: Date.now(), [k]: Object.fromEntries([...per].map(([a, b]) => [a, b.size])) };
+    }
+    sendJson(req, res, { counts: lcCache[k] });
+  });
+
   // คลังกฎหมาย ↔ คู่มือ: กฎหมายฉบับนี้/มาตรานี้ มีคู่มือภาษาง่ายเรื่องไหนอธิบาย
   // ?law=ชื่อกฎหมาย → { total, secs:{มาตรา:จำนวนเรื่อง}, guides:[การ์ด 8 เรื่องที่อ้างบ่อยสุด] }
   // ?law=…&sec=… → { items:[{ slug, title, category, categoryIcon, q, id }] }
