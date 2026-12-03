@@ -69,7 +69,7 @@ function cleanGuide(g, file) {
     reviewed: g.reviewed === true,
     reviewer: str(g.reviewer, 120),
     intro: str(g.intro, 600),
-    summary: arr(g.summary).map(x => str(x, 300)).filter(Boolean).slice(0, 6),
+    summary: arr(g.summary).map(x => str(x, 600)).filter(Boolean).slice(0, 6),
     sections,
     redFlags: arr(g.redFlags).map(f => ({ text: str(f?.text, 300), note: str(f?.note, 400) })).filter(f => f.text).slice(0, 8),
     cta: g.cta && str(g.cta.text, 200) ? { text: str(g.cta.text, 200), button: str(g.cta.button, 60) || 'ตรวจสัญญา', href: /^\/[A-Za-z0-9_\-\/?=&#.]*$/.test(str(g.cta.href, 200)) ? str(g.cta.href, 200) : '/' } : null,
