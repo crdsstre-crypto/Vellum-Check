@@ -1043,3 +1043,23 @@ body.lb-fs-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .lb-fs-box, .lb-fs-bg { animation: none !important; } }
 @media (min-width: 601px) { .lb-filters > input[name="q"] { flex: 1 1 260px; min-width: 220px; } }
 .lb-fs-pop.sheet .lb-fs-l button:hover:not(.on) { background: none; }
+
+/* ===== v31 · สรุป 30 วินาทีแบบพื้นฐาน (ฉบับที่ยังไม่มีคู่มือ) + คำปรารภพับ + ป้ายคู่มือชัดขึ้น ===== */
+.lb-sum30.basic ol.lb-sum30-tops { display: grid; gap: 6px; }
+.lb-sum30.basic ol.lb-sum30-tops li a { font-weight: 600; font-size: 14px; }
+.lb-sum30.basic ol.lb-sum30-tops li.more { font-size: 12.5px; color: #8a5a1e; } .lb-sum30.basic ol.lb-sum30-tops li.more::before { content: "+"; background: #F3C79A; }
+.lb-sum30-q { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 760px) { .lb-sum30-q { grid-template-columns: 1fr; } }
+.lb-sum30-q li::before { content: none !important; }
+.lb-sum30-q a { display: flex; align-items: center; gap: 10px; width: 100%; text-decoration: none; color: #14202E; background: #fff; border: 1.5px solid #F3D3A8; border-radius: 14px; padding: 9px 12px; transition: border-color .15s, transform .15s, box-shadow .15s; }
+.lb-sum30-q a:hover { border-color: #E8791A; transform: translateY(-1px); box-shadow: 0 6px 14px rgba(232, 121, 26, .14); }
+.lb-sum30-q a:focus-visible { outline: 3px solid #E8791A; outline-offset: 2px; }
+.lb-sum30-q i { flex: none; font-style: normal; font-size: 18px; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #FFF4E6; }
+.lb-sum30-q span { display: flex; flex-direction: column; min-width: 0; } .lb-sum30-q b { font-size: 14px; }
+.lb-sum30-q small { margin: 0 !important; font-size: 12px !important; font-weight: 500 !important; color: #6B7280 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-sum30-note { margin: 10px 0 0; font-size: 12px; color: #9a8a6c; }
+.lb-preamble { position: relative; padding-top: 22px; }
+.lb-preamble::before { content: attr(data-label); position: absolute; top: 0; left: 0; font: 700 12px/1 var(--ui); color: #9a8a6c; letter-spacing: .02em; }
+.lb-preamble.clamp { max-height: 7.2em; }
+.lb-gchip { font-size: 12.5px; padding: 2px 9px 2px 7px; box-shadow: 0 2px 6px rgba(232, 121, 26, .15); }
+html.gd-dark .lb-sum30-q a, .lb-bg-dark .lb-sum30-q a { background: #1A2636; border-color: #3A4A60; color: #E6EAF0; }

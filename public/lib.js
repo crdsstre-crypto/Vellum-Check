@@ -414,6 +414,10 @@
     tocEl.querySelectorAll('a').forEach((a, i) => { a.textContent = toc.heads[i].heading; });
     prettyToc(tocEl, law.title); arabize(tocEl);
     const keyOrd = new Map(toc.keys);
+    { const nums = toc.keys.map(([k]) => String(k)).filter(k => /^\d+$/.test(k)).map(Number); cur.secRange = nums.length ? [Math.min(...nums), Math.max(...nums)] : null;
+      const ji = $main.querySelector('#jump'); if (ji) ji.placeholder = cur.secRange ? `${cur.secRange[0]}–${cur.secRange[1]}` : 'เลขมาตรา'; }
+    cur.ensureOrd = ord => ensure(ord);
+    sum30Basic(law, v, toc);
     cur.jump = async (key, from) => {
       const ord = keyOrd.get(key); if (!ord && ord !== 0) { toast('ไม่พบมาตรา ' + toTh(key) + ' ในฉบับนี้'); return; }
       await ensure(ord); const el = document.getElementById(keyId(key)); if (!el) return;
@@ -454,7 +458,7 @@
       e.preventDefault();
       const raw = e.target.n.value.replace(/[๐-๙]/g, d => TH.indexOf(d)).replace(/^\s*(มาตรา|ม\.)\s*/, '').replace(/\s*\/\s*/, '/').replace(/\s+/g, ' ').trim();
       const ord = keyOrd.get(raw);
-      if (!ord) { toast('ไม่พบมาตรา ' + toTh(raw || '?') + ' ในฉบับนี้'); return; }
+      if (!ord) { toast('ไม่พบมาตรา ' + toTh(raw || '?') + ' ในฉบับนี้' + (cur.secRange ? ` · ฉบับนี้มีมาตรา ${toTh(cur.secRange[0])}–${toTh(cur.secRange[1])}` : '')); return; }
       await ensure(ord); const el = document.getElementById(keyId(raw));
       if (el) { history.replaceState({}, '', '#' + el.id); el.scrollIntoView({ block: 'start', behavior: smooth() }); el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 1600); }
       e.target.n.blur();
@@ -485,7 +489,8 @@
   function renderPreamble(el, text) {
     const p = document.createElement('div'); p.className = 'lb-preamble'; p.textContent = text.replace(/\[[๐-๙0-9]+\]/g, '');
     el.appendChild(p);
-    if (text.length > 400) {
+    p.dataset.label = 'คำปรารภ';
+    if (text.length > 160) {
       p.classList.add('clamp');
       const b = document.createElement('button'); b.className = 'lb-btn lb-more-pre'; b.textContent = 'อ่านคำปรารภทั้งหมด';
       b.onclick = () => { p.classList.remove('clamp'); b.remove(); };
@@ -710,6 +715,27 @@
     addEventListener('scroll', on, { passive: true });
   }
 
+  // ---------- สรุปฉบับนี้ (แบบพื้นฐาน ใช้เมื่อยังไม่มีคู่มือภาษาง่าย): ทางลัดจากสารบัญ ----------
+  function sum30Basic(law, v, toc) {
+    const head = $main.querySelector('.lb-law-h'); if (!head || $main.querySelector('.lb-sum30')) return;
+    const heads = (toc.heads || []).filter(h => !/^(ภาค|บรรพ|ลักษณะ|หมวด)\s*[๐-๙0-9]+\s*(และ|ถึง|,)/.test(h.heading || ''));
+    const lv = heads.length ? heads[0].level : null, tops = heads.filter(h => h.level === lv);
+    const find = re => heads.find(h => re.test(h.heading || ''));
+    const keys = (toc.keys || []).map(([k]) => String(k)); const first = keys.find(k => /^\d+$/.test(k));
+    const short = t => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > 42 ? t.slice(0, 42) + '…' : t; };
+    const hl = (h, ic, label) => h ? `<li><a href="#h-${h.ord}" data-hord="${h.ord}"><i aria-hidden="true">${ic}</i><span><b>${label}</b>${short(h.heading) !== label ? `<small>${esc(short(h.heading))}</small>` : ''}</span></a></li>` : '';
+    const quick = [first ? `<li><a href="#${esc(keyId(first))}" data-xref="${esc(first)}"><i aria-hidden="true">▶️</i><span><b>เริ่มอ่านมาตราแรก</b><small>ข้ามคำปรารภไปที่ตัวบทเลย</small></span></a></li>` : '',
+      hl(find(/นิยาม/), '📖', 'คำนิยาม'), hl(find(/โทษ/), '⚠️', 'บทกำหนดโทษ'), hl(find(/เฉพาะกาล/), '⏳', 'บทเฉพาะกาล')].join('');
+    const stat = [`${esc(law.docTypeLabel || '')}`, law.yearBE ? `พ.ศ. ${toTh(law.yearBE)}` : '', `${toTh(v?.sections ?? keys.length)} มาตรา`, tops.length ? `${toTh(tops.length)} ${esc(String(tops[0].heading || '').split(/\s/)[0] || 'หมวด')}` : ''].filter(Boolean);
+    head.insertAdjacentHTML('afterend', `<section class="lb-sum30 basic"><div class="lb-sum30-h"><span aria-hidden="true">${window.VCMascot ? VCMascot.svg('point+smile+clip', 54) : '⚡'}</span><div><b>ฉบับนี้ใน 30 วินาที</b><small>${stat.join(' · ')}</small></div></div>
+      <div class="lb-sum30-g">${tops.length ? `<div><small>เนื้อหาหลักของฉบับนี้</small><ol class="lb-sum30-tops">${tops.slice(0, 6).map(h => `<li><a href="#h-${h.ord}" data-hord="${h.ord}">${esc(short(h.heading))}</a></li>`).join('')}${tops.length > 6 ? `<li class="more">และอีก ${toTh(tops.length - 6)} ส่วน · ดูในสารบัญ</li>` : ''}</ol></div>` : ''}
+      <div><small>ทางลัด</small><ul class="lb-sum30-q">${quick}</ul></div></div>
+      <p class="lb-sum30-note">ยังไม่มีคู่มือภาษาง่ายที่อธิบายฉบับนี้ · สรุปนี้จัดจากสารบัญของตัวบท</p></section>`);
+    const box = $main.querySelector('.lb-sum30.basic'); arabize(box);
+    box.addEventListener('click', async e => { const a = e.target.closest('[data-hord]'); if (!a) return; e.preventDefault(); const ord = +a.dataset.hord;
+      await cur.ensureOrd?.(ord); const el = document.getElementById('h-' + ord); if (el) { history.replaceState({}, '', '#h-' + ord); el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
+  }
+
   // ---------- คู่มือภาษาง่ายที่อธิบายกฎหมาย/มาตรานี้ (จากหน้าเรียนรู้) ----------
   const sk = k => String(k || '').replace(/[๐-๙]/g, d => TH.indexOf(d)).replace(/^\s*(มาตรา|ม\.)\s*/, '').replace(/\s+/g, '');
   async function loadGuides(tok, law) {
@@ -723,6 +749,7 @@
     { const cats = {}; d.guides.forEach(g => { cats[g.category] = (cats[g.category] || 0) + 1; });
       const top = Object.entries(d.secs).sort((a, b) => b[1] - a[1]).slice(0, 5);
       const nSec = Object.keys(d.secs).length;
+      $main.querySelector('.lb-sum30.basic')?.remove();
       head?.insertAdjacentHTML('afterend', `<section class="lb-sum30"><div class="lb-sum30-h"><span aria-hidden="true">${window.VCMascot ? VCMascot.svg('point+smile+clip', 54) : '⚡'}</span><div><b>สรุปฉบับนี้ใน 30 วินาที</b><small>จากคู่มือภาษาง่าย ${toTh(d.total)} เรื่องที่อ้างกฎหมายนี้</small></div></div>
         <div class="lb-sum30-g"><div><small>คนมักเจอกฎหมายนี้ในเรื่อง</small><p>${Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c]) => `<span class="lb-sum30-c">${esc(c)}</span>`).join('')}</p>
           <p class="lb-sum30-ex">เช่น ${d.guides.slice(0, 2).map(g => `<a href="/guide/${esc(g.slug)}">${esc(g.title.length > 48 ? g.title.slice(0, 48) + '…' : g.title)}</a>`).join(' · ')}</p></div>
@@ -739,7 +766,7 @@
     const n = cur?.gsecs?.[sk(sEl.dataset.key)]; if (!n) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'lb-gchip'; b.dataset.gsec = sk(sEl.dataset.key);
     b.title = `มีคู่มือภาษาง่าย ${n} เรื่องอธิบายมาตรานี้`; b.setAttribute('aria-label', b.title);
-    b.innerHTML = `<span aria-hidden="true">📘</span>${toTh(n)}`;
+    b.innerHTML = `<span aria-hidden="true">📘</span>คู่มือ ${toTh(n)}`;
     b.addEventListener('click', e => { e.stopPropagation(); gPop(b); });
     sEl.querySelector('.lb-s-g')?.appendChild(b);
   }
