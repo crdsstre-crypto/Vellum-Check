@@ -365,6 +365,70 @@
     </section>`;
   }
 
+  // ---------- ศัพท์กฎหมาย: ขีดเส้นประใต้คำ กดแล้วเห็นคำอธิบายภาษาง่าย (public/legal-terms.js) ----------
+  const TERM_PRE = { 'ประมาท': '(?<!หมิ่น)', 'ฎีกา': '(?<!กฤษ)', 'ยอมความ': '(?<!ประนอม)' };
+  const TERM_NOT = { 'ตัวการ': '(?!์)', 'พินัย': '(?!กรรม)', 'ผู้ทรง': '(?!สิทธิ)', 'ตัวแทน': '(?!จำหน่าย|ขาย)', 'วรรค': '(?!ตอน)' };
+  let termIdx = null;
+  function termIndex() {
+    if (termIdx || !window.VELLUM_TERMS) return termIdx;
+    const map = new Map(); VELLUM_TERMS.forEach(x => [x.t, ...(x.a || [])].forEach(w => map.set(w, x)));
+    const words = [...map.keys()].sort((a, b) => b.length - a.length);
+    termIdx = { map, re: new RegExp(words.map(w => (TERM_PRE[w] || '') + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (TERM_NOT[w] || '')).join('|'), 'g') };
+    return termIdx;
+  }
+  function markTerms(g) {
+    const ix = termIndex(); if (!ix) return;
+    const found = new Map();
+    const groups = [[...$main.querySelectorAll('.gd-sum li')]];
+    $main.querySelectorAll('.gd-h2').forEach(h => { const grp = []; let el = h.nextElementSibling; while (el && !el.classList.contains('gd-h2')) { grp.push(...el.querySelectorAll('.gd-a, .gd-flag')); if (el.matches('.gd-a, .gd-flag')) grp.push(el); el = el.nextElementSibling; } groups.push(grp); });
+    groups.forEach(grp => {
+      const seen = new Set();
+      grp.forEach(box => {
+        const tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.gd-own, button, a, .gd-vd, .gd-term') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+        const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+        nodes.forEach(nd => {
+          const t = nd.nodeValue; ix.re.lastIndex = 0; let m, pos = 0; const frag = document.createDocumentFragment(); let hit = false;
+          while ((m = ix.re.exec(t))) {
+            const x = ix.map.get(m[0]); if (!x || seen.has(x.t)) continue;
+            seen.add(x.t); found.set(x.t, x); hit = true;
+            frag.append(t.slice(pos, m.index));
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'gd-term'; b.dataset.t = x.t; b.textContent = m[0]; b.setAttribute('aria-label', m[0] + ' — ดูคำอธิบาย');
+            frag.append(b); pos = m.index + m[0].length;
+          }
+          if (hit) { frag.append(t.slice(pos)); nd.replaceWith(frag); }
+        });
+      });
+    });
+    if (!found.size) return;
+    const leg = $main.querySelector('.gd-legend');
+    const box = document.createElement('details'); box.className = 'gd-terms';
+    box.innerHTML = `<summary>📖 ศัพท์กฎหมายในเรื่องนี้ <b>${toTh(found.size)} คำ</b> <small>กดคำที่มีเส้นประใต้ได้ทุกที่</small></summary><div class="gd-terms-l">${[...found.values()].map(x => `<button type="button" class="gd-term chip" data-t="${esc(x.t)}">${esc(x.t)}</button>`).join('')}</div>`;
+    (leg || $main.querySelector('.gd-meta'))?.after(box);
+  }
+  function closeTip() { document.querySelector('.gd-tip')?.remove(); document.removeEventListener('keydown', tipKey); }
+  function tipKey(e) { if (e.key === 'Escape') closeTip(); }
+  function openTerm(btn) {
+    const x = termIndex()?.map.get(btn.dataset.t); if (!x) return;
+    closeTip();
+    const tip = document.createElement('div'); tip.className = 'gd-tip'; tip.setAttribute('role', 'dialog'); tip.setAttribute('aria-label', x.t);
+    tip.innerHTML = `<div class="gd-tip-h"><b>${esc(x.t)}</b><button type="button" class="gd-tip-x" aria-label="ปิด">✕</button></div>
+      <p class="gd-tip-d">${esc(x.d)}</p>${x.e ? `<p class="gd-tip-e"><span>ตัวอย่าง</span>${esc(x.e)}</p>` : ''}
+      <div class="gd-tip-f">${x.s ? `<button type="button" class="gd-tip-law">อ่านตัวบท ${esc(lawShort(x.s[0]))} ม.${esc(toTh(x.s[1]))} ›</button>` : ''}<small>💬 คำอธิบายภาษาง่ายโดย Vellum</small></div>`;
+    document.body.appendChild(tip);
+    if (innerWidth >= 700) {
+      const r = btn.getBoundingClientRect(), w = tip.offsetWidth;
+      tip.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px';
+      const below = r.bottom + 8 + tip.offsetHeight < innerHeight;
+      tip.style.top = (below ? r.bottom + 8 : r.top - tip.offsetHeight - 8) + scrollY + 'px';
+      tip.classList.add('pop');
+    } else tip.classList.add('sheet');
+    tip.querySelector('.gd-tip-x').addEventListener('click', closeTip);
+    tip.querySelector('.gd-tip-law')?.addEventListener('click', () => { const f = document.createElement('button'); f.dataset.law = x.s[0]; f.dataset.sec = x.s[1]; f.dataset.easy = ''; closeTip(); openCite(f); });
+    document.addEventListener('keydown', tipKey);
+    tip.querySelector('.gd-tip-x').focus({ preventScroll: true });
+  }
+  document.addEventListener('click', e => { const t = e.target.closest('.gd-term'); if (t) { e.stopPropagation(); return openTerm(t); } if (!e.target.closest('.gd-tip')) closeTip(); }, true);
+
   // ---------- อ่านคู่มือ ----------
   const citeBtn = c => c.law
     ? `<button type="button" class="gd-law" data-law="${esc(c.law)}" data-sec="${esc(c.sec)}" data-easy="${esc(c.easy || '')}">${esc(lawShort(c.law))} มาตรา ${esc(toTh(c.sec))} ›</button>`
@@ -430,6 +494,7 @@
     voteBox(g);
     reveal();
     qLinks(g);
+    markTerms(g);
     if (g.isAdmin && g.audit) {
       g.audit.issues.forEach(i => { if (i.q) document.getElementById(i.q)?.classList.add('gd-flagged', 'lv-' + i.lv); });
       $main.querySelector('.gd-audit')?.addEventListener('click', e => { const a = e.target.closest('[data-goq]'); if (!a) return; e.preventDefault(); const el = document.getElementById(a.dataset.goq); el?.scrollIntoView({ behavior: 'smooth', block: 'center' }); el?.classList.add('gd-flash'); setTimeout(() => el?.classList.remove('gd-flash'), 2400); });
