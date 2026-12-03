@@ -992,3 +992,16 @@ html.lb-bg-dark.lb-focus .lb-acts { background: #141B26; border-color: #263244; 
   .lb-browse-h2 { padding: 12px 14px; margin-bottom: 10px; } .lb-browse-h2 p { display: none; } .lb-browse-m svg { width: 44px !important; }
   .lb-filters { padding: 8px; gap: 6px; } .lb-filters select { flex: 1 1 calc(50% - 6px); min-width: 0; }
 }
+
+/* ===== v28 · การ์ดหมวด: สีชัดขึ้น อ่านง่ายขึ้น (เดิมจางเกินไป) ===== */
+.lb-topic3 { background: #fff !important; border: 1px solid color-mix(in srgb, var(--tc) 28%, #E3E7EE) !important; box-shadow: 0 1px 0 color-mix(in srgb, var(--tc) 18%, transparent), 0 6px 16px rgba(14, 26, 43, .06) !important; padding-left: 20px !important; }
+.lb-topic3::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--tc); }
+.lb-topic3::after { right: -30px !important; bottom: -36px !important; width: 110px !important; height: 110px !important; background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--tc) 22%, #fff), color-mix(in srgb, var(--tc) 8%, #fff) 70%) !important; opacity: .9; }
+.lb-topic3-e { background: color-mix(in srgb, var(--tc) 16%, #fff) !important; border: 1.5px solid color-mix(in srgb, var(--tc) 35%, #fff); box-shadow: 0 4px 10px color-mix(in srgb, var(--tc) 22%, transparent) !important; font-size: 26px; }
+.lb-topic3-b b { color: color-mix(in srgb, var(--tc) 72%, #0E1622) !important; font-weight: 700; font-size: 15px; }
+.lb-topic3-b small { color: #4F5A6C !important; }
+.lb-topic3-n { color: #fff !important; background: var(--tc) !important; border-color: transparent !important; font-weight: 700 !important; }
+.lb-topic3-n::before { content: "" !important; }
+.lb-topic3:hover { border-color: var(--tc) !important; box-shadow: 0 14px 28px color-mix(in srgb, var(--tc) 22%, transparent) !important; }
+.lb-topic3:focus-visible { outline: 3px solid var(--tc); outline-offset: 2px; }
+@media (max-width: 600px) { .lb-topic3 { padding-left: 14px !important; } .lb-topic3::before { width: 4px; } .lb-topic3-e { font-size: 17px; } }
