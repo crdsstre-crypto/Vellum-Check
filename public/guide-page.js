@@ -1402,6 +1402,8 @@ html.gd-dark .gd-cta.gd-cta2 { background: linear-gradient(135deg, #16263D, #223
   .gd-lay { grid-template-columns: 252px minmax(0, 1fr); }
   .gd-main.is-list > .gd-hot { display: none; }
   .gd-side { gap: 3px; padding: 14px 12px; border-radius: 20px; border-color: #E8E1D2; box-shadow: 0 10px 28px rgba(14, 26, 43, .07); top: 80px; max-height: calc(100vh - 100px); overflow: auto; scrollbar-width: thin; }
+  .gd-side > * { flex-shrink: 0; } /* จอโน้ตบุ๊กเตี้ย: กันแถวหมวดถูกบีบจนตัวหนังสือซ้อน ให้เลื่อนในกล่องแทน */
+  .gd-side-c { min-height: 46px; }
   .gd-side-hero { display: flex; align-items: center; gap: 8px; padding: 2px 4px 10px; } .gd-side-hero svg { flex: none; }
   .gd-side-hero p { margin: 0; line-height: 1.3; } .gd-side-hero b { display: block; font-size: 15px; } .gd-side-hero small { font-size: 12px; color: var(--ink-3); }
   .gd-side .gd-search input { border-radius: 12px; padding-top: 10px; padding-bottom: 10px; }
