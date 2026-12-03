@@ -743,17 +743,24 @@
     if (tok !== viewToken || !d || !d.total) return;
     cur.gsecs = d.secs;
     const head = $main.querySelector('.lb-law-h');
-    head?.insertAdjacentHTML('beforeend', `<a class="lb-gband" href="#lb-gbox"><span class="lb-gband-i" aria-hidden="true">📘</span><span><b>มีคู่มือภาษาง่าย ${toTh(d.total.toLocaleString('en-US'))} เรื่อง</b> อธิบายกฎหมายฉบับนี้ด้วยเรื่องในชีวิตจริง<small>มาตราที่มีป้าย 📘 กดดูได้เลยว่าใช้กับเรื่องอะไร</small></span><em aria-hidden="true">›</em></a>`);
-    head?.querySelector('.lb-gband')?.addEventListener('click', e => { const b = document.getElementById('lb-gbox'); if (b) { e.preventDefault(); b.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
     // สรุปฉบับนี้ใน 30 วินาที: ใช้กับเรื่องอะไร (จากหมวดของคู่มือ) + มาตราที่คู่มืออ้างบ่อยสุด
-    { const cats = {}; d.guides.forEach(g => { cats[g.category] = (cats[g.category] || 0) + 1; });
-      const top = Object.entries(d.secs).sort((a, b) => b[1] - a[1]).slice(0, 5);
-      const nSec = Object.keys(d.secs).length;
+    { const cats = {}, cIc = {}; d.guides.forEach(g => { cats[g.category] = (cats[g.category] || 0) + 1; cIc[g.category] = cIc[g.category] || g.categoryIcon || '📘'; });
+      const top = Object.entries(d.secs).sort((a, b) => b[1] - a[1]).slice(0, 5), mx = top.length ? top[0][1] : 1;
+      const nSec = Object.keys(d.secs).length, cl = (t, n) => t.length > n ? t.slice(0, n) + '…' : t;
       $main.querySelector('.lb-sum30.basic')?.remove();
-      head?.insertAdjacentHTML('afterend', `<section class="lb-sum30"><div class="lb-sum30-h"><span aria-hidden="true">${window.VCMascot ? VCMascot.svg('point+smile+clip', 54) : '⚡'}</span><div><b>สรุปฉบับนี้ใน 30 วินาที</b><small>จากคู่มือภาษาง่าย ${toTh(d.total)} เรื่องที่อ้างกฎหมายนี้</small></div></div>
-        <div class="lb-sum30-g"><div><small>คนมักเจอกฎหมายนี้ในเรื่อง</small><p>${Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c]) => `<span class="lb-sum30-c">${esc(c)}</span>`).join('')}</p>
-          <p class="lb-sum30-ex">เช่น ${d.guides.slice(0, 2).map(g => `<a href="/guide/${esc(g.slug)}">${esc(g.title.length > 48 ? g.title.slice(0, 48) + '…' : g.title)}</a>`).join(' · ')}</p></div>
-        <div><small>มาตราที่ควรอ่านก่อน (ถูกอ้างบ่อยสุด จาก ${toTh(nSec)} มาตรา)</small><ol>${top.map(([k, n]) => `<li><a href="#${esc(keyId(k))}" data-xref="${esc(k)}">มาตรา ${esc(toTh(k))}</a><span>📘 ${toTh(n)} เรื่อง</span></li>`).join('')}</ol></div></div></section>`); }
+      head?.insertAdjacentHTML('afterend', `<section class="lb-sum30 lb-s30" aria-label="สรุปฉบับนี้ใน 30 วินาที">
+        <div class="lb-s30-h"><span class="lb-s30-m" aria-hidden="true">${window.VCMascot ? VCMascot.svg('point+smile+clip', 58) : '⚡'}</span>
+          <div class="lb-s30-t"><b>สรุปฉบับนี้ใน 30 วินาที</b><small>จากคู่มือภาษาง่ายที่อ้างกฎหมายฉบับนี้</small></div>
+          <a class="lb-s30-all" href="#lb-gbox" data-gall><b>📘 ${toTh(d.total.toLocaleString('en-US'))}</b><span>คู่มือ</span></a></div>
+        <div class="lb-s30-g">
+          <div class="lb-s30-col"><h3><i aria-hidden="true">🧭</i>คนมักเจอกฎหมายนี้ในเรื่อง</h3>
+            <div class="lb-s30-cats">${Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([c, n]) => `<span><i aria-hidden="true">${esc(cIc[c])}</i>${esc(c)}<em>${toTh(n)}</em></span>`).join('')}</div>
+            <h3><i aria-hidden="true">💡</i>ตัวอย่างเรื่องจริง</h3>
+            <div class="lb-s30-ex">${d.guides.slice(0, 2).map(g => `<a href="/guide/${esc(g.slug)}"><i aria-hidden="true">${esc(g.categoryIcon || '📘')}</i><span>${esc(cl(g.title, 70))}</span><em aria-hidden="true">›</em></a>`).join('')}</div></div>
+          <div class="lb-s30-col"><h3><i aria-hidden="true">⭐</i>มาตราที่ควรอ่านก่อน<small>ถูกอ้างบ่อยสุด จาก ${toTh(nSec.toLocaleString('en-US'))} มาตราที่มีคู่มือ</small></h3>
+            <ol class="lb-s30-top">${top.map(([k, n], i) => `<li><a href="#${esc(keyId(k))}" data-xref="${esc(k)}"><span class="r">${toTh(i + 1)}</span><span class="k">มาตรา ${esc(toTh(k))}</span><span class="bar" aria-hidden="true"><i style="width:${Math.max(8, n / mx * 100).toFixed(0)}%"></i></span><span class="n">${toTh(n)} เรื่อง</span></a></li>`).join('')}</ol></div>
+        </div></section>`);
+      $main.querySelector('[data-gall]')?.addEventListener('click', e => { const b = document.getElementById('lb-gbox'); if (b) { e.preventDefault(); b.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }); }
     const aside = $main.querySelector('[data-aside]');
     aside?.insertAdjacentHTML('afterbegin', `<section class="lb-box lb-gbox" id="lb-gbox"><h2>📘 ใช้กับเรื่องอะไรในชีวิตจริง</h2>
       <p class="lb-gbox-s">คู่มือภาษาง่ายที่อ้างกฎหมายนี้บ่อยที่สุด</p>
