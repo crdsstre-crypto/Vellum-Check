@@ -83,7 +83,10 @@
   // ---------- รายการ "เรียนรู้" ----------
   // **คำ** ในข้อความการ์ด = ไฮไลต์ (escape ก่อนเสมอ แล้วค่อยแปลงเป็น <mark>)
   const hl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>');
-  const hlA = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<mark class="gd-hl">$1</mark>');   // คำสำคัญในคำตอบ/สรุป
+  // ข้อความในวงเล็บแบบ "(ข้อสังเกตของผม)" "(คำแนะนำเป็นของผม)" = คำอธิบายของ Vellum ไม่ใช่ถ้อยคำตามตัวบท → ป้ายแยกให้เห็นชัด
+  const OWN_RE = /\(([^()]*?(?:ของผม|คำแนะนำของ|ข้อสังเกตของ)[^()]*?)\)/g;
+  const ownTag = h => h.replace(OWN_RE, (m, t) => `<span class="gd-own" title="ส่วนนี้เป็นคำอธิบาย/คำแนะนำของ Vellum ไม่ใช่ถ้อยคำตามตัวบท">💬 ${t.replace(/ของผม/g, 'ของ Vellum')}</span>`);
+  const hlA = s => ownTag(esc(s).replace(/\*\*(.+?)\*\*/g, '<mark class="gd-hl">$1</mark>'));   // คำสำคัญในคำตอบ/สรุป
   // ป้ายคำตอบ: คำถามแบบ "…ไหม?" ที่คำตอบขึ้นต้นด้วย ได้/ไม่ได้/ต้อง/ไม่ต้อง ตามด้วยเว้นวรรค → ป้ายสีนำหน้า แล้วตัดคำซ้ำออก
   const VD = { 'ได้': ['ok', '✅ ได้'], 'ไม่ได้': ['no', '❌ ไม่ได้'], 'ต้อง': ['must', '⚠️ ต้อง'], 'ไม่ต้อง': ['free', '🆗 ไม่ต้อง'] };
   const ansHtml = (q, a) => {
@@ -299,6 +302,30 @@
     } catch (e) { $main.innerHTML = errBox(e); }
   }
 
+  // ---------- กล่อง "ตรวจสอบกับกฎหมายต้นฉบับ": รวมทุกมาตราที่อ้าง + วันที่ + สถานะการตรวจ + คำเตือนเรื่องที่ขึ้นกับข้อเท็จจริง/ประกาศ ----------
+  function verifyBox(g) {
+    const by = new Map();
+    g.sections.forEach(s => s.items.forEach(it => (it.cite || []).forEach(c => { if (!c.law) return; if (!by.has(c.law)) by.set(c.law, new Map()); const m = by.get(c.law); if (!m.has(String(c.sec))) m.set(String(c.sec), c); })));
+    if (!by.size) return '';
+    const num = k => { const m = String(k).replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d)).match(/\d+/); return m ? +m[0] : 9e9; };
+    const nSec = [...by.values()].reduce((n, m) => n + m.size, 0);
+    const all = [g.summary.join(' '), ...g.sections.flatMap(s => s.items.map(it => it.a))].join(' ');
+    const dep = /กฎกระทรวง|ประกาศ(?:ของ)?(?:ท้องถิ่น|กระทรวง|คณะกรรมการ|อธิบดี|กรม|นายทะเบียน)|ข้อบัญญัติ|ระเบียบ(?:กระทรวง|กรม)|ตามที่.{0,20}กำหนด|ประกาศเขต|เจ้าพนักงานท้องถิ่น|รัฐมนตรี(?:ประกาศ|กำหนด)|ดุลพินิจ|แล้วแต่กรณี|ข้อเท็จจริง/.test(all);
+    const lawName = l => l.replace(/\s*(พ\.ศ\.|พุทธศักราช).*$/, '');
+    return `<section class="gd-verify" id="gd-verify" aria-labelledby="gd-verify-h">
+      <h2 id="gd-verify-h"><span aria-hidden="true">🔎</span>ตรวจสอบกับกฎหมายต้นฉบับ</h2>
+      <p class="gd-verify-s">คู่มือนี้อ้าง <b>${toTh(nSec)} มาตรา</b> จาก <b>${toTh(by.size)} ฉบับ</b> · กดเลขมาตราเพื่ออ่านถ้อยคำจริงจากคลังกฎหมาย แล้วเทียบกับคำอธิบายด้านบนได้เลย</p>
+      <ul class="gd-verify-l">${[...by].map(([law, m]) => `<li><div class="gd-verify-law"><b>${esc(law)}</b><a href="/library?q=${encodeURIComponent(lawName(law))}">เปิดทั้งฉบับ ›</a></div>
+        <div class="gd-verify-secs">${[...m.values()].sort((a, b) => num(a.sec) - num(b.sec)).map(c => `<button type="button" class="gd-law" data-law="${esc(c.law)}" data-sec="${esc(c.sec)}" data-easy="${esc(c.easy || '')}">มาตรา ${esc(toTh(c.sec))}</button>`).join('')}</div></li>`).join('')}</ul>
+      <dl class="gd-verify-m">
+        <div><dt>ที่มาของตัวบท</dt><dd>ฉบับรวมของสำนักงานคณะกรรมการกฤษฎีกา ในคลังกฎหมาย Vellum</dd></div>
+        ${g.updated ? `<div><dt>คู่มืออัปเดตล่าสุด</dt><dd>${esc(thDate(g.updated))}</dd></div>` : ''}
+        <div><dt>สถานะการตรวจ</dt><dd>${g.reviewed ? `✓ ตรวจโดยนักกฎหมาย${g.reviewer ? ' · ' + esc(g.reviewer) : ''}` : '⏳ ยังไม่ได้ตรวจโดยนักกฎหมาย · ตรวจเทียบตัวบทอัตโนมัติแล้ว'}</dd></div>
+      </dl>
+      ${dep ? `<p class="gd-verify-w"><span aria-hidden="true">⚠️</span><span>บางเงื่อนไขในเรื่องนี้<b>ขึ้นกับข้อเท็จจริงของแต่ละกรณี หรือกฎกระทรวง/ประกาศ/ระเบียบ</b>ที่อาจไม่อยู่ในคู่มือนี้ ก่อนตัดสินใจควรตรวจกับหน่วยงานที่รับผิดชอบ หรือปรึกษาทนายความ</span></p>` : ''}
+    </section>`;
+  }
+
   // ---------- อ่านคู่มือ ----------
   const citeBtn = c => c.law
     ? `<button type="button" class="gd-law" data-law="${esc(c.law)}" data-sec="${esc(c.sec)}" data-easy="${esc(c.easy || '')}">${esc(lawShort(c.law))} มาตรา ${esc(toTh(c.sec))} ›</button>`
@@ -336,6 +363,7 @@
         ${g.updated ? `<span class="gd-chip">อัปเดต ${esc(thDate(g.updated))}</span>` : ''}
         ${g.reviewed ? `<span class="gd-chip ok">✓ ตรวจโดยนักกฎหมาย${g.reviewer ? ' · ' + esc(g.reviewer) : ''}</span>` : '<span class="gd-chip wait">⏳ รอนักกฎหมายตรวจ</span>'}
       </div>
+      <div class="gd-legend" role="note"><b>อ่านอย่างไร</b><span><mark class="gd-hl">ไฮไลต์</mark> = สรุปจากถ้อยคำในตัวบท</span><span><span class="gd-own">💬</span> = คำอธิบาย/คำแนะนำของ Vellum</span><span><span class="gd-law-mini">มาตรา ›</span> = กดอ่านตัวบทจริง</span></div>
       ${g.summary.length ? `<div class="gd-sum" data-say><h2>สรุปใน 30 วินาที</h2><ul>${g.summary.map(s => `<li>${hlA(s)}</li>`).join('')}</ul><button type="button" class="gd-snap" data-snap>📸 บันทึกสรุปเป็นรูป · แชร์ต่อได้</button></div>` : ''}
       <div id="gd-body">
       ${g.sections.map(s => `<h2 class="gd-h2" id="gd-s${n + 1}" data-say><span class="gd-n" aria-hidden="true">${++n}</span>${esc(s.title)}</h2>
@@ -349,6 +377,7 @@
         <div class="gd-fin-s"><span>✓ เข้าใจ <b>${toTh(qn)}</b> คำถามสำคัญ</span><span data-fin-n></span></div>
         <div class="gd-fin-b"><button type="button" data-fin-save>⭐ เก็บไว้</button>${g.summary.length ? '<button type="button" data-fin-snap>📸 แชร์สรุป</button>' : ''}<button type="button" data-fin-next class="p">อ่านเรื่องถัดไป →</button></div></div></section>
       ${g.cta ? ctaHtml(g) : ''}
+      ${verifyBox(g)}
       <p class="gd-disc">ข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำปรึกษากฎหมาย · ตัวบทที่อ้างอิงดึงจากคลังกฎหมายของ Vellum (ฉบับรวมกฤษฎีกา) · หากมีข้อพิพาทควรปรึกษาทนายความ</p>`;
 
     $main.addEventListener('click', e => { const b = e.target.closest('button.gd-law'); if (b) openCite(b); });
