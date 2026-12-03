@@ -320,6 +320,7 @@
       <dl class="gd-verify-m">
         <div><dt>ที่มาของตัวบท</dt><dd>ฉบับรวมของสำนักงานคณะกรรมการกฤษฎีกา ในคลังกฎหมาย Vellum</dd></div>
         ${g.updated ? `<div><dt>คู่มืออัปเดตล่าสุด</dt><dd>${esc(thDate(g.updated))}</dd></div>` : ''}
+        <div><dt>กฎหมายที่อ้าง</dt><dd>${g.lawChanged ? `⚠️ ถูกแก้หลังเขียนคู่มือ: ${esc(g.lawChanged.join(', '))} · เรากำลังตรวจคำตอบให้ตรงฉบับใหม่` : '✓ ระบบเทียบกับตัวบทฉบับล่าสุดในคลังทุกครั้งที่อัปเดต ยังไม่พบการแก้ไข'}</dd></div>
         <div><dt>สถานะการตรวจ</dt><dd>${g.reviewed ? `✓ ตรวจโดยนักกฎหมาย${g.reviewer ? ' · ' + esc(g.reviewer) : ''}` : '⏳ ยังไม่ได้ตรวจโดยนักกฎหมาย · ตรวจเทียบตัวบทอัตโนมัติแล้ว'}</dd></div>
       </dl>
       ${dep ? `<p class="gd-verify-w"><span aria-hidden="true">⚠️</span><span>บางเงื่อนไขในเรื่องนี้<b>ขึ้นกับข้อเท็จจริงของแต่ละกรณี หรือกฎกระทรวง/ประกาศ/ระเบียบ</b>ที่อาจไม่อยู่ในคู่มือนี้ ก่อนตัดสินใจควรตรวจกับหน่วยงานที่รับผิดชอบ หรือปรึกษาทนายความ</span></p>` : ''}
@@ -362,8 +363,9 @@
         ${g.minutes ? `<span class="gd-chip">อ่าน ${toTh(g.minutes)} นาที</span>` : ''}
         ${g.updated ? `<span class="gd-chip">อัปเดต ${esc(thDate(g.updated))}</span>` : ''}
         ${g.reviewed ? `<span class="gd-chip ok">✓ ตรวจโดยนักกฎหมาย${g.reviewer ? ' · ' + esc(g.reviewer) : ''}</span>` : '<span class="gd-chip wait">⏳ รอนักกฎหมายตรวจ</span>'}
+        ${g.lawChanged ? '<a class="gd-chip law" href="#gd-verify">⚠️ กฎหมายที่อ้างเพิ่งถูกแก้ · กำลังตรวจ</a>' : ''}
       </div>
-      <div class="gd-legend" role="note"><b>อ่านอย่างไร</b><span><mark class="gd-hl">ไฮไลต์</mark> = สรุปจากถ้อยคำในตัวบท</span><span><span class="gd-own">💬</span> = คำอธิบาย/คำแนะนำของ Vellum</span><span><span class="gd-law-mini">มาตรา ›</span> = กดอ่านตัวบทจริง</span></div>
+      <div class="gd-legend" role="note"><b>อ่านอย่างไร</b><span><mark class="gd-hl">ไฮไลต์</mark> = สรุปจากตัวบท · กดดูประโยคจริง</span><span><span class="gd-own">💬</span> = คำอธิบาย/คำแนะนำของ Vellum</span><span><span class="gd-law-mini">มาตรา ›</span> = กดอ่านตัวบทจริง</span></div>
       ${g.summary.length ? `<div class="gd-sum" data-say><h2>สรุปใน 30 วินาที</h2><ul>${g.summary.map(s => `<li>${hlA(s)}</li>`).join('')}</ul><button type="button" class="gd-snap" data-snap>📸 บันทึกสรุปเป็นรูป · แชร์ต่อได้</button></div>` : ''}
       <div id="gd-body">
       ${g.sections.map(s => `<h2 class="gd-h2" id="gd-s${n + 1}" data-say><span class="gd-n" aria-hidden="true">${++n}</span>${esc(s.title)}</h2>
@@ -380,7 +382,7 @@
       ${verifyBox(g)}
       <p class="gd-disc">ข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำปรึกษากฎหมาย · ตัวบทที่อ้างอิงดึงจากคลังกฎหมายของ Vellum (ฉบับรวมกฤษฎีกา) · หากมีข้อพิพาทควรปรึกษาทนายความ</p>`;
 
-    $main.addEventListener('click', e => { const b = e.target.closest('button.gd-law'); if (b) openCite(b); });
+    $main.addEventListener('click', e => { const b = e.target.closest('button.gd-law'); if (b) return openCite(b); const mk = e.target.closest('.gd-a mark.gd-hl'); if (mk) openHl(mk); });
     deskToc();
     readProgress(g);
     readNext(g);
@@ -1527,7 +1529,42 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
   let lastFocus = null;
   function closeSheet() { document.querySelector('.gd-sheet-bg')?.remove(); document.removeEventListener('keydown', onKey); lastFocus?.focus(); }
   function onKey(e) { if (e.key === 'Escape') closeSheet(); }
-  async function openCite(btn) {
+  // ---------- กดไฮไลต์ → เปิดตัวบทแล้วชี้ประโยคที่ตรงกับไฮไลต์ ----------
+  const citeCache = new Map();
+  const getCite = (law, sec) => { const k = law + '|' + sec; if (!citeCache.has(k)) citeCache.set(k, get('/api/lib/cite?law=' + encodeURIComponent(law) + '&sec=' + encodeURIComponent(sec)).catch(e => { citeCache.delete(k); throw e; })); return citeCache.get(k); };
+  const TD = { หนึ่ง: 1, เอ็ด: 1, สอง: 2, ยี่: 2, สาม: 3, สี่: 4, ห้า: 5, หก: 6, เจ็ด: 7, แปด: 8, เก้า: 9 }, TU = { สิบ: 10, ร้อย: 100, พัน: 1e3, หมื่น: 1e4, แสน: 1e5 };
+  const thWords = w => { let tot = 0, cur = 0, dg = null; for (const t of w.match(/หนึ่ง|เอ็ด|สอง|ยี่|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|ร้อย|พัน|หมื่น|แสน|ล้าน/g)) { if (t in TD) dg = TD[t]; else if (t === 'ล้าน') { tot = (tot + cur + (dg || 0)) * 1e6; cur = 0; dg = null; } else { cur += (dg ?? 1) * TU[t]; dg = null; } } return String(tot + cur + (dg || 0)); };
+  const hlNorm = t => String(t).replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d)).replace(/(\d),(?=\d{3})/g, '$1').replace(/(?:หนึ่ง|เอ็ด|สอง|ยี่|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|ร้อย|พัน|หมื่น|แสน|ล้าน)+/g, thWords).replace(/[\s"“”'‘’()\[\],.:;·*\-–]/g, '');
+  const bi = t => { const s = new Set(); for (let i = 0; i < t.length - 1; i++) s.add(t.slice(i, i + 2)); return s; };
+  function bestSpan(body, q) {
+    const qn = hlNorm(q), Q = bi(qn); if (Q.size < 4) return null;
+    const parts = body.split(/(\s+)/), idx = [], cands = [];
+    parts.forEach((p, i) => { if (p.trim()) idx.push(i); });
+    for (let i = 0; i < idx.length; i++) {
+      let txt = '';
+      for (let k = i; k < Math.min(idx.length, i + 6); k++) {
+        txt += parts[idx[k]]; const tn = hlNorm(txt);
+        if (tn.length > qn.length * 3 + 80 && k > i) break;
+        const B = bi(tn); let n = 0; Q.forEach(x => { if (B.has(x)) n++; });
+        cands.push({ r: n / Q.size, d: 2 * n / (Q.size + B.size), from: idx[i], to: idx[k] });
+      }
+    }
+    const maxR = Math.max(0, ...cands.map(c => c.r));
+    if (maxR < 0.72) return null;
+    const best = cands.filter(c => c.r >= maxR - 0.05).sort((a, b) => b.d - a.d)[0];
+    return { sc: best.r, before: parts.slice(0, best.from).join(''), hit: parts.slice(best.from, best.to + 1).join(''), after: parts.slice(best.to + 1).join('') };
+  }
+  async function openHl(mk) {
+    const btns = [...mk.closest('.gd-item').querySelectorAll('.gd-cites button.gd-law')];
+    if (!btns.length) return;
+    let pick = null;
+    for (const b of btns) {
+      try { const d = await getCite(b.dataset.law, b.dataset.sec); const m = bestSpan(`${d.number} ${d.body}`, mk.textContent); if (m && (!pick || m.sc > pick.m.sc)) pick = { b, m }; } catch {}
+    }
+    openCite((pick || { b: btns[0] }).b, { q: mk.textContent, m: pick && pick.m });
+  }
+
+  async function openCite(btn, hl) {
     lastFocus = btn; closeSheet(); lastFocus = btn;
     const { law, sec, easy } = btn.dataset;
     const bg = document.createElement('div'); bg.className = 'gd-sheet-bg';
@@ -1539,12 +1576,14 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
     bg.querySelector('.gd-x').focus();
     const $c = bg.querySelector('[data-c]');
     try {
-      const d = await get('/api/lib/cite?law=' + encodeURIComponent(law) + '&sec=' + encodeURIComponent(sec));
-      $c.innerHTML = `<p class="gd-src${d.isCurrent ? '' : ' warn'}">${esc(d.title)} · ${d.isCurrent ? 'ตัวบทจากคลัง · ฉบับปัจจุบัน ✓' : 'ตัวบทจากคลัง · ⚠️ ยังไม่ยืนยันว่าเป็นฉบับปัจจุบัน'}</p>
+      const d = await getCite(law, sec);
+      $c.innerHTML = `${hl ? `<p class="gd-hlq">${hl.m ? '🔎 ประโยคในตัวบทที่ตรงกับ' : '💬 ไฮไลต์นี้เป็นการสรุปความ ไม่ได้ยกถ้อยคำตรง ๆ — อ่านทั้งมาตราด้านล่างเทียบได้ ·'} <mark class="gd-hl">${esc(hl.q)}</mark></p>` : ''}<p class="gd-src${d.isCurrent ? '' : ' warn'}">${esc(d.title)} · ${d.isCurrent ? 'ตัวบทจากคลัง · ฉบับปัจจุบัน ✓' : 'ตัวบทจากคลัง · ⚠️ ยังไม่ยืนยันว่าเป็นฉบับปัจจุบัน'}</p>
         <div class="gd-stext"></div>
         ${easy ? `<div class="gd-easy"><b>แปลง่าย ๆ:</b> ${esc(easy)}</div>` : ''}
         <div class="gd-sbtns"><button type="button" data-copysec>📋 คัดลอกมาตรานี้</button><a class="p" href="/library/${esc(d.slug)}#${esc(keyId(d.key))}">เปิดในคลังกฎหมาย</a></div>`;
-      $c.querySelector('.gd-stext').textContent = `${d.number} ${d.body}`;
+      const $t = $c.querySelector('.gd-stext');
+      if (hl && hl.m) { $t.append(hl.m.before); const mm = document.createElement('mark'); mm.className = 'gd-match'; mm.textContent = hl.m.hit; $t.append(mm, hl.m.after); requestAnimationFrame(() => mm.scrollIntoView({ block: 'center', behavior: 'smooth' })); }
+      else $t.textContent = `${d.number} ${d.body}`;
       $c.querySelector('[data-copysec]').addEventListener('click', async e => {
         const ok = await copyText(`${d.title} ${d.number}\n${d.body}\n\n(ที่มา: คลังกฎหมาย Vellum · ${location.origin}/library/${d.slug})`);
         e.currentTarget.textContent = ok ? '✓ คัดลอกแล้ว' : 'คัดลอกไม่ได้';

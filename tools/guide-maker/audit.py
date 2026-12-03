@@ -4,7 +4,7 @@
 ตรวจ: (1) มาตราที่อ้างมีจริง + เนื้อหาเกี่ยวกัน (2) ตัวเลขในคำตอบตรงกับตัวบท (3) คำตอบไม่มีมาตรารองรับ
       (4) เรื่องซ้ำ/ตอบขัดกัน (5) ตัวบทในสำเนาไม่ครบ
 ระดับ: red = ห้ามเผยแพร่จนกว่าจะแก้ · yellow = ควรดู · green = ไม่พบปัญหาจากการตรวจอัตโนมัติ"""
-import json, glob, re, os, sys, collections, datetime
+import json, glob, re, os, sys, collections, datetime, hashlib
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SEED = os.path.join(ROOT, 'server/library/seed/krisdika-core-2021.json')
@@ -123,6 +123,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'server/library/guides/*.json'))):
     except Exception as e: print('อ่านไม่ได้', f, e, file=sys.stderr)
 
 report, stats = {}, collections.Counter()
+LAWHASH = collections.defaultdict(dict)   # ลายนิ้วมือของตัวบทที่แต่ละเรื่องอ้าง ใช้จับว่ากฎหมายเปลี่ยนหลังเขียน
 # มาตราที่ทราบว่าแก้ไขหลังสำเนาปี 2564 — ตัวเลขไม่ตรงสำเนาไม่ได้แปลว่าผิด แต่ต้องเทียบฉบับปัจจุบัน
 KNOWN_NEW = {('คุ้มครองแรงงาน', '41'), ('คุ้มครองแรงงาน', '23/1'), ('ประมวลกฎหมายอาญา', '73'), ('คุ้มครองแรงงาน', '57/1'), ('แพ่งและพาณิชย์', '1099')}
 KNOWN_SHORT = {('ประมวลกฎหมายแพ่งและพาณิชย์', '1506'), ('ประมวลกฎหมายแพ่งและพาณิชย์', '1521'), ('ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์', '16')}
@@ -148,6 +149,11 @@ for g in guides:
                 bodies.append((c, body))
                 if not L.get('current') and (any(k[1] == sec and k[0] in c['law'] for k in KNOWN_SHORT) or all(len(re.sub(r'\s+', '', b)) < 60 for b in cand)):
                     issues.append({'lv': 'yellow', 'k': 'seed', 'q': qid, 'm': f'ตัวบท {c["law"][:30]} มาตรา {c["sec"]} ในสำเนาอาจไม่ครบ ควรเทียบกับฉบับกฤษฎีกา'})
+            # (6) ตัวบทเปลี่ยนเป็นความผิดทางพินัย (พ.ร.บ.ว่าด้วยการปรับเป็นพินัย 2565) แต่คำตอบยังเรียกโทษปรับ
+            if any('พินัย' in bd for _, bd in bodies) and 'พินัย' not in a and re.search(r'ปรับ(?!ปรุง|ตัว|ใช้|เปลี่ยน|เข้า|โครงสร้าง)|โทษ', a):
+                issues.append({'lv': 'yellow', 'k': 'pinai', 'q': qid, 'm': 'มาตราที่อ้างเปลี่ยนเป็นความผิดทางพินัยแล้ว (ค่าปรับเป็นพินัย ไม่ใช่โทษอาญา) แต่คำตอบยังไม่ได้บอก'})
+            for c, bd in bodies:
+                LAWHASH[g['slug']][f"{c['law']}|{str(c['sec']).translate(TH).strip()}"] = hashlib.sha1(re.sub(r'\[[^\]]{0,300}\]|\*|\s+', '', bd).encode()).hexdigest()[:12]
             # (1) ความเกี่ยวกัน
             if bodies:
                 best = max(overlap(a + ' ' + ' '.join(c.get('easy', '') for c, _ in bodies), b) for _, b in bodies)
@@ -160,8 +166,21 @@ for g in guides:
                 plain_a = a.replace('**', '')
                 quoted = [m.span() for m in re.finditer(r'["“][^"”]{8,}["”]', plain_a)]
                 mine = re.search(r'(ของผม|คำแนะนำ|ตัวอย่าง|ความเห็น|ตีความ)', plain_a)
+                pool = sorted({x for x in (have | nums_in(plain_a.translate(TH))) if 0 < x < 1e9})[:80]
+                def derived(v):   # ตัวเลขที่คำนวณจากตัวบท/ตัวเลขในคำตอบ เช่น 10% ของ 12,000 = 1,200 → ตรวจเลขคณิตแล้วผ่าน
+                    for x in pool:
+                        for y in pool:
+                            for z in (x * y, x * y / 100, x / y, x + y, x - y):
+                                if abs(z - v) < 0.01: return True
+                    return False
                 for v, unit, raw in claims(a, q):
                     if v in have or (unit in ('วัน', 'เดือน', 'ปี') and v <= 1): continue
+                    seg_at = plain_a.translate(TH).find(raw)
+                    seg = re.split(r'[☐☑·→]', plain_a.translate(TH)[max(0, seg_at - 200):seg_at + 200])
+                    own_seg = any(raw in x and re.search(r'ของผม|คำแนะนำ|ตัวอย่าง', x) for x in seg)
+                    loc = plain_a.translate(TH)[max(0, seg_at - 120):seg_at + len(raw) + 80]
+                    if derived(v) and re.search(r'ตัวอย่าง|คำนวณ|=|คิดเป็น', loc): continue
+                    if own_seg and re.search(r'ทุก|ภายใน|อย่างน้อย|ไม่เกิน|เกิน|ก่อน', raw) and not re.search(r'ปรับ|จำคุก|โทษ', raw): continue
                     at = plain_a.translate(TH).find(raw.split()[-2] if len(raw.split()) > 1 else raw)
                     if any(x <= at < y for x, y in quoted): continue   # ตัวเลขในข้อความตัวอย่าง (ร่างจดหมาย/ข้อสัญญา)
                     if unit == 'บาท' and v < 100: continue
@@ -221,6 +240,28 @@ for i, x in enumerate(QS):
             for a_, b_ in ((x, y), (y, x)):
                 report[a_[0]]['issues'].append({'lv': 'red', 'k': 'clash', 'q': a_[1], 'm': f'ตอบ "{a_[3]}" แต่คำถามคล้ายกันใน "{by[b_[0]]["title"][:40]}" ตอบ "{b_[3]}" ตรวจว่าขัดกันไหม', 'other': b_[0]})
 
+# ---------- (7) เฝ้ากฎหมายเปลี่ยน ----------
+# เทียบลายนิ้วมือตัวบทกับครั้งก่อน (guides-lawbase.json) · ถ้าเปลี่ยน = กฎหมายถูกแก้หลังเขียนคู่มือ → ติดป้ายบนหน้าเว็บจนกว่าจะตรวจแล้ว
+# ตรวจแล้วรับรอง: python3 -I tools/guide-maker/audit.py --accept slug1,slug2  (หรือ --accept all)
+BASE = os.path.join(ROOT, 'server/library/guides-lawbase.json')
+try: base = json.load(open(BASE))
+except Exception: base = {}
+acc = next((x.split('=', 1)[1] if '=' in x else sys.argv[sys.argv.index(x) + 1] for x in sys.argv if x.startswith('--accept')), '')
+acc = set(LAWHASH) if acc == 'all' else set(filter(None, acc.split(',')))
+law_changed = {}
+for sl, hs in LAWHASH.items():
+    old = base.get(sl)
+    if old is None or sl in acc: base[sl] = dict(hs); continue
+    ch = [k for k, h in hs.items() if k in old and old[k] != h]
+    for k, h in hs.items():
+        if k not in old: old[k] = h          # มาตราที่เพิ่งอ้างใหม่ เริ่มเฝ้าจากตอนนี้
+    if ch:
+        law_changed[sl] = [k.split('|')[0][:40] + ' ม.' + k.split('|')[1] for k in ch]
+        report[sl]['issues'].append({'lv': 'yellow', 'k': 'law', 'm': 'ตัวบทที่อ้างถูกแก้ไขหลังเขียนคู่มือ: ' + ', '.join(law_changed[sl]) + ' — ตรวจคำตอบแล้วรัน --accept'})
+for sl in list(base):
+    if sl not in LAWHASH: base.pop(sl)
+json.dump(base, open(BASE, 'w'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+
 # ---------- สรุป ----------
 out = {'at': datetime.date.today().isoformat(), 'note': 'ตรวจอัตโนมัติ ช่วยหาจุดน่าสงสัย ไม่ใช่การตรวจโดยนักกฎหมาย', 'guides': {}}
 lv_count, kind_count = collections.Counter(), collections.Counter()
@@ -229,7 +270,7 @@ for sl, r in report.items():
     lv = 'red' if any(i['lv'] == 'red' for i in iss) else 'yellow' if iss else 'green'
     lv_count[lv] += 1
     for i in r['issues']: kind_count[i['k']] += 1
-    out['guides'][sl] = {'lv': lv, 'n': len(r['issues']), 'issues': iss}
+    out['guides'][sl] = {'lv': lv, 'n': len(r['issues']), 'issues': iss, **({'lawChanged': law_changed[sl]} if sl in law_changed else {})}
 out['summary'] = {'levels': lv_count, 'kinds': kind_count, 'guides': len(report), 'unverifiable_items': stats['unverifiable']}
 json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(json.dumps(out['summary'], ensure_ascii=False))
