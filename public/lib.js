@@ -82,6 +82,42 @@
   };
   const ic = (d, cls = '') => `<svg class="lb-ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 
+  // ---------- ดรอปดาวน์สวย (แทนหน้าตา <select> เดิม แต่ยังใช้ select ตัวจริงเก็บค่า) ----------
+  const FS_IC = { type: '📜', topic: '🗂️', status: '🟢', sort: '↕️' };
+  const FS_ST = { in_force: '#23946B', amended: '#D9731A', repealed: '#B23A48' };
+  function fancySelect(sel) {
+    const name = sel.name, wrap = document.createElement('div');
+    wrap.className = 'lb-fs'; sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'lb-fs-b'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', sel.getAttribute('aria-label') || name);
+    wrap.appendChild(btn);
+    const optIc = o => { if (name === 'topic' && o.value) { const lk = TOPIC_LOOK[o.value]; return lk ? `<i style="--tc:${lk[0]}">${lk[1]}</i>` : '<i>📘</i>'; }
+      if (name === 'status' && o.value) return `<i class="dot" style="--tc:${FS_ST[o.value] || '#64748B'}"></i>`; return ''; };
+    const paint = () => { const o = sel.options[sel.selectedIndex]; btn.innerHTML = `<span class="ic" aria-hidden="true">${FS_IC[name] || '▾'}</span><span class="t">${esc(o ? o.text : '')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`; wrap.classList.toggle('set', !!sel.value); };
+    paint();
+    let pop = null;
+    const close = (focus) => { if (!pop) return; pop.remove(); pop = null; btn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('lb-fs-lock'); document.removeEventListener('pointerdown', outside, true); if (focus) btn.focus(); };
+    const outside = e => { if (pop && !pop.contains(e.target) && !btn.contains(e.target)) close(); };
+    const pick = i => { sel.selectedIndex = i; paint(); close(true); sel.dispatchEvent(new Event('change', { bubbles: true })); };
+    const open = () => {
+      if (pop) return close();
+      document.querySelectorAll('.lb-fs-pop').forEach(x => x.remove());
+      const mob = matchMedia('(max-width: 600px)').matches;
+      pop = document.createElement('div'); pop.className = 'lb-fs-pop' + (mob ? ' sheet' : '');
+      pop.innerHTML = (mob ? `<div class="lb-fs-bg" data-x></div>` : '') + `<div class="lb-fs-box" role="listbox" aria-label="${esc(btn.getAttribute('aria-label'))}">${mob ? `<div class="lb-fs-h"><b>${esc(btn.getAttribute('aria-label'))}</b><button type="button" data-x aria-label="ปิด">✕</button></div>` : ''}<div class="lb-fs-l">` +
+        [...sel.options].map((o, i) => `<button type="button" role="option" data-i="${i}" aria-selected="${i === sel.selectedIndex}" class="${i === sel.selectedIndex ? 'on' : ''}">${optIc(o)}<span>${esc(o.text)}</span>${i === sel.selectedIndex ? '<em aria-hidden="true">✓</em>' : ''}</button>`).join('') + '</div></div>';
+      (mob ? document.body : wrap).appendChild(pop);
+      if (mob) document.body.classList.add('lb-fs-lock');
+      btn.setAttribute('aria-expanded', 'true');
+      pop.addEventListener('click', e => { if (e.target.closest('[data-x]')) return close(true); const b = e.target.closest('[data-i]'); if (b) pick(+b.dataset.i); });
+      pop.addEventListener('keydown', e => { const items = [...pop.querySelectorAll('[data-i]')], k = items.indexOf(document.activeElement);
+        if (e.key === 'Escape') { e.preventDefault(); close(true); } else if (e.key === 'ArrowDown') { e.preventDefault(); (items[k + 1] || items[0]).focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); (items[k - 1] || items[items.length - 1]).focus(); } else if (e.key === 'Tab') close(); });
+      const cur = pop.querySelector('.on') || pop.querySelector('[data-i]'); if (mob) cur.scrollIntoView({ block: 'center' }); else { cur.focus({ preventScroll: true }); cur.scrollIntoView({ block: 'nearest' }); }
+      setTimeout(() => document.addEventListener('pointerdown', outside, true), 0);
+    };
+    btn.addEventListener('click', open);
+    btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+  }
+
   // ---------- ตัวเปลี่ยนหน้า ----------
   function go(url, replace) { history[replace ? 'replaceState' : 'pushState']({}, '', url); route(); }
   document.addEventListener('click', e => {
@@ -294,6 +330,7 @@
       <ul class="lb-list" data-list>${skRows(8)}</ul>
       <div class="lb-pager" data-pager></div>`;
     const f = $main.querySelector('[data-f]');
+    f.querySelectorAll('select').forEach(fancySelect);
     const apply = () => {
       const p = new URLSearchParams({ browse: '1' });
       for (const [k, v] of new FormData(f)) if (String(v).trim()) p.set(k, String(v).trim());
