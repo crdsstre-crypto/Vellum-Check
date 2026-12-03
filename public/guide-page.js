@@ -84,8 +84,46 @@
   // **คำ** ในข้อความการ์ด = ไฮไลต์ (escape ก่อนเสมอ แล้วค่อยแปลงเป็น <mark>)
   const hl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>');
   // ข้อความในวงเล็บแบบ "(ข้อสังเกตของผม)" "(คำแนะนำเป็นของผม)" = คำอธิบายของ Vellum ไม่ใช่ถ้อยคำตามตัวบท → ป้ายแยกให้เห็นชัด
-  const OWN_RE = /\(([^()]*?(?:ของผม|คำแนะนำของ|ข้อสังเกตของ)[^()]*?)\)/g;
-  const ownTag = h => h.replace(OWN_RE, (m, t) => `<span class="gd-own" title="ส่วนนี้เป็นคำอธิบาย/คำแนะนำของ Vellum ไม่ใช่ถ้อยคำตามตัวบท">💬 ${t.replace(/ของผม/g, 'ของ Vellum')}</span>`);
+  const OWN_RE = /\s*\(([^()]*?(?:ของผม|คำแนะนำของ|ข้อสังเกตของ)[^()]*?)\)/g;
+  // คำอธิบายของเรา: ระบายพื้นฟ้าเฉพาะช่วงที่เป็นของ Vellum + ป้ายบอกชนิด (คนอ่านจะได้ไม่งงว่าทั้งประโยคหรือแค่บางส่วน)
+  const OWN_KIND = t => /ตัวอย่าง|ร่าง/.test(t) ? 'ตัวอย่าง' : /คำนวณ/.test(t) ? 'การคำนวณ' : /ตีความ|การอ่าน|ปรับใช้|เข้าใจ/.test(t) ? 'การตีความ' : /สังเกต/.test(t) ? 'ข้อสังเกต' : /สรุป/.test(t) ? 'สรุป' : 'คำแนะนำ';
+  const OWN_START = {
+    'คำแนะนำ': '(?<!สม|ตาม|อัน)ควร|แนะนำ|ให้ถาม|ปรึกษา|ติดต่อ|ทางที่ดี|ทางที่ปลอดภัย|ทางปฏิบัติ|ถ้าจะ|ระหว่างนี้|อย่า|ลอง|เตรียม|เก็บหลักฐาน|☐|☑',
+    'การตีความ': 'จึง|น่าจะ|อาจ|ต้องดู|ดังนั้น|เท่ากับ|แปลว่า|หมายความว่า|ผมเข้าใจ',
+    'ข้อสังเกต': 'แต่|ทั้งนี้|อย่างไรก็ตาม|(?<!สม|ตาม)ควร|น่าจะ|อาจ',
+    'ตัวอย่าง': 'ตัวอย่าง|เช่น|สมมุติ|สมมติ|"|“',
+    'การคำนวณ': 'ตัวอย่าง|เช่น|คือ|คิดเป็น|=|ถ้า',
+    'สรุป': ''
+  };
+  const ownTag = h => {
+    let out = '', last = 0, m;
+    OWN_RE.lastIndex = 0;
+    while ((m = OWN_RE.exec(h))) {
+      const inner = m[1], kind = OWN_KIND(inner), pre = h.slice(last, m.index);
+      // หมายเหตุที่มีเนื้อหาในตัวเอง เช่น "(สิทธิไม่ตอบคำถาม… — ข้อสังเกตของผม)" → ระบายเฉพาะในวงเล็บ ไม่ลามไปประโยคหน้า
+      const selfTxt = inner.replace(/\s*[—–-]?\s*(?:ส่วนหลัง|ส่วนนี้|ข้อนี้)?\s*(?:เป็น)?\s*(?:การ)?(?:คำแนะนำ|ตีความ|ข้อสังเกต|ตัวอย่าง|สรุป|คำนวณ|การอ่าน)[^—–]*ของผม.*$/, '').trim();
+      if (selfTxt.length > 24 && /[—–]/.test(inner)) { out += pre + ` <span class="gd-ownx">${selfTxt}<span class="gd-own">💬 ${kind}ของ Vellum</span></span>`; last = m.index + m[0].length; continue; }
+      // ช่วงประโยคเดียวกัน: ย้อนไปถึงตัวคั่น · → ☐ ☑ หรือ ) ก่อนหน้า
+      let seg = Math.max(...['·', '→', '☐', '☑'].map(x => pre.lastIndexOf(x) + (pre.lastIndexOf(x) >= 0 ? x.length : 0)), 0);
+      const whole = /^(ข้อนี้|ทั้งข้อ|สรุป|เช็กลิสต์|ขั้นตอน)/.test(inner);
+      let st = seg;
+      if (!whole) {
+        const back = /^ส่วนหลัง|^ส่วนท้าย/.test(inner), body = pre.slice(seg);
+        const inTag = i => { const L = body.slice(0, i); return (L.match(/<(mark|b)[ >]/g) || []).length > (L.match(/<\/(mark|b)>/g) || []).length || L.lastIndexOf('<') > L.lastIndexOf('>'); };
+        const find = (words, last) => { if (!words) return -1; const re = new RegExp('(?:' + words + ')', 'g'); let k, at = -1; while ((k = re.exec(body))) { if (inTag(k.index) && !/^<(mark|b)/.test(body.slice(k.index))) continue; at = k.index; if (!last) break; } return at; };
+        let at = find(OWN_START[kind], back);
+        if (at < 0) at = find('ตัวอย่าง|เช่น|ถ้า|(?<!สม|ตาม)ควร|จึง|ให้ถาม|ปรึกษา', back);
+        if (at > 0) { const sp = body.slice(0, at).search(/\s\S*$/); at = sp >= 0 ? sp : 0; }   // ถอยไปต้นคำ/วลี (เช่น "ร้านจึงควร")
+        if (at >= 0) st = seg + at;
+      }
+      { const L = pre.slice(0, st); for (const tg of ['mark', 'b']) if ((L.match(new RegExp('<' + tg + '[ >]', 'g')) || []).length > (L.match(new RegExp('</' + tg + '>', 'g')) || []).length) st = L.lastIndexOf('<' + tg); }
+      const lead = pre.slice(0, st), own = pre.slice(st).replace(/^\s+/, ' ');
+      const extra = inner.replace(/^(ส่วนหลัง|ส่วนแรก|ส่วนท้าย|ข้อนี้|ส่วนนี้)?\s*(เป็น)?/, '').replace(/ของผม/g, 'ของ Vellum');
+      out += lead + `<span class="gd-ownx">${own.trim()}<span class="gd-own" title="${extra}">💬 ${kind}ของ Vellum</span></span>`;
+      last = m.index + m[0].length;
+    }
+    return out + h.slice(last);
+  };
   const hlA = s => ownTag(esc(s).replace(/\*\*(.+?)\*\*/g, '<mark class="gd-hl">$1</mark>'));   // คำสำคัญในคำตอบ/สรุป
   // ป้ายคำตอบ: คำถามแบบ "…ไหม?" ที่คำตอบขึ้นต้นด้วย ได้/ไม่ได้/ต้อง/ไม่ต้อง ตามด้วยเว้นวรรค → ป้ายสีนำหน้า แล้วตัดคำซ้ำออก
   const VD = { 'ได้': ['ok', '✅ ได้'], 'ไม่ได้': ['no', '❌ ไม่ได้'], 'ต้อง': ['must', '⚠️ ต้อง'], 'ไม่ต้อง': ['free', '🆗 ไม่ต้อง'] };
@@ -365,7 +403,7 @@
         ${g.reviewed ? `<span class="gd-chip ok">✓ ตรวจโดยนักกฎหมาย${g.reviewer ? ' · ' + esc(g.reviewer) : ''}</span>` : '<span class="gd-chip wait">⏳ รอนักกฎหมายตรวจ</span>'}
         ${g.lawChanged ? '<a class="gd-chip law" href="#gd-verify">⚠️ กฎหมายที่อ้างเพิ่งถูกแก้ · กำลังตรวจ</a>' : ''}
       </div>
-      <div class="gd-legend" role="note"><b>อ่านอย่างไร</b><span><mark class="gd-hl">ไฮไลต์</mark> = สรุปจากตัวบท · กดดูประโยคจริง</span><span><span class="gd-own">💬</span> = คำอธิบาย/คำแนะนำของ Vellum</span><span><span class="gd-law-mini">มาตรา ›</span> = กดอ่านตัวบทจริง</span></div>
+      <div class="gd-legend" role="note"><b>อ่านอย่างไร</b><span><mark class="gd-hl">ไฮไลต์</mark> = สรุปจากตัวบท · กดดูประโยคจริง</span><span><span class="gd-ownx">พื้นฟ้า <span class="gd-own">💬</span></span> = คำแนะนำ/ตีความของ Vellum ไม่ใช่ตัวบท</span><span><span class="gd-law-mini">มาตรา ›</span> = กดอ่านตัวบทจริง</span></div>
       ${g.summary.length ? `<div class="gd-sum" data-say><h2>สรุปใน 30 วินาที</h2><ul>${g.summary.map(s => `<li>${hlA(s)}</li>`).join('')}</ul><button type="button" class="gd-snap" data-snap>📸 บันทึกสรุปเป็นรูป · แชร์ต่อได้</button></div>` : ''}
       <div id="gd-body">
       ${g.sections.map(s => `<h2 class="gd-h2" id="gd-s${n + 1}" data-say><span class="gd-n" aria-hidden="true">${++n}</span>${esc(s.title)}</h2>
