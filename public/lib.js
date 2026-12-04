@@ -4,6 +4,23 @@
 (() => {
   'use strict';
 
+  // คลิปแนะนำวิธีใช้ (การ์ด .gd-intro บนหน้าแรก) — เปิดเป็นหน้าต่างเล่นวิดีโอ
+  document.addEventListener('click', e => {
+    const x = e.target.closest?.('.gd-intro-x[data-hide]');
+    if (x) { try { localStorage.setItem(x.dataset.hide, '1'); } catch {} x.closest('.gd-intro')?.remove(); return; }
+    const go = e.target.closest?.('.gd-intro-go[data-vid]'); if (!go) return;
+    const src = go.dataset.vid, prev = document.activeElement || go;
+    const bg = document.createElement('div'); bg.className = 'gd-vid-bg';
+    bg.innerHTML = `<div class="gd-vid" role="dialog" aria-modal="true"><button type="button" class="gd-vid-x" aria-label="ปิดคลิป">✕</button><video src="${src}.mp4" poster="${src}.jpg" controls autoplay playsinline preload="metadata"></video><p></p></div>`;
+    bg.querySelector('.gd-vid').setAttribute('aria-label', go.dataset.vlabel || 'คลิปแนะนำ'); bg.querySelector('p').textContent = go.dataset.vnote || '';
+    document.body.appendChild(bg); document.body.classList.add('gd-vid-on');
+    const v = bg.querySelector('video');
+    const close = () => { try { v.pause(); } catch {} bg.remove(); document.body.classList.remove('gd-vid-on'); removeEventListener('keydown', key); prev?.focus?.(); };
+    const key = ev => { if (ev.key === 'Escape') close(); };
+    bg.querySelector('.gd-vid-x').addEventListener('click', close); bg.addEventListener('click', ev => { if (ev.target === bg) close(); }); addEventListener('keydown', key);
+    bg.querySelector('.gd-vid-x').focus();
+  });
+
   // iOS: หลังคีย์บอร์ดปิด หน้าจออาจเลื่อนค้างจนหัวเว็บโดนตัด → จัดหน้ากลับที่เดิมครั้งเดียว (ไม่ขยับหัวเว็บระหว่างเลื่อน)
   (() => {
     const vv = window.visualViewport; if (!vv) return;
@@ -198,6 +215,7 @@
         </div>
         <div class="lb-hero3-m" aria-hidden="true">${window.VCMascot ? VCMascot.svg('point+smile+mag+bob', 170) : ''}<span class="lb-bub">พิมพ์มาได้เลย<br>เดี๋ยวช่วยหาให้!</span></div>
       </section>
+      ${(() => { try { return localStorage.getItem('lbIntroHide'); } catch { return null; } })() ? '' : `<div class="gd-intro"><button type="button" class="gd-intro-go" data-vid="/guide-media/library-howto" data-vlabel="คลิปวิธีใช้คลังกฎหมาย" data-vnote="ภาพในคลิปเป็นตัวอย่างจากคลัง · ก่อนนำไปใช้ควรตรวจกับราชกิจจานุเบกษา" aria-label="ดูคลิปวิธีใช้คลังกฎหมาย 28 วินาที"><span class="gd-intro-th" aria-hidden="true"><img src="/guide-media/library-howto.jpg" alt="" width="54" height="96" loading="lazy"><i>▶</i></span><span class="gd-intro-t"><b>ใช้คลังกฎหมายยังไง?</b><small>ดูคลิป 28 วินาที · ค้นหา → เปิดอ่านตัวบท → ปรับตัวอักษร/บันทึก</small></span></button><button type="button" class="gd-intro-x" data-hide="lbIntroHide" aria-label="ซ่อนคลิปแนะนำ">✕</button></div>`}
       <div class="lb-trust" data-trust>
         <div class="lb-tr-i"><span class="lb-tr-ic" aria-hidden="true">${ic('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M10 4h4v16h-4z"/><path d="m15 5.2 3.4-.9 2.6 15-3.4.9z"/>')}</span><span><b data-n>—</b> ฉบับในคลัง<small>ตัวบทจากกฤษฎีกา</small></span></div>
         <div class="lb-tr-i"><span class="lb-tr-ic g" aria-hidden="true">${ic('<path d="M12 3 5 5.8v5.7c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V5.8z"/><path d="m9 12 2.2 2.2L15.5 10"/>')}</span><span><b>ทุกฉบับ</b> บอกที่มา<small>แหล่งข้อมูลและวันที่รวบรวม</small></span></div>
