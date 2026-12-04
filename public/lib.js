@@ -3,6 +3,17 @@
    ข้อความกฎหมายทั้งหมดมาจากฐานข้อมูล ใส่ลงหน้าเว็บด้วย textContent / esc() เสมอ */
 (() => {
   'use strict';
+
+  // iOS: หลังคีย์บอร์ดปิด หน้าจอที่มองเห็นอาจเลื่อนค้าง ทำให้หัวเว็บโดนตัดครึ่ง → ดันหัวเว็บตามหน้าจอที่มองเห็นจริง
+  (() => {
+    const vv = window.visualViewport, w = document.querySelector('.hd-wrap'); if (!vv || !w) return;
+    let raf = 0;
+    const fix = () => { raf = 0; const off = Math.max(0, Math.round(vv.offsetTop)); w.style.top = off > 1 && off < 400 ? off + 'px' : ''; };
+    const on = () => { if (!raf) raf = requestAnimationFrame(fix); };
+    vv.addEventListener('scroll', on); vv.addEventListener('resize', on); addEventListener('scroll', on, { passive: true });
+    document.addEventListener('focusout', () => setTimeout(() => { on(); if (vv.offsetTop > 1 && !document.activeElement?.matches?.('input,textarea')) window.scrollTo(window.scrollX, window.scrollY); }, 300));
+    fix();
+  })();
   const $main = document.getElementById('main');
   const TH = '๐๑๒๓๔๕๖๗๘๙';
   const toTh = s => String(s).replace(/[0-9]/g, d => TH[d]);
