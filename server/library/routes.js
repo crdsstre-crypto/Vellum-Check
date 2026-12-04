@@ -245,7 +245,7 @@ export function mountLibrary(app, { pool, getUserFromRequest, isAdmin }) {
       if (!law) return res.status(404).json({ error: 'ยังไม่มีกฎหมายนี้ในคลัง' });
       const key = sectionKey(m[1], m[2] || '');
       const q = await pool.query(
-        `SELECT s.number, s.body, s.number_key, v.is_current_verified FROM lib_sections s JOIN lib_versions v ON v.id = s.version_id
+        `SELECT s.number, s.body, s.number_key, v.is_current_verified, v.imported_at FROM lib_sections s JOIN lib_versions v ON v.id = s.version_id
           WHERE v.id = (SELECT id FROM lib_versions WHERE law_id = $1 ORDER BY imported_at DESC, id DESC LIMIT 1)
             AND s.kind = 'section' AND s.is_main AND s.number_key = $2 ORDER BY s.ord LIMIT 1`, [law.id, key]);
       const s = q.rows[0];
@@ -253,6 +253,7 @@ export function mountLibrary(app, { pool, getUserFromRequest, isAdmin }) {
       res.json({
         slug: law.slug, title: law.title, status: law.status, statusLabel: STATUSES[law.status], isCurrent: !!s.is_current_verified,
         number: s.number, key: s.number_key, body: String(s.body).replace(/\[[๐-๙0-9]+\]/g, ''),
+        amended: /\[[๐-๙0-9]+\]/.test(String(s.body)), asOf: s.imported_at || null,   // เพิ่มเพื่อแสดงความน่าเชื่อถือ (ฉบับแก้ไข/วันที่นำเข้า)
       });
     } catch (e) { send500(res, 'cite', e); }
   });

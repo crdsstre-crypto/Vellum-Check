@@ -1667,31 +1667,142 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
     openCite((pick || { b: btns[0] }).b, { q: mk.textContent, m: pick && pick.m });
   }
 
+  // ---------- แผ่นตัวบท (กดปุ่มมาตรา) — อ่านง่ายบนมือถือ + เครื่องมืออ่าน + แยกคำอธิบายของ Vellum ออกจากตัวบท ----------
+  const SEC_FS_KEY = 'vc_secfs', SEC_SAVE_KEY = 'vc_saved_secs', SEC_HL_KEY = 'vc_sechl';
+  const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  // คำสัญญาณในตัวบท (ไฮไลต์เฉพาะคำ ไม่ระบายทั้งประโยค): แดง = ข้อห้าม/โทษ/ผลเสีย · ฟ้า = สิทธิ/หน้าที่
+  const SIG_RED = /ห้ามมิให้|ห้าม|มิให้|ต้องระวางโทษ|จำคุก|ปรับไม่เกิน|ปรับตั้งแต่|เป็นโมฆะ|เป็นโมฆียะ|ไม่มีสิทธิ|ใช้บังคับไม่ได้|หมดสิทธิ/g;
+  const SIG_BLUE = /มีสิทธิ|มีหน้าที่|ชอบที่จะ|(?<!ถูก)ต้อง(?!ระวางโทษ|การ|ห้าม)|มีอำนาจ|ให้ถือว่า/g;
+  function secParas(body) {
+    return String(body).split(/\n+/).map(x => x.trim()).filter(Boolean).reduce((a, p) => {
+      if (/^\([๐-๙0-9]+\)/.test(p) && a.length) a[a.length - 1].items.push(p); else a.push({ text: p, items: [] });
+      return a;
+    }, []);
+  }
+  function sigHtml(t, on) {
+    let h = esc(t);
+    if (!on) return h;
+    let nr = 0, nb = 0;
+    h = h.replace(SIG_RED, m => nr++ < 4 ? `<mark class="sg-r">${m}</mark>` : m);
+    h = h.replace(/(<mark[^>]*>.*?<\/mark>)|(มีสิทธิ|มีหน้าที่|ชอบที่จะ|(?<!ถูก)ต้อง(?!ระวางโทษ|การ|ห้าม)|มีอำนาจ|ให้ถือว่า)/g, (m, mk, w) => mk || (nb++ < 4 ? `<mark class="sg-b">${w}</mark>` : w));
+    return h;
+  }
+  // ประโยคที่มีคำสัญญาณ (ยกจากตัวบทจริง ตัดให้สั้น) — ใช้ในกล่องอธิบาย ไม่สร้างเนื้อหาขึ้นเอง
+  function sigClauses(body, re, max) {
+    const out = [], seen = new Set();
+    const parts = String(body).replace(/\s*\n\s*/g, ' ').split(/(?<=\S)\s+(?=\S)/);
+    for (let i = 0; i < parts.length && out.length < max; i++) {
+      re.lastIndex = 0;
+      if (!re.test(parts[i])) continue;
+      SIG_RED.lastIndex = 0; if (re === SIG_BLUE && SIG_RED.test(parts[i])) continue;
+      let s = (parts[i - 1] && parts[i].length < 40 && !/^\([๐-๙0-9]+\)$/.test(parts[i - 1]) ? parts[i - 1] + ' ' : '') + parts[i] + (parts[i + 1] && parts[i].length < 60 ? ' ' + parts[i + 1] : '');
+      if (s.length > 150) s = s.slice(0, 148) + '…';
+      if (!seen.has(s)) { seen.add(s); out.push(s); }
+    }
+    return out;
+  }
+  const thDateShort = iso => { try { return new Date(iso).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return ''; } };
   async function openCite(btn, hl) {
     lastFocus = btn; closeSheet(); lastFocus = btn;
     const { law, sec, easy } = btn.dataset;
     const bg = document.createElement('div'); bg.className = 'gd-sheet-bg';
-    bg.innerHTML = `<div class="gd-sheet" role="dialog" aria-modal="true" aria-labelledby="gd-sh-t"><div class="gd-grab" aria-hidden="true"></div>
-      <div class="gd-sheet-h"><h2 id="gd-sh-t">${esc(lawShort(law))} มาตรา ${esc(toTh(sec))}</h2><button class="gd-x" type="button" aria-label="ปิด">✕</button></div>
+    bg.innerHTML = `<div class="gd-sheet sx" role="dialog" aria-modal="true" aria-labelledby="gd-sh-t"><div class="sx-prog" aria-hidden="true"><i></i></div><div class="gd-grab" aria-hidden="true"></div>
+      <div class="gd-sheet-h"><div class="sx-ht"><h2 id="gd-sh-t">${esc(lawShort(law))} มาตรา ${esc(toTh(sec))}</h2><small>${esc(law)}</small></div><button class="gd-x" type="button" aria-label="ปิด">✕</button></div>
       <div data-c><p class="gd-src">กำลังโหลดตัวบท…</p></div></div>`;
     bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.gd-x')) closeSheet(); });
     document.body.appendChild(bg); document.addEventListener('keydown', onKey);
     bg.querySelector('.gd-x').focus();
-    const $c = bg.querySelector('[data-c]');
+    const $sh = bg.querySelector('.gd-sheet'), $c = bg.querySelector('[data-c]');
     try {
       const d = await getCite(law, sec);
-      $c.innerHTML = `${hl ? `<p class="gd-hlq">${hl.m ? '🔎 ประโยคในตัวบทที่ตรงกับ' : '💬 ไฮไลต์นี้เป็นการสรุปความ ไม่ได้ยกถ้อยคำตรง ๆ — อ่านทั้งมาตราด้านล่างเทียบได้ ·'} <mark class="gd-hl">${esc(hl.q)}</mark></p>` : ''}<p class="gd-src${d.isCurrent ? '' : ' warn'}">${esc(d.title)} · ${d.isCurrent ? 'ตัวบทจากคลัง · ฉบับปัจจุบัน ✓' : 'ตัวบทจากคลัง · ⚠️ ยังไม่ยืนยันว่าเป็นฉบับปัจจุบัน'}</p>
-        <div class="gd-stext"></div>
-        ${easy ? `<div class="gd-easy"><b>แปลง่าย ๆ:</b> ${esc(easy)}</div>` : ''}
-        <div class="gd-sbtns"><button type="button" data-copysec>📋 คัดลอกมาตรานี้</button><a class="p" href="/library/${esc(d.slug)}#${esc(keyId(d.key))}">เปิดในคลังกฎหมาย</a></div>`;
-      const $t = $c.querySelector('.gd-stext');
-      if (hl && hl.m) { $t.append(hl.m.before); const mm = document.createElement('mark'); mm.className = 'gd-match'; mm.textContent = hl.m.hit; $t.append(mm, hl.m.after); requestAnimationFrame(() => mm.scrollIntoView({ block: 'center', behavior: 'smooth' })); }
-      else $t.textContent = `${d.number} ${d.body}`;
-      $c.querySelector('[data-copysec]').addEventListener('click', async e => {
-        const ok = await copyText(`${d.title} ${d.number}\n${d.body}\n\n(ที่มา: คลังกฎหมาย Vellum · ${location.origin}/library/${d.slug})`);
-        e.currentTarget.textContent = ok ? '✓ คัดลอกแล้ว' : 'คัดลอกไม่ได้';
-        setTimeout(() => { if (e.currentTarget) e.currentTarget.textContent = '📋 คัดลอกมาตรานี้'; }, 2000);
+      // ตรวจว่าเลขมาตราที่ได้ตรงกับที่ขอ ก่อนแสดง
+      const want = String(sec).replace(/[๐-๙]/g, c => '๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).replace(/\s+/g, ''), got = String(d.number || '').replace(/[๐-๙]/g, c => '๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).replace(/^มาตรา|\s+/g, '');
+      const match = !got || got === want || got.startsWith(want);
+      const paras = secParas(d.body), long = paras.length >= 3 || d.body.length > 900;
+      const fs = lsGet(SEC_FS_KEY, 17), hlOn = lsGet(SEC_HL_KEY, true);
+      const saved = () => lsGet(SEC_SAVE_KEY, []).some(x => x.law === law && x.sec === sec);
+      const examples = [...document.querySelectorAll('.gd-item')].filter(it => [...it.querySelectorAll('.gd-cites button.gd-law')].some(b => b.dataset.law === law && b.dataset.sec === sec)).slice(0, 3)
+        .map(it => ({ id: it.id, q: it.querySelector('.gd-q')?.textContent.trim() || '' })).filter(x => x.q);
+      const duty = sigClauses(d.body, SIG_BLUE, 2), risk = sigClauses(d.body, SIG_RED, 2);
+      $c.innerHTML = `
+        <div class="sx-trust">
+          <span class="sx-t ${d.isCurrent ? 'ok' : 'warn'}">${d.isCurrent ? '✓ ฉบับปัจจุบัน' : '⚠️ ยังไม่ยืนยันว่าเป็นฉบับปัจจุบัน'}</span>
+          <span class="sx-t">📚 ฉบับรวมสำนักงานคณะกรรมการกฤษฎีกา</span>
+          ${d.amended ? '<span class="sx-t">✎ มาตรานี้เคยแก้ไขเพิ่มเติม (แสดงถ้อยคำล่าสุด)</span>' : ''}
+          ${d.asOf ? `<span class="sx-t">🗓 นำเข้าคลัง ${esc(thDateShort(d.asOf))}</span>` : ''}
+          <span class="sx-t ${match ? 'ok' : 'warn'}">${match ? '✓ เลขมาตราตรงกับเนื้อหา' : '⚠️ เลขมาตราไม่ตรง โปรดเปิดในคลังเพื่อตรวจ'}</span>
+        </div>
+        ${hl ? `<p class="gd-hlq">${hl.m ? '🔎 ประโยคในตัวบทที่ตรงกับ' : '💬 ไฮไลต์นี้เป็นการสรุปความ ไม่ได้ยกถ้อยคำตรง ๆ — อ่านทั้งมาตราด้านล่างเทียบได้ ·'} <mark class="gd-hl">${esc(hl.q)}</mark></p>` : ''}
+        <div class="sx-tools" role="toolbar" aria-label="เครื่องมืออ่าน">
+          <button type="button" data-sx="say" aria-pressed="false">🔊 <span>ฟัง</span></button>
+          <span class="sx-fs"><button type="button" data-sx="fs-" aria-label="ตัวอักษรเล็กลง">A−</button><button type="button" data-sx="fs+" aria-label="ตัวอักษรใหญ่ขึ้น">A+</button></span>
+          <button type="button" data-sx="hl" aria-pressed="${hlOn}">🖍 <span>ไฮไลต์</span></button>
+          <button type="button" data-sx="copy">📋 <span>คัดลอก</span></button>
+          <button type="button" data-sx="save" aria-pressed="${saved()}">${saved() ? '★' : '☆'} <span>${saved() ? 'บันทึกแล้ว' : 'บันทึก'}</span></button>
+          <button type="button" data-sx="share">↗ <span>แชร์</span></button>
+        </div>
+        ${match ? `${long ? `<nav class="sx-nav" aria-label="วรรคในมาตรานี้">${paras.map((p, i) => `<a href="#sx-p${i}" data-sxp="${i}">วรรค ${toTh(i + 1)}</a>`).join('')}</nav>` : ''}
+        <div class="sx-legend${hlOn ? '' : ' off'}"><span><mark class="sg-b">ฟ้า</mark> สิทธิ/หน้าที่</span><span><mark class="sg-r">แดง</mark> ข้อห้าม/โทษ</span>${hl && hl.m ? '<span><mark class="gd-match">เหลือง</mark> ตรงกับที่คุณกด</span>' : ''}<small>ไฮไลต์อัตโนมัติจากคำในตัวบท</small></div>
+        <article class="sx-text" style="--sxfs:${fs}px"><h3 class="sx-no">${esc(d.number)}</h3>${paras.map((p, i) => `<div class="sx-p" id="sx-p${i}">${long ? `<span class="sx-pl">วรรค ${toTh(i + 1)}</span>` : ''}<p>${sigHtml(p.text, hlOn)}</p>${p.items.length ? `<ol class="sx-items">${p.items.map(x => `<li>${sigHtml(x, hlOn)}</li>`).join('')}</ol>` : ''}</div>`).join('')}</article>` : ''}
+        <section class="sx-ex" aria-label="คำอธิบายโดย Vellum">
+          <h3>💬 อ่านให้เข้าใจง่าย <small>โดย Vellum · ไม่ใช่ถ้อยคำตัวบท</small></h3>
+          ${easy ? `<div class="sx-row"><b>สรุปใจความ</b><p>${esc(easy)}</p></div>` : ''}
+          ${duty.length ? `<div class="sx-row"><b>ใครต้องทำอะไร / ได้สิทธิอะไร</b><ul>${duty.map(x => `<li><q>${esc(x)}</q></li>`).join('')}</ul><small class="sx-q">ยกจากตัวบท</small></div>` : ''}
+          ${examples.length ? `<div class="sx-row"><b>ตัวอย่างสถานการณ์</b><ul>${examples.map(x => `<li><a href="#${esc(x.id)}" data-sxgo="${esc(x.id)}">${esc(x.q)}</a></li>`).join('')}</ul><small class="sx-q">จากคำถามในคู่มือนี้</small></div>` : ''}
+          ${risk.length ? `<div class="sx-row warn"><b>สิ่งที่ควรระวัง</b><ul>${risk.map(x => `<li><q>${esc(x)}</q></li>`).join('')}</ul><small class="sx-q">ยกจากตัวบท</small></div>` : ''}
+        </section>
+        <div class="gd-sbtns"><a class="p" href="/library/${esc(d.slug)}#${esc(keyId(d.key))}">เปิดในคลังกฎหมาย</a></div>`;
+      const $t = $c.querySelector('.sx-text');
+      // ประโยคที่ตรงกับไฮไลต์ที่กดมา (เหลือง)
+      if ($t && hl && hl.m) {
+        const hit = hl.m.hit.trim(), walker = document.createTreeWalker($t, NodeFilter.SHOW_TEXT);
+        const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+        const flat = nodes.map(n => n.nodeValue).join(''), at = flat.indexOf(hit.slice(0, 40));
+        if (at >= 0) {
+          let pos = 0;
+          for (const n of nodes) {
+            const L = n.nodeValue.length;
+            if (pos + L > at) { const off = at - pos, mm = document.createElement('mark'); mm.className = 'gd-match'; const r = document.createRange(); r.setStart(n, off); r.setEnd(n, Math.min(L, off + hit.length)); try { r.surroundContents(mm); requestAnimationFrame(() => mm.scrollIntoView({ block: 'center', behavior: 'smooth' })); } catch {} break; }
+            pos += L;
+          }
+        }
+      }
+      const prog = $sh.querySelector('.sx-prog i');
+      $sh.addEventListener('scroll', () => { const m = $sh.scrollHeight - $sh.clientHeight; prog.style.width = (m > 0 ? $sh.scrollTop / m * 100 : 100) + '%'; }, { passive: true });
+      const txt = `${d.title} ${d.number}\n${d.body}`;
+      let speaking = false;
+      $c.addEventListener('click', async e => {
+        const p = e.target.closest('[data-sxp]'); if (p) { e.preventDefault(); $sh.querySelector('#sx-p' + p.dataset.sxp)?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
+        const go = e.target.closest('[data-sxgo]'); if (go) { e.preventDefault(); closeSheet(); document.getElementById(go.dataset.sxgo)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+        const b = e.target.closest('[data-sx]'); if (!b) return;
+        const k = b.dataset.sx;
+        if (k === 'fs-' || k === 'fs+') { const v = Math.max(15, Math.min(22, lsGet(SEC_FS_KEY, 17) + (k === 'fs+' ? 1 : -1))); lsSet(SEC_FS_KEY, v); $t?.style.setProperty('--sxfs', v + 'px'); }
+        else if (k === 'hl') { lsSet(SEC_HL_KEY, !lsGet(SEC_HL_KEY, true)); openCite(btn, hl); }
+        else if (k === 'copy') { const ok = await copyText(`${txt}\n\n(ที่มา: คลังกฎหมาย Vellum · ${location.origin}/library/${d.slug})`); b.querySelector('span').textContent = ok ? 'คัดลอกแล้ว' : 'คัดลอกไม่ได้'; setTimeout(() => { b.querySelector('span').textContent = 'คัดลอก'; }, 1800); }
+        else if (k === 'save') {
+          const list = lsGet(SEC_SAVE_KEY, []), i = list.findIndex(x => x.law === law && x.sec === sec);
+          if (i >= 0) list.splice(i, 1); else list.unshift({ law, sec, slug: d.slug, key: d.key, at: Date.now() });
+          lsSet(SEC_SAVE_KEY, list.slice(0, 200)); const on = i < 0;
+          b.setAttribute('aria-pressed', on); b.innerHTML = `${on ? '★' : '☆'} <span>${on ? 'บันทึกแล้ว' : 'บันทึก'}</span>`; toast(on ? '★ บันทึกมาตรานี้ไว้ในเครื่องนี้แล้ว' : 'เอาออกจากที่บันทึกแล้ว');
+        }
+        else if (k === 'share') {
+          const url = `${location.origin}/library/${d.slug}#${keyId(d.key)}`, title = `${lawShort(law)} มาตรา ${toTh(sec)}`;
+          try { if (navigator.share) await navigator.share({ title, url }); else { await copyText(url); toast('คัดลอกลิงก์มาตรานี้แล้ว'); } } catch {}
+        }
+        else if (k === 'say') {
+          if (!('speechSynthesis' in window)) { toast('เครื่องนี้ยังไม่รองรับการอ่านออกเสียง'); return; }
+          if (speaking) { speechSynthesis.cancel(); speaking = false; b.setAttribute('aria-pressed', 'false'); b.querySelector('span').textContent = 'ฟัง'; return; }
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(`${d.number} ${d.body}`.replace(/\s+/g, ' ')); u.lang = 'th-TH';
+          const v = speechSynthesis.getVoices().find(x => /^th/i.test(x.lang)); if (v) u.voice = v;
+          u.rate = 0.95; u.onend = u.onerror = () => { speaking = false; b.setAttribute('aria-pressed', 'false'); const s = b.querySelector('span'); if (s) s.textContent = 'ฟัง'; };
+          speechSynthesis.speak(u); speaking = true; b.setAttribute('aria-pressed', 'true'); b.querySelector('span').textContent = 'หยุด';
+        }
       });
+      const stop = () => { if (speaking) speechSynthesis.cancel(); };
+      bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.gd-x')) stop(); });
+      document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { stop(); document.removeEventListener('keydown', k); } });
     } catch (e) {
       $c.innerHTML = `<p class="gd-src warn">${esc(e.message)}</p>${easy ? `<div class="gd-easy"><b>แปลง่าย ๆ:</b> ${esc(easy)}</div>` : ''}`;
     }
