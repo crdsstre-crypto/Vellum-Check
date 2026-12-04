@@ -1151,6 +1151,18 @@ html.gd-dark .bt-sk { background-image: linear-gradient(90deg, rgba(255, 255, 25
   .hd-wrap > .lb-top { position: relative; top: auto; transform: none !important; transition: none !important; }
   .hd-wrap > .gd-subnav, .hd-wrap > .lb-subnav { position: relative; }
   .gd-item, .gd-plan, .gd-h2, .sx-p { scroll-margin-top: calc(124px + env(safe-area-inset-top, 0px)) !important; }
-  .lb-head, .lb-s { scroll-margin-top: calc(130px + env(safe-area-inset-top, 0px)) !important; }
+  .lb-head, .lb-s { scroll-margin-top: calc(196px + env(safe-area-inset-top, 0px)) !important; }
 }
 html.gd-dark .hd-wrap { background: #070D16; }
+/* มือถือ: กล่องแหล่งที่มา/ประวัติ ห้ามดันหน้ากว้างเกินจอ */
+.lb-box, .lb-box dl, .lb-box dd { min-width: 0; }
+.lb-box dl { grid-template-columns: auto minmax(0, 1fr); }
+@media (max-width: 820px) { .lb-reader { grid-template-columns: minmax(0, 1fr); gap: 20px; } .lb-aside { grid-template-columns: minmax(0, 1fr) !important; min-width: 0; } .lb-reader > * { min-width: 0; } }
+@media (max-width: 820px) { .lb-acts { top: calc(var(--hd-h, 112px) + env(safe-area-inset-top, 0px)) !important; } }
+@media (max-width: 560px) {
+  .lb-acts { flex-wrap: nowrap !important; gap: 6px !important; }
+  .lb-acts > * { flex: none; }
+  .lb-acts .lb-jump { flex: 1 1 auto; min-width: 0; }
+  .lb-acts .lb-jump input { min-width: 0; width: 100%; }
+  .lb-acts .lb-btn { padding-left: 10px; padding-right: 10px; }
+}
