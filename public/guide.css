@@ -1835,3 +1835,27 @@ html.gd-dark .gd-tocsheet a.on { background: #2a2116; } html.gd-dark .gd-tocshee
 .gd-ctamid:not(.on) { visibility: hidden; pointer-events: none; transform: translate(-50%, calc(100% + 140px)); transition: transform .35s, visibility 0s .35s; }
 .gd-plan-dt { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .gd-plan-dt a { flex: none; }
+
+/* ---------- แบบหนังสือไทย / ข้อความแชต / ถ้อยคำ ---------- */
+.gd-letter-a { display: inline-flex; gap: 6px; }
+.gd-doc { font: inherit; font-size: 12px; font-weight: 600; min-height: 30px; padding: 2px 12px; border-radius: 8px; border: 1px solid #1d6b4e; background: #1d6b4e; color: #fff; cursor: pointer; }
+.gd-letter.doc { background: #F3F0EA; }
+.gd-paper { display: block; margin: 12px; padding: 22px 22px 26px; background: #fff; border-radius: 4px; box-shadow: 0 1px 2px rgba(60, 40, 10, .1), 0 8px 22px rgba(60, 40, 10, .1); font-family: var(--read, 'Taviraj', serif); font-size: 15px; line-height: 1.85; color: #1b2330; }
+.gd-paper > span { display: block; }
+.gd-lt-from, .gd-lt-date { text-align: right; font-size: 14px; }
+.gd-lt-date { margin-bottom: 12px; }
+.gd-lt-row b { font-weight: 600; margin-right: 6px; }
+.gd-lt-body { text-indent: 2.4em; margin-top: 10px; }
+.gd-lt-sign { margin: 18px 0 0 auto; width: max-content; max-width: 100%; text-align: center; font-size: 14.5px; line-height: 1.7; }
+.gd-fill { display: inline-block; min-width: 3.2em; padding: 0 6px; margin: 0 1px; border-radius: 5px; background: #ECEFF3; border-bottom: 1.5px dashed #9AA5B4; color: #5B6678; font-family: var(--ui, system-ui), sans-serif; font-size: .82em; line-height: 1.6; text-indent: 0; vertical-align: 1px; }
+.gd-lt-note { display: block; padding: 0 14px 12px; font-size: 11.5px; color: #7A6A4E; }
+.gd-letter.msg { background: #EEF3F9; border-color: #D6E0EC; }
+.gd-letter.msg .gd-letter-h { background: #E3EBF5; border-color: #D6E0EC; color: #2C4A72; }
+.gd-bubble { display: block; position: relative; margin: 12px 14px 14px 44px; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #DCF3E5; color: #14321F; font-size: 15px; line-height: 1.7; box-shadow: 0 1px 1px rgba(0, 0, 0, .06); }
+.gd-bubble .gd-fill { background: rgba(255, 255, 255, .7); }
+@media (max-width: 520px) { .gd-paper { margin: 8px; padding: 16px 14px 20px; font-size: 14.5px; } .gd-bubble { margin-left: 24px; } }
+html.gd-dark .gd-letter.doc { background: #0f1724; }
+html.gd-dark .gd-paper { background: #1b2330; color: #e3e7ee; }
+html.gd-dark .gd-fill { background: #263042; color: #b6c0cf; border-color: #4a5668; }
+html.gd-dark .gd-letter.msg, html.gd-dark .gd-letter.msg .gd-letter-h { background: #131D2B; border-color: #2a3444; color: #b8cff5; }
+html.gd-dark .gd-bubble { background: #1d3a2b; color: #d7f0e1; }

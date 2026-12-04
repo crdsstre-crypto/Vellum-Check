@@ -563,7 +563,7 @@
   // ---------- คำตอบหลายหน้าตา: ตัวเลขสำคัญ / เช็กลิสต์กดติ๊กได้ / ตัวอย่างข้อความแบบกระดาษ (แปลงจากข้อความเดิม ไม่แก้เนื้อหา) ----------
   const CHK_KEY = 'gdChk';
   const FACT_RE = /(ภายใน|ไม่เกิน|อย่างน้อย|ล่วงหน้า(?:อย่างน้อย)?|ไม่น้อยกว่า|นับแต่)\s*([0-9๐-๙][0-9๐-๙,]*)\s*(วัน|เดือน|ปี|ชั่วโมง|บาท)|([0-9๐-๙][0-9๐-๙,]*)\s*(เท่า)ของ/g;
-  const LETTER_Q = /(ตัวอย่าง|หนังสือ|ข้อความ|เขียน|พูดว่า|พูดยังไง|พูดอย่างไร|แจ้งยังไง|แจ้งอย่างไร|ประโยค|ทักไป|ส่งข้อความ|จดหมาย|บอกว่าอะไร|พูดอะไร)/;
+  const LETTER_Q = /(ตัวอย่าง|หนังสือ(?!รับรอง)|ข้อความ|คำร้อง|เขียน|พูดว่า|พูดยังไง|พูดอย่างไร|แจ้งยังไง|แจ้งอย่างไร|ประโยค|ทักไป|ส่งข้อความ|จดหมาย|บอกว่าอะไร|พูดอะไร)/;
   const balanced = h => ['span', 'mark', 'b', 'a', 'button'].every(t => (h.match(new RegExp('<' + t + '[\\s>]', 'g')) || []).length === (h.match(new RegExp('</' + t + '>', 'g')) || []).length);
   const chkAll = () => { try { return JSON.parse(LS.get(CHK_KEY) || '{}') || {}; } catch { return {}; } };
   function richAnswers(g) {
@@ -592,9 +592,9 @@
       // ตัวอย่างข้อความ/หนังสือ: เฉพาะคำถามที่ถามหาถ้อยคำ
       if (!changed && LETTER_Q.test(q)) {
         h = h.replace(/(?:&quot;|“|")((?:(?!&quot;|”|").){40,}?)(?:&quot;|”|")/, (all, inner) => {
-          if (!balanced(inner) || /<a[\s>]/.test(inner)) return all;
+          if (!balanced(inner) || /<a[\s>]/.test(inner) || /[?？]\s*(<\/[a-z]+>\s*)*$/.test(inner)) return all;
           changed = true;
-          return `<span class="gd-letter"><span class="gd-letter-h"><span>✉️ ตัวอย่างข้อความ</span><button type="button" class="gd-copy">คัดลอก</button></span><span class="gd-letter-b">${inner}</span></span>`;
+          return docHtml(q, inner);
         });
       }
       if (changed) { const d = document.createElement('div'); d.className = a.className; d.innerHTML = own ? `<span class="gd-ownx gd-ownb">${pill}${h}</span>` : h; d.querySelectorAll('.gd-letter').forEach(l => { const m = l.closest('mark'); if (m) m.replaceWith(...m.childNodes); l.querySelectorAll('mark').forEach(x => x.replaceWith(...x.childNodes)); }); a.replaceWith(d); updCk(d); }
@@ -607,6 +607,50 @@
       }
       if (facts.length) item.querySelector('.gd-ans')?.insertAdjacentHTML('afterbegin', `<div class="gd-facts" aria-label="ตัวเลขสำคัญ">${facts.join('')}</div>`);
     });
+  }
+  // ตัวอย่างถ้อยคำ 3 แบบ: หนังสือ (แบบหนังสือไทย) / ข้อความแชต / ถ้อยคำในคำร้อง-เอกสาร — ใช้ข้อความเดิมของคู่มือ เติมแค่โครงหนังสือ
+  const DOC_LETTER = /(หนังสือ(?!รับรอง)|จดหมาย|บอกกล่าว|โนติส)/, DOC_MSG = /(ข้อความ(?!เขียนก่อน)|ทักไป|ทวง|ไลน์|แชต|อีเมล|พูด|บอกว่า|ตอบลูกค้า)/;
+  const fillHtml = h => h.replace(/\(\s*(ชื่อ[^)]{0,20}|วันที่|เลข[^)]{0,12})\s*\)|\[\s*\]|\.{3,}|…+/g, m => `<span class="gd-fill">${/ชื่อ|วันที่|เลข/.test(m) ? esc(m.replace(/[()]/g, '')) : '&nbsp;'}</span>`);
+  function docHtml(q, inner) {
+    const qq = String(q).replace(/[?？]\s*$/, '').trim();
+    const head = (ic, t) => `<span class="gd-letter-h"><span>${ic} ${t}</span><span class="gd-letter-a"><button type="button" class="gd-copy">คัดลอก</button>${ic === '✉️' ? '<button type="button" class="gd-doc">⬇ Word</button>' : ''}</span></span>`;
+    if (DOC_LETTER.test(qq)) {
+      let body = inner.trim(), to = '', subj = qq.replace(/^ตัวอย่าง/, '').replace(/^(หนังสือ|จดหมาย)/, '').replace(/(ควร)?(เขียน|ร่าง)(อย่างไร|ยังไง|ว่าอะไร)$/, '').replace(/^(ฉบับ|แบบ)/, '').trim();
+      const tm = /^ถึง\s*(.+)$/.exec(subj); if (tm) { to = tm[1]; subj = ''; }
+      const bm = /^เรียน\s*((?:คุณ|ท่าน)?\s*(?:\([^)]{1,20}\)|\S{1,30}))\s+/.exec(body); if (bm) { to = bm[1]; body = body.slice(bm[0].length); }
+      if (subj.replace(/<[^>]+>/g, '').length < 5) subj = '';
+      const att = /แนบ\s*([^()<]{2,60}?)(?:\)|\s*(?:$|ขอ|และ|เพื่อ|ซึ่ง|มา))/.exec(body.replace(/<[^>]+>/g, ''));
+      const f = t => `<span class="gd-fill">${t}</span>`;
+      return `<span class="gd-letter doc">${head('✉️', 'แบบหนังสือ')}<span class="gd-paper">
+        <span class="gd-lt-from">${f('ที่อยู่ผู้ส่ง')}</span>
+        <span class="gd-lt-date">วันที่ ${f('&nbsp;')} เดือน ${f('&nbsp;')} พ.ศ. ${f('&nbsp;')}</span>
+        <span class="gd-lt-row"><b>เรื่อง</b> ${subj ? esc(subj) : f('เรื่องที่ต้องการแจ้ง')}</span>
+        <span class="gd-lt-row"><b>เรียน</b> ${to ? (tm ? esc(to) : fillHtml(to)) : f('ชื่อผู้รับ / ตำแหน่ง')}</span>
+        ${att ? `<span class="gd-lt-row"><b>สิ่งที่ส่งมาด้วย</b> ${esc(att[1].trim())}</span>` : ''}
+        <span class="gd-lt-body">${fillHtml(body)}</span>
+        <span class="gd-lt-body">จึงเรียนมาเพื่อโปรดดำเนินการ</span>
+        <span class="gd-lt-sign">ขอแสดงความนับถือ<br><br>ลงชื่อ ${f('&nbsp;')}<br>( ${f('ชื่อ-นามสกุล')} )<br>โทร ${f('&nbsp;')}</span>
+      </span><span class="gd-lt-note">แบบหนังสือโดย Vellum · เนื้อความจากคู่มือ · แก้ช่องสีเทาให้ตรงกับเรื่องของคุณ และเก็บสำเนา/หลักฐานการส่งไว้</span></span>`;
+    }
+    if (DOC_MSG.test(qq)) return `<span class="gd-letter msg">${head('💬', 'ตัวอย่างข้อความ')}<span class="gd-bubble">${fillHtml(inner)}</span></span>`;
+    return `<span class="gd-letter">${head('📝', 'ตัวอย่างถ้อยคำ')}<span class="gd-letter-b">${fillHtml(inner)}</span></span>`;
+  }
+  const fillOut = el => { const c = el.cloneNode(true); c.querySelectorAll('.gd-fill').forEach(f => { const t = f.textContent.replace(/\u00a0/g, '').trim(); f.replaceWith(t ? `[${t}]` : '……….'); }); return c; };
+  const docText = l => {
+    l = fillOut(l); document.body.appendChild(l); l.style.cssText = 'position:absolute;left:-9999px'; try {
+    const p = l.querySelector('.gd-paper');
+    if (!p) return (l.querySelector('.gd-letter-b, .gd-bubble')?.innerText || '').trim();
+    return [...p.children].map(x => x.innerText.replace(/\u00a0/g, '…….').trim()).join('\n\n');
+    } finally { l.remove(); }
+  };
+  function docWord(l) {
+    l = fillOut(l); document.body.appendChild(l); l.style.cssText = 'position:absolute;left:-9999px';
+    const p = l.querySelector('.gd-paper'); if (!p) { l.remove(); return; }
+    const rows = [...p.children].map(x => { const c = x.className; const t = esc(x.innerText.replace(/ /g, '………….')).replace(/\n/g, '<br>'); return c.includes('from') || c.includes('date') ? `<p style="text-align:right">${t}</p>` : c.includes('sign') ? `<p style="margin-left:50%;text-align:center">${t}</p>` : c.includes('body') ? `<p style="text-indent:2.5cm">${t}</p>` : `<p>${t}</p>`; }).join('');
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>หนังสือ</title><style>body{font-family:"TH Sarabun New","Sarabun",sans-serif;font-size:16pt;line-height:1.4}p{margin:0 0 8pt}</style></head><body>${rows}<p style="font-size:11pt;color:#777">แบบหนังสือจาก Vellum เรียนรู้ · แก้ไขให้ตรงกับเรื่องของคุณก่อนใช้</p></body></html>`;
+    l.remove();
+    const url = URL.createObjectURL(new Blob(['﻿' + html], { type: 'application/msword' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'vellum-หนังสือ.doc'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
   function updCk(box) {
     const ul = box.querySelector('.gd-check'); if (!ul) return;
@@ -623,8 +667,9 @@
       if (!all[ul.dataset.ck].length) delete all[ul.dataset.ck];
       LS.set(CHK_KEY, JSON.stringify(all)); updCk(ul.closest('.gd-a')); syncPlan(); return;
     }
+    const wd = e.target.closest('.gd-doc'); if (wd) { docWord(wd.closest('.gd-letter')); toast('⬇ ดาวน์โหลดไฟล์ Word แล้ว เปิดแก้ช่องว่างได้เลย'); return; }
     const c = e.target.closest('.gd-copy');
-    if (c) { const t = c.closest('.gd-letter').querySelector('.gd-letter-b').textContent.trim(); const ok = await copyText(t); c.textContent = ok ? 'คัดลอกแล้ว ✓' : 'คัดลอกไม่ได้'; setTimeout(() => { c.textContent = 'คัดลอก'; }, 1600); }
+    if (c) { const t = docText(c.closest('.gd-letter')); const ok = await copyText(t); c.textContent = ok ? 'คัดลอกแล้ว ✓' : 'คัดลอกไม่ได้'; setTimeout(() => { c.textContent = 'คัดลอก'; }, 1600); }
   });
 
   // ---------- บันทึกสรุปเป็นรูป (วาดบน canvas ในเครื่อง ไม่ส่งข้อมูลออก) → มือถือแชร์ได้ทันที คอมดาวน์โหลด ----------
