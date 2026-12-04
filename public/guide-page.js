@@ -222,7 +222,7 @@
             <div class="gd-grid">${G.items.map(lcard).join('')}</div>${moreBtn(G)}</section>`;
 
   async function viewList() {
-    document.querySelector('.gd-toc')?.remove(); document.body.classList.remove('gd-has-toc'); progOff?.(); spotOff?.();
+    document.querySelector('.gd-toc')?.remove(); document.body.classList.remove('gd-has-toc'); progOff?.(); spotOff?.(); dockOff?.();
     document.title = 'เรียนรู้กฎหมายแบบภาษาง่าย · Vellum';
     try {
       const d = await get(listUrl({}));
@@ -535,6 +535,8 @@
     ctaMid(g);
     stickyHead();
     deadlines(g);
+    planCard(g);
+    dock(g);
     voteBox(g);
     reveal();
     qLinks(g);
@@ -619,7 +621,7 @@
       const ul = b.closest('.gd-check'), all = chkAll();
       all[ul.dataset.ck] = [...ul.querySelectorAll('.gd-ck')].map((x, i) => x.getAttribute('aria-checked') === 'true' ? i : -1).filter(i => i >= 0);
       if (!all[ul.dataset.ck].length) delete all[ul.dataset.ck];
-      LS.set(CHK_KEY, JSON.stringify(all)); updCk(ul.closest('.gd-a')); return;
+      LS.set(CHK_KEY, JSON.stringify(all)); updCk(ul.closest('.gd-a')); syncPlan(); return;
     }
     const c = e.target.closest('.gd-copy');
     if (c) { const t = c.closest('.gd-letter').querySelector('.gd-letter-b').textContent.trim(); const ok = await copyText(t); c.textContent = ok ? 'คัดลอกแล้ว ✓' : 'คัดลอกไม่ได้'; setTimeout(() => { c.textContent = 'คัดลอก'; }, 1600); }
@@ -1064,6 +1066,103 @@
       setTimeout(() => URL.revokeObjectURL(url), 30000);
       toast('⏰ เปิดไฟล์ปฏิทินแล้ว กด "เพิ่ม" ในแอปปฏิทินได้เลย');
     });
+  }
+
+  // ---------- ✅ ฉันควรทำอะไรต่อ: รวมเช็กลิสต์ + กำหนดเวลาทั้งเรื่องไว้ที่เดียว (+ เส้นเวลาเมื่อมีหลายกำหนด) ----------
+  const DAYS = { 'วัน': 1, 'เดือน': 30, 'ปี': 365 };
+  function syncPlan() {
+    document.querySelectorAll('.gd-pk').forEach(b => { const src = document.querySelector(`.gd-check[data-ck="${CSS.escape(b.dataset.ck)}"] .gd-ck[data-i="${b.dataset.i}"]`); if (src) b.setAttribute('aria-checked', src.getAttribute('aria-checked')); });
+    const all = document.querySelectorAll('.gd-pk'), n = [...all].filter(b => b.getAttribute('aria-checked') === 'true').length, out = document.querySelector('[data-plan-n]');
+    if (out) { out.textContent = all.length ? `${toTh(n)}/${toTh(all.length)}` : ''; out.closest('.gd-plan')?.classList.toggle('all', all.length && n === all.length); document.querySelector('[data-plan-bar]')?.style.setProperty('--p', all.length ? n / all.length : 0); }
+  }
+  function planCard(g) {
+    const body = document.getElementById('gd-body'); if (!body) return;
+    const flat = g.sections.flatMap(s => s.items);
+    const qTitle = el => (el.querySelector('.gd-q')?.textContent || '').replace(/[?？]\s*$/, '');
+    const ACT_Q = /(เช็กลิสต์|ต้องทำ|ควรทำ|ทำอะไร|ทำยังไง|ทำอย่างไร|ขั้นตอน|เตรียม|หลักฐาน|เอกสาร|ตรวจ|ต้องมี|ใช้อะไร|ยื่น)/;
+    const checks = [...$main.querySelectorAll('.gd-item .gd-check')].map(ul => ({ ul, item: ul.closest('.gd-item') })).filter(x => ACT_Q.test(x.item.querySelector('.gd-q')?.textContent || ''));
+    const dls = [];
+    $main.querySelectorAll('.gd-item[id^="q"]').forEach((el, k) => {
+      const it = flat[k]; if (!it) return;
+      const found = [...String(it.a).replace(/\*\*/g, '').matchAll(DL)].map(m => ({ n: thNum(m[1]), u: m[2], label: m[0].replace(/\s+/g, ' ') })).filter(x => x.n > 0 && x.n < 4000);
+      found.forEach((f, j) => dls.push({ ...f, days: f.n * DAYS[f.u], el, it, found, j }));
+    });
+    if (!checks.length && !dls.length) return;
+    const uniq = []; for (const d of dls.sort((a, b) => a.days - b.days)) if (!uniq.some(x => x.days === d.days && x.el === d.el)) uniq.push(d);
+    const tl = [...new Map(uniq.map(d => [d.days, d])).values()];
+    const box = document.createElement('section'); box.className = 'gd-plan'; box.setAttribute('aria-labelledby', 'gd-plan-h');
+    box.innerHTML = `<header class="gd-plan-hd"><span class="gd-plan-i" aria-hidden="true">${mascot('point', 46)}</span><div><h2 id="gd-plan-h">ฉันควรทำอะไรต่อ</h2><p>รวมสิ่งที่ต้องทำและกำหนดเวลาจากเรื่องนี้ไว้ที่เดียว</p></div>${checks.length ? '<span class="gd-plan-n" data-plan-n></span>' : ''}</header>
+      ${checks.length ? '<div class="gd-plan-bar" data-plan-bar aria-hidden="true"><i></i></div>' : ''}
+      ${tl.length >= 2 ? `<div class="gd-tl" role="list" aria-label="เส้นเวลา">
+          <div class="gd-tl-s" role="listitem"><span class="gd-tl-d" aria-hidden="true"></span><b>เริ่มนับ</b><small>วันที่เกิดเหตุของแต่ละข้อ</small></div>
+          ${tl.map(d => `<a class="gd-tl-s" role="listitem" href="#${d.el.id}" data-go="${d.el.id}"><span class="gd-tl-d" aria-hidden="true"></span><b>${esc(toTh(d.label.replace(/^ภายใน\s*/, '')))}</b><small>${esc(qTitle(d.el))}</small></a>`).join('')}
+        </div><p class="gd-tl-note">แต่ละกำหนดอาจเริ่มนับจากเหตุการณ์ต่างกัน · กดจุดเพื่ออ่านเงื่อนไขในข้อนั้น</p>` : ''}
+      ${dls.length ? `<h3>⏱ กำหนดเวลา</h3><ul class="gd-plan-dl">${uniq.map((d, i) => `<li><span class="gd-plan-dt"><span class="gd-plan-due">${esc(toTh(d.label))}</span><a href="#${d.el.id}" data-go="${d.el.id}">${esc(qTitle(d.el))}</a></span><button type="button" class="gd-remind" data-rm="${i}">⏰ เตือนฉัน</button></li>`).join('')}</ul>` : ''}
+      ${checks.length ? `<h3>☑ เช็กลิสต์จากเรื่องนี้</h3>${checks.map(({ ul, item }) => `<div class="gd-plan-g"><a class="gd-plan-q" href="#${item.id}" data-go="${item.id}">${esc(qTitle(item))}</a><ul>${[...ul.querySelectorAll('.gd-ck')].map(b => `<li><button type="button" class="gd-ck gd-pk" role="checkbox" aria-checked="${b.getAttribute('aria-checked')}" data-ck="${esc(ul.dataset.ck)}" data-i="${b.dataset.i}"><span class="gd-ck-b" aria-hidden="true"></span><span class="gd-ck-t">${esc(b.querySelector('.gd-ck-t').textContent.trim())}</span></button></li>`).join('')}</ul></div>`).join('')}` : ''}
+      <p class="gd-plan-ft">ติ๊กแล้วจำไว้ในเครื่องนี้ · เป็นแนวทางทั่วไป ไม่ใช่คำปรึกษากฎหมาย</p>`;
+    box.addEventListener('click', e => {
+      const pk = e.target.closest('.gd-pk');
+      if (pk) { e.stopPropagation(); document.querySelector(`.gd-check[data-ck="${CSS.escape(pk.dataset.ck)}"] .gd-ck[data-i="${pk.dataset.i}"]`)?.click(); return; }
+      const rm = e.target.closest('[data-rm]'); if (rm) { const d = uniq[+rm.dataset.rm]; remindSheet(g, d.it, [d.found[d.j], ...d.found.filter((_, x) => x !== d.j)], rm); return; }
+      const go = e.target.closest('[data-go]'); if (go) { e.preventDefault(); const el = document.getElementById(go.dataset.go); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.classList.add('gd-flash'); setTimeout(() => el?.classList.remove('gd-flash'), 2000); }
+    });
+    body.after(box); syncPlan();
+  }
+
+  // ---------- แถบล่างบนมือถือ: สารบัญ · เก็บไว้ · แชร์ · ข้อถัดไป ----------
+  let dockOff = null;
+  function dock(g) {
+    dockOff?.();
+    if (matchMedia('(min-width: 1024px)').matches) return;
+    const items = () => [...$main.querySelectorAll('.gd-item[id]')];
+    const el = document.createElement('nav'); el.className = 'gd-dock'; el.setAttribute('aria-label', 'เครื่องมืออ่าน');
+    const I = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    el.innerHTML = `<button type="button" data-d="toc">${I('<path d="M4 6h16M4 12h16M4 18h10"/>')}<span>สารบัญ</span></button>
+      <button type="button" data-d="save" aria-pressed="false">${I('<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>')}<span>เก็บไว้</span></button>
+      <button type="button" data-d="share">${I('<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/>')}<span>แชร์</span></button>
+      <button type="button" data-d="next" class="p">${I('<path d="M12 5v14M6 13l6 6 6-6"/>')}<span data-nx>ข้อถัดไป</span></button>`;
+    document.body.appendChild(el); document.body.classList.add('gd-has-dock');
+    const $save = el.querySelector('[data-d=save]'), $nx = el.querySelector('[data-nx]');
+    const paintSave = () => { const on = savedList().some(x => x.slug === g.slug); $save.setAttribute('aria-pressed', on); $save.querySelector('span').textContent = on ? 'เก็บแล้ว' : 'เก็บไว้'; };
+    const nextItem = () => items().find(x => x.getBoundingClientRect().top > 96);
+    el.addEventListener('click', async e => {
+      const b = e.target.closest('[data-d]'); if (!b) return;
+      const k = b.dataset.d;
+      if (k === 'save') { const top = $main.querySelector('.gd-star'); if (top) top.click(); else toggleSaved(g); paintSave(); $save.classList.remove('pop'); void $save.offsetWidth; $save.classList.add('pop'); }
+      else if (k === 'share') {
+        const url = location.origin + '/guide/' + g.slug;
+        if (navigator.share) { try { await navigator.share({ title: g.title, url }); } catch {} }
+        else { toast((await copyText(url)) ? '🔗 คัดลอกลิงก์แล้ว' : 'คัดลอกไม่ได้'); }
+      }
+      else if (k === 'next') { const n = nextItem(); if (n) { n.scrollIntoView({ behavior: 'smooth', block: 'start' }); } else (document.querySelector('.gd-plan') || document.querySelector('.gd-fin:not([hidden])') || $main.lastElementChild)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      else if (k === 'toc') tocSheet(b);
+    });
+    let raf = 0, lastY = scrollY;
+    const calc = () => {
+      raf = 0; const y = scrollY, down = y > lastY + 6, up = y < lastY - 6;
+      if (down && y > 300) el.classList.add('tuck'); else if (up || y < 300) el.classList.remove('tuck');
+      if (Math.abs(y - lastY) > 6) lastY = y;
+      $nx.textContent = nextItem() ? 'ข้อถัดไป' : 'ท้ายเรื่อง';
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
+    addEventListener('scroll', on, { passive: true }); paintSave(); calc();
+    dockOff = () => { removeEventListener('scroll', on); el.remove(); document.body.classList.remove('gd-has-dock'); dockOff = null; };
+    function tocSheet(btn) {
+      lastFocus = btn; removeSheet(); lastFocus = btn;
+      const hs = [...$main.querySelectorAll('.gd-h2[id]')];
+      let cur = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+      const extra = [document.querySelector('.gd-plan') ? ['gd-plan', '✅', 'ฉันควรทำอะไรต่อ'] : null].filter(Boolean);
+      const bg = document.createElement('div'); bg.className = 'gd-sheet-bg';
+      bg.innerHTML = `<div class="gd-sheet gd-tocsheet" role="dialog" aria-modal="true" aria-labelledby="gd-ts-t"><div class="gd-grab" aria-hidden="true"></div>
+        <div class="gd-sheet-h"><h2 id="gd-ts-t">ในเรื่องนี้</h2><button class="gd-x" type="button" aria-label="ปิด">✕</button></div>
+        <ol>${hs.map((h, i) => { const n = h.querySelector('.gd-n')?.textContent; let c = 0, x = h.nextElementSibling; while (x && !x.classList.contains('gd-h2')) { if (x.classList.contains('gd-item')) c++; x = x.nextElementSibling; } return `<li><a href="#${h.id}" class="${i < cur ? 'done' : i === cur ? 'on' : ''}"><span class="n">${i < cur ? '✓' : n ? esc(n) : '!'}</span><span class="t">${esc([...h.childNodes].filter(y => !(y.classList && y.classList.contains('gd-n'))).map(y => y.textContent).join('').replace(/^🚩\s*/, '').trim())}</span>${c ? `<small>${toTh(c)} ข้อ</small>` : ''}</a></li>`; }).join('')}
+        ${extra.map(([id, ic, t]) => `<li><a href="#${id}"><span class="n">${ic}</span><span class="t">${t}</span></a></li>`).join('')}</ol></div>`;
+      bg.addEventListener('click', e => {
+        if (e.target === bg || e.target.closest('.gd-x')) return closeSheet();
+        const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const id = a.getAttribute('href').slice(1); closeSheet(); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      });
+      document.body.appendChild(bg); document.addEventListener('keydown', onKey); bg.querySelector('.gd-x').focus();
+    }
   }
 
   // ---------- 👍👎 ช่วยได้ไหม (ท้ายเรื่อง) ----------
