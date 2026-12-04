@@ -400,7 +400,7 @@
         const box = lab.querySelector('.sr-sug'); const sid = 'srs' + Math.random().toString(36).slice(2, 7); box.id = sid; inp.setAttribute('aria-controls', sid);
         const close = () => { box.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); };
         const open = html => { if (!html) return close(); box.innerHTML = html; box.hidden = false; inp.setAttribute('aria-expanded', 'true'); };
-        const opt = (i, ic, label, sub, data) => `<button type="button" role="option" id="${sid}-${i}" class="sr-opt" ${data}><span class="sr-oi" aria-hidden="true">${ic}</span><span class="sr-ot">${label}${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+        const opt = (i, ic, label, sub, data) => `<button type="button" role="option" id="${sid}-${i}" class="sr-opt" ${data}><span class="sr-oi" aria-hidden="true">${ic}</span><span class="sr-ot"><span class="sr-tt">${label}</span>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
         const showSug = async () => {
           const v = inp.value.trim(), my = ++sugTicket;
           try {

@@ -2217,12 +2217,13 @@ body .sr-sh { margin: 10px 10px 2px; font-size: 11.5px; font-weight: 600; color:
 body .sr-sh:first-child { margin-top: 6px; }
 body .sr-opt { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: start; gap: 8px; padding: 8px 10px; font-size: 14px; line-height: 1.45; }
 body .sr-opt .sr-oi { font-size: 15px; line-height: 20px; }
-body .sr-opt .sr-ot { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+body .sr-opt .sr-ot { min-width: 0; }
+body .sr-opt .sr-tt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 body .sr-opt .sr-ot small { margin-top: 1px; font-size: 11.5px; color: #98A1B0; }
 body .sr-opt .sr-hl { background: none; box-shadow: none; border-radius: 0; color: #C2620E; font-weight: 700; padding: 0; }
 body .sr-opt + .sr-sh { border-top: 1px solid #F0F2F5; padding-top: 10px; margin-top: 6px; }
 body .sr-oall { grid-template-columns: minmax(0, 1fr) auto; margin-top: 4px; border-top: 1px solid #F0F2F5; border-radius: 0 0 10px 10px; font-weight: 700; color: #C2620E; }
-body .sr-oall .sr-ot { -webkit-line-clamp: 1; }
+body .sr-oall .sr-ot { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body .sr-block { padding: 12px 12px 10px; background: #FCFAF5; border-color: #EFE8DA; }
 body .sr-bh { margin-bottom: 8px; font-size: 14.5px; }
 body .sr-qa { gap: 6px; }
