@@ -4,15 +4,10 @@
 (() => {
   'use strict';
 
-  // iOS: หลังคีย์บอร์ดปิด หน้าจอที่มองเห็นอาจเลื่อนค้าง ทำให้หัวเว็บโดนตัดครึ่ง → ดันหัวเว็บตามหน้าจอที่มองเห็นจริง
+  // iOS: หลังคีย์บอร์ดปิด หน้าจออาจเลื่อนค้างจนหัวเว็บโดนตัด → จัดหน้ากลับที่เดิมครั้งเดียว (ไม่ขยับหัวเว็บระหว่างเลื่อน)
   (() => {
-    const vv = window.visualViewport, w = document.querySelector('.hd-wrap'); if (!vv || !w) return;
-    let raf = 0;
-    const fix = () => { raf = 0; const off = Math.max(0, Math.round(vv.offsetTop)); w.style.top = off > 1 && off < 400 ? off + 'px' : ''; };
-    const on = () => { if (!raf) raf = requestAnimationFrame(fix); };
-    vv.addEventListener('scroll', on); vv.addEventListener('resize', on); addEventListener('scroll', on, { passive: true });
-    document.addEventListener('focusout', () => setTimeout(() => { on(); if (vv.offsetTop > 1 && !document.activeElement?.matches?.('input,textarea')) window.scrollTo(window.scrollX, window.scrollY); }, 300));
-    fix();
+    const vv = window.visualViewport; if (!vv) return;
+    document.addEventListener('focusout', e => { if (!e.target?.matches?.('input,textarea')) return; setTimeout(() => { if (vv.offsetTop > 1 && vv.scale <= 1.01 && !document.activeElement?.matches?.('input,textarea')) window.scrollTo(window.scrollX, window.scrollY); }, 350); });
   })();
   const $main = document.getElementById('main');
   const LS = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
