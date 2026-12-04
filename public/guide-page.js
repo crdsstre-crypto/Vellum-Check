@@ -2142,16 +2142,8 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
 
   // ---------- แผ่นตัวบท ----------
   let lastFocus = null;
-  function introVideo(btn) {
-    const prev = document.activeElement || btn;
-    const bg = document.createElement('div'); bg.className = 'gd-vid-bg';
-    bg.innerHTML = `<div class="gd-vid" role="dialog" aria-modal="true" aria-label="คลิปวิธีใช้ Vellum เรียนรู้"><button type="button" class="gd-vid-x" aria-label="ปิดคลิป">✕</button><video src="/guide-media/intro-howto2.mp4" poster="/guide-media/intro-howto2.jpg" controls autoplay playsinline preload="metadata"></video><p>ตัวอย่างในคลิป: เรื่องโดนเลิกจ้าง · ข้อมูลทั่วไป ไม่ใช่คำปรึกษากฎหมาย</p></div>`;
-    document.body.appendChild(bg); document.body.classList.add('gd-vid-on');
-    const v = bg.querySelector('video'), x = bg.querySelector('.gd-vid-x');
-    const close = () => { try { v.pause(); } catch {} bg.remove(); document.body.classList.remove('gd-vid-on'); removeEventListener('keydown', key); prev?.focus?.(); };
-    const key = e => { if (e.key === 'Escape') close(); };
-    x.addEventListener('click', close); bg.addEventListener('click', e => { if (e.target === bg) close(); }); addEventListener('keydown', key);
-    x.focus();
+  function introVideo() {
+    window.VPlayer?.open({ src: '/guide-media/intro-howto2.mp4', poster: '/guide-media/intro-howto2.jpg', title: 'ใช้ Vellum เรียนรู้ยังไง?', desc: 'พิมพ์ปัญหาแบบที่พูด เจอคู่มือภาษาง่ายที่ตรงเรื่อง พร้อมมาตราที่อ้างอิง', length: '28 วินาที', kicker: 'คู่มือการใช้งาน', note: 'ตัวอย่างในคลิป: เรื่องโดนเลิกจ้าง · ข้อมูลทั่วไป ไม่ใช่คำปรึกษากฎหมาย', chapters: [[0, 'ปัญหาที่เจอ'], [3.5, 'ค่าชดเชยตามอายุงาน'], [12.8, 'พิมพ์ปัญหา เจอคู่มือ'], [22.8, 'เริ่มใช้งาน']] });
   }
   // ปิดแผ่น: ถ้าแผ่นตัวบทเปิดผ่านประวัติเบราว์เซอร์ (อ่านต่อกันหลายมาตรา) ให้ย้อนประวัติทั้งชุดทีเดียว → กด Back ไม่ต้องกดหลายครั้ง
   let afterClose = null;
