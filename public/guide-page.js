@@ -366,69 +366,107 @@
     </section>`;
   }
 
-  // ---------- ศัพท์กฎหมาย: ขีดเส้นประใต้คำ กดแล้วเห็นคำอธิบายภาษาง่าย (public/legal-terms.js) ----------
-  const TERM_PRE = { 'ประมาท': '(?<!หมิ่น)', 'สุจริต': '(?<!ทุ)', 'ทุจริต': '(?<!สุ)', 'ดูหมิ่น': '', 'บุกรุก': '', 'ฎีกา': '(?<!กฤษ)', 'ยอมความ': '(?<!ประนอม)' };
-  const TERM_NOT = { 'ตัวการ': '(?!์)', 'ทุจริต': '(?!ต)', 'ระวางโทษ': '', 'ชำระหนี้': '(?!ตาม)', 'พินัย': '(?!กรรม)', 'ผู้ทรง': '(?!สิทธิ)', 'ตัวแทน': '(?!จำหน่าย|ขาย)', 'วรรค': '(?!ตอน)' };
-  let termIdx = null;
-  function termIndex() {
-    if (termIdx || !window.VELLUM_TERMS) return termIdx;
-    const map = new Map(); VELLUM_TERMS.forEach(x => [x.t, ...(x.a || [])].forEach(w => map.set(w, x)));
+  // ---------- ศัพท์กฎหมายแบบกดได้ (public/legal-terms.js) ----------
+  // เหลือง = คำศัพท์ · ฟ้า = สิทธิ/หน้าที่ · แดง = ข้อห้าม/ข้อยกเว้น/ผลเสีย — กดเฉพาะคำที่มีคำอธิบายจริงเท่านั้น
+  const TERM_PRE = { 'ประมาท': '(?<!หมิ่น)', 'สุจริต': '(?<!ทุ)', 'ทุจริต': '(?<!สุ)', 'ฎีกา': '(?<!กฤษ)', 'ยอมความ': '(?<!ประนอม)', 'ต้อง': '(?<!ถูก)', 'ห้าม': '(?<!ข้อ)' };
+  const TERM_NOT = { 'ตัวการ': '(?!์)', 'ทุจริต': '(?!ต)', 'ชำระหนี้': '(?!ตาม)', 'พินัย': '(?!กรรม)', 'ผู้ทรง': '(?!สิทธิ)', 'ตัวแทน': '(?!จำหน่าย|ขาย)', 'วรรค': '(?!ตอน)', 'ต้อง': '(?!การ|ระวางโทษ)', 'ห้าม': '(?!ปราม)' };
+  const TK = { term: ['📘', 'คำศัพท์กฎหมาย'], right: ['⚖️', 'สิทธิและหน้าที่'], ban: ['⛔', 'ข้อห้าม / ข้อยกเว้น / ผลทางกฎหมาย'] };
+  const termIdx = {};
+  function termIndex(sheet) {
+    const key = sheet ? 's' : 'g';
+    if (termIdx[key] || !window.VELLUM_TERMS) return termIdx[key];
+    const map = new Map(); VELLUM_TERMS.forEach(x => { if (x.sheet && !sheet) return; [x.t, ...(x.a || [])].forEach(w => map.set(w, x)); });
     const words = [...map.keys()].sort((a, b) => b.length - a.length);
-    termIdx = { map, re: new RegExp(words.map(w => (TERM_PRE[w] || '') + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (TERM_NOT[w] || '')).join('|'), 'g') };
-    return termIdx;
+    return (termIdx[key] = { map, re: new RegExp(words.map(w => (TERM_PRE[w] || '') + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (TERM_NOT[w] || '')).join('|'), 'g') });
   }
-  function markTerms(g) {
-    const ix = termIndex(); if (!ix) return;
-    const found = new Map();
-    const groups = [[...$main.querySelectorAll('.gd-sum li')]];
-    $main.querySelectorAll('.gd-h2').forEach(h => { const grp = []; let el = h.nextElementSibling; while (el && !el.classList.contains('gd-h2')) { grp.push(...el.querySelectorAll('.gd-a, .gd-flag')); if (el.matches('.gd-a, .gd-flag')) grp.push(el); el = el.nextElementSibling; } groups.push(grp); });
-    groups.forEach(grp => {
-      const seen = new Set();
-      grp.forEach(box => {
-        const tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.gd-own, button, a, .gd-vd, .gd-term') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
-        const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
-        nodes.forEach(nd => {
-          const t = nd.nodeValue; ix.re.lastIndex = 0; let m, pos = 0; const frag = document.createDocumentFragment(); let hit = false;
-          while ((m = ix.re.exec(t))) {
-            const x = ix.map.get(m[0]); if (!x || seen.has(x.t)) continue;
-            seen.add(x.t); found.set(x.t, x); hit = true;
-            frag.append(t.slice(pos, m.index));
-            const b = document.createElement('button'); b.type = 'button'; b.className = 'gd-term'; b.dataset.t = x.t; b.textContent = m[0]; b.setAttribute('aria-label', m[0] + ' — ดูคำอธิบาย');
-            frag.append(b); pos = m.index + m[0].length;
-          }
-          if (hit) { frag.append(t.slice(pos)); nd.replaceWith(frag); }
-        });
+  // ใส่ปุ่มคำศัพท์ลงในกลุ่มกล่องข้อความ: คำเดิมขีดแค่ครั้งแรกของกลุ่ม (คำเชื่อมในตัวบทอย่าง "ต้อง/ห้าม" ได้สูงสุด max ครั้ง)
+  function wrapTerms(boxes, { sheet = false, max = 1, found } = {}) {
+    const ix = termIndex(sheet); if (!ix) return;
+    const seen = new Map();
+    boxes.forEach(box => {
+      const tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.gd-own, button, a, .gd-vd, .gd-term, .sx-pl, .sx-itn, .sx-tag, .sx-no') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+      const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+      nodes.forEach(nd => {
+        const t = nd.nodeValue; ix.re.lastIndex = 0; let m, pos = 0, hit = false; const frag = document.createDocumentFragment();
+        while ((m = ix.re.exec(t))) {
+          const x = ix.map.get(m[0]); if (!x) continue;
+          const n = seen.get(x.t) || 0; if (n >= (x.sheet ? max : 1)) continue;
+          seen.set(x.t, n + 1); found?.set(x.t, x); hit = true;
+          frag.append(t.slice(pos, m.index));
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'gd-term t-' + x.k; b.dataset.t = x.t; b.textContent = m[0];
+          b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-label', `${m[0]} — ${TK[x.k][1]} · แตะเพื่อดูความหมาย`);
+          frag.append(b); pos = m.index + m[0].length;
+        }
+        if (hit) { frag.append(t.slice(pos)); nd.replaceWith(frag); }
       });
     });
+  }
+  // คำแนะนำครั้งแรก (ปิดได้ · แสดงไม่เกิน 3 ครั้งถ้าไม่ปิด)
+  const TIP_KEY = 'vc_tip_terms';
+  function firstTip() {
+    let st; try { st = JSON.parse(localStorage.getItem(TIP_KEY) || '{}'); } catch { st = {}; }
+    if (st.off || (st.n || 0) >= 3) return '';
+    try { localStorage.setItem(TIP_KEY, JSON.stringify({ n: (st.n || 0) + 1 })); } catch {}
+    return `<div class="gd-ftip" role="note"><span class="gd-ftip-i" aria-hidden="true">💡</span><p><b>เคล็ดลับ</b> คำที่มีไฮไลต์และเส้นประ แตะเพื่อดูความหมายได้ <span class="gd-term t-term demo" aria-hidden="true">ตัวอย่าง</span> <span class="gd-term t-right demo" aria-hidden="true">สิทธิ/หน้าที่</span> <span class="gd-term t-ban demo" aria-hidden="true">ข้อห้าม</span></p><button type="button" class="gd-ftip-x" aria-label="ปิดคำแนะนำ ไม่ต้องแสดงอีก">✕</button></div>`;
+  }
+  document.addEventListener('click', e => { const x = e.target.closest('.gd-ftip-x'); if (!x) return; x.closest('.gd-ftip')?.remove(); try { localStorage.setItem(TIP_KEY, '{"off":1}'); } catch {} });
+  function markTerms(g) {
+    const found = new Map();
+    wrapTerms([...$main.querySelectorAll('.gd-sum li')], { found });
+    $main.querySelectorAll('.gd-h2').forEach(h => { const grp = []; let el = h.nextElementSibling; while (el && !el.classList.contains('gd-h2')) { grp.push(...el.querySelectorAll('.gd-a, .gd-flag')); if (el.matches('.gd-a, .gd-flag')) grp.push(el); el = el.nextElementSibling; } wrapTerms(grp, { found }); });
     if (!found.size) return;
     const leg = $main.querySelector('.gd-legend');
     const box = document.createElement('details'); box.className = 'gd-terms';
-    box.innerHTML = `<summary>📖 ศัพท์กฎหมายในเรื่องนี้ <b>${toTh(found.size)} คำ</b> <small>กดคำที่มีเส้นประใต้ได้ทุกที่</small></summary><div class="gd-terms-l">${[...found.values()].map(x => `<button type="button" class="gd-term chip" data-t="${esc(x.t)}">${esc(x.t)}</button>`).join('')}</div>`;
+    const order = { ban: 0, right: 1, term: 2 };
+    box.innerHTML = `<summary>📖 ศัพท์กฎหมายในเรื่องนี้ <b>${toTh(found.size)} คำ</b> <small>แตะคำที่มีไฮไลต์และเส้นประได้ทุกที่</small></summary><div class="gd-terms-l">${[...found.values()].sort((a, b) => order[a.k] - order[b.k]).map(x => `<button type="button" class="gd-term chip t-${x.k}" data-t="${esc(x.t)}" aria-haspopup="dialog"><span aria-hidden="true">${TK[x.k][0]}</span> ${esc(x.t)}</button>`).join('')}</div>`;
     (leg || $main.querySelector('.gd-meta'))?.after(box);
+    const tip = firstTip(); if (tip) box.insertAdjacentHTML('beforebegin', tip);
   }
-  function closeTip() { document.querySelector('.gd-tip')?.remove(); document.removeEventListener('keydown', tipKey); }
-  function tipKey(e) { if (e.key === 'Escape') closeTip(); }
-  function openTerm(btn) {
-    const x = termIndex()?.map.get(btn.dataset.t); if (!x) return;
-    closeTip();
-    const tip = document.createElement('div'); tip.className = 'gd-tip'; tip.setAttribute('role', 'dialog'); tip.setAttribute('aria-label', x.t);
-    tip.innerHTML = `<div class="gd-tip-h"><b>${esc(x.t)}</b><button type="button" class="gd-tip-x" aria-label="ปิด">✕</button></div>
+  let tipFrom = null;
+  function closeTip(back = true) {
+    const t = document.querySelector('.gd-tip'); if (!t) return;
+    document.removeEventListener('keydown', tipKey);
+    document.querySelectorAll('.gd-term[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    t.classList.add('out'); setTimeout(() => t.remove(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 140);
+    document.querySelector('.gd-tip-bg')?.remove();
+    if (back && tipFrom?.isConnected) tipFrom.focus({ preventScroll: true });
+  }
+  function tipKey(e) { if (e.key === 'Escape') { e.stopPropagation(); closeTip(); } }
+  function openTerm(btn, name) {
+    const x = (termIndex(true)?.map || new Map()).get(name || btn.dataset.t) || termIndex(false)?.map.get(name || btn.dataset.t); if (!x) return;
+    if (!name) tipFrom = btn;
+    document.querySelector('.gd-tip')?.remove(); document.querySelector('.gd-tip-bg')?.remove();
+    const [ic, kl] = TK[x.k];
+    const tip = document.createElement('div'); tip.className = 'gd-tip k-' + x.k; tip.setAttribute('role', 'dialog'); tip.setAttribute('aria-modal', 'false'); tip.setAttribute('aria-labelledby', 'gd-tip-h');
+    const rel = (x.r || []).slice(0, 4);
+    tip.innerHTML = `<div class="gd-tip-h"><span class="gd-tip-ic" aria-hidden="true">${ic}</span><div><small class="gd-tip-k">${kl}</small><b id="gd-tip-h">${esc(x.t)}</b></div><button type="button" class="gd-tip-x" aria-label="ปิด">✕</button></div>
       <p class="gd-tip-d">${esc(x.d)}</p>${x.e ? `<p class="gd-tip-e"><span>ตัวอย่าง</span>${esc(x.e)}</p>` : ''}
-      <div class="gd-tip-f">${x.s ? `<button type="button" class="gd-tip-law">อ่านตัวบท ${esc(lawShort(x.s[0]))} ม.${esc(toTh(x.s[1]))} ›</button>` : ''}<small>💬 คำอธิบายภาษาง่ายโดย Vellum</small></div>`;
+      ${rel.length ? `<div class="gd-tip-r"><small>คำที่เกี่ยวข้อง</small>${rel.map(r => `<button type="button" data-tr="${esc(r)}">${esc(r)}</button>`).join('')}</div>` : ''}
+      <div class="gd-tip-f">${x.s ? `<button type="button" class="gd-tip-law">📜 อ่านตัวบท ${esc(lawShort(x.s[0]))} ม.${esc(toTh(x.s[1]))} ›</button>` : ''}<small>💬 คำอธิบายภาษาง่ายโดย Vellum${x.s ? ' · อ้างอิงตัวบทตามปุ่ม' : x.sheet ? ' · ตามหลักการร่างกฎหมาย' : ''}</small></div>`;
+    const mob = innerWidth < 700;
+    if (mob) { const bg = document.createElement('div'); bg.className = 'gd-tip-bg'; bg.addEventListener('click', () => closeTip()); document.body.appendChild(bg); }
     document.body.appendChild(tip);
-    if (innerWidth >= 700) {
-      const r = btn.getBoundingClientRect(), w = tip.offsetWidth;
+    if (!mob) {
+      const r = btn.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
       tip.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px';
-      const below = r.bottom + 8 + tip.offsetHeight < innerHeight;
-      tip.style.top = (below ? r.bottom + 8 : r.top - tip.offsetHeight - 8) + scrollY + 'px';
-      tip.classList.add('pop');
+      const below = r.bottom + 10 + h < innerHeight;
+      tip.style.top = Math.max(8, below ? r.bottom + 10 : r.top - h - 10) + 'px';
+      tip.classList.add('pop', below ? 'dn' : 'up');
     } else tip.classList.add('sheet');
-    tip.querySelector('.gd-tip-x').addEventListener('click', closeTip);
-    tip.querySelector('.gd-tip-law')?.addEventListener('click', () => { const f = document.createElement('button'); f.dataset.law = x.s[0]; f.dataset.sec = x.s[1]; f.dataset.easy = ''; closeTip(); openCite(f); });
+    if (!name) document.querySelectorAll('.gd-term[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    btn.setAttribute?.('aria-expanded', 'true');
+    tip.querySelector('.gd-tip-x').addEventListener('click', () => closeTip());
+    tip.querySelectorAll('[data-tr]').forEach(b => b.addEventListener('click', () => openTerm(btn, b.dataset.tr)));
+    tip.querySelector('.gd-tip-law')?.addEventListener('click', () => { closeTip(false); openCite(fakeCite(x.s[0], x.s[1])); });
     document.addEventListener('keydown', tipKey);
     tip.querySelector('.gd-tip-x').focus({ preventScroll: true });
   }
-  document.addEventListener('click', e => { const t = e.target.closest('.gd-term'); if (t) { e.stopPropagation(); return openTerm(t); } if (!e.target.closest('.gd-tip')) closeTip(); }, true);
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button.gd-term'); if (t) { e.stopPropagation(); e.preventDefault(); return openTerm(t); }
+    if (!e.target.closest('.gd-tip')) closeTip(false);
+  }, true);
+  addEventListener('scroll', e => { if (document.querySelector('.gd-tip.pop') && !e.target.closest?.('.gd-tip')) closeTip(false); }, { passive: true, capture: true });
+
 
   // ---------- อ่านคู่มือ ----------
   const citeBtn = c => c.law
@@ -1869,8 +1907,8 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
         </div>
         <div class="sx-note"${note ? '' : ' hidden'}><label for="sx-note-t">📝 โน้ตของฉัน <small>เก็บในเครื่องนี้</small></label><textarea id="sx-note-t" rows="3" maxlength="2000" placeholder="จดสิ่งที่อยากจำเกี่ยวกับมาตรานี้…">${esc(note)}</textarea></div>
         ${match ? `${long ? `<nav class="sx-nav" aria-label="วรรคในมาตรานี้">${paras.map((p, i) => `<a href="#sx-p${i}" data-sxp="${i}">วรรค ${toTh(i + 1)}</a>`).join('')}</nav>` : ''}
-        <div class="sx-legend${hlOn ? '' : ' off'}"><span><mark class="sg-b">ฟ้า</mark> สิทธิ/หน้าที่</span><span><mark class="sg-r">แดง</mark> ข้อห้าม/โทษ</span>${hl && hl.m ? '<span><mark class="gd-match">เหลือง</mark> ตรงกับที่คุณกด</span>' : ''}<small>ไฮไลต์อัตโนมัติจากคำในตัวบท</small></div>
-        <article class="sx-text" style="--sxfs:${fs}px"><h3 class="sx-no">${esc(d.number)}</h3>${paras.map((p, i) => `<div class="sx-p" id="sx-p${i}">${long ? `<span class="sx-pl">วรรค ${toTh(i + 1)}</span>` : ''}<p>${sigHtml(p.text, hlOn)}</p>${p.items.length ? `<ol class="sx-items">${p.items.map(x => { const [c, t] = itemTag(x); const mm = /^\(([๐-๙0-9]+)\)\s*/.exec(x); return `<li class="sx-it"><div class="sx-ith"><span class="sx-itn">ข้อ (${esc(mm ? mm[1] : '')})</span><span class="sx-tag ${c}">${t}</span></div><p>${sigHtml(mm ? x.slice(mm[0].length) : x, hlOn)}</p></li>`; }).join('')}</ol>` : ''}</div>`).join('')}</article>` : ''}
+        <div class="sx-legend${hlOn ? '' : ' off'}"><span class="gd-term t-term demo" aria-hidden="true">📘 คำศัพท์</span><span class="gd-term t-right demo" aria-hidden="true">⚖️ สิทธิ/หน้าที่</span><span class="gd-term t-ban demo" aria-hidden="true">⛔ ข้อห้าม/ข้อยกเว้น</span>${hl && hl.m ? '<span><mark class="gd-match">ประโยคที่คุณกดมา</mark></span>' : ''}<small>แตะคำที่มีเส้นประเพื่อดูความหมาย</small></div>${hlOn ? firstTip() : ''}
+        <article class="sx-text" style="--sxfs:${fs}px"><h3 class="sx-no">${esc(d.number)}</h3>${paras.map((p, i) => `<div class="sx-p" id="sx-p${i}">${long ? `<span class="sx-pl">วรรค ${toTh(i + 1)}</span>` : ''}<p>${sigHtml(p.text, false)}</p>${p.items.length ? `<ol class="sx-items">${p.items.map(x => { const [c, t] = itemTag(x); const mm = /^\(([๐-๙0-9]+)\)\s*/.exec(x); return `<li class="sx-it"><div class="sx-ith"><span class="sx-itn">ข้อ (${esc(mm ? mm[1] : '')})</span><span class="sx-tag ${c}">${t}</span></div><p>${sigHtml(mm ? x.slice(mm[0].length) : x, false)}</p></li>`; }).join('')}</ol>` : ''}</div>`).join('')}</article>` : ''}
         <div class="sx-blocks">
           ${blk(1, 'risk', '⚠️ ถ้าไม่ปฏิบัติตาม จะเกิดอะไรขึ้น?', `<div data-risk>${risk.length ? `<p class="sx-k">ในมาตรานี้เอง</p><ul>${risk.map(x => `<li><q>${esc(x)}</q></li>`).join('')}</ul>` : ''}<p class="sx-load">กำลังค้นบทกำหนดโทษที่อ้างถึงมาตรานี้…</p></div><small class="sx-q">ยกจากตัวบทในกฎหมายฉบับเดียวกันเท่านั้น · ไม่แต่งโทษขึ้นเอง</small>`)}
           ${blk(1, 'ex', '📍 ตัวอย่างสถานการณ์จริง', `<div data-ex>${here.length ? `<p class="sx-k">ในคู่มือนี้</p><ul>${here.map(x => `<li><a href="#${esc(x.id)}" data-sxgo="${esc(x.id)}">${esc(x.q)}</a></li>`).join('')}</ul>` : ''}<p class="sx-load">กำลังหาคู่มือเรื่องอื่นที่ใช้มาตรานี้…</p></div>`)}
@@ -1889,6 +1927,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
         const flat = nodes.map(n => n.nodeValue).join(''), at = flat.indexOf(hit.slice(0, 40));
         if (at >= 0) { let pos = 0; for (const n of nodes) { const L = n.nodeValue.length; if (pos + L > at) { const off = at - pos, mm = document.createElement('mark'); mm.className = 'gd-match'; const r = document.createRange(); r.setStart(n, off); r.setEnd(n, Math.min(L, off + hit.length)); try { r.surroundContents(mm); requestAnimationFrame(() => mm.scrollIntoView({ block: 'center', behavior: 'smooth' })); } catch {} break; } pos += L; } }
       }
+      if ($t && hlOn) wrapTerms([...$t.querySelectorAll('.sx-p > p, .sx-it > p')], { sheet: true, max: 4 });
       // ข้อมูลที่ต้องค้นเพิ่ม (โหลดตามหลัง ไม่ให้แผ่นช้า)
       relP.then(r => {
         const items = (r && r.items) || [], pen = items.filter(x => x.penalty), oth = items.filter(x => !x.penalty);

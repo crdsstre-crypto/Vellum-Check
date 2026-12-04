@@ -1355,28 +1355,6 @@
 .gd-ownx { color: #34437a; }
 .gd-ownx .gd-hl { color: #2a3870; background: linear-gradient(transparent 64%, rgba(120, 150, 235, .22) 64%, rgba(120, 150, 235, .22) 93%, transparent 93%); }
 .gd-ownx .gd-own { display: inline-block; margin-right: 6px; padding: 0 8px; font-size: 12.5px; line-height: 20px; font-weight: 600; color: #3b4f9a; background: #fff; border: 1px solid #c9d4f2; border-radius: 999px; vertical-align: 1px; white-space: nowrap; }
-/* ศัพท์กฎหมาย */
-.gd-term { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: help; text-decoration: underline dotted #a3afcc; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
-.gd-term:hover, .gd-term:focus-visible { color: #2d3f7a; text-decoration-style: solid; outline: none; }
-.gd-terms { margin: -4px 0 14px; background: #fff; border: 1px solid #e3e8f1; border-radius: 12px; padding: 8px 12px; font-size: 14px; }
-.gd-terms summary { cursor: pointer; color: var(--ink-2); }
-.gd-terms summary b { color: var(--ink); }
-.gd-terms summary small { color: var(--ink-3); margin-left: 4px; }
-.gd-terms-l { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.gd-term.chip { text-decoration: none; background: #f1f4fb; border: 1px solid #d9e1f2; border-radius: 999px; padding: 3px 10px; font-size: 13.5px; cursor: pointer; }
-.gd-tip { position: absolute; z-index: 60; width: min(340px, calc(100vw - 24px)); background: #fff; border: 1px solid #d9e1f2; border-radius: 14px; box-shadow: 0 10px 30px rgba(20, 30, 60, .18); padding: 12px 14px; font-size: 15px; line-height: 1.6; color: var(--ink); }
-.gd-tip.sheet { position: fixed; left: 8px; right: 8px; bottom: 8px; width: auto; border-radius: 16px; padding: 14px 16px 16px; animation: gdTipUp .18s ease-out; }
-@keyframes gdTipUp { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .gd-tip.sheet { animation: none; } }
-.gd-tip-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.gd-tip-h b { font-size: 17px; }
-.gd-tip-x { border: 0; background: #f1f4fb; border-radius: 999px; width: 30px; height: 30px; cursor: pointer; font: inherit; }
-.gd-tip-d { margin: 6px 0 8px; }
-.gd-tip-e { margin: 0 0 10px; background: #fbf6ea; border-radius: 10px; padding: 7px 10px; font-size: 14px; }
-.gd-tip-e span { display: inline-block; font-weight: 600; color: #8a5a00; margin-right: 6px; }
-.gd-tip-f { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
-.gd-tip-f small { color: var(--ink-3); font-size: 12px; }
-.gd-tip-law { font: inherit; font-size: 13.5px; font-weight: 600; border: 1.5px solid #F3C79A; color: var(--o-text); background: var(--o-soft); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
 /* ---------- แผ่นตัวบท (sx) ---------- */
 .gd-sheet.sx { max-width: 720px; padding-top: 0; scroll-behavior: smooth; }
 @media (min-width: 760px) {
@@ -1561,3 +1539,69 @@ html.gd-dark .gd-lcread.part { background: rgba(19, 29, 43, .92); color: #dfe4ec
 .gd-hclr { display: block; margin: 18px auto 0; font: inherit; font-size: 13px; color: var(--ink-3); background: none; border: 1px dashed #d6dbe4; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
 .gd-hclr:hover { color: #a3242f; border-color: #e5a6ab; }
 .gd-lc-go { white-space: nowrap; }
+
+/* ---------- ศัพท์กฎหมายแบบกดได้ (v2) ---------- */
+.gd-term { font: inherit; color: inherit; margin: 0; cursor: pointer; border: 0; border-radius: 5px; padding: 0 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: background-color .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color: transparent; }
+.gd-term.t-term { background: rgba(255, 206, 84, .22); text-decoration-style: dotted; text-decoration-color: #c99212; }
+.gd-term.t-right { background: rgba(80, 130, 230, .12); text-decoration-style: dashed; text-decoration-color: #4f7fd6; }
+.gd-term.t-ban { background: rgba(225, 85, 98, .11); text-decoration-style: dashed; text-decoration-color: #d0525c; }
+@media (hover: hover) {
+  .gd-term.t-term:hover { background: rgba(255, 206, 84, .42); }
+  .gd-term.t-right:hover { background: rgba(80, 130, 230, .22); }
+  .gd-term.t-ban:hover { background: rgba(225, 85, 98, .2); }
+}
+.gd-term:active { box-shadow: 0 0 0 3px rgba(35, 148, 107, .18); }
+.gd-term[aria-expanded="true"] { box-shadow: 0 0 0 2px #23946B; }
+.gd-term:focus-visible { outline: 2px solid #23946B; outline-offset: 2px; }
+.gd-term.demo { cursor: default; font-size: .92em; }
+mark.gd-hl .gd-term { background: transparent; }
+.gd-term.chip { text-decoration: none; border: 1px solid transparent; border-radius: 999px; padding: 3px 11px; font-size: 13.5px; }
+.gd-term.chip.t-term { border-color: #f1dc9e; } .gd-term.chip.t-right { border-color: #cdddf7; } .gd-term.chip.t-ban { border-color: #f3cdd1; }
+.gd-terms { margin: -4px 0 14px; background: #fff; border: 1px solid #e3e8f1; border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+.gd-terms summary { cursor: pointer; color: var(--ink-2); }
+.gd-terms summary b { color: var(--ink); }
+.gd-terms summary small { color: var(--ink-3); margin-left: 4px; }
+.gd-terms-l { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+/* คำแนะนำครั้งแรก */
+.gd-ftip { display: flex; align-items: flex-start; gap: 10px; background: linear-gradient(135deg, #f1faf6, #fff); border: 1px solid #cbeadb; border-radius: 12px; padding: 9px 10px 9px 12px; margin: 0 0 12px; font-size: 13.5px; line-height: 1.7; color: #2a4a3d; animation: gdFt .3s ease-out; }
+.gd-ftip p { margin: 0; flex: 1; }
+.gd-ftip b { color: #1d6b4e; margin-right: 4px; }
+.gd-ftip-i { font-size: 16px; line-height: 1.5; }
+.gd-ftip-x { flex: none; border: 0; background: none; color: #6a8a7c; font-size: 14px; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+.gd-ftip-x:hover { background: #e3f3ec; }
+@keyframes gdFt { from { opacity: 0; transform: translateY(-4px); } }
+/* หน้าต่างคำอธิบาย */
+.gd-tip { position: fixed; z-index: 70; width: min(360px, calc(100vw - 24px)); background: #fff; border: 1px solid #e3e8f1; border-radius: 16px; box-shadow: 0 14px 40px rgba(20, 30, 60, .18); padding: 14px 16px; font-size: 15px; line-height: 1.65; color: var(--ink); }
+.gd-tip.pop { animation: gdTipIn .16s ease-out; transform-origin: top center; }
+.gd-tip.pop.up { transform-origin: bottom center; }
+.gd-tip.sheet { left: 0; right: 0; bottom: 0; width: auto; max-height: 62vh; overflow: auto; border-radius: 20px 20px 0 0; padding: 16px 18px calc(18px + env(safe-area-inset-bottom)); animation: gdTipUp .2s ease-out; }
+.gd-tip.out { opacity: 0; transition: opacity .12s; }
+.gd-tip-bg { position: fixed; inset: 0; z-index: 69; background: rgba(14, 26, 43, .28); animation: gdFade .15s; }
+@keyframes gdTipIn { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
+@keyframes gdTipUp { from { transform: translateY(24px); opacity: 0; } }
+@keyframes gdFade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gd-tip, .gd-tip-bg, .gd-ftip { animation: none !important; } }
+.gd-tip-h { display: flex; align-items: center; gap: 10px; }
+.gd-tip-h > div { flex: 1; min-width: 0; }
+.gd-tip-ic { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 12px; font-size: 19px; background: #fff6d8; }
+.gd-tip.k-right .gd-tip-ic { background: #e9f0fd; } .gd-tip.k-ban .gd-tip-ic { background: #fde9eb; }
+.gd-tip-k { display: block; font-size: 11.5px; font-weight: 600; color: #a07400; letter-spacing: .01em; }
+.gd-tip.k-right .gd-tip-k { color: #2f5fb8; } .gd-tip.k-ban .gd-tip-k { color: #b0303c; }
+.gd-tip-h b { display: block; font-size: 19px; line-height: 1.35; }
+.gd-tip-x { flex: none; border: 0; background: #f1f3f7; border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font: inherit; color: var(--ink-2); }
+.gd-tip-x:focus-visible { outline: 2px solid #23946B; outline-offset: 2px; }
+.gd-tip-d { margin: 10px 0 8px; }
+.gd-tip-e { margin: 0 0 10px; background: #f7f8fa; border-radius: 10px; padding: 8px 11px; font-size: 14px; }
+.gd-tip-e span { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-3); margin-bottom: 1px; }
+.gd-tip-r { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; }
+.gd-tip-r small { width: 100%; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
+.gd-tip-r button { font: inherit; font-size: 13px; border: 1px solid #cbeadb; background: #f1faf6; color: #1d6b4e; border-radius: 999px; padding: 2px 11px; cursor: pointer; }
+.gd-tip-r button:hover { background: #e3f3ec; }
+.gd-tip-f { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; border-top: 1px solid #eef1f5; padding-top: 9px; }
+.gd-tip-f small { color: var(--ink-3); font-size: 11.5px; }
+.gd-tip-law { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid #9fd6bd; color: #1d6b4e; background: #e8f6f0; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+html.gd-dark .gd-tip, .gd-sheet.sx.dark ~ .gd-tip { background: #1b212b; border-color: #2c3442; color: #e3e7ee; }
+html.gd-dark .gd-tip-e { background: #232a36; } html.gd-dark .gd-tip-x { background: #262d39; color: #dfe4ec; }
+html.gd-dark .gd-term.t-term { background: rgba(255, 206, 84, .16); } html.gd-dark .gd-term.t-right { background: rgba(110, 150, 255, .16); } html.gd-dark .gd-term.t-ban { background: rgba(255, 110, 120, .15); }
+.gd-sheet.sx.dark .gd-term.t-term { background: rgba(255, 206, 84, .16); } .gd-sheet.sx.dark .gd-term.t-right { background: rgba(110, 150, 255, .16); color: #c3d4ff; } .gd-sheet.sx.dark .gd-term.t-ban { background: rgba(255, 110, 120, .15); color: #ffc0c5; }
+.sx-legend .gd-term.demo { font-size: 12px; padding: 1px 7px; }
