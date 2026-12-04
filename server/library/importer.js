@@ -196,6 +196,32 @@ export async function startSeedImport(pool, userId) {
   return jobId;
 }
 
+// ชุดเพิ่มเติม: ฉบับรวมจากกฤษฎีกาที่เตรียมไว้ใน tools/guide-maker/laws (รายการอยู่ใน seed/krisdika-extra.json)
+// ฉบับที่ข้อความตรงกับในคลังทุกตัวอักษรจะข้าม · ฉบับที่มีอยู่แล้วแต่ข้อความใหม่กว่า → เพิ่มเป็นรุ่นใหม่ ไม่ลบรุ่นเดิม
+export async function startExtraImport(pool, userId) {
+  if (running) throw Object.assign(new Error('มีงานนำเข้ากำลังทำอยู่'), { status: 409 });
+  const dir = path.dirname(fileURLToPath(import.meta.url));
+  let man;
+  try { man = JSON.parse(await readFile(path.join(dir, 'seed', 'krisdika-extra.json'), 'utf8')); }
+  catch (e) { throw Object.assign(new Error('ไม่พบรายการชุดเพิ่มเติม: ' + e.message), { status: 400 }); }
+  const items = [];
+  for (const l of man.laws || []) {
+    try {
+      const text = await readFile(path.join(dir, '..', '..', 'tools', 'guide-maker', 'laws', l.file), 'utf8');
+      items.push({ title: l.title, text, topics: l.topics || [], ref: 'krisdika:' + l.file.slice(0, 80), label: `ฉบับรวมแก้ไขจากกฤษฎีกา (คัดลอกเมื่อ ${l.checked})` });
+    } catch { /* ไฟล์หาย: ข้าม */ }
+  }
+  if (!items.length) throw Object.assign(new Error('ไม่พบไฟล์ตัวบทของชุดเพิ่มเติม'), { status: 400 });
+  const sourceId = await ensureSource(pool, {
+    code: 'krisdika-files-2569', name: 'ฉบับรวมจากเว็บไซต์สำนักงานคณะกรรมการกฤษฎีกา', homepage: 'https://www.krisdika.go.th',
+    license: 'ข้อความกฎหมาย ไม่มีลิขสิทธิ์ (มาตรา ๗ พ.ร.บ.ลิขสิทธิ์ พ.ศ. ๒๕๓๗)', collectedAt: null,
+    note: (man.note || '') + ' · ทุกฉบับต้องตรวจสถานะกับราชกิจจานุเบกษาก่อนยืนยัน',
+  });
+  const jobId = await createJob(pool, 'krisdika-files-2569', userId);
+  runJob(pool, jobId, items, sourceId);
+  return { jobId, count: items.length };
+}
+
 // แอดมินวางข้อความกฎหมายเอง (คัดลอกจากแหล่งทางการ) — ต้องระบุแหล่งที่มาเสมอ
 export function cleanUpload(body) {
   const list = Array.isArray(body?.laws) ? body.laws : [body];

@@ -10,7 +10,7 @@ import { mountGuides } from './guide-api.js';
 import { buildDocs } from './official-docs.js';
 import { fallbackCite } from './cite-fallback.js';
 import { tokenize } from './tokens.js';
-import { TOPICS, startSeedImport, startUploadImport, cleanUpload, isRunning, previewOne } from './importer.js';
+import { TOPICS, startSeedImport, startUploadImport, startExtraImport, cleanUpload, isRunning, previewOne } from './importer.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PAGE = path.join(__dirname, '..', '..', 'public', 'library.html');
@@ -353,6 +353,7 @@ export function mountLibrary(app, { pool, getUserFromRequest, isAdmin }) {
 
   r.post('/admin/import', admin, async (req, res) => {
     try {
+      if (req.body?.source === 'krisdika-extra') return res.json(await startExtraImport(pool, req.user.id));
       if (req.body?.source !== 'seed') return res.status(400).json({ error: 'ไม่รู้จักแหล่งข้อมูลนี้' });
       res.json({ jobId: await startSeedImport(pool, req.user.id) });
     } catch (e) { if (e.status) return res.status(e.status).json({ error: e.message }); send500(res, 'import', e); }

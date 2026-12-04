@@ -1139,6 +1139,10 @@
         <button class="lb-btn primary" data-seed ${d.running ? 'disabled' : ''}>นำเข้าชุดแกน</button>
         <div data-job></div>
       </section>
+      <section class="lb-box"><h2 style="margin:0 0 6px;font-size:16px">นำเข้าฉบับรวมกฤษฎีกาที่เตรียมไว้ (๒๕ ฉบับ)</h2>
+        <p>จราจรทางบก · เช็ค · การสาธารณสุข · ราคาสินค้า · แอลกอฮอล์ · ยา · มอก. · ชั่งตวงวัด · ภาษีป้าย · การพนัน · สินทรัพย์ดิจิทัล · ฟอกเงิน · ทะเบียนราษฎร · คุ้มครองเด็ก · สถาบันครอบครัว · จัดหางาน · ข้อสัญญาไม่เป็นธรรม · เงินทดแทน · กองทุนสำรองเลี้ยงชีพ · PDPA · ทวงถามหนี้ · คนต่างด้าว · อาชญากรรมเทคโนโลยี และรุ่นปัจจุบันของคุ้มครองแรงงานกับประมวลรัษฎากร — ฉบับที่ข้อความตรงกับในคลังจะข้าม ฉบับเดิมที่ข้อความใหม่กว่าจะเพิ่มเป็นรุ่นใหม่ ไม่ลบรุ่นเก่า ทุกฉบับเริ่มที่สถานะ "ยังไม่ยืนยัน"</p>
+        <button class="lb-btn primary" data-extra ${d.running ? 'disabled' : ''}>นำเข้า ๒๕ ฉบับ</button>
+      </section>
       <section class="lb-box lb-upd" data-pdfbox>
         <h2>นำเข้าจาก PDF กฤษฎีกา <small>หลายไฟล์พร้อมกัน</small></h2>
         <ol class="lb-steps"><li>เปิดฉบับ "รวมแก้ไขล่าสุด" ในระบบค้นหากฎหมายของกฤษฎีกา แล้วสั่งพิมพ์/แชร์เป็น PDF</li><li>เลือกไฟล์ PDF ได้ครั้งละหลายไฟล์ ระบบแปลงในเครื่องนี้ แล้วตรวจให้ทีละไฟล์</li><li>ติ๊กเฉพาะแถวที่ต้องการ แล้วกดนำเข้า (แถวสีเขียวติ๊กไว้ให้แล้ว)</li></ol>
@@ -1293,6 +1297,11 @@
       }
     };
     if (d.running && job) poll(job.id);
+    $main.querySelector('[data-extra]')?.addEventListener('click', async e => {
+      e.target.disabled = true;
+      try { const r = await api('/admin/import', { method: 'POST', body: JSON.stringify({ source: 'krisdika-extra' }) }); poll(r.jobId); jobEl.scrollIntoView?.({ block: 'center' }); }
+      catch (err) { e.target.disabled = false; jobEl.innerHTML = `<p class="lb-msg err">${esc(err.message)}</p>`; }
+    });
     $main.querySelector('[data-seed]').addEventListener('click', async e => {
       e.target.disabled = true;
       try { const r = await api('/admin/import', { method: 'POST', body: JSON.stringify({ source: 'seed' }) }); poll(r.jobId); }
