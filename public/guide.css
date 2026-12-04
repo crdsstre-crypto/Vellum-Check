@@ -1930,7 +1930,6 @@ html.gd-dark .gd-print { background: #131D2B; border-color: #3a3122; }
   .gd-letter.full .gd-lt-note { padding: 0 10px 10px; }
   /* ส่วนหัวเว็บ: หลบขึ้นตอนเลื่อนอ่านลง (เฉพาะหน้าคู่มือที่มีแถบล่าง) */
   body.gd-has-dock .lb-top { transition: transform .25s cubic-bezier(.2, .8, .3, 1); }
-  body.gd-has-dock.gd-tuck .lb-top { transform: translateY(-100%); }
 }
 @media screen and (max-width: 600px) and (prefers-reduced-motion: reduce) { body.gd-has-dock .lb-top { transition: none; } }
 @media screen and (max-width: 600px) {

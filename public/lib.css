@@ -1144,3 +1144,13 @@ html.gd-dark .lb-s30, .lb-bg-dark .lb-s30 { background: #161F2C !important; bord
 html.gd-dark .bt-hero { background: linear-gradient(120deg, #2a2218, #1c2230 60%); border-color: #333b48; }
 html.gd-dark .bt-card, html.gd-dark .bt-badge { background: #1b212b; border-color: #2a313d; }
 html.gd-dark .bt-sk { background-image: linear-gradient(90deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, .11) 40%, rgba(255, 255, 255, .05) 80%); }
+/* หัวเว็บบนมือถือ: โลโก้ + แท็บ ติดอยู่บนสุดตลอด ไม่หาย ไม่หลบ (เว้นที่ใต้แถบสถานะ iPhone) */
+.hd-wrap { display: contents; }
+@media (max-width: 820px) {
+  .hd-wrap { display: block; position: -webkit-sticky; position: sticky; top: 0; z-index: 30; background: #0E1A2B; padding-top: env(safe-area-inset-top, 0px); box-shadow: 0 6px 16px rgba(14, 26, 43, .14); }
+  .hd-wrap > .lb-top { position: relative; top: auto; transform: none !important; transition: none !important; }
+  .hd-wrap > .gd-subnav, .hd-wrap > .lb-subnav { position: relative; }
+  .gd-item, .gd-plan, .gd-h2, .sx-p { scroll-margin-top: calc(124px + env(safe-area-inset-top, 0px)) !important; }
+  .lb-head, .lb-s { scroll-margin-top: calc(130px + env(safe-area-inset-top, 0px)) !important; }
+}
+html.gd-dark .hd-wrap { background: #070D16; }

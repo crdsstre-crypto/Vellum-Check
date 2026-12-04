@@ -1264,7 +1264,7 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
     const hs = [...$main.querySelectorAll('.gd-h2[id]')]; if (hs.length < 2) return;
     const bar = document.createElement('div'); bar.className = 'gd-stick'; bar.setAttribute('aria-hidden', 'true');
     document.body.appendChild(bar);
-    const top = () => (document.querySelector('.lb-top')?.getBoundingClientRect().bottom || 0);
+    const top = () => Math.max(document.querySelector('.lb-top')?.getBoundingClientRect().bottom || 0, document.querySelector('.gd-subnav')?.getBoundingClientRect().bottom || 0);
     let raf = 0, cur = -1;
     const calc = () => {
       raf = 0; const t = top() + 8; let k = -1;
