@@ -1005,6 +1005,8 @@
   // ---------- แอดมิน: ยืนยันสถานะ ----------
   const EVIDENCE_URL = 'https://www.ocs.go.th/searchlaw';
   const needsVerify = l => l.status === 'unverified' || !l.is_current_verified;
+  // รุ่นล่าสุดเป็นฉบับรวมกฤษฎีกาที่คัดลอกปี ๒๕๖๙ (ชุดเตรียมไว้) และยังไม่ยืนยัน — ไม่รวมชุดแกนปี ๒๕๖๔ ที่ข้อความอาจเก่า
+  const freshKrisdika = l => needsVerify(l) && /คัดลอกเมื่อ .*256[9-9]|คัดลอกเมื่อ .*257/.test(l.version_label || '');
   const autoNote = l => {
     const asOf = /ข้อมูล ณ ([^)]+)\)/.exec(l.version_label || '');
     const am = l.latest_amend ? String(l.latest_amend).replace(/\s+/g, ' ').slice(0, 160) : '';
@@ -1171,6 +1173,7 @@
         <div class="lb-bulk" data-bulk>
           <div class="lb-bulk-top"><b data-bcount>เลือก ๐ ฉบับ</b>
             <button type="button" class="lb-btn" data-bpick>เลือกที่ยังไม่ยืนยัน (${toTh(d.laws.filter(needsVerify).length)})</button>
+            <button type="button" class="lb-btn" data-bfresh>เลือกฉบับกฤษฎีกาที่เพิ่งนำเข้า (${toTh(d.laws.filter(freshKrisdika).length)})</button>
             <button type="button" class="lb-btn" data-bclear>ล้าง</button></div>
           <form class="lb-verify" data-bform hidden>
             <label>สถานะ <select name="status">${Object.entries(d.statuses).map(([k, v]) => `<option value="${k}"${k === 'in_force' ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
@@ -1217,6 +1220,7 @@
     const syncBulk = () => { const n = picked().length; bulk.querySelector('[data-bcount]').textContent = `เลือก ${toTh(n)} ฉบับ`; bform.hidden = !n; bform.querySelector('[data-bgo]').textContent = `ยืนยันสถานะ ${toTh(n)} ฉบับที่เลือก`; };
     tbody.addEventListener('change', e => { if (e.target.matches('[data-ck]')) syncBulk(); });
     bulk.querySelector('[data-bpick]').addEventListener('click', () => { tbody.querySelectorAll('tr[data-i]').forEach(tr => { const c = tr.querySelector('[data-ck]'); if (c) c.checked = needsVerify(d.laws[Number(tr.dataset.i)]); }); syncBulk(); });
+    bulk.querySelector('[data-bfresh]').addEventListener('click', () => { tbody.querySelectorAll('tr[data-i]').forEach(tr => { const c = tr.querySelector('[data-ck]'); if (c) c.checked = freshKrisdika(d.laws[Number(tr.dataset.i)]); }); syncBulk(); });
     bulk.querySelector('[data-bclear]').addEventListener('click', () => { tbody.querySelectorAll('[data-ck]').forEach(c => { c.checked = false; }); syncBulk(); });
     bform.addEventListener('submit', async ev => {
       ev.preventDefault();
