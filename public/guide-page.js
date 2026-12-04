@@ -179,7 +179,8 @@
     const pc = progOf(g.slug), sv = savedList().find(x => x.slug === g.slug);
     if (sv && g.updated && sv.updated !== g.updated && !g._snap) syncSaved(g);
     const upd = sv && g.updated && sv.seenUpd && g.updated > sv.seenUpd;
-    return (pc >= 3 ? `<span class="gd-lcprog${pc >= 100 ? ' done' : ''}" aria-label="${pc >= 100 ? 'อ่านจบแล้ว' : 'อ่านแล้ว ' + pc + '%'}"><i style="width:${Math.min(100, pc)}%"></i><b>${pc >= 100 ? '✓ อ่านจบแล้ว' : 'อ่านแล้ว ' + toTh(pc) + '%'}</b></span>` : '')
+    return (pc >= 100 ? '<span class="gd-lcread done" aria-label="อ่านเรื่องนี้จบแล้ว"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.4l2.8 2.7 5.6-6"/></svg><b>อ่านแล้ว</b></span>'
+      : pc >= 3 ? `<span class="gd-lcread part" style="--p:${Math.min(100, pc)}%" aria-label="อ่านแล้ว ${pc}%"><i aria-hidden="true"></i><b>อ่านแล้ว ${toTh(pc)}%</b></span>` : '')
       + (upd ? '<span class="gd-lcnew">🆕 มีอัปเดต</span>' : '');
   };
   function syncSaved(g) { const a = savedList(); const x = a.find(y => y.slug === g.slug); if (!x) return; x.updated = g.updated; x.title = g.title; x.cardText = g.cardText; LS.set('gdSaved', JSON.stringify(a)); synced = true; }
@@ -495,6 +496,7 @@
     reveal();
     qLinks(g);
     markTerms(g);
+    try { histAdd(g); } catch {}
     deepCite();
     if (g.isAdmin && g.audit) {
       g.audit.issues.forEach(i => { if (i.q) document.getElementById(i.q)?.classList.add('gd-flagged', 'lv-' + i.lv); });
@@ -670,26 +672,35 @@
   function shelves(show) {
     if (!show) return '';
     const sv = savedList(), qs = qsList(), reading = Object.entries(progAll()).filter(([, v]) => v.p >= 3 && v.p < 100 && v.c).sort((a, b) => b[1].t - a[1].t).map(([, v]) => v.c);
-    if (!sv.length && !qs.length && !reading.length) return '';
+    const hist = histAll().filter(x => x.c).slice(0, 12);
+    if (!sv.length && !qs.length && !reading.length && !hist.length) return '';
     const more = (n, tab) => `<a class="gd-mc gd-mc-more" href="/guide?mine=${tab}"><b>ดูทั้งหมด</b><small>${toTh(n)} รายการ →</small></a>`;
     const row = (icon, title, n, tab, cards) => `<div class="gd-shelf"><h3><span aria-hidden="true">${icon}</span>${title}<span class="gd-sec-n">${toTh(n)}</span><a href="/guide?mine=${tab}">ดูทั้งหมด ›</a></h3><div class="gd-shelf-row" tabindex="0">${cards}</div></div>`;
     return `<section class="gd-sec gd-saved gd-mine"><h2><span class="gd-ic" aria-hidden="true">🗂️</span>ของฉัน<a class="gd-mine-all" href="/guide?mine=saved">จัดการทั้งหมด ›</a></h2>
+      ${hist.length ? row('🕘', 'อ่านล่าสุด', histAll().length, 'history', hist.slice(0, 8).map(x => mcard(x.c, mprog(x.slug) + `<span class="gd-mc-ago">${ago(x.t)}</span>`)).join('') + (histAll().length > 8 ? more(histAll().length, 'history') : '')) : ''}
       ${reading.length ? row('📖', 'อ่านค้างไว้', reading.length, 'reading', reading.slice(0, 8).map(g => mcard(g, mprog(g.slug))).join('') + (reading.length > 8 ? more(reading.length, 'reading') : '')) : ''}
       ${sv.length ? row('⭐', 'เรื่องที่บันทึก', sv.length, 'saved', sv.slice(0, 8).map(g => mcard(g, mprog(g.slug))).join('') + (sv.length > 8 ? more(sv.length, 'saved') : '')) : ''}
       ${qs.length ? row('📌', 'ข้อที่บันทึก', qs.length, 'qs', qs.slice(0, 8).map(qcard).join('') + (qs.length > 8 ? more(qs.length, 'qs') : '')) : ''}</section>`;
   }
 
   // ---------- หน้า "ของฉัน" (/guide?mine=saved|qs|reading|done) ----------
+  // ประวัติแบ่งตามวัน: วันนี้ / เมื่อวาน / ก่อนหน้านี้
+  function histGroups(list) {
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0); const t0 = d0.getTime(), t1 = t0 - 864e5;
+    const G = [['วันนี้', x => x._t >= t0], ['เมื่อวาน', x => x._t >= t1 && x._t < t0], ['ก่อนหน้านี้', x => x._t < t1]];
+    return G.map(([h, f]) => { const xs = list.filter(f); return xs.length ? `<h3 class="gd-hday">${h}<span>${toTh(xs.length)} เรื่อง</span></h3><div class="gd-grid">${xs.map(x => lcard({ ...x, _snap: 1 }).replace(/<span class="gd-lc-upd">[^<]*<\/span>/, '').replace('<span class="gd-lc-go">อ่านคู่มือ →</span>', `<span class="gd-lc-go">อ่านต่อ →</span><span class="gd-lc-ago">🕘 ${ago(x._t)}</span>`)).join('')}</div>` : ''; }).join('');
+  }
   async function viewMine(tab) {
     document.title = 'ของฉัน · เรียนรู้ · Vellum';
     $main.classList.add('is-list', 'is-mine');
     document.querySelectorAll('.gd-subnav a').forEach(a => { if (/mine=/.test(a.getAttribute('href') || '')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    const T = [['saved', '⭐ เรื่องที่บันทึก'], ['qs', '📌 ข้อที่บันทึก'], ['reading', '📖 อ่านค้างไว้'], ['done', '✓ อ่านจบแล้ว']];
+    const T = [['history', '🕘 ประวัติการอ่าน'], ['saved', '⭐ เรื่องที่บันทึก'], ['qs', '📌 ข้อที่บันทึก'], ['reading', '📖 อ่านค้างไว้'], ['done', '✓ อ่านจบแล้ว']];
     if (!T.some(t => t[0] === tab)) tab = 'saved';
     let q = '', sort = 'new';
     const data = () => {
       const pa = progAll();
       return {
+        history: histAll().filter(x => x.c).map(x => ({ ...x.c, _t: x.t })),
         saved: savedList(), qs: qsList(),
         reading: Object.entries(pa).filter(([, v]) => v.p >= 3 && v.p < 100 && v.c).sort((a, b) => b[1].t - a[1].t).map(([, v]) => v.c),
         done: Object.entries(pa).filter(([, v]) => v.p >= 100 && v.c).sort((a, b) => b[1].t - a[1].t).map(([, v]) => v.c),
@@ -701,8 +712,9 @@
       <nav class="gd-mtabs" role="tablist"></nav>
       <div class="gd-mtools"><label class="gd-search"><span class="gd-sr">ค้นหาในของฉัน</span><input type="search" placeholder="ค้นหาในของที่บันทึกไว้" maxlength="80"></label>
         <select aria-label="เรียงลำดับ"><option value="new">บันทึกล่าสุดก่อน</option><option value="old">บันทึกเก่าสุดก่อน</option><option value="upd">มีอัปเดตก่อน</option></select></div>
-      <div class="gd-mres"></div>
+      <div class="gd-mres"></div><button type="button" class="gd-hclr" hidden>ล้างประวัติการอ่าน</button>
       <p class="gd-mine-lib">ตัวบทมาตราที่บันทึกในคลังกฎหมาย → <a href="/library?saved=1">เปิดคลังกฎหมาย ของฉัน</a></p>`;
+    const $clr = $main.querySelector('.gd-hclr'); $clr.addEventListener('click', () => { LS.set('gdHist', '[]'); toast('ล้างประวัติการอ่านแล้ว'); paint(); });
     const $tabs = $main.querySelector('.gd-mtabs'), $res = $main.querySelector('.gd-mres'), $q = $main.querySelector('.gd-mtools input'), $sort = $main.querySelector('.gd-mtools select');
     const match = (x) => !q || (x.title + ' ' + (x.q || '') + ' ' + (x.a || '') + ' ' + (x.cardText || '') + ' ' + x.category).toLowerCase().replace(/\*\*/g, '').includes(q);
     const stats = d => {
@@ -720,14 +732,16 @@
       $stats.innerHTML = stats(d);
       $tabs.innerHTML = T.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-t="${k}">${l}<b>${toTh(d[k].length)}</b></button>`).join('');
       $sort.hidden = tab !== 'saved';
+      $clr.hidden = tab !== 'history' || !d.history.length;
       let list = d[tab].filter(match);
       if (tab === 'saved') {
         if (sort === 'old') list = [...list].reverse();
         if (sort === 'upd') list = [...list].sort((a, b) => ((b.updated > (b.seenUpd || '')) - (a.updated > (a.seenUpd || ''))));
       }
-      const empty = { saved: 'ยังไม่มีเรื่องที่บันทึก · กด ☆ บนการ์ดหรือในหน้าคู่มือ', qs: 'ยังไม่มีข้อที่บันทึก · กด ☆ ข้างคำถามในหน้าคู่มือ', reading: 'ยังไม่มีเรื่องที่อ่านค้าง', done: 'ยังไม่มีเรื่องที่อ่านจบ' }[tab];
+      const empty = { history: 'ยังไม่มีประวัติ · เปิดอ่านคู่มือสักเรื่อง แล้วจะเห็นที่นี่', saved: 'ยังไม่มีเรื่องที่บันทึก · กด ☆ บนการ์ดหรือในหน้าคู่มือ', qs: 'ยังไม่มีข้อที่บันทึก · กด ☆ ข้างคำถามในหน้าคู่มือ', reading: 'ยังไม่มีเรื่องที่อ่านค้าง', done: 'ยังไม่มีเรื่องที่อ่านจบ' }[tab];
       $res.innerHTML = !list.length ? `<div class="gd-mempty">${mascot(q ? 'curious' : 'sleep', 90)}<p>${q ? 'ไม่พบในของที่บันทึกไว้' : empty}</p><a href="/guide">ไปดูคู่มือทั้งหมด →</a></div>`
         : tab === 'qs' ? `<div class="gd-qs-list">${list.map(qItem).join('')}</div>`
+        : tab === 'history' ? histGroups(list)
         : `<div class="gd-grid">${list.map(x => lcard({ ...x, _snap: 1 })).join('')}</div>`;
       lazyCards();
     };
@@ -1074,6 +1088,10 @@
 
   // ---------- แถบความคืบหน้าการอ่าน + น้องม้วนเดินตาม (อ่านจบ = ดีใจ) ----------
   // ความคืบหน้าการอ่านต่อเรื่อง (เก็บค่าสูงสุด 0–100) · ใช้แสดงบนการ์ด
+  // 🕘 ประวัติการอ่าน: ทุกเรื่องที่เปิด (ล่าสุดก่อน · เก็บในเครื่อง 120 เรื่อง)
+  const histAll = () => { try { const a = JSON.parse(LS.get('gdHist') || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } };
+  function histAdd(g) { const a = histAll().filter(x => x.slug !== g.slug); a.unshift({ slug: g.slug, t: Date.now(), c: snapOf(g) }); LS.set('gdHist', JSON.stringify(a.slice(0, 120))); }
+  const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'เมื่อสักครู่' : m < 60 ? `${toTh(m)} นาทีที่แล้ว` : m < 1440 ? `${toTh(Math.round(m / 60))} ชั่วโมงที่แล้ว` : m < 2880 ? 'เมื่อวาน' : m < 43200 ? `${toTh(Math.round(m / 1440))} วันที่แล้ว` : thDate(new Date(t).toISOString().slice(0, 10)); };
   const progAll = () => { try { return JSON.parse(LS.get('gdProg') || '{}') || {}; } catch { return {}; } };
   const progOf = slug => (slug && progAll()[slug]?.p) || 0;
   const snapOf = g => ({ slug: g.slug, title: g.title, category: g.category, categoryIcon: g.categoryIcon, scene: g.scene, mood: g.mood, cardText: g.cardText, intro: g.intro, minutes: g.minutes, updated: g.updated, reviewed: g.reviewed });

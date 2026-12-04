@@ -1536,3 +1536,28 @@ mark.sg-b { background: rgba(59, 110, 220, .11); color: #1f4aa0; }
 @media (prefers-reduced-motion: reduce) { .sx-skel i { animation: none; } }
 .gd-sheet.sx.dark .sx-skel i { background: #222a36; }
 .gd-sheet.sx.dark .sx-back { background: #183a2e; border-color: #24543f; color: #9fe0c3; }
+/* ป้าย "อ่านแล้ว" บนการ์ด + ประวัติการอ่าน */
+.gd-lcread { position: absolute; z-index: 4; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; line-height: 1; border-radius: 999px; padding: 5px 10px 5px 6px; pointer-events: none; }
+.gd-lcread.done { color: #fff; background: linear-gradient(135deg, #2bb07f, #1d8a63); box-shadow: 0 3px 10px rgba(29, 138, 99, .35), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.gd-lcread.done svg { width: 16px; height: 16px; flex: none; }
+.gd-lcread.done circle { fill: rgba(255, 255, 255, .22); }
+.gd-lcread.done path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.gd-lcread.part { color: #2a3557; background: rgba(255, 255, 255, .94); box-shadow: 0 2px 8px rgba(14, 26, 43, .14); padding-left: 10px; overflow: hidden; }
+.gd-lcread.part i { position: absolute; left: 0; bottom: 0; height: 3px; width: var(--p); background: #E8791A; border-radius: 0 3px 3px 0; }
+.gd-lc:has(.gd-lcread.done) .gd-lc-img { filter: saturate(.9); }
+.gd-lc:has(.gd-lcread.done) h3::after { content: ' ✓'; color: #1d8a63; font-weight: 700; }
+@media (min-width: 1024px) {
+  .gd-grid .gd-lc { --imgh: 176px; }
+  .gd-grid .gd-lcread { left: 12px; bottom: auto; top: calc(var(--imgh) - 15px); }
+  .gd-grid .gd-lc:has(.gd-lcread) .gd-lc-body { padding-top: 22px; }
+}
+@media (min-width: 1280px) { .gd-grid .gd-lc { --imgh: 164px; } }
+@media (max-width: 1023.98px) { .gd-lcread { left: 8px; bottom: 8px; max-width: 120px; } }
+html.gd-dark .gd-lcread.part { background: rgba(19, 29, 43, .92); color: #dfe4ec; }
+.gd-hday { display: flex; align-items: baseline; gap: 8px; font-size: 16px; margin: 22px 0 10px; color: var(--ink); }
+.gd-hday span { font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
+.gd-lc-ago, .gd-mc-ago { font-size: 11.5px; color: #8592A6; white-space: nowrap; }
+.gd-mc-ago { display: block; margin-top: 2px; }
+.gd-hclr { display: block; margin: 18px auto 0; font: inherit; font-size: 13px; color: var(--ink-3); background: none; border: 1px dashed #d6dbe4; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.gd-hclr:hover { color: #a3242f; border-color: #e5a6ab; }
+.gd-lc-go { white-space: nowrap; }
