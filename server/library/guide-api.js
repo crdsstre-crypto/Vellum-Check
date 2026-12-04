@@ -6,6 +6,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { mountComic } from './comic-split.js';
+import { buildSearch } from './guide-search.js';
 import { mountParts, partNames } from './guide-parts.js';
 import { fileURLToPath } from 'node:url';
 
@@ -278,6 +279,29 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
       out.audit = audit.summary ? { at: audit.at, levels: audit.summary.levels } : null;
     }
     sendJson(req, res, { ...out, isAdmin: admin });
+  });
+
+  // ค้นหาแบบเข้าใจภาษาคน (Smart Search) · ผลเรียงตามความเกี่ยวข้อง ไม่จัดกลุ่มตามหมวด · ไม่เติมผลที่ไม่เกี่ยวข้อง
+  let finder = null;
+  const getFinder = () => { if (!finder) { const t = Date.now(); finder = buildSearch(index, DIR); console.log(`[guides] ดัชนีค้นหา ${finder.size} เรื่อง (${Date.now() - t}ms)`); } return finder; };
+  setTimeout(() => { try { getFinder().suggest('', { visible: c => visible(c), admin: false }); } catch (e) { console.error('[guides] สร้างดัชนีค้นหาไม่ได้:', e.message); } }, 1500).unref?.();
+  app.get('/api/guides/search', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      const admin = await viewerIsAdmin(req), qs = req.query || {};
+      const q = str(qs.q, 100); if (!q) return sendJson(req, res, { total: 0, items: [], empty: true });
+      const type = ['problem', 'know', 'doc', 'qa', 'law'].includes(qs.type) ? qs.type : '';
+      const out = getFinder().search(q, { cat: str(qs.cat, 80), type, offset: int(qs.offset, 0, 0, 1e5), limit: int(qs.limit, 20, 1, 40), admin, visible: c => visible(c),
+        decorate: c => admin ? { ...c, published: visible(c), lv: lvOf(c.slug) } : c });
+      sendJson(req, res, { ...out, isAdmin: admin });
+    } catch (e) { console.error('[guides] search:', e.message); sendJson(req, res, { error: 'ระบบค้นหาขัดข้อง' }, 500); }
+  });
+  app.get('/api/guides/suggest', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      const admin = await viewerIsAdmin(req);
+      sendJson(req, res, getFinder().suggest(str((req.query || {}).q, 60), { visible: c => visible(c), admin }));
+    } catch (e) { console.error('[guides] suggest:', e.message); sendJson(req, res, { error: 'ระบบแนะนำคำค้นขัดข้อง' }, 500); }
   });
 
   // ถามด้วยภาษาคน: "นายจ้างไม่จ่ายโอที" → ตัดคำไทย + คำพ้อง → คู่มือที่ตรงที่สุด + มาตราที่คู่มือเหล่านั้นอ้างบ่อย

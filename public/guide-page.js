@@ -265,12 +265,134 @@
         if (synced) { synced = false; onSaved(); }
       };
       const reload = async () => {
+        if (q && !lvF) return sReload();
+        $main.classList.remove('gd-searching');
         const my = ++ticket;
         $res.setAttribute('aria-busy', 'true');
         try { const r = await get(listUrl({ cat, q, lv: lvF })); if (my === ticket) render(r); }
         catch (e) { if (my === ticket) $res.innerHTML = errBox(e); }
         finally { if (my === ticket) $res.removeAttribute('aria-busy'); }
       };
+      // ---------- Smart Search: ผลเรียงตามความเกี่ยวข้อง + ตัวกรอง + แนะนำคำค้น ----------
+      let sType = '', sOff = 0, sLast = null, sIO = null;
+      const sUrl = o => '/api/guides/search?' + new URLSearchParams(Object.entries({ q, cat, type: sType, limit: 20, ...o }).filter(([, v]) => v !== '' && v != null)).toString();
+      const rx = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const markQ = (txt, hls) => { let h = esc(String(txt || '').replace(/\*\*/g, '')); const ts = [...new Set(hls || [])].filter(t => t && t.length >= 2).sort((a, b) => b.length - a.length).slice(0, 12); if (!ts.length) return h; return h.replace(new RegExp('(' + ts.map(t => rx(esc(t))).join('|') + ')', 'gi'), '<mark class="sr-hl">$1</mark>'); };
+      const WHERE = { title: 'ตรงชื่อเรื่อง', cover: 'ตรงหัวข้อ', card: 'ตรงสรุป', q: 'ตรงคำถามในคู่มือ', sec: 'ตรงหัวข้อย่อย', intro: 'ตรงบทนำ', cat: 'ตรงหมวด', ans: 'พบในเนื้อหา' };
+      const TYPES = [['', 'ทั้งหมด'], ['problem', 'ปัญหากฎหมาย'], ['know', 'ความรู้ทางกฎหมาย'], ['doc', 'ตัวอย่างเอกสาร'], ['law', 'มาตรากฎหมาย'], ['qa', 'สถานการณ์ในชีวิตประจำวัน']];
+      const scard = c => { cardData.set(c.slug, c); const m = c.match || {}; const w = (m.where || []).filter(k => WHERE[k]); const tag = w.includes('title') ? WHERE.title : w.includes('cover') ? WHERE.cover : w.includes('card') ? WHERE.card : w.includes('q') ? WHERE.q : w[0] ? WHERE[w[0]] : '';
+        return `<article class="sr-card"><a class="sr-main" href="/guide/${esc(c.slug)}">
+          <span class="sr-meta"><span class="sr-cat">${c.categoryIcon ? esc(c.categoryIcon) + ' ' : ''}${esc(c.category)}</span>${m.type === 'problem' ? '<span class="sr-kind">ปัญหากฎหมาย</span>' : '<span class="sr-kind k">ความรู้</span>'}${m.doc ? '<span class="sr-kind d">มีตัวอย่างเอกสาร</span>' : ''}${tag ? `<span class="sr-why">${tag}</span>` : ''}</span>
+          <h3>${markQ(c.title, m.hl)}</h3>
+          ${m.snip?.text ? `<p class="sr-snip">${markQ(m.snip.text, m.hl)}</p>` : ''}</a>
+          ${m.snip?.q ? `<a class="sr-q" href="/guide/${esc(c.slug)}#${esc(m.snip.q.id)}"><span aria-hidden="true">💬</span><span>${markQ(m.snip.q.q, m.hl)}</span><em aria-hidden="true">›</em></a>` : ''}
+          <span class="sr-foot">${c.minutes ? `อ่าน ${toTh(c.minutes)} นาที` : ''}${c.updated ? ` · อัปเดต ${esc(thDate(c.updated))}` : ''}${typeof c.published === 'boolean' ? pubPill(c) : ''}</span></article>`; };
+      const qaHtml = (list, hls, all) => list.length ? `<section class="sr-block"><h3 class="sr-bh"><span aria-hidden="true">💬</span> สถานการณ์ที่ตรงกับคำค้น <small>คำถามในคู่มือ · กดแล้วไปที่ข้อนั้น</small></h3><div class="sr-qa">${list.map(x => `<a href="/guide/${esc(x.slug)}#${esc(x.id)}"><b>${markQ(x.q, hls)}</b><small>${x.categoryIcon ? esc(x.categoryIcon) + ' ' : ''}${esc(x.title)}</small></a>`).join('')}</div>${!all && list.length >= 6 ? '<button type="button" class="sr-link" data-stype="qa">ดูสถานการณ์ทั้งหมด ›</button>' : ''}</section>` : '';
+      const lawHtml = secs => secs.length ? `<section class="sr-block"><h3 class="sr-bh"><span aria-hidden="true">⚖️</span> มาตรากฎหมายที่เกี่ยวข้อง <small>มาตราที่คู่มือชุดนี้อ้างบ่อย · กดอ่านตัวบทจริง</small></h3><div class="sr-law">${secs.map(c => `<span class="sr-lawi">${citeBtn({ law: c.law, sec: c.sec })}<a href="/guide/${esc(c.slug)}#${esc(c.id)}">ดูในคู่มือ ›</a></span>`).join('')}</div></section>` : '';
+      const skel = () => `<div class="sr-skel" aria-hidden="true">${'<div><i></i><i></i><i></i></div>'.repeat(4)}</div>`;
+      const sEmpty = r => `<div class="sr-empty" role="status">${mascot('point', 64)}<h3>ไม่พบเนื้อหาที่ตรงกับ “${esc(q)}”</h3><p>ลองใช้คำอื่น พิมพ์สั้นลง หรือเล่าปัญหาด้วยคำง่าย ๆ เช่น “โดนไล่ออก” “ค่าเช่า”</p>
+        ${(r.fixes || []).length ? `<p>คุณหมายถึง ${r.fixes.map(([, b]) => `<button type="button" class="sr-chip" data-sq="${esc(b)}">${esc(b)}</button>`).join(' ')} ?</p>` : ''}
+        <div class="sr-sugg"><b>คำค้นที่มีคู่มือ</b>${HOT.map(t => `<button type="button" class="sr-chip" data-sq="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+        <div class="sr-sugg"><b>ดูตามหมวด</b>${all.map(c => `<button type="button" class="sr-chip c" data-scat="${esc(c.name)}">${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}</button>`).join('')}</div></div>`;
+      const sRender = (r, more) => {
+        sLast = r;
+        const hls = (r.items[0]?.match?.hl) || (r.groups || []).flatMap(g => g.alts);
+        if (more) { $res.querySelector('.sr-list')?.insertAdjacentHTML('beforeend', r.items.map(scard).join('')); sMore(r); lazyCards(); return; }
+        const f = r.facets || { types: {}, cats: [] }, T = f.types || {};
+        const totalAll = sType || cat ? null : r.total;
+        if (!r.total && !(r.qa || []).length && !(r.secs || []).length) { $res.innerHTML = sEmpty(r); return; }
+        const cnt = k => k === '' ? (T.problem || 0) + (T.know || 0) : T[k] || 0;
+        $res.innerHTML = `<div class="sr-head" role="status" aria-live="polite"><p class="sr-count"><b>${sType === 'qa' ? toTh((r.qa || []).length) + ' สถานการณ์' : sType === 'law' ? toTh((r.secs || []).length) + ' มาตรา' : 'พบ ' + toTh(r.total.toLocaleString('en-US')) + ' เรื่อง'}</b> ที่เกี่ยวกับ “${esc(q)}”${r.loose ? ' <span class="sr-loose">ตรงในเนื้อหาเท่านั้น</span>' : ''}</p>
+            ${(r.fixes || []).length ? `<p class="sr-fix">ค้นหาด้วย ${r.fixes.map(([a, b]) => `<b>${esc(b)}</b> <small>(แทน “${esc(a)}”)</small>`).join(', ')}</p>` : ''}
+            ${(r.groups || []).length ? `<p class="sr-terms">ค้นจาก ${r.groups.map(g => `<span>${esc(g.label)}${g.alts.length > 1 ? `<small> · ${g.alts.slice(0, 3).filter(a => a !== g.label).map(esc).join(' · ')}</small>` : ''}</span>`).join('')}</p>` : ''}</div>
+          <div class="sr-filters"><nav class="sr-tabs" role="tablist" aria-label="ประเภทผลลัพธ์">${TYPES.map(([k, l]) => `<button type="button" role="tab" data-stype="${k}" aria-selected="${sType === k}"${cnt(k) || k === sType ? '' : ' disabled'}>${l}<span>${toTh(cnt(k))}</span></button>`).join('')}</nav>
+            ${f.cats.length > 1 || cat ? `<label class="sr-catsel"><span>หมวด</span><select data-scatsel><option value="">ทุกหมวด</option>${(cat && !f.cats.some(c => c.name === cat) ? [{ name: cat, count: 0, icon: '' }] : []).concat(f.cats).map(c => `<option value="${esc(c.name)}"${c.name === cat ? ' selected' : ''}>${esc(c.name)} (${toTh(c.count)})</option>`).join('')}</select></label>` : ''}</div>
+          ${sType === 'qa' ? qaHtml(r.qa || [], hls, true) : sType === 'law' ? lawHtml(r.secs || []) : `<div class="sr-list">${r.items.slice(0, 3).map(scard).join('')}${!sType ? qaHtml((r.qa || []).slice(0, 6), hls) : ''}${r.items.slice(3).map(scard).join('')}</div>${!sType && !r.offset ? lawHtml((r.secs || []).slice(0, 6)) : ''}<div class="sr-morebox"></div>`}
+          <p class="sr-note">ผลการค้นหามาจากคู่มือที่เผยแพร่แล้วเท่านั้น · เรียงตามความเกี่ยวข้อง · เป็นข้อมูลทั่วไป ไม่ใช่คำปรึกษากฎหมาย</p>`;
+        sMore(r); lazyCards();
+      };
+      const sMore = r => {
+        const box = $res.querySelector('.sr-morebox'); if (!box) return;
+        const shown = $res.querySelectorAll('.sr-list .sr-card').length, left = r.total - shown;
+        box.innerHTML = left > 0 ? `<button type="button" class="gd-more sr-more" data-snext="${shown}"><span>ดูเพิ่มอีก ${toTh(Math.min(20, left))} เรื่อง ↓</span><small>เหลืออีก ${toTh(left)} เรื่อง</small></button>` : (shown > 6 ? '<p class="sr-end">แสดงครบทุกเรื่องที่เกี่ยวข้องแล้ว</p>' : '');
+        sIO?.disconnect(); const b = box.querySelector('.sr-more');
+        if (b && 'IntersectionObserver' in window) { sIO = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { sIO.disconnect(); b.click(); } }, { rootMargin: '400px' }); sIO.observe(b); }
+      };
+      const sReload = async (more) => {
+        const my = ++ticket;
+        $main.classList.add('gd-searching');
+        if (!more) { sOff = 0; $res.innerHTML = `<div class="sr-head"><p class="sr-count"><b>กำลังค้นหา “${esc(q)}”…</b></p></div>` + skel(); }
+        $res.setAttribute('aria-busy', 'true');
+        try {
+          const r = await get(sUrl({ offset: more ? sOff : 0 }));
+          if (my !== ticket) return;
+          sRender(r, more);
+          try { const u = new URL(location.href); u.searchParams.set('q', q); history.replaceState(history.state, '', u.pathname + u.search); } catch {}
+        } catch (e) {
+          if (my !== ticket) return;
+          $res.innerHTML = `<div class="sr-empty sr-err" role="alert"><h3>ระบบค้นหาขัดข้องชั่วคราว</h3><p>${esc(e.message || 'เชื่อมต่อไม่สำเร็จ')}</p><button type="button" class="sr-chip" data-sretry>ลองอีกครั้ง</button></div>`;
+        } finally { if (my === ticket) $res.removeAttribute('aria-busy'); }
+      };
+      $res.addEventListener('click', e => {
+        const t = e.target.closest('[data-stype],[data-sq],[data-scat],[data-sretry],[data-snext]'); if (!t) return;
+        if (t.dataset.snext != null) { e.preventDefault(); t.disabled = true; sOff = +t.dataset.snext; sReload(true); return; }
+        if (t.dataset.sretry != null) return sReload();
+        if (t.dataset.stype != null) { sType = t.dataset.stype; sReload(); $res.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+        if (t.dataset.scat != null) { cat = t.dataset.scat; q = ''; $qs.forEach(o => { o.value = ''; }); syncClear(); chips.forEach(x => { const on = x.dataset.cat === cat; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); try { history.replaceState(history.state, '', location.pathname); } catch {} reload(); return; }
+        if (t.dataset.sq != null) { const v = t.dataset.sq; $qs.forEach(o => { o.value = v; }); q = v; syncClear(); sType = ''; sReload(); }
+      });
+      $res.addEventListener('change', e => { const s = e.target.closest('[data-scatsel]'); if (!s) return; cat = s.value; chips.forEach(x => { const on = x.dataset.cat === cat; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); sReload(); });
+      $res.addEventListener('click', e => { const b = e.target.closest('.sr-law button.gd-law'); if (b) { e.preventDefault(); e.stopPropagation(); openCite(b); } }, true);
+
+      // ช่องค้นหา: ไอคอน + ปุ่มล้าง + รายการแนะนำขณะพิมพ์ (หน่วงเวลา ไม่เรียกทุกตัวอักษร)
+      const syncClear = () => $qs.forEach(o => o.closest('.gd-search')?.classList.toggle('has-q', !!o.value));
+      let sugT = 0, sugTicket = 0;
+      $qs.forEach(inp => {
+        const lab = inp.closest('.gd-search'); if (!lab || lab.querySelector('.sr-x')) return;
+        lab.classList.add('sr-box');
+        lab.insertAdjacentHTML('afterbegin', '<svg class="sr-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>');
+        lab.insertAdjacentHTML('beforeend', '<button type="button" class="sr-x" aria-label="ล้างคำค้น">✕</button><div class="sr-sug" role="listbox" hidden></div>');
+        inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list'); inp.setAttribute('aria-expanded', 'false');
+        const box = lab.querySelector('.sr-sug'); const sid = 'srs' + Math.random().toString(36).slice(2, 7); box.id = sid; inp.setAttribute('aria-controls', sid);
+        const close = () => { box.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); };
+        const open = html => { if (!html) return close(); box.innerHTML = html; box.hidden = false; inp.setAttribute('aria-expanded', 'true'); };
+        const opt = (i, ic, label, sub, data) => `<button type="button" role="option" id="${sid}-${i}" class="sr-opt" ${data}><span class="sr-oi" aria-hidden="true">${ic}</span><span class="sr-ot">${label}${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+        const showSug = async () => {
+          const v = inp.value.trim(), my = ++sugTicket;
+          try {
+            const r = await get('/api/guides/suggest?q=' + encodeURIComponent(v));
+            if (my !== sugTicket || document.activeElement !== inp) return;
+            let i = 0, h = '';
+            if (!v) { if ((r.popular || []).length) h += `<p class="sr-sh">คำค้นยอดนิยม</p>` + r.popular.map(t => opt(i++, '🔥', esc(t), '', `data-sv="${esc(t)}"`)).join(''); }
+            else {
+              if ((r.terms || []).length) h += `<p class="sr-sh">คำค้นใกล้เคียง</p>` + r.terms.map(t => opt(i++, '🔎', markQ(t, [v]), '', `data-sv="${esc(t)}"`)).join('');
+              if ((r.titles || []).length) h += `<p class="sr-sh">คู่มือที่ตรง${r.via ? ` “${esc(r.via)}”` : ''}${r.total ? ` · ทั้งหมด ${toTh(r.total)} เรื่อง` : ''}</p>` + r.titles.map(c => opt(i++, esc(c.categoryIcon || '📘'), esc(c.title), esc(c.category), `data-sg="${esc(c.slug)}"`)).join('');
+              if ((r.cats || []).length) h += `<p class="sr-sh">หมวดที่เกี่ยวข้อง</p>` + r.cats.map(c => opt(i++, esc(c.icon || '📚'), esc(c.name), `${toTh(c.count)} เรื่องที่ตรง`, `data-sc="${esc(c.name)}"`)).join('');
+              if (!h) h = '<p class="sr-sh">ยังไม่พบคำแนะนำ · กด Enter เพื่อค้นหา</p>';
+            }
+            open(h);
+          } catch { close(); }
+        };
+        inp.addEventListener('focus', () => { clearTimeout(sugT); sugT = setTimeout(showSug, 60); });
+        inp.addEventListener('input', () => { syncClear(); clearTimeout(sugT); sugT = setTimeout(showSug, 180); });
+        inp.addEventListener('blur', () => setTimeout(close, 180));
+        inp.addEventListener('keydown', e => {
+          const os = [...box.querySelectorAll('.sr-opt')]; let k = os.findIndex(o => o.classList.contains('on'));
+          if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !box.hidden && os.length) { e.preventDefault(); os[k]?.classList.remove('on'); k = e.key === 'ArrowDown' ? (k + 1) % os.length : (k <= 0 ? os.length - 1 : k - 1); os[k].classList.add('on'); os[k].scrollIntoView({ block: 'nearest' }); inp.setAttribute('aria-activedescendant', os[k].id); }
+          else if (e.key === 'Enter') { e.preventDefault(); if (k >= 0 && !box.hidden) { os[k].click(); return; } close(); clearTimeout(tq); const v = inp.value.trim(); q = v; reload(); inp.blur(); }
+          else if (e.key === 'Escape') { close(); }
+        });
+        box.addEventListener('mousedown', e => e.preventDefault());
+        box.addEventListener('click', e => {
+          const o = e.target.closest('.sr-opt'); if (!o) return; close();
+          if (o.dataset.sg) { location.href = '/guide/' + o.dataset.sg; return; }
+          if (o.dataset.sc) { cat = o.dataset.sc; chips.forEach(x => { const on = x.dataset.cat === cat; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); }
+          const v = o.dataset.sv != null ? o.dataset.sv : inp.value.trim();
+          $qs.forEach(x => { x.value = v; }); syncClear(); clearTimeout(tq); q = v; sType = ''; reload(); inp.blur();
+        });
+        lab.querySelector('.sr-x').addEventListener('click', () => { $qs.forEach(x => { x.value = ''; }); syncClear(); clearTimeout(tq); q = ''; sType = ''; try { history.replaceState(history.state, '', location.pathname); } catch {} reload(); inp.focus(); });
+      });
+      syncClear();
       render(d);
       chips.forEach(b => b.addEventListener('click', () => {
         cat = b.dataset.cat;
@@ -278,7 +400,7 @@
         reload();
       }));
       let tq = 0;
-      $qs.forEach(inp => inp.addEventListener('input', () => { $qs.forEach(o => { if (o !== inp) o.value = inp.value; }); clearTimeout(tq); tq = setTimeout(() => { const v = inp.value.trim(); if (v !== q) { q = v; reload(); } }, 300); }));
+      $qs.forEach(inp => inp.addEventListener('input', () => { $qs.forEach(o => { if (o !== inp) o.value = inp.value; }); clearTimeout(tq); tq = setTimeout(() => { const v = inp.value.trim(); if (v !== q && (v.length >= 2 || !v)) { q = v; sType = ''; reload(); } }, 750); }));
       { const q0 = new URLSearchParams(location.search).get('q'); if (q0) { const inp = $qs.find(x => x.offsetParent) || $qs[0]; if (inp) { inp.value = q0.slice(0, 80); inp.dispatchEvent(new Event('input')); } } }
       $main.querySelector('.gd-auditbar')?.addEventListener('click', e => { const b = e.target.closest('[data-lvf]'); if (!b) return; lvF = lvF === b.dataset.lvf ? '' : b.dataset.lvf; $main.querySelectorAll('[data-lvf]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.lvf === lvF))); reload(); });
       $main.querySelectorAll('.gd-hot, .gd-side-hot').forEach(el => el.addEventListener('click', e => { const b = e.target.closest('[data-hot]'); if (!b) return; const inp = $qs.find(x => x.offsetParent) || $qs[0]; inp.value = b.dataset.hot; inp.dispatchEvent(new Event('input')); }));
