@@ -1282,3 +1282,9 @@ body.vp-on { overflow: hidden; }
 .lb-bg-dark .lb-head.l-ส่วนที่ .lb-hk, html.gd-dark .lb-head.l-ส่วนที่ .lb-hk { color: #A9C2EA; background: rgba(124, 155, 203, .12); border-color: rgba(124, 155, 203, .3); }
 .lb-bg-dark .lb-head.l-ส่วนที่ .lb-ht, html.gd-dark .lb-head.l-ส่วนที่ .lb-ht { color: #D6E0EE; }
 @media (max-width: 560px) { .lb-ht { font-size: 17.5px; } .lb-text .lb-head.l-ส่วนที่, .lb-text .lb-head.l-ส่วน { margin-left: 8px; } }
+/* ป้ายจำนวนมาตราบนการ์ด: เลิกใช้ § → ไอคอนเอกสาร */
+.lb-brow .m-sec, .lb-book-m .m-sec { display: inline-flex; align-items: center; gap: 5px; color: #34507A; background: #EEF3FA; border-color: #D9E3F1; }
+.lb-brow .m-sec::before, .lb-book-m .m-sec::before { content: ""; flex: none; width: 12px; height: 13px; background: currentColor; opacity: .85;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 13'%3E%3Cpath d='M2 .5h5.6L10.5 3.4V11a1.5 1.5 0 0 1-1.5 1.5H2A1.5 1.5 0 0 1 .5 11V2A1.5 1.5 0 0 1 2 .5Z' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M3 6h6M3 8.2h6M3 10.4h4' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 13'%3E%3Cpath d='M2 .5h5.6L10.5 3.4V11a1.5 1.5 0 0 1-1.5 1.5H2A1.5 1.5 0 0 1 .5 11V2A1.5 1.5 0 0 1 2 .5Z' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M3 6h6M3 8.2h6M3 10.4h4' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+html.gd-dark .lb-brow .m-sec, html.gd-dark .lb-book-m .m-sec { color: #A9C2EA; background: rgba(124, 155, 203, .12); border-color: rgba(124, 155, 203, .3); }
