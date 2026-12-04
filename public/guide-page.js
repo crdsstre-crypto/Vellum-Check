@@ -1246,12 +1246,15 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
     const calc = () => {
       raf = 0; const y = scrollY, down = y > lastY + 6, up = y < lastY - 6;
       if (down && y > 300) el.classList.add('tuck'); else if (up || y < 300) el.classList.remove('tuck');
+      document.body.classList.toggle('gd-tuck', el.classList.contains('tuck'));
       if (Math.abs(y - lastY) > 6) lastY = y;
       $nx.textContent = nextItem() ? 'ข้อถัดไป' : 'ท้ายเรื่อง';
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
     addEventListener('scroll', on, { passive: true }); paintSave(); calc();
-    dockOff = () => { removeEventListener('scroll', on); el.remove(); document.body.classList.remove('gd-has-dock'); dockOff = null; };
+    const topEl = document.querySelector('.lb-top'), topTr = () => dispatchEvent(new Event('scroll'));
+    topEl?.addEventListener('transitionend', topTr);
+    dockOff = () => { removeEventListener('scroll', on); topEl?.removeEventListener('transitionend', topTr); el.remove(); document.body.classList.remove('gd-has-dock', 'gd-tuck'); dockOff = null; };
     function tocSheet(btn) {
       lastFocus = btn; removeSheet(); lastFocus = btn;
       const hs = [...$main.querySelectorAll('.gd-h2[id]')];

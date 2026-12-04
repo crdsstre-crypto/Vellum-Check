@@ -1900,3 +1900,46 @@ html.gd-dark .gd-print { background: #131D2B; border-color: #3a3122; }
 }
 .gd-paper > .gd-lt-top { display: flex; }
 @media print { body.gd-printing .gd-pr-on .gd-paper * { font-size: inherit; } body.gd-printing .gd-pr-on .gd-lt-meta, body.gd-printing .gd-pr-on .gd-lt-meta * { font-size: 9pt; } body.gd-printing .gd-pr-on ~ *, body.gd-printing svg:not(.gd-pr-on svg) { display: none !important; } }
+
+/* ---------- มือถือ: แบบหนังสือจัดโครงใหม่ (เดสก์ท็อป/พิมพ์/Word ไม่เปลี่ยน) ---------- */
+@media screen and (max-width: 600px) {
+  /* ขยายกรอบหนังสือออกจากระยะเยื้องของคำตอบ (ป้าย Q 48px + padding 12px) ให้กว้างเกือบเต็มการ์ด */
+  .gd-a .gd-letter.full { margin: 10px -18px 4px -52px; width: auto; max-width: none; }
+  .gd-letter.full .gd-letter-h { padding: 6px 8px 6px 12px; flex-wrap: nowrap; }
+  .gd-letter.full .gd-letter-a { gap: 4px; }
+  .gd-letter.full .gd-copy, .gd-letter.full .gd-doc, .gd-letter.full .gd-print { min-height: 34px; padding: 2px 10px; }
+  .gd-letter.full .gd-paper { margin: 8px; padding: 16px clamp(12px, 4vw, 18px) 18px; font-size: clamp(13.5px, 3.7vw, 15px); line-height: 1.75; overflow-wrap: break-word; word-break: normal; line-break: strict; min-width: 0; border-radius: 3px; }
+  .gd-letter.full .gd-paper > * { min-width: 0; max-width: 100%; }
+  /* หัวกระดาษ: "ที่" ซ้าย / ที่อยู่ขวา แต่ยอมขึ้นบรรทัดใหม่ได้ */
+  .gd-letter.full .gd-paper > .gd-lt-top { flex-wrap: wrap; gap: 4px 10px; font-size: .92em; }
+  .gd-letter.full .gd-lt-top .gd-lt-from { margin-left: auto; line-height: 1.8; }
+  .gd-letter.full .gd-lt-date { margin: 10px 0 12px; text-align: right; font-size: .92em; }
+  /* เรื่อง / เรียน / อ้างถึง / สิ่งที่ส่งมาด้วย: ป้ายอยู่ต้นบรรทัด ข้อความไหลต่อตามธรรมชาติ ไม่บีบเป็นคอลัมน์แคบ */
+  .gd-letter.full .gd-lt-row { display: block; margin: 0 0 4px; padding-left: 0; }
+  .gd-letter.full .gd-lt-row > b { display: inline; margin-right: .55em; white-space: nowrap; }
+  .gd-letter.full .gd-lt-row > span { display: inline; }
+  .gd-letter.full .gd-lt-body { text-indent: 2em; margin-top: 8px; }
+  /* ลงท้าย/ลายเซ็น: ชิดขวา กว้างพอดี ไม่ล้น */
+  .gd-letter.full .gd-lt-sign { margin: 18px 0 0 auto; width: min(100%, 15.5em); text-align: center; font-size: .95em; }
+  .gd-letter.full .gd-lt-sig { width: 80%; height: 30px; }
+  /* ช่องกรอก: ย่อได้ ตัดบรรทัดได้ ไม่ดันกระดาษ */
+  .gd-letter.full .gd-fill { min-width: 2.4em; max-width: 100%; white-space: normal; overflow-wrap: anywhere; vertical-align: baseline; }
+  .gd-letter.full .gd-lt-meta { margin: 0 8px 8px; padding: 10px 12px; font-size: 12.5px; }
+  .gd-letter.full .gd-lt-meta > span { grid-template-columns: 20px 1fr; }
+  .gd-letter.full .gd-lt-meta > span > :nth-child(3) { grid-column: 2; }
+  .gd-letter.full .gd-lt-note { padding: 0 10px 10px; }
+  /* ส่วนหัวเว็บ: หลบขึ้นตอนเลื่อนอ่านลง (เฉพาะหน้าคู่มือที่มีแถบล่าง) */
+  body.gd-has-dock .lb-top { transition: transform .25s cubic-bezier(.2, .8, .3, 1); }
+  body.gd-has-dock.gd-tuck .lb-top { transform: translateY(-100%); }
+}
+@media screen and (max-width: 600px) and (prefers-reduced-motion: reduce) { body.gd-has-dock .lb-top { transition: none; } }
+@media screen and (max-width: 600px) {
+  .gd-letter.full .gd-letter-h > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .gd-letter.full .gd-letter-a { flex: none; }
+  .gd-letter.full .gd-letter-a button { white-space: nowrap; }
+  body.gd-has-dock .lb-top a, body.gd-has-dock .lb-top button { white-space: nowrap; }
+}
+@media screen and (max-width: 360px) {
+  .gd-letter.full .gd-letter-h > span:first-child { font-size: 0; } .gd-letter.full .gd-letter-h > span:first-child::first-letter { font-size: 15px; }
+  .gd-letter.full .gd-copy, .gd-letter.full .gd-doc, .gd-letter.full .gd-print { padding: 2px 8px; }
+}
