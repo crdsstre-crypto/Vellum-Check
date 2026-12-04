@@ -1,0 +1,53 @@
+/* ฉบับจัดพิมพ์โดย Vellum — หน้าจอ = ตัวอย่างกระดาษ A4, พิมพ์ = PDF */
+:root { --g: #1d6b4e; --ink: #1b2330; --ink2: #4a5566; --line: #dfe5e1; --read: 'Taviraj', 'Sarabun', serif; --ui: 'IBM Plex Sans Thai', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #e9ece9; color: var(--ink); font-family: var(--ui); }
+.lp-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+.lp-back { color: var(--ink2); text-decoration: none; font-size: 14px; white-space: nowrap; }
+.lp-bar-t { flex: 1; min-width: 0; }
+.lp-bar-t b { display: block; font-size: 14px; }
+.lp-bar-t small { display: block; font-size: 12px; color: var(--ink2); }
+#lp-go { font: inherit; font-size: 14px; font-weight: 600; min-height: 42px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--g); color: #fff; cursor: pointer; white-space: nowrap; }
+#lp-go:disabled { background: #9db5aa; cursor: default; }
+#lp-go:focus-visible, .lp-back:focus-visible { outline: 2px solid var(--g); outline-offset: 2px; }
+.lp-doc { width: min(210mm, 100% - 24px); margin: 18px auto 40px; background: #fff; padding: 20mm 18mm 22mm; box-shadow: 0 2px 14px rgba(20, 40, 30, .12); min-height: 60vh; }
+.lp-wait { text-align: center; color: var(--ink2); padding: 40px 0; }
+.lp-run { display: none; }
+.lp-brand { display: flex; align-items: center; gap: 8px; margin: 0 0 18px; font-weight: 700; font-size: 13px; color: var(--g); }
+.lp-brand small { font-weight: 400; color: var(--ink2); font-size: 11.5px; }
+.lp-v { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--g); color: #fff; font-family: Georgia, serif; font-size: 13px; }
+.lp-head h1 { font-family: var(--read); font-size: 25px; line-height: 1.35; margin: 0; font-weight: 600; }
+.lp-sub { margin: 4px 0 0; font-family: var(--read); font-size: 17px; color: var(--ink2); }
+.lp-warn { margin: 16px 0; padding: 10px 12px; border: 1.5px solid #e2b04a; background: #fffaf0; border-radius: 8px; font-size: 12.5px; line-height: 1.6; color: #5b4310; }
+.lp-warn b { color: #8a5a10; margin-right: 6px; }
+.lp-meta { margin: 0 0 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; border-top: 2px solid var(--g); }
+.lp-meta > div { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.lp-meta dt { color: var(--ink2); font-size: 11px; }
+.lp-meta dd { margin: 1px 0 0; line-height: 1.5; }
+.lp-url { word-break: break-all; font-size: 11px; }
+.lp-body { font-family: var(--read); font-size: 15.5px; line-height: 1.85; }
+.lp-h { font-family: var(--read); text-align: center; font-size: 16.5px; font-weight: 600; margin: 22px 0 8px; break-after: avoid; }
+.lp-s { margin: 0 0 10px; }
+.lp-s h4 { font-family: var(--read); font-size: 15.5px; font-weight: 600; margin: 10px 0 0; break-after: avoid; }
+.lp-s p { margin: 0 0 4px; text-indent: 2.2em; orphans: 2; widows: 2; }
+.lp-s p.lp-it { text-indent: 0; padding-left: 2.2em; }
+.lp-fn { font-family: var(--ui); font-size: .78em; color: var(--g); font-weight: 700; margin-left: 1px; }
+.lp-notes { margin-top: 26px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 11.5px; line-height: 1.6; color: var(--ink2); }
+.lp-notes h3 { font-size: 13px; margin: 0 0 6px; color: var(--ink); }
+.lp-notes h3 small { font-weight: 400; color: var(--ink2); font-size: 11px; }
+.lp-notes ol { margin: 0; padding-left: 2em; }
+.lp-end, .lp-foot { font-size: 11px; color: var(--ink2); margin-top: 16px; }
+.lp-foot { text-align: center; border-top: 1px solid var(--line); padding-top: 8px; }
+@media (max-width: 600px) { .lp-doc { padding: 22px 18px 28px; } .lp-meta { grid-template-columns: 1fr; } .lp-head h1 { font-size: 21px; } .lp-body { font-size: 16px; } .lp-bar-t small { font-size: 11px; } }
+@page { size: A4; margin: 16mm 16mm 18mm; }
+@media print {
+  body { background: #fff; }
+  .lp-bar { display: none; }
+  .lp-doc { width: auto; margin: 0; padding: 0 0 10mm; box-shadow: none; min-height: 0; }
+  .lp-run { display: flex; justify-content: space-between; gap: 8mm; position: fixed; bottom: 0; left: 0; right: 0; font-size: 7.5pt; color: #6b7686; border-top: .5pt solid #ccd5d0; padding-top: 1.5mm; background: #fff; }
+  .lp-run span:last-child { text-align: right; word-break: break-all; }
+  .lp-body { font-size: 13.5pt; }
+  .lp-notes li { break-inside: avoid-page; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

@@ -968,6 +968,7 @@
           <dt>รวบรวมเมื่อ</dt><dd>${thDate(src.collectedAt)}</dd>
           <dt>สิทธิการใช้</dt><dd data-lic></dd>
           ${v?.sourceUrl ? `<dt>ต้นฉบับ</dt><dd><a href="${esc(v.sourceUrl)}" target="_blank" rel="noopener">เปิดหน้าต้นฉบับ</a></dd>` : ''}
+          <dt>PDF</dt><dd><a href="/law-print.html?slug=${encodeURIComponent(law.slug || cur.slug)}">⬇ ฉบับจัดพิมพ์โดย Vellum</a><br><small style="color:var(--ink-3)">ไม่ใช่เอกสารทางราชการ · ระบุวันที่ตรวจและลิงก์ฉบับจริง</small></dd>
           ${v?.gazette ? `<dt>ราชกิจจาฯ</dt><dd><span data-gaz></span><br><small style="color:var(--ink-3)">อ้างอิงแรกที่พบในเอกสาร</small></dd>` : ''}
         </dl>
         ${v?.quality?.gaps ? `<p style="margin-top:10px">เลขมาตราในข้อมูลชุดนี้ขาดช่วง ${toTh(v.quality.gaps)} เลข ตรวจกับต้นฉบับก่อนอ้างอิง</p>` : ''}

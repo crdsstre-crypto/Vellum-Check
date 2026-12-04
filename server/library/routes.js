@@ -264,7 +264,7 @@ export function mountLibrary(app, { pool, getUserFromRequest, isAdmin }) {
     try {
       const lawName = String(req.query.law || '').slice(0, 200).trim(), sec = String(req.query.sec || '').slice(0, 30).trim();
       const m = /^(?:มาตรา\s*)?([0-9๐-๙]+(?:\/[0-9๐-๙]+)?)\s*([ก-๙]*)$/.exec(sec);
-      if (!lawName || !m) return res.status(400).json({ error: 'ข้อมูลอ้างอิงไม่ครบ' });
+      if (!lawName || (sec && !m)) return res.status(400).json({ error: 'ข้อมูลอ้างอิงไม่ครบ' });
       const info = titleInfo(lawName);
       const base = info.titleNorm.replace(/\s*พ\.ศ\.\s*\d{4}.*$/, '').replace(/^(พระราชบัญญัติ|พ\.ร\.บ\.)\s*/, '').trim();
       const like = '%' + base.replace(/[\\%_]/g, x => '\\' + x) + '%';
@@ -277,8 +277,8 @@ export function mountLibrary(app, { pool, getUserFromRequest, isAdmin }) {
         `SELECT id, gazette_ref, source_url, footnotes, imported_at, is_current_verified, verified_at FROM lib_versions
           WHERE law_id = $1 ORDER BY imported_at DESC, id DESC LIMIT 1`, [law.id])).rows[0];
       if (!v) return res.status(404).json({ error: 'ยังไม่มีตัวบท' });
-      const key = sectionKey(m[1], m[2] || '');
-      const s = (await pool.query(
+      const key = m ? sectionKey(m[1], m[2] || '') : null;
+      const s = !key ? null : (await pool.query(
         `SELECT body, notes FROM lib_sections WHERE version_id = $1 AND kind = 'section' AND is_main AND number_key = $2 ORDER BY ord LIMIT 1`, [v.id, key])).rows[0];
       const ev = (await pool.query(
         `SELECT title, event_date, gazette_ref FROM lib_events WHERE law_id = $1 AND kind = 'amended' AND (version_id = $2 OR version_id IS NULL) ORDER BY event_date NULLS LAST, id`, [law.id, v.id])).rows;

@@ -1847,7 +1847,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
         : x.touches ? '<span class="sx-dflag hit">✎ แก้ไขมาตรานี้</span>' : '';
       const btns = [
         x.pdf ? `<button type="button" class="sx-dbtn p" data-pdf="${i}">${PDF_ICON}<span>อ่านเอกสาร PDF</span></button>` : '',
-        x.kind === 'consolidated' ? `<a class="sx-dbtn" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">↗ <span>${x.exact ? 'ไปยังเว็บไซต์ต้นทาง' : 'ค้นที่เว็บกฤษฎีกา'}</span></a>`
+        x.kind === 'consolidated' ? `<a class="sx-dbtn" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">↗ <span>${x.exact ? 'ไปยังเว็บไซต์ต้นทาง' : 'ค้นที่เว็บกฤษฎีกา'}</span></a>${cite.slug ? `<a class="sx-dbtn" href="/law-print.html?slug=${encodeURIComponent(cite.slug)}">⬇ <span>PDF ทั้งฉบับ (Vellum)</span></a>` : ''}`
           : isG ? `<a class="sx-dbtn" href="${esc(r.links.ratchakitcha)}" target="_blank" rel="noopener noreferrer">↗ <span>ค้นในราชกิจจานุเบกษา</span></a>` : '',
         isG && x.gazette ? `<button type="button" class="sx-dbtn" data-gzc="${esc(x.title + ' · ' + x.gazette.text)}">⧉ <span>คัดลอกเลขอ้างอิง</span></button>` : '',
       ].join('');
@@ -1878,7 +1878,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
         <span><i>สถานะการตรวจสอบ</i>${ver ? `ยืนยันฉบับปัจจุบันแล้ว${r.trust.verifiedAt ? ' ' + esc(thD(r.trust.verifiedAt)) : ''}` : 'นำเข้าจากกฤษฎีกา · ยังไม่มีผู้ยืนยันฉบับปัจจุบัน'}</span>
         <span><i>ประวัติแก้ไขที่ตรวจสอบได้</i>${toTh(am.length)} ฉบับ · ${toTh(r.trust.footnotes)} เชิงอรรถ</span>
       </footer>
-      <p class="sx-dnote">ลิงก์ไปเว็บไซต์ราชการจริงเท่านั้น · ไม่ได้เก็บสำเนา PDF ไว้ที่ Vellum${r.docs.some(x => x.pdf) ? '' : ' · ราชกิจจาฯ ยังไม่มีลิงก์ตรงที่เราตรวจแล้ว ใช้ปุ่มคัดลอกเลขเล่ม/ตอน/หน้าไปค้นได้'}</p>`;
+      <p class="sx-dnote">ลิงก์ไปเว็บไซต์ราชการจริงเท่านั้น · PDF ฉบับ Vellum จัดหน้าจากตัวบทกฤษฎีกา ไม่ใช่เอกสารทางราชการ${r.docs.some(x => x.pdf) ? '' : ' · ราชกิจจาฯ ยังไม่มีลิงก์ตรงที่เราตรวจแล้ว ใช้ปุ่มคัดลอกเลขเล่ม/ตอน/หน้าไปค้นได้'}</p>`;
     $d.addEventListener('click', async e => {
       const t = e.target.closest('[data-dtab],[data-pdf],[data-gzc]'); if (!t) return;
       if (t.dataset.dtab) { $d.querySelectorAll('[data-dtab]').forEach(b => b.setAttribute('aria-selected', b === t)); $d.querySelectorAll('[data-dpanel]').forEach(p => { p.hidden = p.dataset.dpanel !== t.dataset.dtab; }); }
@@ -2013,7 +2013,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
         </div>
         <section class="sx-doc" data-doc aria-labelledby="sxdoc-h"><header class="sx-dh">${DOC_SHIELD}<h4 id="sxdoc-h">เอกสารอ้างอิงทางกฎหมาย</h4></header><p class="sx-load">กำลังโหลดข้อมูลเอกสารทางการ…</p></section>
         <p class="sx-ai">💡 อยากถามเรื่องของคุณเอง? ใช้ <a href="/">ตรวจสัญญา</a> หรือดูคู่มือที่เกี่ยวข้องด้านบน</p>
-        <div class="gd-sbtns"><a class="p" href="/library/${esc(d.slug)}#${esc(keyId(d.key))}">เปิดในคลังกฎหมาย</a></div>`;
+        <div class="gd-sbtns"><a class="p" href="/library/${esc(d.slug)}#${esc(keyId(d.key))}">เปิดในคลังกฎหมาย</a><a class="sx-pdfb" href="/law-print.html?slug=${encodeURIComponent(d.slug)}&amp;sec=${encodeURIComponent(d.key)}" title="ฉบับจัดพิมพ์โดย Vellum · ไม่ใช่เอกสารทางราชการ">⬇ PDF</a></div>`;
       const applyLv = n => { $c.querySelectorAll('[data-lv]').forEach(x => { x.hidden = +x.dataset.lv > n; }); $c.querySelectorAll('[data-lvset]').forEach(b => b.setAttribute('aria-selected', +b.dataset.lvset === n)); };
       applyLv(lv);
       const $t = $c.querySelector('.sx-text');

@@ -1691,3 +1691,6 @@ iframe ~ .gd-pdf-fb .sx-pdfi { display: none; }
 .gd-pdf.full { padding: 0; } .gd-pdf.full .gd-pdf-w { width: 100%; border-radius: 0; }
 .gd-pdf-w:fullscreen { width: 100%; border-radius: 0; }
 @media (max-width: 640px) { .gd-pdf { padding: 0; align-items: flex-end; } .gd-pdf-w { border-radius: 16px 16px 0 0; height: 92vh; height: 92dvh; } }
+.gd-sbtns .p { flex: 1; }
+.sx-pdfb { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #cfe0d7; background: #fff; color: #1d6b4e; font-weight: 600; font-size: 14px; text-decoration: none; }
+.gd-sheet.sx.dark .sx-pdfb { background: #1b212b; border-color: #2a313d; color: #9fd6bd; }
