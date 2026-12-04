@@ -102,7 +102,7 @@
       const inner = m[1], kind = OWN_KIND(inner), pre = h.slice(last, m.index);
       // หมายเหตุที่มีเนื้อหาในตัวเอง เช่น "(สิทธิไม่ตอบคำถาม… — ข้อสังเกตของผม)" → ระบายเฉพาะในวงเล็บ ไม่ลามไปประโยคหน้า
       const selfTxt = inner.replace(/\s*[—–-]?\s*(?:ส่วนหลัง|ส่วนนี้|ข้อนี้)?\s*(?:เป็น)?\s*(?:การ)?(?:คำแนะนำ|ตีความ|ข้อสังเกต|ตัวอย่าง|สรุป|คำนวณ|การอ่าน)[^—–]*ของผม.*$/, '').trim();
-      if (selfTxt.length > 24 && /[—–]/.test(inner)) { out += pre + ` <span class="gd-ownx">${selfTxt}<span class="gd-own">💬 ${kind}ของ Vellum</span></span>`; last = m.index + m[0].length; continue; }
+      if (selfTxt.length > 24 && /[—–]/.test(inner)) { out += pre + ` <span class="gd-ownx"><span class="gd-own" title="ส่วนนี้เป็น${kind}ของ Vellum ไม่ใช่ถ้อยคำตัวบท">💬 ${kind}</span>${selfTxt}</span>`; last = m.index + m[0].length; continue; }
       // ช่วงประโยคเดียวกัน: ย้อนไปถึงตัวคั่น · → ☐ ☑ หรือ ) ก่อนหน้า
       let seg = Math.max(...['·', '→', '☐', '☑'].map(x => pre.lastIndexOf(x) + (pre.lastIndexOf(x) >= 0 ? x.length : 0)), 0);
       const whole = /^(ข้อนี้|ทั้งข้อ|สรุป|เช็กลิสต์|ขั้นตอน)/.test(inner);
@@ -119,7 +119,7 @@
       { const L = pre.slice(0, st); for (const tg of ['mark', 'b']) if ((L.match(new RegExp('<' + tg + '[ >]', 'g')) || []).length > (L.match(new RegExp('</' + tg + '>', 'g')) || []).length) st = L.lastIndexOf('<' + tg); }
       const lead = pre.slice(0, st), own = pre.slice(st).replace(/^\s+/, ' ');
       const extra = inner.replace(/^(ส่วนหลัง|ส่วนแรก|ส่วนท้าย|ข้อนี้|ส่วนนี้)?\s*(เป็น)?/, '').replace(/ของผม/g, 'ของ Vellum');
-      out += lead + `<span class="gd-ownx">${own.trim()}<span class="gd-own" title="${extra}">💬 ${kind}ของ Vellum</span></span>`;
+      out += lead + ` <span class="gd-ownx"><span class="gd-own" title="ส่วนนี้เป็น${kind}ของ Vellum ไม่ใช่ถ้อยคำตัวบท${extra ? ' — ' + extra : ''}">💬 ${kind}</span>${own.trim()}</span>`;
       last = m.index + m[0].length;
     }
     return out + h.slice(last);
@@ -467,7 +467,7 @@
         ${g.reviewed ? `<span class="gd-chip ok">✓ ตรวจโดยนักกฎหมาย${g.reviewer ? ' · ' + esc(g.reviewer) : ''}</span>` : '<span class="gd-chip wait">⏳ รอนักกฎหมายตรวจ</span>'}
         ${g.lawChanged ? '<a class="gd-chip law" href="#gd-verify">⚠️ กฎหมายที่อ้างเพิ่งถูกแก้ · กำลังตรวจ</a>' : ''}
       </div>
-      <div class="gd-legend" role="note"><b>อ่านอย่างไร</b><span><mark class="gd-hl">ไฮไลต์</mark> = สรุปจากตัวบท · กดดูประโยคจริง</span><span><span class="gd-ownx">พื้นฟ้า <span class="gd-own">💬</span></span> = คำแนะนำ/ตีความของ Vellum ไม่ใช่ตัวบท</span><span><span class="gd-law-mini">มาตรา ›</span> = กดอ่านตัวบทจริง</span></div>
+      <div class="gd-legend" role="note"><b>อ่านอย่างไร</b><span><mark class="gd-hl">ไฮไลต์</mark> = สรุปจากตัวบท · กดดูประโยคจริง</span><span><span class="gd-ownx"><span class="gd-own">💬 คำแนะนำ</span>ตัวสีน้ำเงิน</span> = คำแนะนำ/ตีความของ Vellum ไม่ใช่ตัวบท</span><span><span class="gd-law-mini">มาตรา ›</span> = กดอ่านตัวบทจริง</span></div>
       ${g.summary.length ? `<div class="gd-sum" data-say><h2>สรุปใน 30 วินาที</h2><ul>${g.summary.map(s => `<li>${hlA(s)}</li>`).join('')}</ul><button type="button" class="gd-snap" data-snap>📸 บันทึกสรุปเป็นรูป · แชร์ต่อได้</button></div>` : ''}
       <div id="gd-body">
       ${g.sections.map(s => `<h2 class="gd-h2" id="gd-s${n + 1}" data-say><span class="gd-n" aria-hidden="true">${++n}</span>${esc(s.title)}</h2>

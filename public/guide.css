@@ -205,8 +205,8 @@
 @media (prefers-reduced-motion: reduce) { .gd-cm *, .gd-cover-bg * { animation: none !important; } }
 
 /* ===== ไฮไลต์คำสำคัญในคำตอบ/สรุป (ใส่ **คำ** ใน JSON) · ปากกาเน้นสีเหลืองอ่อนครึ่งล่าง ไม่แสบตา ===== */
-.gd-hl { background: linear-gradient(transparent 52%, #ffe68f 52%, #ffe68f 92%, transparent 92%); color: #1f2a3a; font-weight: 700; padding: 0 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.gd-sum .gd-hl { background: linear-gradient(transparent 52%, #ffd77a 52%, #ffd77a 92%, transparent 92%); }
+.gd-hl { background: linear-gradient(transparent 64%, rgba(255, 200, 70, .42) 64%, rgba(255, 200, 70, .42) 93%, transparent 93%); color: #1f2a3a; font-weight: 600; padding: 0 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.gd-sum .gd-hl { font-weight: 600; color: #3a2a12; background: linear-gradient(transparent 72%, rgba(240, 150, 30, .28) 72%, rgba(240, 150, 30, .28) 94%, transparent 94%); }
 
 /* ===== ช่องการ์ตูน: ท่าจัดวางและกรอบคำพูดแบบอื่น (panel.layout / panel.bubble) ===== */
 .gd-cm.l-right .gd-cm-m { left: auto; right: 4px; }
@@ -1352,10 +1352,11 @@
 .gd-match { background: #ffe7a3; color: inherit; border-radius: 4px; padding: 1px 2px; box-shadow: 0 0 0 2px #f3c55a; }
 .gd-chip.law { background: #fff4dc; color: #7a4b00; text-decoration: none; border: 1px solid #f1d39a; }
 /* ช่วงที่เป็นคำแนะนำ/ตีความของ Vellum */
-.gd-ownx { background: #dfe8ff; box-shadow: inset 0 -1.5px 0 #9fb4ec; border-radius: 6px; padding: 1px 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.gd-ownx .gd-own { margin-left: 4px; background: #d9e3ff; font-size: .82em; font-weight: 600; white-space: nowrap; }
+.gd-ownx { color: #34437a; }
+.gd-ownx .gd-hl { color: #2a3870; background: linear-gradient(transparent 64%, rgba(120, 150, 235, .22) 64%, rgba(120, 150, 235, .22) 93%, transparent 93%); }
+.gd-ownx .gd-own { display: inline-block; margin-right: 6px; padding: 0 8px; font-size: 12.5px; line-height: 20px; font-weight: 600; color: #3b4f9a; background: #fff; border: 1px solid #c9d4f2; border-radius: 999px; vertical-align: 1px; white-space: nowrap; }
 /* ศัพท์กฎหมาย */
-.gd-term { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: help; text-decoration: underline dotted #7c8db8; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.gd-term { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: help; text-decoration: underline dotted #a3afcc; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
 .gd-term:hover, .gd-term:focus-visible { color: #2d3f7a; text-decoration-style: solid; outline: none; }
 .gd-terms { margin: -4px 0 14px; background: #fff; border: 1px solid #e3e8f1; border-radius: 12px; padding: 8px 12px; font-size: 14px; }
 .gd-terms summary { cursor: pointer; color: var(--ink-2); }
