@@ -28,6 +28,8 @@ const PARTS = partNames(path.join(__dirname, '..', '..', 'public'));
 PANEL_SCENES.push(...PARTS.panels);
 console.log(`[guide-parts] ไฟล์แยก: ฉาก ${PARTS.panels.length} · การ์ด ${PARTS.cards.length} · ปก ${PARTS.covers.length}`);
 
+// แบบหนังสือที่ Vellum เรียบเรียง (tools/guide-maker/letters.py) · ตัดความยาวทุกช่อง
+const cleanLetter = l => ({ from: str(l.from, 120), to: str(l.to, 160), subj: str(l.subj, 160), ref: str(l.ref, 200), att: arr(l.att).map(x => str(x, 120)).filter(Boolean).slice(0, 5), body: arr(l.body).map(x => str(x, 700)).filter(Boolean).slice(0, 6), close: str(l.close, 120) });
 function cleanCite(c) {
   const law = str(c?.law, 200), sec = str(c?.sec, 30), label = str(c?.label, 120);
   if (law && sec) return { law, sec, easy: str(c.easy, 600) };
@@ -46,7 +48,7 @@ function cleanGuide(g, file) {
     panel: s?.panel && (PANEL_SCENES.includes(s.panel.scene) || /^[a-z0-9]{1,40}$/.test(String(s.panel.scene || '')))   // ฉากจากไฟล์แยกรายเรื่อง: ยอมรับชื่อรูปแบบถูกต้องเสมอ (ภาพที่หาไม่เจอ หน้าเว็บจะข้ามเอง)
       ? { scene: s.panel.scene, mood: okMood(s.panel.mood) ? s.panel.mood : 'happy', say: str(s.panel.say, 140),
       layout: ['left', 'right', 'center'].includes(s.panel.layout) ? s.panel.layout : 'left', bubble: ['talk', 'think', 'shout', 'caption'].includes(s.panel.bubble) ? s.panel.bubble : 'talk' } : null,
-    items: arr(s?.items).map(it => ({ q: str(it?.q, 200), a: str(it?.a, 1200), cite: arr(it?.cite).map(cleanCite).filter(Boolean).slice(0, 4) }))
+    items: arr(s?.items).map(it => ({ q: str(it?.q, 200), a: str(it?.a, 1200), cite: arr(it?.cite).map(cleanCite).filter(Boolean).slice(0, 4), ...(it?.letter && typeof it.letter === 'object' ? { letter: cleanLetter(it.letter) } : {}) }))
       .filter(it => it.q && it.a),
   })).filter(s => s.title && s.items.length);
   if (!sections.length) throw new Error(`${file}: ไม่มีเนื้อหาใน sections`);

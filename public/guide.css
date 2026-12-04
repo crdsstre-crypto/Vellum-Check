@@ -1859,3 +1859,44 @@ html.gd-dark .gd-paper { background: #1b2330; color: #e3e7ee; }
 html.gd-dark .gd-fill { background: #263042; color: #b6c0cf; border-color: #4a5668; }
 html.gd-dark .gd-letter.msg, html.gd-dark .gd-letter.msg .gd-letter-h { background: #131D2B; border-color: #2a3444; color: #b8cff5; }
 html.gd-dark .gd-bubble { background: #1d3a2b; color: #d7f0e1; }
+
+/* ---------- แบบหนังสือฉบับเต็ม (A4) ---------- */
+.gd-letter.full .gd-paper { padding: 28px 26px 30px 34px; font-size: 15px; line-height: 1.8; aspect-ratio: auto; }
+.gd-lt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; font-size: 14px; }
+.gd-lt-top .gd-lt-from { text-align: right; line-height: 1.9; }
+.gd-letter.full .gd-lt-date { text-align: left; margin: 14px 0 16px 46%; font-size: 14px; }
+.gd-letter.full .gd-lt-row { display: grid; grid-template-columns: 6.6em 1fr; gap: 4px; margin: 2px 0; }
+.gd-letter.full .gd-lt-row b { margin: 0; }
+.gd-letter.full .gd-lt-body { text-indent: 3em; margin-top: 10px; }
+.gd-letter.full .gd-lt-sign { margin: 24px 0 0 46%; width: auto; text-align: center; }
+.gd-lt-sig { display: block; height: 36px; margin: 6px auto 4px; width: 70%; border-bottom: 1px dotted #8C96A6; }
+.gd-lt-meta { display: grid; gap: 7px; margin: 0 12px 12px; padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid #E4DCCB; font-size: 13px; color: #3a4454; line-height: 1.55; }
+.gd-lt-meta > span { display: grid; grid-template-columns: 22px 9.5em 1fr; align-items: baseline; gap: 4px; }
+.gd-lt-meta i { font-style: normal; }
+.gd-lt-meta b { font-weight: 600; color: #1b2330; }
+.gd-lt-law { display: flex; flex-wrap: wrap; gap: 6px; }
+.gd-lt-law .gd-law { margin: 0; }
+.gd-lt-meta .gd-lt-tip { display: block; padding-top: 7px; border-top: 1px dashed #E8DFCC; color: #7A6A4E; font-size: 12px; }
+.gd-print { font: inherit; font-size: 13px; min-height: 30px; padding: 2px 9px; border-radius: 8px; border: 1px solid #E2D4B8; background: #fff; cursor: pointer; }
+@media (max-width: 520px) {
+  .gd-letter.full .gd-paper { padding: 18px 14px 22px 16px; font-size: 14px; }
+  .gd-letter.full .gd-lt-date, .gd-letter.full .gd-lt-sign { margin-left: 30%; }
+  .gd-letter.full .gd-lt-row { grid-template-columns: 5.6em 1fr; }
+  .gd-lt-meta > span { grid-template-columns: 22px 1fr; } .gd-lt-meta > span > :nth-child(3) { grid-column: 2; }
+  .gd-letter-h { flex-wrap: wrap; }
+}
+html.gd-dark .gd-lt-meta { background: #131D2B; border-color: #2a3444; color: #cfd6e0; } html.gd-dark .gd-lt-meta b { color: #e3e7ee; }
+html.gd-dark .gd-print { background: #131D2B; border-color: #3a3122; }
+/* พิมพ์เฉพาะหนังสือ */
+@media print {
+  body.gd-printing > *:not(main), body.gd-printing .gd-main > *:not(#gd-body), body.gd-printing #gd-body > *:not(.gd-item), body.gd-printing .gd-item:not(:has(.gd-pr-on)), body.gd-printing .gd-dock, body.gd-printing .gd-prog { display: none !important; }
+  body.gd-printing .gd-item:has(.gd-pr-on) > :not(.gd-ans), body.gd-printing .gd-ans > :not(.gd-a), body.gd-printing .gd-a > :not(.gd-ownb):not(.gd-letter), body.gd-printing .gd-ownb > :not(.gd-letter) { display: none !important; }
+  body.gd-printing .gd-item, body.gd-printing .gd-ans, body.gd-printing .gd-a { all: unset; display: block; }
+  body.gd-printing .gd-pr-on { border: 0; box-shadow: none; background: none; }
+  body.gd-printing .gd-pr-on .gd-letter-h, body.gd-printing .gd-pr-on .gd-lt-meta .gd-lt-law, body.gd-printing .gd-pr-on .gd-lt-tip { display: none; }
+  body.gd-printing .gd-pr-on .gd-paper { box-shadow: none; margin: 0; padding: 0; font-size: 15pt; }
+  body.gd-printing .gd-fill { background: none; border-bottom: 1px dotted #555; color: #555; }
+  body.gd-printing .gd-lt-meta { border: 0; padding: 12pt 0 0; font-size: 9pt; color: #777; }
+}
+.gd-paper > .gd-lt-top { display: flex; }
+@media print { body.gd-printing .gd-pr-on .gd-paper * { font-size: inherit; } body.gd-printing .gd-pr-on .gd-lt-meta, body.gd-printing .gd-pr-on .gd-lt-meta * { font-size: 9pt; } body.gd-printing .gd-pr-on ~ *, body.gd-printing svg:not(.gd-pr-on svg) { display: none !important; } }

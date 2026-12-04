@@ -389,7 +389,7 @@
     const ix = termIndex(sheet); if (!ix) return;
     const seen = new Map();
     boxes.forEach(box => {
-      const tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.gd-own, button, a, .gd-vd, .gd-term, .sx-pl, .sx-itn, .sx-tag, .sx-no') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+      const tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.gd-own, .gd-paper, .gd-lt-meta, button, a, .gd-vd, .gd-term, .sx-pl, .sx-itn, .sx-tag, .sx-no') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
       const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
       nodes.forEach(nd => {
         const t = nd.nodeValue; ix.re.lastIndex = 0; let m, pos = 0, hit = false; const frag = document.createDocumentFragment();
@@ -569,7 +569,9 @@
   function richAnswers(g) {
     const done = chkAll();
     $main.querySelectorAll('.gd-sum li').forEach(li => li.querySelectorAll('mark.gd-hl').forEach((m, i) => { if (i) m.classList.add('soft'); }));
+    const flatIt = g.sections.flatMap(x => x.items);
     $main.querySelectorAll('.gd-item').forEach(item => {
+      const data = /^q\d+$/.test(item.id) ? flatIt[+item.id.slice(1) - 1] : null;
       const a = item.querySelector('.gd-a'); if (!a) return;
       const q = item.querySelector('.gd-q')?.textContent || '';
       // ถ้าทั้งคำตอบเป็นคำแนะนำของ Vellum (กรอบ gd-ownx) → แปลงข้างในกรอบ แล้วคงป้าย 💬 ไว้หน้าสุด
@@ -590,6 +592,14 @@
         }
       }
       // ตัวอย่างข้อความ/หนังสือ: เฉพาะคำถามที่ถามหาถ้อยคำ
+      if (!changed && data && data.letter) {
+        // มีแบบหนังสือที่เรียบเรียงแล้ว → แทนตัวอย่างในเครื่องหมายคำพูดด้วยหนังสือฉบับเต็ม (ถ้าไม่เจอคำพูด ต่อท้ายคำตอบ)
+        const mask = h.replace(/<[^>]*>/g, t => '\u0001'.repeat(t.length));
+        const m = /(?:&quot;|“|")((?:(?!&quot;|”|").){20,}?)(?:&quot;|”|")/.exec(mask);
+        const lh = letterHtml(data.letter, data.cite, g, item.id);
+        h = m ? h.slice(0, m.index) + lh + h.slice(m.index + m[0].length) : h + lh;
+        changed = true;
+      }
       if (!changed && LETTER_Q.test(q) && !LETTER_NOT.test(q)) {
         // หาเครื่องหมายคำพูดเฉพาะในข้อความ ไม่ใช่ในแท็ก HTML (class="…")
         const mask = h.replace(/<[^>]*>/g, t => '\u0001'.repeat(t.length));
@@ -640,6 +650,50 @@
     if (DOC_MSG.test(qq)) return `<span class="gd-letter msg">${head('💬', 'ตัวอย่างข้อความ')}<span class="gd-bubble">${fillHtml(inner)}</span></span>`;
     return `<span class="gd-letter">${head('📝', 'ตัวอย่างถ้อยคำ')}<span class="gd-letter-b">${fillHtml(inner)}</span></span>`;
   }
+  // ---------- แบบหนังสือฉบับเต็ม (ข้อมูลจาก letters.py) ----------
+  const LETTERS = new Map();
+  const fillT = t => esc(t).replace(/\[([^\]]{0,60})\]/g, (_, x) => `<span class="gd-fill">${x.trim() || '&nbsp;'}</span>`);
+  function letterHtml(L, cites, g, qid) {
+    LETTERS.set(qid, { L, cites, g });
+    const f = t => `<span class="gd-fill">${t}</span>`;
+    const att = L.att || [];
+    return `<span class="gd-letter doc full" data-lq="${esc(qid)}"><span class="gd-letter-h"><span>✉️ แบบหนังสือ</span><span class="gd-letter-a"><button type="button" class="gd-copy">คัดลอก</button><button type="button" class="gd-print" aria-label="พิมพ์หนังสือ">🖨</button><button type="button" class="gd-doc">⬇ Word</button></span></span>
+      <span class="gd-paper">
+        <span class="gd-lt-top"><span class="gd-lt-no">ที่ ${f('&nbsp;')}</span><span class="gd-lt-from">${f('ที่อยู่ผู้ส่ง')}<br>โทร ${f('&nbsp;')}</span></span>
+        <span class="gd-lt-date">${f('วันที่')} ${f('เดือน')} พ.ศ. ${f('&nbsp;')}</span>
+        <span class="gd-lt-row"><b>เรื่อง</b><span>${fillT(L.subj)}</span></span>
+        <span class="gd-lt-row"><b>เรียน</b><span>${fillT(L.to)}</span></span>
+        ${L.ref ? `<span class="gd-lt-row"><b>อ้างถึง</b><span>${fillT(L.ref)}</span></span>` : ''}
+        ${att.length ? `<span class="gd-lt-row"><b>สิ่งที่ส่งมาด้วย</b><span>${att.length > 1 ? att.map((a, i) => `${toTh(i + 1)}. ${fillT(a)}`).join('<br>') : fillT(att[0])}</span></span>` : ''}
+        ${(L.body || []).map(p => `<span class="gd-lt-body">${fillT(p)}</span>`).join('')}
+        ${L.close ? `<span class="gd-lt-body">${fillT(L.close)}</span>` : ''}
+        <span class="gd-lt-sign">ขอแสดงความนับถือ<span class="gd-lt-sig" aria-hidden="true"></span>( ${f('ชื่อ-นามสกุล')} )<br>${fillT(L.from)}</span>
+      </span>
+      <span class="gd-lt-meta">
+        <span><i aria-hidden="true">📄</i><b>สถานะ</b><span>ตัวอย่างที่ Vellum เรียบเรียงจากคู่มือ · ไม่ใช่แบบฟอร์มทางราชการ</span></span>
+        ${(cites || []).length ? `<span><i aria-hidden="true">⚖️</i><b>กฎหมายที่เกี่ยวข้อง</b><span class="gd-lt-law">${cites.map(citeBtn).join('')}</span></span>` : ''}
+        <span><i aria-hidden="true">🗓</i><b>ตรวจเทียบตัวบท</b><span>${g.updated ? esc(thDate(g.updated)) : '—'} · ตัวบทจากคลังกฎหมาย (ฉบับรวมกฤษฎีกา)</span></span>
+        <span class="gd-lt-tip">แก้ช่องสีเทาให้ตรงกับเรื่องของคุณ · ส่งแบบมีหลักฐาน เช่น ไปรษณีย์ลงทะเบียนตอบรับ แล้วเก็บสำเนาไว้</span>
+      </span></span>`;
+  }
+  function letterWord(qid) {
+    const D = LETTERS.get(qid); if (!D) return;
+    const { L } = D, B = t => esc(t).replace(/\[([^\]]{0,60})\]/g, (_, x) => x.trim() ? `[${x.trim()}]` : '……………');
+    const att = L.att || [];
+    const row = (k, v) => `<tr><td style="width:3.2cm;vertical-align:top;font-weight:bold">${k}</td><td>${v}</td></tr>`;
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(L.subj)}</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+<style>@page Section1{size:21cm 29.7cm;margin:2.5cm 2cm 2cm 3cm}div.Section1{page:Section1}body{font-family:"TH Sarabun New","TH SarabunPSK","Sarabun",sans-serif;font-size:16pt;line-height:1.15}p{margin:0 0 6pt}td{font-family:inherit;font-size:16pt;padding:0 0 4pt}</style></head><body><div class="Section1">
+<table style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:top">ที่ ……………</td><td style="text-align:right;vertical-align:top">[ที่อยู่ผู้ส่ง]<br>โทร ……………</td></tr></table>
+<p style="margin-left:7.5cm;margin-top:12pt">วันที่ …… เดือน …………… พ.ศ. ……</p>
+<table style="border-collapse:collapse;margin-top:6pt">${row('เรื่อง', B(L.subj))}${row('เรียน', B(L.to))}${L.ref ? row('อ้างถึง', B(L.ref)) : ''}${att.length ? row('สิ่งที่ส่งมาด้วย', att.length > 1 ? att.map((a, i) => `${i + 1}. ${B(a)}`).join('<br>') : B(att[0])) : ''}</table>
+${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-indent:2.5cm;margin-top:8pt">${B(p)}</p>`).join('')}
+<p style="margin-left:7.5cm;margin-top:20pt;text-align:center">ขอแสดงความนับถือ<br><br><br>……………………………………<br>( [ชื่อ-นามสกุล] )<br>${B(L.from)}</p>
+<p style="margin-top:28pt;font-size:11pt;color:#777">ตัวอย่างที่ Vellum เรียบเรียงจากคู่มือ · ไม่ใช่แบบฟอร์มทางราชการ · แก้ไขให้ตรงกับข้อเท็จจริงก่อนใช้</p>
+</div></body></html>`;
+    const url = URL.createObjectURL(new Blob(['﻿' + html], { type: 'application/msword' }));
+    const a = document.createElement('a'); a.href = url; a.download = `vellum-${L.subj.replace(/[\\/:*?"<>|\[\]]/g, '').slice(0, 40)}.doc`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
   const fillOut = el => { const c = el.cloneNode(true); c.querySelectorAll('.gd-fill').forEach(f => { const t = f.textContent.replace(/\u00a0/g, '').trim(); f.replaceWith(t ? `[${t}]` : '……….'); }); return c; };
   const docText = l => {
     l = fillOut(l); document.body.appendChild(l); l.style.cssText = 'position:absolute;left:-9999px'; try {
@@ -672,7 +726,8 @@
       if (!all[ul.dataset.ck].length) delete all[ul.dataset.ck];
       LS.set(CHK_KEY, JSON.stringify(all)); updCk(ul.closest('.gd-a')); syncPlan(); return;
     }
-    const wd = e.target.closest('.gd-doc'); if (wd) { docWord(wd.closest('.gd-letter')); toast('⬇ ดาวน์โหลดไฟล์ Word แล้ว เปิดแก้ช่องว่างได้เลย'); return; }
+    const pr = e.target.closest('.gd-print'); if (pr) { const l = pr.closest('.gd-letter'); document.body.classList.add('gd-printing'); l.classList.add('gd-pr-on'); const off = () => { document.body.classList.remove('gd-printing'); l.classList.remove('gd-pr-on'); removeEventListener('afterprint', off); }; addEventListener('afterprint', off); window.print(); setTimeout(off, 1500); return; }
+    const wd = e.target.closest('.gd-doc'); if (wd) { const l = wd.closest('.gd-letter'); if (l.dataset.lq) letterWord(l.dataset.lq); else docWord(l); toast('⬇ ดาวน์โหลดไฟล์ Word แล้ว เปิดแก้ช่องว่างได้เลย'); return; }
     const c = e.target.closest('.gd-copy');
     if (c) { const t = docText(c.closest('.gd-letter')); const ok = await copyText(t); c.textContent = ok ? 'คัดลอกแล้ว ✓' : 'คัดลอกไม่ได้'; setTimeout(() => { c.textContent = 'คัดลอก'; }, 1600); }
   });
