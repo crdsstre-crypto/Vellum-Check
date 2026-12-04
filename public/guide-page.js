@@ -199,7 +199,7 @@
   function markSeen(g) { const a = savedList(); const x = a.find(y => y.slug === g.slug); if (!x) return; x.seenUpd = g.updated || ''; x.updated = g.updated || x.updated; LS.set('gdSaved', JSON.stringify(a)); }
   const pubTotal = n => { const el = document.querySelector('[data-pubtotal]'); if (el && n != null) el.textContent = toTh(Number(n).toLocaleString('en-US')); };
   const LVI = { red: '🔴', yellow: '🟡', green: '🟢' }, LVT = { red: 'ผลตรวจอัตโนมัติ: ต้องแก้ก่อนเผยแพร่', yellow: 'ผลตรวจอัตโนมัติ: ควรดู', green: 'ผลตรวจอัตโนมัติ: ไม่พบปัญหา' };
-  const pubPill = g => `<button type="button" class="gd-pub${g.published ? ' on' : ''}" data-pub="${esc(g.slug)}" data-lv="${esc(g.lv || '')}" aria-pressed="${g.published}" title="${esc(LVT[g.lv] || '')}">${g.lv ? LVI[g.lv] + ' ' : ''}${g.published ? '👁 เผยแพร่แล้ว' : '🔒 ร่าง · กดเพื่อเผยแพร่'}</button>`;
+  const pubPill = g => `<button type="button" class="gd-pub${g.published ? ' on' : ''}" data-pub="${esc(g.slug)}" data-lv="${esc(g.lv || '')}" aria-pressed="${g.published}" title="${esc(LVT[g.lv] || '')}">${g.lv ? LVI[g.lv] + ' ' : ''}<span class="gd-pub-l">${g.published ? '👁 เผยแพร่แล้ว' : '🔒 ร่าง · กดเพื่อเผยแพร่'}</span><span class="gd-pub-s" aria-hidden="true">${g.published ? '👁 เผยแพร่' : '🔒 ร่าง'}</span></button>`;
   async function setPublish(body) {
     const res = await fetch('/api/guides/admin/publish', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     let d = null; try { d = await res.json(); } catch {}
@@ -2441,6 +2441,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
           <span class="sx-t">📚 ฉบับรวมสำนักงานคณะกรรมการกฤษฎีกา</span>
           ${d.amended ? '<span class="sx-t">✎ เคยแก้ไขเพิ่มเติม · แสดงถ้อยคำล่าสุด</span>' : ''}
           ${d.asOf ? `<span class="sx-t">🗓 นำเข้าคลัง ${esc(thDateShort(d.asOf))}</span>` : ''}
+          ${d.slug ? '' : `<span class="sx-t warn">📄 ${esc(d.sourceNote || 'ยังไม่ได้นำเข้าคลัง')}</span>`}
           <span class="sx-t ${match ? 'ok' : 'warn'}">${match ? '✓ เลขมาตราตรงกับเนื้อหา' : '⚠️ เลขมาตราไม่ตรง โปรดเปิดในคลังเพื่อตรวจ'}</span>
         </div>
         <div class="sx-lv" role="tablist" aria-label="ระดับการอ่าน">${[[1, '🌱 เริ่มต้น'], [2, '📖 ทั่วไป'], [3, '🎓 เชิงลึก']].map(([n, t]) => `<button type="button" role="tab" data-lvset="${n}" aria-selected="${lv === n}">${t}</button>`).join('')}</div>
@@ -2471,7 +2472,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
         </div>
         <section class="sx-doc" data-doc aria-labelledby="sxdoc-h"><header class="sx-dh">${DOC_SHIELD}<h4 id="sxdoc-h">เอกสารอ้างอิงทางกฎหมาย</h4></header><p class="sx-load">กำลังโหลดข้อมูลเอกสารทางการ…</p></section>
         <p class="sx-ai">💡 อยากถามเรื่องของคุณเอง? ใช้ <a href="/">ตรวจสัญญา</a> หรือดูคู่มือที่เกี่ยวข้องด้านบน</p>
-        <div class="gd-sbtns"><a class="p" href="/library/${esc(d.slug)}#${esc(keyId(d.key))}">เปิดในคลังกฎหมาย</a><a class="sx-pdfb" href="/law-print.html?slug=${encodeURIComponent(d.slug)}&amp;sec=${encodeURIComponent(d.key)}" title="ฉบับจัดพิมพ์โดย Vellum · ไม่ใช่เอกสารทางราชการ">⬇ PDF</a></div>`;
+        ${d.slug ? `<div class="gd-sbtns"><a class="p" href="/library/${esc(d.slug)}#${esc(keyId(d.key))}">เปิดในคลังกฎหมาย</a><a class="sx-pdfb" href="/law-print.html?slug=${encodeURIComponent(d.slug)}&amp;sec=${encodeURIComponent(d.key)}" title="ฉบับจัดพิมพ์โดย Vellum · ไม่ใช่เอกสารทางราชการ">⬇ PDF</a></div>` : '<p class="sx-nolib">มาตรานี้ยังไม่ได้นำเข้าคลังกฎหมาย · ข้อความด้านบนมาจากฉบับรวมของสำนักงานคณะกรรมการกฤษฎีกา</p>'}`;
       const applyLv = n => { $c.querySelectorAll('[data-lv]').forEach(x => { x.hidden = +x.dataset.lv > n; }); $c.querySelectorAll('[data-lvset]').forEach(b => b.setAttribute('aria-selected', +b.dataset.lvset === n)); };
       applyLv(lv);
       const $t = $c.querySelector('.sx-text');
@@ -2526,7 +2527,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
         else if (k === 'full') { const on = $sh.classList.toggle('full'); b.setAttribute('aria-pressed', on); }
         else if (k === 'dark') { const on = $sh.classList.toggle('dark'); lsSet(SEC_DARK_KEY, on); b.setAttribute('aria-pressed', on); }
         else if (k === 'list') openSaved();
-        else if (k === 'copy') { const ok = await copyText(`${txt}\n\n(ที่มา: คลังกฎหมาย Vellum · ${location.origin}/library/${d.slug})`); b.querySelector('span').textContent = ok ? 'คัดลอกแล้ว' : 'คัดลอกไม่ได้'; setTimeout(() => { b.querySelector('span').textContent = 'คัดลอก'; }, 1800); }
+        else if (k === 'copy') { const ok = await copyText(`${txt}\n\n(ที่มา: ${d.slug ? `คลังกฎหมาย Vellum · ${location.origin}/library/${d.slug}` : 'ฉบับรวมสำนักงานคณะกรรมการกฤษฎีกา'})`); b.querySelector('span').textContent = ok ? 'คัดลอกแล้ว' : 'คัดลอกไม่ได้'; setTimeout(() => { b.querySelector('span').textContent = 'คัดลอก'; }, 1800); }
         else if (k === 'save') {
           const list = lsGet(SEC_SAVE_KEY, []), i = list.findIndex(x => x.law === law && x.sec === sec);
           if (i >= 0) list.splice(i, 1); else list.unshift({ law, sec, slug: d.slug, key: d.key, at: Date.now() });
@@ -2534,7 +2535,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
           b.setAttribute('aria-pressed', on); b.innerHTML = `${on ? '★' : '☆'} <span>${on ? 'บันทึกแล้ว' : 'บันทึก'}</span>`; toast(on ? '★ บันทึกมาตรานี้ไว้ในเครื่องนี้แล้ว' : 'เอาออกจากที่บันทึกแล้ว');
         }
         else if (k === 'share') {
-          const url = `${location.origin}/library/${d.slug}#${keyId(d.key)}`, title = `${lawShort(law)} มาตรา ${toTh(sec)}`;
+          const url = d.slug ? `${location.origin}/library/${d.slug}#${keyId(d.key)}` : location.href, title = `${lawShort(law)} มาตรา ${toTh(sec)}`;
           try { if (navigator.share) await navigator.share({ title, url }); else { await copyText(url); toast('คัดลอกลิงก์มาตรานี้แล้ว'); } } catch {}
         }
         else if (k === 'say') {

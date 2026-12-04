@@ -8,6 +8,7 @@ import { initLibraryDb } from './db.js';
 import { DOC_TYPES, thToArabic, titleInfo, sectionKey } from './parse.js';
 import { mountGuides } from './guide-api.js';
 import { buildDocs } from './official-docs.js';
+import { fallbackCite } from './cite-fallback.js';
 import { tokenize } from './tokens.js';
 import { TOPICS, startSeedImport, startUploadImport, cleanUpload, isRunning, previewOne } from './importer.js';
 
@@ -243,14 +244,14 @@ export function mountLibrary(app, { pool, getUserFromRequest, isAdmin }) {
         `SELECT id, slug, title, status FROM lib_laws WHERE title_norm = $1 OR ($2 <> '' AND title_norm LIKE $3)
           ORDER BY (title_norm = $1) DESC, length(title_norm), id LIMIT 1`, [info.titleNorm, base.length >= 6 ? base : '', like]);
       const law = l.rows[0];
-      if (!law) return res.status(404).json({ error: 'ยังไม่มีกฎหมายนี้ในคลัง' });
+      if (!law) { const fb = fallbackCite(lawName, m[1], m[2] || ''); return fb ? res.json(fb) : res.status(404).json({ error: 'ยังไม่มีกฎหมายนี้ในคลัง' }); }
       const key = sectionKey(m[1], m[2] || '');
       const q = await pool.query(
         `SELECT s.number, s.body, s.number_key, v.is_current_verified, v.imported_at FROM lib_sections s JOIN lib_versions v ON v.id = s.version_id
           WHERE v.id = (SELECT id FROM lib_versions WHERE law_id = $1 ORDER BY imported_at DESC, id DESC LIMIT 1)
             AND s.kind = 'section' AND s.is_main AND s.number_key = $2 ORDER BY s.ord LIMIT 1`, [law.id, key]);
       const s = q.rows[0];
-      if (!s) return res.status(404).json({ error: 'ไม่พบมาตรานี้ในคลัง' });
+      if (!s) { const fb = fallbackCite(lawName, m[1], m[2] || ''); return fb ? res.json(fb) : res.status(404).json({ error: 'ไม่พบมาตรานี้ในคลัง' }); }
       res.json({
         slug: law.slug, title: law.title, status: law.status, statusLabel: STATUSES[law.status], isCurrent: !!s.is_current_verified,
         number: s.number, key: s.number_key, body: String(s.body).replace(/\[[๐-๙0-9]+\]/g, ''),

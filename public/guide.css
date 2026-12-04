@@ -2233,3 +2233,11 @@ body .sr-qa small { margin-top: 4px; font-size: 11.5px; color: #98A1B0; }
 html.gd-dark body .sr-block { background: #1A2232; border-color: #2a3444; }
 html.gd-dark body .sr-qa .sr-hl, html.gd-dark body .sr-opt .sr-hl { background: none; box-shadow: none; color: #FFB668; }
 html.gd-dark body .sr-opt + .sr-sh, html.gd-dark body .sr-oall { border-color: #273447; }
+.sx-nolib { margin: 14px 0 4px; padding: 10px 12px; border-radius: 12px; background: #FFF6E8; border: 1px solid #F3D9B0; font-size: 13px; line-height: 1.55; color: #7A5418; }
+html.gd-dark .sx-nolib { background: #2A2215; border-color: #4A3A1E; color: #F2D7A8; }
+/* การ์ดรายการ: ป้ายแอดมินสั้นลง ไม่ทับหมวด · ไม่ต้องมี ✓ หลังชื่อ (มีป้าย "อ่านแล้ว" อยู่แล้ว) */
+.gd-pub .gd-pub-s { display: none; }
+.gd-lc .gd-pub .gd-pub-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gd-lc .gd-pub .gd-pub-s { display: inline; }
+.gd-lc .gd-pub { padding: 3px 9px; font-size: 11.5px; white-space: nowrap; }
+.gd-lc:has(.gd-lcread.done) h3::after { content: none; }
