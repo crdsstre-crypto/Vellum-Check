@@ -125,7 +125,11 @@
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
     e.preventDefault(); go(a.getAttribute('href'));
   });
-  addEventListener('popstate', route);
+  addEventListener('popstate', () => {
+    const u = new URL(location.href), parts = u.pathname.replace(/\/+$/, '').split('/');
+    if (parts[2] && parts[2] !== 'admin' && cur?.hashGo && cur.tok === viewToken && decodeURIComponent(parts[2]) === cur.slug) { cur.hashGo(u.hash.slice(1)); return; }
+    route();
+  });
   $main.addEventListener('click', e => { if (e.target.closest('[data-retry]')) route(); });
 
   // ไอคอนเมนู (เข้าชุดกับหน้าเรียนรู้)
@@ -418,6 +422,17 @@
       const ji = $main.querySelector('#jump'); if (ji) ji.placeholder = cur.secRange ? `${cur.secRange[0]}–${cur.secRange[1]}` : 'เลขมาตรา'; }
     cur.ensureOrd = ord => ensure(ord);
     sum30Basic(law, v, toc);
+    // Back/Forward ภายในกฎหมายฉบับเดิม: เลื่อนไปมาตราตามประวัติ ไม่ต้องโหลดหน้าใหม่
+    cur.tok = tok;
+    cur.hashGo = async hash => {
+      const sm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      if (!hash) { window.scrollTo({ top: 0, behavior: sm }); return; }
+      const ord = hash.startsWith('h-') ? Number(hash.slice(2)) : [...keyOrd].find(([k]) => keyId(k) === hash)?.[1];
+      if (ord || ord === 0) await ensure(ord);
+      const el = document.getElementById(hash); if (!el) return;
+      el.scrollIntoView({ block: 'start', behavior: sm });
+      if (el.classList.contains('lb-s')) { el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 1400); }
+    };
     cur.jump = async (key, from) => {
       const ord = keyOrd.get(key); if (!ord && ord !== 0) { toast('ไม่พบมาตรา ' + toTh(key) + ' ในฉบับนี้'); return; }
       await ensure(ord); const el = document.getElementById(keyId(key)); if (!el) return;

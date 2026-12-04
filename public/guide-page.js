@@ -495,6 +495,7 @@
     reveal();
     qLinks(g);
     markTerms(g);
+    deepCite();
     if (g.isAdmin && g.audit) {
       g.audit.issues.forEach(i => { if (i.q) document.getElementById(i.q)?.classList.add('gd-flagged', 'lv-' + i.lv); });
       $main.querySelector('.gd-audit')?.addEventListener('click', e => { const a = e.target.closest('[data-goq]'); if (!a) return; e.preventDefault(); const el = document.getElementById(a.dataset.goq); el?.scrollIntoView({ behavior: 'smooth', block: 'center' }); el?.classList.add('gd-flash'); setTimeout(() => el?.classList.remove('gd-flash'), 2400); });
@@ -905,7 +906,7 @@
     });
   }
   function remindSheet(g, it, found, btn) {
-    lastFocus = btn; closeSheet(); lastFocus = btn;
+    lastFocus = btn; removeSheet(); lastFocus = btn;
     const today = new Date(); const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
     const bg = document.createElement('div'); bg.className = 'gd-sheet-bg';
     bg.innerHTML = `<div class="gd-sheet gd-remsheet" role="dialog" aria-modal="true" aria-labelledby="gd-rm-t"><div class="gd-grab" aria-hidden="true"></div>
@@ -1630,7 +1631,16 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
 
   // ---------- แผ่นตัวบท ----------
   let lastFocus = null;
-  function closeSheet() { document.querySelector('.gd-sheet-bg')?.remove(); document.removeEventListener('keydown', onKey); lastFocus?.focus(); }
+  // ปิดแผ่น: ถ้าแผ่นตัวบทเปิดผ่านประวัติเบราว์เซอร์ (อ่านต่อกันหลายมาตรา) ให้ย้อนประวัติทั้งชุดทีเดียว → กด Back ไม่ต้องกดหลายครั้ง
+  let afterClose = null;
+  function removeSheet() { document.querySelector('.gd-sheet-bg')?.remove(); document.removeEventListener('keydown', onKey); try { speechSynthesis.cancel(); } catch {} }
+  function closeSheet(then) { const dpt = history.state?.vcDepth || 0; afterClose = typeof then === 'function' ? then : null; if (dpt > 0 && document.querySelector('.gd-sheet.sx, .gd-sheet.sv')) { history.go(-dpt); return; } removeSheet(); lastFocus?.focus(); if (afterClose) { const f = afterClose; afterClose = null; f(); } }
+  addEventListener('popstate', () => {
+    const st = history.state;
+    if (st && st.vcCite) { const f = fakeCite(st.vcCite.law, st.vcCite.sec); f.dataset.easy = st.vcCite.easy || ''; openCite(f, null, { pop: true }); return; }
+    if (document.querySelector('.gd-sheet-bg')) { removeSheet(); lastFocus?.focus(); }
+    if (afterClose) { const f = afterClose; afterClose = null; setTimeout(f, 30); }
+  });
   function onKey(e) { if (e.key === 'Escape') closeSheet(); }
   // ---------- กดไฮไลต์ → เปิดตัวบทแล้วชี้ประโยคที่ตรงกับไฮไลต์ ----------
   const citeCache = new Map();
@@ -1730,9 +1740,9 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
   const secId = (law, sec) => law + '|' + sec;
   function openSaved() {
     const list = lsGet(SEC_SAVE_KEY, []), notes = lsGet(SEC_NOTE_KEY, {});
-    closeSheet();
+    removeSheet();
     const bg = document.createElement('div'); bg.className = 'gd-sheet-bg';
-    bg.innerHTML = `<div class="gd-sheet sx" role="dialog" aria-modal="true" aria-labelledby="gd-sv-t"><div class="sx-prog" aria-hidden="true"><i style="width:100%"></i></div><div class="gd-grab" aria-hidden="true"></div>
+    bg.innerHTML = `<div class="gd-sheet sx sv" role="dialog" aria-modal="true" aria-labelledby="gd-sv-t"><div class="sx-prog" aria-hidden="true"><i style="width:100%"></i></div><div class="gd-grab" aria-hidden="true"></div>
       <div class="gd-sheet-h"><div class="sx-ht"><h2 id="gd-sv-t">★ มาตราที่บันทึกไว้</h2><small>เก็บไว้ในเครื่องนี้ · ${toTh(list.length)} มาตรา</small></div><button class="gd-x" type="button" aria-label="ปิด">✕</button></div>
       ${list.length ? `<ul class="sx-saved">${list.map((x, i) => `<li><button type="button" data-sv="${i}"><b>${esc(lawShort(x.law))} มาตรา ${esc(toTh(x.sec))}</b>${notes[secId(x.law, x.sec)] ? `<span>📝 ${esc(notes[secId(x.law, x.sec)].slice(0, 80))}</span>` : ''}</button></li>`).join('')}</ul>` : '<p class="sx-empty">ยังไม่มีมาตราที่บันทึก · กด ☆ บันทึก ในหน้าตัวบทเพื่อเก็บไว้อ่านทีหลัง</p>'}</div>`;
     bg.addEventListener('click', e => {
@@ -1744,20 +1754,63 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
   }
   const fakeCite = (law, sec) => { const f = document.createElement('button'); f.dataset.law = law; f.dataset.sec = sec; f.dataset.easy = ''; return f; };
 
-  async function openCite(btn, hl) {
-    lastFocus = btn; closeSheet(); lastFocus = btn;
+  // เปิดลิงก์มาตราโดยตรง (?m=กฎหมาย~มาตรา) / รีเฟรชระหว่างอ่าน → เปิดมาตรานั้นในแผ่น และ Back แล้วกลับมาหน้าคู่มือ ไม่หลุดออก
+  function deepCite() {
+    const st = history.state;
+    if (st && st.vcCite) { const f = fakeCite(st.vcCite.law, st.vcCite.sec); f.dataset.easy = st.vcCite.easy || ''; openCite(f, null, { pop: true }); return; }
+    const m = new URLSearchParams(location.search).get('m'); if (!m) return;
+    const i = m.lastIndexOf('~'); if (i < 1) return;
+    const law = m.slice(0, i), sec = m.slice(i + 1).trim(); if (!/^[0-9๐-๙]+(\/[0-9๐-๙]+)?(\s*[ก-๙]+)?$/.test(sec)) return;
+    try { history.replaceState({ vcDepth: 0 }, '', location.pathname + location.hash); } catch {}
+    const b = [...document.querySelectorAll('.gd-cites button.gd-law')].find(x => x.dataset.law === law && x.dataset.sec === sec) || fakeCite(law, sec);
+    openCite(b);
+  }
+  const citeUrl = (law, sec) => location.pathname + '?m=' + encodeURIComponent(law + '~' + sec);
+  async function openCite(btn, hl, opts = {}) {
     const { law, sec, easy } = btn.dataset;
-    const bg = document.createElement('div'); bg.className = 'gd-sheet-bg';
+    // ประวัติการอ่าน: เปิดมาตราใหม่ = เพิ่มรายการในประวัติเบราว์เซอร์ (Back = มาตราก่อนหน้า) · กดมาตราเดิมซ้ำ/สลับไฮไลต์ = ไม่เพิ่ม
+    const st0 = history.state || {};
+    if (!opts.pop && !opts.replace && !(st0.vcCite && st0.vcCite.law === law && st0.vcCite.sec === sec)) {
+      const depth = (st0.vcDepth || 0) + 1, trail = [...(st0.vcTrail || []), { law, sec }].slice(-10);
+      try { history.pushState({ vcCite: { law, sec, easy: easy || '' }, vcDepth: depth, vcTrail: trail }, '', citeUrl(law, sec)); } catch {}
+    }
+    const st = history.state || {}, trail = st.vcTrail || [], depth = st.vcDepth || 0;
+    let bg = document.querySelector('.gd-sheet-bg'), $sh = bg?.querySelector('.gd-sheet.sx:not(.sv)');
+    try { speechSynthesis.cancel(); } catch {}
     const dark = lsGet(SEC_DARK_KEY, false);
-    bg.innerHTML = `<div class="gd-sheet sx${dark ? ' dark' : ''}" role="dialog" aria-modal="true" aria-labelledby="gd-sh-t"><div class="sx-prog" aria-hidden="true"><i></i></div><div class="gd-grab" aria-hidden="true"></div>
-      <div class="gd-sheet-h"><div class="sx-ht"><h2 id="gd-sh-t">${esc(lawShort(law))} มาตรา ${esc(toTh(sec))}</h2><small>${esc(law)}</small></div><button class="gd-x" type="button" aria-label="ปิด">✕</button></div>
-      <div data-c><p class="gd-src">กำลังโหลดตัวบท…</p></div></div>`;
-    bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.gd-x')) closeSheet(); });
-    document.body.appendChild(bg); document.addEventListener('keydown', onKey);
-    bg.querySelector('.gd-x').focus();
-    const $sh = bg.querySelector('.gd-sheet'), $c = bg.querySelector('[data-c]');
+    const prevs = trail.slice(0, -1).slice(-3);
+    const trailHtml = depth > 1 && prevs.length ? `<div class="sx-trail" aria-label="ประวัติการอ่าน"><button type="button" class="sx-back" data-hback="1">← กลับ ${esc(toTh(trail[trail.length - 2].sec))}</button>${prevs.map((x, i) => `<button type="button" class="sx-crumb" data-hback="${prevs.length - i}">${esc(x.law === law ? '' : lawShort(x.law) + ' ')}ม.${esc(toTh(x.sec))}</button>`).join('<span aria-hidden="true">›</span>')}<span aria-hidden="true">›</span><b>ม.${esc(toTh(sec))}</b></div>` : '';
+    if (bg && $sh) {
+      // อ่านต่อในแผ่นเดิม: ไม่ปิด/เปิดใหม่ ไม่กระตุก แสดงโครงกำลังโหลดแทน
+      $sh.querySelector('#gd-sh-t').textContent = `${lawShort(law)} มาตรา ${toTh(sec)}`;
+      $sh.querySelector('.sx-ht small').textContent = law;
+      $sh.querySelector('.sx-trail')?.remove();
+      if (trailHtml) $sh.querySelector('.gd-sheet-h').insertAdjacentHTML('afterend', trailHtml);
+      const old = $sh.querySelector('[data-c]'), fresh = document.createElement('div'); fresh.dataset.c = '';
+      fresh.innerHTML = '<div class="sx-skel" aria-label="กำลังโหลดตัวบท"><i></i><i></i><i></i><i></i></div>';
+      old.replaceWith(fresh); $sh.scrollTop = 0; $sh.querySelector('.sx-prog i').style.width = '0';
+    } else {
+      if (!opts.pop) lastFocus = btn;
+      removeSheet();
+      bg = document.createElement('div'); bg.className = 'gd-sheet-bg';
+      bg.innerHTML = `<div class="gd-sheet sx${dark ? ' dark' : ''}" role="dialog" aria-modal="true" aria-labelledby="gd-sh-t"><div class="sx-prog" aria-hidden="true"><i></i></div><div class="gd-grab" aria-hidden="true"></div>
+        <div class="gd-sheet-h"><div class="sx-ht"><h2 id="gd-sh-t">${esc(lawShort(law))} มาตรา ${esc(toTh(sec))}</h2><small>${esc(law)}</small></div><button class="gd-x" type="button" aria-label="ปิด">✕</button></div>
+        ${trailHtml}<div data-c><div class="sx-skel" aria-label="กำลังโหลดตัวบท"><i></i><i></i><i></i><i></i></div></div></div>`;
+      bg.addEventListener('click', e => {
+        if (e.target === bg || e.target.closest('.gd-x')) return closeSheet();
+        const hb = e.target.closest('[data-hback]'); if (hb) history.go(-Number(hb.dataset.hback));
+      });
+      document.body.appendChild(bg); document.addEventListener('keydown', onKey);
+      $sh = bg.querySelector('.gd-sheet');
+      const prog = $sh.querySelector('.sx-prog i');
+      $sh.addEventListener('scroll', () => { const m = $sh.scrollHeight - $sh.clientHeight; prog.style.width = (m > 0 ? $sh.scrollTop / m * 100 : 100) + '%'; }, { passive: true });
+      bg.querySelector('.gd-x').focus({ preventScroll: true });
+    }
+    const $c = $sh.querySelector('[data-c]');
+    const token = ($sh._tok = ($sh._tok || 0) + 1);
     try {
       const d = await getCite(law, sec);
+      if ($sh._tok !== token) return;
       const relP = get('/api/lib/related?law=' + encodeURIComponent(law) + '&sec=' + encodeURIComponent(sec)).catch(() => ({ items: [] }));
       const exP = get('/api/guides/by-law?law=' + encodeURIComponent(law) + '&sec=' + encodeURIComponent(sec)).catch(() => ({ items: [] }));
       const want = String(sec).replace(/[๐-๙]/g, c => '๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).replace(/\s+/g, ''), got = String(d.number || '').replace(/[๐-๙]/g, c => '๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).replace(/^มาตรา|\s+/g, '');
@@ -1832,8 +1885,6 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
         if (other.length) $e.insertAdjacentHTML('beforeend', `<p class="sx-k">ในคู่มือเรื่องอื่น</p><ul>${other.map(x => `<li><a href="/guide/${encodeURIComponent(x.slug)}#${esc(x.id)}">${esc(x.q)}</a> <small>${esc(x.categoryIcon || '')} ${esc(x.title.length > 46 ? x.title.slice(0, 44) + '…' : x.title)}</small></li>`).join('')}</ul>`);
         else if (!here.length) $e.insertAdjacentHTML('beforeend', '<p class="sx-none">ยังไม่มีคู่มือที่ยกตัวอย่างมาตรานี้</p>');
       });
-      const prog = $sh.querySelector('.sx-prog i');
-      $sh.addEventListener('scroll', () => { const m = $sh.scrollHeight - $sh.clientHeight; prog.style.width = (m > 0 ? $sh.scrollTop / m * 100 : 100) + '%'; }, { passive: true });
       const txt = `${d.title} ${d.number}\n${d.body}`;
       let speaking = false;
       const $note = $c.querySelector('.sx-note textarea');
@@ -1846,7 +1897,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
       $c.addEventListener('click', async e => {
         const lvb = e.target.closest('[data-lvset]'); if (lvb) { const n = +lvb.dataset.lvset; lsSet(SEC_LV_KEY, n); applyLv(n); return; }
         const p = e.target.closest('[data-sxp]'); if (p) { e.preventDefault(); $sh.querySelector('#sx-p' + p.dataset.sxp)?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
-        const go = e.target.closest('[data-sxgo]'); if (go) { e.preventDefault(); closeSheet(); document.getElementById(go.dataset.sxgo)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+        const go = e.target.closest('[data-sxgo]'); if (go) { e.preventDefault(); const id = go.dataset.sxgo; closeSheet(() => document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'smooth' })); return; }
         const rf = e.target.closest('[data-ref]'); if (rf) { openCite(fakeCite(law, rf.dataset.ref.replace(/[๐-๙]/g, c => '๐๑๒๓๔๕๖๗๘๙'.indexOf(c)))); return; }
         const qz = e.target.closest('[data-qz]'); if (qz && quiz) {
           const ok = +qz.dataset.qz === quiz.v;
@@ -1858,7 +1909,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
         const b = e.target.closest('[data-sx]'); if (!b) return;
         const k = b.dataset.sx;
         if (k === 'fs-' || k === 'fs+') { const v = Math.max(15, Math.min(22, lsGet(SEC_FS_KEY, 17) + (k === 'fs+' ? 1 : -1))); lsSet(SEC_FS_KEY, v); $t?.style.setProperty('--sxfs', v + 'px'); }
-        else if (k === 'hl') { lsSet(SEC_HL_KEY, !lsGet(SEC_HL_KEY, true)); openCite(btn, hl); }
+        else if (k === 'hl') { lsSet(SEC_HL_KEY, !lsGet(SEC_HL_KEY, true)); openCite(btn, hl, { replace: true }); }
         else if (k === 'note') { const box = $c.querySelector('.sx-note'); box.hidden = !box.hidden; b.setAttribute('aria-pressed', !box.hidden); if (!box.hidden) $note.focus(); }
         else if (k === 'full') { const on = $sh.classList.toggle('full'); b.setAttribute('aria-pressed', on); }
         else if (k === 'dark') { const on = $sh.classList.toggle('dark'); lsSet(SEC_DARK_KEY, on); b.setAttribute('aria-pressed', on); }
@@ -1884,9 +1935,6 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
           speechSynthesis.speak(u); speaking = true; b.setAttribute('aria-pressed', 'true'); b.querySelector('span').textContent = 'หยุด';
         }
       });
-      const stop = () => { if (speaking) speechSynthesis.cancel(); };
-      bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.gd-x')) stop(); });
-      document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { stop(); document.removeEventListener('keydown', k); } });
     } catch (e) {
       $c.innerHTML = `<p class="gd-src warn">${esc(e.message)}</p>${easy ? `<div class="gd-easy"><b>แปลง่าย ๆ:</b> ${esc(easy)}</div>` : ''}`;
     }

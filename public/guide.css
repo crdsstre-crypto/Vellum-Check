@@ -1521,3 +1521,18 @@ mark.sg-b { background: rgba(59, 110, 220, .11); color: #1f4aa0; }
 .gd-sheet.sx.dark mark.sg-r { background: rgba(255, 110, 120, .18); color: #ffadb3; }
 .gd-sheet.sx.dark .sx-prog { background: #262d39; }
 .gd-sheet.sx.dark .gd-sbtns .p { background: #23946B; border-color: #23946B; }
+/* ประวัติการอ่านในแผ่นตัวบท + โครงกำลังโหลด */
+.sx-trail { display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 8px 0 2px; font-size: 13px; color: var(--ink-3); }
+.sx-trail::-webkit-scrollbar { display: none; }
+.sx-trail b { flex: none; color: var(--ink); font-weight: 600; }
+.sx-trail span { flex: none; }
+.sx-back { flex: none; font: inherit; font-size: 13px; font-weight: 600; color: #1d6b4e; background: #e8f6f0; border: 1px solid #cbeadb; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.sx-crumb { flex: none; font: inherit; font-size: 13px; color: var(--ink-2); background: none; border: 0; padding: 4px 2px; cursor: pointer; text-decoration: underline dotted #b7c0cf; text-underline-offset: 3px; }
+.sx-back:focus-visible, .sx-crumb:focus-visible { outline: 2px solid #23946B; outline-offset: 2px; }
+.sx-skel { display: grid; gap: 12px; padding: 18px 2px 30px; min-height: 52vh; }
+.sx-skel i { display: block; height: 14px; border-radius: 7px; background: linear-gradient(90deg, #eef1f5 25%, #f7f8fa 50%, #eef1f5 75%); background-size: 200% 100%; animation: sxSh 1.1s linear infinite; }
+.sx-skel i:nth-child(1) { width: 38%; height: 18px; } .sx-skel i:nth-child(2) { width: 92%; } .sx-skel i:nth-child(3) { width: 86%; } .sx-skel i:nth-child(4) { width: 64%; }
+@keyframes sxSh { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .sx-skel i { animation: none; } }
+.gd-sheet.sx.dark .sx-skel i { background: #222a36; }
+.gd-sheet.sx.dark .sx-back { background: #183a2e; border-color: #24543f; color: #9fe0c3; }
