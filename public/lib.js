@@ -80,6 +80,7 @@
     business: '<path d="M4 20V9l5 3V9l5 3V5h6v15z"/>', digital: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M9 20h6M12 16v4"/>',
     public: '<path d="M12 3l8 4v2H4V7zM6 10v7M10 10v7M14 10v7M18 10v7M4 20h16"/>', tax: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
   };
+  const agoTh = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'เมื่อสักครู่' : m < 60 ? `${toTh(m)} นาทีที่แล้ว` : m < 1440 ? `${toTh(Math.round(m / 60))} ชั่วโมงที่แล้ว` : m < 2880 ? 'เมื่อวาน' : `${toTh(Math.round(m / 1440))} วันที่แล้ว`; };
   const ic = (d, cls = '') => `<svg class="lb-ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 
   // ---------- ดรอปดาวน์สวย (แทนหน้าตา <select> เดิม แต่ยังใช้ select ตัวจริงเก็บค่า) ----------
@@ -192,8 +193,8 @@
         <div class="lb-hero3-m" aria-hidden="true">${window.VCMascot ? VCMascot.svg('point+smile+mag+bob', 170) : ''}<span class="lb-bub">พิมพ์มาได้เลย<br>เดี๋ยวช่วยหาให้!</span></div>
       </section>
       <div class="lb-trust" data-trust>
-        <div><b data-n>—</b><span>ฉบับในคลัง</span></div>
-        <div><b>ทุกฉบับ</b><span>บอกแหล่งที่มาและวันที่รวบรวม</span></div>
+        <div class="lb-tr-i"><span class="lb-tr-ic" aria-hidden="true">${ic('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M10 4h4v16h-4z"/><path d="m15 5.2 3.4-.9 2.6 15-3.4.9z"/>')}</span><span><b data-n>—</b> ฉบับในคลัง<small>ตัวบทจากกฤษฎีกา</small></span></div>
+        <div class="lb-tr-i"><span class="lb-tr-ic g" aria-hidden="true">${ic('<path d="M12 3 5 5.8v5.7c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V5.8z"/><path d="m9 12 2.2 2.2L15.5 10"/>')}</span><span><b>ทุกฉบับ</b> บอกที่มา<small>แหล่งข้อมูลและวันที่รวบรวม</small></span></div>
         <div class="lb-legend" aria-label="ความหมายของสถานะ">
           <span class="lb-st in_force">มีผลใช้บังคับ</span><span class="lb-st not_yet_in_force">ยังไม่ถึงวันใช้</span><span class="lb-st repealed">ถูกยกเลิก</span><span class="lb-st unverified">ยังไม่ยืนยัน</span>
         </div>
@@ -201,15 +202,17 @@
       <div data-learn></div>
       ${last || nSaved || nHl || nNote ? `<div class="lb-mine">
         ${last ? `<a class="lb-resume" href="/library/${esc(last.slug)}#${esc(keyId(last.key))}" data-nav>
-          ${ic('<path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/>')}<span><small>อ่านต่อจากครั้งก่อน</small><b data-lt></b><em data-ln></em></span><i>›</i></a>` : ''}
-        ${nSaved || nHl || nNote ? `<a class="lb-resume alt" href="/library?saved=1" data-nav>${ic('<path d="M6 3h12v18l-6-4-6 4z"/>')}
-          <span><small>บันทึกของฉัน</small><b>${toTh(nSaved)} บันทึก · ${toTh(nHl)} ไฮไลต์ · ${toTh(nNote)} โน้ต</b></span><i>›</i></a>` : ''}
+          <span class="lb-rs-ic" aria-hidden="true">${ic('<path d="M4 5.5C6.5 4.3 9.3 4.3 12 6c2.7-1.7 5.5-1.7 8-.5V19c-2.5-1.2-5.3-1.2-8 .5-2.7-1.7-5.5-1.7-8-.5z"/><path d="M12 6v13.5"/>')}</span>
+          <span class="lb-rs-t"><small>อ่านต่อจากครั้งก่อน${last.at ? ` · ${esc(agoTh(last.at))}` : ''}</small><b data-lt></b>${last.number ? '<em data-ln></em>' : ''}</span><i aria-hidden="true">${ic('<path d="m10 7 5 5-5 5"/>')}</i></a>` : ''}
+        ${nSaved || nHl || nNote ? `<a class="lb-resume alt" href="/library?saved=1" data-nav>
+          <span class="lb-rs-ic" aria-hidden="true">${ic('<path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/>')}</span>
+          <span class="lb-rs-t"><small>บันทึกของฉัน</small><span class="lb-rs-n">${[[nSaved, 'บันทึก'], [nHl, 'ไฮไลต์'], [nNote, 'โน้ต']].map(([n, t]) => `<span${n ? '' : ' class="z"'}><b>${toTh(n)}</b>${t}</span>`).join('')}</span></span><i aria-hidden="true">${ic('<path d="m10 7 5 5-5 5"/>')}</i></a>` : ''}
       </div>` : ''}
       <section class="lb-sec"><h2>📖 ชั้นหนังสือ: กฎหมายที่ใช้บ่อย</h2><div class="lb-cards lb-shelf" data-popular>${'<span class="sk" style="height:108px"></span>'.repeat(4)}</div></section>
       <section class="lb-sec"><h2>เลือกตามหมวด</h2><div class="lb-topics2" data-topics></div></section>
       <section class="lb-sec"><h2>ประเภทกฎหมาย</h2><div class="lb-quick" data-types></div></section>
       <section class="lb-sec"><h2>เพิ่มเข้าคลังล่าสุด <a class="lb-more" href="/library?browse=1" data-nav>ดูทั้งหมด ›</a></h2><ul class="lb-list" data-latest>${skRows(5)}</ul></section>`;
-    if (last) { $main.querySelector('[data-lt]').textContent = last.title; $main.querySelector('[data-ln]').textContent = last.number || ''; }
+    if (last) { $main.querySelector('[data-lt]').textContent = last.title; const ln = $main.querySelector('[data-ln]'); if (ln) ln.textContent = last.number; }
     bindSearch();
     // การ์ด "เรียนรู้" — แสดงเมื่อมีคู่มือที่เผยแพร่แล้ว (แอดมินเห็นฉบับร่างด้วย)
     fetch('/api/guides', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(g => {
