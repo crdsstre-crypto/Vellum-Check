@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { initLibraryDb } from './db.js';
 import { DOC_TYPES, thToArabic, titleInfo, sectionKey } from './parse.js';
 import { mountGuides } from './guide-api.js';
+import { buildDocs } from './official-docs.js';
 import { tokenize } from './tokens.js';
 import { TOPICS, startSeedImport, startUploadImport, cleanUpload, isRunning, previewOne } from './importer.js';
 
@@ -256,6 +257,39 @@ export function mountLibrary(app, { pool, getUserFromRequest, isAdmin }) {
         amended: /\[[๐-๙0-9]+\]/.test(String(s.body)), asOf: s.imported_at || null,   // เพิ่มเพื่อแสดงความน่าเชื่อถือ (ฉบับแก้ไข/วันที่นำเข้า)
       });
     } catch (e) { send500(res, 'cite', e); }
+  });
+
+  // เอกสารอ้างอิงทางกฎหมายของมาตรา: ฉบับประกาศ / ฉบับแก้ไข / ฉบับรวม — จากเชิงอรรถราชกิจจาฯ ในตัวบทจริง + ทะเบียนลิงก์ทางการ
+  r.get('/docs', async (req, res) => {
+    try {
+      const lawName = String(req.query.law || '').slice(0, 200).trim(), sec = String(req.query.sec || '').slice(0, 30).trim();
+      const m = /^(?:มาตรา\s*)?([0-9๐-๙]+(?:\/[0-9๐-๙]+)?)\s*([ก-๙]*)$/.exec(sec);
+      if (!lawName || !m) return res.status(400).json({ error: 'ข้อมูลอ้างอิงไม่ครบ' });
+      const info = titleInfo(lawName);
+      const base = info.titleNorm.replace(/\s*พ\.ศ\.\s*\d{4}.*$/, '').replace(/^(พระราชบัญญัติ|พ\.ร\.บ\.)\s*/, '').trim();
+      const like = '%' + base.replace(/[\\%_]/g, x => '\\' + x) + '%';
+      const l = await pool.query(
+        `SELECT id, title FROM lib_laws WHERE title_norm = $1 OR ($2 <> '' AND title_norm LIKE $3)
+          ORDER BY (title_norm = $1) DESC, length(title_norm), id LIMIT 1`, [info.titleNorm, base.length >= 6 ? base : '', like]);
+      const law = l.rows[0];
+      if (!law) return res.status(404).json({ error: 'ยังไม่มีกฎหมายนี้ในคลัง' });
+      const v = (await pool.query(
+        `SELECT id, gazette_ref, source_url, footnotes, imported_at, is_current_verified, verified_at FROM lib_versions
+          WHERE law_id = $1 ORDER BY imported_at DESC, id DESC LIMIT 1`, [law.id])).rows[0];
+      if (!v) return res.status(404).json({ error: 'ยังไม่มีตัวบท' });
+      const key = sectionKey(m[1], m[2] || '');
+      const s = (await pool.query(
+        `SELECT body, notes FROM lib_sections WHERE version_id = $1 AND kind = 'section' AND is_main AND number_key = $2 ORDER BY ord LIMIT 1`, [v.id, key])).rows[0];
+      const ev = (await pool.query(
+        `SELECT title, event_date, gazette_ref FROM lib_events WHERE law_id = $1 AND kind = 'amended' AND (version_id = $2 OR version_id IS NULL) ORDER BY event_date NULLS LAST, id`, [law.id, v.id])).rows;
+      const notes = new Set((s?.notes || []).map(String));
+      for (const x of String(s?.body || '').matchAll(/\[([๐-๙0-9]+)\]/g)) notes.add(thToArabic(x[1]));
+      res.json(buildDocs({
+        title: law.title, gazette: v.gazette_ref, amendments: ev.map(e => ({ title: e.title, gazette: e.gazette_ref, date: e.event_date ? new Date(e.event_date).toISOString().slice(0, 10) : null })),
+        footnotes: v.footnotes || {}, notes: [...notes], secKey: key, sourceUrl: v.source_url,
+        importedAt: v.imported_at, isCurrent: !!v.is_current_verified, verifiedAt: v.verified_at,
+      }));
+    } catch (e) { send500(res, 'docs', e); }
   });
 
   // มาตราที่อ้างถึงมาตรานี้ในฉบับเดียวกัน (เช่น บทกำหนดโทษ) — ค้นจากตัวบทจริง ไม่สร้างขึ้นเอง

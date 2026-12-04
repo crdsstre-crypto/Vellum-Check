@@ -1,0 +1,157 @@
+{
+ "_note": "แหล่งเอกสารทางการต่อกฎหมาย · pageUrl = หน้ากฎหมายบนเว็บกฤษฎีกา (เก็บมาพร้อมชุดข้อมูล seed) · pdf ใส่ได้เฉพาะลิงก์ *.go.th ที่เปิดตรวจแล้วจริงพร้อม checkedAt · ห้ามเดา URL",
+ "laws": {
+  "ประมวลกฎหมายแพ่งและพาณิชย์": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ป03&lawtype=4",
+   "docs": []
+  },
+  "ประมวลกฎหมายวิธีพิจารณาความแพ่ง": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ป04&lawtype=4",
+   "docs": []
+  },
+  "พระราชบัญญัติคุ้มครองผู้บริโภค": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ค34&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติวิธีพิจารณาคดีผู้บริโภค": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ว76&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติคุ้มครองแรงงาน": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ค77&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติแรงงานสัมพันธ์": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ร27&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติประกันสังคม": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ป11&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติจัดตั้งศาลแรงงานและวิธีพิจารณาคดีแรงงาน": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=จ18&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติอาคารชุด": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=อ11&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติการจัดสรรที่ดิน": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ก105&lawtype=2",
+   "docs": []
+  },
+  "ประมวลกฎหมายที่ดิน": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ป02&lawtype=4",
+   "docs": []
+  },
+  "พระราชบัญญัติการเช่าอสังหาริมทรัพย์เพื่อพาณิชยกรรมและอุตสาหกรรม": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ก95&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติการเช่าที่ดินเพื่อเกษตรกรรม": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ก64&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติหอพัก": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ห03&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติควบคุมอาคาร": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ค04&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติห้ามเรียกดอกเบี้ยเกินอัตรา": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ห04&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ว63&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติลิขสิทธิ์": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ล06&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติเครื่องหมายการค้า": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ค47&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติสิทธิบัตร": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ส38&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติล้มละลาย": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ล01&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติจัดตั้งศาลล้มละลายและวิธีพิจารณาคดีล้มละลาย": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=จ27&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติอนุญาโตตุลาการ": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=อ13&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติการไกล่เกลี่ยข้อพิพาท": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ก182&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติการแข่งขันทางการค้า": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ก93&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติประกันชีวิต": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ป09&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติธุรกิจสถาบันการเงิน": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ธ12&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติส่งเสริมและพัฒนาระบบเกษตรพันธสัญญา": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ส93&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติภาษีที่ดินและสิ่งปลูกสร้าง": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ภ10&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติโรงแรม": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ร49&lawtype=2",
+   "docs": []
+  },
+  "พระราชกำหนดว่าด้วยการประชุมผ่านสื่ออิเล็กทรอนิกส์": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ว86&lawtype=2",
+   "docs": []
+  },
+  "รัฐธรรมนูญแห่งราชอาณาจักรไทย": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ร06&lawtype=1",
+   "docs": []
+  },
+  "ประมวลกฎหมายอาญา": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ป06&lawtype=4",
+   "docs": []
+  },
+  "พระราชบัญญัติทะเบียนพาณิชย์": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ท02&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติอาหาร": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=อ08&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติการบัญชี": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ก104&lawtype=2",
+   "docs": []
+  },
+  "พระราชบัญญัติเครื่องสำอาง": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ค46&lawtype=2",
+   "docs": []
+  },
+  "ประมวลรัษฎากร": {
+   "pageUrl": "https://www.krisdika.go.th/law?lawcode=ป08&lawtype=4",
+   "docs": []
+  }
+ }
+}

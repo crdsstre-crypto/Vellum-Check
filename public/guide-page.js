@@ -1822,6 +1822,100 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
     openCite(b);
   }
   const citeUrl = (law, sec) => location.pathname + '?m=' + encodeURIComponent(law + '~' + sec);
+  // ---------- เอกสารอ้างอิงทางกฎหมาย (ฉบับประกาศ / แก้ไข / ฉบับรวม) + ตัวอ่าน PDF ----------
+  const DOC_SHIELD = '<svg class="sx-dsh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.3v6.2c0 4.7 3.2 8.6 7.5 10 4.3-1.4 7.5-5.3 7.5-10V5.3L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const PDF_ICON = '<svg class="sx-pdfi" viewBox="0 0 32 40" aria-hidden="true"><path d="M4 2h17l9 9v25a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#fff" stroke="#d6dbd8"/><path d="M21 2v7a2 2 0 0 0 2 2h7" fill="#eef1ef" stroke="#d6dbd8"/><rect x="0" y="20" width="24" height="11" rx="2.5" fill="#d64545"/><text x="12" y="28.6" text-anchor="middle" font-size="7.6" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">PDF</text></svg>';
+  const thD = x => toTh(thDateShort(x));
+  const DOC_KIND = { original: ['ฉบับประกาศต้นฉบับ', 'o'], amendment: ['ฉบับแก้ไขเพิ่มเติม', 'a'], consolidated: ['ฉบับรวมบทบัญญัติ', 'c'], supporting: ['เอกสารประกอบ', 's'] };
+  const gzLine = g => g ? `ราชกิจจานุเบกษา เล่ม ${toTh(g.volume)} ${esc(g.section || '')} หน้า ${toTh(g.page)}${g.date ? ' · ' + esc(thD(g.date)) : ''}` : '';
+  const beOf = d => d ? toTh(new Date(d).getFullYear() + 543) : '';
+  function renderDocs($d, r, cite) {
+    if (!$d) return;
+    if (!r || !r.docs) { $d.querySelector('.sx-load')?.replaceWith(Object.assign(document.createElement('p'), { className: 'sx-none', textContent: 'ยังโหลดข้อมูลเอกสารทางการไม่ได้ · เปิดตัวบทเต็มได้จากปุ่มคลังกฎหมายด้านล่าง' })); return; }
+    const by = k => r.docs.filter(x => x.kind === k), og = by('original')[0], am = by('amendment'), con = by('consolidated')[0];
+    const ver = r.trust.status === 'verified', last = am[am.length - 1];
+    const touch = am.filter(x => x.touches), notes = r.secNotes || [];
+    const pdfDoc = r.docs.find(x => x.pdf && x.secPage) || r.docs.find(x => x.pdf);
+    const pageRow = pdfDoc && pdfDoc.secPage ? `หน้า ${toTh(pdfDoc.secPage)} ของ ${esc(DOC_KIND[pdfDoc.kind][0])}`
+      : (touch.length && touch[touch.length - 1].gazette ? `ฉบับที่แก้มาตรานี้เริ่มหน้า ${toTh(touch[touch.length - 1].gazette.page)} ในราชกิจจาฯ<small>ยังไม่ได้ระบุหน้าของมาตรานี้โดยตรง</small>`
+      : (og && og.gazette ? `ฉบับประกาศเริ่มหน้า ${toTh(og.gazette.page)} ในราชกิจจาฯ<small>ยังไม่ได้ระบุหน้าของมาตรานี้โดยตรง</small>` : '<span class="sx-dmute">ยังไม่มีข้อมูล</span>'));
+    const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+    const card = (x, i) => {
+      const [kl, kc] = DOC_KIND[x.kind], isG = x.kind === 'original' || x.kind === 'amendment';
+      const flag = x.kind === 'original' && am.length ? '<span class="sx-dflag old">ถ้อยคำเดิมตอนประกาศ · ไม่ใช่ฉบับปัจจุบัน</span>'
+        : x.kind === 'consolidated' ? `<span class="sx-dflag ${ver ? 'ok' : 'wait'}">${ver ? '✓ ฉบับปัจจุบันที่ตรวจแล้ว' : 'ถ้อยคำล่าสุดตามกฤษฎีกา · รอยืนยันฉบับปัจจุบัน'}</span>`
+        : x.touches ? '<span class="sx-dflag hit">✎ แก้ไขมาตรานี้</span>' : '';
+      const btns = [
+        x.pdf ? `<button type="button" class="sx-dbtn p" data-pdf="${i}">${PDF_ICON}<span>อ่านเอกสาร PDF</span></button>` : '',
+        x.kind === 'consolidated' ? `<a class="sx-dbtn" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">↗ <span>${x.exact ? 'ไปยังเว็บไซต์ต้นทาง' : 'ค้นที่เว็บกฤษฎีกา'}</span></a>`
+          : isG ? `<a class="sx-dbtn" href="${esc(r.links.ratchakitcha)}" target="_blank" rel="noopener noreferrer">↗ <span>ค้นในราชกิจจานุเบกษา</span></a>` : '',
+        isG && x.gazette ? `<button type="button" class="sx-dbtn" data-gzc="${esc(x.title + ' · ' + x.gazette.text)}">⧉ <span>คัดลอกเลขอ้างอิง</span></button>` : '',
+      ].join('');
+      return `<li class="sx-dc k-${kc}">${PDF_ICON}<div class="sx-dcb"><b>${esc(x.title)}</b>${flag}
+        <p class="sx-dcm">${isG ? (x.gazette ? gzLine(x.gazette) : 'ไม่พบเลขอ้างอิงราชกิจจาฯ ในเชิงอรรถ') : x.kind === 'consolidated' ? `${esc(x.agency)}${x.checkedAt ? ' · ตรวจกับต้นฉบับเมื่อ ' + esc(thD(x.checkedAt)) : ''}` : esc(x.agency || '')}</p>
+        ${x.pdf ? `<p class="sx-dcm">PDF ตรวจลิงก์เมื่อ ${esc(thD(x.pdf.checkedAt))}${x.secPage ? ` · มาตรานี้อยู่หน้า ${toTh(x.secPage)}` : ''}</p>` : ''}
+        <div class="sx-dbtns">${btns}</div></div></li>`;
+    };
+    const idx = new Map(r.docs.map((x, i) => [x, i]));
+    const groups = ['original', 'amendment', 'consolidated', 'supporting'].map(k => [k, by(k)]);
+    const tab0 = con ? 'consolidated' : 'original';
+    $d.innerHTML = `<header class="sx-dh">${DOC_SHIELD}<h4 id="sxdoc-h">เอกสารอ้างอิงทางกฎหมาย</h4><span class="sx-dbadge ${ver ? 'ok' : 'wait'}">${ver ? 'ตรวจแหล่งที่มาแล้ว' : 'อ้างอิงแหล่งราชการ'}</span></header>
+      <p class="sx-dsub">เอกสารต้นฉบับจากหน่วยงานราชการ · Vellum อธิบายให้อ่านง่าย แต่ตรวจกลับไปที่ต้นฉบับได้เสมอ</p>
+      <div class="sx-dmain">${PDF_ICON}<div><b>${esc(r.law.title)}</b><small>${esc(r.law.docType)} · ราชกิจจานุเบกษา / สำนักงานคณะกรรมการกฤษฎีกา</small></div></div>
+      <dl class="sx-drows">
+        ${row('ประเภทเอกสาร', esc(r.law.docType))}
+        ${row('หน่วยงานเจ้าของแหล่งข้อมูล', 'ฉบับประกาศ: สำนักเลขาธิการคณะรัฐมนตรี (ราชกิจจานุเบกษา)<br>ฉบับรวม: สำนักงานคณะกรรมการกฤษฎีกา')}
+        ${row('ปีที่ประกาศ', og && og.date ? `พ.ศ. ${beOf(og.date)} <small>${esc(thD(og.date))}</small>` : (r.law.yearBE ? `พ.ศ. ${toTh(r.law.yearBE)}` : '—'))}
+        ${row('ฉบับแก้ไข', am.length ? `${toTh(am.length)} ฉบับ <small>ล่าสุด พ.ศ. ${beOf(last.date)}</small>` : 'ไม่พบฉบับแก้ไขในเชิงอรรถ')}
+        ${row('หน้าที่มีมาตรานี้', pageRow)}
+      </dl>
+      <div class="sx-dhist"><b>ประวัติของ${esc(cite.number || 'มาตรานี้')}</b>${notes.length ? `<ul>${notes.map(n => { const a = n.act && am.find(x => n.act.replace(/\s/g, '').startsWith(x.title.replace(/\s/g, '').slice(0, 40))); return `<li><span class="sx-dact">${esc(n.action || 'หมายเหตุ')}</span>${esc(n.text)}${a && a.gazette ? `<small>${gzLine(a.gazette)}</small>` : ''}</li>`; }).join('')}</ul>` : '<p>ไม่มีเชิงอรรถการแก้ไขที่มาตรานี้ · ถ้อยคำมาจากฉบับประกาศ (ยกเว้นกรณีที่ฉบับแก้ไขยกเลิกทั้งหมวด ดูรายการฉบับแก้ไข)</p>'}<small class="sx-q">จากเชิงอรรถในตัวบทของกฤษฎีกา</small></div>
+      <div class="sx-dtabs" role="tablist" aria-label="ประเภทเอกสาร">${groups.map(([k, xs]) => `<button type="button" role="tab" data-dtab="${k}" aria-selected="${k === tab0}">${DOC_KIND[k][0]}<span>${toTh(xs.length)}</span></button>`).join('')}</div>
+      ${groups.map(([k, xs]) => `<ul class="sx-dlist" data-dpanel="${k}" role="tabpanel"${k === tab0 ? '' : ' hidden'}>${xs.length ? xs.map(x => card(x, idx.get(x))).join('') : `<li class="sx-dempty">${k === 'supporting' ? 'ยังไม่มีเอกสารประกอบที่เราเปิดตรวจแล้ว' : 'ไม่พบเอกสารประเภทนี้'}</li>`}</ul>`).join('')}
+      <footer class="sx-dtrust">
+        <span><i>แหล่งที่มา</i>สำนักงานคณะกรรมการกฤษฎีกา · ราชกิจจานุเบกษา</span>
+        <span><i>วันที่ตรวจสอบ</i>${r.trust.checkedAt ? esc(thD(r.trust.checkedAt)) : '—'}</span>
+        <span><i>สถานะการตรวจสอบ</i>${ver ? `ยืนยันฉบับปัจจุบันแล้ว${r.trust.verifiedAt ? ' ' + esc(thD(r.trust.verifiedAt)) : ''}` : 'นำเข้าจากกฤษฎีกา · ยังไม่มีผู้ยืนยันฉบับปัจจุบัน'}</span>
+        <span><i>ประวัติแก้ไขที่ตรวจสอบได้</i>${toTh(am.length)} ฉบับ · ${toTh(r.trust.footnotes)} เชิงอรรถ</span>
+      </footer>
+      <p class="sx-dnote">ลิงก์ไปเว็บไซต์ราชการจริงเท่านั้น · ไม่ได้เก็บสำเนา PDF ไว้ที่ Vellum${r.docs.some(x => x.pdf) ? '' : ' · ราชกิจจาฯ ยังไม่มีลิงก์ตรงที่เราตรวจแล้ว ใช้ปุ่มคัดลอกเลขเล่ม/ตอน/หน้าไปค้นได้'}</p>`;
+    $d.addEventListener('click', async e => {
+      const t = e.target.closest('[data-dtab],[data-pdf],[data-gzc]'); if (!t) return;
+      if (t.dataset.dtab) { $d.querySelectorAll('[data-dtab]').forEach(b => b.setAttribute('aria-selected', b === t)); $d.querySelectorAll('[data-dpanel]').forEach(p => { p.hidden = p.dataset.dpanel !== t.dataset.dtab; }); }
+      else if (t.dataset.pdf) openPdf(r.docs[+t.dataset.pdf], t);
+      else if (t.dataset.gzc) { const ok = await copyText(t.dataset.gzc); const sp = t.querySelector('span'); const o = sp.textContent; sp.textContent = ok ? 'คัดลอกแล้ว' : 'คัดลอกไม่ได้'; setTimeout(() => { sp.textContent = o; }, 1600); }
+    });
+  }
+  function openPdf(doc, from) {
+    if (!doc || !doc.pdf) return;
+    document.querySelector('.gd-pdf')?.remove();
+    const url = doc.pdf.url, page = doc.secPage, src = url + (page ? '#page=' + page : '');
+    const touch = matchMedia('(pointer:coarse)').matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const box = document.createElement('div');
+    box.className = 'gd-pdf'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'เอกสาร PDF: ' + doc.title);
+    box.innerHTML = `<div class="gd-pdf-w">
+      <header class="gd-pdf-h">${PDF_ICON}<div class="gd-pdf-t"><b>${esc(doc.title)}</b><small>${esc(DOC_KIND[doc.kind][0])}${page ? ' · มาตรานี้อยู่หน้า ' + toTh(page) : ''}</small></div>
+        <button type="button" class="gd-pdf-b" data-pf="fs" aria-label="เต็มหน้าจอ">⤢</button><button type="button" class="gd-pdf-b" data-pf="x" aria-label="ปิด">✕</button></header>
+      <div class="gd-pdf-v">${touch ? '' : `<iframe title="${esc(doc.title)}" src="${esc(src)}" referrerpolicy="no-referrer"></iframe>`}
+        <div class="gd-pdf-fb"${touch ? '' : ' hidden'}>${PDF_ICON}<p>${touch ? 'บนมือถือ เปิดด้วยตัวอ่าน PDF ของเครื่องจะอ่านง่ายกว่า (เลื่อนดูได้ทุกหน้า)' : 'ถ้าเอกสารไม่แสดง เว็บต้นทางอาจไม่อนุญาตให้แสดงในหน้าอื่น'}</p>
+          <a class="sx-dbtn p" href="${esc(src)}" target="_blank" rel="noopener noreferrer">↗ <span>เปิดเอกสารจากเว็บไซต์ต้นทาง</span></a>${touch ? '<button type="button" class="sx-dbtn" data-pf="try">ลองแสดงในหน้านี้</button>' : ''}</div></div>
+      <footer class="gd-pdf-f"><span>แหล่ง: ${esc(new URL(url).hostname)} · ตรวจลิงก์ ${esc(thD(doc.pdf.checkedAt))}</span><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" download>⬇ ดาวน์โหลด / เปิดต้นฉบับ</a></footer></div>`;
+    document.body.appendChild(box);
+    const close = () => { document.removeEventListener('keydown', key, true); if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); box.remove(); from?.focus({ preventScroll: true }); };
+    const key = e => { if (e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); close(); } };
+    document.addEventListener('keydown', key, true);
+    const ifr = box.querySelector('iframe');
+    if (ifr) { let ok = false; ifr.addEventListener('load', () => { ok = true; }); setTimeout(() => { if (!ok) box.querySelector('.gd-pdf-fb').hidden = false; }, 9000); }
+    box.addEventListener('click', e => {
+      if (e.target === box) return close();
+      const b = e.target.closest('[data-pf]'); if (!b) return;
+      if (b.dataset.pf === 'x') close();
+      else if (b.dataset.pf === 'fs') { const w = box.querySelector('.gd-pdf-w'); if (document.fullscreenElement) document.exitFullscreen(); else if (w.requestFullscreen) w.requestFullscreen().catch(() => box.classList.toggle('full')); else box.classList.toggle('full'); b.setAttribute('aria-pressed', box.classList.contains('full') || !document.fullscreenElement); }
+      else if (b.dataset.pf === 'try') { const v = box.querySelector('.gd-pdf-v'); if (!v.querySelector('iframe')) v.insertAdjacentHTML('afterbegin', `<iframe title="${esc(doc.title)}" src="${esc(src)}" referrerpolicy="no-referrer"></iframe>`); b.remove(); box.querySelector('.gd-pdf-fb').classList.add('mini'); }
+    });
+    box.querySelector('[data-pf="x"]').focus();
+  }
+
   async function openCite(btn, hl, opts = {}) {
     const { law, sec, easy } = btn.dataset;
     // ประวัติการอ่าน: เปิดมาตราใหม่ = เพิ่มรายการในประวัติเบราว์เซอร์ (Back = มาตราก่อนหน้า) · กดมาตราเดิมซ้ำ/สลับไฮไลต์ = ไม่เพิ่ม
@@ -1868,6 +1962,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
       const d = await getCite(law, sec);
       if ($sh._tok !== token) return;
       const relP = get('/api/lib/related?law=' + encodeURIComponent(law) + '&sec=' + encodeURIComponent(sec)).catch(() => ({ items: [] }));
+      const docP = get('/api/lib/docs?law=' + encodeURIComponent(law) + '&sec=' + encodeURIComponent(sec)).catch(() => null);
       const exP = get('/api/guides/by-law?law=' + encodeURIComponent(law) + '&sec=' + encodeURIComponent(sec)).catch(() => ({ items: [] }));
       const want = String(sec).replace(/[๐-๙]/g, c => '๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).replace(/\s+/g, ''), got = String(d.number || '').replace(/[๐-๙]/g, c => '๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).replace(/^มาตรา|\s+/g, '');
       const match = !got || got === want || got.startsWith(want);
@@ -1916,6 +2011,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
           ${blk(3, 'rel', '🔗 มาตราที่เกี่ยวข้อง', `${outRefs.length ? `<p class="sx-k">มาตรานี้อ้างถึง</p><div class="sx-refs">${outRefs.map(x => `<button type="button" data-ref="${esc(x)}">มาตรา ${esc(x)}</button>`).join('')}</div>` : ''}<div data-rel><p class="sx-load">กำลังค้นมาตราที่อ้างถึงมาตรานี้…</p></div>`)}
           ${quiz ? blk(3, 'quiz', '🧠 ทดสอบความเข้าใจ', `<p class="sx-qq">ตามมาตรานี้ “…${esc(quiz.ctx)} <b>${esc(quiz.lead)} ____ ${esc(quiz.unit)}</b>” ช่องว่างคือเท่าไร?</p><div class="sx-opts">${quiz.opts.map(o => `<button type="button" data-qz="${o}">${fmtN(o)} ${esc(quiz.unit)}</button>`).join('')}</div><p class="sx-qr" aria-live="polite"></p><small class="sx-q">คำถามสร้างจากตัวเลขในตัวบทมาตรานี้</small>`) : ''}
         </div>
+        <section class="sx-doc" data-doc aria-labelledby="sxdoc-h"><header class="sx-dh">${DOC_SHIELD}<h4 id="sxdoc-h">เอกสารอ้างอิงทางกฎหมาย</h4></header><p class="sx-load">กำลังโหลดข้อมูลเอกสารทางการ…</p></section>
         <p class="sx-ai">💡 อยากถามเรื่องของคุณเอง? ใช้ <a href="/">ตรวจสัญญา</a> หรือดูคู่มือที่เกี่ยวข้องด้านบน</p>
         <div class="gd-sbtns"><a class="p" href="/library/${esc(d.slug)}#${esc(keyId(d.key))}">เปิดในคลังกฎหมาย</a></div>`;
       const applyLv = n => { $c.querySelectorAll('[data-lv]').forEach(x => { x.hidden = +x.dataset.lv > n; }); $c.querySelectorAll('[data-lvset]').forEach(b => b.setAttribute('aria-selected', +b.dataset.lvset === n)); };
@@ -1929,6 +2025,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
       }
       if ($t && hlOn) wrapTerms([...$t.querySelectorAll('.sx-p > p, .sx-it > p')], { sheet: true, max: 4 });
       // ข้อมูลที่ต้องค้นเพิ่ม (โหลดตามหลัง ไม่ให้แผ่นช้า)
+      docP.then(r => { if ($sh._tok === token) renderDocs($c.querySelector('[data-doc]'), r, d); });
       relP.then(r => {
         const items = (r && r.items) || [], pen = items.filter(x => x.penalty), oth = items.filter(x => !x.penalty);
         const $r = $c.querySelector('[data-risk]'), $l = $c.querySelector('[data-rel]');
