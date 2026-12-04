@@ -290,7 +290,13 @@
           ${typeof c.published === 'boolean' ? `<div class="sr-admin">${pubPill(c)}</div>` : ''}</article>`; };
       const qaHtml = (list, hls, all) => list.length ? `<section class="sr-block"><h3 class="sr-bh"><span aria-hidden="true">💬</span> สถานการณ์ที่ตรงกับคำค้น <small>คำถามในคู่มือ · กดแล้วไปที่ข้อนั้น</small></h3><div class="sr-qa">${list.map(x => `<a href="/guide/${esc(x.slug)}#${esc(x.id)}"><b>${markQ(x.q, hls)}</b><small>${x.categoryIcon ? esc(x.categoryIcon) + ' ' : ''}${esc(x.title)}</small></a>`).join('')}</div>${!all && list.length >= 6 ? '<button type="button" class="sr-link" data-stype="qa">ดูสถานการณ์ทั้งหมด ›</button>' : ''}</section>` : '';
       const lawHtml = secs => secs.length ? `<section class="sr-block"><h3 class="sr-bh"><span aria-hidden="true">⚖️</span> มาตรากฎหมายที่เกี่ยวข้อง <small>มาตราที่คู่มือชุดนี้อ้างบ่อย · กดอ่านตัวบทจริง</small></h3><div class="sr-law">${secs.map(c => `<span class="sr-lawi">${citeBtn({ law: c.law, sec: c.sec })}<a href="/guide/${esc(c.slug)}#${esc(c.id)}">ดูในคู่มือ ›</a></span>`).join('')}</div></section>` : '';
-      const skel = () => `<div class="sr-skel" aria-hidden="true">${'<div><i></i><i></i><i></i></div>'.repeat(4)}</div>`;
+      const skel = () => `<div class="sr-load" role="status" aria-live="polite">
+          <div class="sr-lhead"><span class="sr-lens" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="7" width="22" height="28" rx="4" fill="#fff" stroke="#E7D6BC" stroke-width="2"/><path d="M14 15h12M14 20h12M14 25h8" stroke="#E7D6BC" stroke-width="2.2" stroke-linecap="round"/><g class="sr-mag"><circle cx="30" cy="28" r="8" fill="rgba(255,241,199,.55)" stroke="#16263D" stroke-width="3"/><path d="m36 34 6 6" stroke="#16263D" stroke-width="3.4" stroke-linecap="round"/></g></svg></span>
+            <div><b>กำลังค้นหา “${esc(q)}”</b><small class="sr-lmsg">กำลังอ่านคู่มือทุกเรื่อง…</small></div></div>
+          <div class="sr-skel" aria-hidden="true"><div class="sr-skchips"><i></i><i></i><i></i><i></i></div>${'<div class="sr-skc"><i class="c"></i><i class="t"></i><i class="t2"></i><i class="d"></i><span><i class="f"></i><i class="g"></i></span></div>'.repeat(3)}</div>
+          <p class="sr-slow" hidden>ใช้เวลานานกว่าปกติ… ถ้ายังไม่ขึ้น ลองกดค้นหาอีกครั้ง</p></div>`;
+      let loadT = [];
+      const loadMsgs = () => { loadT.forEach(clearTimeout); const M = ['กำลังจับคู่คำที่มีความหมายเดียวกัน…', 'กำลังเรียงเรื่องที่ตรงปัญหาที่สุด…']; loadT = M.map((m, i) => setTimeout(() => { const el = $res.querySelector('.sr-lmsg'); if (el) el.textContent = m; }, 700 + i * 900)); loadT.push(setTimeout(() => { $res.querySelector('.sr-slow')?.removeAttribute('hidden'); }, 8000)); };
       const sEmpty = r => `<div class="sr-empty" role="status">${mascot('point', 64)}<h3>ไม่พบเนื้อหาที่ตรงกับ “${esc(q)}”</h3><p>ลองใช้คำอื่น พิมพ์สั้นลง หรือเล่าปัญหาด้วยคำง่าย ๆ เช่น “โดนไล่ออก” “ค่าเช่า”</p>
         ${(r.fixes || []).length ? `<p>คุณหมายถึง ${r.fixes.map(([, b]) => `<button type="button" class="sr-chip" data-sq="${esc(b)}">${esc(b)}</button>`).join(' ')} ?</p>` : ''}
         <div class="sr-sugg"><b>คำค้นที่มีคู่มือ</b>${HOT.map(t => `<button type="button" class="sr-chip" data-sq="${esc(t)}">${esc(t)}</button>`).join('')}</div>
@@ -356,7 +362,7 @@
       const sReload = async (more) => {
         const my = ++ticket;
         $main.classList.add('gd-searching');
-        if (!more) { sOff = 0; $res.innerHTML = `<div class="sr-head"><p class="sr-count"><b>กำลังค้นหา “${esc(q)}”…</b></p></div>` + skel(); }
+        if (!more) { sOff = 0; const keep = $res.querySelector('.sr-list, .sr-empty'); if (keep) keep.closest('.gd-res').classList.add('sr-dim'); setTimeout(() => { if (my === ticket && $res.getAttribute('aria-busy')) { $res.classList.remove('sr-dim'); $res.innerHTML = skel(); loadMsgs(); } }, keep ? 250 : 0); }
         $res.setAttribute('aria-busy', 'true');
         try {
           const r = await get(sUrl({ offset: more ? sOff : 0 }));
@@ -367,7 +373,7 @@
         } catch (e) {
           if (my !== ticket) return;
           $res.innerHTML = `<div class="sr-empty sr-err" role="alert"><h3>ระบบค้นหาขัดข้องชั่วคราว</h3><p>${esc(e.message || 'เชื่อมต่อไม่สำเร็จ')}</p><button type="button" class="sr-chip" data-sretry>ลองอีกครั้ง</button></div>`;
-        } finally { if (my === ticket) $res.removeAttribute('aria-busy'); }
+        } finally { if (my === ticket) { $res.removeAttribute('aria-busy'); $res.classList.remove('sr-dim'); loadT.forEach(clearTimeout); } }
       };
       $res.addEventListener('click', e => {
         const t = e.target.closest('[data-stype],[data-sq],[data-scat],[data-scat2],[data-sretry],[data-snext],[data-sfilter]'); if (!t) return;
