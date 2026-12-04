@@ -288,7 +288,7 @@
           ${m.snip?.text ? `<p class="sr-snip">${markQ(m.snip.text, hls, 2)}</p>` : ''}
           <span class="sr-foot">${c.minutes ? `<span>⏱ ${toTh(c.minutes)} นาที</span>` : ''}${c.updated ? `<span>อัปเดต ${esc(thDate(c.updated))}</span>` : ''}<span class="sr-go">อ่านต่อ <span aria-hidden="true">→</span></span></span></a>
           ${typeof c.published === 'boolean' ? `<div class="sr-admin">${pubPill(c)}</div>` : ''}</article>`; };
-      const qaHtml = (list, hls, all) => list.length ? `<section class="sr-block"><h3 class="sr-bh"><span aria-hidden="true">💬</span> สถานการณ์ที่ตรงกับคำค้น <small>คำถามในคู่มือ · กดแล้วไปที่ข้อนั้น</small></h3><div class="sr-qa">${list.map(x => `<a href="/guide/${esc(x.slug)}#${esc(x.id)}"><b>${markQ(x.q, hls)}</b><small>${x.categoryIcon ? esc(x.categoryIcon) + ' ' : ''}${esc(x.title)}</small></a>`).join('')}</div>${!all && list.length >= 6 ? '<button type="button" class="sr-link" data-stype="qa">ดูสถานการณ์ทั้งหมด ›</button>' : ''}</section>` : '';
+      const qaHtml = (list, hls, all) => list.length ? `<section class="sr-block"><h3 class="sr-bh"><span aria-hidden="true">💬</span> สถานการณ์ที่ตรงกับคำค้น <small>คำถามในคู่มือ · กดแล้วไปที่ข้อนั้น</small></h3><div class="sr-qa">${list.map(x => `<a href="/guide/${esc(x.slug)}#${esc(x.id)}"><b>${markQ(x.q, hls, 2)}</b><small>${x.categoryIcon ? esc(x.categoryIcon) + ' ' : ''}${esc(x.title)}</small></a>`).join('')}</div>${!all && list.length >= 6 ? '<button type="button" class="sr-link" data-stype="qa">ดูสถานการณ์ทั้งหมด ›</button>' : ''}</section>` : '';
       const lawHtml = secs => secs.length ? `<section class="sr-block"><h3 class="sr-bh"><span aria-hidden="true">⚖️</span> มาตรากฎหมายที่เกี่ยวข้อง <small>มาตราที่คู่มือชุดนี้อ้างบ่อย · กดอ่านตัวบทจริง</small></h3><div class="sr-law">${secs.map(c => `<span class="sr-lawi">${citeBtn({ law: c.law, sec: c.sec })}<a href="/guide/${esc(c.slug)}#${esc(c.id)}">ดูในคู่มือ ›</a></span>`).join('')}</div></section>` : '';
       const skel = () => `<div class="sr-load" role="status" aria-live="polite">
           <div class="sr-lhead"><span class="sr-lens" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="7" width="22" height="28" rx="4" fill="#fff" stroke="#E7D6BC" stroke-width="2"/><path d="M14 15h12M14 20h12M14 25h8" stroke="#E7D6BC" stroke-width="2.2" stroke-linecap="round"/><g class="sr-mag"><circle cx="30" cy="28" r="8" fill="rgba(255,241,199,.55)" stroke="#16263D" stroke-width="3"/><path d="m36 34 6 6" stroke="#16263D" stroke-width="3.4" stroke-linecap="round"/></g></svg></span>
@@ -409,15 +409,15 @@
             let i = 0, h = '';
             if (!v) { const hq = histQ(); if (hq.length) h += `<p class="sr-sh">ค้นหาล่าสุด <button type="button" class="sr-hclr" data-hclr>ล้าง</button></p>` + hq.map(t => opt(i++, '🕘', esc(t), '', `data-sv="${esc(t)}"`)).join(''); if ((r.popular || []).length) h += `<p class="sr-sh">คำค้นยอดนิยม</p>` + r.popular.map(t => opt(i++, '🔥', esc(t), '', `data-sv="${esc(t)}"`)).join(''); }
             else {
-              if ((r.terms || []).length) h += `<p class="sr-sh">คำค้นใกล้เคียง</p>` + r.terms.map(t => opt(i++, '🔎', markQ(t, [v]), '', `data-sv="${esc(t)}"`)).join('');
-              if ((r.titles || []).length) h += `<p class="sr-sh">คู่มือที่ตรง${r.via ? ` “${esc(r.via)}”` : ''}${r.total ? ` · ทั้งหมด ${toTh(r.total)} เรื่อง` : ''}</p>` + r.titles.map(c => opt(i++, esc(c.categoryIcon || '📘'), esc(c.title), esc(c.category), `data-sg="${esc(c.slug)}"`)).join('');
+              if ((r.terms || []).length) h += `<p class="sr-sh">คำค้นใกล้เคียง</p>` + r.terms.slice(0, 3).map(t => opt(i++, '🔎', markQ(t, [v]), '', `data-sv="${esc(t)}"`)).join('');
+              if ((r.titles || []).length) h += `<p class="sr-sh">คู่มือที่ตรง${r.via ? ` “${esc(r.via)}”` : ''}${r.total ? ` · ทั้งหมด ${toTh(r.total)} เรื่อง` : ''}</p>` + r.titles.slice(0, 4).map(c => opt(i++, esc(c.categoryIcon || '📘'), esc(c.title), esc(c.category), `data-sg="${esc(c.slug)}"`)).join('');
               if ((r.cats || []).length) h += `<p class="sr-sh">หมวดที่เกี่ยวข้อง</p>` + r.cats.map(c => opt(i++, esc(c.icon || '📚'), esc(c.name), `${toTh(c.count)} เรื่องที่ตรง`, `data-sc="${esc(c.name)}"`)).join('');
-              if (!h) h = '<p class="sr-sh">ยังไม่พบคำแนะนำ · กด Enter เพื่อค้นหา</p>';
+              if (!h) h = '<p class="sr-sh">ยังไม่พบคำแนะนำ · กด Enter เพื่อค้นหา</p>'; else h += `<button type="button" role="option" id="${sid}-${i++}" class="sr-opt sr-oall" data-sv="${esc(v)}"><span class="sr-ot">ดูผลค้นหาทั้งหมดของ “${esc(v)}”</span><span aria-hidden="true">›</span></button>`;
             }
             open(h);
           } catch { close(); }
         };
-        inp.addEventListener('focus', () => { clearTimeout(sugT); sugT = setTimeout(showSug, 60); });
+        inp.addEventListener('focus', () => { clearTimeout(sugT); if (inp.value.trim() && inp.value.trim() === q) return; sugT = setTimeout(showSug, 60); });
         inp.addEventListener('input', () => { syncClear(); clearTimeout(sugT); sugT = setTimeout(showSug, 180); });
         inp.addEventListener('blur', () => setTimeout(close, 180));
         inp.addEventListener('keydown', e => {

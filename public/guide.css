@@ -2209,3 +2209,27 @@ html.gd-dark .sr-skc i { background: linear-gradient(90deg, #1E2838 0%, #2A3547 
 .gd-res[aria-busy] .sr-load { opacity: 1 !important; }
 .gd-res[aria-busy="true"]:has(.sr-load) { opacity: 1; }
 .gd-searching .gd-res[aria-busy="true"] { opacity: 1; }
+/* v3: แถบหมวด/ตัวกรองไม่ตามลงมาตอนเลื่อน · ดรอปดาวน์คำแนะนำสะอาดขึ้น · กล่องสถานการณ์เบาลง */
+body .sr-bar, body .sr-filters { position: static; top: auto; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; margin: 0 0 10px; padding: 4px 0 0; }
+html.gd-dark body .sr-bar { background: none; }
+body .sr-sug { padding: 4px; border-radius: 14px; max-height: min(58vh, 420px); box-shadow: 0 14px 34px rgba(14, 26, 43, .14); -webkit-mask-image: none; }
+body .sr-sh { margin: 10px 10px 2px; font-size: 11.5px; font-weight: 600; color: #98A1B0; }
+body .sr-sh:first-child { margin-top: 6px; }
+body .sr-opt { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: start; gap: 8px; padding: 8px 10px; font-size: 14px; line-height: 1.45; }
+body .sr-opt .sr-oi { font-size: 15px; line-height: 20px; }
+body .sr-opt .sr-ot { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+body .sr-opt .sr-ot small { margin-top: 1px; font-size: 11.5px; color: #98A1B0; }
+body .sr-opt .sr-hl { background: none; box-shadow: none; border-radius: 0; color: #C2620E; font-weight: 700; padding: 0; }
+body .sr-opt + .sr-sh { border-top: 1px solid #F0F2F5; padding-top: 10px; margin-top: 6px; }
+body .sr-oall { grid-template-columns: minmax(0, 1fr) auto; margin-top: 4px; border-top: 1px solid #F0F2F5; border-radius: 0 0 10px 10px; font-weight: 700; color: #C2620E; }
+body .sr-oall .sr-ot { -webkit-line-clamp: 1; }
+body .sr-block { padding: 12px 12px 10px; background: #FCFAF5; border-color: #EFE8DA; }
+body .sr-bh { margin-bottom: 8px; font-size: 14.5px; }
+body .sr-qa { gap: 6px; }
+body .sr-qa a { padding: 10px 12px; border-color: #EEE8DC; border-radius: 12px; box-shadow: 0 1px 0 #F1ECE2; }
+body .sr-qa b { font-size: 14px; font-weight: 500; line-height: 1.55; color: #1B2330; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+body .sr-qa .sr-hl { background: none; box-shadow: none; border-radius: 0; padding: 0; color: #9A5310; font-weight: 700; }
+body .sr-qa small { margin-top: 4px; font-size: 11.5px; color: #98A1B0; }
+html.gd-dark body .sr-block { background: #1A2232; border-color: #2a3444; }
+html.gd-dark body .sr-qa .sr-hl, html.gd-dark body .sr-opt .sr-hl { background: none; box-shadow: none; color: #FFB668; }
+html.gd-dark body .sr-opt + .sr-sh, html.gd-dark body .sr-oall { border-color: #273447; }
