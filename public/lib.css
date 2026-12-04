@@ -1260,3 +1260,25 @@ body.vp-on { overflow: hidden; }
   .vp-note { margin-top: auto; padding-top: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .vp-bg, .vp-ctl, .vp-big { animation: none; transition: none; } }
+/* หัวหมวด/ส่วน: เลิกใช้วงกลม § → แถบสีด้านซ้าย + ป้ายเลขหมวด + ชื่อหมวด */
+.lb-text .lb-head { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 18px 14px 22px; border-radius: 16px; background: linear-gradient(135deg, #FFFCF6, #FBF4E6); border: 1px solid #EFE4CF; box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 4px 14px rgba(120, 80, 20, .05); }
+.lb-text .lb-head::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; height: auto; border-radius: 0 4px 4px 0; background: linear-gradient(180deg, #F7A64C, #E2701A); display: block; }
+.lb-hk { display: inline-flex; align-items: center; gap: 6px; font: 700 12px/1.6 var(--ui); letter-spacing: .03em; color: #9A5310; background: #FFF0DB; border: 1px solid #F5D2A2; border-radius: 99px; padding: 1px 10px; }
+.lb-hk::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #E8791A; }
+.lb-ht { font: 600 19px/1.45 var(--read); color: #14202E; }
+.lb-text .lb-head.l-ส่วนที่, .lb-text .lb-head.l-ส่วน { margin-left: 14px; padding: 10px 16px 10px 20px; background: #fff; border-color: #E5EAF2; box-shadow: none; }
+.lb-text .lb-head.l-ส่วนที่::before, .lb-text .lb-head.l-ส่วน::before { width: 3px; background: linear-gradient(180deg, #7C9BCB, #4A6A9E); }
+.lb-head.l-ส่วนที่ .lb-hk, .lb-head.l-ส่วน .lb-hk { color: #3E5F93; background: #EEF3FB; border-color: #D3DFF0; }
+.lb-head.l-ส่วนที่ .lb-hk::before, .lb-head.l-ส่วน .lb-hk::before { background: #4A6A9E; }
+.lb-head.l-ส่วนที่ .lb-ht, .lb-head.l-ส่วน .lb-ht { font-size: 16.5px; color: #2A3A52; }
+.lb-text .lb-head.l-ภาค, .lb-text .lb-head.l-บรรพ { padding: 18px 20px 18px 24px; background: linear-gradient(135deg, #FFF1E2, #FFE0BD); border-color: #F2C595; }
+.lb-text .lb-head.l-ภาค::before, .lb-text .lb-head.l-บรรพ::before { width: 5px; }
+.lb-head.l-ภาค .lb-hk, .lb-head.l-บรรพ .lb-hk { color: #fff; background: #E2701A; border-color: #E2701A; }
+.lb-head.l-ภาค .lb-hk::before, .lb-head.l-บรรพ .lb-hk::before { background: #fff; }
+.lb-head.l-ภาค .lb-ht, .lb-head.l-บรรพ .lb-ht { font-size: 22px; color: #6A3408; }
+.lb-bg-dark .lb-text .lb-head, html.gd-dark .lb-text .lb-head { background: linear-gradient(135deg, #1E2838, #1A2230); border-color: #2C3A4F; box-shadow: none; }
+.lb-bg-dark .lb-ht, html.gd-dark .lb-ht { color: #F2E6D3; }
+.lb-bg-dark .lb-hk, html.gd-dark .lb-hk { color: #FFC583; background: rgba(255, 178, 77, .1); border-color: rgba(255, 178, 77, .3); }
+.lb-bg-dark .lb-head.l-ส่วนที่ .lb-hk, html.gd-dark .lb-head.l-ส่วนที่ .lb-hk { color: #A9C2EA; background: rgba(124, 155, 203, .12); border-color: rgba(124, 155, 203, .3); }
+.lb-bg-dark .lb-head.l-ส่วนที่ .lb-ht, html.gd-dark .lb-head.l-ส่วนที่ .lb-ht { color: #D6E0EE; }
+@media (max-width: 560px) { .lb-ht { font-size: 17.5px; } .lb-text .lb-head.l-ส่วนที่, .lb-text .lb-head.l-ส่วน { margin-left: 8px; } }

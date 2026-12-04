@@ -833,7 +833,10 @@
     for (const u of units) {
       if (u.kind === 'heading') {
         if (/^(ภาค|บรรพ|ลักษณะ|หมวด)\s*[๐-๙0-9]+\s*(และ|ถึง|,)/.test(u.heading || '')) continue;   // หัวปลอมจากคำปรารภ
-        const h = document.createElement('h2'); h.className = 'lb-head l-' + (u.level || ''); h.id = 'h-' + u.ord; h.textContent = u.heading;
+        const h = document.createElement('h2'); h.className = 'lb-head l-' + (u.level || ''); h.id = 'h-' + u.ord;
+        { const hm = /^((?:หมวด|ส่วนที่|ภาค|บรรพ|ลักษณะ)\s*[๐-๙0-9]+(?:\s*(?:ทวิ|ตรี|จัตวา))?)\s*(.*)$/.exec(String(u.heading || '').trim());
+          if (hm && hm[2]) { const k = document.createElement('span'); k.className = 'lb-hk'; k.textContent = hm[1]; const t = document.createElement('span'); t.className = 'lb-ht'; t.textContent = hm[2]; h.append(k, t); }
+          else { const t = document.createElement('span'); t.className = 'lb-ht'; t.textContent = u.heading; h.append(t); } }
         frag.appendChild(h); continue;
       }
       const s = document.createElement('section'); s.className = 'lb-s'; s.id = keyId(u.key || u.ord);
