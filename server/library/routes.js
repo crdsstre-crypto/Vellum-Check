@@ -258,6 +258,34 @@ export function mountLibrary(app, { pool, getUserFromRequest, isAdmin }) {
     } catch (e) { send500(res, 'cite', e); }
   });
 
+  // มาตราที่อ้างถึงมาตรานี้ในฉบับเดียวกัน (เช่น บทกำหนดโทษ) — ค้นจากตัวบทจริง ไม่สร้างขึ้นเอง
+  // ?law=&sec= → { items:[{ number, key, penalty, snippet }] }
+  r.get('/related', async (req, res) => {
+    try {
+      const lawName = String(req.query.law || '').slice(0, 200).trim(), sec = String(req.query.sec || '').slice(0, 30).trim();
+      const m = /^(?:มาตรา\s*)?([0-9๐-๙]+(?:\/[0-9๐-๙]+)?)\s*([ก-๙]*)$/.exec(sec);
+      if (!lawName || !m) return res.status(400).json({ error: 'ข้อมูลอ้างอิงไม่ครบ' });
+      const info = titleInfo(lawName);
+      const base = info.titleNorm.replace(/\s*พ\.ศ\.\s*\d{4}.*$/, '').replace(/^(พระราชบัญญัติ|พ\.ร\.บ\.)\s*/, '').trim();
+      const like = '%' + base.replace(/[\\%_]/g, x => '\\' + x) + '%';
+      const l = await pool.query(
+        `SELECT id FROM lib_laws WHERE title_norm = $1 OR ($2 <> '' AND title_norm LIKE $3)
+          ORDER BY (title_norm = $1) DESC, length(title_norm), id LIMIT 1`, [info.titleNorm, base.length >= 6 ? base : '', like]);
+      if (!l.rows[0]) return res.json({ items: [] });
+      const th = String(m[1]).replace(/[0-9]/g, d => '๐๑๒๓๔๕๖๗๘๙'[d]) + (m[2] ? ' ' + m[2] : '');
+      const re = 'มาตรา\\s*' + th.replace(/[/]/g, '\\/').replace(/ /g, '\\s*') + '(?![๐-๙/])' + (m[2] ? '' : '(?!\\s*(ทวิ|ตรี|จัตวา|เบญจ))');
+      const key = sectionKey(m[1], m[2] || '');
+      const q = await pool.query(
+        `SELECT s.number, s.number_key, s.body FROM lib_sections s
+          WHERE s.version_id = (SELECT id FROM lib_versions WHERE law_id = $1 ORDER BY imported_at DESC, id DESC LIMIT 1)
+            AND s.kind = 'section' AND s.is_main AND s.number_key <> $2 AND s.body ~ $3 ORDER BY s.ord LIMIT 12`, [l.rows[0].id, key, re]);
+      res.json({ items: q.rows.map(x => {
+        const body = String(x.body).replace(/\[[๐-๙0-9]+\]/g, ''), at = body.search(new RegExp(re));
+        return { number: x.number, key: x.number_key, penalty: /ระวางโทษ|พินัย|จำคุก/.test(body), snippet: body.slice(Math.max(0, at - 60), at + 140).replace(/\s+/g, ' ').trim() };
+      }) });
+    } catch (e) { send500(res, 'related', e); }
+  });
+
   // นับการเปิดอ่าน (กันกดรัว: IP เดิม + กฎหมายเดิม นับครั้งเดียวต่อ 6 ชั่วโมง)
   const seen = new Map();
   r.post('/laws/:slug/view', async (req, res) => {

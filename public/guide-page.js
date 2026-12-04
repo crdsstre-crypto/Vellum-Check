@@ -1703,11 +1703,53 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
     return out;
   }
   const thDateShort = iso => { try { return new Date(iso).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return ''; } };
+  // ---------- ผู้เกี่ยวข้อง / ป้ายอนุมาตรา / แบบทดสอบ (ทั้งหมดดึงจากถ้อยคำตัวบท ไม่สร้างเนื้อหากฎหมายเอง) ----------
+  const ACTORS = ['ผู้ควบคุมข้อมูลส่วนบุคคล', 'เจ้าของข้อมูลส่วนบุคคล', 'นิติบุคคลอาคารชุด', 'เจ้าพนักงานท้องถิ่น', 'พนักงานตรวจแรงงาน', 'พนักงานเจ้าหน้าที่', 'ผู้ประกอบธุรกิจ', 'ผู้ประกอบกิจการ', 'ผู้ได้รับใบอนุญาต', 'ผู้รับใบอนุญาต', 'ผู้จัดการมรดก', 'ผู้เอาประกันภัย', 'ผู้รับประกันภัย', 'ผู้รับประโยชน์', 'ผู้ค้ำประกัน', 'ผู้รับจำนอง', 'ผู้ชำระบัญชี', 'ผู้ประกันตน', 'ผู้ประกอบการ', 'ผู้ให้บริการ', 'ผู้เช่าซื้อ', 'ผู้ขายฝาก', 'ผู้ซื้อฝาก', 'ผู้สั่งจ่าย', 'ผู้สลักหลัง', 'ผู้รับเหมา', 'ผู้ว่าจ้าง', 'ผู้รับจ้าง', 'ผู้ให้เช่า', 'ผู้ให้ยืม', 'ผู้ให้กู้', 'ผู้บริโภค', 'ผู้เสียหาย', 'ผู้ต้องหา', 'ผู้จะซื้อ', 'ผู้จำนอง', 'ผู้ผลิต', 'ผู้นำเข้า', 'ผู้จำหน่าย', 'ผู้ครอบครอง', 'ผู้จัดการ', 'เจ้าของร่วม', 'คณะกรรมการ', 'ผู้ถือหุ้น', 'ผู้รับฝาก', 'ผู้ขนส่ง', 'ผู้ซื้อ', 'ผู้ขาย', 'ผู้เช่า', 'ผู้ยืม', 'ผู้กู้', 'ผู้ฝาก', 'ผู้ทรง', 'ผู้เยาว์', 'นายจ้าง', 'ลูกจ้าง', 'เจ้าหนี้', 'ลูกหนี้', 'นายทะเบียน', 'อธิบดี', 'รัฐมนตรี', 'กรรมการ', 'หุ้นส่วน', 'ทายาท', 'คู่สมรส', 'บิดามารดา', 'นายหน้า', 'ตัวแทน', 'ตัวการ', 'จำเลย', 'โจทก์', 'ศาล', 'เจ้าของ'];
+  const ACTOR_RE = new RegExp(ACTORS.join('|'), 'g');
+  function actorsOf(body) { const c = new Map(); for (const m of String(body).matchAll(ACTOR_RE)) c.set(m[0], (c.get(m[0]) || 0) + 1); return [...c].sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]); }
+  function itemTag(t) {
+    SIG_RED.lastIndex = 0; if (SIG_RED.test(t)) return ['r', 'ข้อห้าม/โทษ'];
+    if (/มีสิทธิ|ชอบที่จะ/.test(t)) return ['g', 'สิทธิ'];
+    if (/(?<!ถูก)ต้อง(?!ระวางโทษ|การ)|มีหน้าที่/.test(t)) return ['b', 'หน้าที่'];
+    if (/มีอำนาจ/.test(t)) return ['p', 'อำนาจ'];
+    return ['n', 'รายละเอียด'];
+  }
+  const QNUM = /(ภายใน|ไม่เกิน|ไม่น้อยกว่า|อย่างน้อย|เกินกว่า|ตั้งแต่)\s*((?:หนึ่ง|เอ็ด|สอง|ยี่|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|ร้อย|พัน|หมื่น|แสน|ล้าน)+|[0-9๐-๙][0-9๐-๙,]*)\s*(วัน|เดือน|ปี|บาท|คน|ชั่วโมง|ครั้ง|ไร่|เมตร)/;
+  function quizOf(body) {
+    const m = QNUM.exec(String(body).replace(/\s+/g, ' ')); if (!m) return null;
+    const raw = m[2], v = /[0-9๐-๙]/.test(raw) ? +raw.replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d)).replace(/,/g, '') : +thWords(raw);
+    if (!v || !isFinite(v)) return null;
+    const alt = [v * 2, Math.max(1, Math.round(v / 2)), v + (v >= 100 ? Math.round(v / 4) : v >= 10 ? 5 : 1), v * 3, v + 10].filter(x => x !== v && x > 0);
+    const opts = [...new Set([v, ...alt])].slice(0, 4).sort(() => Math.random() - .5);
+    const full = String(body).replace(/\s+/g, ' '), at = full.indexOf(m[0]);
+    const ctx = full.slice(Math.max(0, at - 70), at).replace(/^\S*\s/, '');
+    return { v, unit: m[3], lead: m[1], ctx, opts, sentence: full.slice(Math.max(0, at - 70), at + m[0].length + 30) };
+  }
+  const fmtN = n => Number(n).toLocaleString('th-TH');
+  const SEC_NOTE_KEY = 'vc_sec_notes', SEC_LV_KEY = 'vc_sec_lv', SEC_DARK_KEY = 'vc_sec_dark', SEC_CHK_KEY = 'vc_sec_chk';
+  const secId = (law, sec) => law + '|' + sec;
+  function openSaved() {
+    const list = lsGet(SEC_SAVE_KEY, []), notes = lsGet(SEC_NOTE_KEY, {});
+    closeSheet();
+    const bg = document.createElement('div'); bg.className = 'gd-sheet-bg';
+    bg.innerHTML = `<div class="gd-sheet sx" role="dialog" aria-modal="true" aria-labelledby="gd-sv-t"><div class="sx-prog" aria-hidden="true"><i style="width:100%"></i></div><div class="gd-grab" aria-hidden="true"></div>
+      <div class="gd-sheet-h"><div class="sx-ht"><h2 id="gd-sv-t">★ มาตราที่บันทึกไว้</h2><small>เก็บไว้ในเครื่องนี้ · ${toTh(list.length)} มาตรา</small></div><button class="gd-x" type="button" aria-label="ปิด">✕</button></div>
+      ${list.length ? `<ul class="sx-saved">${list.map((x, i) => `<li><button type="button" data-sv="${i}"><b>${esc(lawShort(x.law))} มาตรา ${esc(toTh(x.sec))}</b>${notes[secId(x.law, x.sec)] ? `<span>📝 ${esc(notes[secId(x.law, x.sec)].slice(0, 80))}</span>` : ''}</button></li>`).join('')}</ul>` : '<p class="sx-empty">ยังไม่มีมาตราที่บันทึก · กด ☆ บันทึก ในหน้าตัวบทเพื่อเก็บไว้อ่านทีหลัง</p>'}</div>`;
+    bg.addEventListener('click', e => {
+      if (e.target === bg || e.target.closest('.gd-x')) return closeSheet();
+      const b = e.target.closest('[data-sv]'); if (!b) return;
+      const x = list[+b.dataset.sv], f = document.createElement('button'); f.dataset.law = x.law; f.dataset.sec = x.sec; f.dataset.easy = ''; openCite(f);
+    });
+    document.body.appendChild(bg); document.addEventListener('keydown', onKey); bg.querySelector('.gd-x').focus();
+  }
+  const fakeCite = (law, sec) => { const f = document.createElement('button'); f.dataset.law = law; f.dataset.sec = sec; f.dataset.easy = ''; return f; };
+
   async function openCite(btn, hl) {
     lastFocus = btn; closeSheet(); lastFocus = btn;
     const { law, sec, easy } = btn.dataset;
     const bg = document.createElement('div'); bg.className = 'gd-sheet-bg';
-    bg.innerHTML = `<div class="gd-sheet sx" role="dialog" aria-modal="true" aria-labelledby="gd-sh-t"><div class="sx-prog" aria-hidden="true"><i></i></div><div class="gd-grab" aria-hidden="true"></div>
+    const dark = lsGet(SEC_DARK_KEY, false);
+    bg.innerHTML = `<div class="gd-sheet sx${dark ? ' dark' : ''}" role="dialog" aria-modal="true" aria-labelledby="gd-sh-t"><div class="sx-prog" aria-hidden="true"><i></i></div><div class="gd-grab" aria-hidden="true"></div>
       <div class="gd-sheet-h"><div class="sx-ht"><h2 id="gd-sh-t">${esc(lawShort(law))} มาตรา ${esc(toTh(sec))}</h2><small>${esc(law)}</small></div><button class="gd-x" type="button" aria-label="ปิด">✕</button></div>
       <div data-c><p class="gd-src">กำลังโหลดตัวบท…</p></div></div>`;
     bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.gd-x')) closeSheet(); });
@@ -1716,69 +1758,111 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
     const $sh = bg.querySelector('.gd-sheet'), $c = bg.querySelector('[data-c]');
     try {
       const d = await getCite(law, sec);
-      // ตรวจว่าเลขมาตราที่ได้ตรงกับที่ขอ ก่อนแสดง
+      const relP = get('/api/lib/related?law=' + encodeURIComponent(law) + '&sec=' + encodeURIComponent(sec)).catch(() => ({ items: [] }));
+      const exP = get('/api/guides/by-law?law=' + encodeURIComponent(law) + '&sec=' + encodeURIComponent(sec)).catch(() => ({ items: [] }));
       const want = String(sec).replace(/[๐-๙]/g, c => '๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).replace(/\s+/g, ''), got = String(d.number || '').replace(/[๐-๙]/g, c => '๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).replace(/^มาตรา|\s+/g, '');
       const match = !got || got === want || got.startsWith(want);
-      const paras = secParas(d.body), long = paras.length >= 3 || d.body.length > 900;
-      const fs = lsGet(SEC_FS_KEY, 17), hlOn = lsGet(SEC_HL_KEY, true);
-      const saved = () => lsGet(SEC_SAVE_KEY, []).some(x => x.law === law && x.sec === sec);
-      const examples = [...document.querySelectorAll('.gd-item')].filter(it => [...it.querySelectorAll('.gd-cites button.gd-law')].some(b => b.dataset.law === law && b.dataset.sec === sec)).slice(0, 3)
+      const paras = secParas(d.body), long = paras.length >= 2 && (paras.length >= 3 || d.body.length > 900);
+      const fs = lsGet(SEC_FS_KEY, 17), hlOn = lsGet(SEC_HL_KEY, true), lv = lsGet(SEC_LV_KEY, 2);
+      const sid = secId(law, sec), saved = lsGet(SEC_SAVE_KEY, []).some(x => x.law === law && x.sec === sec), note = lsGet(SEC_NOTE_KEY, {})[sid] || '';
+      const here = [...document.querySelectorAll('.gd-item')].filter(it => [...it.querySelectorAll('.gd-cites button.gd-law')].some(b => b.dataset.law === law && b.dataset.sec === sec)).slice(0, 3)
         .map(it => ({ id: it.id, q: it.querySelector('.gd-q')?.textContent.trim() || '' })).filter(x => x.q);
-      const duty = sigClauses(d.body, SIG_BLUE, 2), risk = sigClauses(d.body, SIG_RED, 2);
+      const DUTY_RE = /(?<!ถูก)ต้อง(?!ระวางโทษ|การ|ห้าม)|มีหน้าที่/g;
+      const listDuty = paras.find(p => /หน้าที่\s*ดังต่อไปนี้|ต้อง\S*\s*ดังต่อไปนี้/.test(p.text) && p.items.length);
+      const duty = (listDuty ? listDuty.items.map(x => x.replace(/^\([๐-๙0-9]+\)\s*/, '')).map(x => x.length > 150 ? x.slice(0, 148) + '…' : x) : sigClauses(d.body, DUTY_RE, 5)).filter(x => !/ดังต่อไปนี้\s*$/.test(x)).slice(0, 8), risk = sigClauses(d.body, SIG_RED, 2), who = actorsOf(d.body), quiz = quizOf(d.body);
+      const outRefs = [...new Set([...String(d.body).matchAll(/มาตรา\s*([๐-๙]+(?:\/[๐-๙]+)?)/g)].map(m => m[1]))].filter(x => x.replace(/[๐-๙]/g, c => '๐๑๒๓๔๕๖๗๘๙'.indexOf(c)) !== want).slice(0, 8);
+      const chk = lsGet(SEC_CHK_KEY, {})[sid] || [];
+      const blk = (lvMin, cls, title, body, open = true) => `<details class="sx-b ${cls}" data-lv="${lvMin}"${open ? ' open' : ''}><summary>${title}</summary><div class="sx-bb">${body}</div></details>`;
       $c.innerHTML = `
         <div class="sx-trust">
           <span class="sx-t ${d.isCurrent ? 'ok' : 'warn'}">${d.isCurrent ? '✓ ฉบับปัจจุบัน' : '⚠️ ยังไม่ยืนยันว่าเป็นฉบับปัจจุบัน'}</span>
           <span class="sx-t">📚 ฉบับรวมสำนักงานคณะกรรมการกฤษฎีกา</span>
-          ${d.amended ? '<span class="sx-t">✎ มาตรานี้เคยแก้ไขเพิ่มเติม (แสดงถ้อยคำล่าสุด)</span>' : ''}
+          ${d.amended ? '<span class="sx-t">✎ เคยแก้ไขเพิ่มเติม · แสดงถ้อยคำล่าสุด</span>' : ''}
           ${d.asOf ? `<span class="sx-t">🗓 นำเข้าคลัง ${esc(thDateShort(d.asOf))}</span>` : ''}
           <span class="sx-t ${match ? 'ok' : 'warn'}">${match ? '✓ เลขมาตราตรงกับเนื้อหา' : '⚠️ เลขมาตราไม่ตรง โปรดเปิดในคลังเพื่อตรวจ'}</span>
         </div>
+        <div class="sx-lv" role="tablist" aria-label="ระดับการอ่าน">${[[1, '🌱 เริ่มต้น'], [2, '📖 ทั่วไป'], [3, '🎓 เชิงลึก']].map(([n, t]) => `<button type="button" role="tab" data-lvset="${n}" aria-selected="${lv === n}">${t}</button>`).join('')}</div>
         ${hl ? `<p class="gd-hlq">${hl.m ? '🔎 ประโยคในตัวบทที่ตรงกับ' : '💬 ไฮไลต์นี้เป็นการสรุปความ ไม่ได้ยกถ้อยคำตรง ๆ — อ่านทั้งมาตราด้านล่างเทียบได้ ·'} <mark class="gd-hl">${esc(hl.q)}</mark></p>` : ''}
+        ${easy || who.length ? `<div class="sx-quick">${easy ? `<p class="sx-easy"><span class="sx-badge">💬 สรุปโดย Vellum</span>${esc(easy)}</p>` : ''}${who.length ? `<div class="sx-who"><b>👥 มาตรานี้เกี่ยวกับ</b>${who.map(w => `<span>${esc(w)}</span>`).join('')}<small>คำที่พบในตัวบท</small></div>` : ''}</div>` : ''}
         <div class="sx-tools" role="toolbar" aria-label="เครื่องมืออ่าน">
           <button type="button" data-sx="say" aria-pressed="false">🔊 <span>ฟัง</span></button>
           <span class="sx-fs"><button type="button" data-sx="fs-" aria-label="ตัวอักษรเล็กลง">A−</button><button type="button" data-sx="fs+" aria-label="ตัวอักษรใหญ่ขึ้น">A+</button></span>
           <button type="button" data-sx="hl" aria-pressed="${hlOn}">🖍 <span>ไฮไลต์</span></button>
+          <button type="button" data-sx="save" aria-pressed="${saved}">${saved ? '★' : '☆'} <span>${saved ? 'บันทึกแล้ว' : 'บันทึก'}</span></button>
+          <button type="button" data-sx="note" aria-pressed="${!!note}">📝 <span>โน้ต</span></button>
           <button type="button" data-sx="copy">📋 <span>คัดลอก</span></button>
-          <button type="button" data-sx="save" aria-pressed="${saved()}">${saved() ? '★' : '☆'} <span>${saved() ? 'บันทึกแล้ว' : 'บันทึก'}</span></button>
           <button type="button" data-sx="share">↗ <span>แชร์</span></button>
+          <button type="button" data-sx="full" aria-pressed="false">⤢ <span>โหมดอ่าน</span></button>
+          <button type="button" data-sx="dark" aria-pressed="${dark}">🌙 <span>กลางคืน</span></button>
+          <button type="button" data-sx="list">★ <span>ที่บันทึกไว้</span></button>
         </div>
+        <div class="sx-note"${note ? '' : ' hidden'}><label for="sx-note-t">📝 โน้ตของฉัน <small>เก็บในเครื่องนี้</small></label><textarea id="sx-note-t" rows="3" maxlength="2000" placeholder="จดสิ่งที่อยากจำเกี่ยวกับมาตรานี้…">${esc(note)}</textarea></div>
         ${match ? `${long ? `<nav class="sx-nav" aria-label="วรรคในมาตรานี้">${paras.map((p, i) => `<a href="#sx-p${i}" data-sxp="${i}">วรรค ${toTh(i + 1)}</a>`).join('')}</nav>` : ''}
         <div class="sx-legend${hlOn ? '' : ' off'}"><span><mark class="sg-b">ฟ้า</mark> สิทธิ/หน้าที่</span><span><mark class="sg-r">แดง</mark> ข้อห้าม/โทษ</span>${hl && hl.m ? '<span><mark class="gd-match">เหลือง</mark> ตรงกับที่คุณกด</span>' : ''}<small>ไฮไลต์อัตโนมัติจากคำในตัวบท</small></div>
-        <article class="sx-text" style="--sxfs:${fs}px"><h3 class="sx-no">${esc(d.number)}</h3>${paras.map((p, i) => `<div class="sx-p" id="sx-p${i}">${long ? `<span class="sx-pl">วรรค ${toTh(i + 1)}</span>` : ''}<p>${sigHtml(p.text, hlOn)}</p>${p.items.length ? `<ol class="sx-items">${p.items.map(x => `<li>${sigHtml(x, hlOn)}</li>`).join('')}</ol>` : ''}</div>`).join('')}</article>` : ''}
-        <section class="sx-ex" aria-label="คำอธิบายโดย Vellum">
-          <h3>💬 อ่านให้เข้าใจง่าย <small>โดย Vellum · ไม่ใช่ถ้อยคำตัวบท</small></h3>
-          ${easy ? `<div class="sx-row"><b>สรุปใจความ</b><p>${esc(easy)}</p></div>` : ''}
-          ${duty.length ? `<div class="sx-row"><b>ใครต้องทำอะไร / ได้สิทธิอะไร</b><ul>${duty.map(x => `<li><q>${esc(x)}</q></li>`).join('')}</ul><small class="sx-q">ยกจากตัวบท</small></div>` : ''}
-          ${examples.length ? `<div class="sx-row"><b>ตัวอย่างสถานการณ์</b><ul>${examples.map(x => `<li><a href="#${esc(x.id)}" data-sxgo="${esc(x.id)}">${esc(x.q)}</a></li>`).join('')}</ul><small class="sx-q">จากคำถามในคู่มือนี้</small></div>` : ''}
-          ${risk.length ? `<div class="sx-row warn"><b>สิ่งที่ควรระวัง</b><ul>${risk.map(x => `<li><q>${esc(x)}</q></li>`).join('')}</ul><small class="sx-q">ยกจากตัวบท</small></div>` : ''}
-        </section>
+        <article class="sx-text" style="--sxfs:${fs}px"><h3 class="sx-no">${esc(d.number)}</h3>${paras.map((p, i) => `<div class="sx-p" id="sx-p${i}">${long ? `<span class="sx-pl">วรรค ${toTh(i + 1)}</span>` : ''}<p>${sigHtml(p.text, hlOn)}</p>${p.items.length ? `<ol class="sx-items">${p.items.map(x => { const [c, t] = itemTag(x); const mm = /^\(([๐-๙0-9]+)\)\s*/.exec(x); return `<li class="sx-it"><div class="sx-ith"><span class="sx-itn">ข้อ (${esc(mm ? mm[1] : '')})</span><span class="sx-tag ${c}">${t}</span></div><p>${sigHtml(mm ? x.slice(mm[0].length) : x, hlOn)}</p></li>`; }).join('')}</ol>` : ''}</div>`).join('')}</article>` : ''}
+        <div class="sx-blocks">
+          ${blk(1, 'risk', '⚠️ ถ้าไม่ปฏิบัติตาม จะเกิดอะไรขึ้น?', `<div data-risk>${risk.length ? `<p class="sx-k">ในมาตรานี้เอง</p><ul>${risk.map(x => `<li><q>${esc(x)}</q></li>`).join('')}</ul>` : ''}<p class="sx-load">กำลังค้นบทกำหนดโทษที่อ้างถึงมาตรานี้…</p></div><small class="sx-q">ยกจากตัวบทในกฎหมายฉบับเดียวกันเท่านั้น · ไม่แต่งโทษขึ้นเอง</small>`)}
+          ${blk(1, 'ex', '📍 ตัวอย่างสถานการณ์จริง', `<div data-ex>${here.length ? `<p class="sx-k">ในคู่มือนี้</p><ul>${here.map(x => `<li><a href="#${esc(x.id)}" data-sxgo="${esc(x.id)}">${esc(x.q)}</a></li>`).join('')}</ul>` : ''}<p class="sx-load">กำลังหาคู่มือเรื่องอื่นที่ใช้มาตรานี้…</p></div>`)}
+          ${duty.length ? blk(2, 'chk', `✅ เช็กลิสต์จากมาตรานี้ <span class="sx-cnt">${toTh(chk.filter(Boolean).length)}/${toTh(duty.length)}</span>`, `<ul class="sx-chk">${duty.map((x, i) => `<li><label><input type="checkbox" data-chk="${i}"${chk[i] ? ' checked' : ''}><span>${esc(x)}</span></label></li>`).join('')}</ul><small class="sx-q">สร้างจากประโยค "ต้อง… / มีหน้าที่…" ในตัวบท · ไม่ใช่รายการหน้าที่ครบถ้วนตามกฎหมาย</small>`) : ''}
+          ${blk(3, 'rel', '🔗 มาตราที่เกี่ยวข้อง', `${outRefs.length ? `<p class="sx-k">มาตรานี้อ้างถึง</p><div class="sx-refs">${outRefs.map(x => `<button type="button" data-ref="${esc(x)}">มาตรา ${esc(x)}</button>`).join('')}</div>` : ''}<div data-rel><p class="sx-load">กำลังค้นมาตราที่อ้างถึงมาตรานี้…</p></div>`)}
+          ${quiz ? blk(3, 'quiz', '🧠 ทดสอบความเข้าใจ', `<p class="sx-qq">ตามมาตรานี้ “…${esc(quiz.ctx)} <b>${esc(quiz.lead)} ____ ${esc(quiz.unit)}</b>” ช่องว่างคือเท่าไร?</p><div class="sx-opts">${quiz.opts.map(o => `<button type="button" data-qz="${o}">${fmtN(o)} ${esc(quiz.unit)}</button>`).join('')}</div><p class="sx-qr" aria-live="polite"></p><small class="sx-q">คำถามสร้างจากตัวเลขในตัวบทมาตรานี้</small>`) : ''}
+        </div>
+        <p class="sx-ai">💡 อยากถามเรื่องของคุณเอง? ใช้ <a href="/">ตรวจสัญญา</a> หรือดูคู่มือที่เกี่ยวข้องด้านบน</p>
         <div class="gd-sbtns"><a class="p" href="/library/${esc(d.slug)}#${esc(keyId(d.key))}">เปิดในคลังกฎหมาย</a></div>`;
+      const applyLv = n => { $c.querySelectorAll('[data-lv]').forEach(x => { x.hidden = +x.dataset.lv > n; }); $c.querySelectorAll('[data-lvset]').forEach(b => b.setAttribute('aria-selected', +b.dataset.lvset === n)); };
+      applyLv(lv);
       const $t = $c.querySelector('.sx-text');
-      // ประโยคที่ตรงกับไฮไลต์ที่กดมา (เหลือง)
       if ($t && hl && hl.m) {
         const hit = hl.m.hit.trim(), walker = document.createTreeWalker($t, NodeFilter.SHOW_TEXT);
         const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
         const flat = nodes.map(n => n.nodeValue).join(''), at = flat.indexOf(hit.slice(0, 40));
-        if (at >= 0) {
-          let pos = 0;
-          for (const n of nodes) {
-            const L = n.nodeValue.length;
-            if (pos + L > at) { const off = at - pos, mm = document.createElement('mark'); mm.className = 'gd-match'; const r = document.createRange(); r.setStart(n, off); r.setEnd(n, Math.min(L, off + hit.length)); try { r.surroundContents(mm); requestAnimationFrame(() => mm.scrollIntoView({ block: 'center', behavior: 'smooth' })); } catch {} break; }
-            pos += L;
-          }
-        }
+        if (at >= 0) { let pos = 0; for (const n of nodes) { const L = n.nodeValue.length; if (pos + L > at) { const off = at - pos, mm = document.createElement('mark'); mm.className = 'gd-match'; const r = document.createRange(); r.setStart(n, off); r.setEnd(n, Math.min(L, off + hit.length)); try { r.surroundContents(mm); requestAnimationFrame(() => mm.scrollIntoView({ block: 'center', behavior: 'smooth' })); } catch {} break; } pos += L; } }
       }
+      // ข้อมูลที่ต้องค้นเพิ่ม (โหลดตามหลัง ไม่ให้แผ่นช้า)
+      relP.then(r => {
+        const items = (r && r.items) || [], pen = items.filter(x => x.penalty), oth = items.filter(x => !x.penalty);
+        const $r = $c.querySelector('[data-risk]'), $l = $c.querySelector('[data-rel]');
+        if ($r) { $r.querySelector('.sx-load')?.remove(); $r.insertAdjacentHTML('beforeend', pen.length ? `<p class="sx-k">บทกำหนดโทษที่อ้างถึงมาตรานี้</p><ul>${pen.map(x => `<li><button type="button" class="sx-lnk" data-ref="${esc(toTh(x.key))}">${esc(x.number)}</button> <q>${esc(x.snippet)}…</q></li>`).join('')}</ul>` : (risk.length ? '' : '<p class="sx-none">ยังไม่พบบทกำหนดโทษที่อ้างถึงมาตรานี้โดยตรงในฉบับเดียวกัน · ผลทางแพ่ง (เช่น เรียกค่าเสียหาย) อาจยังมีตามหลักทั่วไป ดูคำอธิบายในคู่มือ</p>')); }
+        if ($l) { $l.innerHTML = items.length ? `<p class="sx-k">มาตราที่อ้างถึงมาตรานี้</p><ul>${items.map(x => `<li><button type="button" class="sx-lnk" data-ref="${esc(toTh(x.key))}">${esc(x.number)}</button>${x.penalty ? ' <span class="sx-tag r">บทกำหนดโทษ</span>' : ''} <q>${esc(x.snippet)}…</q></li>`).join('')}</ul>` : (outRefs.length ? '' : '<p class="sx-none">ไม่พบการอ้างถึงกันในฉบับเดียวกัน</p>'); }
+      });
+      exP.then(r => {
+        const $e = $c.querySelector('[data-ex]'); if (!$e) return;
+        const cur = (location.pathname.split('/')[2] || ''), other = ((r && r.items) || []).filter(x => x.slug !== decodeURIComponent(cur) && x.q).slice(0, 4);
+        $e.querySelector('.sx-load')?.remove();
+        if (other.length) $e.insertAdjacentHTML('beforeend', `<p class="sx-k">ในคู่มือเรื่องอื่น</p><ul>${other.map(x => `<li><a href="/guide/${encodeURIComponent(x.slug)}#${esc(x.id)}">${esc(x.q)}</a> <small>${esc(x.categoryIcon || '')} ${esc(x.title.length > 46 ? x.title.slice(0, 44) + '…' : x.title)}</small></li>`).join('')}</ul>`);
+        else if (!here.length) $e.insertAdjacentHTML('beforeend', '<p class="sx-none">ยังไม่มีคู่มือที่ยกตัวอย่างมาตรานี้</p>');
+      });
       const prog = $sh.querySelector('.sx-prog i');
       $sh.addEventListener('scroll', () => { const m = $sh.scrollHeight - $sh.clientHeight; prog.style.width = (m > 0 ? $sh.scrollTop / m * 100 : 100) + '%'; }, { passive: true });
       const txt = `${d.title} ${d.number}\n${d.body}`;
       let speaking = false;
+      const $note = $c.querySelector('.sx-note textarea');
+      let nt; $note.addEventListener('input', () => { clearTimeout(nt); nt = setTimeout(() => { const all = lsGet(SEC_NOTE_KEY, {}); if ($note.value.trim()) all[sid] = $note.value.trim(); else delete all[sid]; lsSet(SEC_NOTE_KEY, all); }, 400); });
+      $c.addEventListener('change', e => {
+        const cb = e.target.closest('[data-chk]'); if (!cb) return;
+        const all = lsGet(SEC_CHK_KEY, {}), arr = all[sid] || []; arr[+cb.dataset.chk] = cb.checked; all[sid] = arr; lsSet(SEC_CHK_KEY, all);
+        const n = arr.filter(Boolean).length, cnt = $c.querySelector('.sx-cnt'); if (cnt) cnt.textContent = `${toTh(n)}/${toTh(duty.length)}`;
+      });
       $c.addEventListener('click', async e => {
+        const lvb = e.target.closest('[data-lvset]'); if (lvb) { const n = +lvb.dataset.lvset; lsSet(SEC_LV_KEY, n); applyLv(n); return; }
         const p = e.target.closest('[data-sxp]'); if (p) { e.preventDefault(); $sh.querySelector('#sx-p' + p.dataset.sxp)?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
         const go = e.target.closest('[data-sxgo]'); if (go) { e.preventDefault(); closeSheet(); document.getElementById(go.dataset.sxgo)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+        const rf = e.target.closest('[data-ref]'); if (rf) { openCite(fakeCite(law, rf.dataset.ref.replace(/[๐-๙]/g, c => '๐๑๒๓๔๕๖๗๘๙'.indexOf(c)))); return; }
+        const qz = e.target.closest('[data-qz]'); if (qz && quiz) {
+          const ok = +qz.dataset.qz === quiz.v;
+          $c.querySelectorAll('[data-qz]').forEach(b => { b.disabled = true; if (+b.dataset.qz === quiz.v) b.classList.add('ok'); });
+          if (!ok) qz.classList.add('no');
+          $c.querySelector('.sx-qr').innerHTML = `${ok ? '✓ ถูกต้อง!' : `ยังไม่ใช่ · คำตอบคือ <b>${fmtN(quiz.v)} ${esc(quiz.unit)}</b>`}<br><q>…${esc(quiz.sentence)}…</q>`;
+          return;
+        }
         const b = e.target.closest('[data-sx]'); if (!b) return;
         const k = b.dataset.sx;
         if (k === 'fs-' || k === 'fs+') { const v = Math.max(15, Math.min(22, lsGet(SEC_FS_KEY, 17) + (k === 'fs+' ? 1 : -1))); lsSet(SEC_FS_KEY, v); $t?.style.setProperty('--sxfs', v + 'px'); }
         else if (k === 'hl') { lsSet(SEC_HL_KEY, !lsGet(SEC_HL_KEY, true)); openCite(btn, hl); }
+        else if (k === 'note') { const box = $c.querySelector('.sx-note'); box.hidden = !box.hidden; b.setAttribute('aria-pressed', !box.hidden); if (!box.hidden) $note.focus(); }
+        else if (k === 'full') { const on = $sh.classList.toggle('full'); b.setAttribute('aria-pressed', on); }
+        else if (k === 'dark') { const on = $sh.classList.toggle('dark'); lsSet(SEC_DARK_KEY, on); b.setAttribute('aria-pressed', on); }
+        else if (k === 'list') openSaved();
         else if (k === 'copy') { const ok = await copyText(`${txt}\n\n(ที่มา: คลังกฎหมาย Vellum · ${location.origin}/library/${d.slug})`); b.querySelector('span').textContent = ok ? 'คัดลอกแล้ว' : 'คัดลอกไม่ได้'; setTimeout(() => { b.querySelector('span').textContent = 'คัดลอก'; }, 1800); }
         else if (k === 'save') {
           const list = lsGet(SEC_SAVE_KEY, []), i = list.findIndex(x => x.law === law && x.sec === sec);

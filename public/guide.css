@@ -1441,3 +1441,83 @@ mark.sg-b { background: rgba(59, 110, 220, .11); color: #1f4aa0; }
   .sx-text .sx-p:nth-child(3) { animation-delay: .04s; } .sx-text .sx-p:nth-child(4) { animation-delay: .08s; } .sx-text .sx-p:nth-child(n+5) { animation-delay: .12s; }
 }
 @keyframes sxIn { from { opacity: 0; transform: translateY(4px); } }
+/* ---------- แผ่นตัวบท: ระดับการอ่าน / ผู้เกี่ยวข้อง / อนุมาตรา / บล็อกพับได้ / เช็กลิสต์ / แบบทดสอบ / โหมดอ่าน / กลางคืน ---------- */
+.sx-lv { display: flex; gap: 4px; padding: 3px; background: #f1f3f7; border-radius: 12px; margin: 0 0 12px; }
+.sx-lv button { flex: 1; font: inherit; font-size: 13.5px; border: 0; background: none; border-radius: 9px; padding: 7px 4px; color: var(--ink-2); cursor: pointer; transition: background .15s, color .15s, box-shadow .15s; }
+.sx-lv button[aria-selected="true"] { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(20, 30, 60, .12); }
+.sx-quick { margin: 0 0 12px; display: grid; gap: 8px; }
+.sx-easy { margin: 0; font-size: 15.5px; line-height: 1.65; background: #f5f7fc; border: 1px solid #e1e7f4; border-radius: 12px; padding: 10px 14px; color: #2a3557; }
+.sx-badge { display: inline-block; font-size: 11.5px; font-weight: 600; color: #3b4f9a; background: #fff; border: 1px solid #c9d4f2; border-radius: 999px; padding: 0 8px; margin-right: 8px; vertical-align: 1px; }
+.sx-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13.5px; }
+.sx-who b { font-weight: 600; color: var(--ink-2); margin-right: 2px; }
+.sx-who span { background: #e8f6f0; color: #1d6b4e; border-radius: 999px; padding: 2px 10px; }
+.sx-who small { color: var(--ink-3); font-size: 11.5px; }
+.sx-note { margin: 0 0 12px; }
+.sx-note label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
+.sx-note label small { font-weight: 400; color: var(--ink-3); }
+.sx-note textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; line-height: 1.6; border: 1px solid #e1e5ec; border-radius: 12px; padding: 10px 12px; resize: vertical; background: #fffdf6; }
+.sx-note textarea:focus { outline: 2px solid #9fd6bd; border-color: #9fd6bd; }
+.sx-items { padding-left: 0; display: grid; gap: 8px; margin-top: .7em; }
+.sx-it { background: #fff; border: 1px solid #ece6d8; border-radius: 12px; padding: 8px 12px 9px; margin: 0; max-width: none; }
+.sx-ith { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--ui, inherit); margin-bottom: 2px; }
+.sx-itn { font-size: 13px; font-weight: 700; color: #6b5d3f; }
+.sx-tag { font-family: var(--ui, inherit); font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.sx-tag.r { background: #fde9eb; color: #a3242f; } .sx-tag.g { background: #e5f5ee; color: #1d6b4e; } .sx-tag.b { background: #e7eefc; color: #1f4aa0; } .sx-tag.p { background: #f0eafc; color: #5b3aa8; } .sx-tag.n { background: #f1f3f7; color: #5b6578; }
+.sx-blocks { display: grid; gap: 10px; margin-top: 14px; }
+.sx-b { border: 1px solid #e6e9ef; border-radius: 14px; background: #fff; overflow: hidden; }
+.sx-b > summary { list-style: none; cursor: pointer; padding: 11px 14px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.sx-b > summary::-webkit-details-marker { display: none; }
+.sx-b > summary::after { content: '›'; margin-left: auto; color: var(--ink-3); transform: rotate(90deg); transition: transform .2s; font-size: 18px; }
+.sx-b:not([open]) > summary::after { transform: rotate(0); }
+.sx-bb { padding: 0 14px 12px; font-size: 14.5px; line-height: 1.7; }
+.sx-bb ul { margin: 0 0 6px; padding-left: 1.1em; } .sx-bb li { margin: 3px 0; }
+.sx-bb q { quotes: "“" "”"; color: #333d55; }
+.sx-bb a { color: #2d5bd7; text-decoration: none; } .sx-bb a:hover { text-decoration: underline; }
+.sx-bb li small { color: var(--ink-3); }
+.sx-k { margin: 4px 0 2px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+.sx-load { color: var(--ink-3); font-size: 13px; margin: 4px 0; }
+.sx-none { color: var(--ink-2); font-size: 13.5px; margin: 4px 0; background: #f7f8fa; border-radius: 10px; padding: 8px 10px; }
+.sx-b.risk { border-color: #f3d4d7; } .sx-b.risk > summary { color: #a3242f; }
+.sx-b.chk > summary { color: #1d6b4e; } .sx-cnt { font-size: 12px; font-weight: 600; background: #e5f5ee; color: #1d6b4e; border-radius: 999px; padding: 0 8px; }
+.sx-chk { list-style: none; padding: 0 !important; }
+.sx-chk label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; padding: 6px 0; border-bottom: 1px dashed #edf0f4; }
+.sx-chk input { width: 18px; height: 18px; margin-top: 3px; accent-color: #23946B; flex: none; }
+.sx-chk input:checked + span { color: var(--ink-3); text-decoration: line-through; text-decoration-color: #9fd6bd; }
+.sx-refs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.sx-refs button, .sx-lnk { font: inherit; font-size: 13px; font-weight: 600; border: 1.5px solid #F3C79A; color: var(--o-text); background: var(--o-soft); border-radius: 999px; padding: 1px 10px; cursor: pointer; }
+.sx-qq { margin: 0 0 8px; }
+.sx-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sx-opts button { font: inherit; font-size: 14.5px; padding: 9px 8px; border-radius: 12px; border: 1.5px solid #e1e5ec; background: #fff; cursor: pointer; transition: border-color .15s, background .15s; }
+.sx-opts button:hover:not(:disabled) { border-color: #9fd6bd; }
+.sx-opts button.ok { background: #e5f5ee; border-color: #23946B; color: #1d6b4e; font-weight: 600; }
+.sx-opts button.no { background: #fde9eb; border-color: #e5606a; color: #a3242f; }
+.sx-opts button:disabled { cursor: default; }
+.sx-qr { margin: 8px 0 0; font-size: 14px; }
+.sx-ai { font-size: 13px; color: var(--ink-3); margin: 14px 0 0; text-align: center; }
+.sx-ai a { color: #2d5bd7; }
+.sx-saved { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
+.sx-saved button { width: 100%; text-align: left; font: inherit; border: 1px solid #e6e9ef; background: #fff; border-radius: 12px; padding: 10px 14px; cursor: pointer; display: grid; gap: 2px; }
+.sx-saved button span { font-size: 13px; color: var(--ink-3); }
+.sx-empty { color: var(--ink-2); padding: 20px 0; text-align: center; }
+[data-lv][hidden] { display: none !important; }
+/* โหมดอ่าน: เต็มจอ ซ่อนสิ่งรบกวน */
+.gd-sheet.sx.full { max-width: 760px; max-height: 100vh; height: 100vh; border-radius: 0; }
+.gd-sheet.sx.full .sx-trust, .gd-sheet.sx.full .sx-lv, .gd-sheet.sx.full .sx-quick, .gd-sheet.sx.full .sx-blocks, .gd-sheet.sx.full .sx-ai, .gd-sheet.sx.full .gd-hlq { display: none; }
+.gd-sheet.sx.full .sx-text { background: none; border: 0; padding: 8px 4px; }
+/* กลางคืน (เฉพาะแผ่นตัวบท) */
+.gd-sheet.sx.dark { background: #151a22; color: #dfe4ec; --ink: #e8ecf2; --ink-2: #b9c2d0; --ink-3: #8a95a8; }
+.gd-sheet.sx.dark .gd-sheet-h { background: #151a22; border-color: #262d39; }
+.gd-sheet.sx.dark .sx-text { background: #1b212b; border-color: #2a313d; color: #e3e7ee; }
+.gd-sheet.sx.dark .sx-no { color: #f1f3f7; }
+.gd-sheet.sx.dark .sx-it, .gd-sheet.sx.dark .sx-b, .gd-sheet.sx.dark .sx-tools button, .gd-sheet.sx.dark .sx-fs, .gd-sheet.sx.dark .sx-opts button, .gd-sheet.sx.dark .sx-saved button { background: #1d2430; border-color: #2c3442; color: #dfe4ec; }
+.gd-sheet.sx.dark .sx-easy { background: #1d2534; border-color: #2c3650; color: #d5dcf0; }
+.gd-sheet.sx.dark .sx-lv { background: #1d2430; } .gd-sheet.sx.dark .sx-lv button[aria-selected="true"] { background: #2a3342; color: #fff; }
+.gd-sheet.sx.dark .sx-t { background: #1f2632; border-color: #2c3442; color: #b9c2d0; }
+.gd-sheet.sx.dark .sx-bb q, .gd-sheet.sx.dark .sx-itn { color: #c9d0dc; }
+.gd-sheet.sx.dark .sx-none, .gd-sheet.sx.dark .sx-note textarea { background: #1d2430; border-color: #2c3442; color: #dfe4ec; }
+.gd-sheet.sx.dark .gd-x { background: #262d39; color: #fff; }
+.gd-sheet.sx.dark .gd-sbtns { background: linear-gradient(transparent, #151a22 30%); }
+.gd-sheet.sx.dark mark.sg-b { background: rgba(110, 150, 255, .2); color: #a9c1ff; }
+.gd-sheet.sx.dark mark.sg-r { background: rgba(255, 110, 120, .18); color: #ffadb3; }
+.gd-sheet.sx.dark .sx-prog { background: #262d39; }
+.gd-sheet.sx.dark .gd-sbtns .p { background: #23946B; border-color: #23946B; }
