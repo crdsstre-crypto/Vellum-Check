@@ -133,6 +133,11 @@
     const rest = (m[1] && !m[3] ? '**' : '') + String(a).slice(m[0].length);
     return `<span class="gd-vd ${VD[m[2]][0]}">${VD[m[2]][1]}</span>${hlA(rest)}`;
   };
+  // สรุป: ไอคอนตามชนิดข้อ (เวลา/เงิน/ข้อควรระวัง) ไม่งั้นเป็นเลขข้อ — ไม่ตัดสินว่า "ทำได้/ไม่ได้" แทนผู้อ่าน
+  const SUM_T = /(ภายใน|ไม่เกิน|อย่างน้อย|ล่วงหน้า|นับแต่|ภายหลัง)\s*\**\s*[0-9๐-๙]+\s*(วัน|เดือน|ปี|ชั่วโมง)/, SUM_M = /[0-9๐-๙][0-9๐-๙,]*\s*(บาท|เท่า)/, SUM_W = /(เว้นแต่|ระวัง|ห้าม|จำคุก|ระวางโทษ|โทษปรับ|ทั้งจำทั้งปรับ)/;
+  const sumType = t => SUM_T.test(t) ? 't' : SUM_M.test(t) ? 'm' : SUM_W.test(t) ? 'w' : '';
+  const sumKind = t => { const k = sumType(t); return k ? ` class="k-${k}"` : ''; };
+  const sumIcon = (t, i) => ({ t: '⏱', m: '฿', w: '!' })[sumType(t)] || toTh(i + 1);
   const hlB = s => esc(s || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');   // กรอบคำพูดการ์ตูน
   // เลือกท่าผสมของน้องม้วนให้ไม่ซ้ำ (ชื่อท่าเดิม → ท่าผสมในตระกูลเดียวกัน แบบคงที่ตาม slug)
   const pickMood = (mood, seed, prev) => (window.VCMascot && VCMascot.pick) ? VCMascot.pick(mood || 'curious', seed, prev) : mood;
@@ -415,7 +420,7 @@
     wrapTerms([...$main.querySelectorAll('.gd-sum li')], { found });
     $main.querySelectorAll('.gd-h2').forEach(h => { const grp = []; let el = h.nextElementSibling; while (el && !el.classList.contains('gd-h2')) { grp.push(...el.querySelectorAll('.gd-a, .gd-flag')); if (el.matches('.gd-a, .gd-flag')) grp.push(el); el = el.nextElementSibling; } wrapTerms(grp, { found }); });
     if (!found.size) return;
-    const leg = $main.querySelector('.gd-legend');
+    const leg = null;
     const box = document.createElement('details'); box.className = 'gd-terms';
     const order = { ban: 0, right: 1, term: 2 };
     box.innerHTML = `<summary>📖 ศัพท์กฎหมายในเรื่องนี้ <b>${toTh(found.size)} คำ</b> <small>แตะคำที่มีไฮไลต์และเส้นประได้ทุกที่</small></summary><div class="gd-terms-l">${[...found.values()].sort((a, b) => order[a.k] - order[b.k]).map(x => `<button type="button" class="gd-term chip t-${x.k}" data-t="${esc(x.t)}" aria-haspopup="dialog"><span aria-hidden="true">${TK[x.k][0]}</span> ${esc(x.t)}</button>`).join('')}</div>`;
@@ -501,13 +506,12 @@
           <h1 data-say>${g.coverLines.map((l, i) => `<span>${i ? `<em>${esc(l)}</em>` : esc(l)}</span>`).join(' ')}</h1></div>
       </div>` : `<h1 class="gd-h1" data-say>${esc(g.title)}</h1>`}
       <div class="gd-meta">
-        ${g.minutes ? `<span class="gd-chip">อ่าน ${toTh(g.minutes)} นาที</span>` : ''}
-        ${g.updated ? `<span class="gd-chip">อัปเดต ${esc(thDate(g.updated))}</span>` : ''}
-        ${g.reviewed ? `<span class="gd-chip ok">✓ ตรวจโดยนักกฎหมาย${g.reviewer ? ' · ' + esc(g.reviewer) : ''}</span>` : '<span class="gd-chip wait">⏳ รอนักกฎหมายตรวจ</span>'}
+        <span class="gd-mt">${g.minutes ? `<span class="gd-min">⏱ อ่าน ${toTh(g.minutes)} นาที</span>` : ''}${g.minutes && g.updated ? '<i aria-hidden="true">·</i>' : ''}${g.updated ? `<span>อัปเดต ${esc(thDate(g.updated))}</span>` : ''}</span>
+        ${g.reviewed ? `<span class="gd-chip ok">✓ ตรวจโดยนักกฎหมาย${g.reviewer ? ' · ' + esc(g.reviewer) : ''}</span>` : '<span class="gd-chip wait" title="เนื้อหาตรวจเทียบตัวบทอัตโนมัติแล้ว แต่ยังไม่มีนักกฎหมายตรวจ">⏳ รอนักกฎหมายตรวจ</span>'}
         ${g.lawChanged ? '<a class="gd-chip law" href="#gd-verify">⚠️ กฎหมายที่อ้างเพิ่งถูกแก้ · กำลังตรวจ</a>' : ''}
+        <span class="gd-acts"><details class="gd-howto"><summary aria-label="วิธีอ่านหน้านี้" title="วิธีอ่านหน้านี้">?</summary><div class="gd-legend" role="note"><b>วิธีอ่านหน้านี้</b><span><mark class="gd-hl">ไฮไลต์</mark> สรุปจากตัวบท · กดดูประโยคจริง</span><span><span class="gd-ownx"><span class="gd-own">💬 คำแนะนำ</span>ตัวสีน้ำเงิน</span> คำแนะนำ/ตีความของ Vellum ไม่ใช่ตัวบท</span><span><span class="gd-law-mini">มาตรา ›</span> กดอ่านตัวบทจริง</span></div></details></span>
       </div>
-      <div class="gd-legend" role="note"><b>อ่านอย่างไร</b><span><mark class="gd-hl">ไฮไลต์</mark> = สรุปจากตัวบท · กดดูประโยคจริง</span><span><span class="gd-ownx"><span class="gd-own">💬 คำแนะนำ</span>ตัวสีน้ำเงิน</span> = คำแนะนำ/ตีความของ Vellum ไม่ใช่ตัวบท</span><span><span class="gd-law-mini">มาตรา ›</span> = กดอ่านตัวบทจริง</span></div>
-      ${g.summary.length ? `<div class="gd-sum" data-say><h2>สรุปใน 30 วินาที</h2><ul>${g.summary.map(s => `<li>${hlA(s)}</li>`).join('')}</ul><button type="button" class="gd-snap" data-snap>📸 บันทึกสรุปเป็นรูป · แชร์ต่อได้</button></div>` : ''}
+      ${g.summary.length ? `<div class="gd-sum" data-say><h2><span aria-hidden="true">⚡</span> สรุปใน 30 วินาที</h2><ul>${g.summary.map((s, i) => `<li${sumKind(s)}><span class="gd-si" aria-hidden="true">${sumIcon(s, i)}</span><span class="gd-st">${hlA(s)}</span></li>`).join('')}</ul><button type="button" class="gd-snap" data-snap>📸 บันทึกสรุปเป็นรูป · แชร์ต่อได้</button></div>` : ''}
       <div id="gd-body">
       ${g.sections.map(s => `<h2 class="gd-h2" id="gd-s${n + 1}" data-say><span class="gd-n" aria-hidden="true">${++n}</span>${esc(s.title)}</h2>
         ${s.panel && window.VCComic ? VCComic.panel(s.panel.scene, (prevMood = pickMood(s.panel.mood, g.slug + '#' + n, prevMood)), hlB(s.panel.say), 'ตอนที่ ' + n, 'p' + n, s.panel.layout, s.panel.bubble) : ''}
@@ -523,6 +527,7 @@
       ${verifyBox(g)}
       <p class="gd-disc">ข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำปรึกษากฎหมาย · ตัวบทที่อ้างอิงดึงจากคลังกฎหมายของ Vellum (ฉบับรวมกฤษฎีกา) · หากมีข้อพิพาทควรปรึกษาทนายความ</p>`;
 
+    richAnswers(g);
     $main.addEventListener('click', e => { const b = e.target.closest('button.gd-law'); if (b) return openCite(b); const mk = e.target.closest('.gd-a mark.gd-hl'); if (mk) openHl(mk); });
     deskToc();
     readProgress(g);
@@ -552,6 +557,73 @@
     $main.querySelector('[data-snap]')?.addEventListener('click', () => snapSummary(g));
     resumeSpot(g);
   }
+
+  // ---------- คำตอบหลายหน้าตา: ตัวเลขสำคัญ / เช็กลิสต์กดติ๊กได้ / ตัวอย่างข้อความแบบกระดาษ (แปลงจากข้อความเดิม ไม่แก้เนื้อหา) ----------
+  const CHK_KEY = 'gdChk';
+  const FACT_RE = /(ภายใน|ไม่เกิน|อย่างน้อย|ล่วงหน้า(?:อย่างน้อย)?|ไม่น้อยกว่า|นับแต่)\s*([0-9๐-๙][0-9๐-๙,]*)\s*(วัน|เดือน|ปี|ชั่วโมง|บาท)|([0-9๐-๙][0-9๐-๙,]*)\s*(เท่า)ของ/g;
+  const LETTER_Q = /(ตัวอย่าง|หนังสือ|ข้อความ|เขียน|พูดว่า|พูดยังไง|พูดอย่างไร|แจ้งยังไง|แจ้งอย่างไร|ประโยค|ทักไป|ส่งข้อความ|จดหมาย|บอกว่าอะไร|พูดอะไร)/;
+  const balanced = h => ['span', 'mark', 'b', 'a', 'button'].every(t => (h.match(new RegExp('<' + t + '[\\s>]', 'g')) || []).length === (h.match(new RegExp('</' + t + '>', 'g')) || []).length);
+  const chkAll = () => { try { return JSON.parse(LS.get(CHK_KEY) || '{}') || {}; } catch { return {}; } };
+  function richAnswers(g) {
+    const done = chkAll();
+    $main.querySelectorAll('.gd-sum li').forEach(li => li.querySelectorAll('mark.gd-hl').forEach((m, i) => { if (i) m.classList.add('soft'); }));
+    $main.querySelectorAll('.gd-item').forEach(item => {
+      const a = item.querySelector('.gd-a'); if (!a) return;
+      const q = item.querySelector('.gd-q')?.textContent || '';
+      // ถ้าทั้งคำตอบเป็นคำแนะนำของ Vellum (กรอบ gd-ownx) → แปลงข้างในกรอบ แล้วคงป้าย 💬 ไว้หน้าสุด
+      const own = a.children.length === 1 && a.firstElementChild.matches('.gd-ownx') && !a.textContent.replace(a.firstElementChild.textContent, '').trim() ? a.firstElementChild : null;
+      const pill = own?.querySelector(':scope > .gd-own')?.outerHTML || '';
+      let h = own ? own.innerHTML.replace(pill, '') : a.innerHTML, changed = false;
+      // เช็กลิสต์ (1) (2) (3) … ต้องเรียงเลขต่อกันและแต่ละข้อปิดแท็กครบ
+      const ms = [...h.matchAll(/\s*\(([1-9]|[๑-๙])\)\s*/g)];
+      const num = x => '๐๑๒๓๔๕๖๗๘๙'.includes(x) ? '๐๑๒๓๔๕๖๗๘๙'.indexOf(x) : +x;
+      let seq = []; for (const m of ms) { if (num(m[1]) === seq.length + 1) seq.push(m); }
+      if (seq.length >= 2) {
+        const parts = seq.map((m, i) => h.slice(m.index + m[0].length, i + 1 < seq.length ? seq[i + 1].index : h.length));
+        const intro = h.slice(0, seq[0].index);
+        if (balanced(intro) && parts.every(balanced) && parts.every(x => x.replace(/<[^>]+>/g, '').trim().length > 1)) {
+          const id = g.slug + '#' + item.id, on = new Set(done[id] || []);
+          h = `${intro ? `<span class="gd-ck-in">${intro}</span>` : ''}<ul class="gd-check" data-ck="${esc(id)}">${parts.map((x, i) => `<li><button type="button" class="gd-ck" role="checkbox" aria-checked="${on.has(i)}" data-i="${i}"><span class="gd-ck-b" aria-hidden="true"></span><span class="gd-ck-t">${x.replace(/[\s;,·]+$/, '')}</span></button></li>`).join('')}</ul><span class="gd-ck-n" aria-live="polite"></span>`;
+          changed = true;
+        }
+      }
+      // ตัวอย่างข้อความ/หนังสือ: เฉพาะคำถามที่ถามหาถ้อยคำ
+      if (!changed && LETTER_Q.test(q)) {
+        h = h.replace(/(?:&quot;|“|")((?:(?!&quot;|”|").){40,}?)(?:&quot;|”|")/, (all, inner) => {
+          if (!balanced(inner) || /<a[\s>]/.test(inner)) return all;
+          changed = true;
+          return `<span class="gd-letter"><span class="gd-letter-h"><span>✉️ ตัวอย่างข้อความ</span><button type="button" class="gd-copy">คัดลอก</button></span><span class="gd-letter-b">${inner}</span></span>`;
+        });
+      }
+      if (changed) { const d = document.createElement('div'); d.className = a.className; d.innerHTML = own ? `<span class="gd-ownx gd-ownb">${pill}${h}</span>` : h; d.querySelectorAll('.gd-letter').forEach(l => { const m = l.closest('mark'); if (m) m.replaceWith(...m.childNodes); l.querySelectorAll('mark').forEach(x => x.replaceWith(...x.childNodes)); }); a.replaceWith(d); updCk(d); }
+      // ตัวเลขสำคัญ ไม่เกิน 2 ค่า แสดงเป็นป้ายใหญ่เหนือคำตอบ
+      const txt = (item.querySelector('.gd-a')?.textContent || ''), seen = new Set(), facts = [];
+      for (const m of txt.matchAll(FACT_RE)) {
+        const label = m[1] ? `${m[1]} ${toTh(m[2])} ${m[3]}` : `${toTh(m[4])} เท่า`;
+        if (seen.has(label) || facts.length >= 2) continue; seen.add(label);
+        const unit = m[3] || m[5]; facts.push(`<span class="gd-fact ${unit === 'บาท' || unit === 'เท่า' ? 'm' : 't'}"><span aria-hidden="true">${unit === 'บาท' || unit === 'เท่า' ? '฿' : '⏱'}</span>${esc(label)}</span>`);
+      }
+      if (facts.length) item.querySelector('.gd-ans')?.insertAdjacentHTML('afterbegin', `<div class="gd-facts" aria-label="ตัวเลขสำคัญ">${facts.join('')}</div>`);
+    });
+  }
+  function updCk(box) {
+    const ul = box.querySelector('.gd-check'); if (!ul) return;
+    const all = ul.querySelectorAll('.gd-ck'), n = [...all].filter(b => b.getAttribute('aria-checked') === 'true').length;
+    const out = box.querySelector('.gd-ck-n'); if (out) out.textContent = n ? `ทำแล้ว ${toTh(n)}/${toTh(all.length)}${n === all.length ? ' · ครบแล้ว 🎉' : ''}` : 'แตะเพื่อติ๊กข้อที่ทำแล้ว';
+    box.classList.toggle('ck-done', n === all.length);
+  }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.gd-ck');
+    if (b) {
+      const on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', on);
+      const ul = b.closest('.gd-check'), all = chkAll();
+      all[ul.dataset.ck] = [...ul.querySelectorAll('.gd-ck')].map((x, i) => x.getAttribute('aria-checked') === 'true' ? i : -1).filter(i => i >= 0);
+      if (!all[ul.dataset.ck].length) delete all[ul.dataset.ck];
+      LS.set(CHK_KEY, JSON.stringify(all)); updCk(ul.closest('.gd-a')); return;
+    }
+    const c = e.target.closest('.gd-copy');
+    if (c) { const t = c.closest('.gd-letter').querySelector('.gd-letter-b').textContent.trim(); const ok = await copyText(t); c.textContent = ok ? 'คัดลอกแล้ว ✓' : 'คัดลอกไม่ได้'; setTimeout(() => { c.textContent = 'คัดลอก'; }, 1600); }
+  });
 
   // ---------- บันทึกสรุปเป็นรูป (วาดบน canvas ในเครื่อง ไม่ส่งข้อมูลออก) → มือถือแชร์ได้ทันที คอมดาวน์โหลด ----------
   const svgImg = svgText => new Promise(ok => {
@@ -662,9 +734,9 @@
   function saveBtn(g) {
     const meta = $main.querySelector('.gd-meta'); if (!meta) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'gd-star';
-    const paint = () => { const on = savedList().some(x => x.slug === g.slug); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '⭐ บันทึกไว้แล้ว' : '☆ เก็บไว้อ่านทีหลัง'; };
+    const paint = () => { const on = savedList().some(x => x.slug === g.slug); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '★ เก็บแล้ว' : '☆ เก็บไว้'; b.title = on ? 'เอาออกจากที่เก็บไว้' : 'เก็บไว้อ่านทีหลัง'; };
     b.addEventListener('click', () => { toggleSaved(g); paint(); });
-    meta.appendChild(b); paint();
+    (meta.querySelector('.gd-acts') || meta).prepend(b); paint();
   }
 
   // ---------- เริ่มจากปัญหาของคุณ: ปุ่มสถานการณ์ → ค้นหลายคำพร้อมกัน แล้วรวมเรื่องที่ตรงหลายคำขึ้นก่อน ----------
@@ -840,9 +912,9 @@
       a.classList.add('gd-a-full'); a.after(r);
     });
     const b = document.createElement('button'); b.type = 'button'; b.className = 'gd-rush';
-    const apply = on => { $main.classList.toggle('gd-rushing', on); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '⚡ โหมดรีบ: เปิด · ดูแบบเต็ม' : '⚡ โหมดรีบ (อ่าน 1 นาที)'; };
+    const apply = on => { $main.classList.toggle('gd-rushing', on); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '⚡ ดูแบบเต็ม' : '⚡ อ่าน 1 นาที'; b.title = on ? 'ปิดโหมดรีบ แสดงเนื้อหาเต็ม' : 'โหมดรีบ: เหลือสรุป คำถาม และใจความสำคัญ'; };
     b.addEventListener('click', () => { const on = !$main.classList.contains('gd-rushing'); LS.set('gdRush', on ? '1' : ''); apply(on); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    meta.appendChild(b); apply(LS.get('gdRush') === '1');
+    const acts = meta.querySelector('.gd-acts'); acts ? acts.insertBefore(b, acts.querySelector('.gd-howto')) : meta.appendChild(b); apply(LS.get('gdRush') === '1');
   }
 
   // ---------- ติดตั้งเป็นแอป + อ่านเรื่องที่เคยเปิดได้ตอนไม่มีเน็ต ----------
@@ -1652,7 +1724,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
     const hs = [...$main.querySelectorAll('.gd-h2[id]')];
     if (hs.length < 2) return;
     const title = h => esc([...h.childNodes].filter(x => !(x.classList && x.classList.contains('gd-n'))).map(x => x.textContent).join('').replace(/^🚩\s*/, '').trim());
-    const mins = Number(($main.querySelector('.gd-meta .gd-chip')?.textContent || '').replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d)).match(/\d+/)?.[0] || 0);
+    const mins = Number(($main.querySelector('.gd-meta .gd-min')?.textContent || '').replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d)).match(/\d+/)?.[0] || 0);
     const nav = document.createElement('nav');
     nav.className = 'gd-toc'; nav.setAttribute('aria-label', 'สารบัญ');
     nav.innerHTML = `<div class="gd-toc-h"><span class="gd-toc-m" aria-hidden="true">${mascot('curious', 34)}</span><div><b>ในเรื่องนี้</b><small data-tleft>${mins ? `อ่าน ~${toTh(mins)} นาที` : ''}</small></div><span class="gd-toc-p" data-tp>0%</span></div>
