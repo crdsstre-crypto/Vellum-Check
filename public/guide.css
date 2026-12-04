@@ -1943,3 +1943,57 @@ html.gd-dark .gd-print { background: #131D2B; border-color: #3a3122; }
   .gd-letter.full .gd-letter-h > span:first-child { font-size: 0; } .gd-letter.full .gd-letter-h > span:first-child::first-letter { font-size: 15px; }
   .gd-letter.full .gd-copy, .gd-letter.full .gd-doc, .gd-letter.full .gd-print { padding: 2px 8px; }
 }
+
+/* =========================================================================
+   Vellum Learn v2 — ลำดับความสำคัญใหม่ (มือถือก่อน แล้วขยายไปคอม)
+   ใช้ body .gd-main นำหน้า เพื่อชนะ style ที่ guide-page.js ฉีดตอนรัน
+   ========================================================================= */
+body .gd-main {
+  --t-h1: clamp(23px, 6.2vw, 34px);
+  --t-h2: clamp(19px, 5vw, 23px);
+  --t-q: clamp(16.5px, 4.3vw, 18px);
+  --t-body: clamp(16px, 4.1vw, 17px);
+  --t-small: clamp(13px, 3.5vw, 14px);
+  --s-1: 6px; --s-2: 10px; --s-3: 14px; --s-4: 20px; --s-5: 28px;
+}
+body .gd-main h1 { font-size: var(--t-h1); line-height: 1.3; letter-spacing: -.01em; }
+body .gd-main .gd-h2 { font-size: var(--t-h2); line-height: 1.35; margin: var(--s-5) 0 var(--s-3); }
+/* ภาพการ์ตูนเปิดหัวข้อ: เตี้ยลง ~18% */
+body .gd-main .gd-cm { height: 156px; margin: 0 0 var(--s-3); }
+@media (min-width: 560px) { body .gd-main .gd-cm { height: 200px; } }
+/* การ์ดคำถาม: ป้าย Q อยู่ข้างคำถามเท่านั้น คำตอบใช้ความกว้างเต็มการ์ด */
+body .gd-main .gd-item { padding: var(--s-3); border-width: 1.5px; border-radius: 16px; margin-bottom: var(--s-2); box-shadow: 0 2px 0 #efe6d2; }
+body .gd-main .gd-item::before { left: var(--s-3); top: var(--s-3); width: 26px; height: 26px; font-size: 13px; }
+body .gd-main .gd-item .gd-q { font-size: var(--t-q); line-height: 1.5; padding-left: 36px; min-height: 26px; padding-top: 1px; }
+/* คำตอบ = ความรู้: พื้นขาว ไม่ซ้อนกล่อง · แยกจากคำถามด้วยเส้นบาง */
+body .gd-main .gd-a { background: none; border-radius: 0; padding: var(--s-2) 0 0; margin-top: var(--s-2); border-top: 1px solid #F1EBDD; font-size: var(--t-body); line-height: 1.75; color: #2b3445; }
+body .gd-main .gd-cites { margin-top: var(--s-2); }
+/* ตัวอย่าง (หนังสือ/ข้อความ/ถ้อยคำ) = ครีม · ข้อควรระวัง = แดงอ่อน · ข้อกฎหมาย = ป้ายส้ม (เดิม) */
+body .gd-main .gd-letter { background: #FBF6EC; border-color: #EBDDBF; }
+body .gd-main .gd-flag { font-size: var(--t-small); line-height: 1.6; border-left: 3px solid #E06464; }
+body .gd-main .gd-facts { margin: 0 0 var(--s-1); }
+body .gd-main .gd-check { gap: var(--s-1); }
+body .gd-main .gd-ck { padding: 8px 10px; border-radius: 10px; font-size: var(--t-body); line-height: 1.55; }
+body .gd-main .gd-ck-b { width: 18px; height: 18px; margin-top: 4px; }
+/* หนังสือฉบับเต็มบนมือถือ: ไม่ต้องยืดหลบป้าย Q แล้ว */
+@media screen and (max-width: 600px) { body .gd-main .gd-a .gd-letter.full { margin: 10px -6px 4px; } }
+/* คอม: เว้นที่มากขึ้นนิดหน่อย แต่คงโครงเดียวกัน */
+@media (min-width: 900px) {
+  body .gd-main .gd-item { padding: 18px 22px; margin-bottom: 12px; }
+  body .gd-main .gd-item::before { left: 22px; top: 18px; width: 28px; height: 28px; font-size: 14px; }
+  body .gd-main .gd-item .gd-q { padding-left: 40px; min-height: 28px; }
+  body .gd-main .gd-a { line-height: 1.8; }
+}
+html.gd-dark body .gd-main .gd-a { background: none; border-color: #273447; color: #C3CCD8; }
+html.gd-dark body .gd-main .gd-letter { background: #131D2B; border-color: #2a3444; }
+/* แถบล่างมือถือ: เล็กลง โปร่งขึ้น */
+@media (max-width: 1023px) {
+  body .gd-dock { bottom: calc(8px + env(safe-area-inset-bottom)); padding: 4px; gap: 2px; border-radius: 16px; background: rgba(255, 255, 255, .86); grid-template-columns: 1fr 1fr 1fr 1.15fr; max-width: 420px; }
+  body .gd-dock button { min-height: 42px; font-size: 10.5px; border-radius: 12px; gap: 1px; }
+  body .gd-dock svg { width: 19px; height: 19px; }
+  body .gd-dock button.p { font-size: 12.5px; }
+  body.gd-has-dock { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  html.gd-dark body .gd-dock { background: rgba(17, 26, 39, .88); }
+}
+body .gd-main .gd-a > .gd-facts { margin: 0 0 8px; }
+body .gd-main .gd-a mark.gd-hl { font-weight: 600; }

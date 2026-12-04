@@ -528,7 +528,7 @@
       <p class="gd-disc">ข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำปรึกษากฎหมาย · ตัวบทที่อ้างอิงดึงจากคลังกฎหมายของ Vellum (ฉบับรวมกฤษฎีกา) · หากมีข้อพิพาทควรปรึกษาทนายความ</p>`;
 
     richAnswers(g);
-    $main.addEventListener('click', e => { const b = e.target.closest('button.gd-law'); if (b) return openCite(b); const mk = e.target.closest('.gd-a mark.gd-hl'); if (mk) openHl(mk); });
+    $main.addEventListener('click', e => { const b = e.target.closest('button.gd-law'); if (b) return openCite(b); const mk = e.target.closest('.gd-a mark.gd-hl'); if (mk && !mk.closest('.gd-ck, .gd-letter')) openHl(mk); });
     deskToc();
     readProgress(g);
     readNext(g);
@@ -620,7 +620,7 @@
         if (seen.has(label) || facts.length >= 2) continue; seen.add(label);
         const unit = m[3] || m[5]; facts.push(`<span class="gd-fact ${unit === 'บาท' || unit === 'เท่า' ? 'm' : 't'}"><span aria-hidden="true">${unit === 'บาท' || unit === 'เท่า' ? '฿' : '⏱'}</span>${esc(label)}</span>`);
       }
-      if (facts.length) item.querySelector('.gd-ans')?.insertAdjacentHTML('afterbegin', `<div class="gd-facts" aria-label="ตัวเลขสำคัญ">${facts.join('')}</div>`);
+      if (facts.length) (item.querySelector('.gd-a') || item.querySelector('.gd-ans'))?.insertAdjacentHTML('afterbegin', `<div class="gd-facts" aria-label="ตัวเลขสำคัญ">${facts.join('')}</div>`);
     });
   }
   // ตัวอย่างถ้อยคำ 3 แบบ: หนังสือ (แบบหนังสือไทย) / ข้อความแชต / ถ้อยคำในคำร้อง-เอกสาร — ใช้ข้อความเดิมของคู่มือ เติมแค่โครงหนังสือ
