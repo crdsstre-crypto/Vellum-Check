@@ -274,19 +274,20 @@
         finally { if (my === ticket) $res.removeAttribute('aria-busy'); }
       };
       // ---------- Smart Search: ผลเรียงตามความเกี่ยวข้อง + ตัวกรอง + แนะนำคำค้น ----------
-      let sType = '', sOff = 0, sLast = null, sIO = null;
-      const sUrl = o => '/api/guides/search?' + new URLSearchParams(Object.entries({ q, cat, type: sType, limit: 20, ...o }).filter(([, v]) => v !== '' && v != null)).toString();
+      let sType = '', sOff = 0, sLast = null, sIO = null, sSort = '', sSince = '';
+      const sUrl = o => '/api/guides/search?' + new URLSearchParams(Object.entries({ q, cat, type: sType, sort: sSort, since: sSince, limit: 20, ...o }).filter(([, v]) => v !== '' && v != null)).toString();
       const rx = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const markQ = (txt, hls) => { let h = esc(String(txt || '').replace(/\*\*/g, '')); const ts = [...new Set(hls || [])].filter(t => t && t.length >= 2).sort((a, b) => b.length - a.length).slice(0, 12); if (!ts.length) return h; return h.replace(new RegExp('(' + ts.map(t => rx(esc(t))).join('|') + ')', 'gi'), '<mark class="sr-hl">$1</mark>'); };
+      const markQ = (txt, hls, max = 3) => { let h = esc(String(txt || '').replace(/\*\*/g, '')); const ts = [...new Set(hls || [])].filter(t => t && t.length >= 2).sort((a, b) => b.length - a.length).slice(0, 12); if (!ts.length) return h; let n = 0; return h.replace(new RegExp('(' + ts.map(t => rx(esc(t))).join('|') + ')', 'gi'), m => (n++ < max ? `<mark class="sr-hl">${m}</mark>` : m)); };
+      const strongHl = (r, m) => { const g = new Set((r.groups || []).flatMap(x => x.alts)); const own = (m && m.hl || []).filter(t => g.has(t)); return own.length ? own : [...g]; };
       const WHERE = { title: 'ตรงชื่อเรื่อง', cover: 'ตรงหัวข้อ', card: 'ตรงสรุป', q: 'ตรงคำถามในคู่มือ', sec: 'ตรงหัวข้อย่อย', intro: 'ตรงบทนำ', cat: 'ตรงหมวด', ans: 'พบในเนื้อหา' };
       const TYPES = [['', 'ทั้งหมด'], ['problem', 'ปัญหากฎหมาย'], ['know', 'ความรู้ทางกฎหมาย'], ['doc', 'ตัวอย่างเอกสาร'], ['law', 'มาตรากฎหมาย'], ['qa', 'สถานการณ์ในชีวิตประจำวัน']];
-      const scard = c => { cardData.set(c.slug, c); const m = c.match || {}; const w = (m.where || []).filter(k => WHERE[k]); const tag = w.includes('title') ? WHERE.title : w.includes('cover') ? WHERE.cover : w.includes('card') ? WHERE.card : w.includes('q') ? WHERE.q : w[0] ? WHERE[w[0]] : '';
+      const scard = c => { cardData.set(c.slug, c); const m = c.match || {}; const hls = strongHl(sLast || {}, m);
         return `<article class="sr-card"><a class="sr-main" href="/guide/${esc(c.slug)}">
-          <span class="sr-meta"><span class="sr-cat">${c.categoryIcon ? esc(c.categoryIcon) + ' ' : ''}${esc(c.category)}</span>${m.type === 'problem' ? '<span class="sr-kind">ปัญหากฎหมาย</span>' : '<span class="sr-kind k">ความรู้</span>'}${m.doc ? '<span class="sr-kind d">มีตัวอย่างเอกสาร</span>' : ''}${tag ? `<span class="sr-why">${tag}</span>` : ''}</span>
-          <h3>${markQ(c.title, m.hl)}</h3>
-          ${m.snip?.text ? `<p class="sr-snip">${markQ(m.snip.text, m.hl)}</p>` : ''}</a>
-          ${m.snip?.q ? `<a class="sr-q" href="/guide/${esc(c.slug)}#${esc(m.snip.q.id)}"><span aria-hidden="true">💬</span><span>${markQ(m.snip.q.q, m.hl)}</span><em aria-hidden="true">›</em></a>` : ''}
-          <span class="sr-foot">${c.minutes ? `อ่าน ${toTh(c.minutes)} นาที` : ''}${c.updated ? ` · อัปเดต ${esc(thDate(c.updated))}` : ''}${typeof c.published === 'boolean' ? pubPill(c) : ''}</span></article>`; };
+          <span class="sr-cat">${c.categoryIcon ? `<span aria-hidden="true">${esc(c.categoryIcon)}</span>` : ''}${esc(c.category)}${m.doc ? '<span class="sr-doc">มีตัวอย่างเอกสาร</span>' : ''}</span>
+          <h3>${markQ(c.title, hls, 2)}</h3>
+          ${m.snip?.text ? `<p class="sr-snip">${markQ(m.snip.text, hls, 2)}</p>` : ''}
+          <span class="sr-foot">${c.minutes ? `<span>⏱ ${toTh(c.minutes)} นาที</span>` : ''}${c.updated ? `<span>อัปเดต ${esc(thDate(c.updated))}</span>` : ''}<span class="sr-go">อ่านต่อ <span aria-hidden="true">→</span></span></span></a>
+          ${typeof c.published === 'boolean' ? `<div class="sr-admin">${pubPill(c)}</div>` : ''}</article>`; };
       const qaHtml = (list, hls, all) => list.length ? `<section class="sr-block"><h3 class="sr-bh"><span aria-hidden="true">💬</span> สถานการณ์ที่ตรงกับคำค้น <small>คำถามในคู่มือ · กดแล้วไปที่ข้อนั้น</small></h3><div class="sr-qa">${list.map(x => `<a href="/guide/${esc(x.slug)}#${esc(x.id)}"><b>${markQ(x.q, hls)}</b><small>${x.categoryIcon ? esc(x.categoryIcon) + ' ' : ''}${esc(x.title)}</small></a>`).join('')}</div>${!all && list.length >= 6 ? '<button type="button" class="sr-link" data-stype="qa">ดูสถานการณ์ทั้งหมด ›</button>' : ''}</section>` : '';
       const lawHtml = secs => secs.length ? `<section class="sr-block"><h3 class="sr-bh"><span aria-hidden="true">⚖️</span> มาตรากฎหมายที่เกี่ยวข้อง <small>มาตราที่คู่มือชุดนี้อ้างบ่อย · กดอ่านตัวบทจริง</small></h3><div class="sr-law">${secs.map(c => `<span class="sr-lawi">${citeBtn({ law: c.law, sec: c.sec })}<a href="/guide/${esc(c.slug)}#${esc(c.id)}">ดูในคู่มือ ›</a></span>`).join('')}</div></section>` : '';
       const skel = () => `<div class="sr-skel" aria-hidden="true">${'<div><i></i><i></i><i></i></div>'.repeat(4)}</div>`;
@@ -296,19 +297,25 @@
         <div class="sr-sugg"><b>ดูตามหมวด</b>${all.map(c => `<button type="button" class="sr-chip c" data-scat="${esc(c.name)}">${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}</button>`).join('')}</div></div>`;
       const sRender = (r, more) => {
         sLast = r;
-        const hls = (r.items[0]?.match?.hl) || (r.groups || []).flatMap(g => g.alts);
+        const hls = strongHl(r);
         if (more) { $res.querySelector('.sr-list')?.insertAdjacentHTML('beforeend', r.items.map(scard).join('')); sMore(r); lazyCards(); return; }
         const f = r.facets || { types: {}, cats: [] }, T = f.types || {};
         const totalAll = sType || cat ? null : r.total;
         if (!r.total && !(r.qa || []).length && !(r.secs || []).length) { $res.innerHTML = sEmpty(r); return; }
         const cnt = k => k === '' ? (T.problem || 0) + (T.know || 0) : T[k] || 0;
-        $res.innerHTML = `<div class="sr-head" role="status" aria-live="polite"><p class="sr-count"><b>${sType === 'qa' ? toTh((r.qa || []).length) + ' สถานการณ์' : sType === 'law' ? toTh((r.secs || []).length) + ' มาตรา' : 'พบ ' + toTh(r.total.toLocaleString('en-US')) + ' เรื่อง'}</b> ที่เกี่ยวกับ “${esc(q)}”${r.loose ? ' <span class="sr-loose">ตรงในเนื้อหาเท่านั้น</span>' : ''}</p>
-            ${(r.fixes || []).length ? `<p class="sr-fix">ค้นหาด้วย ${r.fixes.map(([a, b]) => `<b>${esc(b)}</b> <small>(แทน “${esc(a)}”)</small>`).join(', ')}</p>` : ''}
-            ${(r.groups || []).length ? `<p class="sr-terms">ค้นจาก ${r.groups.map(g => `<span>${esc(g.label)}${g.alts.length > 1 ? `<small> · ${g.alts.slice(0, 3).filter(a => a !== g.label).map(esc).join(' · ')}</small>` : ''}</span>`).join('')}</p>` : ''}</div>
-          <div class="sr-filters"><nav class="sr-tabs" role="tablist" aria-label="ประเภทผลลัพธ์">${TYPES.map(([k, l]) => `<button type="button" role="tab" data-stype="${k}" aria-selected="${sType === k}"${cnt(k) || k === sType ? '' : ' disabled'}>${l}<span>${toTh(cnt(k))}</span></button>`).join('')}</nav>
-            ${f.cats.length > 1 || cat ? `<label class="sr-catsel"><span>หมวด</span><select data-scatsel><option value="">ทุกหมวด</option>${(cat && !f.cats.some(c => c.name === cat) ? [{ name: cat, count: 0, icon: '' }] : []).concat(f.cats).map(c => `<option value="${esc(c.name)}"${c.name === cat ? ' selected' : ''}>${esc(c.name)} (${toTh(c.count)})</option>`).join('')}</select></label>` : ''}</div>
-          ${sType === 'qa' ? qaHtml(r.qa || [], hls, true) : sType === 'law' ? lawHtml(r.secs || []) : `<div class="sr-list">${r.items.slice(0, 3).map(scard).join('')}${!sType ? qaHtml((r.qa || []).slice(0, 6), hls) : ''}${r.items.slice(3).map(scard).join('')}</div>${!sType && !r.offset ? lawHtml((r.secs || []).slice(0, 6)) : ''}<div class="sr-morebox"></div>`}
-          <p class="sr-note">ผลการค้นหามาจากคู่มือที่เผยแพร่แล้วเท่านั้น · เรียงตามความเกี่ยวข้อง · เป็นข้อมูลทั่วไป ไม่ใช่คำปรึกษากฎหมาย</p>`;
+        const nF = (sType ? 1 : 0) + (sSince ? 1 : 0) + (sSort ? 1 : 0);
+        const catAll = f.cats.reduce((n, c) => n + c.count, 0);
+        const terms = (r.groups || []).map(g => g.label).concat((r.groups || []).flatMap(g => g.alts.filter(a => a !== g.label).slice(0, 2))).filter((x, i, a) => a.indexOf(x) === i).slice(0, 6);
+        $res.innerHTML = `<div class="sr-head" role="status" aria-live="polite">
+            <div class="sr-top"><h2 class="sr-h">ผลการค้นหา</h2><span class="sr-n">${sType === 'qa' ? `<b>${toTh((r.qa || []).length)}</b> สถานการณ์` : sType === 'law' ? `<b>${toTh((r.secs || []).length)}</b> มาตรา` : `พบ <b>${toTh(r.total.toLocaleString('en-US'))}</b> เรื่อง`}</span></div>
+            <p class="sr-for">สำหรับ <q>${esc(q)}</q>${(r.fixes || []).length ? ` · ค้นด้วย <b>${r.fixes.map(([, b]) => esc(b)).join(', ')}</b>` : ''}${r.loose ? ' <span class="sr-loose">ตรงในเนื้อหาเท่านั้น</span>' : ''}</p>
+            ${terms.length > 1 ? `<div class="sr-rel" aria-label="คำที่เกี่ยวข้อง">${terms.map(t => `<button type="button" data-sq="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}</div>
+          <div class="sr-bar">
+            <nav class="sr-cats" aria-label="หมวด">${[{ name: '', icon: '', count: catAll }].concat(f.cats).map(c => `<button type="button" data-scat2="${esc(c.name)}" aria-pressed="${c.name === cat}">${c.icon ? `<span aria-hidden="true">${esc(c.icon)}</span>` : ''}${c.name ? esc(c.name) : 'ทุกหมวด'}<span class="n">${toTh(c.count)}</span></button>`).join('')}</nav>
+            <div class="sr-tools"><span class="sr-sortlbl">${sSort === 'latest' ? 'เรียงตามล่าสุด' : 'เรียงตามความเกี่ยวข้อง'}${sType ? ` · ${esc(TYPES.find(x => x[0] === sType)?.[1] || '')}` : ''}</span><button type="button" class="sr-fbtn" data-sfilter aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>ตัวกรอง${nF ? `<span class="sr-fn">${toTh(nF)}</span>` : ''}</button></div>
+          </div>
+          ${sType === 'qa' ? qaHtml(r.qa || [], hls, true) : sType === 'law' ? lawHtml(r.secs || []) : `<div class="sr-list">${r.items.slice(0, 3).map(scard).join('')}${!sType ? qaHtml((r.qa || []).slice(0, 4), hls) : ''}${r.items.slice(3).map(scard).join('')}</div>${!sType && !r.offset ? lawHtml((r.secs || []).slice(0, 6)) : ''}<div class="sr-morebox"></div>`}
+          <p class="sr-note">ผลการค้นหามาจากคู่มือที่เผยแพร่แล้ว · เป็นข้อมูลทั่วไป ไม่ใช่คำปรึกษากฎหมาย</p>`;
         sMore(r); lazyCards();
       };
       const sMore = r => {
@@ -318,6 +325,34 @@
         sIO?.disconnect(); const b = box.querySelector('.sr-more');
         if (b && 'IntersectionObserver' in window) { sIO = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { sIO.disconnect(); b.click(); } }, { rootMargin: '400px' }); sIO.observe(b); }
       };
+      function filterSheet(btn) {
+        const f = sLast?.facets || { types: {}, cats: [] }, T = f.types || {};
+        const d = new Date(), iso = x => x.toISOString().slice(0, 10);
+        const ago = n => { const x = new Date(d); x.setDate(x.getDate() - n); return iso(x); };
+        const DATES = [['', 'ทุกช่วงเวลา'], [ago(30), '30 วันล่าสุด'], [ago(90), '3 เดือนล่าสุด'], [`${d.getFullYear()}-01-01`, `ปีนี้ (${toTh(d.getFullYear() + 543)})`]];
+        const curDate = DATES.find(x => x[0] === sSince) ? sSince : '';
+        const radio = (name, val, label, cur, n) => `<label class="sf-opt"><input type="radio" name="${name}" value="${esc(val)}"${val === cur ? ' checked' : ''}><span>${label}</span>${n != null ? `<em>${toTh(n)}</em>` : ''}</label>`;
+        lastFocus = btn; removeSheet(); lastFocus = btn;
+        const bg = document.createElement('div'); bg.className = 'gd-sheet-bg sf-bg';
+        bg.innerHTML = `<div class="gd-sheet sf" role="dialog" aria-modal="true" aria-labelledby="sf-t"><div class="gd-grab" aria-hidden="true"></div>
+          <div class="gd-sheet-h"><h2 id="sf-t">ตัวกรองผลการค้นหา</h2><button class="gd-x" type="button" aria-label="ปิด">✕</button></div>
+          <form class="sf-form">
+            <fieldset><legend>เรียงตาม</legend><div class="sf-row">${radio('sort', '', 'ความเกี่ยวข้อง', sSort)}${radio('sort', 'latest', 'อัปเดตล่าสุด', sSort)}</div></fieldset>
+            <fieldset><legend>ประเภทเนื้อหา</legend><div class="sf-col">${TYPES.map(([k2, l]) => radio('type', k2, l, sType, k2 === '' ? (T.problem || 0) + (T.know || 0) : T[k2] || 0)).join('')}</div></fieldset>
+            <fieldset><legend>หมวดหมู่</legend><div class="sf-col">${radio('cat', '', 'ทุกหมวด', cat)}${f.cats.map(c => radio('cat', c.name, `${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}`, cat, c.count)).join('')}</div></fieldset>
+            <fieldset><legend>วันที่อัปเดต</legend><div class="sf-row wrap">${DATES.map(([v, l]) => radio('since', v, l, curDate)).join('')}</div></fieldset>
+            <div class="sf-act"><button type="button" class="sf-reset">ล้างตัวกรอง</button><button type="submit" class="sf-go">ดูผลลัพธ์</button></div>
+          </form></div>`;
+        const form = bg.querySelector('form');
+        form.addEventListener('submit', e => { e.preventDefault(); const v = new FormData(form); sSort = v.get('sort') || ''; sType = v.get('type') || ''; sSince = v.get('since') || ''; cat = v.get('cat') || ''; chips.forEach(x => { const on = x.dataset.cat === cat; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); closeSheet(); sReload(); });
+        bg.querySelector('.sf-reset').addEventListener('click', () => { form.querySelectorAll('input[value=""]').forEach(x => { x.checked = true; }); });
+        bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.gd-x')) closeSheet(); });
+        document.body.appendChild(bg); document.addEventListener('keydown', onKey); bg.querySelector('.gd-x').focus();
+      }
+      // ประวัติการค้นหา (เก็บเฉพาะในเครื่องนี้ ล้างได้)
+      const HKEY = 'gdSearchHist';
+      const histQ = () => { try { return JSON.parse(LS.get(HKEY) || '[]').filter(x => typeof x === 'string').slice(0, 8); } catch { return []; } };
+      const pushHist = v => { v = String(v || '').trim(); if (v.length < 2) return; LS.set(HKEY, JSON.stringify([v, ...histQ().filter(x => x !== v)].slice(0, 8))); };
       const sReload = async (more) => {
         const my = ++ticket;
         $main.classList.add('gd-searching');
@@ -327,6 +362,7 @@
           const r = await get(sUrl({ offset: more ? sOff : 0 }));
           if (my !== ticket) return;
           sRender(r, more);
+          if (!more && (r.total || (r.qa || []).length)) pushHist(q);
           try { const u = new URL(location.href); u.searchParams.set('q', q); history.replaceState(history.state, '', u.pathname + u.search); } catch {}
         } catch (e) {
           if (my !== ticket) return;
@@ -334,7 +370,9 @@
         } finally { if (my === ticket) $res.removeAttribute('aria-busy'); }
       };
       $res.addEventListener('click', e => {
-        const t = e.target.closest('[data-stype],[data-sq],[data-scat],[data-sretry],[data-snext]'); if (!t) return;
+        const t = e.target.closest('[data-stype],[data-sq],[data-scat],[data-scat2],[data-sretry],[data-snext],[data-sfilter]'); if (!t) return;
+        if (t.dataset.sfilter != null) { filterSheet(t); return; }
+        if (t.dataset.scat2 != null) { cat = t.dataset.scat2; chips.forEach(x => { const on = x.dataset.cat === cat; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); sReload(); return; }
         if (t.dataset.snext != null) { e.preventDefault(); t.disabled = true; sOff = +t.dataset.snext; sReload(true); return; }
         if (t.dataset.sretry != null) return sReload();
         if (t.dataset.stype != null) { sType = t.dataset.stype; sReload(); $res.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
@@ -351,7 +389,7 @@
         const lab = inp.closest('.gd-search'); if (!lab || lab.querySelector('.sr-x')) return;
         lab.classList.add('sr-box');
         lab.insertAdjacentHTML('afterbegin', '<svg class="sr-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>');
-        lab.insertAdjacentHTML('beforeend', '<button type="button" class="sr-x" aria-label="ล้างคำค้น">✕</button><div class="sr-sug" role="listbox" hidden></div>');
+        lab.insertAdjacentHTML('beforeend', '<button type="button" class="sr-x" aria-label="ล้างคำค้น">✕</button><div class="sr-sug" role="listbox" hidden></div>'); inp.placeholder = 'พิมพ์ปัญหาของคุณ เช่น เพื่อนยืมเงินไม่คืน'; if (lab.parentElement?.classList.contains('gd-msearch')) lab.insertAdjacentHTML('afterend', '<p class="sr-hint">พิมพ์เป็นประโยคได้เลย ไม่ต้องรู้ชื่อกฎหมาย</p>');
         inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list'); inp.setAttribute('aria-expanded', 'false');
         const box = lab.querySelector('.sr-sug'); const sid = 'srs' + Math.random().toString(36).slice(2, 7); box.id = sid; inp.setAttribute('aria-controls', sid);
         const close = () => { box.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); };
@@ -363,7 +401,7 @@
             const r = await get('/api/guides/suggest?q=' + encodeURIComponent(v));
             if (my !== sugTicket || document.activeElement !== inp) return;
             let i = 0, h = '';
-            if (!v) { if ((r.popular || []).length) h += `<p class="sr-sh">คำค้นยอดนิยม</p>` + r.popular.map(t => opt(i++, '🔥', esc(t), '', `data-sv="${esc(t)}"`)).join(''); }
+            if (!v) { const hq = histQ(); if (hq.length) h += `<p class="sr-sh">ค้นหาล่าสุด <button type="button" class="sr-hclr" data-hclr>ล้าง</button></p>` + hq.map(t => opt(i++, '🕘', esc(t), '', `data-sv="${esc(t)}"`)).join(''); if ((r.popular || []).length) h += `<p class="sr-sh">คำค้นยอดนิยม</p>` + r.popular.map(t => opt(i++, '🔥', esc(t), '', `data-sv="${esc(t)}"`)).join(''); }
             else {
               if ((r.terms || []).length) h += `<p class="sr-sh">คำค้นใกล้เคียง</p>` + r.terms.map(t => opt(i++, '🔎', markQ(t, [v]), '', `data-sv="${esc(t)}"`)).join('');
               if ((r.titles || []).length) h += `<p class="sr-sh">คู่มือที่ตรง${r.via ? ` “${esc(r.via)}”` : ''}${r.total ? ` · ทั้งหมด ${toTh(r.total)} เรื่อง` : ''}</p>` + r.titles.map(c => opt(i++, esc(c.categoryIcon || '📘'), esc(c.title), esc(c.category), `data-sg="${esc(c.slug)}"`)).join('');
@@ -384,6 +422,7 @@
         });
         box.addEventListener('mousedown', e => e.preventDefault());
         box.addEventListener('click', e => {
+          if (e.target.closest('[data-hclr]')) { LS.set(HKEY, '[]'); close(); inp.focus(); return; }
           const o = e.target.closest('.sr-opt'); if (!o) return; close();
           if (o.dataset.sg) { location.href = '/guide/' + o.dataset.sg; return; }
           if (o.dataset.sc) { cat = o.dataset.sc; chips.forEach(x => { const on = x.dataset.cat === cat; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); }

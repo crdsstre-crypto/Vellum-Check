@@ -291,7 +291,7 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
       const admin = await viewerIsAdmin(req), qs = req.query || {};
       const q = str(qs.q, 100); if (!q) return sendJson(req, res, { total: 0, items: [], empty: true });
       const type = ['problem', 'know', 'doc', 'qa', 'law'].includes(qs.type) ? qs.type : '';
-      const out = getFinder().search(q, { cat: str(qs.cat, 80), type, offset: int(qs.offset, 0, 0, 1e5), limit: int(qs.limit, 20, 1, 40), admin, visible: c => visible(c),
+      const out = getFinder().search(q, { cat: str(qs.cat, 80), type, sort: qs.sort === 'latest' ? 'latest' : '', since: str(qs.since, 10), offset: int(qs.offset, 0, 0, 1e5), limit: int(qs.limit, 20, 1, 40), admin, visible: c => visible(c),
         decorate: c => admin ? { ...c, published: visible(c), lv: lvOf(c.slug) } : c });
       sendJson(req, res, { ...out, isAdmin: admin });
     } catch (e) { console.error('[guides] search:', e.message); sendJson(req, res, { error: 'ระบบค้นหาขัดข้อง' }, 500); }

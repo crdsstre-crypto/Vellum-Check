@@ -176,7 +176,7 @@ export function buildSearch(index, dir) {
     return { text: String(card).replace(/\*\*/g, '').slice(0, 220), q: bestQ && bq >= Math.max(1, has(card)) ? { id: bestQ.id, q: bestQ.q } : null };
   };
 
-  function search(q, { cat = '', type = '', offset = 0, limit = 20, visible = () => true, admin = false, decorate = c => c } = {}) {
+  function search(q, { cat = '', type = '', sort = '', since = '', offset = 0, limit = 20, visible = () => true, admin = false, decorate = c => c } = {}) {
     const { groups, fixes } = parse(q);
     if (!groups.length) return { total: 0, items: [], groups: [], fixes, facets: { types: {}, cats: [] }, qa: [], secs: [], empty: true };
     let res = [];
@@ -191,6 +191,9 @@ export function buildSearch(index, dir) {
     res = strongRes.filter(([r]) => r.s >= top * 0.3);
     if (res.length > 60) res = res.filter(([r]) => r.s >= top * 0.42);
     // ตัวกรอง/สรุปจำนวน (ก่อนแบ่งหน้า)
+    // ตัวกรองวันที่อัปเดต (ก่อนนับจำนวนต่อหมวด/ประเภท จะได้ตรงกับที่เห็น)
+    if (/^\d{4}-\d{2}-\d{2}$/.test(since)) res = res.filter(([, d]) => String(d.x.card.updated || '') >= since);
+    if (sort === 'latest') res = [...res].sort((a, b) => String(b[1].x.card.updated || '').localeCompare(String(a[1].x.card.updated || '')) || b[0].s - a[0].s);
     const types = { problem: 0, know: 0, doc: 0 }, cats = new Map();
     for (const [, d] of res) { types[d.type]++; if (d.doc) types.doc++; const c = d.x.card; const k = cats.get(c.category) || { name: c.category, icon: c.categoryIcon || '', count: 0 }; k.count++; cats.set(c.category, k); }
     let list = res;
