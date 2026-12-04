@@ -563,7 +563,7 @@
   // ---------- คำตอบหลายหน้าตา: ตัวเลขสำคัญ / เช็กลิสต์กดติ๊กได้ / ตัวอย่างข้อความแบบกระดาษ (แปลงจากข้อความเดิม ไม่แก้เนื้อหา) ----------
   const CHK_KEY = 'gdChk';
   const FACT_RE = /(ภายใน|ไม่เกิน|อย่างน้อย|ล่วงหน้า(?:อย่างน้อย)?|ไม่น้อยกว่า|นับแต่)\s*([0-9๐-๙][0-9๐-๙,]*)\s*(วัน|เดือน|ปี|ชั่วโมง|บาท)|([0-9๐-๙][0-9๐-๙,]*)\s*(เท่า)ของ/g;
-  const LETTER_Q = /(ตัวอย่าง|หนังสือ(?!รับรอง)|ข้อความ|คำร้อง|เขียน|พูดว่า|พูดยังไง|พูดอย่างไร|แจ้งยังไง|แจ้งอย่างไร|ประโยค|ทักไป|ส่งข้อความ|จดหมาย|บอกว่าอะไร|พูดอะไร)/;
+  const LETTER_Q = /(ตัวอย่าง|เขียนอย่างไร|เขียนยังไง|เขียนว่า|เขียนอะไร|ร่าง|ข้อความ|พูดว่า|พูดยังไง|พูดอย่างไร|แจ้งยังไง|แจ้งอย่างไร|ประโยค|ทักไป|ส่งข้อความ|บอกว่าอะไร|พูดอะไร)/, LETTER_NOT = /(ไหม|หรือไม่|หรือเปล่า|ได้ไหม)\s*[?？]?\s*$/;
   const balanced = h => ['span', 'mark', 'b', 'a', 'button'].every(t => (h.match(new RegExp('<' + t + '[\\s>]', 'g')) || []).length === (h.match(new RegExp('</' + t + '>', 'g')) || []).length);
   const chkAll = () => { try { return JSON.parse(LS.get(CHK_KEY) || '{}') || {}; } catch { return {}; } };
   function richAnswers(g) {
@@ -590,12 +590,17 @@
         }
       }
       // ตัวอย่างข้อความ/หนังสือ: เฉพาะคำถามที่ถามหาถ้อยคำ
-      if (!changed && LETTER_Q.test(q)) {
-        h = h.replace(/(?:&quot;|“|")((?:(?!&quot;|”|").){40,}?)(?:&quot;|”|")/, (all, inner) => {
-          if (!balanced(inner) || /<a[\s>]/.test(inner) || /[?？]\s*(<\/[a-z]+>\s*)*$/.test(inner)) return all;
-          changed = true;
-          return docHtml(q, inner);
-        });
+      if (!changed && LETTER_Q.test(q) && !LETTER_NOT.test(q)) {
+        // หาเครื่องหมายคำพูดเฉพาะในข้อความ ไม่ใช่ในแท็ก HTML (class="…")
+        const mask = h.replace(/<[^>]*>/g, t => '\u0001'.repeat(t.length));
+        const m = /(?:&quot;|“|")((?:(?!&quot;|”|").){40,}?)(?:&quot;|”|")/.exec(mask);
+        if (m) {
+          const inner = h.slice(m.index + m[0].indexOf(m[1]), m.index + m[0].indexOf(m[1]) + m[1].length);
+          if (balanced(inner) && !/<a[\s>]/.test(inner) && !/[?？]\s*(<\/[a-z]+>\s*)*$/.test(inner)) {
+            h = h.slice(0, m.index) + docHtml(q, inner) + h.slice(m.index + m[0].length);
+            changed = true;
+          }
+        }
       }
       if (changed) { const d = document.createElement('div'); d.className = a.className; d.innerHTML = own ? `<span class="gd-ownx gd-ownb">${pill}${h}</span>` : h; d.querySelectorAll('.gd-letter').forEach(l => { const m = l.closest('mark'); if (m) m.replaceWith(...m.childNodes); l.querySelectorAll('mark').forEach(x => x.replaceWith(...x.childNodes)); }); a.replaceWith(d); updCk(d); }
       // ตัวเลขสำคัญ ไม่เกิน 2 ค่า แสดงเป็นป้ายใหญ่เหนือคำตอบ
