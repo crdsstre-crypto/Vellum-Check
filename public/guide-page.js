@@ -251,12 +251,15 @@
         </aside>` : '';
       $main.innerHTML = `<h1 class="gd-lh">รู้ก่อนเซ็น<em>เรื่องที่คุณเจอ</em></h1>
         <p class="gd-lsub">อ่านง่าย ภาษาง่าย พร้อมตัวบทจริงทุกข้อ</p>
+        ${LS.get('gdIntroHide') ? '' : `<div class="gd-intro"><button type="button" class="gd-intro-go" aria-label="ดูคลิปวิธีใช้ Vellum เรียนรู้ 28 วินาที"><span class="gd-intro-th" aria-hidden="true"><img src="/guide-media/intro-howto.jpg" alt="" width="54" height="96" loading="lazy"><i>▶</i></span><span class="gd-intro-t"><b>ใช้ Vellum เรียนรู้ยังไง?</b><small>ดูคลิป 28 วินาที · พิมพ์ปัญหา → เจอคู่มือ → เห็นมาตราที่อ้างอิง</small></span></button><button type="button" class="gd-intro-x" aria-label="ซ่อนคลิปแนะนำ">✕</button></div>`}
         ${d.isAdmin ? `<div class="gd-draft gd-adminbar">🛠️ แอดมิน · คนทั่วไปเห็น <b data-pubtotal>${toTh((d.pub?.total || 0).toLocaleString('en-US'))}</b> จาก ${toTh((d.pub?.all || 0).toLocaleString('en-US'))} เรื่อง · กด 🔒/👁 บนการ์ด หรือปุ่มข้างชื่อหมวด เพื่อเปิด/ปิดให้คนทั่วไปอ่าน${d.pub && !d.pub.ready ? ' · ⚠️ ฐานข้อมูลยังไม่พร้อม' : ''}${d.audit ? `<div class="gd-auditbar">ผลตรวจอัตโนมัติ (${esc(thDate(d.audit.at))}):${['red', 'yellow', 'green'].map(k => `<button type="button" data-lvf="${k}">${LVI[k]} ${toTh((d.audit.levels[k] || 0).toLocaleString('en-US'))} ${{ red: 'ต้องแก้', yellow: 'ควรดู', green: 'ผ่าน' }[k]}</button>`).join('')}</div>` : ''}<br><small>เปิดให้อ่านได้ ≠ ตรวจโดยนักกฎหมาย — เรื่องที่ยังไม่ตรวจจะขึ้นป้าย "รอนักกฎหมายตรวจ" ให้ผู้อ่านเห็นเสมอ</small></div>` : ''}
         <div class="gd-msearch"><label class="gd-search"><span class="gd-sr">ค้นหาคู่มือ</span><input type="search" placeholder="ค้นหา เช่น ไล่ออก เงินประกัน" autocomplete="off" maxlength="80"></label></div>
         <div class="gd-hot" aria-label="คำค้นยอดนิยม"><span>ค้นบ่อย:</span>${HOT.map(t => `<button type="button" data-hot="${esc(t)}">${esc(t)}</button>`).join('')}</div>
         ${all.length > 1 ? `<nav class="gd-chips" aria-label="เลือกหมวด"><button type="button" class="on" aria-pressed="true" data-cat="">ทั้งหมด</button>${all.map(c => `<button type="button" aria-pressed="false" data-cat="${esc(c.name)}">${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}</button>`).join('')}</nav>` : ''}
         <div class="gd-lay">${side}<div class="gd-lmain"><div class="gd-res"></div></div></div>`;
       const $res = $main.querySelector('.gd-res');
+      $main.querySelector('.gd-intro-x')?.addEventListener('click', e => { LS.set('gdIntroHide', '1'); e.currentTarget.closest('.gd-intro').remove(); });
+      $main.querySelector('.gd-intro-go')?.addEventListener('click', e => introVideo(e.currentTarget));
       const chips = [...$main.querySelectorAll('.gd-chips button, .gd-side-c')];
       const $qs = [...$main.querySelectorAll('.gd-search input')], $q = $qs.find(x => x.offsetParent) || $qs[0];
       let cat = '', q = '', ticket = 0, lvF = '';
@@ -2139,6 +2142,17 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F08A24; color: #1b
 
   // ---------- แผ่นตัวบท ----------
   let lastFocus = null;
+  function introVideo(btn) {
+    const prev = document.activeElement || btn;
+    const bg = document.createElement('div'); bg.className = 'gd-vid-bg';
+    bg.innerHTML = `<div class="gd-vid" role="dialog" aria-modal="true" aria-label="คลิปวิธีใช้ Vellum เรียนรู้"><button type="button" class="gd-vid-x" aria-label="ปิดคลิป">✕</button><video src="/guide-media/intro-howto.mp4" poster="/guide-media/intro-howto.jpg" controls autoplay playsinline preload="metadata"></video><p>ตัวอย่างในคลิป: เรื่องโดนเลิกจ้าง · ข้อมูลทั่วไป ไม่ใช่คำปรึกษากฎหมาย</p></div>`;
+    document.body.appendChild(bg); document.body.classList.add('gd-vid-on');
+    const v = bg.querySelector('video'), x = bg.querySelector('.gd-vid-x');
+    const close = () => { try { v.pause(); } catch {} bg.remove(); document.body.classList.remove('gd-vid-on'); removeEventListener('keydown', key); prev?.focus?.(); };
+    const key = e => { if (e.key === 'Escape') close(); };
+    x.addEventListener('click', close); bg.addEventListener('click', e => { if (e.target === bg) close(); }); addEventListener('keydown', key);
+    x.focus();
+  }
   // ปิดแผ่น: ถ้าแผ่นตัวบทเปิดผ่านประวัติเบราว์เซอร์ (อ่านต่อกันหลายมาตรา) ให้ย้อนประวัติทั้งชุดทีเดียว → กด Back ไม่ต้องกดหลายครั้ง
   let afterClose = null;
   function removeSheet() { document.querySelector('.gd-sheet-bg')?.remove(); document.removeEventListener('keydown', onKey); try { speechSynthesis.cancel(); } catch {} }
