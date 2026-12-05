@@ -115,8 +115,8 @@
       "panel": {
         "scene": "anfarm",
         "mood": "cross+wink+money+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ต้อนเข้าไป **โทษหนักกว่า** ปล่อยปละ"
       },
       "items": [

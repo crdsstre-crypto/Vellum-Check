@@ -2452,6 +2452,62 @@ RECIPES[:0] = [
  ('hide-evidence-seized-assets', 'hdcourt', (-20, 380), lambda: BG('court', 'L') + big(evidenceroom(116), 134, 1.1) + sign2(226, 'ของที่ส่งศาล', 'ห้ามทำหาย', '#c0392b')),
 ]
 
+# ชุด v31 (เรื่อง 503–509)
+def juicebar(x0, w=84):
+    return counter(x0, w, '#fff4c8', '#e85a8a') + ''.join(f'<path d="M{x0+12+i*20} 112l-2-18h14l-2 18z" fill="{c}"/><path d="M{x0+18+i*20} 94l3-8" stroke="#3a3a42" stroke-width="1.4"/>' for i, c in enumerate(['#f2c832', '#f27a8a', '#7ab86a'])) + f'<rect x="{x0+w-18}" y="88" width="12" height="24" rx="2" fill="#c8ccd4"/><path d="M{x0+w-16} 88v-6h8v6" fill="#e8eef2"/>'
+def curry_pot(x, y=116):
+    return f'<g filter="{SH}"><path d="M{x-16} {y}v-16q0-3 3-3h26q3 0 3 3v16z" fill="#8a8f9a"/></g><ellipse cx="{x}" cy="{y-19}" rx="15" ry="3" fill="#c0603a"/>' + steam(x, y-24) + f'<path d="M{x+18} {y-24}l6-10h6l-2 10z" fill="#5ab05a"/><path d="M{x+20} {y-24}q4 4 2 8" stroke="#5ab05a" stroke-width="1.4" fill="none"/>'
+def firstaid(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-14}" y="{y-14}" width="28" height="14" rx="2" fill="#fff"/></g><rect x="{x-16}" y="{y-16}" width="32" height="4" rx="1.5" fill="#d9363e"/><path d="M{x-3} {y-11}h6v3h3v6h-3v3h-6v-3h-3v-6h3z" fill="#d9363e"/>'
+def openedenv(x, y=116):
+    return f'<g transform="rotate(-6 {x} {y-10})"><g filter="{SH}"><rect x="{x-18}" y="{y-18}" width="36" height="18" rx="1.5" fill="#f6efdc"/></g><path d="M{x-18} {y-18}l18 -12 18 12" fill="#ece2c8" stroke="#d8ccb0"/><rect x="{x-10}" y="{y-26}" width="20" height="14" fill="#fff"/><text x="{x}" y="{y-16}" font-size="4.4" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">ลับ</text></g>'
+def recipebook(x, y=116):
+    return f'<g filter="{SH}"><path d="M{x-20} {y}v-14q10-4 20 0q10-4 20 0v14q-10-4-20 0q-10-4-20 0z" fill="#fff6dc"/></g><path d="M{x} {y-14}v14" stroke="#c8a070"/><text x="{x-10}" y="{y-6}" font-size="4.6" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">สูตร</text>' + padlock(x+12, y-4)
+def sidewalk_boxes(x, y=146):
+    return sidewalk(x-50, x+60) + box(x-30, y, 28, 20, '#d8b080') + box(x-26, y-20, 22, 16, '#e0bc8c') + crate(x+4, y, w=32, h=18) + ''.join(fruit(x+10+i*7, y-20, '#e8833a', 4) for i in range(3))
+def dirtywater(x, y=150):
+    return f'<ellipse cx="{x}" cy="{y}" rx="40" ry="6" fill="#6a7a5a" opacity=".85"/><path d="M{x-30} {y-3}q6-4 12 0" stroke="#a8b890" stroke-width="1.4" fill="none"/>' + ''.join(f'<path d="M{x-24+i*14} {y-1}q3-3 6 0q-3 3-6 0z" fill="#c8ccd4"/>' for i in range(4)) + pail(x+52, y-4, '#5a8aa8')
+def notice_door(x, y=146):
+    return door204(x, y, 'ร้าน', False) + f'<g transform="rotate(-3 {x} {y-40})"><g filter="{SH}"><rect x="{x-12}" y="{y-52}" width="24" height="20" fill="#fff"/></g><rect x="{x-12}" y="{y-52}" width="24" height="5" fill="#e07f1f"/><text x="{x}" y="{y-38}" font-size="4" text-anchor="middle" fill="#2a2a32" font-weight="900" font-family="sans-serif">เทศกิจ</text></g>'
+def horsecart(x, y=146):
+    return (shadow(x, y, 34, .15) + f'<g filter="{SH}"><path d="M{x-40} {y-20}q-2-12 10-14h14l6-12h6l-2 10q8 2 8 12v6z" fill="#a87a4a"/></g><path d="M{x-36} {y-12}l-2 12M{x-28} {y-12}l-1 12M{x-6} {y-12}l1 12M{x+2} {y-12}l2 12" stroke="#8a5a32" stroke-width="2.4"/>'
+            f'<path d="M{x-6} {y-30}l6-14 4 2-4 12" fill="#a87a4a"/><path d="M{x+4} {y-22}h18" stroke="#6a4426" stroke-width="2"/><rect x="{x+20}" y="{y-34}" width="24" height="18" rx="2" fill="#c0392b"/><circle cx="{x+30}" cy="{y-8}" r="8" fill="none" stroke="#5a3a24" stroke-width="2.4"/><path d="M{x+30} {y-16}v16M{x+22} {y-8}h16" stroke="#5a3a24"/>')
+def goat(x, y=146):
+    return shadow(x, y, 12, .14) + f'<ellipse cx="{x}" cy="{y-14}" rx="12" ry="7" fill="#f6f2ec"/><path d="M{x-8} {y-8}v8M{x-3} {y-8}v8M{x+4} {y-8}v8M{x+9} {y-8}v8" stroke="#5a5a5a" stroke-width="1.6"/><path d="M{x+10} {y-18}l6-4 4 2-2 6-6 0z" fill="#f6f2ec"/><path d="M{x+16} {y-22}l2-4M{x+18} {y-21}l3-3" stroke="#8a7a6a"/><circle cx="{x+17}" cy="{y-17}" r=".8" fill="#2a2a32"/>'
+def vegbed(x0, w=80, y=146):
+    return f'<rect x="{x0}" y="{y-8}" width="{w}" height="8" rx="2" fill="#8a5a32"/>' + ''.join(f'<path d="M{x0+6+i*12} {y-8}q-5-8 0-12q5 4 0 12z" fill="#5ab05a"/><path d="M{x0+6+i*12} {y-8}q4-6 8-6" stroke="#4a9a4a" fill="none"/>' for i in range(int(w/12)))
+def doglead(x, y=146):
+    return dog(x, y+6, '#6a4a32', 1.0)
+def usedscooters(x, y=146):
+    return scooter_r(x, y) + V.scooter(x+46, y, '#c0392b').replace("'+k+'", K) + label(x+20, y-50, 'ผ่อนได้', bg='#fff', fg='#c0392b', fs=5.6)
+def creditcard(x, y=116, c='#3d7ea6'):
+    return f'<g transform="rotate(-8 {x} {y-6})"><g filter="{SH}"><rect x="{x-12}" y="{y-14}" width="24" height="15" rx="2" fill="{c}"/></g><rect x="{x-9}" y="{y-10}" width="6" height="4" rx="1" fill="#e8c04a"/><path d="M{x-9} {y-3}h16" stroke="#fff" stroke-width="1" opacity=".7"/></g>'
+def edc(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-10}" y="{y-24}" width="20" height="24" rx="3" fill="#3a3a48"/></g><rect x="{x-7}" y="{y-21}" width="14" height="7" rx="1" fill="#bfe8c8"/>' + ''.join(f'<rect x="{x-7+(i%3)*5}" y="{y-12+(i//3)*4}" width="4" height="3" rx=".6" fill="#8a8f9a"/>' for i in range(6)) + f'<rect x="{x-12}" y="{y-26}" width="8" height="5" rx="1" fill="#e85a3a" opacity=".9"/>'
+RECIPES[:0] = [
+ ('food-adulteration-shop-crime', 'fdcolor', (-20, 380), lambda: BG('shop', 'R') + big(juicebar(184, 80), 222, 1.06) + sign2(124, 'ปลอมปนแล้วขาย', 'ผิดอาญา', '#c0392b')),
+ ('food-adulteration-shop-crime', 'fdpoison', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(132, 146, 64) + curry_pot(126), 132, 1.15) + sign2(226, 'เจือของมีพิษ', 'จำคุก 6 เดือน–10 ปี', '#c0392b')),
+ ('food-adulteration-shop-crime', 'fdchoke', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 64) + firstaid(124) + cup(152, 116), 132, 1.15) + sign2(226, 'เห็นคนอันตราย', 'ช่วยได้ต้องช่วย', '#2e8a6a')),
+ ('shop-secret-letter-leak', 'scletter', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + openedenv(218), 218, 1.15) + openedenv(236, 146) + sign2(124, 'เปิดซองของคนอื่น', 'ผิดอาญา', '#c0392b')),
+ ('shop-secret-letter-leak', 'scauditor', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + ledger(112, 98) + lockedfile(150), 132, 1.15) + sign2(226, 'ผู้สอบบัญชีเปิดความลับ', 'ผิดกฎหมาย', '#c0392b')),
+ ('shop-secret-letter-leak', 'screcipe', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(132, 146, 64) + recipebook(128) + saucebottles(160, 116), 132, 1.1) + sign2(226, 'สูตรลับของร้าน', 'ห้ามเอาไปใช้', '#c0392b')),
+ ('shopfront-sidewalk-petty', 'sfsidewalk', (-20, 380), lambda: BG('shop', 'R') + big(sidewalk_boxes(214), 214, 1.1) + sign2(124, 'วางของเกะกะทางเท้า', 'ปรับไม่เกิน 5,000', '#e07f1f')),
+ ('shopfront-sidewalk-petty', 'sfdirty', (-20, 380), lambda: BG('outdoor', 'L') + big(dirtywater(112) + crate(150, 146, w=30, h=18), 132, 1.15) + sign2(226, 'น้ำเสียเปรอะคน', 'ผิดลหุโทษ', '#c0392b')),
+ ('shopfront-sidewalk-petty', 'sforder', (-20, 380), lambda: BG('shop', 'L') + big(notice_door(132), 132, 1.0) + sign2(226, 'คำสั่งเจ้าพนักงาน', 'ต้องทำตาม', '#e07f1f')),
+ ('shop-animals-petty-crime', 'anfierce', (-20, 380), lambda: BG('outdoor', 'R') + big(dog(214, 152, '#6a4a32', 1.4) + plant(256, 146, .8), 220, 1.0) + sign2(124, 'ปล่อยสัตว์ดุเดินลำพัง', 'ผิดลหุโทษ', '#c0392b')),
+ ('shop-animals-petty-crime', 'anwork', (-20, 380), lambda: BG('outdoor', 'L') + big(horsecart(120), 124, 1.0) + sign2(226, 'ใช้สัตว์แก่ทำงานเกิน', 'ผิดกฎหมาย', '#c0392b')),
+ ('shop-animals-petty-crime', 'anfarm', (-20, 380), lambda: BG('outdoor', 'L') + big(vegbed(96, 70) + goat(140) + goat(170), 136, 1.1) + sign2(226, 'ต้อนสัตว์เข้าแปลงคนอื่น', 'โทษหนักกว่าปล่อย', '#c0392b')),
+ ('shop-credit-hidden-fees-usury', 'usfake', (-20, 380), lambda: BG('parts', 'R') + big(usedscooters(190), 214, 1.0) + sign2(124, 'เขียนยอดกู้เท็จ', 'ปิดดอกเบี้ย = ผิด', '#c0392b')),
+ ('shop-credit-hidden-fees-usury', 'usbenefit', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 64) + doc2(112, 80, 'ค่าธรรมเนียม', '#e07f1f') + cashstack(150, 116, 'แฝง'), 132, 1.15) + sign2(226, 'เรียกประโยชน์อื่น', 'ผิดเหมือนกัน', '#c0392b')),
+ ('shop-credit-hidden-fees-usury', 'usbuyer', (-20, 380), lambda: BG('outdoor', 'L') + big(woodhouse(128, 146, 66) + streetlamp(172), 140, 1.0) + sign2(226, 'รู้ที่มาแล้วยังทวง', 'โทษเท่ากัน', '#c0392b')),
+ ('card-skimming-at-shop', 'skdevice', (-20, 380), lambda: BG('cosmetic', 'R') + big(counter(186, 72, '#fde2ec', '#b85a8a') + edc(222, 118), 222, 1.08) + sign2(124, 'มีเครื่องก๊อปบัตร', 'จำคุก 1–5 ปี', '#c0392b')),
+ ('card-skimming-at-shop', 'skother', (-20, 380), lambda: BG('shop', 'L') + big(counter(100, 64, '#e8f4ec', '#2e8a6a', y=122) + register(120, 112) + creditcard(154, 120), 132, 1.1) + sign2(226, 'ใช้บัตรคนอื่น', 'จำคุกไม่เกิน 5 ปี', '#c0392b')),
+ ('card-skimming-at-shop', 'skheavier', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + creditcard(120, 116, '#c8902a') + calc(152, 116), 132, 1.2) + sign2(226, 'บัตรเครดิต', 'โทษหนักขึ้นกึ่งหนึ่ง', '#c0392b')),
+ ('shop-false-docs-crime', 'fdforge', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(222, 146, 64) + landtitle(206, 84) + magnifier(246, 110, 6, 80), 222, 1.15) + sign2(124, 'ปลอมโฉนด / ตั๋วเงิน', 'จำคุก 1–10 ปี', '#c0392b')),
+ ('shop-false-docs-crime', 'fdregister', (-20, 380), lambda: BG('gov', 'L') + big(counter(100, 64, '#e8eef6', '#2e4a7a', y=122) + doc2(116, 86, 'จดทะเบียน', '#c0392b') + stamp(152, 120), 132, 1.1) + sign2(226, 'ให้ จนท. จดเท็จ', 'จำคุกไม่เกิน 3 ปี', '#c0392b')),
+ ('shop-false-docs-crime', 'fdaudit', (-20, 380), lambda: BG('office', 'L') + big(counter(100, 64, '#e8e0cc', '#2e6a4a', y=122) + doc2(116, 86, 'งบการเงิน', '#c0392b') + stamp(152, 120), 132, 1.1) + sign2(226, 'รับรองเท็จ + เอาไปใช้', 'ผิดทั้งคู่', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
