@@ -2804,6 +2804,33 @@ RECIPES[:0] = [
  ('bankrupt-court-evidence-keep', 'bkpost', (-20, 380), lambda: BG('outdoor', 'L') + big(postbox(124), 124, 1.15) + sign2(226, 'ส่งหมาย', 'ไปรษณีย์ลงทะเบียนได้', '#e07f1f')),
 ]
 
+# ชุด v37 (เรื่อง 461–467)
+def passportdesk(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-12}" y="{y-20}" width="24" height="20" rx="2" fill="#7a1e2e"/></g><circle cx="{x}" cy="{y-11}" r="4.4" fill="none" stroke="#e8c04a" stroke-width="1.2"/><path d="M{x-6} {y-4}h12" stroke="#e8c04a" stroke-width="1"/>'
+RECIPES[:0] = [
+ ('contract-farming-shop-buyer-rules', 'fbmango', (-20, 380), lambda: BG('outdoor', 'L') + big(mangotree(122, 146, 0), 122, 1.0) + sign2(226, 'สัญญาขาดรายละเอียด', 'เกษตรกรเลือกได้', '#2e8a6a')),
+ ('contract-farming-shop-buyer-rules', 'fbsplit', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + twoforms(218, 116), 218, 1.12) + sign2(124, 'แบ่งสัญญาเลี่ยง กม.', 'ทำไม่ได้', '#c0392b')),
+ ('contract-farming-shop-buyer-rules', 'fboffice', (-20, 380), lambda: BG('shop', 'L') + big(fertbags(124), 124, 1.3) + sign2(226, 'ปุ๋ยที่ร้านกำหนด', 'มีปัญหา ร้านรับผิด', '#e07f1f')),
+ ('condo-company-turns-foreign-nominee', 'cnfashion', (-20, 380), lambda: BG('shop', 'L') + big(mannequin(110) + mannequin(146), 128, 1.0) + sign2(226, 'บริษัทกลายเป็นต่างด้าว', 'แจ้งใน 60 วัน', '#3d7ea6')),
+ ('condo-company-turns-foreign-nominee', 'cnnominee', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(218, 146, 70) + doc2(206, 80, 'โฉนดห้องชุด', '#c0392b') + passportdesk(240, 116), 218, 1.1) + sign2(124, 'ถือห้องแทนต่างชาติ', 'จำคุกได้', '#c0392b')),
+ ('condo-company-turns-foreign-nominee', 'cnoffice', (-20, 380), lambda: BG('outdoor', 'L') + big(govbuilding(124, 146, 100), 124, 0.95) + sign2(226, 'เจ้าพนักงาน', 'แจ้งกรมที่ดิน', '#5a5f6a')),
+ ('cafe-ride-architect-plan-rules', 'crfamily', (-20, 380), lambda: BG('home', 'L') + big(slide(124), 124, 1.05) + sign2(226, 'เครื่องเล่นใหญ่', 'อาจนับเป็นอาคาร', '#e07f1f')),
+ ('cafe-ride-architect-plan-rules', 'crplan', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + firemap2(200, 84, 40, 32) + exitsign(244, 96), 218, 1.08) + sign2(124, 'ทางหนีไฟ', 'ต้องตรวจทุกครั้ง', '#c0392b')),
+ ('cafe-ride-architect-plan-rules', 'croffice', (-20, 380), lambda: BG('outdoor', 'L') + big(minitrain(124), 124, 1.0) + sign2(226, 'รัฐมนตรีสั่งแก้', 'ทำใน 120 วัน', '#7a5ab0')),
+ ('neighbor-illegal-build-victim', 'nbmango', (-20, 380), lambda: BG('outdoor', 'L') + big(scaffold(110, 146, 64, 80) + crack(150, 100), 124, 1.0) + sign2(226, 'อยู่ติดกัน', 'นับเป็นผู้เสียหาย', '#c0392b')),
+ ('neighbor-illegal-build-victim', 'nbsite', (-20, 380), lambda: BG('outdoor', 'R') + big(hardhat(196) + daydial(240, '30', 'วัน', 146, '#e07f1f'), 222, 1.3) + sign2(124, 'ผู้คุมงาน', 'พิสูจน์ใน 30 วัน', '#e07f1f')),
+ ('neighbor-illegal-build-victim', 'nboffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + govenvelope(124, 116) + stamp(154, 116), 132, 1.12) + sign2(226, 'แจ้งท้องถิ่น', 'ทำเป็นหนังสือ', '#3d7ea6')),
+ ('condo-unit-buy-for-shop-check', 'cbbakery', (-20, 380), lambda: BG('bakery', 'L') + big(cakestand(124), 124, 1.05) + sign2(226, 'สัญญาซื้อห้องชุด', 'ตามแบบรัฐมนตรี', '#3d7ea6')),
+ ('condo-unit-buy-for-shop-check', 'cbrules', (-20, 380), lambda: BG('condo', 'R') + big(elevator(218), 218, 1.0) + sign2(124, 'อ่านข้อบังคับ', 'ก่อนเปิดร้าน', '#e07f1f')),
+ ('condo-unit-buy-for-shop-check', 'cboffice', (-20, 380), lambda: BG('office', 'L') + big(condocut(124), 124, 1.0) + sign2(226, 'เช็กแผนผัง', 'และอัตราส่วนห้อง', '#2e8a6a')),
+ ('condo-foreign-heir-nationality', 'chbakery', (-20, 380), lambda: BG('bakery', 'L') + big(teaktable(132, 146, 66) + croissants(132, 116), 132, 1.15) + sign2(226, 'แจ้ง 60 วัน', 'ขายภายใน 1 ปี', '#3d7ea6')),
+ ('condo-foreign-heir-nationality', 'chpassport', (-20, 380), lambda: BG('home', 'R') + big(teaktable(218, 146, 70) + passportdesk(206, 116) + bigcal30(238, 76), 218, 1.1) + sign2(124, 'ไม่แจ้ง', 'ปรับรายวัน', '#c0392b')),
+ ('condo-foreign-heir-nationality', 'choffice', (-20, 380), lambda: BG('gov', 'L') + big(daydial(112, '60', 'วัน', 146, '#3d7ea6') + daydial(152, '180', 'วัน', 146, '#7a5ab0'), 132, 1.0) + sign2(226, 'จดวันไว้', '60 / 180 วัน', '#7a5ab0')),
+ ('condo-officer-inspect-juristic', 'cotoys', (-20, 380), lambda: BG('shop', 'L') + big(frozenacct(124), 124, 1.05) + sign2(226, 'เรียกเอกสาร', 'และอายัดบัญชีได้', '#3d7ea6')),
+ ('condo-officer-inspect-juristic', 'colocked', (-20, 380), lambda: BG('condo', 'R') + big(lockeddoor(218), 218, 1.0) + sign2(124, 'ขัดขวางการตรวจ', 'จำคุกได้', '#c0392b')),
+ ('condo-officer-inspect-juristic', 'cooffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(132, 80, 'บัตรเจ้าหน้าที่', '#2e8a6a') + shield(158, 112, '#2e8a6a'), 132, 1.1) + sign2(226, 'เจ้าหน้าที่', 'ห้ามข่มขู่', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

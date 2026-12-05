@@ -125,8 +125,8 @@
       "panel": {
         "scene": "fboffice",
         "mood": "nod+relief+umbrella+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ปุ๋ยที่ร้านกำหนด **ร้านรับผิด**"
       },
       "items": [
