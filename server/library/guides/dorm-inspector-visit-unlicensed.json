@@ -120,8 +120,8 @@
       "panel": {
         "scene": "ipcard",
         "mood": "thumb+calm+idcard+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขอดู **บัตรเจ้าหน้าที่**"
       },
       "items": [

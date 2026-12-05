@@ -2729,6 +2729,31 @@ RECIPES[:0] = [
  ('sell-back-shophouse-terms', 'sbeasement', (-20, 380), lambda: BG('outdoor', 'L') + big(sidewalk(60, 200, 150) + shopclosed(120, 146, 70), 124, 0.95) + sign2(226, 'ทางเดินตาม กม.', 'ผู้ขายไม่ผิด', '#2e8a6a')),
 ]
 
+# ชุด v34 (เรื่อง 482–488)
+RECIPES[:0] = [
+ ('dorm-duty-fines-award-perks', 'awshield', (-20, 380), lambda: BG('home', 'L') + big(bunkbed(128), 128, 1.05) + sign2(226, 'หอไม่ทำประกันภัย', 'ปรับ ≤ 3 แสน', '#c0392b')),
+ ('dorm-duty-fines-award-perks', 'awlate', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + doc2(232, 80, 'ทะเบียนผู้พัก', '#c0392b') + nameplate(204, 116, 'กรรมการ'), 218, 1.08) + sign2(124, 'นิติบุคคลผิด', 'กรรมการรับโทษด้วย', '#c0392b')),
+ ('dorm-duty-fines-award-perks', 'awstage', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + trophy(118, 116) + doc2(150, 80, 'ลดหย่อนภาษี', '#2e8a6a'), 132, 1.12) + sign2(226, 'ได้เกียรติคุณ', 'ลดหย่อนภาษีได้', '#2e8a6a')),
+ ('dorm-license-revoke-steps', 'rvtoilet', (-20, 380), lambda: BG('home', 'L') + big(door204(118, 146, 'ห้องน้ำ', False) + wetfloor(156), 128, 1.0) + sign2(226, 'ไม่ได้มาตรฐาน', 'แจ้งให้แก้ก่อน', '#e07f1f')),
+ ('dorm-license-revoke-steps', 'rvdeadline', (-20, 380), lambda: BG('office', 'R') + big(daydial(218, '60', 'วัน', 146, '#c0392b'), 218, 1.35) + sign2(124, 'ไม่แก้ตามสั่ง', 'โอนกิจการใน 60 วัน', '#c0392b')),
+ ('dorm-license-revoke-steps', 'rvrefund', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + moneyjar(132, 116, 'เงินประกัน'), 132, 1.15) + sign2(226, 'ก่อนเพิกถอน', 'คืนเงินผู้พัก', '#2e8a6a')),
+ ('dorm-license-manager-penalties', 'pnbuy', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + govenvelope(122, 116) + stamp(152, 116), 132, 1.15) + sign2(226, 'ไม่มีใบอนุญาต', 'ปรับทุกวันที่ฝ่าฝืน', '#c0392b')),
+ ('dorm-license-manager-penalties', 'pnroof', (-20, 380), lambda: BG('outdoor', 'R') + big(scaffold(214, 146, 72, 72) + hardhat(256), 218, 1.0) + sign2(124, 'ต่อเติมไม่ขออนุญาต', 'จำคุก ≤ 3 เดือน', '#c0392b')),
+ ('dorm-license-manager-penalties', 'pndesk', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(146, 80, 'ใบอนุญาต', '#3d7ea6') + nameplate(118, 116, 'ผู้จัดการ'), 132, 1.12) + sign2(226, 'ผู้จัดการหอพัก', 'ต้องมีใบอนุญาต', '#3d7ea6')),
+ ('mortgaged-building-renovate', 'mrnotice', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(218, 146, 70) + govenvelope(208, 116) + label(238, 108, '60 วัน', bg='#3d7ea6', fg='#fff', fs=6.4), 218, 1.12) + sign2(124, 'ธนาคารบังคับจำนอง', 'ต้องบอกก่อน 60 วัน', '#3d7ea6')),
+ ('mortgaged-building-renovate', 'mrrenovate', (-20, 380), lambda: BG('home', 'L') + big(ladder(116, 146, 66) + pail(150, 146, '#e8833a'), 130, 1.05) + sign2(226, 'รีโนเวทราคางอก', 'เรียกได้เท่าที่งอก', '#2e8a6a')),
+ ('mortgaged-building-renovate', 'mrlost', (-20, 380), lambda: BG('outdoor', 'L') + big(lockeddoor(126), 126, 1.0) + sign2(226, 'ตึกหลุดมือ', 'ไม่ย้อนหลัง', '#5a5f6a')),
+ ('dorm-inspector-visit-unlicensed', 'ipnight', (-20, 380), lambda: BG('outdoor', 'L') + big(officeruniform(128), 128, 1.0) + sign2(226, 'เข้าตรวจได้', 'ตะวันขึ้น – ตก', '#e07f1f')),
+ ('dorm-inspector-visit-unlicensed', 'ipdoor', (-20, 380), lambda: BG('home', 'R') + big(lockeddoor(218), 218, 1.0) + sign2(124, 'ขัดขวางเจ้าหน้าที่', 'จำคุก ≤ 3 เดือน', '#c0392b')),
+ ('dorm-inspector-visit-unlicensed', 'ipcard', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(132, 80, 'บัตรเจ้าหน้าที่', '#3d7ea6'), 132, 1.15) + sign2(226, 'ขอดูบัตรก่อน', 'ไม่มีบัตร ไม่ต้องให้เข้า', '#3d7ea6')),
+ ('dorm-money-fines-settle', 'fnwallet', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + wallet(116, 116) + cashstack(150, 116, '≤1 ด.'), 132, 1.15) + sign2(226, 'ประกัน ≤ 1 เดือน', 'ล่วงหน้า ≤ 3 เดือน', '#3d7ea6')),
+ ('dorm-money-fines-settle', 'fnmale', (-20, 380), lambda: BG('home', 'R') + big(door204(218, 146, 'หอหญิง', False), 218, 1.0) + sign2(124, 'หอหญิงรับผู้ชาย', 'จำคุก ≤ 6 เดือน', '#c0392b')),
+ ('dorm-money-fines-settle', 'fnoffice', (-20, 380), lambda: BG('gov', 'L') + big(cashier_window(84, 96), 132, 1.0) + sign2(226, 'จ่ายค่าปรับใน 15 วัน', 'คดีเลิก', '#2e8a6a')),
+ ('pledged-shares-third-party', 'pgnote', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + chequebook(210, 116) + stamp(242, 116), 218, 1.15) + sign2(124, 'ตั๋วเพื่อเขาสั่ง', 'สลักหลังจำนำ', '#3d7ea6')),
+ ('pledged-shares-third-party', 'pgshare', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + sharecerts(120, 116) + doc2(150, 80, 'สมุดผู้ถือหุ้น', '#7a5ab0'), 132, 1.12) + sign2(226, 'หุ้นระบุชื่อ', 'จดในสมุดบริษัท', '#7a5ab0')),
+ ('pledged-shares-third-party', 'pgdue', (-20, 380), lambda: BG('shop', 'L') + big(safe(128), 128, 1.05) + sign2(226, 'ครบก่อนหนี้', 'ของเป็นประกันแทน', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

@@ -120,8 +120,8 @@
       "panel": {
         "scene": "mrlost",
         "mood": "palm+relief+money+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "หลุดมือ **ไม่ย้อนหลัง**"
       },
       "items": [
