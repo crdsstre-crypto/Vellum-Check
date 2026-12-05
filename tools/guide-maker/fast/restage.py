@@ -2831,6 +2831,35 @@ RECIPES[:0] = [
  ('condo-officer-inspect-juristic', 'cooffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(132, 80, 'บัตรเจ้าหน้าที่', '#2e8a6a') + shield(158, 112, '#2e8a6a'), 132, 1.1) + sign2(226, 'เจ้าหน้าที่', 'ห้ามข่มขู่', '#2e8a6a')),
 ]
 
+# ชุด v38 (เรื่อง 454–460)
+def landplot(x, w=110, t='ที่ดิน'):
+    return grassplot(x - w // 2, w) + stakes(x - w // 2 + 4, x + w // 2 - 4) + woodsign(x, 146, t)
+def glassesrack(x, y=146):
+    return showcase(x - 40, 80, y) + ''.join(f'<g transform="translate({x-30+i*20} {y-44})"><circle cx="-4" cy="0" r="3.6" fill="none" stroke="#2a2a32" stroke-width="1.4"/><circle cx="5" cy="0" r="3.6" fill="none" stroke="#2a2a32" stroke-width="1.4"/><path d="M-.4 0h1.8" stroke="#2a2a32"/></g>' for i in range(4))
+RECIPES[:0] = [
+ ('land-nominee-for-foreigner', 'nmspa', (-20, 380), lambda: BG('cosmetic', 'L') + big(teaktable(132, 146, 66) + spatowels(132, 116), 132, 1.15) + sign2(226, 'ถือที่ดินแทนต่างด้าว', 'มีโทษอาญา', '#c0392b')),
+ ('land-nominee-for-foreigner', 'nmland', (-20, 380), lambda: BG('outdoor', 'R') + big(landplot(218, 100, 'อธิบดีสั่งขาย'), 218, 1.0) + sign2(124, 'ที่ดินถือแทน', 'อธิบดีสั่งขายได้', '#e07f1f')),
+ ('land-nominee-for-foreigner', 'nmoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + moneybag(132, 116, '5 หมื่น'), 132, 1.15) + sign2(226, 'ผิดเงื่อนไข', 'ปรับ 5 หมื่น', '#c0392b')),
+ ('foreign-share-company-land', 'fccoffee', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + piechart(132, 70, 52, 42), 132, 1.05) + sign2(226, 'หุ้นต่างชาติ > 49%', '= ต่างด้าว', '#e07f1f')),
+ ('foreign-share-company-land', 'fcgroup', (-20, 380), lambda: BG('outdoor', 'R') + big(twoshops(214), 214, 0.95) + sign2(124, 'บริษัทลูกของต่างด้าว', 'นับเป็นต่างด้าว', '#7a5ab0')),
+ ('foreign-share-company-land', 'fcoffice', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot(124, 100, 'ส่วนเกิน'), 124, 1.0) + sign2(226, 'เป็นต่างด้าวทีหลัง', 'ขายที่ส่วนเกิน', '#3d7ea6')),
+ ('foreigner-land-use-change-sell', 'furamen', (-20, 380), lambda: BG('noodle', 'L') + big(teaktable(132, 146, 66) + bowls(132, 112, 2), 132, 1.15) + sign2(226, 'เลิกใช้ที่ดิน', 'แจ้งใน 30 วัน', '#3d7ea6')),
+ ('foreigner-land-use-change-sell', 'fusell', (-20, 380), lambda: BG('outdoor', 'R') + big(auctionsign(218), 218, 1.05) + sign2(124, 'ต้องขายที่ดิน', 'ใน 180 วัน – 1 ปี', '#c0392b')),
+ ('foreigner-land-use-change-sell', 'fuoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'ขอเปลี่ยนการใช้', '#2e8a6a') + stamp(154, 116, '#2e8a6a'), 132, 1.12) + sign2(226, 'จะเปลี่ยนกิจการ', 'ขอก่อนเลิกใช้', '#2e8a6a')),
+ ('foreigner-land-for-shop', 'flitalian', (-20, 380), lambda: BG('menu:พิซซ่า', 'L') + big(teaktable(132, 146, 66) + pizzaoven(132, 112), 132, 1.0) + sign2(226, 'ต่างชาติซื้อที่ดิน', 'ต้องรัฐมนตรีอนุญาต', '#3d7ea6')),
+ ('foreigner-land-for-shop', 'flinherit', (-20, 380), lambda: BG('court', 'R') + big(teaktable(218, 146, 70) + gavel(206, 116) + label(238, 108, '2 ปี', bg='#c0392b', fg='#fff', fs=7), 218, 1.15) + sign2(124, 'ฝ่าฝืน', 'จำคุกได้ 2 ปี', '#c0392b')),
+ ('foreigner-land-for-shop', 'floffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ตรวจคุณสมบัติ', '#e07f1f') + cashstack(154, 116, 'มัดจำ'), 132, 1.12) + sign2(226, 'ตรวจสิทธิ์ก่อน', 'ค่อยวางมัดจำ', '#e07f1f')),
+ ('condo-committee-shop-seat', 'cmoptic', (-20, 380), lambda: BG('shop', 'L') + big(glassesrack(126), 126, 1.05) + sign2(226, 'นิติบุคคลเจ้าของห้อง', 'ส่งตัวแทน 1 คน', '#3d7ea6')),
+ ('condo-committee-shop-seat', 'cmboard', (-20, 380), lambda: BG('condo', 'R') + big(roundtable2(216) + nameplate(216, 116, 'กรรมการ'), 216, 1.1) + sign2(124, 'เคยทุจริต', 'เป็นกรรมการไม่ได้', '#c0392b')),
+ ('condo-committee-shop-seat', 'cmchair', (-20, 380), lambda: BG('gov', 'L') + big(daydial(130, '7', 'วัน', 146, '#7a5ab0'), 130, 1.35) + sign2(226, 'ขอเปิดประชุม', 'ประธานนัดใน 7 วัน', '#7a5ab0')),
+ ('condo-manager-hire-fire', 'mhvet', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + ballotbox(132, 116), 132, 1.15) + sign2(226, 'ตั้งผู้จัดการ', 'มติ ¼ ของเสียงทั้งหมด', '#3d7ea6')),
+ ('condo-manager-hire-fire', 'mhmeeting', (-20, 380), lambda: BG('condo', 'R') + big(emptychairs(200, 3), 228, 1.0) + sign2(124, 'ผู้จัดการผิดสัญญา', 'ที่ประชุมถอดได้', '#e07f1f')),
+ ('condo-manager-hire-fire', 'mhoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'จดทะเบียนผู้จัดการ', '#c0392b') + deskclock(156, 116), 132, 1.12) + sign2(226, 'ไม่จดทะเบียน', 'ปรับได้', '#c0392b')),
+ ('building-appeal-board-visit', 'abstationery', (-20, 380), lambda: BG('shop', 'L') + big(stationery(124), 124, 1.05) + sign2(226, 'ต่างจังหวัด', 'ผู้ว่าฯ เป็นประธาน', '#3d7ea6')),
+ ('building-appeal-board-visit', 'abshop', (-20, 380), lambda: BG('outdoor', 'R') + big(shutter(176, 64, 84, 82, 'ไม่มาชี้แจง'), 218, 1.0) + sign2(124, 'ไม่มา ไม่ส่งเอกสาร', 'มีโทษ', '#c0392b')),
+ ('building-appeal-board-visit', 'aboffice', (-20, 380), lambda: BG('outdoor', 'L') + big(shopclosed(124, 146, 84), 124, 1.0) + sign2(226, 'เข้าตรวจร้าน', 'ได้ช่วงกลางวัน', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
