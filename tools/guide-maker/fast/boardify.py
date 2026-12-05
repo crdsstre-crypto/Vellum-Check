@@ -38,8 +38,12 @@ def board(x0, y0, x1, y1, k):
     x0, y0, x1, y1 = round(x0), round(y0), round(x1), round(y1)
     w, h, cx = x1-x0, y1-y0, (x0+x1)//2
     S = "'+k+'"
+    hang = w < 72
     g = '<g data-board="2">'
-    if y1 < 140:
+    if hang:
+        g += (f'<path d="M{x0+8} {y0+3}L{cx} {y0-9}L{x1-8} {y0+3}" stroke="#6e4426" stroke-width="1" fill="none"/>'
+              f'<circle cx="{cx}" cy="{y0-9}" r="1.8" fill="#8a8f9a"/>')
+    elif y1 < 140:
         mid = (y1+146)//2
         g += (f'<ellipse cx="{cx}" cy="147" rx="{w*.52:.0f}" ry="3.4" fill="#000" opacity=".13"/>'
               f'<path d="M{cx} {y0+8}V146" stroke="#6e4426" stroke-width="3" stroke-linecap="round"/>'
@@ -128,6 +132,23 @@ def run(dry, only):
         if s != o and not dry: open(p, 'w').write(s)
     print(st)
 
+def rehang():
+    B2 = re.compile(r'<g data-board="2">.*?fill="#3d9a6a"/><circle[^>]*/></g>', re.S)
+    R = re.compile(r'<rect x="(-?\d+)" y="(-?\d+)" width="(\d+)" height="(\d+)" rx="5" fill="#8a5530"/>')
+    n = 0
+    for p in sorted(glob.glob(ROOT+'/*.panels.js')):
+        s = open(p).read()
+        def rep(m):
+            global_n = 0
+            r = R.search(m.group(0))
+            x, y, w, h = map(int, r.groups())
+            if w >= 72: return m.group(0)
+            return board(x, y, x+w, y+h, 'k')
+        s2 = B2.sub(rep, s)
+        if s2 != s: open(p, 'w').write(s2); n += 1
+    print('rehang files', n)
+
 if __name__ == '__main__':
+    if '--rehang' in sys.argv: rehang(); sys.exit()
     a = sys.argv[1:]
     run('--dry' in a, [x for x in a if not x.startswith('--')])
