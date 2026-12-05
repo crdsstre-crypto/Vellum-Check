@@ -89,3 +89,19 @@ def CONDO(acc='#be185d', label='โซนการค้า'):
             '<rect x="-24" y="12" width="48" height="12" fill="#dbeafe"/><path d="M-24 12h48" stroke="#64748b" stroke-width=".8"/><path d="M-12 12v12M12 12v12" stroke="#64748b" stroke-width="1"/><rect x="-5" y="14" width="10" height="10" fill="#94a3b8"/>'
             f'<rect x="-21" y="-2" width="42" height="9" rx="2" fill="{acc}"/><text y="4.6" font-size="6" font-weight="900" text-anchor="middle" fill="#fff">{label}</text>')
 CONDODEFS = '<linearGradient id="cdg\'+k+\'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>'
+
+def _mix(h, f, to=(0, 0, 0)):
+    c = [int(h[i:i+2], 16) for i in (1, 3, 5)]
+    return '#' + ''.join(f'{round(a + (b - a) * f):02x}' for a, b in zip(c, to))
+
+def ROOM2(wall='#f3e7d3', fy=146):
+    """ห้องทึบทับวอลเปเปอร์ลายจืด: ผนังสีเดิมนวลขึ้น แผ่นผนังล่างทึบ บัวผนัง บัวเชิง พื้นไม้มีลาย"""
+    w = _mix(wall, .25, (255, 255, 255)); low = _mix(wall, .1); line = _mix(wall, .25)
+    vp = 180
+    boards = ''.join(f'<path d="M{vp + (x - vp) * .55:.0f} {fy}L{x} 180" stroke="#6b4a2e" stroke-opacity=".18" stroke-width="1"/>' for x in range(-60, 430, 40))
+    return (f'<rect width="360" height="{fy}" fill="{w}"/><rect width="360" height="{fy}" fill="url(#bfylite\'+k+\')"/>'
+            f'<rect y="{fy-40}" width="360" height="40" fill="{low}"/>'
+            + ''.join(f'<rect x="{x}" y="{fy-33}" width="34" height="24" rx="2" fill="none" stroke="{line}" stroke-width="1.2"/><path d="M{x+1} {fy-32}h32" stroke="#fff" stroke-opacity=".4"/>' for x in range(6, 360, 40))
+            + f'<rect y="{fy-42}" width="360" height="4" fill="#fff" opacity=".7"/><rect y="{fy-38}" width="360" height="1.2" fill="{line}"/>'
+            f'<rect y="{fy-6}" width="360" height="6" fill="#fff" opacity=".8"/><rect y="{fy-1}" width="360" height="1" fill="{line}"/>'
+            f'<rect y="{fy}" width="360" height="{180-fy}" fill="#d4ae86"/>' + boards + f'<rect y="{fy}" width="360" height="{180-fy}" fill="url(#bfyfl\'+k+\')"/>')
