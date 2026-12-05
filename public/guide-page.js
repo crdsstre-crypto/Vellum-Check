@@ -1136,25 +1136,67 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
     const $clr = $main.querySelector('.gd-hclr'); $clr.addEventListener('click', () => { LS.set('gdHist', '[]'); toast('ล้างประวัติการอ่านแล้ว'); paint(); });
     const $tabs = $main.querySelector('.gd-mtabs'), $res = $main.querySelector('.gd-mres'), $q = $main.querySelector('.gd-mtools input'), $sort = $main.querySelector('.gd-mtools select');
     const match = (x) => !q || (x.title + ' ' + (x.q || '') + ' ' + (x.a || '') + ' ' + (x.cardText || '') + ' ' + x.category).toLowerCase().replace(/\*\*/g, '').includes(q);
+    // ---------- แรงก์ + ความสำเร็จ (คำนวณจากข้อมูลการอ่านจริงในเครื่องทุกครั้ง · ไม่เก็บซ้ำ) ----------
+    const RANKS = [[0, 'เริ่มอ่านเรื่องแรกกัน', 'sprout', 'จุดเริ่มต้นของการเรียนรู้'], [1, 'มือใหม่ไฟแรง', 'bronze', 'อ่านคู่มือจบเรื่องแรกแล้ว'], [5, 'เริ่มคล่องแล้ว', 'silver', 'เริ่มเข้าใจสิทธิของตัวเองมากขึ้น'], [20, 'นักอ่านตัวยง', 'gold', 'อ่านอย่างต่อเนื่องหลายเรื่อง'], [50, 'ผู้รู้กฎหมายประจำบ้าน', 'trophy', 'คนที่ครอบครัวมาถามเรื่องกฎหมาย']];
+    const rankOf = n => { const li = RANKS.reduce((a2, x, k) => n >= x[0] ? k : a2, 0), nx = RANKS[li + 1]; return { li, r: RANKS[li], nx, pc: nx ? Math.round((n - RANKS[li][0]) / (nx[0] - RANKS[li][0]) * 100) : 100 }; };
+    let mdK = 0;
+    const medalSvg = (tier, locked) => {
+      const u = 'md' + (++mdK), MC = { sprout: ['#B9E6C9', '#4FB37A', '#2E8A57'], bronze: ['#F6C79A', '#D9894A', '#A65A24'], silver: ['#FFFFFF', '#C3CCD6', '#8B97A5'], gold: ['#FFE7A3', '#F5BE3C', '#C98A0F'], trophy: ['#FFE7A3', '#F5BE3C', '#C98A0F'] }[tier];
+      const g = `<defs><linearGradient id="${u}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${MC[0]}"/><stop offset=".5" stop-color="${MC[1]}"/><stop offset="1" stop-color="${MC[2]}"/></linearGradient><linearGradient id="${u}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F4A6E"/><stop offset="1" stop-color="#172A43"/></linearGradient></defs>`;
+      const body = tier === 'sprout' ? `<ellipse cx="32" cy="57" rx="14" ry="3" fill="rgba(120,70,20,.15)"/><path d="M32 54V30" stroke="#2E8A57" stroke-width="3.5" stroke-linecap="round"/><path d="M32 34c-10 0-15-6-15-14 9 0 15 5 15 14zM32 30c0-10 6-16 16-16 0 10-6 16-16 16z" fill="url(#${u}a)"/>`
+        : tier === 'trophy' ? `<ellipse cx="32" cy="58" rx="15" ry="2.8" fill="rgba(120,70,20,.16)"/><path d="M18 12h28v10c0 10-6 17-14 17s-14-7-14-17z" fill="url(#${u}a)"/><path d="M18 15h-6c0 8 4 12 9 12M46 15h6c0 8-4 12-9 12" fill="none" stroke="${MC[2]}" stroke-width="3" stroke-linecap="round"/><path d="M28 38h8l2 9H26z" fill="url(#${u}a)"/><rect x="21" y="47" width="22" height="7" rx="2.5" fill="url(#${u}r)"/><path d="M32 17l2 4.2 4.6.6-3.3 3.2.8 4.6-4.1-2.2-4.1 2.2.8-4.6-3.3-3.2 4.6-.6z" fill="#fff" fill-opacity=".9"/><path d="M22 16v6c0 4 1.5 7 4 9" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/>`
+        : `<path d="M20 4h9l5 16h-9zM44 4h-9l-5 16h9z" fill="url(#${u}r)"/><path d="M27 4h3l4 14h-3z" fill="#F79324"/><ellipse cx="32" cy="59" rx="13" ry="2.6" fill="rgba(120,70,20,.16)"/><circle cx="32" cy="38" r="17" fill="url(#${u}a)"/><circle cx="32" cy="38" r="12.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/><path d="M32 30.5l2.3 4.7 5.1.7-3.7 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.7-3.6 5.1-.7z" fill="#fff" fill-opacity=".9"/><path d="M20 31a14 14 0 0 1 9-8" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round" fill="none"/>`;
+      return `<svg viewBox="0 0 64 64"${locked ? ' class="is-locked"' : ''}>${g}${body}</svg>`;
+    };
+    const dayKey = t => { const x = new Date(t); return x.getFullYear() * 10000 + (x.getMonth() + 1) * 100 + x.getDate(); };
+    const bestStreak = ts => { const days = [...new Set(ts.filter(Boolean).map(t => { const x = new Date(t); x.setHours(0, 0, 0, 0); return x.getTime(); }))].sort((a2, b2) => a2 - b2); let best = 0, run = 0, prev = 0; days.forEach(dd => { run = prev && Math.round((dd - prev) / 864e5) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = dd; }); return best; };
+    const achievements = d => {
+      const cats = new Set(d.done.map(x => x.category)).size, streak = bestStreak(histAll().map(x => x.t)), days = new Set(histAll().map(x => x.t && dayKey(x.t)).filter(Boolean)).size;
+      return [
+        ['first', 'เรื่องแรกสำเร็จ', 'อ่านคู่มือจนจบ 1 เรื่อง', d.done.length, 1, '<path d="M6 12.5 10 16.5 18 8"/>'],
+        ['explore', 'นักสำรวจหลายหมวด', 'อ่านจบใน 3 หมวดที่ต่างกัน', cats, 3, '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'],
+        ['ten', 'อ่านจบ 10 เรื่อง', 'อ่านคู่มือจนจบรวม 10 เรื่อง', d.done.length, 10, '<path d="M5 5.5c2.6-1.2 4.8-1 7 .4 2.2-1.4 4.4-1.6 7-.4V18c-2.6-1.1-4.8-.9-7 .5-2.2-1.4-4.4-1.6-7-.5z"/><path d="M12 6v12.5"/>'],
+        ['habit', 'อ่านต่อเนื่อง 3 วัน', 'เปิดอ่านคู่มือ 3 วันติดกัน', streak, 3, '<path d="M12 3.5c1 3.2 4.5 4.8 4.5 9a4.5 4.5 0 0 1-9 0c0-2 .9-3.2 2-4.2.3 1.6 1 2.4 2 2.7-.6-2.6-.2-5 .5-7.5z"/>'],
+        ['week', 'กลับมาอ่าน 7 วัน', 'เปิดอ่านคู่มือรวม 7 วันที่ต่างกัน', days, 7, '<rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 14.5l2 2 4-4"/>'],
+        ['shelf', 'นักสะสมคู่มือ', 'บันทึกคู่มือไว้ 5 เรื่อง', d.saved.length, 5, '<path d="m12 4 2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/>'],
+        ['notes', 'จดข้อสำคัญ', 'บันทึกคำถามที่ตรงกับเรื่องของคุณ 3 ข้อ', d.qs.length, 3, '<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.5L6 20V5a1 1 0 0 1 1-1z"/>'],
+      ].map(([id, t, req, v, goal, ic]) => ({ id, t, req, v: Math.min(v, goal), goal, ok: v >= goal, ic }));
+    };
     const stats = d => {
       const cats = {}; d.done.forEach(x => { cats[x.category] = (cats[x.category] || 0) + 1; });
-      const top = Object.entries(cats).sort((a, b) => b[1] - a[1]);
-      const L = [[0, 'เริ่มอ่านเรื่องแรกกัน', 'sprout'], [1, 'มือใหม่ไฟแรง', 'bronze'], [5, 'เริ่มคล่องแล้ว', 'silver'], [20, 'นักอ่านตัวยง', 'gold'], [50, 'ผู้รู้กฎหมายประจำบ้าน', 'trophy']];
-      const n = d.done.length, li = L.reduce((a, x, k) => n >= x[0] ? k : a, 0), [lo, bt, tier] = L[li], nx = L[li + 1];
-      const pc = nx ? Math.round((n - lo) / (nx[0] - lo) * 100) : 100;
+      const top = Object.entries(cats).sort((a2, b2) => b2[1] - a2[1]);
+      const n = d.done.length, { li, r, nx, pc } = rankOf(n), [, bt, tier] = r;
       const SI = { done: '<circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.5 5-5.2"/>', cat: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>', qs: '<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.5L6 20V5a1 1 0 0 1 1-1z"/>' };
       const kc = (k, v, l) => `<div class="gd-ms-k is-${k}"><span class="gd-ms-i" aria-hidden="true"><svg viewBox="0 0 24 24">${SI[k]}</svg></span><b>${toTh(v)}</b><small>${l}</small></div>`;
-      const MC = { sprout: ['#B9E6C9', '#4FB37A', '#2E8A57'], bronze: ['#F6C79A', '#D9894A', '#A65A24'], silver: ['#F2F5F8', '#C3CCD6', '#8B97A5'], gold: ['#FFE7A3', '#F5BE3C', '#C98A0F'], trophy: ['#FFE7A3', '#F5BE3C', '#C98A0F'] }[tier];
-      const medal = tier === 'sprout' ? `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="56" rx="14" ry="3" fill="rgba(120,70,20,.15)"/><path d="M32 52V30" stroke="#2E8A57" stroke-width="3.5" stroke-linecap="round"/><path d="M32 34c-10 0-15-6-15-14 9 0 15 5 15 14zM32 30c0-10 6-16 16-16 0 10-6 16-16 16z" fill="url(#mdG)"/><defs><linearGradient id="mdG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${MC[0]}"/><stop offset="1" stop-color="${MC[1]}"/></linearGradient></defs></svg>`
-        : `<svg viewBox="0 0 64 64"><defs><linearGradient id="mdG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${MC[0]}"/><stop offset=".5" stop-color="${MC[1]}"/><stop offset="1" stop-color="${MC[2]}"/></linearGradient><linearGradient id="mdR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F4A6E"/><stop offset="1" stop-color="#172A43"/></linearGradient></defs><path d="M20 4h9l5 16h-9zM44 4h-9l-5 16h9z" fill="url(#mdR)"/><path d="M27 4h3l4 14h-3z" fill="#F79324"/><ellipse cx="32" cy="59" rx="13" ry="2.6" fill="rgba(120,70,20,.16)"/><circle cx="32" cy="38" r="17" fill="url(#mdG)"/><circle cx="32" cy="38" r="12.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/><path d="M32 30.5l2.3 4.7 5.1.7-3.7 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.7-3.6 5.1-.7z" fill="#fff" fill-opacity=".9"/><path d="M20 31a14 14 0 0 1 9-8" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
+      const ach = achievements(d), got = ach.filter(x => x.ok).length;
       return `<div class="gd-ms-row">${kc('done', n, 'เรื่องที่อ่านจบ')}${kc('cat', top.length, 'หมวดที่อ่าน')}${kc('qs', d.qs.length, 'ข้อที่บันทึก')}</div>
-        <div class="gd-ms-b is-${tier}"><span class="gd-ms-medal" aria-hidden="true">${medal}</span><div class="gd-ms-bt"><small class="gd-ms-lv">ระดับ ${toTh(li + 1)} จาก ${toTh(L.length)}</small><b>${bt}</b><div class="gd-ms-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="ความคืบหน้าสู่ระดับถัดไป"><i style="--w:${pc}%"></i></div><small>${nx ? `อ่านจบอีก <b>${toTh(nx[0] - n)}</b> เรื่อง เพื่อเป็น “${nx[1]}”` : 'สุดยอด! ครบทุกระดับแล้ว'}</small></div></div>
+        <button type="button" class="gd-ms-b is-${tier}" data-rank aria-haspopup="dialog" aria-label="ระดับ ${bt} · ดูรายละเอียดระดับและความสำเร็จ"><span class="gd-ms-medal" aria-hidden="true">${medalSvg(tier)}</span><span class="gd-ms-bt"><small class="gd-ms-lv">ระดับ ${toTh(li + 1)} จาก ${toTh(RANKS.length)}</small><b>${bt}</b><span class="gd-ms-bar" aria-hidden="true"><i style="--w:${pc}%"></i></span><small>${nx ? `อ่านจบอีก <b>${toTh(nx[0] - n)}</b> เรื่อง เพื่อเป็น “${nx[1]}”` : 'สุดยอด! ครบทุกระดับแล้ว'}</small><small class="gd-ms-ach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 3.5h6l-1.5 5h-3z"/></svg>ความสำเร็จ ${toTh(got)}/${toTh(ach.length)}</small></span><span class="gd-ms-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></span></button>
         ${top.length ? `<div class="gd-ms-c">${top.slice(0, 6).map(([c, k]) => `<span>${esc(c)} <b>${toTh(k)}</b></span>`).join('')}</div>` : ''}`;
     };
+    const rankSheet = (btn, celebrate) => {
+      const d = data(), n = d.done.length, { li, r, nx, pc } = rankOf(n), ach = achievements(d);
+      lastFocus = btn; removeSheet(); lastFocus = btn;
+      const bg = document.createElement('div'); bg.className = 'gd-sheet-bg rk-bg';
+      bg.innerHTML = `<div class="gd-sheet rk" role="dialog" aria-modal="true" aria-labelledby="rk-t"><div class="gd-grab" aria-hidden="true"></div>
+        <button class="gd-x rk-x" type="button" aria-label="ปิด">✕</button>
+        <div class="rk-hero is-${r[2]}">${celebrate ? '<p class="rk-cong">ยินดีด้วย! เลื่อนระดับแล้ว</p>' : ''}<span class="rk-medal${celebrate ? ' is-new' : ''}" aria-hidden="true">${medalSvg(r[2])}</span><small>ระดับ ${toTh(li + 1)} จาก ${toTh(RANKS.length)}</small><h2 id="rk-t">${r[1]}</h2><p>${r[3]}</p>
+          <div class="rk-prog"><div class="gd-ms-bar"><i style="--w:${pc}%"></i></div><span>${toTh(pc)}%</span></div>
+          <div class="rk-nums"><div><b>${toTh(n)}</b><small>เรื่องที่อ่านจบ</small></div><div><b>${nx ? toTh(nx[0] - n) : '—'}</b><small>${nx ? 'เรื่องถึงระดับถัดไป' : 'ครบทุกระดับแล้ว'}</small></div></div>
+          ${nx ? `<div class="rk-next"><span class="rk-nm" aria-hidden="true">${medalSvg(nx[2], true)}</span><p><small>ระดับถัดไป</small><b>${nx[1]}</b><span>อ่านจบครบ ${toTh(nx[0])} เรื่อง</span></p></div>` : ''}</div>
+        <h3 class="rk-h">ระดับทั้งหมด</h3>
+        <ol class="rk-list">${RANKS.map((x, k) => { const ok = n >= x[0]; return `<li class="${ok ? 'is-ok' : 'is-lock'}${k === li ? ' is-cur' : ''}"><span class="rk-lm" aria-hidden="true">${medalSvg(x[2], !ok)}${ok ? '' : '<i class="rk-lock"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></i>'}</span><p><b>${x[1]}</b><small>${x[0] ? `อ่านจบ ${toTh(x[0])} เรื่อง` : 'เริ่มต้น'}${k === li ? ' · <em>ระดับปัจจุบัน</em>' : ok ? ' · ปลดล็อกแล้ว' : ''}</small></p></li>`; }).join('')}</ol>
+        <h3 class="rk-h">ความสำเร็จ <span>${toTh(ach.filter(x => x.ok).length)}/${toTh(ach.length)}</span></h3>
+        <ul class="rk-ach">${ach.map(x => `<li class="${x.ok ? 'is-ok' : 'is-lock'}"><span class="rk-ai" aria-hidden="true"><svg viewBox="0 0 24 24">${x.ic}</svg></span><p><b>${toTh(x.t)}</b><small>${toTh(x.req)}</small>${x.ok ? '' : `<span class="rk-ab"><i style="--w:${Math.round(x.v / x.goal * 100)}%"></i></span>`}</p><em>${x.ok ? '<svg viewBox="0 0 24 24" aria-label="สำเร็จแล้ว"><path d="m6.5 12.5 3.5 3.5 7.5-8"/></svg>' : `${toTh(x.v)}/${toTh(x.goal)}`}</em></li>`).join('')}</ul>
+        <p class="rk-note">นับจากการอ่านในเครื่องนี้เท่านั้น · ไม่มีการจัดอันดับเทียบกับคนอื่น</p></div>`;
+      bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.gd-x')) closeSheet(); });
+      document.body.appendChild(bg); document.addEventListener('keydown', onKey); bg.querySelector('.gd-x').focus();
+    };
     const $stats = $main.querySelector('.gd-mstats');
+    $stats.addEventListener('click', e => { const b = e.target.closest('[data-rank]'); if (b) rankSheet(b); });
     const paint = () => {
       const d = data();
       $stats.innerHTML = stats(d);
+      { const li = rankOf(d.done.length).li, seen = LS.get('gdRankSeen'); if (seen == null) LS.set('gdRankSeen', String(li)); else if (li > +seen) { LS.set('gdRankSeen', String(li)); setTimeout(() => rankSheet($stats.querySelector('[data-rank]'), true), 400); } else if (li < +seen) LS.set('gdRankSeen', String(li)); }
       $tabs.innerHTML = T.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-t="${k}">${mic(k)}${l}<b>${toTh(d[k].length)}</b></button>`).join('');
       $sort.hidden = tab !== 'saved';
       $clr.hidden = tab !== 'history' || !d.history.length;
