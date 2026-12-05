@@ -1338,6 +1338,31 @@ RECIPES[:0] = [
  ('vat-foreign-service-reverse', 'vfdesign', L, lambda: BG('home', 'L') + armchair(118, 146, '#c8a07a') + counter(150, 118) + plate(163, 124, 92, 'ร้านเฟอร์นิเจอร์', '#3d6a8a') + laptop(186, 111, w=54, scr='#d6ecfb') + globe(240, 84)),
 ]
 
+# ชุด v9 (เรื่อง 657–663)
+RECIPES[:0] = [
+ ('vat-branch-move-change', 'vbsign', (96, 360), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + doc2(130, 80, 'ชื่อร้านใหม่', '#c85a8a') + stamp(176, 116), 152, 1.22) + sign2(226, 'เปลี่ยนชื่อร้าน', 'แจ้งใน 15 วัน', '#c85a8a')),
+ ('vat-branch-move-change', 'vbmall', (40, 296), lambda: BG('outdoor', 'R') + big(shophouse(200), 196, 1.0) + sign2(124, 'เปิดสาขาใหม่', 'แจ้งก่อน 15 วัน', '#3d7ea6')),
+ ('vat-branch-move-change', 'vbmove', (96, 360), lambda: BG('home', 'L') + big(crate(140, 146, w=40, h=26) + crate(166, 146, w=30, h=22) + crate(150, 120, w=32, h=22), 152, 1.22) + sign2(226, 'ย้ายร้าน', 'แจ้งทั้งสองที่', '#2e8a6a')),
+ ('vat-pause-transfer-close', 'vchandover', (40, 296), lambda: BG('shop', 'R') + big(teaktable(222, 146, 62) + keyribbon(206, 104) + doc2(222, 82, 'โอนกิจการ', '#e07f1f'), 222, 1.2) + sign2(124, 'โอนกิจการ', 'แจ้งก่อน 15 วัน', '#e07f1f')),
+ ('vat-pause-transfer-close', 'vcclosed', (96, 360), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + certframe(130, 78) + stamp(176, 116), 152, 1.22) + sign2(226, 'เลิกกิจการ', 'คืนใบทะเบียน', '#c0392b')),
+ ('vat-owner-dies-deregister', 'vhshop', (96, 360), lambda: BG('shop', 'L') + big(daydial(134, '60', 'วัน', 146, '#2e8a6a'), 134, 1.5) + sign2(226, 'ทายาททำต่อ', 'ได้ 60 วัน', '#2e8a6a')),
+ ('vat-owner-dies-deregister', 'vhrevoke', (40, 296), lambda: BG('gov', 'R') + big(daydial(212, '7', 'วัน', 146, '#c0392b'), 212, 1.3) + sign2(124, 'ถูกเพิกถอน', 'คืนใบใน 7 วัน', '#c0392b')),
+ ('vat-owner-dies-deregister', 'vhquiet', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + calc(172, 116), 152, 1.22) + sign2(226, 'ยอดขายต่ำ 3 ปี', 'ขอถอนทะเบียนได้', '#7a5ab0')),
+ ('vat-abbrev-invoice-agent', 'vsagent', (40, 296), lambda: BG('office', 'R') + big(teaktable(222, 146, 60) + receipt(210, 98) + stamp(238, 116), 222, 1.2) + sign2(124, 'ตัวแทนออกแทน', 'ต้องขออนุมัติ', '#3d7ea6')),
+ ('vat-abbrev-invoice-agent', 'vsauction', (96, 360), lambda: BG('court', 'L') + big(podium(152), 152, 1.22) + sign2(226, 'ผู้ทอดตลาด', 'ออกใบกำกับแทนได้', '#e07f1f')),
+ ('vat-audit-assessment-appeal', 'vaoffice', (96, 360), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + filestack(134, 116) + magnifier(172, 104), 152, 1.22) + sign2(226, 'เหตุประเมิน', 'มี 6 ข้อ', '#3d7ea6')),
+ ('vat-audit-assessment-appeal', 'vaappeal', (96, 360), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + calendar6(134, 82).replace('6 เดือน', '2 ปี'), 152, 1.22) + sign2(226, 'ยื่นทันเวลา', 'ประเมินได้ใน 2 ปี', '#2e8a6a')),
+ ('vat-price-mixed-baddebt', 'vpshelf', (96, 360), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + pricetag(150, 100, '฿107'), 152, 1.22) + sign2(226, 'ติดราคา', 'รวม VAT ได้', '#c0392b')),
+ ('vat-price-mixed-baddebt', 'vpveg', (40, 296), lambda: BG('shop', 'R') + big(vegcrates(204), 196, 1.1) + sign2(124, 'ขายสองแบบ', 'ต้องเฉลี่ยภาษีซื้อ', '#2e8a6a')),
+ ('vat-price-mixed-baddebt', 'vpbad', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + doc2(132, 80, 'หนี้สูญ', '#c0392b') + calc(176, 116), 152, 1.22) + sign2(226, 'หนี้สูญ', 'หักภาษีขายได้', '#7a5ab0')),
+ ('vat-amend-return-filer', 'vacount', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + doc2(130, 80, 'ภ.พ.30', '#3d7ea6') + doc2(160, 84, 'ฉบับเพิ่ม', '#2e8a6a'), 152, 1.22) + sign2(226, 'ยื่นผิด', 'ยื่นเพิ่มเติมได้', '#3d7ea6')),
+ ('vat-amend-return-filer', 'vaguard', (40, 296), lambda: BG('home', 'R') + big(teaktable(222, 146, 60) + doc2(204, 82, 'ผู้อนุบาล', '#c85a8a') + cup(238, 116), 222, 1.2) + sign2(124, 'เจ้าของป่วย', 'ผู้อนุบาลยื่นแทน', '#c85a8a')),
+ ('vat-amend-return-filer', 'vaquarter', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + calendar6(134, 82).replace('6 เดือน', 'ไตรมาส'), 152, 1.22) + sign2(226, 'บางกิจการ', 'ยื่นไม่เกิน 3 เดือน', '#7a5ab0')),
+ ('vat-audit-assessment-appeal', 'vasearch', (92, 288), lambda: BG('gov', '(92, 288)') + archive_shelf(110, 72, 90, 3) + sealedbox(214) + daydial(262, '7')),
+ ('vat-pause-transfer-close', 'vcrepair', L, lambda: BG('outdoor', 'L') + scaffold(116, 146, 84, 74) + plate(122, 116, 70, 'ปิดปรับปรุง', '#c0392b') + daydial(240, '30')),
+ ('vat-abbrev-invoice-agent', 'vsrepair', (90, 290), lambda: BG('parts', '(90, 290)') + counter(104, 176, '#e8eef6', '#3a5a7a') + plate(152, 124, 80, 'ร้านซ่อมแอร์', '#3a5a7a') + register(236, 112) + wrench(136, 108)),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

@@ -17,7 +17,7 @@ def run(tag, rows, keep):
         blk+=f" ('{sl}', '{sc}', {z}, lambda: BG('{th}', '{lay}') + {o} + sign2({sx}, '{t1}', '{t2}', '{c}')),\n"
     kept=[]
     for ln in s.split('\n'):
-        m=re.match(r" \('([^']+)', '(%s)', (R|L), lambda: (.*)\),\s*$"%('|'.join(keep) or 'zzzz'),ln)
+        m=re.match(r" \('([^']+)', '(%s)', (R|L|\(\d+, \d+\)), lambda: (.*)\),\s*$"%('|'.join(keep) or 'zzzz'),ln)
         if m: blk+=f" ('{m.group(1)}', '{m.group(2)}', {m.group(3)}, lambda: BG('{keep[m.group(2)]}', '{m.group(3)}') + {m.group(4)}),\n"; kept.append(f'{m.group(1)}:{m.group(2)}')
     blk+="]\n"
     s=s[:b]+'\n'+blk+s[b:]; open(p,'w').write(s)

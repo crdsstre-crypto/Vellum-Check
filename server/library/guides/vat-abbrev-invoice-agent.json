@@ -120,8 +120,8 @@
       "panel": {
         "scene": "vsauction",
         "mood": "up+star+cal+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ผู้ทอดตลาด **ออกแทนเจ้าของ**"
       },
       "items": [
