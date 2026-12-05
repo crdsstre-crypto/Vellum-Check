@@ -3755,3 +3755,50 @@ html.gd-dark body .gd-sum li.k-w .gd-si { --c: #C94343; --c2: #F28B8B; }
 .gd-sheet.sx.dark .sx-dmain .sx-pdfi { filter: drop-shadow(0 4px 8px rgba(232, 96, 80, .35)); }
 .gd-sheet.sx.dark .sx-dmain b { color: #F4F7FB; }
 .gd-sheet.sx.dark .sx-dmain small { color: #B4C0D2; }
+
+/* ===== v211 "เจอแบบนี้ในสัญญา ระวัง" + "ฉันควรทำอะไรต่อ" ===== */
+html body .gd-flags { position: relative; padding: 6px 14px; border: 0; border-radius: 20px; overflow: hidden;
+  background: linear-gradient(180deg, #FFF8F7, #FFFFFF); box-shadow: inset 0 0 0 1px rgba(201, 67, 67, .16), 0 8px 22px -16px rgba(150, 40, 40, .4); }
+html body .gd-flags::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, #F07272, #C94343); }
+html body .gd-flag { display: flex; align-items: flex-start; gap: 12px; padding: 12px 2px 12px 6px; border: 0; background: none; }
+html body .gd-flag + .gd-flag { border-top: 1px solid rgba(201, 67, 67, .12); }
+html body .gd-flag-i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 1px; border-radius: 50%; font-size: 14px; font-weight: 800; line-height: 1; color: #fff;
+  background: radial-gradient(circle at 35% 28%, #F48A8A, #C94343 72%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 4px 10px -4px rgba(201, 67, 67, .7); font-variant-numeric: tabular-nums; }
+html body .gd-flag b { display: block; font-size: 15.5px; line-height: 1.45; color: #7A1F1F; }
+html body .gd-flag small { display: inline-block; margin-top: 5px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #9A4A3A; background: rgba(201, 67, 67, .08); box-shadow: inset 0 0 0 1px rgba(201, 67, 67, .14); }
+html.gd-dark body .gd-flags { background: linear-gradient(180deg, rgba(201, 67, 67, .10), rgba(255, 255, 255, .02)), #15233A; box-shadow: inset 0 0 0 1px rgba(242, 139, 139, .2), 0 12px 26px -18px rgba(0, 0, 0, .8) !important; border: 0 !important; }
+html.gd-dark body .gd-flag + .gd-flag { border-top: 1px solid rgba(242, 139, 139, .12); }
+html.gd-dark body .gd-flag b { color: #F6D2D2; }
+html.gd-dark body .gd-flag small { color: #F2B0A6; background: rgba(242, 139, 139, .1); box-shadow: inset 0 0 0 1px rgba(242, 139, 139, .2); }
+
+html body .gd-plan { border: 0 !important; border-radius: 22px; padding: 16px 14px 14px;
+  background: radial-gradient(110% 60% at 0% 0%, rgba(36, 155, 112, .10), transparent 60%), linear-gradient(180deg, #F6FBF8, #FFFFFF) !important;
+  box-shadow: inset 0 0 0 1px rgba(36, 155, 112, .18), 0 10px 26px -18px rgba(20, 90, 60, .45) !important; }
+html body .gd-plan-hd { display: flex; align-items: center; gap: 12px; }
+html body .gd-plan-i { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: radial-gradient(circle at 35% 30%, #FFFFFF, #E2F4EC 80%); box-shadow: inset 0 0 0 1px rgba(36, 155, 112, .25), 0 6px 14px -8px rgba(36, 155, 112, .6); }
+html body .gd-plan-hd h2 { margin: 0; font-size: 20px; color: #145C43; }
+html body .gd-plan-hd p { margin: 2px 0 0; font-size: 13px; color: #5B7368; }
+html body .gd-plan h3 { display: flex; align-items: center; gap: 6px; margin: 16px 2px 8px; font-size: 14.5px; color: #1E3A30; }
+html body .gd-plan-dl { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+html body .gd-plan-dl li { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; border: 0; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(23, 42, 69, .08), 0 4px 12px -10px rgba(23, 42, 69, .35); }
+html body .gd-plan-dt { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+html body .gd-plan-due { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; color: #9A4A06; background: linear-gradient(180deg, #FFF1DE, #FFE4C2); box-shadow: inset 0 0 0 1px rgba(232, 121, 26, .25); }
+html body .gd-plan-due::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #F7922F; box-shadow: 0 0 0 3px rgba(247, 146, 47, .2); }
+html body .gd-plan-dt a { font-size: 14.5px; font-weight: 600; line-height: 1.4; color: #172A45; text-decoration: none; }
+html body .gd-plan .gd-remind { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 14px; border: 0; border-radius: 999px; font-size: 13.5px; font-weight: 800; color: #2A1503; cursor: pointer;
+  background: linear-gradient(180deg, #FFB35C, #EC7A17); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 6px 14px -6px rgba(236, 122, 23, .65); transition: transform .15s; }
+html body .gd-plan .gd-remind:active { transform: scale(.94); }
+html.gd-dark body .gd-plan { background: radial-gradient(110% 60% at 0% 0%, rgba(95, 211, 165, .10), transparent 60%), linear-gradient(180deg, #14263A, #12203A) !important; box-shadow: inset 0 0 0 1px rgba(95, 211, 165, .2), 0 14px 30px -20px rgba(0, 0, 0, .8) !important; }
+html.gd-dark body .gd-plan-i { background: radial-gradient(circle at 35% 30%, #FFF8EC, #FFE3BD 80%); box-shadow: 0 0 0 4px rgba(95, 211, 165, .12), 0 6px 14px -8px rgba(0, 0, 0, .6); }
+html.gd-dark body .gd-plan-hd h2 { color: #8FE6C2; } html.gd-dark body .gd-plan-hd p { color: #A7B5C8; }
+html.gd-dark body .gd-plan h3 { color: #E2E9F2; }
+html.gd-dark body .gd-plan-dl li { background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+html.gd-dark body .gd-plan-due { color: #FFC27A; background: rgba(247, 146, 47, .14); box-shadow: inset 0 0 0 1px rgba(255, 179, 92, .3); }
+html.gd-dark body .gd-plan-dt a { color: #E9EEF6; }
+html.gd-dark body .gd-plan .gd-remind { color: #2A1503; background: linear-gradient(180deg, #FFB35C, #EC7A17); border: 0; }
+html body .gd-flags .gd-flag { border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; margin: 0 !important; }
+html body .gd-flags .gd-flag + .gd-flag { border-top: 1px solid rgba(201, 67, 67, .12) !important; }
+html.gd-dark body .gd-flags .gd-flag + .gd-flag { border-top-color: rgba(242, 139, 139, .12) !important; }
+html.gd-dark body .gd-flags .gd-flag-i { color: #fff; background: radial-gradient(circle at 35% 28%, #F48A8A, #C94343 72%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 0 0 3px rgba(242, 139, 139, .14), 0 4px 10px -4px rgba(201, 67, 67, .8); }
+html.gd-dark body .gd-flags .gd-flag b { color: #F8DADA; }
+html.gd-dark body .gd-flags .gd-flag small { color: #F2B0A6; background: rgba(242, 139, 139, .1); box-shadow: inset 0 0 0 1px rgba(242, 139, 139, .2); }

@@ -772,7 +772,7 @@
         ${s.panel && window.VCComic ? VCComic.panel(s.panel.scene, (prevMood = pickMood(s.panel.mood, g.slug + '#' + n, prevMood)), hlB(s.panel.say), 'ตอนที่ ' + n, 'p' + n, s.panel.layout, s.panel.bubble) : ''}
         ${s.items.map(it => `<div class="gd-item" id="q${++qn}" data-say><p class="gd-q">${esc(it.q)}</p><div class="gd-ans"><p class="gd-a">${ansHtml(it.q, it.a)}</p>
           ${it.cite.length ? `<div class="gd-cites">${it.cite.map(citeBtn).join('')}</div>` : ''}</div></div>`).join('')}`).join('')}
-      ${g.redFlags.length ? `<h2 class="gd-h2" id="gd-flags" data-say>🚩 เจอแบบนี้ในสัญญา ระวัง</h2><div class="gd-flags">${g.redFlags.map((f, i) => `<div class="gd-flag" data-say><span class="gd-flag-i" aria-hidden="true">${toTh(i + 1)}</span><div><b>${esc(f.text)}</b>${f.note ? `<small>${esc(f.note)}</small>` : ''}</div></div>`).join('')}</div>` : ''}
+      ${g.redFlags.length ? `<h2 class="gd-h2" id="gd-flags" data-say>🚩 เจอแบบนี้ในสัญญา ระวัง</h2><div class="gd-flags">${g.redFlags.map((f, i) => `<div class="gd-flag" data-say><span class="gd-flag-i" aria-hidden="true">${i + 1}</span><div><b>${esc(f.text)}</b>${f.note ? `<small>${esc(f.note)}</small>` : ''}</div></div>`).join('')}</div>` : ''}
       </div>
       <section class="gd-fin" hidden aria-live="polite"><span class="gd-fin-m" aria-hidden="true"></span><div>
         <small class="gd-fin-k">อ่านจบแล้ว</small><h2>เก่งมาก! 🎉</h2>
