@@ -2448,3 +2448,48 @@ body .sr-card { transition: border-color .2s, box-shadow .2s, transform .2s; }
 @media (max-width: 360px) { body .sr-main.has-th { grid-template-columns: minmax(0, 1fr) 64px; column-gap: 10px; } .sr-thumb { width: 64px; height: 64px; border-radius: 14px; } .sr-thumb .sr-timg { transform: scale(.47); } }
 html.gd-dark .sr-thumb { background: #1C2738; box-shadow: inset 0 0 0 1px #273447; }
 @media (prefers-reduced-motion: reduce) { .sr-thumb .sr-timg, body .sr-card { transition: none; } }
+
+/* ===== v156: เริ่มจากปัญหาของคุณ — การ์ดหมวดพรีเมียม (ภาพชุดเดียวกัน · น้องม้วน) ===== */
+.gd-pi-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+body .gd-prob { position: relative; margin: 6px 0 22px; padding: 4px 0 0; isolation: isolate; }
+body .gd-prob::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -18px; height: 150px; background: radial-gradient(60% 100% at 18% 0%, rgba(255,214,160,.32), transparent 70%), radial-gradient(40% 80% at 92% 10%, rgba(247,147,36,.08), transparent 70%); pointer-events: none; }
+body .gd-prob h2 { gap: 12px; margin: 0 0 14px; }
+.gd-prob-mz { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 20px; background: linear-gradient(160deg, #FFF8EE, #FFEBD2); box-shadow: inset 0 1px 0 #fff, 0 6px 16px rgba(200,120,40,.16); line-height: 0; }
+.gd-prob-mz svg { width: 50px; height: 50px; }
+body .gd-prob .gd-prob-ht { display: flex; flex-direction: column; gap: 3px; font-size: 21px; font-weight: 800; color: #172A43; letter-spacing: -.01em; line-height: 1.3; }
+body .gd-prob .gd-prob-ht small { font-size: 13.5px; font-weight: 500; color: #5F6F86; letter-spacing: 0; line-height: 1.5; }
+body .gd-prob-g { gap: 10px; }
+body .gd-prob-g button { position: relative; display: flex; align-items: center; gap: 11px; min-height: 76px; padding: 10px 12px 10px 10px; text-align: left; font-size: 14.5px; font-weight: 700; line-height: 1.35; color: #172A43; background: linear-gradient(180deg, #FFFFFF, #FFFCF8); border: 1px solid #F1E5D2; border-radius: 20px; box-shadow: 0 1px 2px rgba(23,42,67,.04), 0 6px 18px rgba(160,96,30,.07); transition: background .2s, border-color .2s, box-shadow .2s, transform .15s cubic-bezier(.3,1.3,.5,1); -webkit-tap-highlight-color: transparent; }
+body .gd-prob-g button:hover { transform: translateY(-2px); border-color: #EFC898; box-shadow: 0 2px 4px rgba(23,42,67,.04), 0 10px 24px rgba(160,96,30,.12); }
+body .gd-prob-g button:active { transform: scale(.97); }
+body .gd-prob-g button:focus-visible { outline: 3px solid #F79324; outline-offset: 2px; }
+.gd-pi { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 16px; background: linear-gradient(160deg, #FFF8EE 0%, #FFEEDB 100%); box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(224,119,26,.08), 0 3px 8px rgba(200,120,40,.12); transition: transform .35s cubic-bezier(.3,1.5,.5,1), background .2s; }
+.gd-pi svg { width: 38px; height: 38px; overflow: visible; filter: drop-shadow(0 2px 2px rgba(160,80,10,.18)); }
+.gd-pt { flex: 1; min-width: 0; }
+.gd-pchk { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #F79324; box-shadow: 0 2px 6px rgba(247,147,36,.45); opacity: 0; transform: scale(.5); transition: opacity .2s, transform .25s cubic-bezier(.3,1.6,.5,1); }
+.gd-pchk svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { body .gd-prob-g button:hover .gd-pi { transform: translateY(-2px) rotate(-4deg); } }
+body .gd-prob-g button[aria-expanded="true"] { background: linear-gradient(180deg, #FFF8EE, #FFF1E0); border-color: #F79324; box-shadow: 0 0 0 3px rgba(247,147,36,.14), 0 10px 26px rgba(247,147,36,.18); transform: none; }
+body .gd-prob-g button[aria-expanded="true"] .gd-pi { background: linear-gradient(160deg, #FFFFFF, #FFE4C2); animation: piPop .45s cubic-bezier(.3,1.5,.5,1); }
+body .gd-prob-g button[aria-expanded="true"] .gd-pchk { opacity: 1; transform: none; }
+@keyframes piPop { 0% { transform: scale(1); } 40% { transform: scale(1.12) rotate(-6deg); } 100% { transform: scale(1); } }
+.gd-pi.sm { display: inline-grid; width: 26px; height: 26px; border-radius: 9px; vertical-align: middle; margin-right: 6px; box-shadow: none; }
+.gd-pi.sm svg { width: 21px; height: 21px; filter: none; }
+@media (min-width: 720px) { body .gd-prob-g { gap: 12px; } body .gd-prob-g button { min-height: 80px; padding: 12px 14px 12px 12px; } }
+@media (min-width: 1100px) { .gd-pi { width: 54px; height: 54px; } .gd-pi svg { width: 40px; height: 40px; } body .gd-prob .gd-prob-ht { font-size: 22px; } }
+@media (max-width: 380px) { body .gd-prob-g { gap: 8px; } body .gd-prob-g button { gap: 8px; min-height: 70px; padding: 8px 10px 8px 8px; font-size: 13.5px; border-radius: 18px; } .gd-pi { width: 42px; height: 42px; border-radius: 14px; } .gd-pi svg { width: 32px; height: 32px; } .gd-prob-mz { width: 52px; height: 52px; border-radius: 18px; } .gd-prob-mz svg { width: 44px; height: 44px; } body .gd-prob .gd-prob-ht { font-size: 19px; } }
+html.gd-dark body .gd-prob::before { opacity: .25; }
+html.gd-dark .gd-prob-mz { background: #1E2533; box-shadow: none; }
+html.gd-dark body .gd-prob .gd-prob-ht { color: #E6EBF2; } html.gd-dark body .gd-prob .gd-prob-ht small { color: #9AA6B8; }
+html.gd-dark body .gd-prob-g button { background: #131D2B; border-color: #273447; color: #E6EBF2; box-shadow: none; }
+html.gd-dark .gd-pi { background: #1E2836; box-shadow: none; }
+html.gd-dark body .gd-prob-g button[aria-expanded="true"] { background: #2A1F14; border-color: #E0801F; box-shadow: 0 0 0 3px rgba(247,147,36,.18); }
+html.gd-dark body .gd-prob-g button[aria-expanded="true"] .gd-pi { background: #3A2A18; }
+@media (prefers-reduced-motion: reduce) { body .gd-prob-g button, .gd-pi, .gd-pchk { transition: none; } body .gd-prob-g button[aria-expanded="true"] .gd-pi { animation: none; } }
+body .gd-prob-g button .gd-pt { flex: 1 1 auto; min-width: 0; font-size: inherit; overflow-wrap: anywhere; }
+body .gd-prob-g button .gd-pi, body .gd-prob-g button .gd-pchk { font-size: 0; }
+.gd-pi svg { width: 44px; height: 44px; }
+@media (min-width: 1100px) { .gd-pi svg { width: 46px; height: 46px; } }
+@media (max-width: 380px) { .gd-pi svg { width: 37px; height: 37px; } }
+body .gd-prob-g button { padding-right: 22px; }
+.gd-pchk { top: 7px; right: 7px; width: 18px; height: 18px; } .gd-pchk svg { width: 12px; height: 12px; }
