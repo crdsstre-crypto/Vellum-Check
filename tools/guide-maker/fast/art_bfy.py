@@ -1,11 +1,11 @@
-def BUFFALO(x, y, s=1, eat=True):
+def BUFFALO(x, y, s=1, eat=True, c='#525866', d='#3a3f4a', l='#7b8292', horn='big', spots=False):
     """ควายเทาเข้ม เขาโค้งใหญ่ หูตก จมูกสีอ่อน ก้มกินหญ้า (หันขวา) จุดอ้างอิง = พื้นใต้ลำตัว"""
-    c, d, l = '#525866', '#3a3f4a', '#7b8292'
     head = (f'<g transform="translate(44 {-6 if eat else -30}) rotate({28 if eat else 0})">'
             f'<path d="M-6 -14q4 -8 14 -6q12 3 14 16q1 9 -6 12q-9 3 -16 -3q-7 -7 -6 -19z" fill="{c}"/>'
             f'<path d="M8 4q8 -2 13 2q2 6 -4 8q-7 1 -10 -3z" fill="{l}"/><ellipse cx="14" cy="7" rx="1.4" ry="1" fill="{d}"/><ellipse cx="18.5" cy="6.4" rx="1.4" ry="1" fill="{d}"/>'
-            f'<path d="M-2 -12q-14 -14 -30 -6q10 -3 20 4q4 3 6 6z" fill="#e8dcc4" stroke="#b8a888" stroke-width=".8"/>'
-            f'<path d="M6 -16q16 -16 32 -4q-12 -4 -20 3q-4 3 -7 5z" fill="#e8dcc4" stroke="#b8a888" stroke-width=".8"/>'
+            + (f'<path d="M-2 -12q-14 -14 -30 -6q10 -3 20 4q4 3 6 6z" fill="#e8dcc4" stroke="#b8a888" stroke-width=".8"/>'
+               f'<path d="M6 -16q16 -16 32 -4q-12 -4 -20 3q-4 3 -7 5z" fill="#e8dcc4" stroke="#b8a888" stroke-width=".8"/>' if horn == 'big' else
+               f'<path d="M-1 -13q-4 -8 -9 -8q4 3 5 9z" fill="#f2e6cc" stroke="#b8a888" stroke-width=".7"/><path d="M6 -16q4 -8 10 -7q-4 3 -6 9z" fill="#f2e6cc" stroke="#b8a888" stroke-width=".7"/>') +
             f'<path d="M-6 -6q-10 1 -12 6q6 2 12 -2z" fill="{d}"/>'
             f'<circle cx="6" cy="-5" r="2.3" fill="#1c1917"/><circle cx="6.8" cy="-5.8" r=".8" fill="#fff"/>'
             f'<path d="M3 -9q3 -2 6 0" stroke="{d}" stroke-width="1" fill="none"/></g>')
@@ -16,6 +16,7 @@ def BUFFALO(x, y, s=1, eat=True):
             f'<path d="M-40 -26q-8 6 -6 22q1 4 4 2q-2 -12 4 -20z" fill="{d}"/><path d="M-46 -2q-2 6 2 9q3 -4 2 -9z" fill="#1c1917"/>'
             + legs +
             f'<path d="M-42 -22q-2 -18 18 -24q22 -6 42 -2q14 3 20 12q6 10 0 22q-4 6 -14 6h-50q-14 0 -16 -14z" fill="{c}"/>'
+            + (f'<path d="M-20 -40q10 6 4 18q-8 6 -16 -2q-4 -10 12 -16z" fill="#fff8ec"/><path d="M6 -26q10 -2 12 8q-4 8 -14 4q-4 -6 2 -12z" fill="#fff8ec"/>' if spots else '') +
             f'<path d="M-30 -36q22 -8 46 -2" stroke="#fff" stroke-opacity=".14" stroke-width="5" fill="none" stroke-linecap="round"/>'
             f'<path d="M-34 -10q24 6 52 0" stroke="{d}" stroke-opacity=".5" stroke-width="2" fill="none"/>'
             f'<path d="M26 -34q14 6 18 22l4 10" stroke="{c}" stroke-width="16" fill="none" stroke-linecap="round"/>'
