@@ -2845,25 +2845,27 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F2A04A; color: #1b
   const parts = location.pathname.replace(/\/+$/, '').split('/');
   const mine = new URLSearchParams(location.search).get('mine');
   if (parts[1] === 'guide' && parts[2]) viewGuide(decodeURIComponent(parts[2])); else if (mine != null) viewMine(mine); else viewList();
-  // 🔀 ปุ่มสลับมุมมอง: นิตยสาร (การ์ดหลายขนาด) ↔ ปกติ (การ์ดเรียงเหมือนกันทุกใบ) · ลอยขึ้นมาตอนเลื่อนผ่านรายการ · จำไว้ในเครื่อง
+  // 🔀 ตัวสลับมุมมอง: แคปซูลกระจกสีกรม 2 ตัวเลือก (นิตยสาร | ปกติ) ตัวชี้ส้มเลื่อนนุ่ม · ลอยขึ้นตอนเลื่อนผ่านรายการ · จำไว้ในเครื่อง
   (() => {
-    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gd-lay-t'; btn.hidden = true;
-    const IC_ED = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="8" rx="2"/><rect x="3.5" y="14" width="7.5" height="6.5" rx="2"/><rect x="13" y="14" width="7.5" height="6.5" rx="2"/></svg>';
-    const IC_PL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="4.5" rx="1.6"/><rect x="3.5" y="10" width="17" height="4.5" rx="1.6"/><rect x="3.5" y="16" width="17" height="4.5" rx="1.6"/></svg>';
+    const box = document.createElement('div'); box.className = 'gd-lay-t'; box.setAttribute('role', 'radiogroup'); box.setAttribute('aria-label', 'มุมมองรายการคู่มือ'); box.hidden = true;
+    box.innerHTML = '<i class="gd-lay-ind" aria-hidden="true"></i>'
+      + '<button type="button" role="radio" data-lay="ed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="8" rx="2"/><rect x="3.5" y="14" width="7.5" height="6.5" rx="2"/><rect x="13" y="14" width="7.5" height="6.5" rx="2"/></svg><span>นิตยสาร</span></button>'
+      + '<button type="button" role="radio" data-lay="plain"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="4.5" rx="1.6"/><rect x="3.5" y="10" width="17" height="4.5" rx="1.6"/><rect x="3.5" y="16" width="17" height="4.5" rx="1.6"/></svg><span>ปกติ</span></button>';
     const plain = () => LS.get('gdLayout') === 'plain';
-    const paint = () => { const p = plain(); btn.innerHTML = (p ? IC_ED : IC_PL) + `<span>${p ? 'มุมมองนิตยสาร' : 'มุมมองปกติ'}</span>`; btn.setAttribute('aria-label', p ? 'เปลี่ยนเป็นมุมมองนิตยสาร (การ์ดหลายขนาด)' : 'เปลี่ยนเป็นมุมมองปกติ (การ์ดเรียงเหมือนกันทุกใบ)'); };
-    btn.addEventListener('click', () => {
-      const p = !plain(); LS.set('gdLayout', p ? 'plain' : 'ed');
+    const paint = () => { const p = plain(); box.classList.toggle('is-plain', p); box.querySelectorAll('[data-lay]').forEach(x => x.setAttribute('aria-checked', String((x.dataset.lay === 'plain') === p))); };
+    box.addEventListener('click', e => {
+      const t = e.target.closest('[data-lay]'); if (!t) return;
+      const p = t.dataset.lay === 'plain'; if (p === plain()) return;
+      LS.set('gdLayout', p ? 'plain' : 'ed');
       const anchor = [...document.querySelectorAll('.gd-grid[data-ed] > .gd-lc')].find(a => a.getBoundingClientRect().bottom > 120);
       document.querySelectorAll('.gd-grid[data-ed]').forEach(g => g.classList.toggle('gd-ed', !p));
       anchor?.scrollIntoView({ block: 'start' }); scrollBy(0, -130);
-      paint(); toast(p ? 'เปลี่ยนเป็นมุมมองปกติแล้ว · การ์ดเรียงเหมือนกันทุกใบ' : 'เปลี่ยนเป็นมุมมองนิตยสารแล้ว');
-      btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+      paint();
     });
-    paint(); document.body.appendChild(btn);
+    paint(); document.body.appendChild(box);
     let raf = 0;
-    const check = () => { raf = 0; const g = document.querySelector('.gd-grid[data-ed]'); if (!g) { btn.hidden = true; btn.classList.remove('on'); return; } btn.hidden = false;
-      const r = g.getBoundingClientRect(); btn.classList.toggle('on', r.top < innerHeight * .6 && document.querySelector('.gd-res')?.getBoundingClientRect().bottom > innerHeight * .5); };
+    const check = () => { raf = 0; const g = document.querySelector('.gd-grid[data-ed]'); if (!g) { box.hidden = true; box.classList.remove('on'); return; } box.hidden = false;
+      const r = g.getBoundingClientRect(); box.classList.toggle('on', r.top < innerHeight * .6 && document.querySelector('.gd-res')?.getBoundingClientRect().bottom > innerHeight * .5); };
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
     new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(check); }).observe($main, { childList: true, subtree: false });
     setTimeout(check, 800);
