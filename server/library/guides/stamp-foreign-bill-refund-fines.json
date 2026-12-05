@@ -115,8 +115,8 @@
       "panel": {
         "scene": "sffines",
         "mood": "wave+shock+sign+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "แบ่งบิลเลี่ยง **ปรับ ≤200**"
       },
       "items": [

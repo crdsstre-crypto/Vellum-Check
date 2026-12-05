@@ -1288,6 +1288,31 @@ RECIPES[:0] = [
  ('lr-employer-federation-join', 'fdcafe', L, lambda: BG('menu:คาเฟ่', 'L') + counter(124, 110, '#d8b890', '#6a4a32') + plate(149, 124, 60, 'คาเฟ่', '#6a4a32') + espresso(150, 112) + cup(186, 112) + signpost(262, 'สมาคม 2 แห่งขึ้นไป', 'ตั้งสหพันธ์ได้', '#3d7ea6')),
 ]
 
+# ชุด v7 (เรื่อง 671–677) · เก็บของเดิม 4 ฉาก + เติมพื้นหลัง
+RECIPES[:0] = [
+ ('stamp-foreign-bill-refund-fines', 'sfmilan', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 66) + globe(132, 100) + doc2(158, 80, 'สัญญา', '#2e8a6a'), 152, 1.22) + sign2(226, 'ทำนอกประเทศ', 'ติดอากรใน 30 วัน', '#2e8a6a')),
+ ('stamp-foreign-bill-refund-fines', 'sfbill', (40, 296), lambda: BG('gov', 'R') + big(teaktable(196, 146, 64) + cashstack(196, 116, 'คืนอากร'), 196, 1.08) + sign2(124, 'เสียอากรเกิน', 'ขอคืนใน 6 เดือน', '#3d7ea6')),
+ ('stamp-foreign-bill-refund-fines', 'sffines', (96, 360), lambda: BG('gov', 'L') + big(teaktable(152, 146, 66) + receipt(128, 96, -8) + receipt(150, 94) + receipt(172, 96, 8), 152, 1.22) + sign2(226, 'แบ่งบิลเลี่ยงอากร', 'ปรับไม่เกิน 200', '#c0392b')),
+ ('wht-freelance-rent-cert', 'wfphoto', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + camera(150, 116), 152, 1.22) + sign2(226, 'อธิบดีสั่ง', 'ต้องหัก ณ ที่จ่าย', '#c85a8a')),
+ ('wht-freelance-rent-cert', 'wfdesk', (40, 296), lambda: BG('gov', 'R') + big(daydial(212, '7', 'วัน', 146, '#2e8a6a'), 212, 1.35) + sign2(124, 'นำส่งภาษี', 'ภายใน 7 วัน', '#2e8a6a')),
+ ('wht-freelance-rent-cert', 'wfcert', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 66) + doc2(124, 80, '50 ทวิ', '#2e8a6a') + doc2(158, 84, '50 ทวิ', '#2e8a6a'), 152, 1.22) + sign2(226, 'หนังสือรับรอง', 'ออก 2 ฉบับทันที', '#2e8a6a')),
+ ('wht-not-deducted-liable', 'wmdrawer', (40, 296), lambda: BG('shop', 'R') + big(teaktable(222, 146, 60) + cashstack(222, 116, 'ภาษีที่หัก'), 222, 1.15) + sign2(124, 'หักแล้วไม่ส่ง', 'ร้านรับผิดคนเดียว', '#c0392b')),
+ ('wht-not-deducted-liable', 'wmoffice', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + filestack(134, 116) + calc(172, 116), 152, 1.22) + sign2(226, 'หัก ณ ที่จ่าย', 'ไม่ตัดวิธีอื่น', '#3d7ea6')),
+ ('wht-staff-salary-annual', 'wscert', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + payslips(184, 116, 3), 196, 1.08) + sign2(124, 'ให้ 50 ทวิ', 'ภายใน 15 ก.พ.', '#7a5ab0')),
+ ('wht-staff-salary-annual', 'wsconsult', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + laptop(140, 116, 36) + globe(178, 100, 11), 152, 1.22) + sign2(226, 'ไม่อยู่ในไทย', 'หักภาษี 15%', '#3d7ea6')),
+ ('wht-foreign-company-pay', 'wfbank', (40, 296), lambda: BG('gov', 'R') + big(daydial(218, '7', 'วัน', 146, '#3d7ea6'), 218, 1.15) + sign2(124, 'นำส่งภาษี', '7 วันหลังสิ้นเดือน', '#3d7ea6')),
+ ('wht-foreign-company-pay', 'wfprofit', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + globe(134, 100) + cashstack(172, 116, 'กำไร'), 152, 1.22) + sign2(226, 'ส่งกำไรออกนอก', 'นำส่งใน 7 วัน', '#e07f1f')),
+ ('wht-government-buyer-1pct', 'wgland', (40, 296), lambda: BG('outdoor', 'R') + big(teaktable(214, 146, 64) + landdeed(194, 88), 214, 1.08) + sign2(124, 'ขายที่ดินให้รัฐ', 'หัก 1% ตอนโอน', '#2e8a6a')),
+ ('wht-government-buyer-1pct', 'wgdesk', (96, 360), lambda: BG('gov', 'L') + big(teaktable(130, 146, 56) + calendar6(112, 84).replace('6 เดือน', 'มกราคม') + stamp(152, 116), 130, 1.15) + sign2(226, 'หน่วยงานรัฐ', 'ยื่นภายในมกราคม', '#c0392b')),
+ ('tax-summons-wrong-return', 'tssummon', (96, 360), lambda: BG('gov', 'L') + big(daydial(134, '7', 'วัน', 146, '#c0392b'), 134, 1.5) + sign2(226, 'หมายเรียก', 'ล่วงหน้า ≥7 วัน', '#c0392b')),
+ ('tax-summons-wrong-return', 'tsabsent', (40, 296), lambda: BG('gov', 'R') + big(teaktable(196, 146, 64) + doc2(180, 80, 'หมายเรียก', '#c0392b') + padlock(216, 104), 196, 1.08) + sign2(124, 'ไม่ไปตามหมาย', 'อุทธรณ์ไม่ได้', '#c0392b')),
+ ('tax-summons-wrong-return', 'tsresult', (96, 360), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + cashstack(152, 116, '+1 เท่า'), 152, 1.22) + sign2(226, 'ประเมินเพิ่ม', 'เบี้ยปรับ 1 เท่า', '#c0392b')),
+ ('wht-government-buyer-1pct', 'wgschool', L, lambda: BG('outdoor', 'L') + govbuilding(112, 146, 92).replace('#e8c04a', '#3d7ea6') + stationery(214) + signpost(266, 'รัฐจ่ายบริษัท', 'หัก 1%', '#3d7ea6')),
+ ('wht-staff-salary-annual', 'wsfloor', L, lambda: BG('office', 'L') + yearcal(124, 70) + counter(126, 150, '#e8b060', '#9a6a2a') + pot(150) + payslips(186, 112, 4) + calc(232, 112) + plate(196, 78, 70, 'ตามสั่ง', '#e8833a')),
+ ('wht-not-deducted-liable', 'wmgarage', L, lambda: BG('parts', 'L') + toolrack(122, 70) + counter(124, 120, '#8a8f9a', '#4a4f5a') + plate(152, 124, 64, 'อู่ซ่อมรถ', '#5a6a7a') + wrench(150, 92) + cashenvelope(176, 96) + tires(262)),
+ ('wht-foreign-company-pay', 'wftea', L, lambda: BG('menu:ชานม', 'L') + logobox(150, 80, 'BRAND', '#e85a8a') + counter(122, 150, '#f6d8e4', '#5a8ab8') + bubbletea(150) + bubbletea(170, 112, '#c8a0d8') + globe(222, 84) + receipt(196, 92)),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
