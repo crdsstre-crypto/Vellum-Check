@@ -1227,6 +1227,62 @@ def _treerow():
     return ''.join(f'<circle cx="{x}" cy="{112-(i%2)*6}" r="{14+(i%3)*3}" fill="{("#7ab86a","#5aa06a","#8ac47a")[i%3]}" opacity=".7"/><rect x="{x-2}" y="{118-(i%2)*6}" width="4" height="26" fill="#8a5a32" opacity=".6"/>' for i, x in enumerate(range(10, 360, 46)))
 def _mountains2():
     return '<path d="M0 118l50-40 40 26 50-46 60 50 50-30 60 28 50-20v80h-360z" fill="#9ab8c8" opacity=".55"/>'
+# ---- BG v3: ผนังสองโทนสีชัด + พื้นหลายแบบ (ไม้/กระเบื้อง/หินขัด/พรม/หญ้า/ถนน) ไม่รก ----
+WALL3 = [('#fde2c8', '#f0a868'), ('#d6ecf8', '#6aa6d6'), ('#dcefd4', '#7fb86e'), ('#fbdbe6', '#e590ae'), ('#e6dcf6', '#9d86d2'),
+         ('#fbefc0', '#e2ba4c'), ('#d2f0ea', '#52b4a6'), ('#f6e0d0', '#c98e66'), ('#e2e8f2', '#7f90b0'), ('#ffe8de', '#ea8466'),
+         ('#eef6d8', '#a8c45a'), ('#f2e6dc', '#a07a5a')]
+def _fl(kind, salt='f'):
+    r = lambda n, sl='': _pick(n, salt + sl)
+    if kind == 'wood':
+        c = [('#e0b07a', '#c8925a'), ('#c08458', '#9a6440'), ('#ead2a8', '#c8a878'), ('#b07850', '#8a5a3a')][r(4, 'c')]
+        g = f'<rect y="146" width="360" height="34" fill="{c[0]}"/>' + ''.join(f'<path d="M0 {y}h360" stroke="{c[1]}" stroke-width=".9"/>' for y in (153, 161, 170))
+        g += ''.join(f'<path d="M{(x + i * 37) % 360} {y0}v{h}" stroke="{c[1]}" stroke-width=".9"/>' for i, (y0, h) in enumerate([(146, 7), (153, 8), (161, 9), (170, 10)]) for x in range(0, 360, 74))
+        return g
+    if kind == 'checker':
+        c = [('#f6f2ea', '#3a4a5a'), ('#fbf6ee', '#c0563a'), ('#f6f2ea', '#5a8a6a'), ('#fff8f0', '#d89a3a')][r(4, 'c')]
+        return f'<rect y="146" width="360" height="34" fill="{c[0]}"/>' + ''.join(f'<rect x="{x}" y="{y}" width="{18 if y < 158 else 20}" height="{12 if y < 158 else 22}" fill="{c[1]}" opacity=".42"/>' for y in (146, 158) for x in range((0 if y == 146 else 18), 380, 36 if y == 146 else 40))
+    if kind == 'tiles':
+        c = [('#e8e4dc', '#fff'), ('#d8e6ee', '#fff'), ('#eadccc', '#fff'), ('#dfe6d8', '#fff')][r(4, 'c')]
+        return f'<rect y="146" width="360" height="34" fill="{c[0]}"/>' + ''.join(f'<path d="M0 {y}h360" stroke="{c[1]}" stroke-width="1.6"/>' for y in (156, 168)) + ''.join(f'<path d="M{x} 146l{(x - 180) * .12:.1f} 34" stroke="{c[1]}" stroke-width="1.6"/>' for x in range(10, 360, 30))
+    if kind == 'terrazzo':
+        b = ['#ece6da', '#e2e6ea', '#f0e2d8'][r(3, 'c')]
+        cs = ('#c8a070', '#8aa0b8', '#d08a7a', '#9ab88a', '#5a5f6a')
+        return f'<rect y="146" width="360" height="34" fill="{b}"/>' + ''.join(f'<circle cx="{(i * 47) % 360}" cy="{149 + (i * 13) % 29}" r="{.8 + (i % 3) * .5}" fill="{cs[i % 5]}" opacity=".7"/>' for i in range(70)) + '<rect y="146" width="360" height="5" fill="#fff" opacity=".35"/>'
+    if kind == 'carpet':
+        c = [('#7a9ac8', '#5a7aa8'), ('#c85a5a', '#a03a3a'), ('#7ab08a', '#5a8a6a'), ('#b8a0d0', '#9078b0'), ('#d8b06a', '#b08a4a')][r(5, 'c')]
+        return f'<rect y="146" width="360" height="34" fill="{c[0]}"/><rect x="-4" y="150" width="368" height="26" fill="none" stroke="{c[1]}" stroke-width="2.4"/>' + ''.join(f'<circle cx="{x}" cy="{163}" r="1.6" fill="{c[1]}"/>' for x in range(12, 360, 24))
+    if kind == 'concrete':
+        return '<rect y="146" width="360" height="34" fill="#b8bcc2"/><rect y="146" width="360" height="6" fill="#fff" opacity=".25"/>' + ''.join(f'<path d="M{x} 146l{(x - 180) * .1:.1f} 34" stroke="#9aa0a8" stroke-width=".8"/>' for x in range(0, 360, 90)) + '<rect y="172" width="360" height="3" fill="#f2c832"/>'
+    if kind == 'grass':
+        g = ['#8cc86a', '#7ab85a', '#9ad078'][r(3, 'c')]
+        return f'<rect y="146" width="360" height="34" fill="{g}"/>' + ''.join(f'<path d="M{x} {y}l-1.6-4M{x} {y}l1.4-4.4" stroke="#5a9a4a" stroke-width="1"/>' for x, y in ((i * 29 % 360, 152 + i * 7 % 26) for i in range(40))) + ''.join(f'<circle cx="{(i * 83) % 360}" cy="{156 + (i * 11) % 20}" r="1.6" fill="{("#fff", "#f2c832", "#f29ab8")[i % 3]}"/>' for i in range(9))
+    if kind == 'paving':
+        c = [('#d8b89a', '#b8987a'), ('#c8ccd4', '#a0a6b0'), ('#e0c8a8', '#c0a07a')][r(3, 'c')]
+        return f'<rect y="146" width="360" height="34" fill="{c[0]}"/>' + ''.join(f'<path d="M0 {y}h360" stroke="{c[1]}"/>' for y in (152, 159, 167, 175)) + ''.join(f'<path d="M{x + (k % 2) * 9} {y}v{h}" stroke="{c[1]}"/>' for k, (y, h) in enumerate(((146, 6), (152, 7), (159, 8), (167, 8), (175, 5))) for x in range(0, 360, 18))
+    if kind == 'road':
+        return '<rect y="146" width="360" height="10" fill="#d8d2c6"/><rect y="155" width="360" height="2" fill="#a8a296"/><rect y="157" width="360" height="23" fill="#6a6f78"/>' + ''.join(f'<rect x="{x}" y="167" width="20" height="2.4" fill="#f6f2e6"/>' for x in range(6, 360, 40))
+    return ''
+_FL = {'office': ['wood', 'carpet', 'tiles', 'terrazzo', 'concrete'], 'home': ['wood', 'wood', 'tiles', 'checker', 'carpet'],
+       'shop': ['checker', 'tiles', 'terrazzo', 'wood'], 'kitchen': ['checker', 'tiles'], 'gov': ['terrazzo', 'carpet', 'tiles', 'wood'],
+       'court': ['wood', 'carpet', 'terrazzo'], 'warehouse': ['concrete'], 'condo': ['tiles', 'wood', 'terrazzo'],
+       'outdoor': ['grass', 'paving', 'road', 'grass', 'paving'], 'gold': ['carpet', 'terrazzo', 'checker'],
+       'bakery': ['checker', 'wood', 'tiles'], 'noodle': ['tiles', 'checker', 'paving'], 'cosmetic': ['terrazzo', 'checker', 'wood'], 'parts': ['concrete', 'tiles'], 'menu': ['tiles', 'checker', 'paving']}
+_FULLZ = None
+def _fullzone():
+    global _FULLZ
+    if _FULLZ is None:
+        _FULLZ = {}
+        for rr in RECIPES:
+            _FULLZ.setdefault((rr[0], rr[1]), rr[2][0] <= -20 and rr[2][1] >= 380)
+    return _FULLZ.get(tuple(CUR), False)
+def _wall3(theme):
+    if theme in ('outdoor', 'warehouse'):
+        return ''
+    up, lo = WALL3[_pick(len(WALL3), 'w3')]
+    split = (104, 112, 120)[_pick(3, 'sp')]
+    return (f'<rect width="360" height="146" fill="{up}" opacity=".9"/><rect y="{split}" width="360" height="{146 - split}" fill="{lo}" opacity=".55"/>'
+            f'<rect y="{split - 2}" width="360" height="3" fill="#fff" opacity=".7"/>')
+
 def BG(theme, lay='L'):
     M = 118 if lay == 'L' else 134          # ช่องว่างใต้บับเบิล ระหว่างน้องม้วน/คนกับของหลัก (ไม่ทับของหลัก)
     P = 268 if lay == 'L' else 96           # ข้างคน (ของเล็กวางพื้น)
@@ -1285,7 +1341,17 @@ def BG(theme, lay='L'):
     if theme in X and not __import__('os').environ.get('BGOLD'):
         opts = X[theme]; t = opts[_pick(len(opts), 'v2') ]
         t = _pat(_pick(6, 'pat'), WALLS[_pick(len(WALLS), 'pc')].replace('#f', '#8').replace('#e', '#7').replace('#c', '#5')) + t
-    return '<g opacity=".8">' + t + '</g>'
+    if __import__('os').environ.get('BGOLD') or __import__('os').environ.get('BGV2') or not _fullzone():   # โซนไม่เต็ม = ทับของเดิม ใช้ v2
+        return '<g opacity=".8">' + t + '</g>'
+    th = 'menu' if theme.startswith('menu:') else theme
+    if th in X:   # v3: ตัดลายผนัง (รก) ออก เหลือของตกแต่งชิ้นเดียว
+        t = X[th][_pick(len(X[th]), 'v2')]
+    if th not in ('outdoor', 'warehouse'):
+        import re as _re
+        t = _re.sub(r'<rect x="0" y="0" width="360" height="146" fill="#[0-9a-f]+" opacity="\.1[0-9]?"/>', '', t)
+        t = _re.sub(r'<rect x="0" y="112" width="360" height="34" fill="[^"]+" opacity="[^"]+"/><rect x="0" y="110" width="360" height="2.4" fill="#fff" opacity=".55"/>', '', t)
+    fl = _fl(_FL.get(th, ['tiles'])[_pick(len(_FL.get(th, ['tiles'])), 'fk')]) if _fullzone() else ''
+    return _wall3(th) + fl + '<rect y="146" width="360" height="2.4" fill="#fff" opacity=".45"/><g opacity=".85">' + t + '</g>'
 RECIPES[:0] = [
  ('condo-shop-zone-renovate', 'znfront', (40, 296), lambda: BG('outdoor', 'R') + big(scaffold(190, 146, 56, 72) + hardhat(228), 196, 1.1) + sign2(124, 'กระทบส่วนกลาง', 'ต้องได้มติ ½', '#c0392b')),
  ('lr-union-records-audit', 'rcstore', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(134, 98) + cup(176, 116), 152, 1.22) + sign2(226, 'สมาชิก', 'ขอดูบัญชีได้', '#2e8a6a')),
