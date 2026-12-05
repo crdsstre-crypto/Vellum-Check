@@ -616,10 +616,50 @@ def kioskq(x, y=146):
     return shadow(x, y, 9, .14) + f'<g filter="{SH}"><rect x="{x-9}" y="{y-46}" width="18" height="46" rx="3" fill="#3d7ea6"/></g><rect x="{x-6}" y="{y-40}" width="12" height="9" rx="1" fill="#cfe6f5"/><rect x="{x-4}" y="{y-26}" width="8" height="2" fill="#fff"/>'
 def crossplate(x, y):
     return f'<g filter="{SH}"><circle cx="{x}" cy="{y}" r="9" fill="#fff"/></g><path d="M{x-2.6} {y-6}h5.2v3.4h3.4v5.2h-3.4v3.4h-5.2v-3.4h-3.4v-5.2h3.4z" fill="#3aa86a"/>'
+# ---------- ชิ้นส่วนรุ่นสวย (ทับของ pk) ----------
+def _sh(c, k):
+    c = c.lstrip('#'); c = ''.join(ch*2 for ch in c) if len(c) == 3 else c
+    return '#%02x%02x%02x' % tuple(max(0, min(255, int(int(c[i:i+2], 16)*k))) for i in (0, 2, 4))
+def tree(x, y=146, c='#4a9a5a'):
+    d, l, ll = _sh(c, .72), _sh(c, 1.15), _sh(c, 1.32)
+    return (f'<ellipse cx="{x}" cy="{y}" rx="24" ry="4" fill="#000" opacity=".16"/>'
+            f'<path d="M{x-4} {y}q2-20 1-38q-6-6-12-8M{x+4} {y}q-1-22 0-38q6-5 12-6" fill="#8a5a36"/><path d="M{x-4} {y}q2-20 1-40h6q-1 22 1 40z" fill="#8a5a36"/>'
+            f'<path d="M{x-1} {y-14}v-14" stroke="#6a4226" stroke-width="1.2" opacity=".6"/>'
+            f'<circle cx="{x-14}" cy="{y-44}" r="14" fill="{d}"/><circle cx="{x+14}" cy="{y-46}" r="15" fill="{d}"/><circle cx="{x}" cy="{y-58}" r="18" fill="{c}"/>'
+            f'<circle cx="{x-16}" cy="{y-48}" r="11" fill="{c}"/><circle cx="{x+16}" cy="{y-50}" r="12" fill="{c}"/>'
+            f'<circle cx="{x-6}" cy="{y-64}" r="10" fill="{l}"/><circle cx="{x+8}" cy="{y-58}" r="7" fill="{l}"/><circle cx="{x-9}" cy="{y-67}" r="4" fill="{ll}" opacity=".8"/>'
+            f'<path d="M{x-26} {y-40}q26 10 52 0" stroke="{d}" stroke-width="3" fill="none" opacity=".5"/>')
+def plant(x, y=146, s=1.0, pot='#c8744a', leaf='#5aa06a'):
+    d, l = _sh(leaf, .75), _sh(leaf, 1.2); pd = _sh(pot, .8)
+    lv = ''
+    for a, ln, cc in ((-58, 24, d), (58, 24, d), (-28, 30, leaf), (28, 30, leaf), (-8, 34, l), (12, 32, leaf)):
+        lv += f'<g transform="rotate({a} 0 -18)"><path d="M0 -18q-5 -{ln*.5:.0f} 0 -{ln}q5 {ln*.5:.0f} 0 {ln}z" fill="{cc}"/><path d="M0 -19v-{ln-4}" stroke="#fff" stroke-opacity=".25" stroke-width=".8"/></g>'
+    return (f'<ellipse cx="{x}" cy="{y}" rx="{12*s:.1f}" ry="{2.6*s:.1f}" fill="#000" opacity=".15"/><g transform="translate({x} {y}) scale({s})">{lv}'
+            f'<path d="M-10 0l-2.4-15h24.8l-2.4 15z" fill="{pot}"/><path d="M-10 0l-1-6h22l-1 6z" fill="{pd}" opacity=".5"/><rect x="-13.4" y="-19" width="26.8" height="5" rx="1.6" fill="{pd}"/><rect x="-13.4" y="-19" width="26.8" height="1.6" rx=".8" fill="#fff" opacity=".3"/></g>')
+def woodhouse(x, y=146, w=78):
+    h = 48
+    s_ = (f'<ellipse cx="{x}" cy="{y}" rx="{w*.58:.0f}" ry="4" fill="#000" opacity=".16"/>'
+          f'<g filter="{SH}"><rect x="{x-w/2:.0f}" y="{y-h}" width="{w}" height="{h}" fill="#d8a878"/></g>'
+          + ''.join(f'<path d="M{x-w/2:.0f} {y-h+6+i*7}h{w}" stroke="#b8885a" stroke-width=".9"/>' for i in range(6))
+          + f'<rect x="{x-w/2:.0f}" y="{y-h}" width="{w}" height="6" fill="#000" opacity=".1"/>'
+          f'<path d="M{x-w/2-10:.0f} {y-h+2}L{x} {y-h-30}L{x+w/2+10:.0f} {y-h+2}z" fill="#b0503a"/><path d="M{x-w/2-10:.0f} {y-h+2}L{x} {y-h-30}L{x} {y-h-24}L{x-w/2-4:.0f} {y-h+2}z" fill="#c8664a"/>'
+          f'<path d="M{x-w/2-12:.0f} {y-h+3}L{x} {y-h-32}L{x+w/2+12:.0f} {y-h+3}" stroke="#6a3022" stroke-width="2.4" fill="none" stroke-linejoin="round"/>'
+          f'<circle cx="{x}" cy="{y-h-14}" r="5" fill="#f6efe2" stroke="#6a3022" stroke-width="1.4"/>'
+          f'<rect x="{x-8}" y="{y-30}" width="16" height="30" rx="1" fill="#7a4a2a"/><rect x="{x-5}" y="{y-27}" width="10" height="10" rx="1" fill="#000" opacity=".12"/><circle cx="{x+5}" cy="{y-14}" r="1.3" fill="#e8c04a"/><rect x="{x-11}" y="{y-2}" width="22" height="3" fill="#a88a6a"/>')
+    for wx in (x-w/2+7, x+w/2-23):
+        s_ += f'<rect x="{wx:.0f}" y="{y-36}" width="16" height="14" fill="#cfe6f5"/><path d="M{wx+8:.0f} {y-36}v14M{wx:.0f} {y-29}h16" stroke="#fff" stroke-width="1.4"/><rect x="{wx-1:.0f}" y="{y-37}" width="18" height="16" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="{wx-2:.0f}" y="{y-21}" width="20" height="2.4" fill="#a88a6a"/>'
+    s_ += f'<circle cx="{x-w/2+6:.0f}" cy="{y-5}" r="6" fill="#4a8a4a"/><circle cx="{x+w/2-6:.0f}" cy="{y-5}" r="6" fill="#4a8a4a"/><circle cx="{x-w/2+3:.0f}" cy="{y-8}" r="2.4" fill="#6aaa5a"/>'
+    return s_
+def hedge(x0, x1, y=146):
+    s_ = f'<ellipse cx="{(x0+x1)/2}" cy="{y}" rx="{(x1-x0)/2+4}" ry="3.6" fill="#000" opacity=".15"/><rect x="{x0}" y="{y-24}" width="{x1-x0}" height="24" rx="6" fill="#3a7a3a"/>'
+    for i, x in enumerate(range(int(x0)+8, int(x1)-4, 14)):
+        s_ += f'<circle cx="{x}" cy="{y-24}" r="10" fill="{("#3a7a3a","#428a42")[i%2]}"/><circle cx="{x-3}" cy="{y-28}" r="4" fill="#5aa05a" opacity=".8"/>'
+    return s_ + f'<path d="M{x0+4} {y-8}H{x1-4}" stroke="#2e6a2e" stroke-width="2" opacity=".5"/>'
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('promissory-note', 'pncourt', (40, 288), lambda: plumeria(124) + teaktable(214, 146, 60) + cup(214, 116)),
  ('meetup-snatch-run-vehicle', 'f30fall', (92, 288), lambda: streetlamp(120) + fallenbag(176) + scooter_r(236)),
  ('concert-ticket-resale-fake-qr-scam', 'f37fake', (92, 288), lambda: gate(190) + bunting(64, 230, 290, ['#f2c832', '#e85a8a', '#3d7ea6'])),
  ('late-payment', 'ldpay', (40, 288), lambda: counter(110, 150, '#f6e8e0', '#d9363e') + plate(148, 124, 74, 'ไปรษณีย์', '#d9363e') + doc2(150, 74, 'หนังสือทวงถาม', '#d9363e') + envelope(206, 96) + postbox(270)),
