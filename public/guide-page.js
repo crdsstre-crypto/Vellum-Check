@@ -1134,7 +1134,7 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
     const pc = progOf(g.slug), draft = !(g.reviewed || g.published !== false);
     const st = pc >= 100 ? '<span class="gd-rel-s is-done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.5L12 5.4"/></svg>อ่านแล้ว</span>'
       : pc >= 3 ? `<span class="gd-rel-s is-part"><i style="--p:${Math.min(100, pc)}%" aria-hidden="true"></i>อ่านแล้ว ${toTh(pc)}%</span>` : '<span class="gd-rel-s is-un">ยังไม่อ่าน</span>';
-    return `<a class="gd-rel-r${n === 0 ? ' is-top' : ''}${pc >= 100 ? ' is-done' : ''}" href="/guide/${esc(g.slug)}" style="--i:${n}"><span class="gd-rel-img" aria-hidden="true">${scene(g.scene, 'q' + (++relK)) || mascot(g.mood, 60)}</span>
+    return `<a class="gd-rel-r${n === 0 ? ' is-top' : ''}${pc >= 100 ? ' is-done' : ''}" href="/guide/${esc(g.slug)}" style="--i:${n}"><span class="gd-rel-img" aria-hidden="true"><span class="gd-lc-frame">${scene(g.scene, 'q' + (++relK))}</span><span class="gd-lc-mz">${mascot(pickMood(g.mood, g.slug + '#c'), n === 0 ? 64 : 50)}</span></span>
       <span class="gd-rel-b">${n === 0 ? '<span class="gd-rel-top">⭐ แนะนำให้อ่านก่อน</span>' : ''}<small class="gd-rel-c">${g.categoryIcon ? esc(g.categoryIcon) + ' ' : ''}${esc(g.category)}${g.minutes ? ` · ${toTh(g.minutes)} นาที` : ''}</small><b>${esc(g.title)}</b>
       <span class="gd-rel-f">${st}${draft ? '<span class="gd-rel-s is-draft">ฉบับร่าง</span>' : ''}<span class="gd-rel-go">${pc >= 100 ? 'อ่านอีกครั้ง' : pc >= 3 ? 'อ่านต่อ' : 'อ่านคู่มือ'}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></span></span></span></a>`;
   }
