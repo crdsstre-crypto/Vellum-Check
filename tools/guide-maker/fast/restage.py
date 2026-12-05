@@ -2194,6 +2194,53 @@ RECIPES[:0] = [
  ('sso-inspector-visits-shop', 'isregister', (-20, 380), lambda: BG('shop', 'L') + big(counter(100, 64, '#f2e2c8', '#8a5a32', y=122) + ledger(112, 104) + idcard(152, 119, -3), 132, 1.1) + sign2(226, 'ต้องมีทะเบียน', 'ผู้ประกันตนที่ร้าน', '#2e8a6a')),
 ]
 
+# ชุด v27 (เรื่อง 531–537)
+def sidewalksign(x, y=146, t='ชาบู'):
+    return shadow(x, y, 12, .14) + f'<path d="M{x-12} {y}l8-40h8l8 40" fill="#2e3a34" stroke="#a0683a" stroke-width="2"/><text x="{x}" y="{y-26}" font-size="6.4" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">{t}</text><path d="M{x-6} {y-18}h12M{x-5} {y-13}h10" stroke="#fff" opacity=".7"/>'
+def oildrum(x, y=146):
+    return shadow(x, y, 12, .16) + f'<g filter="{SH}"><rect x="{x-11}" y="{y-30}" width="22" height="30" rx="2" fill="#3a5a4a"/></g><path d="M{x-11} {y-20}h22M{x-11} {y-10}h22" stroke="#2a4a3a" stroke-width="1.6"/><ellipse cx="{x}" cy="{y-30}" rx="11" ry="3" fill="#4a6a5a"/><path d="M{x+14} {y}q10-2 18 2" fill="#2a2a30" opacity=".6"/>'
+def drain(x, y=150):
+    return f'<rect x="{x-16}" y="{y-5}" width="32" height="7" rx="1" fill="#5a5f6a"/>' + ''.join(f'<path d="M{x-12+i*5} {y-5}v7" stroke="#3a3a42" stroke-width="1.4"/>' for i in range(6))
+def closedcal(x, y):
+    return crosscal(x, y)
+def sushichef_steamer(x, y=116):
+    return steamer(x, y)
+def bellorder(x, y=116):
+    return bell(x, y)
+def motorbike_wait(x, y=146):
+    return motorbike(x, y)
+def sprayed(x, y=146, w=86):
+    return f'<rect x="{x}" y="{y-70}" width="{w}" height="70" fill="#e8dcc8"/><rect x="{x+8}" y="{y-56}" width="{w*.5:.0f}" height="40" fill="#cfe6f5"/><path d="M{x+14} {y-50}l10 14-6 8 8 10" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M{x+w*.55:.0f} {y-60}q10 10 4 22t14 8" stroke="#d9363e" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="{x+w*.66:.0f}" y="{y-40}" width="20" height="40" fill="#6a4426"/>'
+def receiptlong(x, y=116):
+    return f'<path d="M{x-8} {y}v-34h16v34l-3-2-2 2-3-2-3 2-2-2z" fill="#fff" stroke="#c8bfae" stroke-width=".6"/>' + ''.join(f'<path d="M{x-5} {y-30+i*5}h10" stroke="#c8bfae"/>' for i in range(5)) + f'<path d="M{x-5} {y-6}h10" stroke="#c0392b" stroke-width="1.6"/>'
+def wreath(x, y):
+    return f'<circle cx="{x}" cy="{y}" r="14" fill="none" stroke="#f2f2ec" stroke-width="6"/><circle cx="{x}" cy="{y}" r="14" fill="none" stroke="#e8c04a" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M{x-6} {y+12}l-4 12M{x+6} {y+12}l4 12" stroke="#2a2a32" stroke-width="2"/>'
+def stepscale(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-22}" y="{y-26}" width="44" height="26" rx="2" fill="#fff"/></g>' + ''.join(f'<rect x="{x-18+i*13}" y="{y-20+i*3}" width="10" height="{16-i*3}" rx="1" fill="{c}"/><text x="{x-13+i*13}" y="{y-22+i*3}" font-size="4.4" text-anchor="middle" fill="#3a4659" font-weight="900" font-family="sans-serif">{t}</text>' for i, (c, t) in enumerate((('#3d7ea6', 'ตั้ง'), ('#e85a5a', '+'), ('#2e8a6a', '−'))))
+RECIPES[:0] = [
+ ('petty-offense-rules-incite-post', 'ptwhat', (-20, 380), lambda: BG('menu:ชาบู', 'R') + sidewalk(170, 290) + big(sidewalksign(210) + plant(246, 146, .8), 222, 1.15) + sign2(124, 'ลหุโทษ', 'ไม่มีเจตนาก็ผิด', '#c0392b')),
+ ('petty-offense-rules-incite-post', 'pthelp', (-20, 380), lambda: BG('kitchen', 'L') + big(oildrum(122) + drain(158), 136, 1.15) + sign2(226, 'พยายาม / ช่วยลหุโทษ', 'ไม่ต้องรับโทษ', '#2e8a6a')),
+ ('petty-offense-rules-incite-post', 'ptincite', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + phonepost(118, 76, 'มาป่วนกัน!') + cup(156, 116), 132, 1.15) + sign2(226, 'โพสต์ชวนทำผิด', 'รับโทษ 1 ใน 2', '#c0392b')),
+ ('shop-owner-jail-days-short-term', 'jlcount', (-20, 380), lambda: BG('parts', 'R') + big(teaktable(218, 146, 70) + crackedphones(204) + crosscal(222, 76), 218, 1.06) + sign2(124, 'วันที่ถูกขังมาแล้ว', 'หักออกจากโทษ', '#3d7ea6')),
+ ('shop-owner-jail-days-short-term', 'jldetain', (-20, 380), lambda: BG('court', 'L') + big(witnessbench(132), 132, 1.15) + sign2(226, 'ไม่เคยติดคุก', 'ขอกักขังแทนได้', '#2e8a6a')),
+ ('shop-owner-jail-days-short-term', 'jlfine', (-20, 380), lambda: BG('gov', 'L') + big(counter(100, 64, '#e8eef6', '#2e4a7a', y=122) + receipt(118, 86) + cashstack(150, 122, 'ค่าปรับ'), 132, 1.1) + sign2(226, 'ศาลยกโทษจำคุก', 'เหลือปรับอย่างเดียว', '#2e8a6a')),
+ ('detention-at-home-keep-shop-open', 'dthome', (-20, 380), lambda: BG('home', 'R') + big(counter(186, 72, '#f6d0dc', '#3a8a5a') + pastrytray(214, 104), 222, 1.06) + sign2(124, 'ศาลสั่งได้', 'กักขังที่บ้าน', '#2e8a6a')),
+ ('detention-at-home-keep-shop-open', 'dtwork', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(132, 146, 64) + steamer(122) + bell(154), 132, 1.15) + sign2(226, 'กักขังที่บ้าน', 'ยังทำอาชีพได้', '#2e8a6a')),
+ ('detention-at-home-keep-shop-open', 'dtbreak', (-20, 380), lambda: BG('outdoor', 'L') + big(motorbike(130), 130, 1.1) + sign2(226, 'ผิดเงื่อนไข', 'เปลี่ยนเป็นจำคุกได้', '#c0392b')),
+ ('criminal-case-time-limit-shop', 'pxold', (-20, 380), lambda: BG('shop', 'R') + big(cementbags(184), 214, 1.15) + sign2(124, 'ต้องฟ้อง + ได้ตัว', 'ภายในอายุความ', '#3d7ea6')),
+ ('criminal-case-time-limit-shop', 'pxescape', (-20, 380), lambda: BG('gov', 'L') + busboard(98, 68) + big(suitcase(112) + teaktable(156, 146, 34) + hourglass(156), 132, 1.15) + sign2(226, 'หนีนานเกินกำหนด', 'ล่วงเลยการลงโทษ', '#e07f1f')),
+ ('criminal-case-time-limit-shop', 'pxfine', (-20, 380), lambda: BG('court', 'L') + big(daydial(132, '5', 'ปี', 146, '#7a5ab0'), 132, 1.45) + sign2(226, 'บังคับค่าปรับ', 'ต้องทำใน 5 ปี', '#7a5ab0')),
+ ('suspended-sentence-reoffend-shop', 'spreport', (-20, 380), lambda: BG('gov', 'R') + big(counter(184, 76, '#e8eef6', '#2e4a7a') + bell(204, 118) + doc2(226, 86, 'รายงานตัว', '#2e4a7a'), 222, 1.05) + sign2(124, 'ผิดเงื่อนไขคุมประพฤติ', 'โทษที่รอกลับมาได้', '#c0392b')),
+ ('suspended-sentence-reoffend-shop', 'spnew', (-20, 380), lambda: BG('parts', 'L') + big(teaktable(132, 146, 64) + wrench(118, 108, 70) + label(150, 104, 'รอ 2 ปี', bg='#fff', fg='#c0392b', fs=5.6), 132, 1.15) + sign2(226, 'ผิดใหม่ + จำคุก', 'บวกโทษเดิมด้วย', '#c0392b')),
+ ('suspended-sentence-reoffend-shop', 'spcalc', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 64) + stepscale(132), 132, 1.2) + sign2(226, 'คิดโทษตามลำดับ', 'ตั้ง → เพิ่ม → ลด', '#2e4a7a')),
+ ('fine-only-pay-max-case-ends', 'fnmax', (-20, 380), lambda: BG('outdoor', 'R') + big(foldtable(214) + receiptlong(214, 122), 214, 1.2) + sign2(124, 'จ่ายค่าปรับสูงสุด', 'ก่อนสืบ = คดีระงับ', '#2e8a6a')),
+ ('fine-only-pay-max-case-ends', 'fnmany', (-20, 380), lambda: BG('gov', 'L') + big(counter(100, 64, '#e8eef6', '#2e4a7a', y=122) + receipt(112, 86) + receipt(138, 86), 132, 1.1) + sign2(226, 'ผู้กระทำหลายคน', 'ปรับเป็นรายตัว', '#3d7ea6')),
+ ('fine-only-pay-max-case-ends', 'fndeath', (-20, 380), lambda: BG('home', 'L') + big(temple(132) , 132, 1.0) + sign2(226, 'ผู้กระทำผิดเสียชีวิต', 'โทษระงับ', '#5a6a7a')),
+ ('hired-to-scare-rival-went-too-far', 'scexceed', (-20, 380), lambda: BG('outdoor', 'R') + big(sprayed(176, 146, 86), 220, 1.0) + sign2(124, 'คนรับจ้างทำเกินสั่ง', 'ผู้จ้างผิดเท่าที่สั่ง', '#c0392b')),
+ ('hired-to-scare-rival-went-too-far', 'scstop', (-20, 380), lambda: BG('outdoor', 'L') + big(usedcar(134, 146, '#3a3a48'), 134, 1.05) + sign2(226, 'เข้าไปขัดขวาง', 'รับผิดน้อยลง', '#2e8a6a')),
+ ('hired-to-scare-rival-went-too-far', 'scpersonal', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 70) + familytree(104, 72), 132, 1.1) + sign2(226, 'เหตุส่วนตัว', 'ใช้เฉพาะคนนั้น', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
