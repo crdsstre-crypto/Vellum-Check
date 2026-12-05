@@ -2795,3 +2795,44 @@ html.gd-dark .gd-rc-bar { background: #2A2016; }
 @media (max-width: 560px) { .gd-cont { gap: 12px; padding: 10px; } .gd-cont-img { width: 76px; height: 76px; } .gd-cont-go { height: 32px; margin-top: 4px; } }
 .gd-rc-b > b, .gd-cont-b > b { line-height: 1.62; max-height: 3.24em; min-height: 0; }
 .gd-rc-b > b { min-height: 3.24em; font-size: 13px; }
+
+/* ===== v162: ชั้นของฉัน — ทางลัด · ค้นหา/เรียง · สีตามหมวด · ดาว/ลบ ===== */
+body .gd-mine2 { padding-top: 14px; }
+.gd-m2-h { align-items: center; margin-bottom: 10px; }
+.gd-m2-h p { display: none; }
+/* ทางลัด 4 ช่อง */
+.gd-mqa { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.gd-mqa-i { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 64px; padding: 8px 4px 7px; font: inherit; font-size: 12px; font-weight: 700; color: #3A4659; text-decoration: none; background: #fff; border: 1px solid #ECE4D6; border-radius: 16px; cursor: pointer; transition: transform .18s, background .18s, border-color .18s; -webkit-tap-highlight-color: transparent; }
+.gd-mqa-i > span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 11px; background: #FFF5E8; color: #D9741A; }
+.gd-mqa-i:nth-child(2) > span { background: #EEF3FB; color: #2F5A8E; } .gd-mqa-i:nth-child(3) > span { background: #F0F7F3; color: #23946B; } .gd-mqa-i:nth-child(4) > span { background: #F4F1FA; color: #6B5BB5; }
+.gd-mqa-i > b { position: absolute; top: 6px; right: 7px; min-width: 16px; padding: 0 5px; font-size: 10.5px; line-height: 16px; text-align: center; color: #6B778A; background: #F3F0EA; border-radius: 999px; }
+.gd-mqa-i:active { transform: scale(.95); } .gd-mqa-i:hover { border-color: #F0C994; }
+.gd-mqa-i:disabled { opacity: .45; cursor: default; }
+.gd-mqa-i:focus-visible { outline: 3px solid #F79432; outline-offset: 1px; }
+/* ค้นหา + เรียง */
+.gd-mtool { display: flex; gap: 8px; margin-bottom: 10px; }
+.gd-mfind { position: relative; flex: 1; min-width: 0; display: block; }
+.gd-mfind svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #8A93A2; pointer-events: none; }
+.gd-mfind input { width: 100%; box-sizing: border-box; height: 42px; padding: 0 12px 0 36px; font: inherit; font-size: 15px; color: #172A45; background: #fff; border: 1px solid #E3DED4; border-radius: 14px; -webkit-appearance: none; appearance: none; transition: border-color .2s, box-shadow .2s; }
+.gd-mfind input:focus { outline: none; border-color: rgba(247,148,50,.7); box-shadow: 0 0 0 4px rgba(247,148,50,.14); }
+.gd-msort { flex: none; height: 42px; max-width: 40%; padding: 0 30px 0 12px; font: inherit; font-size: 13.5px; color: #172A45; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5' fill='none' stroke='%238A93A2' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center / 15px; border: 1px solid #E3DED4; border-radius: 14px; -webkit-appearance: none; appearance: none; }
+/* การ์ด: แถบสีตามหมวด + ปุ่มดาว/ลบ */
+.gd-rc { position: relative; border-left: 3px solid var(--cc, #E0D6C6); }
+.gd-rc-a { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.gd-rc-a:focus-visible { outline: 3px solid #F79432; outline-offset: 2px; }
+.gd-rc-b > small, .gd-cont-c { display: inline-flex; align-items: center; gap: 5px; color: var(--cc, #B9600F); }
+.gd-rc-b > small i, .gd-cont-c i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--cc, #B9600F); }
+.gd-rc-b { padding-right: 26px; }
+.gd-rc-acts { position: absolute; top: 6px; right: 6px; z-index: 2; display: flex; flex-direction: column; gap: 4px; }
+.gd-rcstar, .gd-rcdel { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: #A3ABB8; cursor: pointer; box-shadow: 0 1px 3px rgba(23,42,69,.1); transition: color .18s, transform .18s; }
+.gd-rcstar.on { color: #F0A500; } .gd-rcstar.on svg { fill: currentColor; }
+.gd-rcstar.pop { animation: rcPop .4s cubic-bezier(.3,1.6,.5,1); }
+@keyframes rcPop { 50% { transform: scale(1.3); } }
+.gd-rcdel:hover { color: #C0453A; }
+.gd-rc[hidden] { display: none; }
+.gd-cont { border-left: 4px solid var(--cc, #F0DFC6); }
+@media (min-width: 900px) { .gd-mqa { max-width: 520px; } .gd-mtool { max-width: 620px; } }
+@media (max-width: 360px) { .gd-mqa { gap: 6px; } .gd-mqa-i { font-size: 11px; min-height: 58px; } .gd-mqa-i > span { width: 28px; height: 28px; } }
+html.gd-dark .gd-mqa-i, html.gd-dark .gd-mfind input, html.gd-dark .gd-msort { background-color: #131D2B; border-color: #273447; color: #C3CCD9; }
+html.gd-dark .gd-rcstar, html.gd-dark .gd-rcdel { background: rgba(19,29,43,.9); }
+@media (prefers-reduced-motion: reduce) { .gd-rcstar.pop { animation: none; } .gd-mqa-i, .gd-mfind input { transition: none; } }

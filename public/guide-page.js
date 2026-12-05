@@ -1086,47 +1086,79 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
       <span class="gd-mc-b"><small>${g.categoryIcon ? esc(g.categoryIcon) + ' ' : ''}${esc(g.category)}</small><b>${esc(g.title)}</b>${extra}</span></a>`;
   const mprog = slug => { const pc = progOf(slug); return pc >= 3 ? `<span class="gd-mc-p${pc >= 100 ? ' done' : ''}"><i style="width:${Math.min(100, pc)}%"></i></span>` : ''; };
   const qcard = x => `<a class="gd-mc gd-mq" href="/guide/${esc(x.slug)}#${esc(x.id)}"><span class="gd-mq-q">Q</span><span class="gd-mc-b"><small>${x.categoryIcon ? esc(x.categoryIcon) + ' ' : ''}${esc(x.title.length > 40 ? x.title.slice(0, 40) + '…' : x.title)}</small><b>${esc(x.q)}</b></span></a>`;
-  // ชั้น "ของฉัน" บนหน้ารวม: ต้อนรับ · การ์ด "อ่านต่อ" เด่น · ตัวกรอง (ทั้งหมด/กำลังอ่าน/บันทึกไว้/อ่านจบ) · แถวปัดด้วยนิ้ว
-  const rcard = (g, o = {}) => { const pc = o.pc != null ? o.pc : progOf(g.slug); const done = pc >= 100;
-    return `<a class="gd-rc" href="/guide/${esc(g.slug)}"><span class="gd-rc-img" aria-hidden="true">${scene(g.scene, 'r' + (++mk)) || mascot(g.mood, 56)}</span>
-      <span class="gd-rc-b"><small>${esc(g.category || '')}</small><b>${esc(g.title)}</b>
+  // ชั้น "ของฉัน" บนหน้ารวม: ต้อนรับ · ทางลัด · อ่านต่อ (ไม่ซ้ำกับแถว) · ค้นหา/เรียง · ตัวกรอง · การ์ดสีตามหมวด · ดาว/ลบประวัติ
+  const CATC = { 'งานและนายจ้าง': '#2F6FB0', 'เงินและหนี้': '#C98410', 'ที่อยู่อาศัย': '#23946B', 'ภัยออนไลน์': '#C0453A', 'ค้าขายและแบรนด์': '#E07F1F', 'สัญญาทั่วไป': '#6B5BB5' };
+  const catC = c => CATC[c] || '#8A93A2';
+  const MS = { tab: '', q: '', sort: 'new' };
+  const I24 = (d, w = 14) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const rcard = (g, o = {}) => { cardData.set(g.slug, g); const pc = o.pc != null ? o.pc : progOf(g.slug); const done = pc >= 100, sv = isSaved(g.slug);
+    return `<div class="gd-rc" style="--cc:${catC(g.category)}" data-find="${esc(((g.title || '') + ' ' + (g.category || '')).toLowerCase())}" data-name="${esc(g.title || '')}" data-t="${o.t || g.t || 0}"><a class="gd-rc-a" href="/guide/${esc(g.slug)}" aria-label="${esc(g.title)}"></a><span class="gd-rc-img" aria-hidden="true">${scene(g.scene, 'r' + (++mk)) || mascot(g.mood, 56)}</span>
+      <span class="gd-rc-b"><small><i></i>${esc(g.category || '')}</small><b>${esc(g.title)}</b>
       <span class="gd-rc-m">${pc >= 3 ? `<span class="gd-rc-bar${done ? ' done' : ''}"><i style="--w:${Math.min(100, pc)}%"></i></span><em>${done ? 'อ่านจบแล้ว' : `${toTh(pc)}%`}</em>` : `<em class="z">${o.t ? ago(o.t) : 'ยังไม่ได้เริ่มอ่าน'}</em>`}</span>
-      <span class="gd-rc-go">${done ? 'อ่านอีกครั้ง' : pc >= 3 ? 'อ่านต่อ' : 'เปิดอ่าน'}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>`; };
+      <span class="gd-rc-go">${done ? 'อ่านอีกครั้ง' : pc >= 3 ? 'อ่านต่อ' : 'เปิดอ่าน'}${I24('<path d="m9.5 6 6 6-6 6"/>')}</span></span>
+      <span class="gd-rc-acts"><button type="button" class="gd-rcstar${sv ? ' on' : ''}" data-rstar="${esc(g.slug)}" aria-pressed="${sv}" aria-label="${sv ? 'เอาออกจากที่บันทึกไว้' : 'บันทึกไว้อ่านทีหลัง'}">${I24('<path d="m12 4 2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/>', 16)}</button>${o.del ? `<button type="button" class="gd-rcdel" data-rdel="${esc(g.slug)}" aria-label="ลบออกจากประวัติ">${I24('<path d="M6 6l12 12M18 6 6 18"/>', 14)}</button>` : ''}</span></div>`; };
   function shelves(show) {
     if (!show) return '';
     const pa = progAll(), sv = savedList(), qs = qsList();
     const reading = Object.entries(pa).filter(([, v]) => v.p >= 3 && v.p < 100 && v.c).sort((a, b) => b[1].t - a[1].t).map(([, v]) => ({ ...v.c, _t: v.t }));
     const done = Object.entries(pa).filter(([, v]) => v.p >= 100 && v.c).sort((a, b) => b[1].t - a[1].t).map(([, v]) => ({ ...v.c, _t: v.t }));
-    const hist = histAll().filter(x => x.c);
-    if (!sv.length && !qs.length && !reading.length && !hist.length && !done.length) return '';
-    const cont = reading[0] || (hist[0] && progOf(hist[0].slug) < 100 ? { ...hist[0].c, _t: hist[0].t } : null);
+    const histRaw = histAll().filter(x => x.c);
+    if (!sv.length && !qs.length && !reading.length && !histRaw.length && !done.length) return '';
+    const cont = reading[0] || (histRaw[0] && progOf(histRaw[0].slug) < 100 ? { ...histRaw[0].c, _t: histRaw[0].t } : null);
+    const hist = histRaw.filter(x => !cont || x.slug !== cont.slug);   // ไม่ซ้ำกับการ์ดอ่านต่อ
     const cpc = cont ? progOf(cont.slug) : 0;
-    const hero = cont ? `<a class="gd-cont" href="/guide/${esc(cont.slug)}"><span class="gd-cont-img" aria-hidden="true">${scene(cont.scene, 'h' + (++mk)) || mascot(cont.mood, 72)}</span>
-      <span class="gd-cont-b"><small class="gd-cont-k">อ่านต่อจากครั้งก่อน${cont._t ? ` · ${ago(cont._t)}` : ''}</small><b>${esc(cont.title)}</b><small class="gd-cont-c">${esc(cont.category || '')}</small>
+    const hero = cont ? `<a class="gd-cont" href="/guide/${esc(cont.slug)}" style="--cc:${catC(cont.category)}"><span class="gd-cont-img" aria-hidden="true">${scene(cont.scene, 'h' + (++mk)) || mascot(cont.mood, 72)}</span>
+      <span class="gd-cont-b"><small class="gd-cont-k">อ่านต่อจากครั้งก่อน${cont._t ? ` · ${ago(cont._t)}` : ''}</small><b>${esc(cont.title)}</b><small class="gd-cont-c"><i></i>${esc(cont.category || '')}</small>
       ${cpc >= 3 ? `<span class="gd-cont-p"><span class="gd-rc-bar"><i style="--w:${Math.min(100, cpc)}%"></i></span><em>อ่านแล้ว ${toTh(cpc)}%</em></span>` : ''}
-      <span class="gd-cont-go">อ่านต่อ<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>` : '';
+      <span class="gd-cont-go">อ่านต่อ${I24('<path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/>', 16)}</span></span></a>` : '';
     const more = (n, tab) => `<a class="gd-rc gd-rc-more" href="/guide?mine=${tab}"><b>ดูทั้งหมด</b><small>${toTh(n)} รายการ</small></a>`;
-    const EMPTY = { reading: 'ยังไม่มีเรื่องที่อ่านค้าง · เปิดอ่านคู่มือแล้วจะกลับมาต่อได้ที่นี่', saved: 'ยังไม่ได้บันทึกเรื่องไหน · กด ☆ บนการ์ดเพื่อเก็บไว้อ่านทีหลัง', done: 'ยังไม่มีเรื่องที่อ่านจบ · อ่านให้จบสักเรื่อง แล้วจะเห็นที่นี่', qs: '' };
-    const panel = (k, items, tab, mk2, on) => `<div class="gd-mrow" data-mp="${k}"${on ? '' : ' hidden'}>${items.length ? `<div class="gd-shelf-row gd-rrow" tabindex="0" aria-label="รายการ">${items.slice(0, 8).map(mk2).join('')}${items.length > 8 ? more(items.length, tab) : ''}</div>` : `<p class="gd-mrow-e">${mascot('curious', 40)}<span>${EMPTY[k]}</span></p>`}</div>`;
+    const EMPTY = { all: 'ยังไม่มีเรื่องอื่นในประวัติ', reading: 'ยังไม่มีเรื่องที่อ่านค้าง · เปิดอ่านคู่มือแล้วจะกลับมาต่อได้ที่นี่', saved: 'ยังไม่ได้บันทึกเรื่องไหน · กด ☆ บนการ์ดเพื่อเก็บไว้อ่านทีหลัง', done: 'ยังไม่มีเรื่องที่อ่านจบ · อ่านให้จบสักเรื่อง แล้วจะเห็นที่นี่', qs: '' };
+    const panel = (k, items, tab, mk2) => `<div class="gd-mrow" data-mp="${k}" hidden>${items.length ? `<div class="gd-shelf-row gd-rrow" tabindex="0" aria-label="รายการ">${items.slice(0, 12).map(mk2).join('')}${items.length > 12 ? more(items.length, tab) : ''}</div><p class="gd-mrow-e gd-mrow-nf" hidden>${mascot('curious', 36)}<span>ไม่พบเรื่องที่ตรงกับคำค้น</span></p>` : `<p class="gd-mrow-e">${mascot('curious', 36)}<span>${EMPTY[k]}</span></p>`}</div>`;
     const tabs = [['all', 'ทั้งหมด', hist.length], ['reading', 'กำลังอ่าน', reading.length], ['saved', 'บันทึกไว้', sv.length], ['done', 'อ่านจบแล้ว', done.length]].concat(qs.length ? [['qs', 'ข้อที่บันทึก', qs.length]] : []);
-    const first = hist.length ? 'all' : reading.length ? 'reading' : sv.length ? 'saved' : done.length ? 'done' : 'qs';
+    if (!tabs.some(t => t[0] === MS.tab)) MS.tab = hist.length ? 'all' : reading.length ? 'reading' : sv.length ? 'saved' : done.length ? 'done' : 'qs';
+    const QA = [['cont', 'อ่านล่าสุด', '<path d="M4 6.5c3-1.5 5.5-1.2 8 .5 2.5-1.7 5-2 8-.5V18c-3-1.4-5.5-1.1-8 .6-2.5-1.7-5-2-8-.6z"/><path d="M12 7v11.5"/>'], ['saved', 'ที่บันทึก', '<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.5L6 20V5a1 1 0 0 1 1-1z"/>'], ['find', 'ค้นหา', '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/>'], ['hist', 'ประวัติ', '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>']];
     return `<section class="gd-sec gd-saved gd-mine gd-mine2">
-      <div class="gd-m2-h"><div><small class="gd-m2-hi">ยินดีต้อนรับกลับมา</small><h2>ของฉัน</h2><p>เรื่องที่คุณอ่านและบันทึกไว้ รวมไว้ในที่เดียว</p></div><a class="gd-mine-all" href="/guide?mine=saved">จัดการ<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <div class="gd-m2-h"><div><small class="gd-m2-hi">ยินดีต้อนรับกลับมา</small><h2>ของฉัน</h2></div><a class="gd-mine-all" href="/guide?mine=saved">จัดการ${I24('<path d="m9.5 6 6 6-6 6"/>')}</a></div>
+      <nav class="gd-mqa" aria-label="ทางลัด">${QA.map(([k, l, d]) => k === 'saved' ? `<a href="/guide?mine=saved" class="gd-mqa-i"><span>${I24(d, 18)}</span>${l}<b>${toTh(sv.length)}</b></a>` : k === 'hist' ? `<a href="/guide?mine=history" class="gd-mqa-i"><span>${I24(d, 18)}</span>${l}<b>${toTh(histRaw.length)}</b></a>` : `<button type="button" class="gd-mqa-i" data-mqa="${k}"${k === 'cont' && !cont ? ' disabled' : ''}><span>${I24(d, 18)}</span>${l}</button>`).join('')}</nav>
       ${hero}
-      <div class="gd-mchips" role="tablist" aria-label="กรองรายการของฉัน">${tabs.map(([k, l, n]) => `<button type="button" role="tab" data-mt="${k}" aria-selected="${k === first}">${l}<b>${toTh(n)}</b></button>`).join('')}</div>
-      ${panel('all', hist, 'history', x => rcard(x.c, { t: x.t }), first === 'all')}
-      ${panel('reading', reading, 'reading', g => rcard(g, { t: g._t }), first === 'reading')}
-      ${panel('saved', sv, 'saved', g => rcard(g), first === 'saved')}
-      ${panel('done', done, 'done', g => rcard(g, { t: g._t }), first === 'done')}
-      ${qs.length ? panel('qs', qs, 'qs', qcard, first === 'qs') : ''}</section>`;
+      <div class="gd-mtool"><label class="gd-mfind"><span class="gd-sr">ค้นหาในของฉัน</span>${I24('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/>', 16)}<input type="search" placeholder="ค้นหาชื่อเรื่องหรือหมวด" value="${esc(MS.q)}" maxlength="60" autocomplete="off"></label><select class="gd-msort" aria-label="เรียงลำดับ"><option value="new"${MS.sort === 'new' ? ' selected' : ''}>ล่าสุดก่อน</option><option value="old"${MS.sort === 'old' ? ' selected' : ''}>เก่าสุดก่อน</option><option value="az"${MS.sort === 'az' ? ' selected' : ''}>ชื่อ ก–ฮ</option></select></div>
+      <div class="gd-mchips" role="tablist" aria-label="กรองรายการของฉัน">${tabs.map(([k, l, n]) => `<button type="button" role="tab" data-mt="${k}" aria-selected="${k === MS.tab}">${l}<b data-mn="${k}" data-all="${toTh(n)}">${toTh(n)}</b></button>`).join('')}</div>
+      ${panel('all', hist, 'history', x => rcard(x.c, { t: x.t, del: 1 }))}
+      ${panel('reading', reading, 'reading', g => rcard(g, { t: g._t }))}
+      ${panel('saved', sv, 'saved', g => rcard(g))}
+      ${panel('done', done, 'done', g => rcard(g, { t: g._t }))}
+      ${qs.length ? panel('qs', qs, 'qs', qcard) : ''}</section>`;
+  }
+  // ใช้ตัวกรอง/ค้นหา/เรียง กับชั้นของฉันที่อยู่บนหน้า (เรียกหลังวาดใหม่ทุกครั้ง)
+  function mineApply(sec) {
+    if (!sec) return;
+    sec.querySelectorAll('[data-mt]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.mt === MS.tab)));
+    const q = MS.q.trim().toLowerCase();
+    sec.querySelectorAll('[data-mp]').forEach(p => {
+      p.hidden = p.dataset.mp !== MS.tab;
+      const row = p.querySelector('.gd-rrow'); if (!row) return;
+      const cards = [...row.querySelectorAll('.gd-rc[data-find], .gd-mq')];
+      cards.sort((a, b) => MS.sort === 'az' ? (a.dataset.name || a.textContent).localeCompare(b.dataset.name || b.textContent, 'th') : MS.sort === 'old' ? (+a.dataset.t || 0) - (+b.dataset.t || 0) : (+b.dataset.t || 0) - (+a.dataset.t || 0));
+      if (MS.sort !== 'new' || cards.some(c => c.dataset.t)) cards.forEach(c => row.insertBefore(c, row.querySelector('.gd-rc-more')));
+      let n = 0; cards.forEach(c => { const ok = !q || (c.dataset.find || c.textContent.toLowerCase()).includes(q); c.hidden = !ok; if (ok) n++; });
+      const nb = sec.querySelector(`[data-mn="${p.dataset.mp}"]`); if (nb) nb.textContent = q ? toTh(n) : nb.dataset.all || nb.textContent;
+      p.querySelector('.gd-mrow-nf')?.toggleAttribute('hidden', n > 0);
+      row.hidden = n === 0;
+    });
   }
   document.addEventListener('click', e => {
-    const b = e.target.closest('.gd-mchips [data-mt]'); if (!b) return;
-    const sec = b.closest('.gd-mine2');
-    sec.querySelectorAll('[data-mt]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
-    sec.querySelectorAll('[data-mp]').forEach(x => { x.hidden = x.dataset.mp !== b.dataset.mt; });
-    sec.querySelector(`[data-mp="${b.dataset.mt}"] .gd-rrow`)?.scrollTo({ left: 0 });
+    const sec = e.target.closest('.gd-mine2'); if (!sec) return;
+    const t = e.target.closest('[data-mt]'); if (t) { MS.tab = t.dataset.mt; mineApply(sec); sec.querySelector(`[data-mp="${MS.tab}"] .gd-rrow`)?.scrollTo({ left: 0 }); return; }
+    const st = e.target.closest('[data-rstar]'); if (st) { e.preventDefault(); const g = cardData.get(st.dataset.rstar); if (g) { st.classList.add('pop'); toggleSaved(g); } return; }
+    const dl = e.target.closest('[data-rdel]'); if (dl) { e.preventDefault(); LS.set('gdHist', JSON.stringify(histAll().filter(x => x.slug !== dl.dataset.rdel))); toast('ลบออกจากประวัติแล้ว'); document.dispatchEvent(new CustomEvent('gd-saved')); return; }
+    const qa = e.target.closest('[data-mqa]'); if (qa) {
+      if (qa.dataset.mqa === 'cont') sec.querySelector('.gd-cont')?.click();
+      else { const i = sec.querySelector('.gd-mfind input'); i.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => i.focus(), 250); }
+    }
   });
+  document.addEventListener('input', e => { const i = e.target.closest('.gd-mine2 .gd-mfind input'); if (i) { MS.q = i.value; mineApply(i.closest('.gd-mine2')); } });
+  document.addEventListener('change', e => { const s2 = e.target.closest('.gd-mine2 .gd-msort'); if (s2) { MS.sort = s2.value; mineApply(s2.closest('.gd-mine2')); } });
+  new MutationObserver(() => { const sec = document.querySelector('.gd-mine2:not([data-ap])'); if (sec) { sec.dataset.ap = '1'; mineApply(sec); } }).observe(document.body, { childList: true, subtree: true });
 
   // ---------- หน้า "ของฉัน" (/guide?mine=saved|qs|reading|done) ----------
   // ประวัติแบ่งตามวัน: วันนี้ / เมื่อวาน / ก่อนหน้านี้
