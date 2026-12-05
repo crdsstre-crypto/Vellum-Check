@@ -514,10 +514,65 @@ def stove(x, y=146):
 def familytree(x, y):
     return (f'<g filter="{SH}"><rect x="{x}" y="{y}" width="56" height="40" rx="2" fill="#fffdf6"/></g><path d="M{x+28} {y+10}v8M{x+14} {y+18}h28M{x+14} {y+18}v6M{x+42} {y+18}v6M{x+14} {y+28}v4" stroke="#8a7a6a" stroke-width="1.2"/>'
             f'<circle cx="{x+28}" cy="{y+8}" r="3.4" fill="#c8a040"/><circle cx="{x+14}" cy="{y+26}" r="3.4" fill="#c0392b"/><path d="M{x+10} {y+22}l8 8M{x+18} {y+22}l-8 8" stroke="#c0392b" stroke-width="1.2"/><circle cx="{x+42}" cy="{y+26}" r="3.4" fill="#3d7ea6"/><circle cx="{x+14}" cy="{y+34}" r="3.4" fill="#3a9a5a"/>')
+def vegcrates(x, y=146):
+    return crate(x, y, w=34, h=20) + ''.join(fruit(x+6+i*7, y-22, ('#e8833a', '#4aa86a', '#e8833a', '#4aa86a')[i], 4) for i in range(4)) + crate(x+38, y, w=34, h=20) + ''.join(fruit(x+44+i*7, y-22, '#7ab86a', 4) for i in range(4))
+def awningext(x0, x1, y=92):
+    return f'<path d="M{x0} {y}h{x1-x0}l-8 10h-{x1-x0-8}z" fill="#8a8f9a"/>' + ''.join(f'<path d="M{x} {y}l-4 10" stroke="#6a6f7a"/>' for x in range(int(x0)+10, int(x1), 12))
+def pricescreen(x, y):
+    return f'<g filter="{SH}"><rect x="{x}" y="{y}" width="50" height="26" rx="2" fill="#1e2a2a"/></g><text x="{x+25}" y="{y+12}" font-size="7" text-anchor="middle" fill="#7af0a0" font-weight="900" font-family="sans-serif">฿1,250</text><path d="M{x+12} {y+9}h26" stroke="#e85a5a" stroke-width="1.6"/><text x="{x+25}" y="{y+22}" font-size="6.4" text-anchor="middle" fill="#f2c832" font-weight="900" font-family="sans-serif">฿1,520</text>'
+def potholes(x0, x1, y=146):
+    return f'<path d="M{x0} {y}l20-26h{x1-x0-40}l20 26z" fill="#8a8a90"/>' + ''.join(f'<ellipse cx="{x}" cy="{y-8+(i%2)*4}" rx="9" ry="2.6" fill="#5a7a9a" opacity=".7"/>' for i, x in enumerate(range(int(x0)+30, int(x1)-20, 30)))
+def lotterystall(x, y=146):
+    return (shadow(x, y, 30, .14) + f'<path d="M{x-32} {y-58}h64l-6-8h-52z" fill="#e85a5a"/><path d="M{x-20} {y-58}h8l-2-8h-6zM{x+4} {y-58}h8l-2-8h-6z" fill="#fff"/>' + teaktable(x, y, 60)
+            + ''.join(f'<rect x="{x-24+i*8}" y="{y-40}" width="7" height="10" rx=".6" fill="{("#e8f4ec","#fdf2d8")[i%2]}" stroke="#c8a040" stroke-width=".4"/>' for i in range(6)))
+def shirt(x, y, c='#fff', t='ABC'):
+    return f'<g filter="{SH}"><path d="M{x-12} {y}l-8 6 4 6 4-3v19h24v-19l4 3 4-6-8-6q-4 4-12 4t-12-4z" fill="{c}"/></g><text x="{x}" y="{y+18}" font-size="5.6" text-anchor="middle" fill="#3d7ea6" font-weight="900" font-family="sans-serif">{t}</text>'
+def condocut(x, y=146):
+    s_ = shadow(x+40, y, 44, .14) + f'<rect x="{x}" y="{y-80}" width="80" height="80" fill="#e8e0f0"/>'
+    for r in range(3):
+        for c in range(2):
+            xx, yy = x+6+c*38, y-74+r*26
+            hl = (r == 1 and c == 0)
+            s_ += f'<rect x="{xx}" y="{yy}" width="32" height="20" fill="{"#f2c832" if hl else "#cfe6f5"}" opacity="{1 if hl else .8}"/>'
+    return s_ + f'<path d="M{x} {y}V{y-80}h80V{y}" stroke="#8a7aa8" stroke-width="2" fill="none"/>'
+def fridgewasher(x, y=146):
+    return fridge(x, y, False) + washers(x+22, 1, y) + label(x+16, y-80, 'ผ่อน 0%', bg='#e85a5a', fg='#fff', fs=5.6)
+def mural2(x, y=146, w=96, h=70):
+    return f'<rect x="{x}" y="{y-h}" width="{w}" height="{h}" fill="#e8dcc8"/><path d="M{x+8} {y-14}q16-34 34-10t40-18" stroke="#3d7ea6" stroke-width="5" fill="none"/><circle cx="{x+26}" cy="{y-48}" r="9" fill="#f2a03a"/><path d="M{x+56} {y-58}l10 14h-20z" fill="#5a9e6f"/><path d="M{x+64} {y-34}q6-10 14 0" stroke="#e85a8a" stroke-width="4" fill="none"/>'
+def emptystage(x, y=146):
+    return stage(x-60, 120) + mic(x-20, 136) + f'<path d="M{x+20} 136l-6-60h18l-6 60" fill="#f2d0dc" opacity=".6"/>' + ''.join(f'<circle cx="{x-50+i*20}" cy="76" r="5" fill="#f2b0c8"/>' for i in range(6))
+def durian(x, y=146):
+    return tree(x, y, '#3a7a3a') + ''.join(f'<ellipse cx="{x+dx}" cy="{y+dy}" rx="3.6" ry="4.4" fill="#9ab84a"/>' for dx, dy in ((-8, -40), (6, -44), (12, -38)))
+def irongate(x, y=146):
+    return f'<rect x="{x}" y="{y-70}" width="40" height="70" fill="#5a5f6a"/>' + ''.join(f'<path d="M{x+5+i*6} {y-66}v62" stroke="#3a3a42" stroke-width="2"/>' for i in range(6)) + chain(x+6, y-34) + padlock(x+18, y-24)
+def conveyor(x, y=146):
+    return shadow(x+40, y, 42, .14) + f'<rect x="{x}" y="{y-26}" width="80" height="8" rx="4" fill="#3a3a42"/><path d="M{x+6} {y-18}v18M{x+74} {y-18}v18" stroke="#5a5f6a" stroke-width="4"/>' + ''.join(f'<rect x="{x+6+i*24}" y="{y-40}" width="16" height="14" fill="#d8a86a"/>' for i in range(3)) + f'<circle cx="{x+82}" cy="{y-50}" r="4" fill="#e85a3a"/><path d="M{x+82} {y-46}v20" stroke="#5a5f6a" stroke-width="2"/>'
+def thaimap(x, y):
+    return f'<g filter="{SH}"><rect x="{x}" y="{y}" width="44" height="52" rx="2" fill="#fffdf6"/></g><path d="M{x+16} {y+6}q10-2 14 6q4 6 0 12q-2 6 4 10l-4 4q-6-4-8 2l-2 10q-4-8-6-14q-4-6-2-12q-2-10 4-18z" fill="#8ac46a"/><circle cx="{x+22}" cy="{y+30}" r="14" fill="none" stroke="#c0392b" stroke-width="1.4"/><path d="M{x+12} {y+20}l20 20" stroke="#c0392b" stroke-width="1.4"/>'
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('rehab-missed-claim', 'rmforgot', L, lambda: vegcrates(120) + crate(196, 146, w=34, h=20) + signpost(262, 'ไม่ยื่นคำขอรับชำระหนี้', 'หมดสิทธิ', '#c0392b')),
+ ('neighbor-overhang-airspace-ac', 'n48awning', L, lambda: woodhouse(150, 146, 70) + awningext(186, 260, 96) + aircon(232, 112) + signpost(268, 'เหนือที่ดิน', 'ก็เป็นแดนเรา', '#3a7a4a')),
+ ('court-mediation-settle', 'cmsummon', L, lambda: toolrack(120, 70) + '<rect x="130" y="142" width="104" height="4" fill="#5a5f6a"/><path d="M138 146v-8M226 146v-8" stroke="#e8c04a" stroke-width="4"/>' + usedcar(180, 138, '#3d7ea6') + summonsenv(236, 84)),
+ ('vat-credit-debit-note', 'vndebit', L, lambda: pricescreen(124, 72) + teaktable(194, 146, 100) + doc2(176, 78, 'ใบเพิ่มหนี้', '#e8833a') + calc(220, 116)),
+ ('divorce-pending-who-stays-house', 'n51locked', L, lambda: door204(152, 146, '9/1', False) + padlock(162, 112) + suitcase(200) + signpost(262, 'ขอศาลสั่ง', 'เรื่องที่พักชั่วคราว', '#c8743a')),
+ ('usufruct-costs-repairs', 'ktroof', (98, 266), lambda: shopclosed(108, 146, 70) + leakstain(144, 76) + pail(200) + signpost(244, 'ซ่อมเล็กทำเอง', 'ซ่อมใหญ่แจ้งเจ้าของ', '#3d7ea6')),
+ ('village-roads-parks-developer-duty', 'n36road', R, lambda: potholes(96, 262) + streetlamp(240) + signpost(130, 'ยังไม่โอน', 'ผู้จัดสรรต้องซ่อม', '#c8743a')),
+ ('criminal-mediation-session-shop', 'cslaundry', L, lambda: washers(118, 2) + fabricrack(214) + daydial(262, '7')),
+ ('shared-lottery-win', 'lwshop', (98, 262), lambda: lotterystall(160) + signpost(240, 'ฝากซื้อ = ตัวแทน', 'ต้องส่งรางวัลให้', '#c0392b')),
+ ('fake-brand-goods-online', 'f6label', R, lambda: teaktable(160, 146, 110) + shirt(136, 86) + shirt(184, 86, '#f6f2ec', 'ABC') + signpost(240, 'ปลอมโลโก้', 'คุก 3 ปี', '#c0392b')),
+ ('condo-title-common-share', 'ctroom', L, lambda: condocut(130) + signpost(256, 'ห้องเป็นของเรา', 'ส่วนกลางของทุกคน', '#7a5aa8')),
+ ('installment-sale', 'isshop', (98, 270), lambda: fridgewasher(134) + signpost(244, 'ดูหัวสัญญา', 'ซื้อขาย/เช่าซื้อ', '#3d7ea6')),
+ ('public-art-photo-backdrop', 'xvalley', L, lambda: mural2(120) + tripodphone(238) + signpost(268, 'งานในที่สาธารณะ', 'ถ่ายรูปได้', '#3d7ea6')),
+ ('public-art-photo-backdrop', 'xvshophouse', R, lambda: shophouse(150) + signpost(240, 'บูรณะแบบเดิม', 'ไม่ละเมิด', '#3a7a4a')),
+ ('penalty-clause-claim-rules', 'o19none', R, lambda: emptystage(170)),
+ ('dorm-manager-license-shop', 'dmtravel', R, lambda: counter(110, 110, '#e8c090', '#9a6a2a', y=118) + plate(124, 126, 80, 'หอพัก', '#9a6a2a') + suitcase(236) + daydial(244, '15')),
+ ('sale-redemption-built-house-redeemed', 'n52trees', R, lambda: durian(120) + durian(166) + durian(212) + signpost(250, 'ต้นไม้ที่ปลูก', 'ใช้หลักเดียวกัน', '#3a7a3a')),
+ ('detained-forced-scam-work', 'f20locked', L, lambda: irongate(140) + bed(210, 146, 70) + signpost(266, 'กักขังไม่ให้ออก', 'ผิดกฎหมาย', '#c0392b')),
+ ('refuse-overtime-consent-holiday-work', 'w39urgent', R, lambda: conveyor(110) + signpost(240, 'งานฉุกเฉิน', 'ทำได้เท่าที่จำเป็น', '#c8743a')),
+ ('unfair-employment-terms', 'w12noncomp', R, lambda: armchair(120, 146, '#a88ac8') + teaktable(184, 146, 70) + thaimap(162, 70) + signpost(244, 'ห้ามตลอดชีวิต', 'อาจเกินควร', '#c0392b')),
  ('graduation-photo-ceremony-cancelled', 'gpchat', R, lambda: armchair(120, 146, '#e8a0b0') + teaktable(182, 146, 66) + camera(170) + gradcap(196) + signpost(242, 'เลื่อนก่อนรับปริญญา', 'ขอเงินคืนได้', '#c85a8a')),
  ('built-on-wrong-land', 'n16eave', R, lambda: woodhouse(130, 146, 60) + woodhouse(210, 146, 56) + '<path d="M170 150V70" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4 3"/>' + label(170, 66, 'แนวเขต', bg='#c0392b', fg='#fff', fs=5.4)),
  ('found-buried-treasure-own-land', 'n40jar', L, lambda: pit(170) + shovel(214) + signpost(262, 'ไม่มีเจ้าของ', 'ตกเป็นของรัฐ', '#a0683a')),
