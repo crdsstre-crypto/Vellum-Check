@@ -1127,6 +1127,17 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
       <div class="gd-prob-g">${PROBLEMS.map((p, i) => `<button type="button" data-prob="${i}" aria-expanded="false"><span class="gd-pi" aria-hidden="true"><svg viewBox="0 0 40 40">${PROB_IC[i] || ''}</svg></span><span class="gd-pt">${esc(p[1])}</span><span class="gd-pchk" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 8.4 2.6 2.5L12 5.4"/></svg></span></button>`).join('')}</div>
       <div class="gd-prob-out" hidden></div></section>`;
   }
+  // รายการคู่มือที่เกี่ยวข้อง (ใต้ปุ่มปัญหา): เรื่องแรกเด่น "อ่านก่อน" ที่เหลือเป็นแถวย่อ · ปกขนาดเท่ากัน · สถานะอ่านแล้ว/ยังไม่อ่าน/ฉบับร่าง
+  let relK = 0;
+  function relRow(g, n) {
+    cardData.set(g.slug, g);
+    const pc = progOf(g.slug), draft = !(g.reviewed || g.published !== false);
+    const st = pc >= 100 ? '<span class="gd-rel-s is-done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.5L12 5.4"/></svg>อ่านแล้ว</span>'
+      : pc >= 3 ? `<span class="gd-rel-s is-part"><i style="--p:${Math.min(100, pc)}%" aria-hidden="true"></i>อ่านแล้ว ${toTh(pc)}%</span>` : '<span class="gd-rel-s is-un">ยังไม่อ่าน</span>';
+    return `<a class="gd-rel-r${n === 0 ? ' is-top' : ''}${pc >= 100 ? ' is-done' : ''}" href="/guide/${esc(g.slug)}" style="--i:${n}"><span class="gd-rel-img" aria-hidden="true">${scene(g.scene, 'q' + (++relK)) || mascot(g.mood, 60)}</span>
+      <span class="gd-rel-b">${n === 0 ? '<span class="gd-rel-top">⭐ แนะนำให้อ่านก่อน</span>' : ''}<small class="gd-rel-c">${g.categoryIcon ? esc(g.categoryIcon) + ' ' : ''}${esc(g.category)}${g.minutes ? ` · ${toTh(g.minutes)} นาที` : ''}</small><b>${esc(g.title)}</b>
+      <span class="gd-rel-f">${st}${draft ? '<span class="gd-rel-s is-draft">ฉบับร่าง</span>' : ''}<span class="gd-rel-go">${pc >= 100 ? 'อ่านอีกครั้ง' : pc >= 3 ? 'อ่านต่อ' : 'อ่านคู่มือ'}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></span></span></span></a>`;
+  }
   async function showProblem(sec, i, btn) {
     const out = sec.querySelector('.gd-prob-out'), was = btn.getAttribute('aria-expanded') === 'true';
     sec.querySelectorAll('[data-prob]').forEach(b => b.setAttribute('aria-expanded', 'false'));
@@ -1139,7 +1150,7 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
     if (btn.getAttribute('aria-expanded') !== 'true') return;
     res.forEach(r => r && (r[0].cats || []).forEach(G => G.items.forEach((x, pos) => { const h = hits.get(x.slug) || { x, n: 0 }; h.n += r[1] * 10 + Math.max(0, 10 - pos) / 10; hits.set(x.slug, h); })));
     const top = [...hits.values()].sort((a, b) => b.n - a.n).slice(0, 6).map(h => h.x);
-    out.innerHTML = top.length ? `<div class="gd-prob-h"><b><span class="gd-pi sm" aria-hidden="true"><svg viewBox="0 0 40 40">${PROB_IC[i] || ''}</svg></span>${esc(name)}</b> · อ่าน ${toTh(top.length)} เรื่องนี้ก่อน<button type="button" class="gd-prob-more" data-q="${esc(terms[0])}">ดูทั้งหมดที่เกี่ยวข้อง ›</button></div><div class="gd-grid">${top.map(lcard).join('')}</div>`
+    out.innerHTML = top.length ? `<div class="gd-prob-h gd-rel-h"><span class="gd-pi sm" aria-hidden="true"><svg viewBox="0 0 40 40">${PROB_IC[i] || ''}</svg></span><span class="gd-rel-ht"><b>${esc(name)}</b><small>คู่มือที่ควรอ่านก่อน · ${toTh(top.length)} เรื่อง</small></span><button type="button" class="gd-prob-more" data-q="${esc(terms[0])}">ดูทั้งหมด ›</button></div><div class="gd-rel-l">${top.map(relRow).join('')}</div>`
       : `<p class="gd-prob-load">${mascot('sad', 46)} ยังไม่มีคู่มือเรื่องนี้ที่เปิดให้อ่าน ลองค้นหาด้วยคำของคุณเองด้านบนได้เลย</p>`;
     lazyCards();
   }
