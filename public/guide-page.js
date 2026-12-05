@@ -207,18 +207,56 @@
       if (old) old.replaceWith(t.firstChild); else (a.querySelector('.gd-lc-foot') || a).appendChild(t.firstChild);
       const go = a.querySelector('.gd-lc-go'); if (go) go.textContent = pc >= 100 ? 'อ่านอีกครั้ง →' : pc >= 3 ? 'อ่านต่อ →' : 'อ่านคู่มือ →';
     });
-    const st = document.querySelector('[data-rstat]'); if (st) st.innerHTML = rstatHtml(+st.dataset.rstat || 0);
+    const st = document.querySelector('[data-rstat]'); if (st) { st.innerHTML = rstatHtml(+st.dataset.rstat || 0); st.querySelector('.gd-rs-bar i')?.classList.add('on'); st.classList.remove('is-open'); }
   }
-  // สรุปบนหน้ารวม: อ่านจบ · ยังไม่ได้อ่าน · ความสำเร็จ (นับเฉพาะเรื่องที่เปิดให้อ่าน)
+  // 📊 ภาพรวมการเรียนรู้ (หน้ารวม): อ่านจบ · ยังไม่ได้อ่าน · ความสำเร็จ — ตัวเลขจริงจากความคืบหน้าในเครื่อง/บัญชี
+  //   ตัวเลขนับขึ้นตอนเปิด · แถบความคืบหน้าเลื่อนนุ่ม · แตะแต่ละช่องดูรายละเอียด
+  function rstatData(total) {
+    const e = Object.entries(progAll()), doneL = e.filter(([, x]) => x.p >= 100).sort((a, b) => b[1].t - a[1].t), partL = e.filter(([, x]) => x.p >= 3 && x.p < 100).sort((a, b) => b[1].t - a[1].t);
+    const done = Math.min(total || 1e9, doneL.length), left = Math.max(0, total - done), pct = total ? Math.round(done * 1000 / total) / 10 : 0;
+    return { total, done, left, pct, doneL, partL };
+  }
+  const RS_IC = {
+    done: '<svg viewBox="0 0 24 24"><path d="M4 5.5c2.7-1 5.4-1 8 .8 2.6-1.8 5.3-1.8 8-.8V19c-2.7-1-5.4-1-8 .8-2.6-1.8-5.3-1.8-8-.8z"/><path d="m8.6 12.2 2.2 2.2 4.6-4.8"/></svg>',
+    left: '<svg viewBox="0 0 24 24"><path d="M4 5.5c2.7-1 5.4-1 8 .8 2.6-1.8 5.3-1.8 8-.8V19c-2.7-1-5.4-1-8 .8-2.6-1.8-5.3-1.8-8-.8zM12 6.3v13.5"/></svg>',
+    pct: '<svg viewBox="0 0 24 24"><path d="M4 19.5h16M7 16v-4M11.5 16V8.5M16 16V5.5"/></svg>' };
   function rstatHtml(total) {
-    const v = Object.values(progAll()), done = Math.min(total || 1e9, v.filter(x => x.p >= 100).length), part = v.filter(x => x.p >= 3 && x.p < 100).length;
-    const left = Math.max(0, total - done), pct = total ? Math.round(done * 1000 / total) / 10 : 0;
-    const it = (k, ic, n, l) => `<div class="gd-rs-i is-${k}"><span class="gd-rs-ic" aria-hidden="true">${ic}</span><b>${n}</b><small>${l}</small></div>`;
-    return it('done', '<svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8V19c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg>', done.toLocaleString('en-US'), 'อ่านจบแล้ว')
-      + it('left', '<svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8V19c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8zM12 6.3V19.8"/></svg>', left.toLocaleString('en-US'), part ? `ยังไม่ได้อ่าน · กำลังอ่าน ${part}` : 'ยังไม่ได้อ่าน')
-      + it('pct', '<svg viewBox="0 0 24 24"><path d="M4 20V14M9 20v-9M14 20V8M19 20V4"/></svg>', pct + '%', 'ความสำเร็จ')
-      + `<span class="gd-rs-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(done ? 1.5 : 0, pct))}%"></i></span>`;
+    const d = rstatData(total), fmt = n => n.toLocaleString('en-US');
+    const tile = (k, n, shown, l) => `<button type="button" class="gd-rs-i is-${k}" data-rs="${k}" aria-expanded="false" aria-controls="gd-rs-more"><span class="gd-rs-ic" aria-hidden="true">${RS_IC[k]}</span><b data-to="${n}" data-dec="${k === 'pct' ? 1 : 0}">${shown}</b><small>${l}</small></button>`;
+    return `<div class="gd-rs-h"><span class="gd-rs-t">ภาพรวมการเรียนรู้ของคุณ</span><span class="gd-rs-live"><i aria-hidden="true"></i>${acct ? 'ซิงก์ทุกเครื่อง' : 'อัปเดตอัตโนมัติ'}</span></div>
+      <div class="gd-rs-row">${tile('done', d.done, fmt(d.done), 'อ่านจบแล้ว')}${tile('left', d.left, fmt(d.left), 'ยังไม่ได้อ่าน')}${tile('pct', d.pct, d.pct + '%', 'ความสำเร็จ')}</div>
+      <div class="gd-rs-p"><span>ความคืบหน้าโดยรวม</span><em>${d.done ? `${fmt(d.done)} / ${fmt(d.total)}` : 'เริ่มอ่านเรื่องแรกได้เลย'}</em></div>
+      <span class="gd-rs-bar" aria-hidden="true"><i style="--w:${Math.min(100, Math.max(d.done ? 1.2 : 0, d.pct))}%"></i></span>
+      <div class="gd-rs-more" id="gd-rs-more" hidden></div>`;
   }
+  function rstatAnim(el) {
+    if (!el) return;
+    const bar = el.querySelector('.gd-rs-bar i');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bar?.classList.add('on'); return; }
+    el.querySelectorAll('b[data-to]').forEach(b => {
+      const to = +b.dataset.to, dec = +b.dataset.dec, t0 = performance.now(), dur = 900, suf = dec ? '%' : '';
+      if (!to) return;
+      const step = t => { const k = Math.min(1, (t - t0) / dur), v = to * (1 - Math.pow(1 - k, 3)); b.textContent = (dec ? v.toFixed(1) : Math.round(v).toLocaleString('en-US')) + suf; if (k < 1) requestAnimationFrame(step); else b.textContent = (dec ? String(to) : to.toLocaleString('en-US')) + suf; };
+      b.textContent = '0' + suf; requestAnimationFrame(step);
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => bar?.classList.add('on')));
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest?.('[data-rs]'); if (!t) return;
+    const box = t.closest('.gd-rstat'), more = box?.querySelector('.gd-rs-more'); if (!more) return;
+    const k = t.dataset.rs, open = t.getAttribute('aria-expanded') === 'true';
+    box.querySelectorAll('[data-rs]').forEach(x => x.setAttribute('aria-expanded', 'false'));
+    if (open) { more.hidden = true; box.classList.remove('is-open'); return; }
+    const d = rstatData(+box.dataset.rstat || 0), fmt = n => n.toLocaleString('en-US');
+    const li = ([slug, x]) => `<a href="/guide/${esc(slug)}">${esc(x.c?.title || slug)}</a>`;
+    more.innerHTML = k === 'done'
+      ? (d.doneL.length ? `<p>อ่านจบแล้ว <b>${fmt(d.done)}</b> เรื่อง · ล่าสุด</p><div class="gd-rs-l">${d.doneL.slice(0, 3).map(li).join('')}</div>` : '<p>ยังไม่มีเรื่องที่อ่านจบ — อ่านจนถึงท้ายเรื่องแล้วจะขึ้นที่นี่</p>') + '<a class="gd-rs-go" href="/guide?mine=history">ดูประวัติการอ่านทั้งหมด →</a>'
+      : k === 'left'
+      ? (d.partL.length ? `<p>อ่านค้างไว้ <b>${d.partL.length}</b> เรื่อง · อ่านต่อได้เลย</p><div class="gd-rs-l">${d.partL.slice(0, 3).map(li).join('')}</div>` : `<p>เหลืออีก <b>${fmt(d.left)}</b> เรื่องให้สำรวจ</p>`) + '<button type="button" class="gd-rs-go" data-rs-list>เลือกเรื่องจากรายการ →</button>'
+      : `<p>อ่านจบ <b>${fmt(d.done)}</b> จาก ${fmt(d.total)} เรื่อง${d.total ? ` · อีก <b>${fmt(Math.max(1, Math.ceil((Math.floor(d.pct) + 1) * d.total / 100) - d.done))}</b> เรื่องจะถึง ${Math.floor(d.pct) + 1}%` : ''}</p><a class="gd-rs-go" href="/guide?mine=history">ดูระดับและความสำเร็จของฉัน →</a>`;
+    t.setAttribute('aria-expanded', 'true'); more.hidden = false; more.dataset.k = k; box.classList.add('is-open');
+    more.querySelector('[data-rs-list]')?.addEventListener('click', () => document.querySelector('.gd-res')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  });
   function syncSaved(g) { const a = savedList(); const x = a.find(y => y.slug === g.slug); if (!x) return; x.updated = g.updated; x.title = g.title; x.cardText = g.cardText; LS.set('gdSaved', JSON.stringify(a)); synced = true; }
   let synced = false;
   function markSeen(g) { const a = savedList(); const x = a.find(y => y.slug === g.slug); if (!x) return; x.seenUpd = g.updated || ''; x.updated = g.updated || x.updated; LS.set('gdSaved', JSON.stringify(a)); }
@@ -276,14 +314,14 @@
         </aside>` : '';
       $main.innerHTML = `<h1 class="gd-lh">รู้ก่อนเซ็น<em>เรื่องที่คุณเจอ</em></h1>
         <p class="gd-lsub">อ่านง่าย ภาษาง่าย พร้อมตัวบทจริงทุกข้อ</p>
-        <div class="gd-rstat" data-rstat="${sum}" role="group" aria-label="สถิติการอ่านของคุณ">${rstatHtml(sum)}</div>
+        <section class="gd-rstat" data-rstat="${sum}" aria-label="ภาพรวมการเรียนรู้ของคุณ">${rstatHtml(sum)}</section>
         ${LS.get('gdIntroHide') ? '' : `<div class="gd-intro"><button type="button" class="gd-intro-go" aria-label="ดูคลิปวิธีใช้ Vellum เรียนรู้ 28 วินาที"><span class="gd-intro-th" aria-hidden="true"><img src="/guide-media/intro-howto2.jpg" alt="" width="54" height="96" loading="lazy"><i>▶</i></span><span class="gd-intro-t"><b>ใช้ Vellum เรียนรู้ยังไง?</b><small>ดูคลิป 28 วินาที · พิมพ์ปัญหา → เจอคู่มือ → เห็นมาตราที่อ้างอิง</small></span></button><button type="button" class="gd-intro-x" aria-label="ซ่อนคลิปแนะนำ">✕</button></div>`}
         ${d.isAdmin ? `<div class="gd-draft gd-adminbar">🛠️ แอดมิน · คนทั่วไปเห็น <b data-pubtotal>${toTh((d.pub?.total || 0).toLocaleString('en-US'))}</b> จาก ${toTh((d.pub?.all || 0).toLocaleString('en-US'))} เรื่อง · กด 🔒/👁 บนการ์ด หรือปุ่มข้างชื่อหมวด เพื่อเปิด/ปิดให้คนทั่วไปอ่าน${d.pub && !d.pub.ready ? ' · ⚠️ ฐานข้อมูลยังไม่พร้อม' : ''}${d.audit ? `<div class="gd-auditbar">ผลตรวจอัตโนมัติ (${esc(thDate(d.audit.at))}):${['red', 'yellow', 'green'].map(k => `<button type="button" data-lvf="${k}">${LVI[k]} ${toTh((d.audit.levels[k] || 0).toLocaleString('en-US'))} ${{ red: 'ต้องแก้', yellow: 'ควรดู', green: 'ผ่าน' }[k]}</button>`).join('')}</div>` : ''}<br><small>เปิดให้อ่านได้ ≠ ตรวจโดยนักกฎหมาย — เรื่องที่ยังไม่ตรวจจะขึ้นป้าย "รอนักกฎหมายตรวจ" ให้ผู้อ่านเห็นเสมอ</small></div>` : ''}
         <div class="gd-msearch"><label class="gd-search"><span class="gd-sr">ค้นหาคู่มือ</span><input type="search" placeholder="ค้นหา เช่น ไล่ออก เงินประกัน" autocomplete="off" maxlength="80"></label></div>
         <div class="gd-hot" aria-label="คำค้นยอดนิยม"><span class="gd-hot-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>ค้นบ่อย</span>${HOT.map(t => `<button type="button" data-hot="${esc(t)}">${esc(t)}</button>`).join('')}</div>
         ${all.length > 1 ? `<nav class="gd-chips" aria-label="เลือกหมวด"><button type="button" class="on" aria-pressed="true" data-cat="">ทั้งหมด</button>${all.map(c => `<button type="button" aria-pressed="false" data-cat="${esc(c.name)}">${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}</button>`).join('')}</nav>` : ''}
         <div class="gd-lay">${side}<div class="gd-lmain"><div class="gd-res"></div></div></div>`;
-      const $res = $main.querySelector('.gd-res');
+      const $res = $main.querySelector('.gd-res'); rstatAnim($main.querySelector('[data-rstat]'));
       $main.querySelector('.gd-intro-x')?.addEventListener('click', e => { LS.set('gdIntroHide', '1'); e.currentTarget.closest('.gd-intro').remove(); });
       $main.querySelector('.gd-intro-go')?.addEventListener('click', e => introVideo(e.currentTarget));
       const chips = [...$main.querySelectorAll('.gd-chips button, .gd-side-c')];

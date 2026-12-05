@@ -1,0 +1,46 @@
+/* แถบเมนูหลักแบบแคปซูลเดียว (nav-premium.js) — ใช้ทั้งเรียนรู้และคลังกฎหมาย · ทับสไตล์เดิมด้วยความเจาะจงสูง */
+html body .gd-subnav, html body .lb-subnav { gap: 10px !important; align-items: center !important; overflow: visible !important;
+  padding: 7px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)) !important;
+  background: linear-gradient(180deg, #13233A 0%, #0F1C30 100%) !important; border-bottom: 1px solid rgba(255, 255, 255, .06) !important; box-shadow: 0 8px 20px -14px rgba(0, 0, 0, .7) !important; }
+html.gd-dark body .gd-subnav, html.gd-dark body .lb-subnav { background: linear-gradient(180deg, #0D1828 0%, #0A1322 100%) !important; }
+.np-seg { position: relative; display: flex; flex: 1 1 auto; min-width: 0; max-width: 460px; gap: 2px; padding: 3px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .025));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), inset 0 1px 0 rgba(255, 255, 255, .06), 0 6px 18px -8px rgba(0, 0, 0, .6); }
+.np-ind { position: absolute; z-index: 0; left: 0; top: 3px; bottom: 3px; width: 0; opacity: 0; border-radius: 999px; pointer-events: none;
+  background: linear-gradient(180deg, #FFB35C 0%, #F7922F 55%, #EC7A17 100%);
+  box-shadow: 0 6px 16px -4px rgba(247, 148, 50, .6), 0 0 0 1px rgba(255, 190, 120, .35), inset 0 1px 0 rgba(255, 255, 255, .45);
+  transition: transform .42s cubic-bezier(.3, 1.25, .4, 1), width .42s cubic-bezier(.3, 1.25, .4, 1), opacity .2s; }
+html body .np-seg > a.np-a { position: relative; z-index: 1; flex: 1 1 auto; min-width: 0; display: inline-flex !important; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 12px !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important; border: 0 !important;
+  color: #93A4BC !important; font-size: 14px !important; font-weight: 600 !important; line-height: 1.2; white-space: nowrap; text-decoration: none;
+  transition: color .3s ease, transform .15s ease; -webkit-tap-highlight-color: transparent; }
+html body .np-seg > a.np-a:hover { color: #E8EEF6 !important; }
+html body .np-seg > a.np-a:active { transform: scale(.95); }
+html body .np-seg > a.np-a:focus-visible { outline: 2px solid #FFB35C; outline-offset: 1px; }
+html body .np-seg > a.np-a[aria-current="page"], html body .np-seg > a.np-a.np-go { color: #2A1503 !important; font-weight: 700 !important; }
+html body .np-seg:not(.np-ready) > a.np-a[aria-current="page"] { background: linear-gradient(180deg, #FFB35C, #EC7A17) !important; }
+.np-i { display: inline-flex; line-height: 0; } .np-i svg { width: 18px; height: 18px; }
+html body .np-seg .gd-nv-n { background: rgba(255, 255, 255, .12); color: inherit; }
+html body .np-seg a[aria-current="page"] .gd-nv-n { background: rgba(42, 21, 3, .14); }
+/* ปุ่มเปลี่ยนธีม: วงกลมแยก ขอบบาง */
+html body .gd-subnav .gd-theme, html body .lb-subnav .gd-theme { position: static !important; flex: none; width: 40px !important; height: 40px !important; min-width: 0; padding: 0 !important; margin: 0 0 0 auto !important;
+  display: grid !important; place-items: center; border-radius: 50% !important; border: 0 !important; cursor: pointer;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .12), rgba(255, 255, 255, .03) 70%) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 6px 14px -8px rgba(0, 0, 0, .7) !important; color: #FFC069;
+  transition: transform .35s cubic-bezier(.3, 1.3, .4, 1), box-shadow .2s; -webkit-tap-highlight-color: transparent; }
+html body .gd-subnav .gd-theme:hover, html body .lb-subnav .gd-theme:hover { box-shadow: inset 0 0 0 1px rgba(255, 192, 105, .5), 0 0 0 4px rgba(255, 179, 92, .12) !important; }
+html body .gd-subnav .gd-theme:active, html body .lb-subnav .gd-theme:active { transform: scale(.9) rotate(-25deg); }
+html body .gd-subnav .gd-theme .gd-th-l, html body .lb-subnav .gd-theme .gd-th-l { display: none !important; }
+html body .gd-subnav .gd-theme .gd-th-ic, html body .lb-subnav .gd-theme .gd-th-ic { width: auto !important; height: auto !important; background: none !important; box-shadow: none !important; display: grid; place-items: center; }
+html body .gd-subnav .gd-theme svg, html body .lb-subnav .gd-theme svg { width: 20px !important; height: 20px !important; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html.gd-dark body .gd-subnav .gd-theme, html.gd-dark body .lb-subnav .gd-theme { color: #FFC069; }
+@media (max-width: 400px) { html body .np-seg > a.np-a { padding: 7px 9px !important; font-size: 13.5px !important; gap: 5px; } .np-i svg { width: 17px; height: 17px; } html body .np-seg .lb-new { display: none; } }
+@media (max-width: 350px) { html body .np-seg > a.np-a:not([aria-current="page"]) .np-i { display: none; } }
+@media (min-width: 1024px) { .np-seg { flex: 0 1 auto; } html body .np-seg > a.np-a { padding: 7px 18px !important; } }
+@media (prefers-reduced-motion: reduce) { .np-ind { transition: none; } }
+html.gd-dark body .np-seg > a.np-a.np-a[aria-current="page"], html.gd-dark.lb-lib body .np-seg > a.np-a.np-a[aria-current="page"], html body .np-seg.np-ready > a.np-a.np-a[aria-current="page"], html body .np-seg.np-ready > a.np-a.np-a { background: transparent !important; box-shadow: none !important; color: #93A4BC !important; }
+html body .np-seg.np-ready > a.np-a.np-a:hover { color: #E8EEF6 !important; }
+html body .np-seg.np-ready > a.np-a.np-a[aria-current="page"]:not(.np-out), html body .np-seg.np-ready > a.np-a.np-a.np-go.np-go { color: #2A1503 !important; }
+html.gd-dark.lb-lib body .lb-subnav .gd-theme .gd-th-ic, html.lb-lib body .lb-subnav .gd-theme .gd-th-ic { background: none !important; box-shadow: none !important; animation: none !important; width: auto !important; height: auto !important; }
+html.lb-lib body .lb-subnav .gd-theme.is-dark .gd-th-ic svg, html.lb-lib body .lb-subnav .gd-theme .gd-th-ic svg { fill: none !important; stroke: currentColor !important; stroke-width: 1.8 !important; }
+@media (min-width: 1024px) { html body .gd-subnav, html body .lb-subnav { padding-left: clamp(16px, 3.7vw, 48px) !important; padding-right: clamp(16px, 3.7vw, 48px) !important; } }
