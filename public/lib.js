@@ -47,7 +47,7 @@
     };
     if (nav) {
       btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gd-theme';
-      btn.addEventListener('click', () => { const now = Date.now(); if (now - last < 450) return; last = now; mem = !want(); try { localStorage.setItem('gdTheme', mem ? 'dark' : 'light'); } catch {} apply(); document.dispatchEvent(new CustomEvent('gd-theme-toggle', { detail: { dark: want() } })); });
+      btn.addEventListener('click', () => { const now = Date.now(); if (now - last < 450) return; last = now; mem = !want(); try { localStorage.setItem('gdTheme', mem ? 'dark' : 'light'); } catch {} const R = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches; if (!still && document.startViewTransition) document.startViewTransition(apply); else { if (!still) { R.classList.add('lb-xfade'); setTimeout(() => R.classList.remove('lb-xfade'), 450); } apply(); } document.dispatchEvent(new CustomEvent('gd-theme-toggle', { detail: { dark: want() } })); });
       nav.appendChild(btn);
       // จอใหญ่: แถบเมนูรองถูกซ่อน → ย้ายปุ่มไปไว้ในเมนูหัวเว็บ (ก่อนปุ่มตรวจสัญญา)
       const wide = matchMedia('(min-width: 821px)'), top = document.querySelector('.lb-topnav');
