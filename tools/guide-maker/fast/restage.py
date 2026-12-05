@@ -2675,6 +2675,43 @@ RECIPES[:0] = [
  ('shop-fire-criminal-risk', 'frassist', (-20, 380), lambda: BG('outdoor', 'L') + big(smokemarket(126) + pail(170), 138, 1.0) + sign2(226, 'จนท. เรียกแล้วไม่ช่วย', 'ผิดลหุโทษ', '#c0392b')),
 ]
 
+# ชุด v33 (เรื่อง 489–495)
+def dishonor_bill(x, y=116):
+    return doc2(x, y-36, 'ตั๋วแลกเงิน', '#c0392b') + label(x+10, y-12, 'ปฏิเสธจ่าย', bg='#c0392b', fg='#fff', fs=5.4, rot=-8)
+def leanboard(x, y=146):
+    return f'<g transform="rotate(-9 {x} {y})">' + billboard(x, y) + '</g>' + crack(x+6, y-30) + f'<path d="M{x-40} {y-70}l-8-10M{x-46} {y-62}l-12-4" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/>'
+def firebreak(x, y=146):
+    return burnt(x, y, 60, 56) + flames(x+12, y-56) + f'<rect x="{x+40}" y="{y-14}" width="34" height="14" rx="2" fill="#e8c8a0"/><rect x="{x+46}" y="{y-24}" width="22" height="10" rx="2" fill="#d8b890"/>'
+def stormscooter(x, y=146):
+    return scooterdown(x, y) + ''.join(f'<path d="M{x-40+i*12} {y-92+(i%3)*6}l-4 10" stroke="#6aa6d6" stroke-width="1.6" stroke-linecap="round"/>' for i in range(8))
+def kidapron(x, y=146):
+    return counter(x-34, 68, '#f6efd8', '#e8833a', y=122) + cashdrawer(x+6, 116) + label(x-14, 104, 'เด็กช่วยขาย', bg='#fff6dc', fg='#e07f1f', fs=5.4)
+def wornhouse(x, y=146):
+    return holewall(x, y, 88) + leakstain(x+18, 70)
+RECIPES[:0] = [
+ ('bill-dishonor-notice-content', 'bdrefuse', (-20, 380), lambda: BG('office', 'R') + big(teaktable(222, 146, 70) + dishonor_bill(222, 120), 222, 1.0) + sign2(124, 'ปฏิเสธในตั๋วแล้ว', 'ไม่ต้องคัดค้าน', '#3d7ea6')),
+ ('bill-dishonor-notice-content', 'bdletter', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + envelopes3(132) + label(132, 84, '7 รายการ', bg='#7a5ab0', fg='#fff', fs=6.4), 132, 1.15) + sign2(226, 'คำบอกกล่าว', 'ต้องมี 7 รายการ', '#7a5ab0')),
+ ('bill-dishonor-notice-content', 'bdprotest', (-20, 380), lambda: BG('gov', 'L') + big(copier2(126), 128, 1.1) + sign2(226, 'คำคัดค้าน', 'คัดสำเนาตั๋วทั้งใบ', '#e07f1f')),
+ ('partnership-register-details', 'ptchoose', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(218, 146, 70) + doc2(218, 80, 'จดทะเบียนห้าง', '#2e8a6a') + stamp(240, 116), 218, 1.12) + sign2(124, 'ห้างจำกัด', 'ต้องจดทะเบียน', '#2e8a6a')),
+ ('partnership-register-details', 'ptform', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(118, 80, 'ทุนหุ้นส่วน', '#3d7ea6') + cashstack(150, 116, '3 คน'), 132, 1.12) + sign2(226, 'กรอกเงินที่ลง', 'ของแต่ละคน', '#3d7ea6')),
+ ('partnership-register-details', 'ptabroad', (-20, 380), lambda: BG('home', 'L') + big(luggage_trolley(128), 128, 1.1) + sign2(226, 'อยู่ต่างประเทศ', 'นับจากวันข่าวถึง', '#7a5ab0')),
+ ('partner-careless-term-ends', 'ptneglect', (-20, 380), lambda: BG('kitchen', 'R') + big(brokencabinet(218) + brokenplates(186, 150), 214, 1.0) + sign2(124, 'สะเพร่าทำเสียหาย', 'ต้องชดใช้ห้าง', '#c0392b')),
+ ('partner-careless-term-ends', 'ptterm', (-20, 380), lambda: BG('shop', 'L') + big(daydial(130, '31', 'ธ.ค.', 146, '#e07f1f'), 130, 1.35) + sign2(226, 'ครบกำหนดยังค้าต่อ', '= ห้างไม่มีกำหนด', '#e07f1f')),
+ ('partner-careless-term-ends', 'ptbankrupt', (-20, 380), lambda: BG('office', 'L') + big(auctionsign(128), 128, 1.1) + sign2(226, 'หุ้นส่วนล้มละลาย', 'ห้างต้องเลิก', '#5a5f6a')),
+ ('neighbor-building-danger-shop', 'nbcrack', (-20, 380), lambda: BG('outdoor', 'R') + big(leanboard(226), 226, 0.8) + sign2(124, 'ป้ายจะพังใส่ร้าน', 'เรียกให้แก้ได้', '#c0392b')),
+ ('neighbor-building-danger-shop', 'nbjoint', (-20, 380), lambda: BG('shop', 'L') + big(cafe_vandal(128, 146, 90), 128, 1.0) + sign2(226, 'หลายคนทำพัง', 'รับผิดร่วมกัน', '#7a5ab0')),
+ ('neighbor-building-danger-shop', 'nbfire', (-20, 380), lambda: BG('outdoor', 'L') + big(firebreak(104), 124, 1.0) + sign2(226, 'กันไฟลามส่วนรวม', 'ไม่ต้องชดใช้', '#2e8a6a')),
+ ('taken-goods-damaged-interest', 'tkstorm', (-20, 380), lambda: BG('outdoor', 'R') + big(stormscooter(216), 216, 1.05) + sign2(124, 'เอาไปโดยไม่มีสิทธิ์', 'พังเองก็ต้องจ่าย', '#c0392b')),
+ ('taken-goods-damaged-interest', 'tkinterest', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + calc(116, 104) + coins(148, 116), 132, 1.15) + sign2(226, 'ราคา + ดอกเบี้ย', 'นับจากวันประเมิน', '#3d7ea6')),
+ ('taken-goods-damaged-interest', 'tkoverpay', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + moneybag(132, 116, 'เต็ม'), 132, 1.15) + sign2(226, 'ได้ไปโดยทุจริต', 'ใช้คืนเต็มราคา', '#e07f1f')),
+ ('run-shop-for-absent-owner', 'rufee', (-20, 380), lambda: BG('gov', 'R') + big(cashier_window(172, 96), 220, 1.0) + sign2(124, 'จ่ายแทนตาม กม.', 'ทำแทนได้', '#2e8a6a')),
+ ('run-shop-for-absent-owner', 'ruminor', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + cashdrawer(124, 116) + label(150, 108, 'เด็กช่วยขาย', bg='#fff6dc', fg='#e07f1f', fs=5.4), 132, 1.15) + sign2(226, 'เด็กช่วยดูร้าน', 'รับผิดแค่บางส่วน', '#7a5ab0')),
+ ('run-shop-for-absent-owner', 'ruwrong', (-20, 380), lambda: BG('outdoor', 'L') + big(twoshops(124), 126, 0.95) + sign2(226, 'ช่วยผิดร้าน', 'ผูกพันคนที่ตั้งใจ', '#e07f1f')),
+ ('sell-back-shophouse-terms', 'sbnosell', (-20, 380), lambda: BG('outdoor', 'R') + big(shopclosed(216, 146, 86) + label(216, 60, 'ห้ามขายต่อ', bg='#3d7ea6', fg='#fff', fs=6), 216, 1.0) + sign2(124, 'ตกลงห้ามขายต่อ', 'ทำได้', '#3d7ea6')),
+ ('sell-back-shophouse-terms', 'sbworn', (-20, 380), lambda: BG('home', 'L') + big(wornhouse(128), 128, 1.0) + sign2(226, 'โทรมเพราะผู้ซื้อ', 'ต้องชดใช้', '#c0392b')),
+ ('sell-back-shophouse-terms', 'sbeasement', (-20, 380), lambda: BG('outdoor', 'L') + big(sidewalk(60, 200, 150) + shopclosed(120, 146, 70), 124, 0.95) + sign2(226, 'ทางเดินตาม กม.', 'ผู้ขายไม่ผิด', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

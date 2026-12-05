@@ -125,8 +125,8 @@
       "panel": {
         "scene": "ptabroad",
         "mood": "scratch+firm+shield+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เกิด ตปท. → **นับจากข่าวถึง**"
       },
       "items": [

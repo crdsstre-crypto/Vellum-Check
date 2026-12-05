@@ -129,8 +129,8 @@
       "panel": {
         "scene": "nbfire",
         "mood": "palm+relief+none+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ภัยสาธารณะ → **ไม่ต้องชดใช้**"
       },
       "items": [
