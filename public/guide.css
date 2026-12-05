@@ -3564,3 +3564,82 @@ html.gd-dark body .gd-ed > .gd-lc:nth-child(12n+1) { box-shadow: inset 0 0 0 1px
 @media (max-width: 719.98px) { html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-frame { top: 0; bottom: 0; width: 157px; height: 184px; aspect-ratio: auto; } }
 @media (max-width: 359.98px) { html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-frame { width: 140px; height: 164px; } }
 @media (max-width: 719.98px) { html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-img { align-self: stretch; width: 100%; } }
+
+/* ===== v198 มือถือ: ระบบการ์ด Editorial 4 แบบ (เปลี่ยนโครงสร้าง ไม่ใช่แค่สี) =====
+   ลำดับในทุกชุด 12 ใบ: [1] เรื่องเด่น (รูปใหญ่ + แผ่นข้อความซ้อนรูป) → [2,3] ไทล์แนวตั้งคู่ → [4–7] รายการย่อในกล่องเดียว
+   → [8] การ์ดมาตรฐานแนวนอนพร้อมสรุป → [9,10] ไทล์คู่ → [11,12] รายการย่อ · ไม่มีกรอบเขียวรอบการ์ด สถานะเป็นป้ายเล็ก */
+.gd-lc.is-done, html body .gd-ed > .gd-lc.is-done { outline: 0; }
+@media (max-width: 719.98px) {
+  html body .gd-ed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  html body .gd-ed > .gd-lc { margin: 0; min-width: 0; }
+  html body .gd-ed > .gd-lc.is-done { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), 0 8px 18px -12px rgba(12, 24, 48, .6); }
+  html body .gd-ed > .gd-lc:nth-child(12n+2) { margin-top: 0; }
+  html body .gd-ed > .gd-lc:nth-child(12n+2)::before { content: none; }
+  /* สถานะ: ป้ายเล็ก */
+  html body .gd-ed .gd-lc-foot .gd-lcread { font-size: 10.5px; padding: 3px 8px 3px 5px; box-shadow: none; }
+  html body .gd-ed .gd-lc-foot .gd-lcread.done svg { width: 12px; height: 12px; }
+  html body .gd-ed .gd-lc-foot .gd-lcread.un { background: rgba(148, 170, 200, .12); color: #9FB0C8; padding-left: 7px; }
+  html body .gd-ed .gd-lc-foot .gd-lcread.un svg { width: 9px; height: 9px; }
+  html body .gd-ed .gd-lc-foot .gd-lcread.part { position: relative; overflow: hidden; background: rgba(247, 148, 50, .14); color: #FFB35C; padding: 3px 8px 5px; }
+  html body .gd-ed .gd-lc-foot .gd-lcread.part i { display: block; position: absolute; left: 0; bottom: 0; height: 2px; width: var(--p); background: #F79432; }
+
+  /* [1] เรื่องเด่น: รูปเต็มกว้าง + แผ่นข้อความซ้อนขึ้นมาบนรูป */
+  html body .gd-ed > .gd-lc:nth-child(12n+1) { grid-column: 1 / -1; margin-bottom: 8px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-img { height: 226px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-frame { width: 193px; height: 226px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-body { position: relative; z-index: 2; margin-top: -26px; padding: 16px 16px 16px; border-radius: 22px 22px 0 0;
+    background: linear-gradient(180deg, #1C3152 0%, #152743 100%); box-shadow: 0 -10px 24px -14px rgba(0, 0, 0, .55); }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-body::before { position: absolute; top: -13px; left: 16px; margin: 0; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-tag { margin-top: 4px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) h3 { font-size: 20px; letter-spacing: -.01em; }
+
+  /* [2,3,9,10] ไทล์แนวตั้ง: รูปแนวตั้งสัดส่วนเดิมของภาพ · หัวข้อ · สถานะ */
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) { flex-direction: column; padding: 0; border-radius: 18px; overflow: hidden; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) .gd-lc-img { flex: none; align-self: stretch; width: 100%; height: auto; aspect-ratio: 150 / 150; border-radius: 0; box-shadow: none; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) .gd-lc-amb { display: block; position: absolute; inset: -14px; filter: blur(14px) saturate(1.1); opacity: .8; transform: scale(1.1); }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) .gd-lc-frame { inset: 0 auto 0 50%; width: auto; height: 100%; aspect-ratio: 150 / 176; transform: translateX(-50%); }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) .gd-lc-mz svg { width: 54px; height: 54px; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) .gd-lc-body { padding: 10px 11px 11px; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) .gd-lc-tag { font-size: 10.5px; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) .gd-lc-cat { font-size: 10px; padding: 0 6px; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) h3 { font-size: 14px; line-height: 1.42; margin-bottom: 8px; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) p { display: none; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) .gd-lc-go { display: none; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) .gd-lcstar { top: 8px; left: 8px; width: 28px; height: 28px; font-size: 14px; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) .gd-pub { top: 8px; right: 8px; left: auto; bottom: auto; transform: scale(.8); transform-origin: right top; }
+
+  /* [4–7, 11, 12] รายการย่อ: แถวเตี้ย รวมเป็นกล่องเดียว มีเส้นคั่น · รูปเล็กสัดส่วนเดิม */
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)) {
+    grid-column: 1 / -1; align-items: center; padding: 10px 52px 10px 10px; border-radius: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); background: linear-gradient(180deg, #172A47, #142540); }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+12)) { margin-top: -10px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), inset 0 1px 0 rgba(255, 255, 255, .04); }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+11)) { border-radius: 18px 18px 0 0; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+7), :nth-child(12n+12)) { border-radius: 0 0 18px 18px; margin-bottom: 4px; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)):last-child { border-radius: 0 0 18px 18px; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)) .gd-lc-img { flex: 0 0 56px; height: 66px; align-self: center; border-radius: 11px; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)) .gd-lc-mz { display: none; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)) .gd-lc-body { padding: 0 0 0 12px; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)) .gd-lc-tag { font-size: 10.5px; margin-bottom: 2px; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)) .gd-lc-cat { background: none; color: #FFB35C; padding: 0; font-size: 10.5px; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)) h3 { font-size: 14px; line-height: 1.4; -webkit-line-clamp: 2; margin-bottom: 4px; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)) p,
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)) .gd-lc-go { display: none; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)) .gd-lc-foot .gd-lcread { margin-left: 0; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)) .gd-lcstar { top: 50%; right: 10px; left: auto; width: 32px; height: 32px; font-size: 15px; transform: translateY(-50%); }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)) .gd-pub { top: auto; bottom: 6px; right: 46px; left: auto; transform: scale(.72); transform-origin: right bottom; }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)):active { transform: none; background: #1B3050; }
+
+  /* [8] การ์ดมาตรฐาน: แนวนอน รูปซ้ายสูง สรุป 2 บรรทัด ปุ่มอ่าน */
+  html body .gd-ed > .gd-lc:nth-child(12n+8) { grid-column: 1 / -1; margin: 4px 0; padding: 0; overflow: hidden; border-radius: 20px;
+    background: radial-gradient(120% 80% at 0% 100%, rgba(247, 148, 50, .12), transparent 60%), linear-gradient(160deg, #1D3355, #142540); }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) .gd-lc-img { flex: 0 0 40%; align-self: stretch; height: auto; min-height: 170px; border-radius: 0; box-shadow: none; }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) .gd-lc-amb { display: block; position: absolute; inset: -14px; filter: blur(14px); opacity: .8; transform: scale(1.1); }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) .gd-lc-frame { inset: 0 auto 0 50%; width: auto; height: 100%; aspect-ratio: 150 / 176; transform: translateX(-50%); }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) .gd-lc-body { padding: 14px 14px 14px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) h3 { font-size: 16px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) .gd-lc-foot { flex-wrap: wrap; }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) .gd-lc-go { padding: 6px 12px; border-radius: 999px; color: #2A1503 !important; background: linear-gradient(180deg, #FFB35C, #EC7A17); font-size: 12.5px; }
+}
+@media (max-width: 359.98px) {
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) h3 { font-size: 13px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-img { height: 196px; } html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-frame { width: 167px; height: 196px; }
+}
