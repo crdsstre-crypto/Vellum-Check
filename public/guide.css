@@ -3197,3 +3197,5 @@ html.gd-dark .gd-rs-bar { background: rgba(255, 255, 255, .08); }
 @keyframes gdDraw { to { stroke-dashoffset: 0; } }
 @media (min-width: 1024px) { .gd-donepop { bottom: 32px; } }
 @media (prefers-reduced-motion: reduce) { .gd-donepop, .gd-donepop.on circle, .gd-donepop.on path { transition: none; animation: none; stroke-dashoffset: 0; } }
+/* แอดมินโหมดมืดบนมือถือ: ปุ่มเผยแพร่/ร่างอยู่มุมล่างซ้ายเดียวกับป้ายอ่านแล้ว → ยกป้ายขึ้นเหนือปุ่ม */
+@media (max-width: 1023.98px) { html.gd-dark body .gd-lc:has(.gd-pub) .gd-lcread { bottom: 46px; } }
