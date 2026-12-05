@@ -1186,6 +1186,47 @@ def _curtain_drape(x0, x1):
     return f'<path d="M{x0} 52h{x1-x0}v10q-{(x1-x0)/4:.0f} 10-{(x1-x0)/2:.0f} 0q-{(x1-x0)/4:.0f} 10-{(x1-x0)/2:.0f} 0z" fill="#8a2a2a" opacity=".6"/>'
 def _noticeb(x, y):
     return f'<g filter="{SH}"><rect x="{x-24}" y="{y}" width="48" height="32" rx="2" fill="#c8945a"/></g><rect x="{x-21}" y="{y+3}" width="42" height="26" fill="#e8c896"/><rect x="{x-17}" y="{y+6}" width="14" height="10" fill="#fff"/><rect x="{x+1}" y="{y+8}" width="14" height="12" fill="#fde2ec"/><rect x="{x-12}" y="{y+18}" width="12" height="8" fill="#e8f4ec"/>'
+def _pat(kind, c):
+    if kind == 0: return ''.join(f'<rect x="{x}" y="0" width="12" height="112" fill="{c}" opacity=".07"/>' for x in range(0, 360, 24))
+    if kind == 1: return ''.join(f'<circle cx="{x+(y//14%2)*7}" cy="{y}" r="1.4" fill="{c}" opacity=".18"/>' for x in range(4, 360, 14) for y in range(6, 110, 14))
+    if kind == 2: return ''.join(f'<path d="M0 {y}h360" stroke="{c}" stroke-opacity=".1"/>' for y in range(8, 112, 10)) + ''.join(f'<path d="M{x+(y//10%2)*12} {y-10}v10" stroke="{c}" stroke-opacity=".1"/>' for x in range(0, 360, 24) for y in range(18, 112, 10))
+    if kind == 3: return f'<rect x="0" y="84" width="360" height="28" fill="{c}" opacity=".1"/><path d="M0 84h360" stroke="{c}" stroke-opacity=".25" stroke-width="2"/>' + ''.join(f'<path d="M{x} 86v26" stroke="{c}" stroke-opacity=".12"/>' for x in range(10, 360, 20))
+    if kind == 4: return ''.join(f'<path d="M{x} 0l14 14-14 14-14-14z" fill="none" stroke="{c}" stroke-opacity=".08"/>' for x in range(0, 380, 28))
+    return ''
+def _bookshelf2(x):
+    cs = ['#c0392b', '#3d7ea6', '#2e8a6a', '#e8c04a', '#8a6abf', '#e8833a']
+    s_ = f'<rect x="{x-30}" y="62" width="60" height="50" fill="#8a5a32" opacity=".85"/>'
+    for r in range(2):
+        s_ += f'<rect x="{x-27}" y="{66+r*23}" width="54" height="20" fill="#5a3a24" opacity=".5"/>' + ''.join(f'<rect x="{x-25+i*7}" y="{70+r*23+(i%3)}" width="6" height="{16-(i%3)}" fill="{cs[(i+r)%6]}"/>' for i in range(7))
+    return s_
+def _whiteboard(x):
+    return f'<rect x="{x-30}" y="64" width="60" height="38" rx="2" fill="#fff" stroke="#a8b0b8" stroke-width="2"/><path d="M{x-22} 76h22M{x-22} 84h34M{x-22} 92h16" stroke="#3d7ea6" stroke-width="2"/><path d="M{x+8} 74l8 8 10-12" stroke="#2e8a6a" stroke-width="2" fill="none"/><rect x="{x-20}" y="102" width="40" height="3" fill="#a8b0b8"/>'
+def _citywin(x):
+    return f'<rect x="{x-30}" y="62" width="60" height="44" fill="#cfe6f5"/>' + ''.join(f'<rect x="{x-28+i*12}" y="{106-h}" width="10" height="{h}" fill="#a8c0d8"/>' for i, h in enumerate((22, 34, 18, 28, 14))) + f'<path d="M{x-30} 62h60v44h-60zM{x} 62v44" stroke="#fff" stroke-width="3" fill="none"/>'
+def _wallmap(x):
+    return f'<rect x="{x-28}" y="64" width="56" height="38" fill="#f6efdc" stroke="#a0683a" stroke-width="2"/><path d="M{x-20} 72q10-4 16 4t18 0q6 6 0 14t-20 4q-12 2-14-8z" fill="#9ad08a"/><path d="M{x-26} 96q20-6 52 0" stroke="#8ab8e0" stroke-width="2" fill="none"/>'
+def _tv(x):
+    return f'<rect x="{x-24}" y="70" width="48" height="30" rx="2" fill="#2a2a32"/><rect x="{x-21}" y="73" width="42" height="24" fill="#4a6a8a"/><path d="M{x-14} 92l8-10 6 6 8-12 8 16z" fill="#7ab8a0" opacity=".7"/>'
+def _stringlights(x0, x1, y=58):
+    return f'<path d="M{x0} {y}q{(x1-x0)/2} 14 {x1-x0} 0" stroke="#5a5f6a" fill="none"/>' + ''.join(f'<circle cx="{x0+i*(x1-x0)/10:.0f}" cy="{y+4+(5 if 2<i<8 else 2)}" r="2.4" fill="{("#f8d878","#f2a0c0","#9ae0f0")[i%3]}"/>' for i in range(11))
+def _lanternrow(x0, x1):
+    return ''.join(f'<path d="M{x} 50v8" stroke="#5a5f6a"/><ellipse cx="{x}" cy="66" rx="7" ry="9" fill="{("#d9363e","#e8833a")[i%2]}"/><path d="M{x-7} 66h14" stroke="#f2c832"/>' for i, x in enumerate(range(int(x0), int(x1), 30)))
+def _goodswall(x):
+    return shelfwall(x-38, 66, 76, 2, ('#e85a5a', '#f2c832', '#7ab86a', '#3d7ea6', '#e8833a', '#c8a0e8'))
+def _thaiframe(x):
+    return f'<rect x="{x-26}" y="62" width="52" height="36" rx="2" fill="#c8902a"/><rect x="{x-22}" y="66" width="44" height="28" fill="#fff6dc"/><path d="M{x-14} 88l14-16 14 16z" fill="#c0392b"/><path d="M{x} 72v-4" stroke="#c8902a" stroke-width="2"/>'
+def _numboard(x):
+    return f'<rect x="{x-28}" y="64" width="56" height="22" rx="3" fill="#1e2a3a"/><text x="{x-12}" y="80" font-size="10" text-anchor="middle" fill="#ff7a5a" font-weight="900" font-family="sans-serif">A12</text><text x="{x+14}" y="80" font-size="8" text-anchor="middle" fill="#7af0a0" font-weight="900" font-family="sans-serif">→3</text>'
+def _night():
+    return '<rect x="0" y="0" width="360" height="146" fill="#2a3a6a" opacity=".35"/><circle cx="290" cy="40" r="10" fill="#fff6c8"/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="1" fill="#fff"/>' for x, y in ((40, 20), (90, 40), (150, 18), (220, 30), (330, 22), (60, 56)))
+def _dawn():
+    return '<rect x="0" y="0" width="360" height="146" fill="#ffd8b0" opacity=".4"/><circle cx="60" cy="90" r="20" fill="#ffb870" opacity=".7"/>'
+def _river():
+    return '<path d="M0 128q90-8 180 0t180 0v18h-360z" fill="#8ac8e8" opacity=".6"/><path d="M20 134h30M120 132h40M260 134h30" stroke="#fff" opacity=".7"/>'
+def _treerow():
+    return ''.join(f'<circle cx="{x}" cy="{112-(i%2)*6}" r="{14+(i%3)*3}" fill="{("#7ab86a","#5aa06a","#8ac47a")[i%3]}" opacity=".7"/><rect x="{x-2}" y="{118-(i%2)*6}" width="4" height="26" fill="#8a5a32" opacity=".6"/>' for i, x in enumerate(range(10, 360, 46)))
+def _mountains2():
+    return '<path d="M0 118l50-40 40 26 50-46 60 50 50-30 60 28 50-20v80h-360z" fill="#9ab8c8" opacity=".55"/>'
 def BG(theme, lay='L'):
     M = 118 if lay == 'L' else 134          # ช่องว่างใต้บับเบิล ระหว่างน้องม้วน/คนกับของหลัก (ไม่ทับของหลัก)
     P = 268 if lay == 'L' else 96           # ข้างคน (ของเล็กวางพื้น)
@@ -1233,8 +1274,17 @@ def BG(theme, lay='L'):
      'warehouse': [_tint('#8a96a8', .12) + _rolldoor(M-35, 70), _tint('#a8b4c4', .14) + _highwin(), _tint('#c8b8a0', .12) + _highwin(3) + _rolldoor(M-30, 60)],
      'outdoor': [_sunset() + _hills() + tree(M, 146), _tint('#bfe6fb', .45) + _clouds() + _hills() + tree(M+4, 146, '#5aa06a'), _tint('#dff0fb', .4) + _clouds() + _street_awnings(), _city()],
     }
-    if theme in X and _pick(4, 'keep') != 0 and not __import__('os').environ.get('BGOLD'):
-        opts = X[theme]; t = opts[v % len(opts)]
+    X['office'] += [_tint(w) + _wain() + _bookshelf2(M), _tint(w) + _wain() + _whiteboard(M), _tint(w) + _wain() + _citywin(M), _tint(w) + _wain() + _wallmap(M) + plant(P, 146, .7)]
+    X['home'] += [_tint(w) + _wain('#a0603a', .06) + _tv(M), _tint(w) + _wain('#a0603a', .06) + _bookshelf2(M), _tint(w) + _stringlights(0, 360) + _wain('#a0603a', .06), _tint(w) + _wain('#a0603a', .06) + _citywin(M)]
+    X['gov'] += [_tint(w, .12) + _wain('#2e4a7a', .05) + _thaiframe(M), _tint(w, .12) + _wain('#2e4a7a', .05) + _numboard(M) + plant(P, 146, .7), _tint(w, .12) + _wain('#2e4a7a', .05) + _wallmap(M), _tint(w, .12) + _wain('#2e4a7a', .05) + _bookshelf2(M)]
+    X['shop'] += [_tint(w) + _goodswall(M) + _wain('#8a5a32', .05), _tint(w) + _stringlights(0, 360) + _wain('#8a5a32', .05), _tint(w) + _lanternrow(20, 360) + _wain('#8a5a32', .05), _tint(w) + _citywin(M) + _wain('#8a5a32', .05)]
+    X['outdoor'] += [_night() + _treerow(), _dawn() + _mountains2() + _clouds(), _tint('#bfe6fb', .4) + _river() + _treerow(), _tint('#dff0fb', .4) + _mountains2() + _hills()]
+    X['kitchen'] += [_tint(w, .12) + _tiles(70) + _stringlights(0, 360, 54), _tint(w, .12) + _tiles(70) + _citywin(M)]
+    X['court'] += [_panel_wood() + _thaiframe(M), _tint('#c8a060', .14) + _bookshelf2(M) + _wain('#6a4426', .08)]
+    X['warehouse'] += [_tint('#c8d8e0', .14) + _highwin() + _stringlights(0, 360, 50), _tint('#d8c8b0', .14) + _rolldoor(M-35, 70) + _highwin(2)]
+    if theme in X and not __import__('os').environ.get('BGOLD'):
+        opts = X[theme]; t = opts[_pick(len(opts), 'v2') ]
+        t = _pat(_pick(6, 'pat'), WALLS[_pick(len(WALLS), 'pc')].replace('#f', '#8').replace('#e', '#7').replace('#c', '#5')) + t
     return '<g opacity=".8">' + t + '</g>'
 RECIPES[:0] = [
  ('condo-shop-zone-renovate', 'znfront', (40, 296), lambda: BG('outdoor', 'R') + big(scaffold(190, 146, 56, 72) + hardhat(228), 196, 1.1) + sign2(124, 'กระทบส่วนกลาง', 'ต้องได้มติ ½', '#c0392b')),
