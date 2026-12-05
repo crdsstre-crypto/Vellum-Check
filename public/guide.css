@@ -1527,7 +1527,6 @@ mark.sg-b { background: rgba(59, 110, 220, .11); color: #1f4aa0; }
 @media (min-width: 1024px) {
   .gd-grid .gd-lc { --imgh: 176px; }
   .gd-grid .gd-lcread { left: 12px; bottom: auto; top: calc(var(--imgh) - 15px); }
-  .gd-grid .gd-lc:has(.gd-lcread) .gd-lc-body { padding-top: 22px; }
 }
 @media (min-width: 1280px) { .gd-grid .gd-lc { --imgh: 164px; } }
 @media (max-width: 1023.98px) { .gd-lcread { left: 8px; bottom: 8px; max-width: 120px; } }
@@ -3198,4 +3197,12 @@ html.gd-dark .gd-rs-bar { background: rgba(255, 255, 255, .08); }
 @media (min-width: 1024px) { .gd-donepop { bottom: 32px; } }
 @media (prefers-reduced-motion: reduce) { .gd-donepop, .gd-donepop.on circle, .gd-donepop.on path { transition: none; animation: none; stroke-dashoffset: 0; } }
 /* แอดมินโหมดมืดบนมือถือ: ปุ่มเผยแพร่/ร่างอยู่มุมล่างซ้ายเดียวกับป้ายอ่านแล้ว → ยกป้ายขึ้นเหนือปุ่ม */
-@media (max-width: 1023.98px) { html.gd-dark body .gd-lc:has(.gd-pub) .gd-lcread { bottom: 46px; } }
+/* v178: ป้ายอ่านแล้ว/ยังไม่อ่าน ย้ายมาอยู่แถวล่างข้าง "อ่านคู่มือ →" ไม่ทับรูปน้องม้วน */
+.gd-lc-foot { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.gd-lc-foot .gd-lc-upd { margin-left: auto; }
+html body .gd-lc .gd-lc-foot .gd-lcread { position: static; inset: auto; top: auto; left: auto; bottom: auto; max-width: none; flex: none; font-size: 11.5px; padding: 3px 9px 3px 5px; box-shadow: none; }
+.gd-lc-foot .gd-lcread.done svg { width: 14px; height: 14px; }
+.gd-lc-foot .gd-lcread.part { background: rgba(247, 148, 50, .14); color: #F79432; padding-left: 9px; }
+.gd-lc-foot .gd-lcread.part i { display: none; }
+.gd-lc-foot .gd-lcread.un { background: rgba(127, 142, 165, .14); color: #8a96a8; }
+@media (max-width: 1023.98px) { .gd-lc-foot .gd-lc-upd { display: none; } .gd-lc-foot .gd-lcread { margin-left: auto; } }

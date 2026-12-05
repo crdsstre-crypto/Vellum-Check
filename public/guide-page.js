@@ -191,7 +191,7 @@
     const pc = progOf(g.slug), sv = savedList().find(x => x.slug === g.slug);
     if (sv && g.updated && sv.updated !== g.updated && !g._snap) syncSaved(g);
     const upd = sv && g.updated && sv.seenUpd && g.updated > sv.seenUpd;
-    return readBadge(pc) + (upd ? '<span class="gd-lcnew">🆕 มีอัปเดต</span>' : '');
+    return (upd ? '<span class="gd-lcnew">🆕 มีอัปเดต</span>' : '');
   };
   // ป้ายสถานะบนการ์ด: ✓ อ่านแล้ว / อ่านแล้ว x% / ยังไม่อ่าน (อัปเดตในที่ได้ด้วย paintReads)
   function readBadge(pc) {
@@ -204,7 +204,7 @@
       const slug = decodeURIComponent(a.getAttribute('href').slice(7)), pc = progOf(slug);
       a.classList.toggle('is-done', pc >= 100);
       const old = a.querySelector('.gd-lcread'), t = document.createElement('i'); t.innerHTML = readBadge(pc);
-      if (old) old.replaceWith(t.firstChild); else a.appendChild(t.firstChild);
+      if (old) old.replaceWith(t.firstChild); else (a.querySelector('.gd-lc-foot') || a).appendChild(t.firstChild);
       const go = a.querySelector('.gd-lc-go'); if (go) go.textContent = pc >= 100 ? 'อ่านอีกครั้ง →' : pc >= 3 ? 'อ่านต่อ →' : 'อ่านคู่มือ →';
     });
     const st = document.querySelector('[data-rstat]'); if (st) st.innerHTML = rstatHtml(+st.dataset.rstat || 0);
@@ -240,7 +240,7 @@
             <span class="gd-lc-tag"><span class="gd-lc-cat">${g.categoryIcon ? esc(g.categoryIcon) + ' ' : ''}${esc(g.category)}</span>คู่มือ${g.minutes ? ` · ${toTh(g.minutes)} นาที` : ''}${g.reviewed || g.published !== false ? '' : '<span class="gd-lc-draft">ฉบับร่าง</span>'}</span>
             <h3>${esc(g.title)}</h3>
             <p>${hl(g.cardText || g.intro)}</p>
-            <span class="gd-lc-foot"><span class="gd-lc-go">${progOf(g.slug) >= 100 ? 'อ่านอีกครั้ง →' : progOf(g.slug) >= 3 ? 'อ่านต่อ →' : 'อ่านคู่มือ →'}</span>${g.updated ? `<span class="gd-lc-upd">อัปเดต ${esc(thDate(g.updated))}</span>` : ''}</span>
+            <span class="gd-lc-foot"><span class="gd-lc-go">${progOf(g.slug) >= 100 ? 'อ่านอีกครั้ง →' : progOf(g.slug) >= 3 ? 'อ่านต่อ →' : 'อ่านคู่มือ →'}</span>${readBadge(progOf(g.slug))}${g.updated ? `<span class="gd-lc-upd">อัปเดต ${esc(thDate(g.updated))}</span>` : ''}</span>
           </div>${typeof g.published === 'boolean' ? pubPill(g) : ''}${cardExtra(g)}</a>`);
   const moreBtn = G => {
     const left = G.count - G.offset - G.items.length;
