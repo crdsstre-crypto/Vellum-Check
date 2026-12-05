@@ -1426,3 +1426,20 @@ html.gd-dark .lb-trust.lb-feat .lb-f-t b { color: #F2F5F9; } html.gd-dark .lb-f-
   .lb-f-art { width: 54px; height: 54px; } .lb-f-svg { width: 52px; height: 52px; }
   .lb-f-t small { white-space: normal; overflow: visible; line-height: 1.35; }
 }
+
+/* v50: ขนาดตามจอ — แท็บเล็ตฮีโร่เตี้ยลง (ชิปแถวเดียวเลื่อนได้) · การ์ดคลังกระชับบนมือถือ */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .lb-hero3 { padding: 26px 28px; gap: 16px; }
+  .lb-hero3-m { width: 150px; } .lb-hero3-m svg { width: 130px !important; height: auto; }
+  .lb-hero3 h1 { font-size: clamp(28px, 4vw, 34px); }
+  .lb-hero3-s { margin: 6px 0 14px; font-size: 14.5px; }
+  .lb-hero3-t { min-width: 0; }
+  .lb-try3 { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-right: 30px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); }
+  .lb-try3::-webkit-scrollbar { display: none; } .lb-try3 a { flex: none; }
+}
+@media (max-width: 767px) {
+  .lb-card { min-height: 0; padding: 12px 14px 12px; }
+  .lb-topic2 { padding: 10px 12px; } .lb-topic2 .lb-ic { width: 34px; height: 34px; padding: 7px; }
+  .lb-resume { padding: 12px 12px 12px 14px; gap: 12px; }
+}
+@media (min-width: 1280px) { .lb-cards { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); } }
