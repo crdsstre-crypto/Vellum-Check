@@ -682,10 +682,63 @@ def petals(x0, x1, y=150):
     return ''.join(f'<ellipse cx="{x}" cy="{y+(i%3)}" rx="2.4" ry="1.3" fill="#f2a0c0" transform="rotate({(i*37)%90} {x} {y})"/>' for i, x in enumerate(range(int(x0), int(x1), 9)))
 def plumeria2(x, y=146):
     return tree(x, y, '#6a9a4a') + ''.join(f'<g transform="translate({x+dx} {y+dy})">' + ''.join(f'<ellipse cx="0" cy="-2.6" rx="1.8" ry="3" fill="#fff" transform="rotate({a})"/>' for a in (0, 72, 144, 216, 288)) + '<circle r="1.4" fill="#f2c832"/></g>' for dx, dy in ((-14, -48), (6, -66), (16, -52), (-4, -58), (-18, -38), (12, -40)))
+def cementbags(x, y=146, n=3):
+    s_ = f'<ellipse cx="{x+n*11}" cy="{y}" rx="{n*13}" ry="3" fill="#000" opacity=".15"/>'
+    for r in range(2):
+        for i in range(n-r):
+            xx = x+i*22+r*11; yy = y-r*12
+            s_ += f'<rect x="{xx}" y="{yy-12}" width="22" height="12" rx="3.6" fill="{("#d8d0c4","#cfc6b8")[(i+r)%2]}"/><rect x="{xx+4}" y="{yy-9}" width="14" height="5" rx="1" fill="#3d7ea6"/>'
+    return s_
+def brokencabinet(x, y=146):
+    return f'<ellipse cx="{x}" cy="{y}" rx="20" ry="3" fill="#000" opacity=".15"/><g transform="rotate(-10 {x} {y})"><g filter="{SH}"><rect x="{x-16}" y="{y-50}" width="32" height="50" rx="2" fill="#a0683a"/></g><path d="M{x} {y-48}v46M{x-14} {y-24}h28" stroke="#7a4a2a"/><circle cx="{x-3}" cy="{y-30}" r="1.2" fill="#e8c04a"/><circle cx="{x+3}" cy="{y-30}" r="1.2" fill="#e8c04a"/></g>' + watermark(x-30, x+30, y-18)
+def atm(x, y=146):
+    return (f'<ellipse cx="{x}" cy="{y}" rx="18" ry="3" fill="#000" opacity=".16"/><g filter="{SH}"><rect x="{x-17}" y="{y-66}" width="34" height="66" rx="3" fill="#3a7a8a"/></g><rect x="{x-12}" y="{y-58}" width="24" height="16" rx="1.5" fill="#bfe8f0"/>'
+            f'<rect x="{x-11}" y="{y-36}" width="22" height="12" rx="1" fill="#2a3a42"/>' + ''.join(f'<rect x="{x-9+(i%3)*7}" y="{y-34+(i//3)*5}" width="5" height="3" fill="#cfd8dc"/>' for i in range(6))
+            + f'<rect x="{x-8}" y="{y-20}" width="16" height="3" rx="1" fill="#1e1e24"/><rect x="{x+2}" y="{y-21.4}" width="8" height="5.6" rx="1" fill="#e85a3a" opacity=".85"/><rect x="{x-14}" y="{y-72}" width="28" height="7" rx="1" fill="#2a2a32"/><text x="{x}" y="{y-66.6}" font-size="5" text-anchor="middle" fill="#7af0a0" font-weight="900" font-family="sans-serif">ATM</text>')
+def screen(x, y, w=90, h=46):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#e8eef6"/><rect x="{x+4}" y="{y+4}" width="{w-8}" height="{h-8}" fill="#9ac8e8"/><path d="M{x+6} {y+h-6}l{w*.25:.0f}-{h*.4:.0f} {w*.18:.0f} {h*.2:.0f} {w*.25:.0f}-{h*.35:.0f} {w*.25:.0f} {h*.55:.0f}z" fill="#5a9e6f"/><circle cx="{x+w-18}" cy="{y+12}" r="5" fill="#f2c832"/>'
+def cinemaseats(x0, n=5, y=146):
+    return ''.join(f'<rect x="{x0+i*20}" y="{y-24}" width="18" height="14" rx="4" fill="#c0392b"/><rect x="{x0+i*20}" y="{y-12}" width="18" height="6" rx="2" fill="#a02a22"/><path d="M{x0+i*20+4} {y-6}v6M{x0+i*20+14} {y-6}v6" stroke="#3a3a42" stroke-width="2"/>' for i in range(n))
+def fryer(x, y=146):
+    return shadow(x, y, 22, .15) + f'<g filter="{SH}"><rect x="{x-20}" y="{y-40}" width="40" height="40" rx="2" fill="#c8ccd4"/></g><rect x="{x-17}" y="{y-38}" width="34" height="8" fill="#e8a83a"/><path d="M{x-12} {y-40}v-10h10v10M{x+2} {y-40}v-10h10v10" stroke="#5a5f6a" stroke-width="1.6" fill="none"/>' + steam(x-4, y-54) + f'<rect x="{x-16}" y="{y-24}" width="32" height="18" rx="1.5" fill="#8a8f9a"/>'
+def gastank(x, y=146):
+    return shadow(x, y, 10, .15) + f'<g filter="{SH}"><rect x="{x-9}" y="{y-34}" width="18" height="34" rx="8" fill="#d9363e"/></g><rect x="{x-4}" y="{y-40}" width="8" height="7" rx="1.5" fill="#8a8f9a"/><path d="M{x-9} {y-20}h18" stroke="#fff" stroke-width="1.6" opacity=".7"/>'
+def cashdrawer(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-20}" y="{y-12}" width="40" height="12" rx="1.5" fill="#3a3a48"/></g><rect x="{x-16}" y="{y-8}" width="32" height="4" rx="1" fill="#5a5a6a"/>' + padlock(x, y-4)
+def fallenstall(x, y=146):
+    return f'<g transform="rotate(14 {x+30} {y})">' + teaktable(x, y, 60) + '</g>' + ''.join(fruit(x-20+i*11, y-3-(i%2)*2, ('#e8833a', '#f2c832', '#e85a5a', '#7ab86a')[i % 4], 4.4) for i in range(6))
+def ringlight(x, y=146):
+    return shadow(x, y, 9, .14) + f'<path d="M{x} {y}v-56M{x-8} {y}l8-14 8 14" stroke="#4a4a52" stroke-width="2" fill="none"/><circle cx="{x}" cy="{y-66}" r="12" fill="none" stroke="#fff6dc" stroke-width="4"/><circle cx="{x}" cy="{y-66}" r="16" fill="#fff6dc" opacity=".25"/><rect x="{x-4}" y="{y-72}" width="8" height="13" rx="1.5" fill="#2a2a32"/>'
+def mountains(x0, x1, y=120):
+    return f'<path d="M{x0} {y}l{(x1-x0)*.25:.0f}-36 {(x1-x0)*.2:.0f} 22 {(x1-x0)*.2:.0f}-30 {(x1-x0)*.35:.0f} 44z" fill="#8ab8a0" opacity=".7"/>'
+def hospital(x, y=146, w=96):
+    return (shadow(x+w/2, y, w*.5, .14) + f'<g filter="{SH}"><rect x="{x}" y="{y-60}" width="{w}" height="60" fill="#f6f8fa"/></g><rect x="{x}" y="{y-60}" width="{w}" height="6" fill="#3aa86a"/>'
+            + ''.join(f'<rect x="{x+8+i*22}" y="{y-46}" width="14" height="12" fill="#cfe6f5"/>' for i in range(4)) + f'<rect x="{x+w/2-11:.0f}" y="{y-26}" width="22" height="26" fill="#9ad0e8"/>'
+            + crossplate(x+w/2, y-70))
+def planewin(x, y, w=90, h=44):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#f6c89a"/><path d="M{x} {y+h*.6:.0f}h{w}" stroke="#fff" stroke-opacity=".5"/><g transform="translate({x+w*.55:.0f} {y+h*.35:.0f}) rotate(-12)"><path d="M-18 0h30q6 0 6 2t-6 2h-30z" fill="#fff"/><path d="M-4 0l-8-10h5l10 10zM-4 4l-6 8h5l8-8z" fill="#e8eef6"/></g><path d="M{x} {y}h{w}v{h}h-{w}z M{x+w/3:.0f} {y}v{h}M{x+2*w/3:.0f} {y}v{h}" stroke="#5a5f6a" stroke-width="2.4" fill="none"/>'
+def roomwall(x, y, w, h, c='#c8b8a0'):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}"/>'
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('work-family-business-unpaid-sue-parents', 'w54father', (92, 288), lambda: plate(232, 84, 52, 'วัสดุก่อสร้าง', '#5a6a7a') + cementbags(116) + bricks(196) + handtruck(246)),
+ ('hired-work-destroyed-maker-dies', 'o27flood', (92, 288), lambda: watermark(92, 288, 118) + plank(110, 140) + plank(114, 132) + brokencabinet(196) + pail(246)),
+ ('court-summons-delivery', 'sdpost', (92, 288), lambda: shutter(112, 84, 110, 62, 'หยุดยาว') + summonsenv(130, 108) + daydial(256, '15')),
+ ('declaration-timing-withdraw', 'o14letter', (92, 288), lambda: counter(110, 120, '#f6e8e0', '#d9363e', y=118) + plate(130, 126, 80, 'ไปรษณีย์', '#d9363e') + regmail(120, 92) + envelope(196, 100) + postbox(250)),
+ ('rented-house-damaged-rent-cut', 'n24flood', (92, 288), lambda: woodhouse(170, 146, 90) + watermark(120, 220, 120) + pail(244)),
+ ('stolen-card-online-use', 'f9skimmer', (92, 288), lambda: shopclosed(108, 146, 70) + atm(214) + label(244, 104, 'เครื่องสกิมเมอร์', bg='#c0392b', fg='#fff', fs=5)),
+ ('cafe-screening-theater-license', 'cmscreen', (92, 288), lambda: screen(150, 62, 110, 54) + cinemaseats(116, 6)),
+ ('shop-insurance-premium-rights', 'sffryer', (0, 288), lambda: kitchenshelf(112, 82, 70) + fryer(150) + gastank(194) + teaktable(238, 146, 44) + doc2(224, 78, 'กรมธรรม์', '#3d7ea6')),
+ ('shop-snatch-robbery', 'srcounter', (92, 288), lambda: counter(110, 150, '#5a6a8a', '#2e3a5a') + plate(150, 124, 70, 'แคชเชียร์', '#2e3a5a') + cashdrawer(150) + register(200, 112)),
+ ('cosmetic-produce-as-notified', 'kporder', (0, 288), lambda: factorywall(110, 146, 110) + noticeboard(238, 88) + '<path d="M246 122v24M270 122v24" stroke="#8a6a4a" stroke-width="2.4"/>'),
+ ('neighbor-building-danger-shop', 'nbjoint', (40, 288), lambda: lanterns(110, 270, 72) + fallenstall(150) + crate(220, 146, w=34, h=22)),
+ ('shop-asset-mortgage', 'mkbank', (92, 288), lambda: window(230, 70, 50, 40) + teaktable(170, 146, 110) + doc2(140, 78, 'สัญญาจำนอง', '#2e4a7a') + landtitle(176, 90) + stamp(232, 116)),
+ ('domestic-worker-fired-notice-wage', 'w52fired', (40, 288), lambda: woodhouse(130, 146, 70) + '<path d="M172 146v-46h80v46" stroke="#5a5f6a" stroke-width="3" fill="none"/>' + ''.join('<path d="M%d 146v-44" stroke="#5a5f6a" stroke-width="2"/>' % xx for xx in range(180, 252, 10)) + suitcase(226)),
+ ('ad-warning-sponsored-label', 'awinfluencer', (92, 288), lambda: ringlight(140) + armchair(190, 146, '#f2a0c0') + sidetable(238) + phonepost(225, 78, '#โฆษณา')),
+ ('ss-medical-hospital-emergency-other', 'w38other', (92, 288), lambda: mountains(92, 288, 120) + hospital(130, 146, 100) + '<path d="M240 146v-30" stroke="#8a8f9a" stroke-width="2"/>' + label(240, 112, 'รพ.อำเภอ', bg='#3aa86a', fg='#fff', fs=5.6)),
+ ('patent-filing-timing', 'kxairport', (92, 288), lambda: planewin(110, 62, 120, 50) + chairs3(130, 146, ('#3d6a9a', '#3d6a9a', '#3d6a9a')) + suitcase(226) + doc2(240, 86, 'ยื่นนอกก่อน', '#3d7ea6')),
  ('domestic-worker-fired-notice-wage', 'w52accused', (92, 288), lambda: wallframe(196, 84) + rug2(150, 152, 110) + sofa2(138, 146, '#5aa08a', 76) + sidetable(196) + jewelbox(196, 122) + mopbucket(234)),
  ('rescind-contract-deadline-impossible', 'o17cake', (92, 288), lambda: flowerarch(176, 132, 84) + sashchair(112) + banquet(150) + sashchair(188) + cakestand(234) + petals(104, 270)),
  ('promissory-note', 'pncourt', (40, 288), lambda: plumeria2(120) + teaktable(212, 146, 64) + cup(200, 116) + doc2(212, 82, 'ตั๋วเงิน', '#2e7a7a') + plant(258, 146, .7)),
@@ -1001,7 +1054,7 @@ def run(only=None):
         ch = split_top(L0); keep = []; ins = None
         for c in ch:
             prop = False
-            if c.startswith('<') and 'width="360"' not in c and 'height="180"' not in c and not c.startswith('<defs') and 'stroke-opacity="0.05"' not in c and 'stroke-opacity=".05"' not in c \
+            if c.startswith('<') and not re.search(r"'\+(?:B|W|M)\(", c) and 'width="360"' not in c and 'height="180"' not in c and not c.startswith('<defs') and 'stroke-opacity="0.05"' not in c and 'stroke-opacity=".05"' not in c \
                and not re.match(r'<g (class="[^"]*blink|opacity="0?\.0|filter="url\(#wbl)', c):
                 mm = re.search(r'translate\((-?[\d.]+)|(?:x|cx|x1)="(-?[\d.]+)"|d="M(-?[\d.]+)', c)
                 if mm:
