@@ -655,10 +655,40 @@ def hedge(x0, x1, y=146):
     for i, x in enumerate(range(int(x0)+8, int(x1)-4, 14)):
         s_ += f'<circle cx="{x}" cy="{y-24}" r="10" fill="{("#3a7a3a","#428a42")[i%2]}"/><circle cx="{x-3}" cy="{y-28}" r="4" fill="#5aa05a" opacity=".8"/>'
     return s_ + f'<path d="M{x0+4} {y-8}H{x1-4}" stroke="#2e6a2e" stroke-width="2" opacity=".5"/>'
+def rug2(x, y=150, w=110, c='#c8784a'):
+    return f'<ellipse cx="{x}" cy="{y}" rx="{w/2:.0f}" ry="7" fill="{c}"/><ellipse cx="{x}" cy="{y}" rx="{w/2-7:.0f}" ry="4.4" fill="none" stroke="#f6e2c0" stroke-width="1.4" stroke-dasharray="4 3"/>'
+def sofa2(x, y=146, c='#5aa08a', w=78):
+    d = _sh(c, .78)
+    return (f'<ellipse cx="{x}" cy="{y}" rx="{w*.55:.0f}" ry="3.6" fill="#000" opacity=".16"/><g filter="{SH}"><rect x="{x-w/2+6:.0f}" y="{y-40}" width="{w-12}" height="24" rx="8" fill="{d}"/></g>'
+            f'<rect x="{x-w/2:.0f}" y="{y-24}" width="{w}" height="16" rx="6" fill="{c}"/><rect x="{x-w/2-3:.0f}" y="{y-30}" width="12" height="22" rx="5" fill="{d}"/><rect x="{x+w/2-9:.0f}" y="{y-30}" width="12" height="22" rx="5" fill="{d}"/>'
+            f'<rect x="{x-w/2+10:.0f}" y="{y-36}" width="16" height="13" rx="4" fill="#f2c88a" transform="rotate(-8 {x-w/2+18:.0f} {y-30})"/><rect x="{x+w/2-26:.0f}" y="{y-36}" width="16" height="13" rx="4" fill="#f6e8d8" transform="rotate(8 {x+w/2-18:.0f} {y-30})"/>'
+            f'<path d="M{x} {y-24}v12" stroke="{d}" stroke-width="1"/><path d="M{x-w/2+6:.0f} {y-8}v8M{x+w/2-6:.0f} {y-8}v8" stroke="#5a3a24" stroke-width="3" stroke-linecap="round"/>')
+def wallframe(x, y, w=34, h=26, art='#9ac8e8'):
+    return f'<path d="M{x+w/2} {y-8}l-10 8M{x+w/2} {y-8}l10 8" stroke="#8a6a4a" stroke-width=".8"/><circle cx="{x+w/2}" cy="{y-8}" r="1.4" fill="#8a8f9a"/><g filter="{SH}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="1.5" fill="#a0683a"/></g><rect x="{x+3}" y="{y+3}" width="{w-6}" height="{h-6}" fill="{art}"/><path d="M{x+4} {y+h-5}l{w*.3:.0f}-{h*.4:.0f} {w*.2:.0f} {h*.2:.0f} {w*.3:.0f}-{h*.3:.0f}V{y+h-3}H{x+3}z" fill="#5a9e6f"/><circle cx="{x+w-9}" cy="{y+9}" r="3" fill="#f2c832"/>'
+def sidetable(x, y=146):
+    return f'<ellipse cx="{x}" cy="{y}" rx="12" ry="2.4" fill="#000" opacity=".14"/><rect x="{x-12}" y="{y-24}" width="24" height="4" rx="1.5" fill="#a0683a"/><path d="M{x-8} {y-20}l-2 20M{x+8} {y-20}l2 20" stroke="#7a4a2a" stroke-width="2.4"/>'
+def jewelbox(x, y):
+    return f'<g filter="{SH}"><rect x="{x-9}" y="{y-8}" width="18" height="8" rx="1.5" fill="#7a2a4a"/></g><path d="M{x-9} {y-8}l2-8h14l2 8z" fill="#9a3a5a"/><path d="M{x-5} {y-6}q5 4 10 0" stroke="#e8c04a" stroke-width="1.4" fill="none"/><circle cx="{x}" cy="{y-3.6}" r="1.4" fill="#cfefff"/>'
+def mopbucket(x, y=146):
+    return f'<ellipse cx="{x}" cy="{y}" rx="12" ry="2.4" fill="#000" opacity=".15"/><path d="M{x-10} {y}l-2-16h24l-2 16z" fill="#4ab0d8"/><ellipse cx="{x}" cy="{y-16}" rx="12" ry="2.6" fill="#8ad0ea"/><path d="M{x+4} {y-16}l10-40" stroke="#c8945a" stroke-width="2.6"/><path d="M{x-2} {y-14}q6 4 12 0" stroke="#f6f2ec" stroke-width="3"/>'
+def banquet(x, y=146):
+    return (f'<ellipse cx="{x}" cy="{y}" rx="30" ry="4" fill="#000" opacity=".14"/><path d="M{x-28} {y-30}h56l4 30h-64z" fill="#fff"/><path d="M{x-28} {y-30}h56" stroke="#f2b0c8" stroke-width="3"/><path d="M{x-20} {y-30}q-2 15 0 30M{x} {y-30}v30M{x+20} {y-30}q2 15 0 30" stroke="#f2e6ec" stroke-width="1.2"/>'
+            f'<path d="M{x-4} {y-30}v-8h8v8" fill="#f6f2ec" opacity=".8"/><circle cx="{x}" cy="{y-42}" r="5" fill="#f2b0c8"/><circle cx="{x-4}" cy="{y-44}" r="2.6" fill="#fff"/>')
+def sashchair(x, y=146):
+    return f'<path d="M{x-7} {y}v-18h14v18" stroke="#f6f2ec" stroke-width="2.4" fill="none"/><rect x="{x-8}" y="{y-38}" width="16" height="22" rx="3" fill="#fff"/><path d="M{x-8} {y-28}h16" stroke="#f2a0c0" stroke-width="4"/><path d="M{x} {y-28}l-3 8M{x} {y-28}l3 8" stroke="#f2a0c0" stroke-width="2"/>'
+def cakestand(x, y=146):
+    return f'<ellipse cx="{x}" cy="{y}" rx="12" ry="2.4" fill="#000" opacity=".14"/><path d="M{x} {y}v-30M{x-10} {y}h20" stroke="#e8c04a" stroke-width="2.4"/><ellipse cx="{x}" cy="{y-30}" rx="16" ry="3" fill="#e8c04a"/>' + weddingcake(x, y-31)
+def petals(x0, x1, y=150):
+    return ''.join(f'<ellipse cx="{x}" cy="{y+(i%3)}" rx="2.4" ry="1.3" fill="#f2a0c0" transform="rotate({(i*37)%90} {x} {y})"/>' for i, x in enumerate(range(int(x0), int(x1), 9)))
+def plumeria2(x, y=146):
+    return tree(x, y, '#6a9a4a') + ''.join(f'<g transform="translate({x+dx} {y+dy})">' + ''.join(f'<ellipse cx="0" cy="-2.6" rx="1.8" ry="3" fill="#fff" transform="rotate({a})"/>' for a in (0, 72, 144, 216, 288)) + '<circle r="1.4" fill="#f2c832"/></g>' for dx, dy in ((-14, -48), (6, -66), (16, -52), (-4, -58), (-18, -38), (12, -40)))
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('domestic-worker-fired-notice-wage', 'w52accused', (92, 288), lambda: wallframe(196, 84) + rug2(150, 152, 110) + sofa2(138, 146, '#5aa08a', 76) + sidetable(196) + jewelbox(196, 122) + mopbucket(234)),
+ ('rescind-contract-deadline-impossible', 'o17cake', (92, 288), lambda: flowerarch(176, 132, 84) + sashchair(112) + banquet(150) + sashchair(188) + cakestand(234) + petals(104, 270)),
+ ('promissory-note', 'pncourt', (40, 288), lambda: plumeria2(120) + teaktable(212, 146, 64) + cup(200, 116) + doc2(212, 82, 'ตั๋วเงิน', '#2e7a7a') + plant(258, 146, .7)),
  ('promissory-note', 'pncourt', (40, 288), lambda: plumeria(124) + teaktable(214, 146, 60) + cup(214, 116)),
  ('meetup-snatch-run-vehicle', 'f30fall', (92, 288), lambda: streetlamp(120) + fallenbag(176) + scooter_r(236)),
  ('concert-ticket-resale-fake-qr-scam', 'f37fake', (92, 288), lambda: gate(190) + bunting(64, 230, 290, ['#f2c832', '#e85a8a', '#3d7ea6'])),
