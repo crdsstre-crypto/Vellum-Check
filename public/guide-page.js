@@ -404,7 +404,7 @@
         const lab = inp.closest('.gd-search'); if (!lab || lab.querySelector('.sr-x')) return;
         lab.classList.add('sr-box');
         lab.insertAdjacentHTML('afterbegin', '<svg class="sr-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>');
-        lab.insertAdjacentHTML('beforeend', '<button type="button" class="sr-x" aria-label="ล้างคำค้น">✕</button><button type="button" class="sr-go" aria-label="ค้นหา"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></button><div class="sr-sug" role="listbox" hidden></div>'); inp.placeholder = 'พิมพ์ปัญหาของคุณ เช่น เพื่อนยืมเงินไม่คืน'; if (lab.parentElement?.classList.contains('gd-msearch')) lab.insertAdjacentHTML('afterend', '<p class="sr-hint">พิมพ์เป็นประโยคได้เลย ไม่ต้องรู้ชื่อกฎหมาย</p>');
+        lab.insertAdjacentHTML('beforeend', '<button type="button" class="sr-x" aria-label="ล้างคำค้น">✕</button><button type="button" class="sr-gob" aria-label="ค้นหา"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></button><div class="sr-sug" role="listbox" hidden></div>'); inp.placeholder = 'พิมพ์ปัญหาของคุณ เช่น เพื่อนยืมเงินไม่คืน'; if (lab.parentElement?.classList.contains('gd-msearch')) lab.insertAdjacentHTML('afterend', '<p class="sr-hint">พิมพ์เป็นประโยคได้เลย ไม่ต้องรู้ชื่อกฎหมาย</p>');
         inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list'); inp.setAttribute('aria-expanded', 'false');
         const box = lab.querySelector('.sr-sug'); const sid = 'srs' + Math.random().toString(36).slice(2, 7); box.id = sid; inp.setAttribute('aria-controls', sid);
         let outT = 0;
@@ -445,6 +445,8 @@
           else if (e.key === 'Escape') { close(); }
         });
         box.addEventListener('mousedown', e => e.preventDefault());
+        document.addEventListener('pointerdown', e => { if (!box.hidden && !lab.contains(e.target)) { close(); inp.blur(); } }, true);
+        if (window.visualViewport) { let kb = false; visualViewport.addEventListener('resize', () => { const open = visualViewport.height < innerHeight * .78; if (kb && !open && !box.hidden) { close(); if (document.activeElement === inp) inp.blur(); } kb = open; }); }
         box.addEventListener('click', e => {
           if (e.target.closest('[data-hclr]')) { LS.set(HKEY, '[]'); close(); inp.focus(); return; }
           const o = e.target.closest('.sr-opt'); if (!o) return; close();
@@ -453,7 +455,7 @@
           const v = o.dataset.sv != null ? o.dataset.sv : inp.value.trim();
           $qs.forEach(x => { x.value = v; }); syncClear(); clearTimeout(tq); q = v; sType = ''; reload(); inp.blur();
         });
-        lab.querySelector('.sr-go').addEventListener('click', () => { if (!inp.value.trim()) { inp.focus(); return; } inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); });
+        lab.querySelector('.sr-gob').addEventListener('click', () => { if (!inp.value.trim()) { inp.focus(); return; } inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); });
         lab.querySelector('.sr-x').addEventListener('click', () => { $qs.forEach(x => { x.value = ''; }); syncClear(); clearTimeout(tq); q = ''; sType = ''; try { history.replaceState(history.state, '', location.pathname); } catch {} reload(); inp.focus(); });
       });
       syncClear();
