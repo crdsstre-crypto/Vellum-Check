@@ -191,10 +191,34 @@
     const pc = progOf(g.slug), sv = savedList().find(x => x.slug === g.slug);
     if (sv && g.updated && sv.updated !== g.updated && !g._snap) syncSaved(g);
     const upd = sv && g.updated && sv.seenUpd && g.updated > sv.seenUpd;
-    return (pc >= 100 ? '<span class="gd-lcread done" aria-label="อ่านเรื่องนี้จบแล้ว"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.4l2.8 2.7 5.6-6"/></svg><b>อ่านแล้ว</b></span>'
-      : pc >= 3 ? `<span class="gd-lcread part" style="--p:${Math.min(100, pc)}%" aria-label="อ่านแล้ว ${pc}%"><i aria-hidden="true"></i><b>อ่านแล้ว ${toTh(pc)}%</b></span>` : '')
-      + (upd ? '<span class="gd-lcnew">🆕 มีอัปเดต</span>' : '');
+    return readBadge(pc) + (upd ? '<span class="gd-lcnew">🆕 มีอัปเดต</span>' : '');
   };
+  // ป้ายสถานะบนการ์ด: ✓ อ่านแล้ว / อ่านแล้ว x% / ยังไม่อ่าน (อัปเดตในที่ได้ด้วย paintReads)
+  function readBadge(pc) {
+    return pc >= 100 ? '<span class="gd-lcread done" aria-label="อ่านเรื่องนี้จบแล้ว"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M5.8 10.4l2.8 2.7 5.6-6"/></svg><b>อ่านแล้ว</b></span>'
+      : pc >= 3 ? `<span class="gd-lcread part" style="--p:${Math.min(100, pc)}%" aria-label="อ่านแล้ว ${pc}%"><i aria-hidden="true"></i><b>อ่านแล้ว ${toTh(pc)}%</b></span>`
+      : '<span class="gd-lcread un" aria-label="ยังไม่ได้อ่านเรื่องนี้"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/></svg><b>ยังไม่อ่าน</b></span>';
+  }
+  function paintReads() {
+    document.querySelectorAll('a.gd-lc[href^="/guide/"]').forEach(a => {
+      const slug = decodeURIComponent(a.getAttribute('href').slice(7)), pc = progOf(slug);
+      a.classList.toggle('is-done', pc >= 100);
+      const old = a.querySelector('.gd-lcread'), t = document.createElement('i'); t.innerHTML = readBadge(pc);
+      if (old) old.replaceWith(t.firstChild); else a.appendChild(t.firstChild);
+      const go = a.querySelector('.gd-lc-go'); if (go) go.textContent = pc >= 100 ? 'อ่านอีกครั้ง →' : pc >= 3 ? 'อ่านต่อ →' : 'อ่านคู่มือ →';
+    });
+    const st = document.querySelector('[data-rstat]'); if (st) st.innerHTML = rstatHtml(+st.dataset.rstat || 0);
+  }
+  // สรุปบนหน้ารวม: อ่านจบ · ยังไม่ได้อ่าน · ความสำเร็จ (นับเฉพาะเรื่องที่เปิดให้อ่าน)
+  function rstatHtml(total) {
+    const v = Object.values(progAll()), done = Math.min(total || 1e9, v.filter(x => x.p >= 100).length), part = v.filter(x => x.p >= 3 && x.p < 100).length;
+    const left = Math.max(0, total - done), pct = total ? Math.round(done * 1000 / total) / 10 : 0;
+    const it = (k, ic, n, l) => `<div class="gd-rs-i is-${k}"><span class="gd-rs-ic" aria-hidden="true">${ic}</span><b>${n}</b><small>${l}</small></div>`;
+    return it('done', '<svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8V19c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg>', done.toLocaleString('en-US'), 'อ่านจบแล้ว')
+      + it('left', '<svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8V19c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8zM12 6.3V19.8"/></svg>', left.toLocaleString('en-US'), part ? `ยังไม่ได้อ่าน · กำลังอ่าน ${part}` : 'ยังไม่ได้อ่าน')
+      + it('pct', '<svg viewBox="0 0 24 24"><path d="M4 20V14M9 20v-9M14 20V8M19 20V4"/></svg>', pct + '%', 'ความสำเร็จ')
+      + `<span class="gd-rs-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(done ? 1.5 : 0, pct))}%"></i></span>`;
+  }
   function syncSaved(g) { const a = savedList(); const x = a.find(y => y.slug === g.slug); if (!x) return; x.updated = g.updated; x.title = g.title; x.cardText = g.cardText; LS.set('gdSaved', JSON.stringify(a)); synced = true; }
   let synced = false;
   function markSeen(g) { const a = savedList(); const x = a.find(y => y.slug === g.slug); if (!x) return; x.seenUpd = g.updated || ''; x.updated = g.updated || x.updated; LS.set('gdSaved', JSON.stringify(a)); }
@@ -209,14 +233,14 @@
   }
   const cardData = new Map();   // slug → ข้อมูลการ์ด (ใช้ตอนกดดาวบนการ์ด)
   const isSaved = slug => savedList().some(x => x.slug === slug);
-  const lcard = g => (cardData.set(g.slug, g), `<a class="gd-lc" href="/guide/${esc(g.slug)}">
+  const lcard = g => (cardData.set(g.slug, g), `<a class="gd-lc${progOf(g.slug) >= 100 ? ' is-done' : ''}" href="/guide/${esc(g.slug)}">
           <button type="button" class="gd-lcstar${isSaved(g.slug) ? ' on' : ''}" data-star="${esc(g.slug)}" aria-pressed="${isSaved(g.slug)}" aria-label="${isSaved(g.slug) ? 'เอาออกจากที่บันทึกไว้' : 'เก็บไว้อ่านทีหลัง'}" title="เก็บไว้อ่านทีหลัง">${isSaved(g.slug) ? '★' : '☆'}</button>
           <div class="gd-lc-img" aria-hidden="true" data-sc="${esc(g.scene)}" data-mz="${esc(pickMood(g.mood, g.slug + '#c'))}" data-k="${++cardK}"></div>
           <div class="gd-lc-body">
             <span class="gd-lc-tag"><span class="gd-lc-cat">${g.categoryIcon ? esc(g.categoryIcon) + ' ' : ''}${esc(g.category)}</span>คู่มือ${g.minutes ? ` · ${toTh(g.minutes)} นาที` : ''}${g.reviewed || g.published !== false ? '' : '<span class="gd-lc-draft">ฉบับร่าง</span>'}</span>
             <h3>${esc(g.title)}</h3>
             <p>${hl(g.cardText || g.intro)}</p>
-            <span class="gd-lc-foot"><span class="gd-lc-go">อ่านคู่มือ →</span>${g.updated ? `<span class="gd-lc-upd">อัปเดต ${esc(thDate(g.updated))}</span>` : ''}</span>
+            <span class="gd-lc-foot"><span class="gd-lc-go">${progOf(g.slug) >= 100 ? 'อ่านอีกครั้ง →' : progOf(g.slug) >= 3 ? 'อ่านต่อ →' : 'อ่านคู่มือ →'}</span>${g.updated ? `<span class="gd-lc-upd">อัปเดต ${esc(thDate(g.updated))}</span>` : ''}</span>
           </div>${typeof g.published === 'boolean' ? pubPill(g) : ''}${cardExtra(g)}</a>`);
   const moreBtn = G => {
     const left = G.count - G.offset - G.items.length;
@@ -252,6 +276,7 @@
         </aside>` : '';
       $main.innerHTML = `<h1 class="gd-lh">รู้ก่อนเซ็น<em>เรื่องที่คุณเจอ</em></h1>
         <p class="gd-lsub">อ่านง่าย ภาษาง่าย พร้อมตัวบทจริงทุกข้อ</p>
+        <div class="gd-rstat" data-rstat="${sum}" role="group" aria-label="สถิติการอ่านของคุณ">${rstatHtml(sum)}</div>
         ${LS.get('gdIntroHide') ? '' : `<div class="gd-intro"><button type="button" class="gd-intro-go" aria-label="ดูคลิปวิธีใช้ Vellum เรียนรู้ 28 วินาที"><span class="gd-intro-th" aria-hidden="true"><img src="/guide-media/intro-howto2.jpg" alt="" width="54" height="96" loading="lazy"><i>▶</i></span><span class="gd-intro-t"><b>ใช้ Vellum เรียนรู้ยังไง?</b><small>ดูคลิป 28 วินาที · พิมพ์ปัญหา → เจอคู่มือ → เห็นมาตราที่อ้างอิง</small></span></button><button type="button" class="gd-intro-x" aria-label="ซ่อนคลิปแนะนำ">✕</button></div>`}
         ${d.isAdmin ? `<div class="gd-draft gd-adminbar">🛠️ แอดมิน · คนทั่วไปเห็น <b data-pubtotal>${toTh((d.pub?.total || 0).toLocaleString('en-US'))}</b> จาก ${toTh((d.pub?.all || 0).toLocaleString('en-US'))} เรื่อง · กด 🔒/👁 บนการ์ด หรือปุ่มข้างชื่อหมวด เพื่อเปิด/ปิดให้คนทั่วไปอ่าน${d.pub && !d.pub.ready ? ' · ⚠️ ฐานข้อมูลยังไม่พร้อม' : ''}${d.audit ? `<div class="gd-auditbar">ผลตรวจอัตโนมัติ (${esc(thDate(d.audit.at))}):${['red', 'yellow', 'green'].map(k => `<button type="button" data-lvf="${k}">${LVI[k]} ${toTh((d.audit.levels[k] || 0).toLocaleString('en-US'))} ${{ red: 'ต้องแก้', yellow: 'ควรดู', green: 'ผ่าน' }[k]}</button>`).join('')}</div>` : ''}<br><small>เปิดให้อ่านได้ ≠ ตรวจโดยนักกฎหมาย — เรื่องที่ยังไม่ตรวจจะขึ้นป้าย "รอนักกฎหมายตรวจ" ให้ผู้อ่านเห็นเสมอ</small></div>` : ''}
         <div class="gd-msearch"><label class="gd-search"><span class="gd-sr">ค้นหาคู่มือ</span><input type="search" placeholder="ค้นหา เช่น ไล่ออก เงินประกัน" autocomplete="off" maxlength="80"></label></div>
@@ -1226,7 +1251,7 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
       };
     };
     $main.innerHTML = `<div class="gd-crumb"><a href="/guide">เรียนรู้</a> › ของฉัน</div>
-      <h1 class="gd-mine-h">${mascot('happy', 64)}<span>ของฉัน<small>เก็บไว้ในเครื่องนี้ · ไม่ต้องล็อกอิน</small></span></h1>
+      <h1 class="gd-mine-h">${mascot('happy', 64)}<span>ของฉัน<small data-acct>${acct ? '☁️ ซิงก์เรื่องที่อ่านจบกับบัญชีแล้ว · ตรงกันทุกเครื่อง' : 'เก็บไว้ในเครื่องนี้ · ล็อกอินเพื่อซิงก์เรื่องที่อ่านจบทุกเครื่อง'}</small></span></h1>
       <div class="gd-mstats"></div>
       <nav class="gd-mtabs" role="tablist"></nav>
       <div class="gd-mtools"><label class="gd-search"><span class="gd-sr">ค้นหาในของฉัน</span><svg class="gd-mts-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><input type="search" placeholder="ค้นหาในของที่บันทึกไว้" maxlength="80"></label>
@@ -1766,8 +1791,41 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
   const snapOf = g => ({ slug: g.slug, title: g.title, category: g.category, categoryIcon: g.categoryIcon, scene: g.scene, mood: g.mood, cardText: g.cardText, intro: g.intro, minutes: g.minutes, updated: g.updated, reviewed: g.reviewed });
   function setProg(slug, pc, g) {
     const a = progAll(); a[slug] = { p: Math.max(pc, a[slug]?.p || 0), t: Date.now(), c: g ? snapOf(g) : a[slug]?.c };
-    const keys = Object.keys(a).sort((x, y) => a[y].t - a[x].t).slice(0, 300);
+    const keys = Object.keys(a).sort((x, y) => (a[y].p >= 100) - (a[x].p >= 100) || a[y].t - a[x].t).slice(0, 1500);   // เรื่องที่อ่านจบไม่หลุด
     LS.set('gdProg', JSON.stringify(Object.fromEntries(keys.map(k => [k, a[k]]))));
+    pushProg(slug, a[slug].p);
+  }
+  // ☁️ ล็อกอินแล้ว: ซิงก์ความคืบหน้ากับบัญชี (/api/guides/me/reads) → อ่านจบบนมือถือ ไปเปิดบนคอม/โน้ตบุ๊กก็ขึ้น "อ่านแล้ว"
+  let acct = null, pushQ = {}, pushT = 0;
+  function pushProg(slug, p) { if (acct === false || !slug) return; pushQ[slug] = Math.max(p, pushQ[slug] || 0); clearTimeout(pushT); pushT = setTimeout(flushProg, p >= 100 ? 200 : 2500); }
+  function flushProg() {
+    const items = Object.entries(pushQ).map(([slug, p]) => ({ slug, p })); pushQ = {}; clearTimeout(pushT);
+    if (!items.length || acct === false) return;
+    fetch('/api/guides/me/reads', { method: 'POST', credentials: 'same-origin', keepalive: items.length < 60, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items }) })
+      .then(r => { if (r.status === 401) acct = false; else if (r.ok) acct = true; }).catch(() => {});
+  }
+  addEventListener('pagehide', flushProg); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushProg(); });
+  async function syncReads() {
+    try {
+      const r = await fetch('/api/guides/me/reads', { credentials: 'same-origin', cache: 'no-store' });
+      if (!r.ok) { if (r.status === 401) acct = false; return false; }
+      acct = true;
+      const d = await r.json(), srv = new Map(), ow = LS.get('gdProgOwner'); let ch = false;
+      const other = !!(ow && d.who && ow !== d.who);   // เครื่องนี้เคยเป็นของอีกบัญชี → ไม่เอาความคืบหน้าของคนก่อนมาปน ใช้ของบัญชีนี้อย่างเดียว
+      const a = other ? {} : progAll(); if (other) ch = true; if (d.who) LS.set('gdProgOwner', d.who);
+      (d.reads || []).forEach(x => { srv.set(x.slug, x.p); const cur = a[x.slug]; if (!cur || cur.p < x.p || (!cur.c && x.c)) { a[x.slug] = { p: Math.max(x.p, cur?.p || 0), t: cur?.t || x.t || Date.now(), c: cur?.c || x.c || undefined }; ch = true; } });
+      Object.entries(a).forEach(([s, v]) => { if (v.p > (srv.get(s) || 0)) pushQ[s] = v.p; });   // เรื่องที่อ่านในเครื่องนี้ก่อนล็อกอิน → ส่งขึ้นบัญชี
+      if (ch) { const keys = Object.keys(a).sort((x, y) => (a[y].p >= 100) - (a[x].p >= 100) || a[y].t - a[x].t).slice(0, 1500); LS.set('gdProg', JSON.stringify(Object.fromEntries(keys.map(k => [k, a[k]])))); }
+      flushProg(); return ch;
+    } catch { return false; }
+  }
+  // อ่านจบครั้งแรก: วงกลมเช็กสีเขียว + "อ่านคู่มือสำเร็จแล้ว" สั้นๆ ไม่บังการอ่าน
+  function donePop() {
+    document.querySelector('.gd-donepop')?.remove();
+    const el = document.createElement('div'); el.className = 'gd-donepop'; el.setAttribute('role', 'status');
+    el.innerHTML = '<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27.5l7.5 7.5L38 19"/></svg><span><b>อ่านคู่มือสำเร็จแล้ว</b><small>บันทึกลงความสำเร็จของคุณแล้ว</small></span>';
+    document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
+    setTimeout(() => { el.classList.remove('on'); setTimeout(() => el.remove(), 400); }, 2600);
   }
   function finish(g) {
     const f = $main.querySelector('.gd-fin'); if (!f || !f.hidden) return;
@@ -1799,15 +1857,20 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
       fill.style.width = (p * 100).toFixed(1) + '%';
       walker.style.left = `calc(${(p * 100).toFixed(1)}% - ${(p * 34).toFixed(1)}px)`;
       bar.classList.add('walk'); clearTimeout(idle); idle = setTimeout(() => bar.classList.remove('walk'), 220);
-      if (p >= 0.985 && !done) { done = true; walker.innerHTML = mascot('party', 34); bar.classList.add('done'); setTimeout(() => bar.classList.remove('done'), 3200); if (moved && g) finish(g); }
+      const need = minSec * 1000 - (Date.now() - t0) - hiddenMs;   // ต้องอยู่หน้านี้นานพอ — เลื่อนพรวดลงล่างสุดไม่นับว่าอ่านจบ
+      if (p >= 0.985 && !done && need > 0 && !wasDone) { clearTimeout(waitT); waitT = setTimeout(on, need + 50); if (!hinted) { hinted = true; toast('อ่านให้ครบก่อนนะ แล้วจะนับว่าอ่านจบ 📖'); } }
+      if (p >= 0.985 && !done && (need <= 0 || wasDone)) { done = true; if (moved && g && !wasDone) { donePop(); wasDone = true; } walker.innerHTML = mascot('party', 34); bar.classList.add('done'); setTimeout(() => bar.classList.remove('done'), 3200); if (moved && g) finish(g); }
       else if (p < 0.9 && done) { done = false; walker.innerHTML = mascot('curious', 34); }
-      if (moved && g) { const pc = Math.round(p * 100); if (pc > best + 4 || (pc >= 98 && best < 100)) { best = pc >= 98 ? 100 : pc; setProg(g.slug, best, g); } }
+      if (moved && g) { const pc = Math.min(Math.round(p * 100), done ? 100 : 97); if (pc > best + 4 || (pc >= 98 && best < 100)) { best = pc >= 98 ? 100 : pc; setProg(g.slug, best, g); } }
     };
-    let moved = false, best = progOf(g?.slug);
+    let moved = false, best = progOf(g?.slug), wasDone = best >= 100, hinted = false, waitT = 0, hiddenMs = 0, hidAt = 0;
+    const t0 = Date.now(), minSec = Math.max(20, Math.min(90, (g?.minutes || 3) * 60 * 0.2));
+    const vis = () => { if (document.visibilityState === 'hidden') hidAt = Date.now(); else if (hidAt) { hiddenMs += Date.now() - hidAt; hidAt = 0; } };
+    document.addEventListener('visibilitychange', vis);
     const on = () => { moved = true; if (!raf) raf = requestAnimationFrame(calc); };
     addEventListener('scroll', on, { passive: true }); addEventListener('resize', on);
     calc(); bar.classList.remove('walk');
-    progOff = () => { removeEventListener('scroll', on); removeEventListener('resize', on); bar.remove(); progOff = null; };
+    progOff = () => { removeEventListener('scroll', on); removeEventListener('resize', on); document.removeEventListener('visibilitychange', vis); clearTimeout(waitT); bar.remove(); progOff = null; };
   }
 
   // ---------- อ่านต่อ: 3 เรื่องในหมวดเดียวกันที่ชื่อ/เนื้อหาใกล้เคียงที่สุด ----------
@@ -2733,4 +2796,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F2A04A; color: #1b
   const parts = location.pathname.replace(/\/+$/, '').split('/');
   const mine = new URLSearchParams(location.search).get('mine');
   if (parts[1] === 'guide' && parts[2]) viewGuide(decodeURIComponent(parts[2])); else if (mine != null) viewMine(mine); else viewList();
+  // ซิงก์กับบัญชีหลังหน้าแรกขึ้น แล้วอัปเดตป้ายบนการ์ดในที่ · กดย้อนกลับ (bfcache) ก็อัปเดตทันที
+  syncReads().then(ch => { if (ch) { if (mine != null) viewMine(mine); else paintReads(); } else if (acct) { const a = document.querySelector('[data-acct]'); if (a) a.textContent = '☁️ ซิงก์เรื่องที่อ่านจบกับบัญชีแล้ว · ตรงกันทุกเครื่อง'; } });
+  addEventListener('pageshow', e => { if (e.persisted) { paintReads(); syncReads().then(ch => { if (ch) paintReads(); }); } });
 })();

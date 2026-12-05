@@ -256,6 +256,50 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
       res.json({ ok: true });
     } catch (e) { console.error('[guides] vote:', e.message); res.status(500).json({ error: 'บันทึกไม่สำเร็จ' }); }
   });
+  // ✅ อ่านจบต่อบัญชี (lib_guide_reads) — ซิงก์ "อ่านแล้ว" ให้ตรงกันทุกเครื่อง (มือถือ/คอม/โน้ตบุ๊ก) · 1 แถวต่อผู้ใช้ต่อเรื่อง (ไม่ซ้ำ)
+  // pct เก็บค่าสูงสุด · done_at ตั้งครั้งแรกที่ถึง 100 แล้วไม่เปลี่ยน (อ่านซ้ำไม่หายและไม่นับซ้ำ)
+  let readsReady = false;
+  (async () => {
+    if (!pool) return;
+    for (let i = 1; i <= 5; i++) {
+      try {
+        await pool.query(`CREATE TABLE IF NOT EXISTS lib_guide_reads (user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, slug TEXT NOT NULL,
+          pct SMALLINT NOT NULL DEFAULT 0, done_at TIMESTAMPTZ, updated_at TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (user_id, slug))`);
+        readsReady = true; return;
+      } catch (e) { console.error(`[guides] สร้างตารางอ่านจบไม่ได้ (${i}/5):`, e.message); await new Promise(r => setTimeout(r, i * 4000)); }
+    }
+  })();
+  const jout = (res, code, o) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify(o)); };
+  const SNAP = ['slug', 'title', 'category', 'categoryIcon', 'scene', 'mood', 'cardText', 'intro', 'minutes', 'updated', 'reviewed'];
+  const snapCard = c => Object.fromEntries(SNAP.map(k => [k, c[k]]));
+  app.get('/api/guides/me/reads', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    let u = null; try { u = await getUserFromRequest(req); } catch {}
+    if (!u) return jout(res, 401, { error: 'ยังไม่ได้เข้าสู่ระบบ' });
+    if (!readsReady) return jout(res, 503, { error: 'ยังไม่พร้อม' });
+    try {
+      const r = await pool.query('SELECT slug, pct, done_at, updated_at FROM lib_guide_reads WHERE user_id = $1 ORDER BY updated_at DESC LIMIT 2000', [u.id]);
+      jout(res, 200, { who: crypto.createHash('sha256').update('reads|' + u.id).digest('hex').slice(0, 12), reads: r.rows.map(x => { const g = index.bySlug.get(x.slug); return { slug: x.slug, p: x.pct, done: x.done_at, t: +new Date(x.updated_at), c: g ? snapCard(g.card) : null }; }) });
+    } catch (e) { console.error('[guides] reads:', e.message); jout(res, 500, { error: 'โหลดไม่สำเร็จ' }); }
+  });
+  app.post('/api/guides/me/reads', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const origin = String(req.headers.origin || '');
+    if (origin && origin.replace(/^https?:\/\//, '') !== String(req.headers.host || '')) return jout(res, 403, { error: 'คำขอไม่ถูกต้อง' });
+    let u = null; try { u = await getUserFromRequest(req); } catch {}
+    if (!u) return jout(res, 401, { error: 'ยังไม่ได้เข้าสู่ระบบ' });
+    if (!readsReady) return jout(res, 503, { error: 'ยังไม่พร้อม' });
+    const items = arr(req.body?.items).slice(0, 400).map(x => ({ slug: String(x?.slug || ''), p: Math.max(0, Math.min(100, Math.round(Number(x?.p) || 0))) }))
+      .filter((x, i, A) => x.p > 0 && index.bySlug.has(x.slug) && A.findIndex(y => y.slug === x.slug) === i);
+    if (!items.length) return jout(res, 200, { ok: true, n: 0 });
+    try {
+      await pool.query(`INSERT INTO lib_guide_reads (user_id, slug, pct, done_at, updated_at)
+          SELECT $1, t.slug, t.p, CASE WHEN t.p >= 100 THEN now() END, now() FROM unnest($2::text[], $3::int[]) AS t(slug, p)
+        ON CONFLICT (user_id, slug) DO UPDATE SET pct = GREATEST(lib_guide_reads.pct, EXCLUDED.pct),
+          done_at = COALESCE(lib_guide_reads.done_at, EXCLUDED.done_at), updated_at = now()`, [u.id, items.map(x => x.slug), items.map(x => x.p)]);
+      jout(res, 200, { ok: true, n: items.length });
+    } catch (e) { console.error('[guides] save reads:', e.message); jout(res, 500, { error: 'บันทึกไม่สำเร็จ' }); }
+  });
   const voteOut = (slug, admin) => { const t = votes.get(slug) || { up: 0, down: 0, why: {} }; const n = t.up + t.down; return admin ? t : n >= 10 ? { up: t.up, down: t.down } : { few: true }; };
   const viewerIsAdmin = async req => { try { const u = await getUserFromRequest(req); return !!u && isAdmin(u); } catch { return false; } };
   const int = (v, d, lo, hi) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d; };
