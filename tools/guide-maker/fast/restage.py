@@ -315,10 +315,54 @@ def grassplot(x, w, c='#8ac46a', star=False):
     return s_
 def roundtablecup(x):
     return teaktable(x, 146, 60)
+def washers(x, n=2, y=146):
+    s_ = shadow(x+n*17, y, n*18, .14)
+    for i in range(n):
+        xx = x+i*34
+        s_ += f'<g filter="{SH}"><rect x="{xx}" y="{y-38}" width="32" height="38" rx="3" fill="#f2f4f6"/></g><rect x="{xx}" y="{y-38}" width="32" height="7" rx="2" fill="#d8dee4"/><circle cx="{xx+16}" cy="{y-16}" r="10" fill="#a8d0e8" stroke="#8a9aa8" stroke-width="2"/><path d="M{xx+9} {y-14}q7 4 14 0" stroke="#fff" stroke-width="1.6" fill="none"/>'
+    return s_
+def lanterns(x0, x1, y=80):
+    return f'<path d="M{x0} {y}q{(x1-x0)/2} 8 {x1-x0} 0" stroke="#3a2a20" fill="none"/>' + ''.join(f'<ellipse cx="{x}" cy="{y+9}" rx="6" ry="8" fill="#d9363e"/><path d="M{x-6} {y+9}h12" stroke="#f2c832" stroke-width="1"/><rect x="{x-2}" y="{y+16}" width="4" height="3" fill="#f2c832"/>' for x in range(int(x0)+12, int(x1), 26))
+def polposter(x, t1, t2, y=146):
+    return (shadow(x, y, 8, .15) + f'<rect x="{x-2.4}" y="{y-86}" width="4.8" height="86" fill="#8a8f9a"/><g transform="rotate(-3 {x} {y-50})"><g filter="{SH}"><rect x="{x-17}" y="{y-66}" width="34" height="40" fill="#fffdf6"/></g>'
+            f'<rect x="{x-17}" y="{y-66}" width="34" height="8" fill="#e8833a"/><text x="{x}" y="{y-60}" font-size="4.6" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">{t1}</text>'
+            f'<circle cx="{x}" cy="{y-46}" r="7" fill="#f2b06a"/><path d="M{x-6} {y-51}l2-5 3 4M{x+6} {y-51}l-2-5-3 4" fill="#f2b06a"/><text x="{x}" y="{y-30}" font-size="5.4" text-anchor="middle" fill="#2e7a4a" font-weight="900" font-family="sans-serif">{t2}</text></g>')
+def mangotree(x, y=146, over=1):
+    return (tree(x, y, '#4a9a5a') + ''.join(fruit(x+dx, y+dy, '#f2b632', 4) for dx, dy in ((-14, -54), (10, -60), (over*24, -48), (over*34, -44))))
+def fence2(x0, x1, y=146):
+    return fence(x0, x1, y, '#d8c8a8')
+def govbuilding(x, y=146, w=110):
+    s_ = shadow(x+w/2, y, w*.5, .14) + f'<rect x="{x}" y="{y-8}" width="{w}" height="8" fill="#e8e0d0"/><g filter="{SH}"><path d="M{x-4} {y-62}L{x+w/2} {y-80}L{x+w+4} {y-62}z" fill="#d8ccb8"/></g><rect x="{x}" y="{y-62}" width="{w}" height="6" fill="#c8bca8"/>'
+    s_ += ''.join(f'<rect x="{x+6+i*(w-16)/4:.0f}" y="{y-56}" width="7" height="48" fill="#f6f0e4"/>' for i in range(5))
+    return s_ + f'<circle cx="{x+w/2}" cy="{y-69}" r="4" fill="#e8c04a"/>'
+def bowls(x, y=112, n=2):
+    return ''.join(f'<path d="M{x+i*18-8} {y-7}h16q-1 7-8 7t-8-7z" fill="#f6f2ea"/><path d="M{x+i*18-7} {y-7}h14" stroke="#c8602a" stroke-width="2"/>' + steam(x+i*18, y-10) for i in range(n))
+def deskwin(x, y=70):
+    return window(x, y, 60, 46)
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('lender-extends-time-guarantor-freed', 'egnote', L, lambda: counter(122, 150, '#d8e8d0', '#3a7a4a') + plate(150, 124, 96, 'สหกรณ์ออมทรัพย์', '#3a7a4a') + doc2(152, 74, 'ผ่อนเวลา 1 ปี', '#3a7a4a') + stamp(206, 112) + signpost(262, 'ผ่อนเวลาให้ลูกหนี้', 'ผู้ค้ำหลุดพ้น', '#3a7a4a')),
+ ('scam-money-recovery-page', 'rrdm', L, lambda: armchair(128, 146, '#8a7ab8') + teaktable(192, 146, 60) + phonepost(180, 72, 'ทีมทนาย?') + signpost(262, 'ทักมาเอง', 'ระวังมิจฉาชีพ', '#c0392b')),
+ ('line-message-not-a-will', 'lwphone', L, lambda: armchair(128, 146, '#7ab8c8') + teaktable(192, 146, 60) + phonepost(180, 72, 'ข้อความพ่อ') + signpost(262, 'แชตไลน์', 'ไม่ใช่พินัยกรรม', '#c0392b')),
+ ('boundary-marker-move-permit', 'mkgarage', L, lambda: toolrack(122, 72) + plate(186, 74, 64, 'อู่ซ่อมรถ', '#5a6a7a') + tires(140) + stakes(188, 220, 146) + signpost(262, 'ย้ายหมุดเขต', 'ต้องขออนุญาต', '#c0392b')),
+ ('pay-right-person', 'pwreceipt', (98, 276), lambda: counter(120, 140, '#e8b8a0', '#a0402a') + plate(156, 124, 70, 'ร้านค้าส่ง', '#a0402a') + sack(136, 112, '#e8dcc0') + doc2(170, 74, 'ใบรับเงิน', '#3a7a4a') + stamp(222, 112)),
+ ('passenger-carrier', 'psclaim', (98, 268), lambda: plate(118, 76, 70, 'สาย 8 · 29', '#3d7ea6') + counter(118, 120, '#f6e8b8', '#3d7ea6') + plate(140, 124, 78, 'รับเรื่องร้องเรียน', '#3d7ea6') + doc2(156, 74, 'คำร้อง', '#c0392b') + bookstack(196, 112, 2)),
+ ('execution-fees-who-pays', 'exyard', L, lambda: usedcar(160, 146, '#5a8ac8') + seizetag(150, 120) + signpost(250, 'ค่าบังคับคดี', 'ลูกหนี้รับผิด', '#c0392b')),
+ ('foreigner-land-use-change-sell', 'furamen', L, lambda: lanterns(110, 230, 70) + shopclosed(118, 146, 86) + daydial(242, '30')),
+ ('sbt-temporary-no-register', 'tpexchange', L, lambda: toolrack(118, 70) + booth(196, 146, '#3d7ea6').replace('DOI MIST', 'แลกเงิน') + signpost(262, 'ซุ้มชั่วคราว', 'อาจไม่ต้องจด', '#3d7ea6')),
+ ('public-reward-promise', 'rwposter', (98, 262), lambda: fence(100, 262) + polposter(150, 'ตามหาแมว', '฿5,000') + cat(214, 152, '#e8a05a', .9)),
+ ('joint-bank-account', 'japact', (98, 262), lambda: tree(122) + teaktable(196, 146, 70) + doc2(170, 78, 'บันทึกตกลง', '#3d7ea6') + cup(214, 116) + plant(248, 146, .5)),
+ ('condo-officer-inspect-juristic', 'colocked', R, lambda: shopclosed(110, 146, 76) + padlock(150, 100) + signpost(234, 'ขัดขวางเจ้าหน้าที่', 'จำคุก ≤ 3 เดือน', '#c0392b')),
+ ('ss-appeal-committee-who', 'bdlaundry', L, lambda: washers(118, 2) + signpost(250, 'คณะกรรมการ', 'นายจ้าง 3 · ลูกจ้าง 3', '#3d7ea6')),
+ ('making-a-will', 'wldesk', (98, 268), lambda: bookshelf(108, 70, 70, 3) + teaktable(212, 146, 76) + doc2(196, 78, 'พินัยกรรม', '#3a7a4a') + nightstand(124)),
+ ('tax-no-return-summons', 'tnboat', L, lambda: counter(122, 150, '#cfe0ea', '#6a4a32') + plate(160, 124, 74, 'ก๋วยเตี๋ยวเรือ', '#6a4a32') + bowls(140) + book(184, 100, 26, 12, '#3d7ea6', 'ยอดขาย') + signpost(262, 'ไม่ยื่นภาษี', 'ถูกเรียกไต่สวนได้', '#c0392b')),
+ ('late-payment', 'ldcal', (98, 262), lambda: window(108, 70, 56, 44) + teaktable(196, 146, 80) + calendar6(176, 88) + signpost(244, 'ถึงวันในปฏิทิน', 'ผิดนัดทันที', '#c0392b')),
+ ('vat-popup-booth-special-rate', 'vbfair', L, lambda: bunting(68, 100, 290, ['#e85a8a', '#3d7ea6', '#f2c832']) + booth(166, 146, '#e85a8a').replace('DOI MIST', 'บูธ 10 วัน') + signpost(256, 'บูธเฉพาะกิจ', 'ไม่ต้องแจ้งสาขา', '#3d7ea6')),
+ ('illegal-contract-void-refund', 'o3cash', R, lambda: govbuilding(110) + cashenvelope(150, 120) + signpost(246, 'จ่ายเพื่อทำผิด', 'เรียกคืนไม่ได้', '#c0392b')),
+ ('shop-threat-delete-review', 'stdm', L, lambda: armchair(128, 146, '#c88aa8') + teaktable(192, 146, 60) + phonepost(180, 72, 'รีวิว 1 ดาว') + signpost(262, 'ขู่ให้ลบรีวิว', 'อาจผิดอาญา', '#c0392b')),
+ ('neighbor-tree-branches-fruit', 'n13fruit', R, lambda: fence(96, 264) + mangotree(214, 146, -1) + fruit(150, 144, '#f2b632', 4) + fruit(162, 145, '#f2b632', 4) + signpost(130, 'ผลไม้หล่นบ้านเรา', 'เป็นของเรา', '#3a7a4a')),
  ('deepfake-face-ad-harm', 'ffclip', L, lambda: armchair(128, 146, '#b88ac8') + teaktable(192, 146, 60) + phonepost(180, 72, 'รีวิวปลอม') + signpost(262, 'ตัดต่อหน้าคนอื่น', 'อาจหมิ่นประมาท', '#c0392b')),
  ('agent-conflict-kickback', 'zvtwo', R, lambda: photoframe(150, 80) + teaktable(170, 146, 80) + doc2(156, 78, 'หนังสือแต่งตั้ง', '#3a7a4a') + plant(220, 146, .7) + signpost(246, 'ตัวแทนหลายคน', 'ต้องทำร่วมกัน', '#3a7a4a')),
  ('personal-leave-child-doctor', 'plform', L, lambda: teaktable(190, 146, 128) + laptop(150, 116, w=44) + doc2(178, 78, 'ใบลากิจ', '#3d7ea6') + doc2(212, 78, 'ใบนัดแพทย์', '#c0392b')),
