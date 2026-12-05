@@ -1048,29 +1048,31 @@ RECIPES += [
  ('trade-credit-unpaid', 'tcstoreroom', (230, 260), lambda: pallets(246, 146, 1)),
 ]
 
-# ชุด 5 ธ.ค. 69 (เย็น): ฉากบอร์ดไม้ก๊อก/ของลอยในหมวดค้าขาย → ห้องจริง ของวางบนโต๊ะ/เคาน์เตอร์
-# layout center: น้องม้วนยืน x≈145–195 → เฟอร์นิเจอร์อยู่ขวา x 205–292 · ของติดผนังซ้าย x 102–140 (เหนือสัตว์)
+# ชุด 5 ธ.ค. 69 (เย็น) v2 ตามภาพที่ผู้ใช้ชอบ: ของหลัก 1 ชิ้นเห็นชัด + ป้ายขาตั้งสรุปคำพูด · ฉากพื้นเรียบ (ไม่ใส่ beautify)
+# ฉาก center เปลี่ยนเป็น layout left + bubble talk (เหมือนภาพที่ผู้ใช้ชอบ): ของหลัก x≈120–200 · ป้าย x≈254
+def big(svg, cx, k, y=146):
+    return f'<g transform="translate({cx} {y}) scale({k}) translate({-cx} {-y})">{svg}</g>'
 RECIPES += [
- ('condo-shop-zone-renovate', 'znfront', (100, 300), lambda: shopfront(176, 64, 104, 82, '#c8b8a8') + scaffold(150, 146, 56, 84) + hardhat(258) + plate(186, 70, 84, 'ปรับปรุงหน้าร้าน', '#c0392b')),
- ('condo-shop-zone-renovate', 'znvote', (110, 300), lambda: window(104, 80, 34, 30) + wallclock(226, 76) + teaktable(250, 146, 78) + ballotbox2(228, 116) + doc2(260, 78, 'มติ', '#2e8a6a') + chair(284, 146, '#c0392b')),
- ('lr-union-records-audit', 'rcinspect', (110, 300), lambda: frame(104, 82, 32, 24) + archive_shelf(206, 66, 82, 2) + teaktable(250, 146, 76) + filestack(228, 116) + magnifier(272, 108)),
- ('lr-unfair-complaint-90days', 'frgift', (110, 300), lambda: window(104, 80, 34, 30) + teaktable(250, 146, 78) + laptop(240, 116, 36) + stamp(276, 116) + doc2(232, 72, 'ห้ามเลือกปฏิบัติ', '#c0392b')),
- ('ss-child-allowance-staff', 'chfamily', (110, 300), lambda: wallframe(104, 82, 32, 24) + familytree(212, 66) + sofa2(250, 146, '#e0a07a', 76) + rug2(240, 156, 100, '#c8784a')),
- ('ss-retired-staff-pension-pause', 'rtcontract', (110, 300), lambda: frame(104, 82, 32, 24) + bookshelf(206, 66, 50, 2) + teaktable(254, 146, 72) + doc2(260, 78, 'สัญญาจ้างใหม่', '#c85a8a') + stamp(272, 116) + cup(240, 116)),
- ('ss-benefits-plus-other-law', 'bbcheck', (110, 300), lambda: window(104, 80, 34, 30) + teaktable(252, 146, 76) + clipboard(214, 82) + laptop(256, 116, 32) + plant(206)),
- ('ss-appeal-committee-who', 'bdprepare', (110, 300), lambda: frame(104, 82, 32, 24) + archive_shelf(206, 70, 50, 2) + teaktable(254, 146, 74) + filestack(230, 116) + deskclock(276, 116) + doc2(262, 72, 'คำอุทธรณ์', '#c85a8a')),
- ('ss-small-shop-coverage-start', 'smcheck', (110, 300), lambda: shelf(102, 72, 40) + counter(206, 86, '#e8c89a', '#a8784a') + register(222, 112)),
- ('food-additive-color-rules', 'adcheck', (110, 300), lambda: shelf(102, 74, 40) + counter(206, 86, '#f2e2c8', '#8a6a4a') + bowls(232, 112, 2)),
- ('food-container-seized-destroy', 'bxcard', (110, 300), lambda: window(104, 80, 34, 30) + counter(206, 86, '#e8eef6', '#3a5a7a') + idcard(258, 106) + foodbox(224, 112)),
- ('food-banned-storage-penalty', 'bnsummon', (110, 300), lambda: porchlamp(122, 82) + door204(244) + mailbox(206) + plant(286)),
- ('cosmetic-banned-ingredient-sell', 'cbstock', (110, 300), lambda: shopshelf(206, 70, 80) + pallets(252, 146, 1) + crate(112, 132, 26, 18)),
- ('cosmetic-ad-warning-sample', 'adauction', (110, 300), lambda: curtains(120, 296, 64) + podium(248)),
- ('patent-pending-copy-damages', 'pdreply', (110, 300), lambda: frame(104, 82, 32, 24) + bookshelf(206, 66, 46, 2) + teaktable(254, 146, 74) + laptop(246, 116, 36) + doc2(258, 72, 'หนังสือตอบ', '#3d7ea6')),
- ('patent-same-invention-90days', 'smforms', (110, 300), lambda: queuedisplay(110, 84, '042') + courtcounter(204, 146, 90) + doc2(238, 88, 'คำขอ', '#2e8a6a') + stamp(276, 108)),
- ('patent-license-blocking-cancel', 'lcappeal', (110, 300), lambda: window(104, 80, 34, 30) + teaktable(254, 146, 74) + monitor(240, 116) + filestack(258, 116) + doc2(222, 66, 'ขอเพิกถอน', '#c0392b')),
- ('condo-unit-debtfree-ad-copy', 'dfbrochure', (110, 300), lambda: teaktable(254, 146, 74) + landtitle(226, 92, 'ปลอดภาระ') + cup(278, 116) + plant(118)),
- ('relocation-welfare-order-appeal', 'rlcourt', (110, 300), lambda: wallclock(122, 90) + judgebench(204, 146, 88) + balance(248, 66)),
- ('cosmetic-banned-ingredient-sell', 'cbserum', (100, 300), lambda: shopshelf(122, 70, 70) + counter(200, 84, '#fde2ec', '#b85a8a') + soaps(222, 112) + plate(204, 72, 80, 'ร้านเครื่องสำอาง', '#b85a8a')),
+ ('condo-shop-zone-renovate', 'znfront', (92, 264), lambda: shopfront(118, 70, 90, 76, '#c8b8a8') + scaffold(110, 146, 50, 80) + signpost(238, 'กระทบส่วนกลาง', 'ต้องได้มติ ½', '#c0392b')),
+ ('condo-shop-zone-renovate', 'znvote', (60, 300), lambda: big(teaktable(160, 146, 56) + ballotbox2(144, 116), 160, 1.3) + signpost(238, 'ยื่นแบบ', 'ก่อนประชุมใหญ่', '#2e8a6a')),
+ ('lr-union-records-audit', 'rcinspect', (60, 300), lambda: big(teaktable(160, 146, 56) + filestack(142, 116) + magnifier(178, 104), 160, 1.3) + signpost(238, 'นายทะเบียน', 'เข้าตรวจได้', '#3d7ea6')),
+ ('lr-unfair-complaint-90days', 'frgift', (60, 300), lambda: big(teaktable(160, 146, 56) + cashstack(156, 116, '฿'), 160, 1.3) + signpost(238, 'ห้ามให้เงิน', 'กรรมการลูกจ้าง', '#c0392b')),
+ ('ss-child-allowance-staff', 'chfamily', (60, 300), lambda: big(sofa2(162, 146, '#e0a07a', 66), 160, 1.3) + signpost(238, 'ทุพพลภาพ', 'ยังได้เงินลูก', '#c85a8a')),
+ ('ss-retired-staff-pension-pause', 'rtcontract', (60, 300), lambda: big(teaktable(160, 146, 58) + cup(146, 116) + stamp(176, 116) + doc2(144, 72, 'สัญญาจ้าง', '#c85a8a'), 160, 1.3) + signpost(238, 'คุยก่อนจ้าง', 'แจ้งตามจริง', '#c85a8a')),
+ ('ss-benefits-plus-other-law', 'bbcheck', (60, 300), lambda: big(teaktable(160, 146, 58) + payslips(146, 116, 3), 160, 1.3) + signpost(238, 'เลิกจ้าง', 'จ่ายตามกม.แรงงาน', '#2e8a6a')),
+ ('ss-appeal-committee-who', 'bdprepare', (60, 300), lambda: big(teaktable(160, 146, 58) + filestack(144, 116), 160, 1.3) + signpost(238, 'เขียนให้', 'ทุกด้านเข้าใจ', '#c85a8a')),
+ ('ss-small-shop-coverage-start', 'smcheck', (60, 300), lambda: big(counter(124, 72, '#e8c89a', '#a8784a') + register(140, 112), 160, 1.3) + signpost(238, 'ร้านเล็ก', 'เช็กก่อนจ้าง', '#2e8a6a')),
+ ('food-additive-color-rules', 'adcheck', (60, 300), lambda: big(counter(124, 72, '#f2e2c8', '#8a6a4a') + bowls(146, 112, 2), 160, 1.3) + signpost(238, 'เช็กประกาศ', 'ก่อนผสม', '#c0392b')),
+ ('food-container-seized-destroy', 'bxcard', (60, 300), lambda: big(counter(124, 72, '#e8eef6', '#3a5a7a') + idcard(158, 104), 160, 1.3) + signpost(238, 'ขอดูบัตร', 'เจ้าหน้าที่ได้', '#3a5a7a')),
+ ('food-banned-storage-penalty', 'bnsummon', (60, 300), lambda: big(mailbox(158), 160, 1.3) + signpost(238, 'ได้หนังสือเรียก', 'ไปให้ถ้อยคำ', '#c0392b')),
+ ('cosmetic-banned-ingredient-sell', 'cbstock', (60, 300), lambda: big(crate(138, 146, w=40, h=26) + crate(146, 120, w=30, h=22), 160, 1.3) + signpost(238, 'ถูกห้าม', 'หยุดขายทันที', '#c0392b')),
+ ('cosmetic-ad-warning-sample', 'adauction', (60, 300), lambda: big(podium(158), 160, 1.3) + signpost(238, 'ของยึดใกล้หมดอายุ', 'ขายทอดตลาด', '#c0392b')),
+ ('patent-pending-copy-damages', 'pdreply', (60, 300), lambda: big(teaktable(160, 146, 58) + laptop(160, 116, 36), 160, 1.3) + signpost(238, 'ได้จดหมาย', 'ตอบเป็นหนังสือ', '#3d7ea6')),
+ ('patent-same-invention-90days', 'smforms', (60, 300), lambda: big(courtcounter(124, 146, 72) + stamp(158, 108), 160, 1.3) + signpost(238, 'ใช้แบบพิมพ์', 'ของกรม', '#2e8a6a')),
+ ('patent-license-blocking-cancel', 'lcappeal', (60, 300), lambda: big(teaktable(160, 146, 58) + filestack(144, 116), 160, 1.3) + signpost(238, 'ไม่เห็นด้วย', 'อุทธรณ์ต่อกรรมการ', '#c0392b')),
+ ('condo-unit-debtfree-ad-copy', 'dfbrochure', (60, 300), lambda: big(teaktable(160, 146, 60) + landtitle(140, 88, 'ปลอดภาระ'), 160, 1.3) + signpost(238, 'โฆษณา', 'เป็นส่วนของสัญญา', '#2e5a8a')),
+ ('relocation-welfare-order-appeal', 'rlcourt', (60, 300), lambda: big(judgebench(122, 146, 76), 160, 1.3) + signpost(238, 'ทำตามศาลแล้ว', 'คดีอาญาระงับ', '#5a3a8a')),
+ ('cosmetic-banned-ingredient-sell', 'cbserum', (98, 288), lambda: counter(110, 90, '#fde2ec', '#b85a8a') + soaps(132, 112) + signpost(250, 'มีประกาศ', 'ห้ามขายได้', '#b85a8a')),
 ]
 
 def esc(s):

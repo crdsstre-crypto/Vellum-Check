@@ -115,8 +115,8 @@
       "panel": {
         "scene": "bxcard",
         "mood": "chin+star+pen+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขอดู **บัตรเจ้าหน้าที่ได้**"
       },
       "items": [

@@ -128,8 +128,8 @@
       "panel": {
         "scene": "frgift",
         "mood": "up+think+cup+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ห้ามให้เงิน **กรรมการลูกจ้าง**"
       },
       "items": [
