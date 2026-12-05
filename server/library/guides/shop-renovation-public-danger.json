@@ -115,8 +115,8 @@
       "panel": {
         "scene": "rnvan",
         "mood": "palm+firm+phone+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "รถรับจ้างคนแน่น → **≤ 1 ปี**"
       },
       "items": [

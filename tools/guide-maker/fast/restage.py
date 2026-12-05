@@ -2407,6 +2407,51 @@ RECIPES[:0] = [
  ('fine-unpaid-detention-community', 'fnservice', (-20, 380), lambda: BG('outdoor', 'L') + big(broom(124) + leafpile(150) + bench(176), 144, 1.0) + sign2(226, 'ไม่มีเงินจ่าย', 'ขอทำงานบริการสังคม', '#2e8a6a')),
 ]
 
+# ชุด v30 (เรื่อง 510–516)
+def burstpipe(x0, x1, y=148):
+    return f'<rect x="{x0}" y="{y-6}" width="{x1-x0}" height="8" rx="4" fill="#8a9aa8"/><path d="M{(x0+x1)/2-4:.0f} {y-6}l4-6 4 6" fill="#6a7a88"/>' + ''.join(f'<path d="M{(x0+x1)/2:.0f} {y-10}q{dx} -14 {dx*2} -4" stroke="#7ab8e0" stroke-width="2.4" fill="none"/>' for dx in (-8, -3, 3, 8)) + f'<ellipse cx="{(x0+x1)/2:.0f}" cy="{y+2}" rx="30" ry="3" fill="#7ab8e0" opacity=".5"/>'
+def crowdedvan(x, y=146):
+    return van(x, y, '#f2f0ea') + ''.join(f'<circle cx="{x-34+i*10}" cy="{y-42}" r="3.6" fill="#e8b896"/>' for i in range(5)) + f'<path d="M{x+16} {y-48}l8 4v20l-8 2" fill="#e8eef6" stroke="#8a8f9a"/>'
+def fishpond_phone(x, y=146):
+    return pond(x, y, 100)
+def treasurejar(x, y=146):
+    return pit(x, y)
+def officeruniform(x, y=146):
+    return f'<path d="M{x} {y}v-30" stroke="#8a8f9a" stroke-width="2"/><path d="M{x-10} {y-30}h20" stroke="#8a8f9a" stroke-width="2"/><g filter="{SH}"><path d="M{x-12} {y-30}l-4 26h32l-4-26q-6 4-12 4t-12-4z" fill="#8a7a5a"/></g><circle cx="{x-4}" cy="{y-20}" r="1.2" fill="#e8c04a"/><circle cx="{x-4}" cy="{y-14}" r="1.2" fill="#e8c04a"/><rect x="{x+3}" y="{y-24}" width="7" height="4" fill="#c0392b"/>'
+def sealedcrates(x, y=146):
+    return sealedbox(x, y, 36, 26) + sealedbox(x+40, y, 30, 22)
+def brokenseal(x, y=146):
+    return box(x, y, 40, 28, '#d8b080', '#c8a070') + f'<path d="M{x+4} {y-24}l12 10M{x+36} {y-24}l-10 8" stroke="#c0392b" stroke-width="3"/><path d="M{x+16} {y-14}l4 2M{x+26} {y-16}l-3 3" stroke="#c0392b" stroke-width="3"/>' + f'<g transform="rotate(20 {x+20} {y-30})"><rect x="{x+10}" y="{y-34}" width="20" height="8" rx="1" fill="#fff"/><path d="M{x+18} {y-34}l2 8" stroke="#c0392b" stroke-width="1.6"/></g>'
+def cctvscreen_del(x, y=116):
+    return laptop(x, y, w=44, scr='#3d5a7a') + f'<rect x="{x-12}" y="{y-26}" width="24" height="7" rx="1" fill="#c0392b"/><text x="{x}" y="{y-21}" font-size="4.4" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">ลบไฟล์?</text>'
+def steelbars(x, y=146):
+    return shadow(x+20, y, 30, .14) + ''.join(f'<path d="M{x} {y-4-i*4}h50" stroke="#7a8a9a" stroke-width="3" stroke-linecap="round"/>' for i in range(6))
+def evidenceroom(x, y=146):
+    return filecabinet(x) + box(x+24, y, 30, 20, '#c8b090') + f'<rect x="{x+30}" y="{y-14}" width="18" height="6" fill="#fff"/><text x="{x+39}" y="{y-9.6}" font-size="4" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">ของกลาง</text>'
+RECIPES[:0] = [
+ ('shop-renovation-public-danger', 'rnbuild', (-20, 380), lambda: BG('outdoor', 'R') + big(mezzanine(214) + scaffold(186, 146, 30, 60), 214, 1.0) + sign2(124, 'ต่อเติมไม่ตามหลักวิชา', 'จำคุกไม่เกิน 5 ปี', '#c0392b')),
+ ('shop-renovation-public-danger', 'rnutility', (-20, 380), lambda: BG('outdoor', 'L') + big(burstpipe(92, 184) + cone(112) + cone(168), 138, 1.0) + sign2(226, 'ท่อน้ำ / ไฟชุมชนเสีย', 'ผิดอาญา', '#c0392b')),
+ ('shop-renovation-public-danger', 'rnvan', (-20, 380), lambda: BG('outdoor', 'L') + big(crowdedvan(132), 132, 1.0) + sign2(226, 'รถรับจ้างคนแน่น', 'จำคุกไม่เกิน 1 ปี', '#c0392b')),
+ ('shop-quarrel-rumor-treasure', 'qrknife', (-20, 380), lambda: BG('outdoor', 'R') + big(stall(214, 146, '#c0392b') + vegcrates(180, 146).replace('crate', 'crate'), 214, 1.0) + sign2(124, 'ชักอาวุธตอนวิวาท', 'ผิดกฎหมาย', '#c0392b')),
+ ('shop-quarrel-rumor-treasure', 'qrrumor', (-20, 380), lambda: BG('outdoor', 'L') + big(pond(126, 146, 70) + phonepost(160, 78, 'ข่าวลือ!'), 136, 1.0) + sign2(226, 'ปล่อยข่าวเท็จ', 'ให้คนตื่นตกใจ = ผิด', '#c0392b')),
+ ('shop-quarrel-rumor-treasure', 'qrgold', (-20, 380), lambda: BG('home', 'L') + big(pit(124) + shovel(156), 130, 1.35) + sign2(226, 'เจอของฝังแล้วเก็บเอง', 'ผิดกฎหมาย', '#c0392b')),
+ ('inspector-bribe-fake-official', 'brfake', (-20, 380), lambda: BG('outdoor', 'R') + big(teaktable(218, 146, 66) + idcard(206, 107, -6) + label(234, 110, 'ปลอม!', bg='#c0392b', fg='#fff', fs=6), 218, 1.2) + sign2(124, 'แต่งชุดปลอมเป็น จนท.', 'ผิดกฎหมาย', '#c0392b')),
+ ('inspector-bribe-fake-official', 'brreal', (-20, 380), lambda: BG('kitchen', 'L') + big(stove(124) + teaktable(170, 146, 30) + idcard(170, 107, -3), 140, 1.05) + sign2(226, 'เจ้าพนักงานเรียกเงิน', 'จำคุก 5–20 ปี', '#c0392b')),
+ ('inspector-bribe-fake-official', 'broffer', (-20, 380), lambda: BG('gov', 'L') + big(counter(100, 64, '#e8eef6', '#2e4a7a', y=122) + cashenvelope(126, 112), 132, 1.1) + sign2(226, 'ผู้ให้สินบน', 'ก็ผิดด้วย', '#c0392b')),
+ ('shop-seal-seized-goods-official', 'sefight', (-20, 380), lambda: BG('cosmetic', 'R') + big(sealedcrates(184), 220, 1.1) + sign2(124, 'ด่า / ขัดขวาง จนท.', 'ผิดทั้งคู่', '#c0392b')),
+ ('shop-seal-seized-goods-official', 'sebreak', (-20, 380), lambda: BG('warehouse', 'L') + big(brokenseal(112), 132, 1.2) + sign2(226, 'แกะตราที่ยึด', 'จำคุกไม่เกิน 2 ปี', '#c0392b')),
+ ('shop-seal-seized-goods-official', 'selie', (-20, 380), lambda: BG('gov', 'L') + big(counter(100, 64, '#d8e4f0', '#2e4a7a', y=122) + doc2(118, 86, 'แจ้งของหาย', '#c0392b') + shield(152, 122, '#2e4a7a'), 132, 1.1) + sign2(226, 'แจ้งเท็จต่อ จนท.', 'ผิดกฎหมาย', '#c0392b')),
+ ('false-police-report-shop', 'frstaff', (-20, 380), lambda: BG('parts', 'R') + big(counter(186, 72, '#3a4a5a', '#2a3440') + cashdrawer_open(222, 118), 222, 1.06) + sign2(124, 'แจ้งความเท็จ', 'จำคุกไม่เกิน 2 ปี', '#c0392b')),
+ ('false-police-report-shop', 'frinsure', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + doc2(114, 80, 'ใบเคลม', '#3d7ea6') + doc2(146, 80, 'แจ้งความ', '#c0392b'), 132, 1.15) + sign2(226, 'สร้างเรื่องงัดร้าน', 'จำคุก + ปรับ', '#c0392b')),
+ ('false-police-report-shop', 'frsue', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 60) + folders(124, 116) + doc2(146, 80, 'ถอนฟ้อง', '#2e8a6a'), 132, 1.15) + sign2(226, 'ถอนฟ้องเท็จเร็ว', 'ลดโทษได้', '#2e8a6a')),
+ ('summons-ignore-false-testimony', 'smsummons', (-20, 380), lambda: BG('parts', 'R') + big(teaktable(218, 146, 70) + govenvelope(206) + wrench(240, 108, 70), 218, 1.08) + sign2(124, 'ไม่ไปตามหมายเรียก', 'ผิดกฎหมาย', '#c0392b')),
+ ('summons-ignore-false-testimony', 'smperjury', (-20, 380), lambda: BG('court', 'L') + big(witnessbox(132), 132, 1.25) + sign2(226, 'เบิกความเท็จ', 'จำคุกไม่เกิน 5 ปี', '#c0392b')),
+ ('summons-ignore-false-testimony', 'smfake', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + laptop(132, 116, w=48, scr='#3d5a7a'), 132, 1.2) + sign2(226, 'ตัดต่อหลักฐาน', 'ผิดกฎหมาย', '#c0392b')),
+ ('hide-evidence-seized-assets', 'hdhelp', (-20, 380), lambda: BG('shop', 'R') + cctv(248, 66) + big(teaktable(226, 146, 64) + cctvscreen_del(226), 226, 1.08) + sign2(124, 'ลบหลักฐานช่วยคนอื่น', 'จำคุกไม่เกิน 5 ปี', '#c0392b')),
+ ('hide-evidence-seized-assets', 'hdseize', (-20, 380), lambda: BG('office', 'L') + big(crate(100, 146, w=40, h=26) + crate(108, 120, w=30, h=22) + handtruck(168), 134, 1.15) + sign2(226, 'ยักย้ายของจะถูกยึด', 'จำคุกไม่เกิน 3 ปี', '#c0392b')),
+ ('hide-evidence-seized-assets', 'hdcourt', (-20, 380), lambda: BG('court', 'L') + big(evidenceroom(116), 134, 1.1) + sign2(226, 'ของที่ส่งศาล', 'ห้ามทำหาย', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

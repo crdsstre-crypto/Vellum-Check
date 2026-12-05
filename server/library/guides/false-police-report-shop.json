@@ -120,8 +120,8 @@
       "panel": {
         "scene": "frsue",
         "mood": "cover+relief+sign+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ถอนฟ้องเท็จเร็ว → **ลดโทษได้**"
       },
       "items": [
