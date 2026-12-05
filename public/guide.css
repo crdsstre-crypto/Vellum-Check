@@ -3125,3 +3125,31 @@ html body .gd-theme { -webkit-tap-highlight-color: transparent; touch-action: ma
 html body .gd-theme:focus:not(:focus-visible) { outline: none; }
 html body .gd-theme .gd-th-ic { flex: none; }
 @media (max-width: 560px) { html body .gd-subnav .gd-theme .gd-th-ic { width: 32px; height: 32px; } html body .gd-subnav .gd-theme .gd-th-ic svg { width: 18px; height: 18px; } }
+
+/* =====================================================================
+   🌙 แก้สีตัวอักษรโหมดกลางคืน (5 ธ.ค. 69) — ทุกข้อความต้องอ่านได้ (contrast ≥ 4.5)
+   ===================================================================== */
+html.gd-dark { --ink-2: #B6C2D2; --ink-3: #94A4BB; }
+html.gd-dark body .gd-a, html.gd-dark body .gd-a p, html.gd-dark body .gd-ans { color: #D9E1EC; }
+/* ไฮไลต์คำสำคัญ: พื้นโปร่งแสงนุ่ม + เส้นใต้บาง แทนแถบน้ำตาลทึบ */
+html.gd-dark body .gd-hl, html.gd-dark body .gd-sum .gd-hl, html.gd-dark body .gd-main .gd-a mark.gd-hl { color: #FFE4BF !important; background: rgba(245,154,50,.16) !important; box-shadow: inset 0 -2px 0 rgba(245,154,50,.55); border-radius: 4px; padding: 0 3px; }
+html.gd-dark body .gd-a .gd-hl:nth-of-type(n+3), html.gd-dark body .gd-sum li .gd-hl:nth-of-type(n+3), html.gd-dark body .gd-main .gd-sum .gd-hl.soft { background: none !important; box-shadow: none; padding: 0; color: #F1F5F9 !important; }
+html.gd-dark body .gd-a mark.gd-hl:hover { box-shadow: inset 0 -2px 0 #F5B068; }
+/* คำแนะนำ / การตีความของผู้เขียน (โทนฟ้า) */
+html.gd-dark body .gd-ownx { color: #BFCBEA; }
+html.gd-dark body .gd-ownx .gd-hl { color: #E3EBFF !important; background: rgba(120,150,235,.18) !important; box-shadow: inset 0 -2px 0 rgba(140,170,245,.55); }
+html.gd-dark body .gd-ownx .gd-own, html.gd-dark body .gd-own { color: #C8D5FA; background: rgba(120,150,235,.14); border-color: rgba(140,170,245,.38); }
+html.gd-dark body .gd-ownb .gd-ck, html.gd-dark body .gd-ownb .gd-letter-b, html.gd-dark body .gd-ck-t { color: #D9E1EC; }
+html.gd-dark body .gd-letter-b { color: #E6ECF4; }
+html.gd-dark body .gd-ck[aria-checked="true"] .gd-ck-t { color: #8FA0B8; text-decoration-color: rgba(127,214,180,.6); }
+/* แผน "ฉันควรทำอะไรต่อ" (โทนเขียว) */
+html.gd-dark body .gd-plan-hd p { color: #A9C7B9; }
+html.gd-dark body .gd-plan-q { color: #8FD6B6; }
+html.gd-dark body .gd-plan-q::before { color: #5FA88A; }
+/* หน้าของฉัน */
+html.gd-dark body .gd-ms-b .gd-ms-bt > small.gd-ms-ach { color: #F5B068; }
+html.gd-dark body .gd-ms-c span { background: rgba(255,255,255,.06); color: #C9D3E0; }
+html.gd-dark body .gd-ms-c b, html.gd-dark body .gd-ms-k b, html.gd-dark body .gd-mempty a { color: #F5A54A; }
+html.gd-dark body .gd-ms-k small, html.gd-dark body .gd-mempty, html.gd-dark body .gd-mempty p { color: #9EADC2; }
+html.gd-dark body .gd-mine-h small, html.gd-dark body .gd-mine-h p { color: #9EADC2; }
+html.gd-dark body .gd-lc-tag { color: #F2B06A; }

@@ -122,6 +122,7 @@
         if (at > 0) { const sp = body.slice(0, at).search(/\s\S*$/); at = sp >= 0 ? sp : 0; }   // ถอยไปต้นคำ/วลี (เช่น "ร้านจึงควร")
         if (at >= 0) st = seg + at;
       }
+      { const L0 = pre.slice(0, st); if (L0.lastIndexOf('<') > L0.lastIndexOf('>')) st = L0.lastIndexOf('<'); }   // ห้ามเริ่มกลางแท็ก HTML
       { const L = pre.slice(0, st); for (const tg of ['mark', 'b']) if ((L.match(new RegExp('<' + tg + '[ >]', 'g')) || []).length > (L.match(new RegExp('</' + tg + '>', 'g')) || []).length) st = L.lastIndexOf('<' + tg); }
       const lead = pre.slice(0, st), own = pre.slice(st).replace(/^\s+/, ' ');
       const extra = inner.replace(/^(ส่วนหลัง|ส่วนแรก|ส่วนท้าย|ข้อนี้|ส่วนนี้)?\s*(เป็น)?/, '').replace(/ของผม/g, 'ของ Vellum');

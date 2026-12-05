@@ -1922,3 +1922,4 @@ html.gd-dark.lb-lib body .lb-trust.lb-feat > .lb-legend { background: var(--pm-s
 html.gd-dark.lb-lib body .lb-trust.lb-feat > .lb-legend .lb-st { background: rgba(255,255,255,.04) !important; color: var(--pm-ink2) !important; }
 html.gd-dark.lb-lib body .lb-s30 { background: radial-gradient(120% 140% at 0% 0%, rgba(245,154,50,.10), transparent 50%), var(--pm-card) !important; border: 1px solid var(--pm-line) !important; box-shadow: var(--pm-shadow) !important; }
 html.gd-dark.lb-lib body .lb-s30-h { border-bottom-color: var(--pm-line2) !important; }
+html.gd-dark.lb-lib body .lb-s30-all, html.gd-dark.lb-lib body .lb-s30-all b, html.gd-dark.lb-lib body .lb-s30-all span { color: #1A1006 !important; }
