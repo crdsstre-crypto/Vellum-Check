@@ -456,10 +456,47 @@ def cactus(x, y=116):
     return f'<path d="M{x-6} {y}l-1-8h14l-1 8z" fill="#c8744a"/><path d="M{x} {y-8}v-14q0-4 3-4t3 4v14" fill="#5a9e6f"/><path d="M{x+3} {y-14}h-6v-4" stroke="#5a9e6f" stroke-width="3" fill="none"/>'
 def pipecut(x0, x1, y=150):
     return f'<rect x="{x0}" y="{y-4}" width="{x1-x0}" height="8" rx="4" fill="#8a9aa8"/><path d="M{x0} {y}H{x1}" stroke="#cfe6f5" stroke-width="2" stroke-dasharray="4 3"/>'
+def tvstand(x, y=146):
+    return shadow(x, y, 24, .14) + f'<rect x="{x-24}" y="{y-16}" width="48" height="16" rx="2" fill="#8a6a4a"/><g filter="{SH}"><rect x="{x-22}" y="{y-46}" width="44" height="28" rx="2" fill="#2a2a32"/></g><rect x="{x-19}" y="{y-43}" width="38" height="22" fill="#3d5a7a"/><path d="M{x} {y-18}v2" stroke="#2a2a32" stroke-width="3"/>'
+def sofa(x, y=146, c='#c88aa0', w=70):
+    return (shadow(x, y, w*.5, .16) + f'<g filter="{SH}"><rect x="{x-w/2+6:.0f}" y="{y-36}" width="{w-12}" height="22" rx="6" fill="{c}"/></g><rect x="{x-w/2:.0f}" y="{y-22}" width="{w}" height="14" rx="5" fill="{c}"/>'
+            f'<rect x="{x-w/2-2:.0f}" y="{y-28}" width="10" height="20" rx="4" fill="{c}"/><rect x="{x+w/2-8:.0f}" y="{y-28}" width="10" height="20" rx="4" fill="{c}"/><path d="M{x-w/2+6:.0f} {y-8}v8M{x+w/2-6:.0f} {y-8}v8" stroke="#5a3a2a" stroke-width="2.4"/>')
+def tractor(x, y=146):
+    return (shadow(x, y, 22, .16) + f'<circle cx="{x-12}" cy="{y-11}" r="11" fill="#2a2a30"/><circle cx="{x-12}" cy="{y-11}" r="4" fill="#8a8f9a"/><circle cx="{x+14}" cy="{y-6}" r="6" fill="#2a2a30"/>'
+            f'<g filter="{SH}"><path d="M{x-4} {y-12}v-14h22v14z" fill="#d9363e"/></g><path d="M{x-16} {y-24}v-16h12v16" stroke="#3a3a42" stroke-width="2" fill="#cfe6f5" fill-opacity=".5"/><path d="M{x+14} {y-26}v-8" stroke="#3a3a42" stroke-width="2.4"/>')
+def ypost(x, y=146):
+    return shadow(x, y, 6, .15) + f'<rect x="{x-4}" y="{y-34}" width="8" height="34" rx="2" fill="#f2c832"/>' + ''.join(f'<rect x="{x-4}" y="{y-30+i*10}" width="8" height="4" fill="#2a2a30"/>' for i in range(3))
+def crane(x, y=146):
+    return (f'<path d="M{x} {y}V{y-110}M{x+6} {y}V{y-110}" stroke="#e8b830" stroke-width="2.4"/>' + ''.join(f'<path d="M{x} {y-i*12}l6 -12M{x+6} {y-i*12}l-6 -12" stroke="#e8b830" stroke-width="1"/>' for i in range(9))
+            + f'<path d="M{x-30} {y-110}H{x+70}" stroke="#e8b830" stroke-width="4"/><path d="M{x+56} {y-110}v30" stroke="#5a5f6a"/><rect x="{x+50}" y="{y-80}" width="12" height="8" fill="#8a8f9a"/><rect x="{x-30}" y="{y-116}" width="14" height="10" fill="#5a5f6a"/>')
+def water(x0, x1, y=128):
+    return f'<rect x="{x0}" y="{y}" width="{x1-x0}" height="{150-y}" fill="#7a9ab8" opacity=".75"/><path d="M{x0} {y}q10-3 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="#cfe6f5" stroke-width="1.6" fill="none"/>'
+def mural(x, y, w=60, h=40):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#f2e8d0"/><path d="M{x+4} {y+h-6}q12-20 24-6t28-10" stroke="#3d7ea6" stroke-width="3" fill="none"/><circle cx="{x+18}" cy="{y+12}" r="6" fill="#f2c832"/><path d="M{x+w*.5} {y}l{w*.5} 0v{h}h-{w*.3}q-8-20-{w*.2}-{h}z" fill="#3a3a40" opacity=".8"/>'
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('sue-debtors-debtor', 'owsofa', R, lambda: tvstand(120) + sofa(186) + signpost(244, 'ลูกหนี้นิ่งเฉย', 'เจ้าหนี้ใช้สิทธิแทนได้', '#c85a8a')),
+ ('shop-land-split-survey', 'lsplot', L, lambda: tree(116) + grassplot(130, 54) + grassplot(188, 54, '#a8d878') + stakes(140, 236, 146) + signpost(266, 'แบ่งแปลง', 'ยื่นคำขอพร้อมโฉนด', '#3a7a4a')),
+ ('child-property-parents', 'cpgarden', L, lambda: woodhouse(160, 146, 80) + label(160, 92, 'จำนอง', bg='#c0392b', fg='#fff') + rain(16, 7) + signpost(248, 'ใช้ทรัพย์ลูกผิดทาง', 'ศาลถอนอำนาจได้', '#c0392b')),
+ ('equal-pay-women-same-job', 'epclaim', R, lambda: box(112, 146, 30, 22) + box(116, 124, 26, 20) + label(127, 104, '310 กล่อง', fs=5.4) + box(166, 146, 30, 22) + box(170, 124, 26, 20) + label(181, 104, '310 กล่อง', fs=5.4) + signpost(236, 'งานเท่ากัน', 'ค่าจ้างต้องเท่ากัน', '#8a4abf')),
+ ('land-possession-dispute-1year', 'n21fence', R, lambda: '<path d="M96 140q80-8 168 0" stroke="#8a6a3a" stroke-width="6" fill="none"/>' + tractor(150) + signpost(234, 'ถูกรบกวนการครอบครอง', 'ฟ้องภายใน 1 ปี', '#c8902a')),
+ ('lure-weak-insurance-fraud', 'f8claim', R, lambda: usedcar(150, 146, '#5aa0d8') + ypost(196) + signpost(240, 'แกล้งทำเสียหาย', 'เคลม = ฉ้อโกง', '#c0392b')),
+ ('sham-contract-hidden-intent', 'o12joke', L, lambda: motorbike(164) + label(170, 96, 'ขาย 5 บาท', fs=5.6, rot=-6) + signpost(250, 'คิดในใจไม่ผูกพัน', 'สัญญายังมีผล', '#3d7ea6')),
+ ('rescission-deadline-notice', 'o9letter', L, lambda: pickup(166) + mailbox(234) + signpost(270, 'ไม่ตอบในเวลา', 'สิทธิเลิกระงับ', '#c0392b')),
+ ('shop-missed-answer-default', 'dfpartner', R, lambda: teaktable(150, 146, 90) + balance(150, 116) + chairs3(196, 146) + signpost(244, 'หนี้แบ่งไม่ได้', 'รอตัดสินพร้อมกัน', '#c8902a')),
+ ('landlocked-road-pipe-access', 'n12lane', L, lambda: grassplot(118, 60) + grassplot(184, 60, '#a8d878') + pipecut(100, 288, 150) + signpost(266, 'ไม่มีทางออก', 'ขอทางจำเป็นได้', '#3a7a4a')),
+ ('home-extension-permit', 'bqnotice', R, lambda: woodhouse(150, 146, 80) + scaffold(112, 146, 40, 66) + label(150, 116, 'คำสั่งระงับ', bg='#c0392b', fg='#fff', fs=5.4) + signpost(236, 'ต่อเติมผิดกฎหมาย', 'สั่งระงับ/ห้ามใช้', '#c0392b')),
+ ('rented-condo-airbnb-sublet', 'racancel', R, lambda: armchair(120, 146, '#e8a06a') + teaktable(182, 146, 58) + phonepost(170, 72, 'เลิกใน 15 วัน') + keyribbon(196, 112) + signpost(240, 'ฝ่าฝืนเช่าช่วง', 'เจ้าของเลิกได้', '#c0392b')),
+ ('borrowed-item-damage', 'b1car', R, lambda: usedcar(150, 146, '#f2c832') + water(92, 264, 126) + rain(12, 9) + signpost(236, 'ให้คนอื่นใช้ต่อ', 'รับผิดแม้สุดวิสัย', '#3d7ea6')),
+ ('marketplace-meetup-gang-robbery', 'mgpolice', R, lambda: counter(110, 120, '#d8e4f0', '#2e4a7a') + plate(132, 124, 76, 'สถานีตำรวจ', '#2e4a7a') + phonepost(132, 70, 'นัดซื้อขาย') + shield(190, 112, '#2e4a7a') + signpost(242, 'ไม่ไล่ตาม', 'แจ้งตำรวจทันที', '#2e4a7a')),
+ ('parcel-lost', 'pcclaim', (98, 268), lambda: shelfwall(108, 76, 70, rows=2, items=('#cfe6f5', '#f2e8c0', '#d8f0d8')) + teaktable(196, 146, 70) + box(178, 116, 30, 20) + signpost(248, 'ของหาย/แตก/ช้า', 'ฟ้องผู้ขนส่งใน 1 ปี', '#c8743a')),
+ ('mistaken-transfer', 'mxapp', (98, 260), lambda: window(108, 70, 56, 44) + teaktable(196, 146, 72) + phonepost(178, 72, 'เงินเข้า ฿5,000') + cup(216, 116)),
+ ('used-house-hidden-defect-one-year', 'n47crack', R, lambda: crack(150, 70) + crack(170, 84) + counter(110, 110, '#d8f0e8', '#6a8a7a', y=120) + pot(140, 118) + signpost(240, 'เห็นแล้วยังรับ', 'ผู้ขายพ้นผิด', '#c0392b')),
+ ('mutual-contract-withhold-impossible', 'o16fire', R, lambda: mural(110, 80) + burnt(176, 146, 46, 52) + rain(10, 11) + signpost(240, 'ไม่มีใครผิด', 'ไม่ต้องจ่ายตอบแทน', '#5a5f6a')),
+ ('public-indecent-stunt-for-views', 'pscamera', R, lambda: tripodphone(116) + teaktable(170, 146, 80) + laptop(156, 116, w=40) + doc2(176, 78, 'อีเมลแบรนด์', '#c85a8a') + signpost(240, 'คนถือกล้อง', 'ก็เสี่ยง', '#c0392b')),
+ ('subcontractor-wage-chain', 'w3site', L, lambda: crane(118) + scaffold(150, 146, 70, 76) + signpost(262, 'ผู้รับเหมาใหญ่', 'ร่วมรับผิดค่าจ้าง', '#c8902a')),
  ('spouse-gives-away-money', 'mpprenup', (98, 276), lambda: counter(116, 130, '#f2ecc8', '#4a7a3a') + plate(140, 124, 84, 'สำนักงานเขต', '#4a7a3a') + doc2(144, 74, 'สัญญาก่อนสมรส', '#c85a8a') + ringbox(200) + signpost(256, 'ทำพร้อม', 'จดทะเบียนสมรส', '#c85a8a')),
  ('sue-debtors-debtor', 'owscale', (98, 276), lambda: stringlights(70, '#f8d878', 100, 276, 18) + teaktable(180, 146, 90) + balance(170, 116) + cashstack(206, 116, '฿') + signpost(258, 'เรียกได้', 'ไม่เกินที่ค้างเรา', '#c8743a')),
  ('third-party-beneficiary', 'tbcafe', L, lambda: showcase(122, 140) + plate(156, 124, 74, 'ร้านเบเกอรี', '#c85a8a') + cake(152, 112) + cakebox(196) + signpost(262, 'ระบุชื่อผู้รับเงิน', 'ให้ชัดในสัญญา', '#c85a8a')),
