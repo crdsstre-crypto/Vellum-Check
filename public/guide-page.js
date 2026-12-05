@@ -288,7 +288,7 @@
   const secHtml = G => `<section class="gd-sec" data-sec="${esc(G.name)}">
             <h2>${G.icon ? `<span class="gd-ic" aria-hidden="true">${esc(G.icon)}</span>` : ''}${esc(G.name)}<span class="gd-sec-n">${toTh(G.count.toLocaleString('en-US'))} เรื่อง</span>${pubInfo ? `<span class="gd-pubcat">👁 ${toTh(pubInfo.byCat[G.name] || 0)}/${toTh(G.count)} <button type="button" data-pubcat="${esc(G.name)}" data-on="1" data-green="1">เผยแพร่เฉพาะ 🟢</button><button type="button" data-pubcat="${esc(G.name)}" data-on="1">เผยแพร่ทั้งหมวด</button><button type="button" data-pubcat="${esc(G.name)}" data-on="0">ซ่อนทั้งหมวด</button></span>` : ''}</h2>
             ${G.note ? `<p class="gd-sec-d">${esc(G.note)}</p>` : ''}
-            <div class="gd-grid gd-ed" style="--lead:'${G.name === 'ที่ตรงกับปัญหาของคุณ' ? 'ตรงกับปัญหาที่สุด' : 'เรื่องใหม่ล่าสุดในหมวด'}'">${G.items.map(lcard).join('')}</div>${moreBtn(G)}</section>`;
+            <div class="gd-grid${LS.get('gdLayout') === 'plain' ? '' : ' gd-ed'}" data-ed style="--lead:'${G.name === 'ที่ตรงกับปัญหาของคุณ' ? 'ตรงกับปัญหาที่สุด' : 'เรื่องใหม่ล่าสุดในหมวด'}'">${G.items.map(lcard).join('')}</div>${moreBtn(G)}</section>`;
 
   async function viewList() {
     document.querySelector('.gd-toc')?.remove(); document.body.classList.remove('gd-has-toc'); progOff?.(); spotOff?.(); dockOff?.();
@@ -2845,6 +2845,29 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F2A04A; color: #1b
   const parts = location.pathname.replace(/\/+$/, '').split('/');
   const mine = new URLSearchParams(location.search).get('mine');
   if (parts[1] === 'guide' && parts[2]) viewGuide(decodeURIComponent(parts[2])); else if (mine != null) viewMine(mine); else viewList();
+  // 🔀 ปุ่มสลับมุมมอง: นิตยสาร (การ์ดหลายขนาด) ↔ ปกติ (การ์ดเรียงเหมือนกันทุกใบ) · ลอยขึ้นมาตอนเลื่อนผ่านรายการ · จำไว้ในเครื่อง
+  (() => {
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gd-lay-t'; btn.hidden = true;
+    const IC_ED = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="8" rx="2"/><rect x="3.5" y="14" width="7.5" height="6.5" rx="2"/><rect x="13" y="14" width="7.5" height="6.5" rx="2"/></svg>';
+    const IC_PL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="4.5" rx="1.6"/><rect x="3.5" y="10" width="17" height="4.5" rx="1.6"/><rect x="3.5" y="16" width="17" height="4.5" rx="1.6"/></svg>';
+    const plain = () => LS.get('gdLayout') === 'plain';
+    const paint = () => { const p = plain(); btn.innerHTML = (p ? IC_ED : IC_PL) + `<span>${p ? 'มุมมองนิตยสาร' : 'มุมมองปกติ'}</span>`; btn.setAttribute('aria-label', p ? 'เปลี่ยนเป็นมุมมองนิตยสาร (การ์ดหลายขนาด)' : 'เปลี่ยนเป็นมุมมองปกติ (การ์ดเรียงเหมือนกันทุกใบ)'); };
+    btn.addEventListener('click', () => {
+      const p = !plain(); LS.set('gdLayout', p ? 'plain' : 'ed');
+      const anchor = [...document.querySelectorAll('.gd-grid[data-ed] > .gd-lc')].find(a => a.getBoundingClientRect().bottom > 120);
+      document.querySelectorAll('.gd-grid[data-ed]').forEach(g => g.classList.toggle('gd-ed', !p));
+      anchor?.scrollIntoView({ block: 'start' }); scrollBy(0, -130);
+      paint(); toast(p ? 'เปลี่ยนเป็นมุมมองปกติแล้ว · การ์ดเรียงเหมือนกันทุกใบ' : 'เปลี่ยนเป็นมุมมองนิตยสารแล้ว');
+      btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+    });
+    paint(); document.body.appendChild(btn);
+    let raf = 0;
+    const check = () => { raf = 0; const g = document.querySelector('.gd-grid[data-ed]'); if (!g) { btn.hidden = true; btn.classList.remove('on'); return; } btn.hidden = false;
+      const r = g.getBoundingClientRect(); btn.classList.toggle('on', r.top < innerHeight * .6 && document.querySelector('.gd-res')?.getBoundingClientRect().bottom > innerHeight * .5); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+    new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(check); }).observe($main, { childList: true, subtree: false });
+    setTimeout(check, 800);
+  })();
   // ซิงก์กับบัญชีหลังหน้าแรกขึ้น แล้วอัปเดตป้ายบนการ์ดในที่ · กดย้อนกลับ (bfcache) ก็อัปเดตทันที
   syncReads().then(ch => { if (ch) { if (mine != null) viewMine(mine); else paintReads(); } else if (acct) { const a = document.querySelector('[data-acct]'); if (a) a.textContent = '☁️ ซิงก์เรื่องที่อ่านจบกับบัญชีแล้ว · ตรงกันทุกเครื่อง'; } });
   addEventListener('pageshow', e => { if (e.persisted) { paintReads(); syncReads().then(ch => { if (ch) paintReads(); }); } });
