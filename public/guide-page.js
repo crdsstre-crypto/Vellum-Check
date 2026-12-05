@@ -288,7 +288,7 @@
   const secHtml = G => `<section class="gd-sec" data-sec="${esc(G.name)}">
             <h2>${G.icon ? `<span class="gd-ic" aria-hidden="true">${esc(G.icon)}</span>` : ''}${esc(G.name)}<span class="gd-sec-n">${toTh(G.count.toLocaleString('en-US'))} เรื่อง</span>${pubInfo ? `<span class="gd-pubcat">👁 ${toTh(pubInfo.byCat[G.name] || 0)}/${toTh(G.count)} <button type="button" data-pubcat="${esc(G.name)}" data-on="1" data-green="1">เผยแพร่เฉพาะ 🟢</button><button type="button" data-pubcat="${esc(G.name)}" data-on="1">เผยแพร่ทั้งหมวด</button><button type="button" data-pubcat="${esc(G.name)}" data-on="0">ซ่อนทั้งหมวด</button></span>` : ''}</h2>
             ${G.note ? `<p class="gd-sec-d">${esc(G.note)}</p>` : ''}
-            <div class="gd-grid">${G.items.map(lcard).join('')}</div>${moreBtn(G)}</section>`;
+            <div class="gd-grid gd-ed" style="--lead:'${G.name === 'ที่ตรงกับปัญหาของคุณ' ? 'ตรงกับปัญหาที่สุด' : 'เรื่องใหม่ล่าสุดในหมวด'}'">${G.items.map(lcard).join('')}</div>${moreBtn(G)}</section>`;
 
   async function viewList() {
     document.querySelector('.gd-toc')?.remove(); document.body.classList.remove('gd-has-toc'); progOff?.(); spotOff?.(); dockOff?.();

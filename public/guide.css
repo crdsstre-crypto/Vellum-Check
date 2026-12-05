@@ -3458,3 +3458,58 @@ html.gd-dark body .gd-prob .gd-prob-g button:hover { background: linear-gradient
 html.gd-dark body .gd-prob .gd-prob-g button[aria-expanded="true"] { background: linear-gradient(180deg, rgba(247, 148, 50, .26), rgba(247, 148, 50, .1)) !important; box-shadow: inset 0 0 0 1.5px rgba(255, 179, 92, .9), 0 0 0 3px rgba(247, 148, 50, .14), 0 10px 24px -10px rgba(247, 148, 50, .65) !important; }
 html.gd-dark body .gd-prob .gd-prob-g .gd-pchk, html body .gd-prob .gd-prob-g .gd-pchk { top: 50%; right: 8px; width: 20px; height: 20px; box-shadow: 0 2px 8px rgba(247, 148, 50, .5); }
 @media (max-width: 719.98px) { html.gd-dark body .gd-prob .gd-prob-g .gd-pchk, html body .gd-prob .gd-prob-g .gd-pchk { right: 6px; } }
+
+/* ===== v193 Editorial Layout ของรายการคู่มือ (.gd-ed) =====
+   เหตุผลของขนาด: ใบที่ 1 ของทุกชุด 12 ใบ = เรื่องนำ (ใหม่ล่าสุด/ตรงที่สุด) → ใหญ่ · ใบที่ 8 = เรื่องคั่นกลางชุด → กว้างแนวนอน · ที่เหลือ = การ์ดรองกระชับ */
+.gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-body::before { content: var(--lead); align-self: flex-start; margin-bottom: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .01em; color: #2A1503; padding: 4px 10px; border-radius: 999px; background: linear-gradient(180deg, #FFC27A, #F7922F); box-shadow: 0 4px 10px -4px rgba(247, 148, 50, .6); }
+.gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 999px; font-weight: 800; color: #2A1503 !important; background: linear-gradient(180deg, #FFB35C, #EC7A17); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 8px 18px -8px rgba(236, 122, 23, .75); transition: transform .2s, box-shadow .2s; }
+.gd-ed > .gd-lc:nth-child(12n+1):hover .gd-lc-go { transform: translateX(2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 10px 22px -8px rgba(236, 122, 23, .85); }
+.gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-mz svg { width: 96px; height: 96px; }
+
+/* มือถือ: เรื่องนำเป็นการ์ดแนวตั้งรูปใหญ่ · การ์ดรองแถวกระชับ */
+@media (max-width: 719.98px) {
+  html body .gd-ed > .gd-lc:nth-child(12n+1) { flex-direction: column; margin-bottom: 14px; border-radius: 22px; box-shadow: 0 16px 34px -18px rgba(12, 24, 48, .7); }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-img { flex: none; height: 230px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-amb { display: block; position: absolute; inset: -18px; filter: blur(16px) saturate(1.15); opacity: .85; transform: scale(1.1); }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-frame { left: 50%; right: auto; width: 196px; transform: translateX(-50%); border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 3px rgba(255, 255, 255, .55), 0 12px 24px -12px rgba(0, 0, 0, .5); }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-body { padding: 14px 16px 16px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) h3 { font-size: 19px; line-height: 1.4; -webkit-line-clamp: 3; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) p { -webkit-line-clamp: 3; font-size: 13.5px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-foot { margin-top: 6px; }
+}
+/* แท็บเล็ต 2 คอลัมน์: เรื่องนำเต็มแถว แนวนอนรูปใหญ่ */
+@media (min-width: 720px) and (max-width: 1023px) {
+  html body .gd-ed > .gd-lc:nth-child(12n+1) { grid-column: 1 / -1; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-img { flex-basis: 260px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) h3 { font-size: 20px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) p { -webkit-line-clamp: 3; }
+}
+/* คอม: เรื่องนำ 2×2 · เรื่องคั่นกลางกว้าง 2 ช่องแนวนอน · เติมช่องว่างอัตโนมัติ */
+@media (min-width: 1024px) {
+  html body .gd-ed { grid-auto-flow: row dense; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) { grid-column: span 2; grid-row: span 2; --imgh: 330px; border-radius: 22px; box-shadow: 0 18px 40px -22px rgba(12, 24, 48, .55); }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-img { height: 330px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-frame { width: 280px; border-radius: 16px; box-shadow: 0 0 0 4px rgba(255, 255, 255, .6), 0 18px 34px -16px rgba(0, 0, 0, .45); }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-body { padding: 18px 22px 22px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) h3 { font-size: 24px; line-height: 1.35; -webkit-line-clamp: 2; letter-spacing: -.01em; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) p { font-size: 14.5px; -webkit-line-clamp: 3; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-foot { margin-top: auto; padding-top: 10px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) { grid-column: span 2; flex-direction: row; }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) .gd-lc-img { flex: 0 0 46%; height: auto; min-height: 230px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) .gd-lc-frame { width: auto; height: 100%; aspect-ratio: 150 / 176; }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) .gd-lc-body { padding: 18px 20px; justify-content: center; }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) h3 { font-size: 19px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) p { -webkit-line-clamp: 3; }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) .gd-lc-foot .gd-lcread { top: auto; bottom: 12px; }
+}
+@media (min-width: 1024px) and (max-width: 1180px) { html body .gd-ed > .gd-lc:nth-child(12n+8) { grid-column: auto; flex-direction: column; } html body .gd-ed > .gd-lc:nth-child(12n+8) .gd-lc-img { flex: none; height: 150px; min-height: 0; } html body .gd-ed > .gd-lc:nth-child(12n+8) .gd-lc-frame { aspect-ratio: auto; width: 150px; } html body .gd-ed > .gd-lc:nth-child(12n+8) .gd-lc-foot .gd-lcread { top: calc(var(--imgh) - 38px); bottom: auto; } }
+/* โหมดมืด: เรื่องนำมีขอบส้มจางๆ */
+html.gd-dark body .gd-ed > .gd-lc:nth-child(12n+1) { box-shadow: inset 0 0 0 1px rgba(255, 179, 92, .35), 0 18px 40px -22px rgba(0, 0, 0, .8) !important; }
+@media (prefers-reduced-motion: reduce) { .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-go { transition: none; } }
+@media (min-width: 1024px) {
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-img { flex: 1 1 auto; height: auto; min-height: 300px; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-frame { width: auto; height: 100%; aspect-ratio: 150 / 176; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-body { flex: none; }
+  html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-foot .gd-lcread { top: 14px; bottom: auto; left: auto; right: 62px; }
+}
+@media (max-width: 1023.98px) { html.gd-dark body .gd-ed > .gd-lc:nth-child(12n+1) .gd-pub { top: 12px; bottom: auto; left: 12px; } html.gd-dark body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-mz { left: -6px; } }
