@@ -1646,6 +1646,68 @@ RECIPES[:0] = [
  ('court-arbitration-midcase', 'cafee', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + moneyjar(118, 116, 'ค่าตอบแทน') + doc2(140, 80, 'ใบแจ้งหนี้', '#c0392b'), 132, 1.2) + sign2(226, 'ไม่ได้ตกลงค่าตอบแทน', 'ศาลกำหนดให้', '#3d7ea6')),
 ]
 
+# ชุด v18 (เรื่อง 594–600)
+def tablebox(x, y=146):
+    return box(x-24, y, 48, 22, '#d8b080', '#c8a070') + box(x-18, y-22, 36, 18, '#e0bc8c', '#d0ac7c') + f'<path d="M{x-14} {y-34}h28" stroke="#fff" stroke-width="1" opacity=".5"/><rect x="{x-6}" y="{y-14}" width="12" height="6" fill="#fff"/><text x="{x}" y="{y-9.6}" font-size="3.6" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">โต๊ะ</text>'
+def roundtable2(x, y=146):
+    return shadow(x, y, 26, .14) + f'<ellipse cx="{x}" cy="{y-30}" rx="28" ry="5" fill="#a0683a"/><path d="M{x} {y-28}v28M{x-10} {y}h20" stroke="#7a4a2a" stroke-width="3"/>'
+def teacup(x, y):
+    return f'<path d="M{x-4} {y-6}h8l-1 6h-6z" fill="#fff" stroke="#c8bfae" stroke-width=".6"/><path d="M{x+4} {y-4}q3 0 2 3" stroke="#c8bfae" fill="none"/>'
+def powerstrip(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-20}" y="{y-7}" width="40" height="7" rx="2" fill="#f6f6f2"/></g>' + ''.join(f'<rect x="{x-16+i*9}" y="{y-5}" width="5" height="3" rx="1" fill="#5a5f6a"/>' for i in range(4)) + f'<path d="M{x+20} {y-3}q10 0 10 6" stroke="#5a5f6a" stroke-width="1.6" fill="none"/><path d="M{x-6} {y-10}l2-4 2 3 2-5" stroke="#e85a3a" stroke-width="1.4" fill="none"/>'
+def tester(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-11}" y="{y-20}" width="22" height="20" rx="2" fill="#f2c832"/></g><rect x="{x-8}" y="{y-17}" width="16" height="8" rx="1" fill="#1e2a2a"/><text x="{x}" y="{y-11}" font-size="5" text-anchor="middle" fill="#ff7a5a" font-weight="900" font-family="sans-serif">98°</text><circle cx="{x}" cy="{y-4}" r="2.4" fill="#5a5f6a"/>'
+def freesign(x, y=146):
+    return (shadow(x, y, 26, .14) + f'<g filter="{SH}"><rect x="{x-28}" y="{y-34}" width="56" height="34" rx="3" fill="#fde2ec"/></g><rect x="{x-28}" y="{y-34}" width="56" height="8" rx="2" fill="#e85a8a"/>'
+            f'<text x="{x}" y="{y-27.6}" font-size="6" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">FREE</text>' + ''.join(f'<rect x="{x-22+i*11}" y="{y-20}" width="8" height="10" rx="1.4" fill="#fff" stroke="#e8a0b8" stroke-width=".8"/>' for i in range(4)))
+def lawbooks(x, y=116):
+    return ''.join(f'<rect x="{x-22+i*9}" y="{y-24+(i%2)*2}" width="8" height="{24-(i%2)*2}" rx="1" fill="{c}"/><path d="M{x-21+i*9} {y-18}h6" stroke="#e8c04a" stroke-width="1"/>' for i, c in enumerate(['#7a2a2a', '#2e4a7a', '#2e6a4a', '#7a2a2a', '#5a3a7a']))
+def rebars(x, y=146):
+    return ''.join(f'<path d="M{x+i*4} {y}l6-56" stroke="#7a5a4a" stroke-width="2"/>' for i in range(6))
+def appliances(x, y=146):
+    return fridge(x, y, False) + f'<g transform="translate({x+30} 0)">' + shadow(0, y, 9, .14) + f'<path d="M0 {y}v-34M-7 {y}h14" stroke="#8a8f9a" stroke-width="2"/><circle cx="0" cy="{y-42}" r="11" fill="#cfe6f5" stroke="#8a8f9a" stroke-width="1.6"/><path d="M0 {y-42}l-6-4M0 {y-42}l6-3M0 {y-42}l1 7" stroke="#5a6a7a" stroke-width="2.4" stroke-linecap="round"/></g>'
+def vinylrolls(x, y=146):
+    cs = ['#e85a3a', '#3d7ea6', '#f2c832']
+    return shadow(x+12, y, 24, .14) + ''.join(f'<rect x="{x-6+i*12}" y="{y-48}" width="10" height="48" rx="5" fill="{c}"/><ellipse cx="{x-1+i*12}" cy="{y-48}" rx="5" ry="1.8" fill="#fff" opacity=".5"/>' for i, c in enumerate(cs))
+def bigcal(x, y, mon='ก.พ.', mark=('28',)):
+    s_ = f'<g filter="{SH}"><rect x="{x}" y="{y}" width="50" height="44" rx="2" fill="#fff"/></g><rect x="{x}" y="{y}" width="50" height="9" rx="2" fill="#c0392b"/><text x="{x+25}" y="{y+7}" font-size="6" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">{mon}</text>'
+    for i in range(28):
+        cx = x+5+(i%7)*6.6; cy = y+15+(i//7)*7.4
+        s_ += f'<rect x="{cx:.1f}" y="{cy:.1f}" width="5" height="5" rx=".8" fill="{"#f2c832" if str(i+1) in mark else "#e8eef2"}"/>'
+    return s_
+def ruler2(x, y=116):
+    return f'<rect x="{x-26}" y="{y-5}" width="34" height="5" fill="#f2c832"/><rect x="{x+9}" y="{y-5}" width="18" height="5" fill="#7ab86a"/>' + ''.join(f'<path d="M{x-24+i*4} {y-5}v2" stroke="#6a5a2a" stroke-width=".6"/>' for i in range(13))
+def roaster(x, y=146):
+    return shadow(x, y, 18, .15) + f'<g filter="{SH}"><rect x="{x-16}" y="{y-30}" width="32" height="30" rx="3" fill="#5a5f6a"/></g><circle cx="{x}" cy="{y-36}" r="12" fill="#8a8f9a"/><circle cx="{x}" cy="{y-36}" r="7" fill="#3a2a20"/><path d="M{x+12} {y-50}v-16h8" stroke="#8a8f9a" stroke-width="3" fill="none"/>' + steam(x+20, y-70) + cementbags(x+22, y, 1).replace('#3d7ea6', '#6a4426')
+def sharecerts(x, y=116):
+    return ''.join(f'<g transform="rotate({(-8,0,8)[i]} {x-14+i*14} {y-8})"><g filter="{SH}"><rect x="{x-24+i*14}" y="{y-18}" width="20" height="16" rx="1" fill="#fffaf0"/></g><rect x="{x-22+i*14}" y="{y-16}" width="16" height="12" fill="none" stroke="#c8a040" stroke-width=".8"/><text x="{x-14+i*14}" y="{y-8}" font-size="4" text-anchor="middle" fill="#8a6a2a" font-weight="900" font-family="sans-serif">หุ้น</text></g>' for i in range(3))
+def signswap(x, y=146):
+    return (f'<rect x="{x-2}" y="{y-60}" width="4" height="60" fill="#8a8f9a"/><rect x="{x-40}" y="{y-62}" width="80" height="18" rx="2" fill="#2e6a8a"/><text x="{x}" y="{y-50}" font-size="7" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">บริษัท จำกัด</text>'
+            f'<g transform="rotate(-14 {x-10} {y-20})"><rect x="{x-44}" y="{y-30}" width="64" height="14" rx="2" fill="#a0683a"/><text x="{x-12}" y="{y-20.6}" font-size="5.6" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">ห้างหุ้นส่วนจำกัด</text></g>' + shadow(x, y, 30, .14))
+RECIPES[:0] = [
+ ('ocpb-complaint-mediation-shop', 'cmfile', (-20, 380), lambda: BG('office', 'R') + big(tablebox(214), 214, 1.2) + sign2(124, 'สคบ. รับเรื่อง', 'เสนอคณะกรรมการ', '#3d7ea6')),
+ ('ocpb-complaint-mediation-shop', 'cmmediate', (-20, 380), lambda: BG('gov', 'L') + big(roundtable2(132) + teacup(120, 116) + teacup(146, 116) + doc2(118, 80, 'ข้อตกลง', '#2e8a6a'), 132, 1.2) + sign2(226, 'ไกล่เกลี่ย', 'ต้องยอมทั้งสองฝ่าย', '#2e8a6a')),
+ ('ocpb-complaint-mediation-shop', 'cmsettle', (-20, 380), lambda: BG('outdoor', 'L') + big(govbuilding(104, 146, 60), 134, 1.0) + sign2(226, 'ตกลงไม่ได้', 'สคบ. อาจฟ้องแทน', '#c0392b')),
+ ('ocpb-public-warning-shop', 'nwnamed', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + laptop(204, 116, w=36) + powerstrip(240), 218, 1.08) + sign2(124, 'ประกาศชื่อร้าน', 'กฎหมายให้ทำได้', '#c0392b')),
+ ('ocpb-public-warning-shop', 'nwtest', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + powerstrip(122) + tester(150), 132, 1.2) + sign2(226, 'เก็บตัวอย่างไปทดสอบ', 'ไม่ต้องจ่ายเงิน', '#e07f1f')),
+ ('ocpb-public-warning-shop', 'nwreply', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 64) + clipboard(116, 82) + doc2(142, 80, 'คำชี้แจง', '#2e8a6a'), 132, 1.2) + sign2(226, 'ร้านมีสิทธิ์', 'ชี้แจงข้อเท็จจริง', '#2e8a6a')),
+ ('consumer-free-user-special-law', 'csfree', (-20, 380), lambda: BG('cosmetic', 'R') + big(freesign(214), 214, 1.2) + sign2(124, 'ได้ของฟรี', 'ก็เป็นผู้บริโภค', '#c85a8a')),
+ ('consumer-free-user-special-law', 'csadvert', (-20, 380), lambda: BG('home', 'L') + big(ringlight(110) + teaktable(150, 146, 40) + soaps(146, 116), 132, 1.1) + sign2(226, 'รับจ้างรีวิว', 'ก็เป็นผู้ประกอบธุรกิจ', '#c85a8a')),
+ ('consumer-free-user-special-law', 'csspecial', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + lawbooks(132), 132, 1.2) + sign2(226, 'มีกฎหมายเฉพาะ', 'ใช้กฎหมายนั้นก่อน', '#2e4a7a')),
+ ('shop-old-debt-prescribed', 'pdold', (-20, 380), lambda: BG('shop', 'R') + big(cementbags(186) + rebars(248), 220, 1.08) + sign2(124, 'ค่าของร้าน', 'อายุความ 2 ปี', '#e07f1f')),
+ ('shop-old-debt-prescribed', 'pdpaid', (-20, 380), lambda: BG('shop', 'L') + big(counter(100, 64, '#f2e2c8', '#8a5a32', y=122) + phonepost(118, 78, 'เงินเข้า') + receipt(146, 88), 132, 1.1) + sign2(226, 'จ่ายมาเองแล้ว', 'เรียกคืนไม่ได้', '#2e8a6a')),
+ ('shop-old-debt-prescribed', 'pdinterest', (-20, 380), lambda: BG('parts', 'L') + big(teaktable(132, 146, 64) + metalbox(132) + padlock(132, 104), 132, 1.2) + sign2(226, 'ต้นเงินขาดอายุความ', 'ดอกเบี้ยขาดด้วย', '#3d7ea6')),
+ ('debt-prescription-interrupt', 'itack', (-20, 380), lambda: BG('shop', 'R') + big(appliances(200), 214, 1.08) + sign2(124, 'ลูกค้าจ่ายบางส่วน', 'อายุความสะดุด', '#2e8a6a')),
+ ('debt-prescription-interrupt', 'itwithdraw', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 64) + folders(132, 116), 132, 1.2) + sign2(226, 'ถอนฟ้อง', 'เหมือนไม่เคยสะดุด', '#c0392b')),
+ ('debt-prescription-interrupt', 'itflood', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 60) + candles(132), 132, 1.2) + sign2(226, 'ลูกหนี้เสียชีวิต', 'ขยายได้ถึง 1 ปี', '#5a6a7a')),
+ ('contract-deadline-counting', 'dcmonth', (-20, 380), lambda: BG('shop', 'R') + bigcal(196, 66, 'ม.ค.', ('1', '8')) + big(vinylrolls(214), 220, 1.1) + sign2(124, 'นับเป็นวัน', 'ไม่นับวันแรก', '#3d7ea6')),
+ ('contract-deadline-counting', 'dcholiday', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + bigcal(108, 72, 'ก.พ.', ('28',)), 132, 1.15) + sign2(226, 'ไม่มีวันตรงกัน', 'ใช้วันสิ้นเดือน', '#e07f1f')),
+ ('contract-deadline-counting', 'dcextend', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + bigcal(106, 72, 'มี.ค.', ('7', '14')) + ruler2(150), 132, 1.15) + sign2(226, 'ขยายเวลา', 'นับต่อจากวันเดิม', '#3d7ea6')),
+ ('partnership-convert-company', 'cvconsent', (-20, 380), lambda: BG('menu:คาเฟ่', 'R') + big(roaster(200), 214, 1.1) + sign2(124, 'แปลงเป็นบริษัท', 'หุ้นส่วนต้องยอมทุกคน', '#6a4426')),
+ ('partnership-convert-company', 'cvshares', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + sharecerts(132), 132, 1.2) + sign2(226, 'ชำระค่าหุ้น', 'อย่างน้อย 25%', '#2e8a6a')),
+ ('partnership-convert-company', 'cvhandover', (-20, 380), lambda: BG('shop', 'L') + big(signswap(132), 132, 1.05) + sign2(226, 'หนี้ของห้างเดิม', 'บริษัทรับไปด้วย', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

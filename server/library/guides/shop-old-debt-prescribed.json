@@ -130,8 +130,8 @@
       "panel": {
         "scene": "pdinterest",
         "mood": "scratch+think+clip+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ต้นขาด **ดอกเบี้ยขาดด้วย**"
       },
       "items": [

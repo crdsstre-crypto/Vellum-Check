@@ -115,8 +115,8 @@
       "panel": {
         "scene": "itflood",
         "mood": "open+hmm+mag+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ลูกหนี้ตาย **ขยายถึง 1 ปี**"
       },
       "items": [
