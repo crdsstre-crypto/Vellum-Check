@@ -75,3 +75,17 @@ def TREE(x, y, s=1):
             '<circle cx="-18" cy="-60" r="20" fill="#3f8a3e"/><circle cx="16" cy="-62" r="22" fill="#3f8a3e"/><circle cx="0" cy="-80" r="22" fill="#4c9a48"/>'
             '<circle cx="-10" cy="-86" r="12" fill="#6cb55a"/><circle cx="12" cy="-72" r="10" fill="#6cb55a" opacity=".8"/><circle cx="-24" cy="-66" r="8" fill="#6cb55a" opacity=".7"/>'
             '<circle cx="20" cy="-50" r="10" fill="#2f6e30" opacity=".6"/></g>')
+
+def CONDO(acc='#be185d', label='โซนการค้า'):
+    """อาคารชุดสูง (พิกัดเดิม -26..26, -56..24): ดาดฟ้า ระเบียง กระจกสะท้อนฟ้า เงาด้านข้าง ชั้นล่างเป็นร้านค้ามีกันสาด"""
+    win = ''.join(f'<rect x="{x}" y="{y}" width="9" height="8" rx="1" fill="url(#cdg\'+k+\')"/><path d="M{x+1} {y+6}l5-5" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>'
+                  for y in range(-50, 2, 11) for x in (-21, -9, 3, 14))
+    rails = ''.join(f'<path d="M-24 {y+9}h48" stroke="#94a3b8" stroke-width="1.4"/><path d="M-24 {y+9}v-2M-12 {y+9}v-2M0 {y+9}v-2M12 {y+9}v-2M24 {y+9}v-2" stroke="#94a3b8" stroke-width=".8"/>' for y in range(-50, 2, 11))
+    aw = ''.join(f'<path d="M{x} 8h6.5v4q-3.25 3 -6.5 0z" fill="{acc if i%2==0 else "#fff"}"/>' for i, x in enumerate(range(-26, 26, 6.5.__int__() if False else 6)))
+    return ('<ellipse cx="0" cy="25" rx="34" ry="3.5" fill="#000" opacity=".14"/>'
+            '<rect x="-26" y="-58" width="52" height="82" fill="#f1f5f9"/><rect x="14" y="-58" width="12" height="82" fill="#000" opacity=".07"/>'
+            '<rect x="-28" y="-62" width="56" height="5" rx="1" fill="#94a3b8"/><rect x="8" y="-70" width="12" height="8" rx="1" fill="#cbd5e1"/><path d="M-16 -62v-6M-16 -68h6" stroke="#94a3b8" stroke-width="1.2"/>'
+            + win + rails + aw +
+            '<rect x="-24" y="12" width="48" height="12" fill="#dbeafe"/><path d="M-24 12h48" stroke="#64748b" stroke-width=".8"/><path d="M-12 12v12M12 12v12" stroke="#64748b" stroke-width="1"/><rect x="-5" y="14" width="10" height="10" fill="#94a3b8"/>'
+            f'<rect x="-21" y="-2" width="42" height="9" rx="2" fill="{acc}"/><text y="4.6" font-size="6" font-weight="900" text-anchor="middle" fill="#fff">{label}</text>')
+CONDODEFS = '<linearGradient id="cdg\'+k+\'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>'
