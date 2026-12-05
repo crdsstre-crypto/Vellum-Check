@@ -2676,7 +2676,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F2A04A; color: #1b
     const st = history.state || {}, trail = st.vcTrail || [], depth = st.vcDepth || 0;
     let bg = document.querySelector('.gd-sheet-bg'), $sh = bg?.querySelector('.gd-sheet.sx:not(.sv)');
     try { speechSynthesis.cancel(); } catch {}
-    const dark = lsGet(SEC_DARK_KEY, false);
+    const dark = document.documentElement.classList.contains('gd-dark') || lsGet(SEC_DARK_KEY, false);   // เว็บโหมดมืด → แผ่นตัวบทมืดเสมอ (แผ่นสว่างบนธีมมืดสีตีกัน อ่านไม่ออก)
     const prevs = trail.slice(0, -1).slice(-3);
     const trailHtml = depth > 1 && prevs.length ? `<div class="sx-trail" aria-label="ประวัติการอ่าน"><button type="button" class="sx-back" data-hback="1">← กลับ ${esc(toTh(trail[trail.length - 2].sec))}</button>${prevs.map((x, i) => `<button type="button" class="sx-crumb" data-hback="${prevs.length - i}">${esc(x.law === law ? '' : lawShort(x.law) + ' ')}ม.${esc(toTh(x.sec))}</button>`).join('<span aria-hidden="true">›</span>')}<span aria-hidden="true">›</span><b>ม.${esc(toTh(sec))}</b></div>` : '';
     if (bg && $sh) {
