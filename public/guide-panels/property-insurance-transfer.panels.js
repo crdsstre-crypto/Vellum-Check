@@ -56,7 +56,7 @@ VCPanels({
   '<rect width="360" height="180" fill="url(#pid1'+k+')"/>'+st+'<rect y="134" width="360" height="46" fill="#2a3458"/>'+
   '<g filter="url(#wsh'+k+')"><path d="M244 134v-38l28-20 28 20v38z" fill="#e8d4b4"/></g><path d="M238 98l34-26 34 26" stroke="#a84a3a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="254" y="104" width="12" height="12" fill="#ffb84a"/><rect x="278" y="104" width="12" height="12" fill="#ffb84a"/><text x="272" y="130" text-anchor="middle" font-size="7" font-weight="900" fill="#5a3a1a" font-family="sans-serif">2 ล.</text>'+
   pb(140,-8,'#2e8a6e')+pb(176,6,'#c0504a')+'<text x="212" y="116" font-size="14" font-weight="900" fill="#f2c94c" font-family="sans-serif">≠</text>'+
-  '<g transform="translate(0 24)">'+B(76,'#e5a43a','#e2b088',3)+M(76,86,1,'worried',false)+'</g>'+
+  '<g transform="translate(0 24)">'+B(76,'#e5a43a','#e2b088',0)+M(76,86,1,'worried',false)+'</g>'+
   '<path d="M60 140q-8-16 2-30M92 140q8-16-2-30" stroke="#e5a43a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="62" cy="108" r="4" fill="#e2b088"/><circle cx="90" cy="108" r="4" fill="#e2b088"/>';},
  // [ภาพประกอบโต๊ะทำงานบ้านโทนพีชกับเทาอุ่น ต้นไม้แขวน] ปฏิทินวงวันเริ่มคุ้มครอง ใบเบี้ยแบ่งครึ่ง "คืน 50%" หญิงชี้ปฏิทิน (น้องม้วนกลาง)
  picancel:function(k){  var W=function(x,y,s,f){var e=f==='tired'?'<path d="M-11 -1.6q3-1.6 6 .2M5 -1.4q3-1.8 6-.2" stroke="#5a4636" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M-10.4 3q2.6 2.4 5.2 0M4.6 3q2.6 2.4 5.2 0" stroke="#5a4636" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M-3.6 12q3.6 2.8 7.2 0" stroke="#b0503a" stroke-width="1.3" fill="none" stroke-linecap="round"/>'

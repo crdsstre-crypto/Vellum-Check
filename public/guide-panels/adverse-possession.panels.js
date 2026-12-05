@@ -56,7 +56,7 @@ VCPanels({
   '<path d="M300 140q-4-50 6-84" stroke="#8a6a4a" stroke-width="5" fill="none"/><g fill="#4a9a4a"><path d="M306 56q-24-4-34 10q18-8 34-10z"/><path d="M306 56q22-8 34 4q-18-4-34-4z"/><path d="M306 56q-6-20 -22-22q14 8 22 22z"/></g>'+
   '<g filter="url(#wsh'+k+')"><rect x="150" y="70" width="110" height="44" fill="#b88a5a"/></g><path d="M140 72l65-34 65 34z" fill="#8a4a2a"/><g stroke="#8a6040" stroke-width="1">'+[80,90,100,110].map(function(y){return '<path d="M150 '+y+'h110"/>';}).join('')+'</g><rect x="196" y="86" width="20" height="28" fill="#6a3a1a"/><g stroke="#7a5030" stroke-width="4"><path d="M156 114v26M204 114v26M254 114v26"/></g>'+
   '<path d="M200 140v-14" stroke="#6a4a2a" stroke-width="3"/><g transform="rotate(-4 200 120)"><g filter="url(#wsh'+k+')"><rect x="178" y="112" width="44" height="16" rx="2" fill="#f4e0b8"/></g><rect data-tape="1" x="192.1" y="109.0" width="15.8" height="6" rx="1" fill="#f7cfd8" opacity=".9" transform="rotate(4 200.0 112.0)"/><text x="200" y="123" text-anchor="middle" font-size="7" font-weight="900" fill="#6a3a1a" font-family="sans-serif">ให้อาศัย</text></g>'+
-  '<g transform="translate(0 24)">'+B(70,'#6a8ab0','#e8b896',3)+W(70,86,1,'smile')+'</g>'+
+  '<g transform="translate(0 24)">'+B(70,'#6a8ab0','#e8b896',0)+W(70,86,1,'smile')+'</g>'+
   '<path d="M52 150q-6-12 0-22M88 150q6-12 0-22" stroke="#6a8ab0" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="52" cy="127" r="3.6" fill="#e8b896"/><circle cx="88" cy="127" r="3.6" fill="#e8b896"/>';},
  // [ภาพประกอบนิทาน เคาน์เตอร์สำนักงานที่ดินยามเช้า ผนังครีม มีป้ายคิวเลขดิจิทัลสีแดง] โฉนดใหม่วางพร้อมตรายาง คำสั่งศาลข้างๆ (น้องม้วนกลาง)
  apdeed:function(k){

@@ -185,10 +185,50 @@ def kiln(x, y=146):
 def brokenvase(x, y=146):
     return (f'<path d="M{x-10} {y}l3-9 6 2-2 7z" fill="#d8784a"/><path d="M{x+2} {y}l2-8 7 1 1 7z" fill="#c8683a"/><path d="M{x+14} {y}l4-5 4 3-1 2z" fill="#d8784a"/>'
             f'<path d="M{x-14} {y-1}h40" stroke="#000" stroke-opacity=".1" stroke-width="2"/>')
+def dumbbells(x, y=146):
+    s_ = shadow(x, y, 26, .15) + f'<rect x="{x-24}" y="{y-20}" width="48" height="4" rx="1" fill="#5a5f6a"/><path d="M{x-20} {y-16}v16M{x+20} {y-16}v16" stroke="#5a5f6a" stroke-width="3"/>'
+    for i in range(3):
+        cx = x-14+i*14
+        s_ += f'<rect x="{cx-5}" y="{y-25}" width="10" height="2" fill="#8a8f9a"/><rect x="{cx-7}" y="{y-28}" width="3.4" height="8" rx="1" fill="#2a2a30"/><rect x="{cx+3.6}" y="{y-28}" width="3.4" height="8" rx="1" fill="#2a2a30"/>'
+    return s_
+def shutter(x, y0, w, h, note='ปิดกิจการ'):
+    s_ = f'<rect x="{x-4}" y="{y0-6}" width="{w+8}" height="8" rx="1.5" fill="#6a6f7a"/><rect x="{x}" y="{y0}" width="{w}" height="{h}" fill="#a8aeb8"/>' + ''.join(f'<path d="M{x} {y0+5+i*6}h{w}" stroke="#8a909a" stroke-width="1.2"/>' for i in range(int(h/6)))
+    s_ += f'<g transform="rotate(-4 {x+w/2} {y0+h/2})"><g filter="{SH}"><rect x="{x+w/2-17}" y="{y0+h/2-12}" width="34" height="22" fill="#fffdf6"/></g><text x="{x+w/2}" y="{y0+h/2+2}" font-size="6.4" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">{note}</text></g>'
+    return s_
+def tape(x0, x1, y=144, t='0.80 ม.'):
+    return (f'<g filter="{SH}"><rect x="{x0-10}" y="{y-9}" width="12" height="12" rx="3" fill="#f2c832"/></g><rect x="{x0}" y="{y-2}" width="{x1-x0}" height="4" fill="#f8e070"/>'
+            + ''.join(f'<path d="M{x} {y-2}v2" stroke="#6a5a2a" stroke-width=".7"/>' for x in range(int(x0)+4, int(x1), 5))
+            + f'<rect x="{(x0+x1)/2-14:.0f}" y="{y-16}" width="28" height="10" rx="2" fill="#fff" stroke="#3d7ea6"/><text x="{(x0+x1)/2:.0f}" y="{y-8.6}" font-size="6" text-anchor="middle" fill="#3d7ea6" font-weight="900" font-family="sans-serif">{t}</text>')
+def hooded(x, y=146, c='#3a3a48', s=1):
+    return (shadow(x, y, 10*s, .2) + f'<g transform="translate({x} {y}) scale({s})"><path d="M-10 0v-18q0-8 10-8t10 8v18z" fill="{c}"/><path d="M-6 0v-6M6 0v-6" stroke="#1e1e26" stroke-width="3"/>'
+            f'<circle cx="0" cy="-32" r="8" fill="{c}"/><circle cx="0" cy="-30.6" r="5.4" fill="#1e1e26"/><circle cx="-2" cy="-31" r=".9" fill="#e8e2d0"/><circle cx="2" cy="-31" r=".9" fill="#e8e2d0"/></g>')
+def bed(x, y=146, w=86):
+    return (shadow(x, y, w*.5, .16) + f'<rect x="{x-w/2:.0f}" y="{y-16}" width="{w}" height="12" rx="2" fill="#8a6a4a"/><rect x="{x-w/2+2:.0f}" y="{y-24}" width="{w-4}" height="9" rx="3" fill="#e8eef6"/>'
+            f'<rect x="{x-w/2:.0f}" y="{y-36}" width="6" height="32" rx="2" fill="#7a5a3a"/><rect x="{x-w/2+8:.0f}" y="{y-30}" width="20" height="7" rx="3" fill="#fff"/>'
+            f'<ellipse cx="{x+8}" cy="{y-21}" rx="14" ry="3" fill="#7ab8e0" opacity=".55"/><path d="M{x-w/2+3:.0f} {y-4}v4M{x+w/2-5:.0f} {y-4}v4" stroke="#6a4a2a" stroke-width="3"/>')
+def leakstain(x, y=62):
+    return f'<ellipse cx="{x}" cy="{y}" rx="18" ry="5" fill="#8a7a5a" opacity=".25"/><ellipse cx="{x+3}" cy="{y+1}" rx="9" ry="2.6" fill="#6a5a3a" opacity=".25"/>' + drips(x-6, y+10, 3) + drips(x-2, y+28, 2)
+def pail(x, y=146, c='#3d9ac8'):
+    return shadow(x, y, 11, .15) + f'<path d="M{x-10} {y}l-2-16h24l-2 16z" fill="{c}"/><ellipse cx="{x}" cy="{y-16}" rx="12" ry="2.6" fill="#a8d8f0"/><path d="M{x-11} {y-15}q11-14 22 0" stroke="#5a6a7a" fill="none"/>'
+def phonepost(x, y, t='ประกัน 8%'):
+    return (f'<g filter="{SH}"><rect x="{x}" y="{y}" width="26" height="44" rx="4" fill="#2a2a32"/></g><rect x="{x+2.4}" y="{y+5}" width="21" height="34" rx="1.5" fill="#fff"/>'
+            f'<circle cx="{x+7}" cy="{y+10}" r="2.6" fill="#e8b896"/><rect x="{x+11}" y="{y+8.6}" width="10" height="2" fill="#c8bfae"/><rect x="{x+4}" y="{y+16}" width="18" height="12" rx="1" fill="#fde8ef"/>'
+            f'<text x="{x+13}" y="{y+24}" font-size="4.6" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">{t}</text><rect x="{x+4}" y="{y+31}" width="12" height="2" fill="#c8bfae"/>')
+def closedsignco(x, y=146, t='บริษัทประกัน'):
+    return (shadow(x, y, 12, .15) + f'<rect x="{x-1.8}" y="{y-34}" width="3.6" height="34" fill="#8a8f9a"/><g filter="{SH}"><rect x="{x-24}" y="{y-56}" width="48" height="24" rx="2" fill="#f6efe2"/></g>'
+            f'<text x="{x}" y="{y-46}" font-size="5.6" text-anchor="middle" fill="#3a3a48" font-weight="900" font-family="sans-serif">{t}</text><rect x="{x-18}" y="{y-41}" width="36" height="7" rx="1.5" fill="#c0392b"/>'
+            f'<text x="{x}" y="{y-35.8}" font-size="5" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">เลิกกิจการแล้ว</text>')
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('class-action-officer-help', 'cogym', L, lambda: plate(124, 74, 92, 'ฟิตเนส 24 ชม.', '#5a4a8a') + shutter(126, 96, 96, 50) + dumbbells(252) + signpost(238, 'คดีแบบกลุ่ม', 'มีผู้ช่วยศาล', '#5a4a8a')),
+ ('building-rule-query-local', 'bqsouvenir', L, lambda: awning(116, 236, 88, '#e8833a', '#fff6e0') + counter(124, 108, '#e8c090', '#9a6a2a', y=118) + plate(140, 126, 76, 'ร้านของฝาก', '#c8602a') + bucket(146, 118, '#f2c832') + box(178, 118, 26, 18, '#e8a86a') + tape(240, 286, 144) + signpost(262, 'ต่อเติมกันสาด', 'ถามท้องถิ่นก่อน', '#3d7ea6')),
+ ('marketplace-meetup-gang-robbery', 'mglot', L, lambda: streetlamp(120) + usedcar(160, 146, '#5a6a8a') + hooded(214) + hooded(238, 146, '#2e2e3a') + hooded(262, 146, '#40404e')),
+ ('found-lost-property', 'flwarn', L, lambda: neon(156, 92, 'OPEN', '#f27ab8') + streetlamp(124) + cash(184, 140, -8) + cash(196, 142, 10) + signpost(250, 'เก็บได้ต้องคืน', 'เอาไว้เอง = ยักยอก', '#c0392b')),
+ ('rental-repairs', 'rhleak', L, lambda: leakstain(196, 70) + bed(178) + pail(232) + signpost(266, 'หลังคารั่ว', 'เจ้าของต้องซ่อม', '#3d7ea6')),
+ ('condo-upstairs-leak-who-pays', 'cuceiling', L, lambda: leakstain(170, 66) + armchair(128, 146, '#8ab0c8') + pail(166) + plant(200, 146, .7) + signpost(252, 'ท่อห้องบนรั่ว', 'ห้องบนรับผิด', '#3d7ea6')),
+ ('closed-insurer-policy-online', 'cifeed', L, lambda: teaktable(176, 146, 96) + phonepost(150, 72) + cup(196, 116) + closedsignco(254)),
  ('ss-benefits-plus-other-law', 'bbbike', L, lambda: pegboard(118, 82, 74, 38) + counter(150, 120, '#e8c060', '#3d6a9a') + plate(166, 124, 88, 'ร้านอะไหล่จักรยาน', '#3d6a9a') + rightsenv(160, 86, 'ประกันสังคม', '#3d7ea6') + rightsenv(206, 88, 'ค่าชดเชย', '#e8833a') + bicycle(126, 146)),
  ('land-tax-records-hidden-assets', 'ltmove', (40, 290), lambda: pickup(178) + seizetag(160, 120) + hazardtape(100, 141, 186, -3) + signpost(254, 'ห้ามเคลื่อนย้าย', 'ของที่ยึด · คุก ≤ 1 ปี', '#c0392b') + cone(110, 146)),
  ('joint-creditors', 'nqtable', L, lambda: lamp(190, 66, '#f2c94c', 8) + teaktable(190, 146, 124) + cashstack(156) + cashstack(190) + cashstack(224) + plant(118, 146, .7)),

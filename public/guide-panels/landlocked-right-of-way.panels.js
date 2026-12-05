@@ -27,7 +27,7 @@ VCPanels({
   '<rect x="140" y="80" width="80" height="56" fill="#f2d890"/><rect x="140" y="80" width="80" height="56" fill="none" stroke="#8a5a34" stroke-width="2.4" stroke-dasharray="4 3"/>'+
   '<rect y="150" width="360" height="30" fill="#7a7a82"/><path d="M0 165h360" stroke="#f2e8b0" stroke-width="2" stroke-dasharray="14 10"/>'+
   '<g class="cm-pop"><path d="M180 100l-4 8h8z" fill="#d9483b"/><text x="180" y="126" text-anchor="middle" font-size="7" font-weight="900" fill="#8a3a2a" font-family="sans-serif">ไม่มีทางออก</text></g>'+
-  '<g transform="translate(0 24)">'+B(306,'#5a7a9a','#c8946a',3)+M(306,86,1,'worried',false)+'</g>'+
+  '<g transform="translate(0 24)">'+B(306,'#5a7a9a','#c8946a',2)+M(306,86,1,'worried',false)+'</g>'+
   '<path d="M288 150q12-14 18-16q6 2 18 16" stroke="#5a7a9a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="306" cy="134" r="4" fill="#c8946a"/>';},
  // [ภาพประกอบนิทาน ห้องรับแขกยามสายแสงขาวนวล ผนังชมพูหม่น] แผนที่แบ่งแยกที่ดินกางบนโต๊ะ มีเส้นทางสีเขียวผ่านแปลงพี่ ป้าย "ฟรี" หญิงยิ้มชี้แผนที่ (น้องม้วนขวา)
  rosplit:function(k){
@@ -112,6 +112,6 @@ VCPanels({
   '<g fill="#a86ac8">'+[40,58,76,96].map(function(x){return '<circle cx="'+x+'" cy="'+(124-(x%3)*3)+'" r="5"/>';}).join('')+'</g><path d="M36 132h66" stroke="#5a8a3a" stroke-width="6"/>'+
   '<g filter="url(#wsh'+k+')"><path d="M106 128h26l-4 14h-18z" fill="#e8a03a"/></g><ellipse cx="119" cy="128" rx="13" ry="3" fill="#b8b4ac"/>'+
   '<path d="M232 132v-26" stroke="#6a4a2a" stroke-width="3"/><g filter="url(#wsh'+k+')"><rect x="208" y="92" width="48" height="16" rx="2" fill="#fff"/></g><rect data-tape="1" x="224.0" y="89.0" width="16.0" height="6" rx="1" fill="#f6e3a0" opacity=".9" transform="rotate(4 232.0 92.0)"/><text x="232" y="103" text-anchor="middle" font-size="6.4" font-weight="900" fill="#2e6a3a" font-family="sans-serif">ออกเงินเอง</text>'+
-  '<g transform="translate(0 24)">'+B(306,'#3a8a7a','#c8946a',3)+M(306,86,1,'smile',false)+'</g>'+
+  '<g transform="translate(0 24)">'+B(306,'#3a8a7a','#c8946a',0)+M(306,86,1,'smile',false)+'</g>'+
   '<path d="M288 150q-12-20 -6-40M324 150q12-20 6-40" stroke="#3a8a7a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="282" cy="108" r="3.6" fill="#c8946a"/><circle cx="330" cy="108" r="3.6" fill="#c8946a"/>';}
 });

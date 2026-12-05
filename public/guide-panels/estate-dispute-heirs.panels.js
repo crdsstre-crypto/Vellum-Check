@@ -25,7 +25,7 @@ VCPanels({
   return '<defs>'+WD+MD+'<linearGradient id="esh1'+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9aac"/><stop offset="1" stop-color="#b4bcc8"/></linearGradient></defs><rect width="360" height="180" fill="url(#esh1'+k+')"/>'+
   '<g filter="url(#wsh'+k+')"><rect x="130" y="30" width="80" height="70" rx="3" fill="#cfdcea"/></g><path d="M170 30v70M130 65h80" stroke="#8a6a4a" stroke-width="3"/><rect x="130" y="30" width="80" height="70" rx="3" fill="none" stroke="#8a6a4a" stroke-width="4"/><g fill="#9ab8d8">'+[[142,44],[156,58],[186,40],[196,76],[148,84],[184,90]].map(function(p){return '<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="1.4" ry="3"/>';}).join('')+'</g>'+
   '<rect y="146" width="360" height="34" fill="#7a5a3e"/><g filter="url(#wsh'+k+')"><rect x="120" y="116" width="100" height="30" rx="4" fill="#a05a3a"/></g><rect x="126" y="110" width="88" height="10" rx="4" fill="#b86a46"/>'+
-  '<g transform="translate(0 24)">'+B(292,'#4a6a4a','#c8946a',3)+M(292,86,1,'firm',false)+'</g>'+
+  '<g transform="translate(0 24)">'+B(292,'#4a6a4a','#c8946a',0)+M(292,86,1,'firm',false)+'</g>'+
   '<g transform="translate(0 16)"><g filter="url(#wsh'+k+')"><rect x="276" y="124" width="34" height="24" rx="2" fill="#6a7480"/></g><rect x="276" y="124" width="34" height="6" fill="#545c66"/><circle cx="293" cy="138" r="3" fill="#e8c040"/><rect x="282" y="116" width="22" height="10" fill="#fffdf6" transform="rotate(-6 293 121)"/>'+
   '<path d="M270 150q-4-14 8-20M314 150q4-14 -8-20" stroke="#4a6a4a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="279" cy="130" r="3.6" fill="#c8946a"/><circle cx="307" cy="130" r="3.6" fill="#c8946a"/></g>';},
  // [ภาพประกอบนิทาน ห้องทำงานทนายยามบ่าย ผนังเขียวหม่น ชั้นแฟ้ม] สมุดบัญชีมรดกเปิด ปฏิทินวงเลข 15 นาฬิกาทราย หญิงถือรายการ (น้องม้วนขวา)
@@ -57,7 +57,7 @@ VCPanels({
   '<g filter="url(#wsh'+k+')"><path d="M160 134l40-6 40 6v-34l-40-6-40 6z" fill="#fffdf6"/></g><path d="M200 128V94" stroke="#c8b898"/><g stroke="#b8a888" stroke-width="1">'+[104,110,116,122].map(function(y){return '<path d="M168 '+y+'h26M206 '+y+'h26"/>';}).join('')+'</g>'+
   '<g filter="url(#wsh'+k+')"><rect x="250" y="98" width="34" height="34" rx="3" fill="#fff"/></g><rect data-tape="1" x="260.9" y="95.0" width="12.2" height="6" rx="1" fill="#f6e3a0" opacity=".9" transform="rotate(4 267.0 98.0)"/><rect x="250" y="98" width="34" height="9" rx="2" fill="#d9483b"/><text x="267" y="125" text-anchor="middle" font-size="13" font-weight="900" fill="#3a2a20" font-family="sans-serif">15</text><circle cx="267" cy="120" r="11" fill="none" stroke="#d9483b" stroke-width="1.6"/>'+
   '<g transform="translate(300 106)"><path d="M0 0h16l-6 12 6 12H0l6-12z" fill="#e8dcc0" stroke="#8a6a3a" stroke-width="1.4"/><path d="M3 22h10l-5-6z" fill="#d8a848"/></g>'+
-  '<g transform="translate(0 24)">'+B(80,'#b04a6a','#e8b896',3)+W(80,86,1,'firm')+'</g>'+
+  '<g transform="translate(0 24)">'+B(80,'#b04a6a','#e8b896',0)+W(80,86,1,'firm')+'</g>'+
   '<path d="M62 150q-8-12 2-24M98 150q10-12 4-30" stroke="#b04a6a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="65" cy="125" r="3.6" fill="#e8b896"/><circle cx="102" cy="119" r="3.6" fill="#e8b896"/>';},
  // [ภาพประกอบนิทาน ห้องเก็บของมืดสลัวมีลำแสงไฟฉายสีเหลืองส่อง] หีบไม้เปิดแง้มเห็นทองคำและสมุดบัญชีที่ถูกซ่อนใต้ผ้าคลุม (น้องม้วนกลาง)
  eshide:function(k){

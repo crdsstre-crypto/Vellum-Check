@@ -113,6 +113,6 @@ VCPanels({
   '<g filter="url(#wsh'+k+')"><rect x="96" y="126" width="140" height="8" rx="2" fill="#8a5a34"/></g><path d="M104 134v12M228 134v12" stroke="#6a4224" stroke-width="4"/>'+
   '<g transform="rotate(-5 150 112)"><g filter="url(#wsh'+k+')"><rect x="124" y="94" width="52" height="32" fill="#fffdf6"/></g><text x="150" y="103" text-anchor="middle" font-size="4.4" font-weight="900" fill="#3a2a20" font-family="sans-serif">คำสั่งศาล</text><text x="150" y="111" text-anchor="middle" font-size="4" font-weight="900" fill="#5a3a1a" font-family="sans-serif">ตั้งผู้จัดการมรดก</text><circle cx="166" cy="120" r="4" fill="none" stroke="#c9a040" stroke-width="1.4"/></g>'+
   '<g filter="url(#wsh'+k+')"><rect x="184" y="108" width="22" height="18" rx="1" fill="#2e6aa8"/><rect x="210" y="104" width="22" height="22" fill="#fbf2d8"/></g><circle cx="226" cy="120" r="2.4" fill="#d9483b"/>'+
-  '<g transform="translate(0 24)">'+B(304,'#c87a4a','#e8b896',3)+W(304,86,1,'smile')+'</g>'+
+  '<g transform="translate(0 24)">'+B(304,'#c87a4a','#e8b896',0)+W(304,86,1,'smile')+'</g>'+
   '<path d="M286 150q-6-10-6-20M322 150q6-10 6-20" stroke="#c87a4a" stroke-width="7" fill="none" stroke-linecap="round"/><g transform="rotate(-4 304 132)"><g filter="url(#wsh'+k+')"><rect x="284" y="122" width="40" height="22" rx="2" fill="#5a8a6a"/></g><rect x="288" y="126" width="32" height="14" fill="#fffdf6"/></g><circle cx="281" cy="131" r="3.6" fill="#e8b896"/><circle cx="327" cy="131" r="3.6" fill="#e8b896"/>';}
 });

@@ -56,7 +56,7 @@ VCPanels({
   '<g filter="url(#wsh'+k+')"><rect x="150" y="98" width="90" height="46" fill="#9aa4ac"/></g><path d="M144 100l50-18 52 18z" fill="#7a848c"/><g stroke="#86909a" stroke-width="1.2">'+[160,172,184,196,208,220,232].map(function(x){return '<path d="M'+x+' 100v44"/>';}).join('')+'</g><rect x="184" y="116" width="20" height="28" fill="#5a4a3a"/>'+
   '<path d="M120 150L270 112" stroke="#d9483b" stroke-width="1.6" stroke-dasharray="5 3"/><g fill="#d9483b"><rect x="118" y="142" width="4" height="12"/><rect x="268" y="104" width="4" height="12"/></g>'+
   '<g class="cm-pop"><path d="M216 92l6-12 6 12z" fill="#f2c94c" stroke="#c9962a"/><text x="222" y="91" text-anchor="middle" font-size="6" font-weight="900" fill="#8a4a12">!</text></g>'+
-  '<g transform="translate(0 24)">'+B(70,'#a05aa0','#e8b896',3)+W(70,86,1,'worried')+'</g>'+
+  '<g transform="translate(0 24)">'+B(70,'#a05aa0','#e8b896',0)+W(70,86,1,'worried')+'</g>'+
   '<path d="M52 150q-6-12 2-24M88 150q6-12 -2-24" stroke="#a05aa0" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="55" cy="124" r="3.6" fill="#e8b896"/><circle cx="85" cy="124" r="3.6" fill="#e8b896"/>';},
  // [ภาพประกอบนิทาน โต๊ะสำนักงานที่ดินยามเช้า ผนังฟ้าอ่อน] ซ้าย: แปลงที่ดินจำลองมีบ้าน กลาง: หนังสือ "สิทธิเหนือพื้นดิน" ตราครุฑ ขวา: แฟ้มทะเบียน (น้องม้วนกลาง)
  olright:function(k){

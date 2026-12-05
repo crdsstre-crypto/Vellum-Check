@@ -28,7 +28,7 @@ VCPanels({
   '<path d="M84 58h170" stroke="#8a8a92" stroke-width="2"/>'+hg+
   '<rect y="146" width="360" height="34" fill="#d8dcd8"/><g stroke="#c4c8c4" stroke-width="1"><path d="M0 160h360M60 146v34M150 146v34M240 146v34"/></g>'+wm+
   '<g class="sc-steam" fill="#fff" opacity=".6"><circle cx="210" cy="104" r="5"/><circle cx="216" cy="96" r="4"/><circle cx="212" cy="88" r="3"/></g>'+
-  '<g transform="translate(0 24)">'+B(306,'#5a7ab0','#e8b896',3)+W(306,86,1,'worried')+'</g>'+
+  '<g transform="translate(0 24)">'+B(306,'#5a7ab0','#e8b896',0)+W(306,86,1,'worried')+'</g>'+
   '<path d="M290 150q-14-8-22-22M322 150q6-12 2-24" stroke="#5a7ab0" stroke-width="7" fill="none" stroke-linecap="round"/>'+
   '<g transform="rotate(-8 252 114)"><g filter="url(#wsh'+k+')"><path d="M236 102l8-6h16l8 6 8 6-6 6-4-4v22h-28v-22l-4 4-6-6z" fill="#d88aa0"/></g><path d="M244 112h24M244 118h24M244 124h24" stroke="#e8a8b8" stroke-width="1.4" stroke-dasharray="2 2"/><path d="M242 128q8 4 26-2" stroke="#b86a80" stroke-width="2" fill="none"/></g><circle cx="267" cy="127" r="3.6" fill="#e8b896"/><circle cx="324" cy="125" r="3.6" fill="#e8b896"/>';},
  // [ภาพประกอบนิทาน ตู้ร้านซ่อมมือถือในห้างยามค่ำ ไฟนีออนฟ้าชมพู ตู้กระจกโชว์เคส อะไหล่บนผนังเพกบอร์ด] ป้าย "ทางร้านไม่รับผิดชอบ" ติดผนังมีเครื่องหมายคำถาม ชายถือมือถือจอร้าว (น้องม้วนขวา)

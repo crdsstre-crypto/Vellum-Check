@@ -29,7 +29,7 @@ VCPanels({
   '<g filter="url(#wsh'+k+')"><path d="M150 120l4-10h32l4 10z" fill="#d8b050"/></g>'+lo(160,110)+lo(170,106)+lo(180,110)+
   '<rect x="124" y="94" width="6" height="26" fill="#fff4dc"/><rect x="210" y="94" width="6" height="26" fill="#fff4dc"/><g class="cm-pop"><ellipse cx="127" cy="90" rx="2.6" ry="5" fill="#ffc040"/><ellipse cx="213" cy="90" rx="2.6" ry="5" fill="#ffc040"/></g>'+
   '<g transform="rotate(-6 70 132)"><g filter="url(#wsh'+k+')"><rect x="52" y="122" width="36" height="20" fill="#fffdf6"/></g><path d="M56 128h24M56 133h18" stroke="#c8b898"/></g><g transform="rotate(8 92 134)"><rect x="80" y="126" width="26" height="16" fill="#fffaf0"/></g>'+
-  '<g transform="translate(0 24)">'+B(304,'#3a3a46','#e8b896',3)+W(304,86,1,'worried')+'</g>'+
+  '<g transform="translate(0 24)">'+B(304,'#3a3a46','#e8b896',0)+W(304,86,1,'worried')+'</g>'+
   '<path d="M286 150q-4-14 10-22M322 150q4-14 -10-22" stroke="#3a3a46" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="292" y="122" width="20" height="10" rx="3" fill="#fff"/><circle cx="296" cy="128" r="3.6" fill="#e8b896"/><circle cx="312" cy="128" r="3.6" fill="#e8b896"/>';},
  // [ภาพประกอบนิทาน ห้องนั่งเล่นยามสายแสงฟ้าอ่อน ผนังฟ้าหม่น] กรอบรูปครอบครัวมีโบว์ดำ เด็กเล็กสองคนนั่งบนพรม หญิงมั่นคงยืนชี้ (น้องม้วนขวา)
  wdkid:function(k){
@@ -114,6 +114,6 @@ VCPanels({
   '<path d="M90 50l80-26 80 26z" fill="#e8e4dc"/><rect x="96" y="50" width="148" height="8" fill="#d8d4cc"/><g fill="#f4f2ec">'+[106,134,162,190,218].map(function(x){return '<rect x="'+x+'" y="58" width="12" height="80"/>';}).join('')+'</g>'+
   '<rect x="70" y="138" width="200" height="8" fill="#e0dcd4"/><rect x="56" y="146" width="228" height="8" fill="#d4d0c8"/><rect y="154" width="360" height="26" fill="#c8c4bc"/>'+
   '<g transform="translate(40 66)"><g filter="url(#wsh'+k+')"><rect width="44" height="42" rx="3" fill="#fff"/></g><rect width="44" height="11" rx="2" fill="#c0503a"/><text x="22" y="33" text-anchor="middle" font-size="12" font-weight="900" fill="#3a2a20" font-family="sans-serif">1 ปี</text></g>'+
-  '<g transform="translate(0 24)">'+B(304,'#2e6a8a','#c8946a',3)+M(304,86,1,'smile',false)+'</g>'+
+  '<g transform="translate(0 24)">'+B(304,'#2e6a8a','#c8946a',0)+M(304,86,1,'smile',false)+'</g>'+
   '<g transform="translate(0 14)"><path d="M286 150q-8-10-8-20M322 150q8-10 8-20" stroke="#2e6a8a" stroke-width="7" fill="none" stroke-linecap="round"/><g filter="url(#wsh'+k+')"><rect x="282" y="120" width="44" height="26" rx="2" fill="#e8a03a"/></g><rect x="286" y="124" width="36" height="18" fill="#fffdf6"/><circle cx="279" cy="131" r="3.6" fill="#c8946a"/><circle cx="329" cy="131" r="3.6" fill="#c8946a"/></g>';}
 });

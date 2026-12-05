@@ -116,6 +116,6 @@ VCPanels({
   '<rect y="142" width="360" height="38" fill="#a8b88a"/><rect x="106" y="92" width="188" height="50" fill="#e8d8c8"/><g clip-path="url(#nbe2'+k+')">'+br+'</g><rect x="104" y="88" width="192" height="6" rx="2" fill="#d8c8b4"/>'+
   '<path d="M200 94l-6 12 8 8-6 12 4 14" stroke="#4a3a30" stroke-width="1.8" fill="none"/>'+
   '<g fill="#5a9a4a"><circle cx="130" cy="84" r="8"/><circle cx="146" cy="82" r="9"/><circle cx="262" cy="84" r="9"/></g>'+
-  '<g transform="translate(0 24)">'+B(312,'#4a7aa0','#e8b896',3)+W(312,86,1,'smile')+'</g>'+
+  '<g transform="translate(0 24)">'+B(312,'#4a7aa0','#e8b896',0)+W(312,86,1,'smile')+'</g>'+
   '<g transform="translate(0 16)"><path d="M294 150q-6-12 -2-22M330 150q6-12 2-22" stroke="#4a7aa0" stroke-width="7" fill="none" stroke-linecap="round"/><g transform="rotate(-5 312 132)"><g filter="url(#wsh'+k+')"><rect x="294" y="122" width="36" height="26" fill="#fffdf6"/></g><path d="M298 128h26M298 134h20M298 140h22" stroke="#c8b898"/></g><circle cx="292" cy="128" r="3.6" fill="#e8b896"/><circle cx="332" cy="128" r="3.6" fill="#e8b896"/></g>';}
 });
