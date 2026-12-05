@@ -120,8 +120,8 @@
       "panel": {
         "scene": "cdoffice",
         "mood": "nod+relief+coin+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เหลือเท่าไร **แบ่งตามส่วน**"
       },
       "items": [

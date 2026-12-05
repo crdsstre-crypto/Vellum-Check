@@ -120,8 +120,8 @@
       "panel": {
         "scene": "ioffice2",
         "mood": "thumb+relief+badge+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ต้องเป็น **ผู้ตรวจสอบ**"
       },
       "items": [

@@ -2885,6 +2885,35 @@ RECIPES[:0] = [
  ('building-rule-query-local', 'bqorder', (-20, 380), lambda: BG('outdoor', 'L') + big(notice_door(124), 124, 1.0) + sign2(226, 'ปิดคำสั่งไว้', '3 วัน ถือว่าทราบ', '#c0392b')),
 ]
 
+# ชุด v40 (เรื่อง 440–446)
+def bulbdoc(x, y=116):
+    return doc2(x, y-36, 'คำขอสิทธิบัตร', '#e07f1f') + f'<circle cx="{x+16}" cy="{y-46}" r="7" fill="#ffd84a" stroke="#e0a020"/><rect x="{x+13}" y="{y-40}" width="6" height="4" fill="#9aa0aa"/>'
+def guitar(x, y=146):
+    return shadow(x, y, 12, .12) + f'<g transform="rotate(-12 {x} {y})"><ellipse cx="{x}" cy="{y-14}" rx="12" ry="14" fill="#c8783a"/><ellipse cx="{x}" cy="{y-30}" rx="9" ry="10" fill="#c8783a"/><circle cx="{x}" cy="{y-18}" r="3.6" fill="#3a2414"/><rect x="{x-2}" y="{y-72}" width="4" height="40" fill="#6a4426"/><rect x="{x-3.6}" y="{y-80}" width="7" height="9" rx="1" fill="#3a2414"/></g>'
+RECIPES[:0] = [
+ ('patent-fees-both-types-state-use', 'pfkitchen', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(132, 146, 66) + bulbdoc(128, 116), 132, 1.1) + sign2(226, 'ยื่นคำขอ', 'ค่าธรรมเนียม 1,000 บาท', '#e07f1f')),
+ ('patent-fees-both-types-state-use', 'pfoffice', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + twoforms(218, 116), 218, 1.12) + sign2(124, 'ยื่นซ้อนสองแบบ', 'นับเป็นอนุสิทธิบัตร', '#7a5ab0')),
+ ('patent-fees-both-types-state-use', 'pfgov', (-20, 380), lambda: BG('gov', 'L') + big(daydial(130, '60', 'วัน', 146, '#3d7ea6'), 130, 1.35) + sign2(226, 'รัฐใช้สิทธิบัตร', 'อุทธรณ์ค่าตอบแทน 60 วัน', '#3d7ea6')),
+ ('band-performer-moral-rights', 'brcafe', (-20, 380), lambda: BG('shop', 'L') + big(guitar(108) + mic(146), 126, 1.15) + sign2(226, 'นักดนตรีหลายคน', 'ตั้งตัวแทนร่วมได้', '#3d7ea6')),
+ ('band-performer-moral-rights', 'brstage', (-20, 380), lambda: BG('shop', 'R') + big(emptystage(218), 218, 0.95) + sign2(124, 'ตัดต่อคลิปวง', 'ห้ามบิดเบือนจนเสียชื่อ', '#c0392b')),
+ ('band-performer-moral-rights', 'broffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'สัญญาจ้างวง', '#2e8a6a') + stamp(154, 116, '#2e8a6a'), 132, 1.12) + sign2(226, 'ตกลงกับวง', 'ทำเป็นหนังสือ', '#2e8a6a')),
+ ('condo-dissolution-liquidation', 'cdspa', (-20, 380), lambda: BG('cosmetic', 'L') + big(teaktable(132, 146, 66) + spatowels(132, 116), 132, 1.15) + sign2(226, 'เลิกอาคารชุด', 'จดทะเบียนใน 30 วัน', '#3d7ea6')),
+ ('condo-dissolution-liquidation', 'cdtitle', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(218, 146, 70) + doc2(206, 80, 'หนังสือห้องชุด', '#c0392b') + label(240, 108, 'คืน 30 วัน', bg='#c0392b', fg='#fff', fs=5.6), 218, 1.1) + sign2(124, 'ส่งคืนหนังสือห้องชุด', 'ภายใน 30 วัน', '#c0392b')),
+ ('condo-dissolution-liquidation', 'cdoffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + coinstacks(132, 116), 132, 1.15) + sign2(226, 'เงินที่เหลือ', 'แบ่งตามส่วนห้อง', '#2e8a6a')),
+ ('fire-zone-redevelopment-plan', 'fpdessert', (-20, 380), lambda: BG('bakery', 'L') + big(daydial(128, '45', 'วัน', 146, '#e07f1f'), 128, 1.35) + sign2(226, 'แผนปรับปรุงเขต', 'รู้ผลใน 45 วัน', '#e07f1f')),
+ ('fire-zone-redevelopment-plan', 'fpzone', (-20, 380), lambda: BG('outdoor', 'R') + big(meshfence(176, 262) + sootwall(218, 146, 70), 218, 1.0) + sign2(124, 'ขยายห้ามสร้าง', 'อีก 60 วัน', '#c0392b')),
+ ('fire-zone-redevelopment-plan', 'fpoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + firemap(132, 70, 56, 40), 132, 1.0) + sign2(226, 'ถูกเวนคืน', 'ตาม กม.เวนคืน', '#5a5f6a')),
+ ('fire-zone-45-day-ban', 'fzsilk', (-20, 380), lambda: BG('shop', 'L') + big(fabricrolls(124), 124, 1.05) + sign2(226, 'ร้านในย่านไฟไหม้', 'ดูประกาศเขตเพลิงไหม้', '#e07f1f')),
+ ('fire-zone-45-day-ban', 'fzruins', (-20, 380), lambda: BG('outdoor', 'R') + big(burnt(216, 146, 70, 62), 216, 1.0) + sign2(124, 'เขตเพลิงไหม้', 'ห้ามสร้าง 45 วัน', '#c0392b')),
+ ('fire-zone-45-day-ban', 'fzoffice', (-20, 380), lambda: BG('home', 'L') + big(bigcal(124, 70, 'ม.ค.', ('15',)), 124, 1.1) + sign2(226, 'นับวันไว้', 'ครบ 45 วันค่อยสร้าง', '#3d7ea6')),
+ ('building-inspector-site-visit', 'ikorean', (-20, 380), lambda: BG('menu:ปิ้งย่างเกาหลี', 'L') + big(teaktable(132, 146, 66) + kbbq(132, 116), 132, 1.15) + sign2(226, 'นายช่างเข้าตรวจ', 'ได้ช่วงกลางวัน', '#e07f1f')),
+ ('building-inspector-site-visit', 'icounter', (-20, 380), lambda: BG('warehouse', 'R') + big(ladder(204, 146, 64) + hardhat(244), 220, 1.05) + sign2(124, 'ใช้อาคารผิดประเภท', 'เข้าตรวจได้', '#c0392b')),
+ ('building-inspector-site-visit', 'ioffice2', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'ใบผู้ตรวจสอบอาคาร', '#3d7ea6') + nameplate(154, 116, 'วิศวกร'), 132, 1.1) + sign2(226, 'คนตรวจอาคาร', 'ต้องเป็นผู้ตรวจสอบ', '#3d7ea6')),
+ ('land-tax-letter-delivery-extension', 'tlplants', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + govenvelope(124, 116) + plant(154, 116, .6), 132, 1.15) + sign2(226, 'เจ้าของไม่อยู่', 'คนในร้านรับแทนได้', '#2e8a6a')),
+ ('land-tax-letter-delivery-extension', 'tldoor', (-20, 380), lambda: BG('outdoor', 'R') + big(notice_door(218), 218, 1.0) + sign2(124, 'ปิดหนังสือหน้าร้าน', '7 วัน ถือว่ารับ', '#e07f1f')),
+ ('land-tax-letter-delivery-extension', 'tloffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'ขอขยายเวลา', '#7a5ab0') + hourglass(156, 116), 132, 1.12) + sign2(226, 'ขอขยายเวลา', 'ก่อนครบกำหนด', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

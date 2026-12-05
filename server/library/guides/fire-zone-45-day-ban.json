@@ -126,8 +126,8 @@
       "panel": {
         "scene": "fzoffice",
         "mood": "fold+relief+calendar+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "นับ **45 วัน**ไว้"
       },
       "items": [
