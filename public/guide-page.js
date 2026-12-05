@@ -1086,19 +1086,47 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
       <span class="gd-mc-b"><small>${g.categoryIcon ? esc(g.categoryIcon) + ' ' : ''}${esc(g.category)}</small><b>${esc(g.title)}</b>${extra}</span></a>`;
   const mprog = slug => { const pc = progOf(slug); return pc >= 3 ? `<span class="gd-mc-p${pc >= 100 ? ' done' : ''}"><i style="width:${Math.min(100, pc)}%"></i></span>` : ''; };
   const qcard = x => `<a class="gd-mc gd-mq" href="/guide/${esc(x.slug)}#${esc(x.id)}"><span class="gd-mq-q">Q</span><span class="gd-mc-b"><small>${x.categoryIcon ? esc(x.categoryIcon) + ' ' : ''}${esc(x.title.length > 40 ? x.title.slice(0, 40) + '…' : x.title)}</small><b>${esc(x.q)}</b></span></a>`;
+  // ชั้น "ของฉัน" บนหน้ารวม: ต้อนรับ · การ์ด "อ่านต่อ" เด่น · ตัวกรอง (ทั้งหมด/กำลังอ่าน/บันทึกไว้/อ่านจบ) · แถวปัดด้วยนิ้ว
+  const rcard = (g, o = {}) => { const pc = o.pc != null ? o.pc : progOf(g.slug); const done = pc >= 100;
+    return `<a class="gd-rc" href="/guide/${esc(g.slug)}"><span class="gd-rc-img" aria-hidden="true">${scene(g.scene, 'r' + (++mk)) || mascot(g.mood, 56)}</span>
+      <span class="gd-rc-b"><small>${esc(g.category || '')}</small><b>${esc(g.title)}</b>
+      <span class="gd-rc-m">${pc >= 3 ? `<span class="gd-rc-bar${done ? ' done' : ''}"><i style="--w:${Math.min(100, pc)}%"></i></span><em>${done ? 'อ่านจบแล้ว' : `${toTh(pc)}%`}</em>` : `<em class="z">${o.t ? ago(o.t) : 'ยังไม่ได้เริ่มอ่าน'}</em>`}</span>
+      <span class="gd-rc-go">${done ? 'อ่านอีกครั้ง' : pc >= 3 ? 'อ่านต่อ' : 'เปิดอ่าน'}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>`; };
   function shelves(show) {
     if (!show) return '';
-    const sv = savedList(), qs = qsList(), reading = Object.entries(progAll()).filter(([, v]) => v.p >= 3 && v.p < 100 && v.c).sort((a, b) => b[1].t - a[1].t).map(([, v]) => v.c);
-    const hist = histAll().filter(x => x.c).slice(0, 12);
-    if (!sv.length && !qs.length && !reading.length && !hist.length) return '';
-    const more = (n, tab) => `<a class="gd-mc gd-mc-more" href="/guide?mine=${tab}"><b>ดูทั้งหมด</b><small>${toTh(n)} รายการ →</small></a>`;
-    const row = (icon, title, n, tab, cards) => `<div class="gd-shelf"><h3><span aria-hidden="true">${icon}</span>${title}<span class="gd-sec-n">${toTh(n)}</span><a href="/guide?mine=${tab}">ดูทั้งหมด ›</a></h3><div class="gd-shelf-row" tabindex="0">${cards}</div></div>`;
-    return `<section class="gd-sec gd-saved gd-mine"><h2><span class="gd-ic" aria-hidden="true">🗂️</span>ของฉัน<a class="gd-mine-all" href="/guide?mine=saved">จัดการทั้งหมด ›</a></h2>
-      ${hist.length ? row('🕘', 'อ่านล่าสุด', histAll().length, 'history', hist.slice(0, 8).map(x => mcard(x.c, mprog(x.slug) + `<span class="gd-mc-ago">${ago(x.t)}</span>`)).join('') + (histAll().length > 8 ? more(histAll().length, 'history') : '')) : ''}
-      ${reading.length ? row('📖', 'อ่านค้างไว้', reading.length, 'reading', reading.slice(0, 8).map(g => mcard(g, mprog(g.slug))).join('') + (reading.length > 8 ? more(reading.length, 'reading') : '')) : ''}
-      ${sv.length ? row('⭐', 'เรื่องที่บันทึก', sv.length, 'saved', sv.slice(0, 8).map(g => mcard(g, mprog(g.slug))).join('') + (sv.length > 8 ? more(sv.length, 'saved') : '')) : ''}
-      ${qs.length ? row('📌', 'ข้อที่บันทึก', qs.length, 'qs', qs.slice(0, 8).map(qcard).join('') + (qs.length > 8 ? more(qs.length, 'qs') : '')) : ''}</section>`;
+    const pa = progAll(), sv = savedList(), qs = qsList();
+    const reading = Object.entries(pa).filter(([, v]) => v.p >= 3 && v.p < 100 && v.c).sort((a, b) => b[1].t - a[1].t).map(([, v]) => ({ ...v.c, _t: v.t }));
+    const done = Object.entries(pa).filter(([, v]) => v.p >= 100 && v.c).sort((a, b) => b[1].t - a[1].t).map(([, v]) => ({ ...v.c, _t: v.t }));
+    const hist = histAll().filter(x => x.c);
+    if (!sv.length && !qs.length && !reading.length && !hist.length && !done.length) return '';
+    const cont = reading[0] || (hist[0] && progOf(hist[0].slug) < 100 ? { ...hist[0].c, _t: hist[0].t } : null);
+    const cpc = cont ? progOf(cont.slug) : 0;
+    const hero = cont ? `<a class="gd-cont" href="/guide/${esc(cont.slug)}"><span class="gd-cont-img" aria-hidden="true">${scene(cont.scene, 'h' + (++mk)) || mascot(cont.mood, 72)}</span>
+      <span class="gd-cont-b"><small class="gd-cont-k">อ่านต่อจากครั้งก่อน${cont._t ? ` · ${ago(cont._t)}` : ''}</small><b>${esc(cont.title)}</b><small class="gd-cont-c">${esc(cont.category || '')}</small>
+      ${cpc >= 3 ? `<span class="gd-cont-p"><span class="gd-rc-bar"><i style="--w:${Math.min(100, cpc)}%"></i></span><em>อ่านแล้ว ${toTh(cpc)}%</em></span>` : ''}
+      <span class="gd-cont-go">อ่านต่อ<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>` : '';
+    const more = (n, tab) => `<a class="gd-rc gd-rc-more" href="/guide?mine=${tab}"><b>ดูทั้งหมด</b><small>${toTh(n)} รายการ</small></a>`;
+    const EMPTY = { reading: 'ยังไม่มีเรื่องที่อ่านค้าง · เปิดอ่านคู่มือแล้วจะกลับมาต่อได้ที่นี่', saved: 'ยังไม่ได้บันทึกเรื่องไหน · กด ☆ บนการ์ดเพื่อเก็บไว้อ่านทีหลัง', done: 'ยังไม่มีเรื่องที่อ่านจบ · อ่านให้จบสักเรื่อง แล้วจะเห็นที่นี่', qs: '' };
+    const panel = (k, items, tab, mk2, on) => `<div class="gd-mrow" data-mp="${k}"${on ? '' : ' hidden'}>${items.length ? `<div class="gd-shelf-row gd-rrow" tabindex="0" aria-label="รายการ">${items.slice(0, 8).map(mk2).join('')}${items.length > 8 ? more(items.length, tab) : ''}</div>` : `<p class="gd-mrow-e">${mascot('curious', 40)}<span>${EMPTY[k]}</span></p>`}</div>`;
+    const tabs = [['all', 'ทั้งหมด', hist.length], ['reading', 'กำลังอ่าน', reading.length], ['saved', 'บันทึกไว้', sv.length], ['done', 'อ่านจบแล้ว', done.length]].concat(qs.length ? [['qs', 'ข้อที่บันทึก', qs.length]] : []);
+    const first = hist.length ? 'all' : reading.length ? 'reading' : sv.length ? 'saved' : done.length ? 'done' : 'qs';
+    return `<section class="gd-sec gd-saved gd-mine gd-mine2">
+      <div class="gd-m2-h"><div><small class="gd-m2-hi">ยินดีต้อนรับกลับมา</small><h2>ของฉัน</h2><p>เรื่องที่คุณอ่านและบันทึกไว้ รวมไว้ในที่เดียว</p></div><a class="gd-mine-all" href="/guide?mine=saved">จัดการ<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      ${hero}
+      <div class="gd-mchips" role="tablist" aria-label="กรองรายการของฉัน">${tabs.map(([k, l, n]) => `<button type="button" role="tab" data-mt="${k}" aria-selected="${k === first}">${l}<b>${toTh(n)}</b></button>`).join('')}</div>
+      ${panel('all', hist, 'history', x => rcard(x.c, { t: x.t }), first === 'all')}
+      ${panel('reading', reading, 'reading', g => rcard(g, { t: g._t }), first === 'reading')}
+      ${panel('saved', sv, 'saved', g => rcard(g), first === 'saved')}
+      ${panel('done', done, 'done', g => rcard(g, { t: g._t }), first === 'done')}
+      ${qs.length ? panel('qs', qs, 'qs', qcard, first === 'qs') : ''}</section>`;
   }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.gd-mchips [data-mt]'); if (!b) return;
+    const sec = b.closest('.gd-mine2');
+    sec.querySelectorAll('[data-mt]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    sec.querySelectorAll('[data-mp]').forEach(x => { x.hidden = x.dataset.mp !== b.dataset.mt; });
+    sec.querySelector(`[data-mp="${b.dataset.mt}"] .gd-rrow`)?.scrollTo({ left: 0 });
+  });
 
   // ---------- หน้า "ของฉัน" (/guide?mine=saved|qs|reading|done) ----------
   // ประวัติแบ่งตามวัน: วันนี้ / เมื่อวาน / ก่อนหน้านี้
