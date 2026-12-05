@@ -1495,6 +1495,56 @@ RECIPES[:0] = [
  ('commercial-registration-sign-change', 'rsrevoke', (-20, 380), lambda: BG('warehouse', 'L') + big(sealedbox(112, 146, 40, 28) + sealedbox(138, 146, 30, 22), 128, 1.15) + sign2(226, 'ขายของปลอม', 'ถูกถอนทะเบียนได้', '#c0392b')),
 ]
 
+# ชุด v15 (เรื่อง 615–621)
+def photoframe_bw(x, y):
+    return (f'<g filter="{SH}"><rect x="{x-14}" y="{y}" width="28" height="34" rx="1.5" fill="#3a2a20"/></g><rect x="{x-11}" y="{y+3}" width="22" height="28" fill="#d8d4cc"/>'
+            f'<circle cx="{x}" cy="{y+13}" r="5" fill="#8a8580"/><path d="M{x-8} {y+31}q8-14 16 0z" fill="#8a8580"/><path d="M{x-14} {y+2}l8 6M{x+14} {y+2}l-8 6" stroke="#1e1e24" stroke-width="2"/>')
+def newspaper(x, y=116, t='คำพิพากษา'):
+    return (f'<g transform="rotate(-4 {x} {y-14})"><g filter="{SH}"><rect x="{x-18}" y="{y-28}" width="36" height="28" fill="#f6f2e8"/></g><rect x="{x-15}" y="{y-25}" width="30" height="6" fill="#2a2a32"/>'
+            f'<text x="{x}" y="{y-20.6}" font-size="4.4" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">{t}</text>'
+            + ''.join(f'<rect x="{x-15}" y="{y-16+i*4}" width="{13 if i<3 else 30}" height="1.6" fill="#a8a49a"/>' for i in range(4)) + f'<rect x="{x+1}" y="{y-16}" width="14" height="9" fill="#c8c4ba"/></g>')
+def stampsheet(x, y=116):
+    return (f'<g filter="{SH}"><rect x="{x-16}" y="{y-20}" width="32" height="20" fill="#fff"/></g>' + ''.join(f'<rect x="{x-14+(i%4)*7.4:.1f}" y="{y-18+(i//4)*9}" width="6" height="7.6" fill="{("#e85a5a","#3d7ea6")[(i+i//4)%2]}" stroke="#fff" stroke-dasharray="1 .6" stroke-width=".8"/>' for i in range(8))
+            + f'<path d="M{x-14} {y-18}l26 16" stroke="#2a2a32" stroke-width="1.2"/>')
+def tweezers(x, y=116):
+    return f'<path d="M{x} {y-2}l16-6M{x} {y-2}l16-3" stroke="#8a8f9a" stroke-width="1.6" stroke-linecap="round"/>'
+def showcase_phones(x0, w=120):
+    return counter(x0, w, '#3a4a5a', '#2a3440', y=118) + f'<rect x="{x0+6}" y="122" width="{w-12}" height="14" rx="1" fill="#cfe6f5" opacity=".6"/>' + ''.join(f'<rect x="{x0+12+i*15}" y="124" width="8" height="11" rx="1.5" fill="#2a2a32"/><rect x="{x0+13+i*15}" y="125.4" width="6" height="8" fill="{("#5ab0e0","#f2a03a","#7ab86a")[i%3]}"/>' for i in range(int((w-20)/15)))
+def gardenshears(x, y=116):
+    return f'<path d="M{x-12} {y-2}l14-10M{x-12} {y-10}l14 6" stroke="#8a8f9a" stroke-width="2.4" stroke-linecap="round"/><path d="M{x+2} {y-12}l12 6M{x+2} {y-4}l12-2" stroke="#e85a3a" stroke-width="4" stroke-linecap="round"/>'
+def drone(x, y=116):
+    return (f'<path d="M{x-20} {y-12}h40" stroke="#5a5f6a" stroke-width="2"/><ellipse cx="{x-20}" cy="{y-14}" rx="8" ry="1.6" fill="#8a8f9a"/><ellipse cx="{x+20}" cy="{y-14}" rx="8" ry="1.6" fill="#8a8f9a"/>'
+            f'<g filter="{SH}"><rect x="{x-9}" y="{y-12}" width="18" height="9" rx="3" fill="#e8eef2"/></g><circle cx="{x}" cy="{y-7}" r="2.4" fill="#2a2a32"/><path d="M{x-6} {y-3}l-3 3M{x+6} {y-3}l3 3" stroke="#5a5f6a" stroke-width="1.6"/>')
+def coldroom(x, y=146):
+    return (f'<rect x="{x-30}" y="{y-80}" width="60" height="80" fill="#d8e0e8"/><g filter="{SH}"><rect x="{x-24}" y="{y-74}" width="48" height="74" rx="2" fill="#c8d0d8"/></g>'
+            f'<rect x="{x+14}" y="{y-44}" width="6" height="16" rx="2" fill="#8a8f9a"/><path d="M{x-24} {y-74}l8 6M{x-8} {y-74}l4 5M{x+10} {y-74}l6 5" stroke="#fff" stroke-width="2"/>'
+            f'<rect x="{x-12}" y="{y-66}" width="24" height="12" rx="1" fill="#2a3a4a"/><text x="{x}" y="{y-57.6}" font-size="7" text-anchor="middle" fill="#5ae0f0" font-weight="900" font-family="sans-serif">-18°</text>')
+def glassdoor_chain(x, y=146):
+    return f'<rect x="{x-26}" y="{y-74}" width="52" height="74" fill="#5a6a7a"/><rect x="{x-23}" y="{y-71}" width="22" height="71" fill="#9ac8e0" opacity=".7"/><rect x="{x+1}" y="{y-71}" width="22" height="71" fill="#9ac8e0" opacity=".7"/>' + chain(x-16, y-36) + padlock(x, y-26)
+RECIPES[:0] = [
+ ('defamation-founder-court-notice', 'dddead', (-20, 380), lambda: BG('bakery', 'R') + photoframe_bw(232, 70) + big(teaktable(218, 146, 60) + pastrytray(218, 104), 218, 1.08) + sign2(124, 'ใส่ความคนตาย', 'ลูกหลานฟ้องได้', '#c0392b')),
+ ('defamation-founder-court-notice', 'ddcourt', (-20, 380), lambda: BG('court', 'L') + big(podium(150), 150, 1.3) + sign2(226, 'พูดในศาลเพื่อคดี', 'ไม่ผิดหมิ่นประมาท', '#2e4a7a')),
+ ('defamation-founder-court-notice', 'ddpublish', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + newspaper(152), 152, 1.22) + sign2(226, 'ศาลสั่งได้', 'ลงประกาศคำพิพากษา', '#3d7ea6')),
+ ('foreign-notes-used-stamps', 'fsdollar', (-20, 380), lambda: BG('shop', 'R') + ratesboard(196, 70) + big(counter(186, 72, '#d8f0e4', '#2e7a5a') + cash(222, 106, -6) + cash(232, 108, 8, '#9ab8d8'), 222, 1.08) + sign2(124, 'แบงก์ต่างประเทศปลอม', 'โทษกึ่งหนึ่ง', '#c0392b')),
+ ('foreign-notes-used-stamps', 'fsstamp', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + doc2(124, 80, 'สัญญาเก่า', '#5a6a7a') + stampsheet(162) + tweezers(170, 116), 152, 1.22) + sign2(226, 'ลอกแสตมป์ใช้ซ้ำ', 'คุกไม่เกิน 3 ปี', '#c0392b')),
+ ('foreign-notes-used-stamps', 'fsimport', (-20, 380), lambda: BG('warehouse', 'L') + big(suitcase(108) + teaktable(146, 146, 40) + stampsheet(146), 128, 1.15) + sign2(226, 'ขาย / ใช้แสตมป์ปลอม', 'คุกไม่เกิน 3 ปี', '#c0392b')),
+ ('consumer-no-written-contract', 'cnnowrite', (-20, 380), lambda: BG('outdoor', 'R') + big(scaffold(180, 146, 70, 70) + hardhat(262), 216, 1.0) + sign2(124, 'ไม่มีสัญญากระดาษ', 'แชต+สลิปก็ฟ้องได้', '#3d7ea6')),
+ ('consumer-no-written-contract', 'cngood', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + balance(152, 116), 152, 1.22) + sign2(226, 'ร้านต้องสุจริต', 'ตามมาตรฐานการค้า', '#2e8a6a')),
+ ('consumer-no-written-contract', 'cnofficer', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + folders(140, 116) + doc2(166, 80, 'หมายเรียก', '#3d7ea6'), 152, 1.22) + sign2(226, 'เจ้าพนักงานคดี', 'เรียกเอกสารได้', '#3d7ea6')),
+ ('bribe-investigator-prosecutor', 'bjoffer', (-20, 380), lambda: BG('shop', 'R') + big(showcase_phones(182, 84) + cashenvelope(212, 108), 224, 1.06) + sign2(124, 'จ่ายสินบนคดี', 'คุกไม่เกิน 7 ปี', '#c0392b')),
+ ('bribe-investigator-prosecutor', 'bjbroker', (-20, 380), lambda: BG('menu:คาเฟ่', 'L') + big(teaktable(152, 146, 64) + cup(138, 116) + phonepost(150, 76, 'รู้จักนาย'), 152, 1.22) + sign2(226, 'คนกลางเรียกเงิน', 'คุกไม่เกิน 5 ปี', '#c0392b')),
+ ('bribe-investigator-prosecutor', 'bjreport', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + phonepost(130, 76, '● อัดเสียง') + folders(170, 116), 152, 1.22) + sign2(226, 'ถูกเรียกเงิน', 'อัดเสียง เก็บหลักฐาน', '#2e8a6a')),
+ ('patent-inventive-step-shop', 'pvnew', (-20, 380), lambda: BG('parts', 'R') + big(teaktable(218, 146, 60) + gardenshears(206, 116) + gardenshears(236, 116), 218, 1.08) + sign2(124, 'ต้องใหม่', 'และไม่ง่ายสำหรับช่าง', '#3d7ea6')),
+ ('patent-inventive-step-shop', 'pvstep', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + drone(140) + doc2(166, 80, 'ลับ', '#c0392b'), 152, 1.22) + sign2(226, 'ถูกสั่งปกปิด', 'เปิดเผย คุก ≤ 1 ปี', '#c0392b')),
+ ('patent-inventive-step-shop', 'pvsecret', (-20, 380), lambda: BG('warehouse', 'L') + big(pallets(104) + box(152, 146, 26, 18), 128, 1.15) + sign2(226, 'มีสิทธิบัตรแล้ว', 'ต้องผลิตใช้จริง', '#e07f1f')),
+ ('ip-board-summons-shop', 'ibappeal', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(218, 146, 70) + doc2(200, 80, 'อุทธรณ์', '#3d7ea6') + stamp(240, 116), 218, 1.08) + sign2(124, 'ไม่เห็นด้วย', 'อุทธรณ์ต่อกรรมการ', '#3d7ea6')),
+ ('ip-board-summons-shop', 'ibsummon', (-20, 380), lambda: BG('shop', 'L') + big(shirtrack(122), 122, 1.1) + sign2(226, 'ถูกเรียกเอกสาร', 'ส่งให้ครบ ช่วยร้าน', '#2e8a6a')),
+ ('ip-board-summons-shop', 'ibfine', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + idcard(138, 107, -3) + doc2(162, 80, 'หมายเรียก', '#c0392b'), 152, 1.22) + sign2(226, 'ลิขสิทธิ์เรียกแล้วไม่ไป', 'คุกไม่เกิน 3 เดือน', '#c0392b')),
+ ('customer-locked-in-shop', 'lkcold', (-20, 380), lambda: BG('shop', 'R') + big(glassdoor_chain(214), 214, 1.0) + sign2(124, 'ล็อกร้านขังคนไว้', 'ประมาท คุก ≤ 1 ปี', '#c0392b')),
+ ('customer-locked-in-shop', 'lkclose', (-20, 380), lambda: BG('warehouse', 'L') + big(coldroom(130), 130, 1.0) + sign2(226, 'ติดจนบาดเจ็บสาหัส', 'โทษหนักขึ้น', '#c0392b')),
+ ('customer-locked-in-shop', 'lkharm', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + clipboard(140, 82) + padlock(172, 109), 152, 1.22) + sign2(226, 'ก่อนปิดร้าน', 'เดินตรวจทุกห้อง', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

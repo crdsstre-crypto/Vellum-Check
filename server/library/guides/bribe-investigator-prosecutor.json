@@ -125,8 +125,8 @@
       "panel": {
         "scene": "bjreport",
         "mood": "wave+star+sign+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ถูกเรียกเงิน **เก็บหลักฐาน**"
       },
       "items": [
