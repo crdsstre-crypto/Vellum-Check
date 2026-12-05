@@ -44,3 +44,24 @@ html body .np-seg.np-ready > a.np-a.np-a[aria-current="page"]:not(.np-out), html
 html.gd-dark.lb-lib body .lb-subnav .gd-theme .gd-th-ic, html.lb-lib body .lb-subnav .gd-theme .gd-th-ic { background: none !important; box-shadow: none !important; animation: none !important; width: auto !important; height: auto !important; }
 html.lb-lib body .lb-subnav .gd-theme.is-dark .gd-th-ic svg, html.lb-lib body .lb-subnav .gd-theme .gd-th-ic svg { fill: none !important; stroke: currentColor !important; stroke-width: 1.8 !important; }
 @media (min-width: 1024px) { html body .gd-subnav, html body .lb-subnav { padding-left: clamp(16px, 3.7vw, 48px) !important; padding-right: clamp(16px, 3.7vw, 48px) !important; } }
+/* v2: ขอบไล่สีทอง-ฟ้า · ตัวชี้เงาวาว + แสงวิ่งตอนเปลี่ยน · ไอคอนเด้ง (ชุดเดียวกับตัวสลับมุมมอง) */
+html body .np-seg { padding: 4px; border: 1px solid transparent;
+  background: linear-gradient(180deg, rgba(31, 52, 86, .9), rgba(14, 26, 46, .92)) padding-box,
+    linear-gradient(135deg, rgba(255, 196, 120, .6), rgba(255, 255, 255, .1) 40%, rgba(120, 160, 230, .4)) border-box;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 10px 24px -12px rgba(0, 0, 0, .7); }
+html body .np-ind { top: 4px; bottom: 4px; overflow: hidden;
+  background: linear-gradient(180deg, #FFC676 0%, #F99A36 50%, #EA7B1B 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -2px 4px rgba(170, 70, 0, .25), 0 0 0 1px rgba(255, 200, 130, .45), 0 8px 18px -6px rgba(247, 148, 50, .7); }
+html body .np-ind::before { content: ''; position: absolute; left: 10%; right: 10%; top: 1px; height: 45%; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0)); }
+html body .np-ind::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -50%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-18deg); }
+html body .np-seg.np-shine .np-ind::after { animation: npShine .7s .2s ease; }
+@keyframes npShine { to { left: 120%; } }
+html body .np-seg > a.np-a .np-i svg { transition: transform .35s cubic-bezier(.3, 1.4, .4, 1); }
+html body .np-seg > a.np-a[aria-current="page"] .np-i svg, html body .np-seg > a.np-a.np-go .np-i svg { transform: scale(1.12); }
+html body .np-seg.np-ready > a.np-a.np-a[aria-current="page"]:not(.np-out), html body .np-seg.np-ready > a.np-a.np-a.np-go.np-go { text-shadow: 0 1px 0 rgba(255, 255, 255, .35); }
+html body .np-seg.np-ready > a.np-a.np-a:not([aria-current="page"]):not(.np-go) { color: #A9B8CD !important; }
+html body .np-seg.np-ready > a.np-a.np-a:not([aria-current="page"]):not(.np-go):hover { color: #fff !important; }
+html body .gd-subnav .gd-theme, html body .lb-subnav .gd-theme { border: 1px solid transparent !important;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .14), rgba(255, 255, 255, .03) 70%) padding-box, linear-gradient(135deg, rgba(255, 196, 120, .6), rgba(255, 255, 255, .1) 45%, rgba(120, 160, 230, .4)) border-box !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 18px -10px rgba(0, 0, 0, .7) !important; }
+@media (prefers-reduced-motion: reduce) { html body .np-seg.np-shine .np-ind::after { animation: none; } }

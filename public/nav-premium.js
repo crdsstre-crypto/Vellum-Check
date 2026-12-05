@@ -27,7 +27,7 @@
     if (!a) { ind.style.opacity = '0'; return; }
     if (!anim) ind.style.transition = 'none';
     ind.style.opacity = '1'; ind.style.width = a.offsetWidth + 'px'; ind.style.transform = `translateX(${a.offsetLeft}px)`;
-    if (!anim) { void ind.offsetWidth; ind.style.transition = ''; }
+    if (!anim) { void ind.offsetWidth; ind.style.transition = ''; } else { seg.classList.remove('np-shine'); void seg.offsetWidth; seg.classList.add('np-shine'); }
     if (!ready) { ready = true; seg.classList.add('np-ready'); }
   };
   // เปิดหน้ามา: เลื่อนจากเมนูที่กดในหน้าก่อน (จำไว้ชั่วคราว) ไปเมนูปัจจุบัน
