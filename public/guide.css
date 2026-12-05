@@ -3333,3 +3333,5 @@ html body .gd-prob-g button::after { content: ''; position: absolute; right: 11p
 html body .gd-prob-g button:hover::after { border-color: #F79324; transform: translateY(-50%) translateX(2px) rotate(45deg); }
 html body .gd-prob-g button[aria-expanded="true"]::after { border-color: #F79324; transform: translateY(-50%) rotate(135deg); }
 html body .gd-prob .gd-prob-mz svg.gd-prob-ic { width: 46px; height: 46px; filter: drop-shadow(0 3px 4px rgba(160, 80, 10, .25)); }
+html body .gd-prob .gd-prob-mz:has(.gd-prob-ic) { display: grid !important; place-items: center !important; padding: 0 !important; }
+html body .gd-prob .gd-prob-mz svg.gd-prob-ic { display: block; margin: 0 !important; width: 78%; height: 78%; position: static; transform: none; }
