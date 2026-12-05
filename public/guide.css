@@ -3123,3 +3123,5 @@ html.gd-dark body .gd-pub.on { background: rgba(6,40,30,.82) !important; color: 
 html body .gd-theme { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 @media (hover: none) { html body .gd-theme:hover { border-color: rgba(255,255,255,.16) !important; color: #DCE3EE !important; } html.gd-dark body .gd-theme:hover { border-color: rgba(148,170,200,.22) !important; } }
 html body .gd-theme:focus:not(:focus-visible) { outline: none; }
+html body .gd-theme .gd-th-ic { flex: none; }
+@media (max-width: 560px) { html body .gd-subnav .gd-theme .gd-th-ic { width: 32px; height: 32px; } html body .gd-subnav .gd-theme .gd-th-ic svg { width: 18px; height: 18px; } }
