@@ -2850,10 +2850,15 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F2A04A; color: #1b
     const box = document.createElement('div'); box.className = 'gd-lay-t'; box.setAttribute('role', 'radiogroup'); box.setAttribute('aria-label', 'มุมมองรายการคู่มือ'); box.hidden = true;
     box.innerHTML = '<i class="gd-lay-ind" aria-hidden="true"></i>'
       + '<button type="button" role="radio" data-lay="ed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="8" rx="2"/><rect x="3.5" y="14" width="7.5" height="6.5" rx="2"/><rect x="13" y="14" width="7.5" height="6.5" rx="2"/></svg><span>นิตยสาร</span></button>'
-      + '<button type="button" role="radio" data-lay="plain"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="4.5" rx="1.6"/><rect x="3.5" y="10" width="17" height="4.5" rx="1.6"/><rect x="3.5" y="16" width="17" height="4.5" rx="1.6"/></svg><span>ปกติ</span></button>';
+      + '<button type="button" role="radio" data-lay="plain"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="4.5" rx="1.6"/><rect x="3.5" y="10" width="17" height="4.5" rx="1.6"/><rect x="3.5" y="16" width="17" height="4.5" rx="1.6"/></svg><span>ปกติ</span></button>' + '<button type="button" class="gd-lay-x" data-lay-x aria-label="ซ่อนตัวสลับมุมมอง" title="ซ่อน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>'
+      + '<button type="button" class="gd-lay-mini" data-lay-open aria-label="แสดงตัวสลับมุมมอง" title="มุมมอง"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></button>';
     const plain = () => LS.get('gdLayout') === 'plain';
     const paint = () => { const p = plain(); box.classList.toggle('is-plain', p); box.querySelectorAll('[data-lay]').forEach(x => x.setAttribute('aria-checked', String((x.dataset.lay === 'plain') === p))); };
+    const mini = v => { box.classList.toggle('is-mini', v); LS.set('gdLayMini', v ? '1' : ''); };
+    box.classList.toggle('is-mini', LS.get('gdLayMini') === '1');
     box.addEventListener('click', e => {
+      if (e.target.closest('[data-lay-x]')) { mini(true); return; }
+      if (e.target.closest('[data-lay-open]')) { mini(false); return; }
       const t = e.target.closest('[data-lay]'); if (!t) return;
       const p = t.dataset.lay === 'plain'; if (p === plain()) return;
       LS.set('gdLayout', p ? 'plain' : 'ed');

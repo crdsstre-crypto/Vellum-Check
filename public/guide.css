@@ -3692,3 +3692,16 @@ html body .gd-lay-t.shine .gd-lay-ind::after { animation: gdLayShine .7s .15s ea
 @keyframes gdLayShine { to { left: 120%; } }
 html body .gd-lay-t.is-plain .gd-lay-ind { transform: translateX(100%); }
 @media (prefers-reduced-motion: reduce) { html body .gd-lay-t.shine .gd-lay-ind::after { animation: none; } }
+/* v203 ซ่อนตัวสลับมุมมองได้: ปุ่ม × → ย่อเป็นวงกลมเล็กมุมขวาล่าง (แตะเพื่อเปิดอีกครั้ง) · จำไว้ในเครื่อง */
+html body .gd-lay-t { grid-template-columns: 1fr 1fr auto; }
+html body .gd-lay-t .gd-lay-x { min-width: 0; width: 34px; height: 34px; margin: 4px 1px 4px 4px; padding: 0; border-radius: 50%; color: #8FA0B8; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+html body .gd-lay-t .gd-lay-x:hover { color: #fff; background: rgba(255, 255, 255, .14); }
+html body .gd-lay-t .gd-lay-x svg { width: 15px; height: 15px; stroke-width: 2.4; stroke-linecap: round; }
+html body .gd-lay-t .gd-lay-mini { display: none; }
+html body .gd-lay-ind { width: calc((100% - 49px) / 2); }
+html body .gd-lay-t.is-mini { left: auto; right: max(14px, env(safe-area-inset-right)); grid-template-columns: auto; padding: 4px; transform: translateY(100px); }
+html body .gd-lay-t.is-mini.on { transform: none; }
+html body .gd-lay-t.is-mini > :not(.gd-lay-mini) { display: none; }
+html body .gd-lay-t.is-mini .gd-lay-mini { display: grid; place-items: center; min-width: 0; width: 44px; height: 44px; padding: 0; border-radius: 50%; color: #FFB35C; }
+html body .gd-lay-t.is-mini .gd-lay-mini svg { width: 20px; height: 20px; }
+@media (min-width: 1024px) { html body .gd-lay-t.is-mini { right: 28px; } }
