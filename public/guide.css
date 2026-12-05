@@ -2724,3 +2724,4 @@ html.gd-dark .rk-list li.is-cur { background: #2A1F14; } html.gd-dark .rk-ach li
 .rk-nums div { padding: 6px; } .rk-nums b { font-size: 19px; } .rk-nums small { font-size: 11.5px; }
 .rk-next { padding: 8px 12px; } .rk-nm, .rk-nm svg { width: 38px; height: 38px; }
 @media (max-width: 899px) { .rk-mwrap { width: 104px; height: 96px; } .rk-medal, .rk-medal svg { width: 84px; height: 84px; } .rk-hero h2 { font-size: 21px; } }
+body .gd-prob::before { top: -10px; height: 180px; background: radial-gradient(closest-side at 22% 30%, rgba(255,214,160,.30), transparent), radial-gradient(closest-side at 88% 20%, rgba(247,147,36,.07), transparent); -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }

@@ -149,7 +149,7 @@
   $main.addEventListener('click', e => { if (e.target.closest('[data-retry]')) route(); });
 
   // ไอคอนเมนู (เข้าชุดกับหน้าเรียนรู้)
-  (() => { const I = { '/library': '📚', '/library?browse=1': '🗂️', '/library?saved=1': '🔖', '/guide': '🎓', '/library/admin': '🛠️', '/': '📄' };
+  (() => { const I = { '/library': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H9v16H5.5A1.5 1.5 0 0 1 4 18.5z" class="a"/><path d="M9 4h4v16H9z"/><path d="m14.2 5.3 3.3-.9 2.8 14.9-3.3.9z"/></svg>', '/library?browse=1': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" class="a"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>', '/library?saved=1': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.5L6 20V5a1 1 0 0 1 1-1z" class="a"/></svg>', '/guide': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z" class="a"/><path d="M6.5 11.6v4.2c1.4 1.5 3.3 2.2 5.5 2.2s4.1-.7 5.5-2.2v-4.2M21.5 9.5v5"/></svg>', '/library/admin': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5L16 12l-4-4z" class="a"/></svg>', '/': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7l4 4v12a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z" class="a"/><path d="M13.5 3.5v4h4M9 12h6M9 15.5h6"/></svg>' };
     document.querySelectorAll('.lb-topnav a, .lb-subnav a').forEach(a => { const i = I[a.getAttribute('href')]; if (i && !a.querySelector('.lb-nv-i')) a.insertAdjacentHTML('afterbegin', `<span class="lb-nv-i" aria-hidden="true">${i}</span> `); }); })();
   function markNav(which) {
     document.querySelectorAll('.lb-topnav a, .lb-subnav a').forEach(a => a.removeAttribute('aria-current'));
@@ -177,7 +177,7 @@
       <label for="q" class="lb-skip">ค้นหากฎหมาย</label>
       ${ic('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', 'lb-search-ic')}
       <input id="q" name="q" type="search" value="${esc(val)}" placeholder="${big ? 'เล่าปัญหาของคุณ เช่น นายจ้างไม่จ่ายโอที' : 'เล่าปัญหา หรือพิมพ์ชื่อกฎหมาย/มาตรา'}" autocomplete="off" maxlength="100" enterkeyhint="search">
-      <button type="submit">ค้นหา</button>
+      <button type="submit"><span>ค้นหา</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></button>
     </form>`;
   const bindSearch = () => $main.querySelectorAll('[data-search]').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault(); const q = f.q.value.trim(); if (q) go('/library?q=' + encodeURIComponent(q));
@@ -199,18 +199,18 @@
     $main.innerHTML = `
       <section class="lb-hero3">
         <div class="lb-hero3-t">
-          <p class="lb-eyebrow3">📚 คลังกฎหมาย Vellum</p>
+          <p class="lb-eyebrow3"><span class="lb-nv-i" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H9v16H5.5A1.5 1.5 0 0 1 4 18.5z" class="a"/><path d="M9 4h4v16H9z"/><path d="m14.2 5.3 3.3-.9 2.8 14.9-3.3.9z"/></svg></span>คลังกฎหมาย Vellum</p>
           <h1>มีปัญหาเรื่องอะไร?<span>เล่ามาเป็นภาษาคนได้เลย</span></h1>
           <p class="lb-hero3-s">เราหาให้ทั้ง <b>คู่มือภาษาง่าย</b> และ <b>มาตราจริง</b> ที่เกี่ยวข้อง · หรือพิมพ์ชื่อกฎหมาย/เลขมาตราก็ได้</p>
           ${searchForm()}
-          <div class="lb-try3">${[['💸', 'นายจ้างไม่จ่ายโอที'], ['🏠', 'เจ้าของหอไม่คืนเงินประกัน'], ['🚨', 'โดนหลอกโอนเงิน'], ['🤝', 'เพื่อนยืมเงินไม่คืน'], ['🛒', 'ซื้อของออนไลน์ได้ของปลอม'], ['📜', 'ปพพ มาตรา 420']].map(([i, x]) => `<a href="/library?q=${encodeURIComponent(x)}" data-nav><span aria-hidden="true">${i}</span>${esc(x)}</a>`).join('')}</div>
+          <div class="lb-try3">${[['<rect x="3.5" y="7" width="17" height="10" rx="2.5"/><circle cx="12" cy="12" r="2.3"/>', 'นายจ้างไม่จ่ายโอที'], ['<path d="M4 11 12 4.5 20 11M6.5 9.5V19h11V9.5"/><path d="M10.5 19v-5h3v5"/>', 'เจ้าของหอไม่คืนเงินประกัน'], ['<path d="M12 3.5 20 7v5.2c0 4.3-3.3 7.4-8 8.8-4.7-1.4-8-4.5-8-8.8V7z"/><path d="M12 8.5v4M12 15.6v.1"/>', 'โดนหลอกโอนเงิน'], ['<path d="M3.5 12.5 7 9l3 1.5 3-2.5 3.5.5 4 3.5-4 4-2-1.5-2 1.5-2.5-2-2.5 1.5z"/>', 'เพื่อนยืมเงินไม่คืน'], ['<path d="M3.5 4.5h2.2l2 10.5h10l1.8-7.5H7"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/>', 'ซื้อของออนไลน์ได้ของปลอม'], ['<path d="M12 4v15M7 19h10M5 8h14M5 8l-2.5 5.5a2.5 2.5 0 0 0 5 0zM19 8l-2.5 5.5a2.5 2.5 0 0 0 5 0z"/>', 'ปพพ มาตรา 420']].map(([i, x]) => `<a href="/library?q=${encodeURIComponent(x)}" data-nav><svg class="lb-try-i" viewBox="0 0 24 24" aria-hidden="true">${i}</svg>${esc(x)}</a>`).join('')}</div>
         </div>
         <div class="lb-hero3-m" aria-hidden="true">${window.VCMascot ? VCMascot.svg('point+smile+mag+bob', 170) : ''}<span class="lb-bub">พิมพ์มาได้เลย<br>เดี๋ยวช่วยหาให้!</span></div>
       </section>
       ${(() => { try { return localStorage.getItem('lbIntroHide'); } catch { return null; } })() ? '' : `<div class="gd-intro"><button type="button" class="gd-intro-go" data-vid="/guide-media/library-howto3" data-vtitle="ใช้คลังกฎหมายยังไง?" data-vdesc="ค้นหามาตรา เปิดอ่านตัวบทจริง และจัดการคลังความรู้ของคุณเอง ใน 30 วินาที" data-vlen="30 วินาที" data-chapters='[[0,"เริ่มต้น"],[4.4,"ค้นหาด้วยคำที่สงสัย"],[9.4,"เลือกดูตามหมวด"],[13.4,"อ่านตัวบท · สารบัญ"],[18.4,"ปรับตัวอักษร · บันทึก"],[24.2,"เริ่มใช้งาน"]]' data-vnote="ภาพในคลิปเป็นตัวอย่างจากคลัง · ก่อนนำไปใช้ควรตรวจกับราชกิจจานุเบกษา" aria-label="ดูคลิปวิธีใช้คลังกฎหมาย 30 วินาที"><span class="gd-intro-th" aria-hidden="true"><img src="/guide-media/library-howto3.jpg" alt="" width="54" height="96" loading="lazy"><i>▶</i></span><span class="gd-intro-t"><b>ใช้คลังกฎหมายยังไง?</b><small>ดูคลิป 30 วินาที · ค้นหา → เปิดอ่านตัวบท → ปรับตัวอักษร/บันทึก</small></span></button><button type="button" class="gd-intro-x" data-hide="lbIntroHide" aria-label="ซ่อนคลิปแนะนำ">✕</button></div>`}
       <div class="lb-trust" data-trust>
         <div class="lb-tr-i"><span class="lb-tr-ic" aria-hidden="true">${ic('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M10 4h4v16h-4z"/><path d="m15 5.2 3.4-.9 2.6 15-3.4.9z"/>')}</span><span class="lb-tr-t"><b data-n>—</b><em>ฉบับในคลัง</em><small>ตัวบทจากกฤษฎีกา</small></span></div>
-        <div class="lb-tr-i"><span class="lb-tr-ic g" aria-hidden="true">${ic('<path d="M12 3 5 5.8v5.7c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V5.8z"/><path d="m9 12 2.2 2.2L15.5 10"/>')}</span><span class="lb-tr-t"><b>ทุกฉบับ</b><em>บอกที่มา</em><small>แหล่งข้อมูลและวันที่รวบรวม</small></span></div>
+        <div class="lb-tr-i"><span class="lb-tr-ic g" aria-hidden="true">${ic('<path d="M12 3 5 5.8v5.7c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V5.8z"/><path d="m9 12 2.2 2.2L15.5 10"/>')}</span><span class="lb-tr-t"><b>ทุกฉบับ</b><em>บอกที่มา</em><small>ระบุแหล่งและวันที่</small></span></div>
         <div class="lb-legend" aria-label="ความหมายของสถานะ">
           <span class="lb-st in_force">มีผลใช้บังคับ</span><span class="lb-st not_yet_in_force">ยังไม่ถึงวันใช้</span><span class="lb-st repealed">ถูกยกเลิก</span><span class="lb-st unverified">ยังไม่ยืนยัน</span>
         </div>

@@ -1623,7 +1623,7 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
 
   // ---------- แถบบน + เมนูย่อย: ไอคอน แคปซูล ตัวนับของฉัน (แต่งจาก JS ไม่แตะ guide.html) ----------
   (() => {
-    const ICON = { '/library': '📚', '/guide': '🎓', '/guide?mine=saved': '🗂️', '/library?saved=1': '🔖' };
+    const ICON = { '/library': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H9v16H5.5A1.5 1.5 0 0 1 4 18.5z" class="a"/><path d="M9 4h4v16H9z"/><path d="m14.2 5.3 3.3-.9 2.8 14.9-3.3.9z"/></svg>', '/guide': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z" class="a"/><path d="M6.5 11.6v4.2c1.4 1.5 3.3 2.2 5.5 2.2s4.1-.7 5.5-2.2v-4.2M21.5 9.5v5"/></svg>', '/guide?mine=saved': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" class="a"/><path d="M3.5 10.5h17"/></svg>', '/library?saved=1': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.5L6 20V5a1 1 0 0 1 1-1z" class="a"/></svg>' };
     document.querySelectorAll('.gd-subnav a').forEach(a => {
       const h = a.getAttribute('href') || '';
       if (ICON[h] && !a.querySelector('.gd-nv-i')) a.insertAdjacentHTML('afterbegin', `<span class="gd-nv-i" aria-hidden="true">${ICON[h]}</span>`);
@@ -1631,7 +1631,7 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
     });
     const name = document.querySelector('.lb-name');
     if (name && !name.querySelector('.gd-nv-tag')) { const t = [...name.childNodes].find(x => x.nodeType === 3 && x.textContent.trim()); if (t) { t.remove(); name.insertAdjacentHTML('beforeend', '<span class="gd-nv-tag">เรียนรู้</span>'); } }
-    document.querySelector('.lb-back')?.insertAdjacentHTML('afterbegin', '<span aria-hidden="true">📄 </span>');
+    document.querySelector('.lb-back')?.insertAdjacentHTML('afterbegin', '<span class="gd-nv-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v12a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z" class="a"/><path d="M13.5 3.5v4h4M9 12h6M9 15.5h6"/></svg></span>');
   })();
 
   // ---------- โหมดมืด: ตามการตั้งค่าเครื่อง หรือกดปุ่ม 🌙 ในแถบเมนู (จำไว้ในเครื่อง) ----------
