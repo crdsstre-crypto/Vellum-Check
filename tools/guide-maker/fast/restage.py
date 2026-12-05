@@ -2779,6 +2779,31 @@ RECIPES[:0] = [
  ('dorm-renovate-rename-close', 'dcheir', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + familytree(132, 80), 132, 1.0) + sign2(226, 'ทายาทรับช่วง', 'ยื่นใน 180 วัน', '#2e8a6a')),
 ]
 
+# ชุด v36 (เรื่อง 468–474) · สลับองค์ประกอบ: ของวางพื้นชิ้นใหญ่/ฉากนอกอาคาร ลดโต๊ะ+เอกสาร
+RECIPES[:0] = [
+ ('partnership-debtor-bankrupt-partner', 'bpliq', (-20, 380), lambda: BG('shop', 'L') + big(emptyrack(124), 124, 1.1) + sign2(226, 'ทุนหมด หนี้ท่วม', 'ผู้ชำระบัญชีขอได้', '#e07f1f')),
+ ('partnership-debtor-bankrupt-partner', 'bppartner', (-20, 380), lambda: BG('outdoor', 'R') + big(shopclosed(218, 146, 86) + label(218, 60, 'หจก.', bg='#7a5ab0', fg='#fff', fs=6.4), 218, 1.0) + sign2(124, 'ตามหุ้นส่วนได้เลย', 'ไม่ต้องฟ้องใหม่', '#7a5ab0')),
+ ('partnership-debtor-bankrupt-partner', 'bpmeeting', (-20, 380), lambda: BG('gov', 'L') + big(roundtable2(126) + emptychairs(150, 1), 128, 1.0) + sign2(226, 'มติประนอมไม่ผ่าน', 'พิพากษาล้มละลาย', '#c0392b')),
+ ('bankrupt-debtor-fleeing-interim', 'brairport', (-20, 380), lambda: BG('office', 'L') + planewin(78, 62, 96, 46) + big(luggage_trolley(126), 126, 1.1) + sign2(226, 'ลูกหนี้จะหนี', 'ขอศาลฝ่ายเดียวได้', '#c0392b')),
+ ('bankrupt-debtor-fleeing-interim', 'brwarehouse', (-20, 380), lambda: BG('warehouse', 'R') + big(forklift(204) + pallets(246, 146, 1), 216, 1.15) + sign2(124, 'เข้าค้นโกดัง', 'ตะวันขึ้น – ตก', '#e07f1f')),
+ ('bankrupt-debtor-fleeing-interim', 'brcourt', (-20, 380), lambda: BG('outdoor', 'L') + big(courtfront(126, 146, 96), 126, 0.95) + sign2(226, 'คดีมีมูล', 'พิทักษ์ทรัพย์ชั่วคราว', '#3d7ea6')),
+ ('debtor-died-estate-bankrupt', 'bemart', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + photoframe_bw(132, 80) + candles(156, 116), 132, 1.1) + sign2(226, 'ลูกหนี้เสียชีวิต', 'ฟ้องได้ภายใน 1 ปี', '#5a5f6a')),
+ ('debtor-died-estate-bankrupt', 'beheir', (-20, 380), lambda: BG('court', 'R') + big(teaktable(218, 146, 70) + familytree(212, 78) + gavel(244, 116), 218, 1.05) + sign2(124, 'อ้างไม่ใช่ทายาท', 'ศาลไต่สวนก่อน', '#7a5ab0')),
+ ('debtor-died-estate-bankrupt', 'beoffice', (-20, 380), lambda: BG('home', 'L') + big(safe(116) + moneybag(156, 146, 'เหลือ'), 130, 1.0) + sign2(226, 'ใช้หนี้แล้วเหลือ', 'คืนทายาท', '#2e8a6a')),
+ ('shop-files-bankruptcy-deposit', 'bfcounter', (-20, 380), lambda: BG('gov', 'L') + big(cashier_window(84, 96), 132, 1.0) + sign2(226, 'ฟ้องล้มละลาย', 'วางเงิน 5,000 บาท', '#3d7ea6')),
+ ('shop-files-bankruptcy-deposit', 'bfcrowd', (-20, 380), lambda: BG('outdoor', 'R') + big(teaktable(218, 146, 70) + doc2(204, 80, 'คดีที่ 1', '#2e8a6a') + doc2(234, 80, 'คดีที่ 2', '#c0392b'), 218, 1.05) + sign2(124, 'หลายร้านฟ้องซ้ำ', 'คดีเด็ดขาดไปก่อน', '#e07f1f')),
+ ('shop-files-bankruptcy-deposit', 'bfcourt', (-20, 380), lambda: BG('office', 'L') + big(daydial(130, '7', 'วัน', 146, '#7a5ab0'), 130, 1.35) + sign2(226, 'ส่งหมายนัด', 'ก่อนนั่งพิจารณา 7 วัน', '#7a5ab0')),
+ ('contract-farming-dispute-mediation', 'fmcoffee', (-20, 380), lambda: BG('outdoor', 'L') + big(coffeeseedlings(120, 146, 5), 124, 1.0) + sign2(226, 'มีปัญหาสัญญา', 'ไกล่เกลี่ยก่อนฟ้อง', '#2e8a6a')),
+ ('contract-farming-dispute-mediation', 'fmprovince', (-20, 380), lambda: BG('gov', 'R') + big(thaimap(222, 84), 222, 0.9) + sign2(124, 'ไร่หลายจังหวัด', 'ยื่นที่พื้นที่ส่วนใหญ่', '#3d7ea6')),
+ ('contract-farming-dispute-mediation', 'fmoffice', (-20, 380), lambda: BG('outdoor', 'L') + big(vegcrates(124), 124, 1.05) + sign2(226, 'ไกล่เกลี่ย', 'เสร็จใน 20 วัน', '#e07f1f')),
+ ('bankrupt-court-appeal-limits', 'bkcourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + lawbooks(122, 116) + label(154, 108, '5 กรณี', bg='#b8902a', fg='#fff', fs=6.4), 132, 1.12) + sign2(226, 'อุทธรณ์ได้', 'เฉพาะ 5 กรณี', '#b8902a')),
+ ('bankrupt-court-appeal-limits', 'bkdesk', (-20, 380), lambda: BG('office', 'R') + big(daydial(218, '15', 'วัน', 146, '#c0392b'), 218, 1.35) + sign2(124, 'ศาลไม่รับอุทธรณ์', 'ขออนุญาตใน 15 วัน', '#c0392b')),
+ ('bankrupt-court-appeal-limits', 'bksupreme', (-20, 380), lambda: BG('outdoor', 'L') + big(govbuilding(124, 146, 100), 124, 0.95) + sign2(226, 'คดีอาญา', 'ใช้ ป.วิ.อาญา', '#5a5f6a')),
+ ('bankrupt-court-evidence-keep', 'bvoffice', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'คำร้องสืบพยาน', '#3d7ea6') + hourglass(156, 116), 132, 1.12) + sign2(226, 'กลัวหลักฐานหาย', 'ขอสืบพยานไว้ก่อน', '#3d7ea6')),
+ ('bankrupt-court-evidence-keep', 'bkvan', (-20, 380), lambda: BG('outdoor', 'R') + big(sealedcrates(214), 214, 1.0) + sign2(124, 'กรณีฉุกเฉิน', 'ยึดเอกสารไว้ก่อน', '#c0392b')),
+ ('bankrupt-court-evidence-keep', 'bkpost', (-20, 380), lambda: BG('outdoor', 'L') + big(postbox(124), 124, 1.15) + sign2(226, 'ส่งหมาย', 'ไปรษณีย์ลงทะเบียนได้', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
