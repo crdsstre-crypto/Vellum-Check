@@ -52,17 +52,25 @@ export function fastStatic(root) {
   const brA = raw => new Promise((ok, no) => zlib.brotliCompress(raw, { params: {
     [zlib.constants.BROTLI_PARAM_QUALITY]: raw.length > 200 * 1024 ? 5 : 8, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: raw.length } }, (err, out) => err ? no(err) : ok(out)));
 
+  /* v5 (6 ธ.ค.): เครื่องเกินหน่วยความจำแล้วรีสตาร์ตวนจนหน้าเว็บโหลดเป็นนาที — สาเหตุ: อุ่นเครื่องย่อ+gzip+brotli
+     ไฟล์ภาพรายเรื่องหลายพันไฟล์ (guide-panels/cards/covers ~70MB) แล้วเก็บทุกอย่างไว้ในหน่วยความจำ และคิวเดียวกับคนเข้าเว็บจริง
+     ตอนนี้: ไฟล์ในโฟลเดอร์ย่อย = gzip อย่างเดียว ไม่ย่อ ไม่ brotli และเก็บแค่ 300 ไฟล์ล่าสุด (LRU) · อุ่นเครื่องเฉพาะไฟล์ชั้นบนสุด ทีละไฟล์ตอนว่าง
+     · ไม่เก็บไฟล์ดิบซ้ำเมื่อบีบแล้ว */
+  const SUB_MAX = 300; let subN = 0;
   function entry(file, st) {
     let e = cache.get(file);
-    if (e && e.mtime === st.mtimeMs && e.size === st.size) return e;
+    if (e && e.mtime === st.mtimeMs && e.size === st.size) { if (e.sub) { cache.delete(file); cache.set(file, e); } return e; }
     const raw = fs.readFileSync(file), ext = path.extname(file).toLowerCase();
-    e = { mtime: st.mtimeMs, size: st.size, raw, body: raw, gz: null, br: null, bin: BINARY.has(ext) };
-    cache.set(file, e);
-    if (e.bin) { e.minP = e.gzP = Promise.resolve(null); return e; }
-    const doMin = MINIFY && (ext === '.js' || ext === '.css') && !/\.min\.(js|css)$/i.test(file);
+    const sub = path.dirname(file) !== root;
+    if (e?.sub) subN--;
+    e = { mtime: st.mtimeMs, size: st.size, body: raw, gz: null, br: null, bin: BINARY.has(ext), sub };
+    cache.delete(file); cache.set(file, e);
+    if (sub) { subN++; if (subN > SUB_MAX) for (const [k, v] of cache) { if (v.sub && v !== e) { cache.delete(k); if (--subN <= SUB_MAX) break; } } }
+    if (e.bin) { e.minP = e.gzP = Promise.resolve(null); if (sub) e.body = null; return e; }
+    const doMin = !sub && MINIFY && (ext === '.js' || ext === '.css') && !/\.min\.(js|css)$/i.test(file);
     e.minP = (doMin ? enqMin(() => minA(raw, ext)) : Promise.resolve(raw)).then(b => { e.body = b || raw; e.mini = e.body !== raw; return e.body; }, () => raw);
-    e.gzP = e.minP.then(b => enqGz(() => gzipA(b))).then(out => { if (cache.get(file) === e) e.gz = out; return out; }, () => null);
-    e.minP.then(b => enqBr(() => brA(b).then(out => { if (cache.get(file) === e) e.br = out; }, () => {})));
+    e.gzP = e.minP.then(b => sub ? gzipA(b) : enqGz(() => gzipA(b))).then(out => { if (cache.get(file) === e) { e.gz = out; if (sub && out) e.body = null; } return out; }, () => null);
+    if (!sub) e.minP.then(b => enqBr(() => brA(b).then(out => { if (cache.get(file) === e) e.br = out; }, () => {})));
     return e;
   }
 
@@ -77,18 +85,13 @@ export function fastStatic(root) {
   }, 8 * 1000).unref?.();
 
   // อุ่นเครื่อง: 3 นาทีหลังเปิด ค่อยๆ บีบไฟล์ข้อความที่เหลือทีละไฟล์ (ไม่แย่งงานช่วงเครื่องเพิ่งเปิด)
-  setTimeout(() => {
-    const walk = dir => {
-      for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
-        if (d.name.startsWith('.')) continue;
-        const p = path.join(dir, d.name);
-        if (d.isDirectory()) walk(p);
-        else if (TYPES[path.extname(d.name).toLowerCase()]) {
-          try { const st = fs.statSync(p); if (st.size >= MIN_SIZE && st.size <= MAX_SIZE && !BINARY.has(path.extname(p).toLowerCase())) entry(p, st); } catch { /* ข้าม */ }
-        }
-      }
-    };
-    try { walk(root); } catch (err) { console.error('[static] warm-up failed:', err.message); }
+  setTimeout(async () => {
+    let list = [];
+    try { list = fs.readdirSync(root, { withFileTypes: true }).filter(d => d.isFile() && !d.name.startsWith('.') && TYPES[path.extname(d.name).toLowerCase()] && !BINARY.has(path.extname(d.name).toLowerCase())).map(d => path.join(root, d.name)); }
+    catch (err) { console.error('[static] warm-up failed:', err.message); }
+    for (const p of list) {   // ทีละไฟล์ รอเสร็จก่อนค่อยทำไฟล์ถัดไป → คนเข้าเว็บรอคิวอย่างมากไฟล์เดียว
+      try { const st = fs.statSync(p); if (st.size >= MIN_SIZE && st.size <= MAX_SIZE && !cache.has(p)) { const e = entry(p, st); await e.gzP; await new Promise(r => setTimeout(r, 300)); } } catch { /* ข้าม */ }
+    }
   }, 180 * 1000).unref?.();
 
   return async function (req, res, next) {
@@ -111,7 +114,8 @@ export function fastStatic(root) {
     if (!(e.br && /\bbr\b/.test(ae)) && wantGz && !e.gz) { try { await e.gzP; } catch { /* ส่งไม่บีบ */ } }
     const enc = e.bin ? null : e.br && /\bbr\b/.test(ae) ? 'br' : wantGz && e.gz ? 'gzip' : null;
     if (!enc && !e.bin) { try { await e.minP; } catch { /* ส่งไฟล์เดิม */ } }
-    const body = enc === 'br' ? e.br : enc === 'gzip' ? e.gz : e.body;
+    let body = enc === 'br' ? e.br : enc === 'gzip' ? e.gz : e.body;
+    if (!body) { try { body = fs.readFileSync(file); } catch { return next(); } }
     const etag = `W/"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}${e.mini ? 'm' : ''}${enc ? '-' + enc : ''}"`;
 
     res.setHeader('Content-Type', type);

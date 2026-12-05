@@ -27,7 +27,7 @@ const SKIP = new Set(['node_modules', '.git', 'videos', 'fonts', 'img', 'images'
 let scanMemo = { at: 0, root: '', files: [] };
 function scanAll(root) {
   const now = Date.now();
-  if (scanMemo.root === root && now - scanMemo.at < 5000) return scanMemo.files;
+  if (scanMemo.root === root && now - scanMemo.at < 60000) return scanMemo.files;   // ไฟล์เปลี่ยนเฉพาะตอน deploy · เดิม 5 วินาที ทำให้ stat หลายพันไฟล์แทบทุกคำขอ
   const out = [];
   const walk = (dir, depth) => {
     let ents; try { ents = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
@@ -40,7 +40,13 @@ function scanAll(root) {
   scanMemo = { at: now, root, files: out };
   return out;
 }
+const listMemo = new Map();
 export function listParts(publicDir, kind) {
+  const all = scanAll(path.join(publicDir, '..')), mk = publicDir + '|' + kind, mm = listMemo.get(mk);
+  if (mm && mm.all === all) return mm.v;
+  const v = listPartsRaw(publicDir, kind); listMemo.set(mk, { all, v }); return v;
+}
+function listPartsRaw(publicDir, kind) {
   const ext = DIRS[kind][1], seen = new Set(), files = [];
   for (const p of scanAll(path.join(publicDir, '..'))) {
     const f = path.basename(p);
@@ -71,10 +77,12 @@ function fileInfo(x, checkSyntax) {
 const readAll = l => l.files.map(x => ({ ...x, text: fileInfo(x).text }));
 
 // ชื่อ → ไฟล์ (ไม่ต้องรันไฟล์) · ชื่อซ้ำ ใช้ไฟล์หลังสุดตามลำดับชื่อไฟล์ (เหมือนการรวมแบบเดิม)
+const idxMemo = new WeakMap();
 export function partIndex(publicDir, kind) {
-  const l = listParts(publicDir, kind), names = new Map();
+  const l = listParts(publicDir, kind); if (idxMemo.has(l)) return idxMemo.get(l);
+  const names = new Map();
   for (const x of l.files) for (const n of fileInfo(x).names) names.set(n, x);
-  return { sig: l.sig, names, files: l.files };
+  const r = { sig: l.sig, names, files: l.files }; idxMemo.set(l, r); return r;
 }
 
 // รันไฟล์ภาพแบบแยกส่วน เก็บซอร์สของแต่ละฟังก์ชัน → Map(ชื่อ → ซอร์ส) · ไฟล์ไหนพังข้ามไฟล์นั้น
@@ -136,15 +144,11 @@ export function mountParts(app, publicDir) {
     const l = listParts(publicDir, kind);
     if (cache[kind] && cache[kind].sig === l.sig) return cache[kind];
     const raw = Buffer.from(bodyOf(kind, l));
-    const c = cache[kind] = {
-      sig: l.sig, raw,
-      br: zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: raw.length } }),
-      gz: zlib.gzipSync(raw, { level: 6 }),
-      etag: '"' + crypto.createHash('sha1').update(raw).digest('hex').slice(0, 16) + '"',
-    };
-    // อัปเกรดเป็น brotli ระดับ 11 เบื้องหลัง (ไม่บล็อกเซิร์ฟเวอร์) · ข้อมูลเดิม ETag เดิม แค่ไฟล์ที่ส่งเล็กลง
-    zlib.brotliCompress(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: raw.length } }, (err, out) => {
-      if (!err && cache[kind] === c && out.length < c.br.length) c.br = out;
+    // v3 (6 ธ.ค.): ไม่บีบ brotli แบบบล็อก/ระดับ 11 แล้ว (ไฟล์การ์ดรวม ~4.6MB กิน CPU+หน่วยความจำจนเครื่องรีสตาร์ต)
+    // gzip ก่อน (เร็ว) แล้ว brotli ระดับ 5 เบื้องหลัง · ไม่เก็บไฟล์ดิบไว้ เมื่อบีบเสร็จ
+    const c = cache[kind] = { sig: l.sig, raw, br: null, gz: zlib.gzipSync(raw, { level: 6 }), etag: '"' + crypto.createHash('sha1').update(raw).digest('hex').slice(0, 16) + '"' };
+    zlib.brotliCompress(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: raw.length } }, (err, out) => {
+      if (!err && cache[kind] === c) { c.br = out; c.raw = null; }
     });
     return c;
   }
@@ -156,8 +160,9 @@ export function mountParts(app, publicDir) {
     res.setHeader('Vary', 'Accept-Encoding');
     if (req.headers['if-none-match'] === c.etag) { res.statusCode = 304; return res.end(); }
     const ae = String(req.headers['accept-encoding'] || ''), enc = /\bbr\b/.test(ae) ? 'br' : /\bgzip\b/.test(ae) ? 'gzip' : null;
-    const b = enc === 'br' ? c.br : enc === 'gzip' ? c.gz : c.raw;
-    if (enc) res.setHeader('Content-Encoding', enc);
+    const b = enc === 'br' && c.br ? c.br : enc && c.gz ? c.gz : c.raw || zlib.gunzipSync(c.gz);
+    const used = b === c.br ? 'br' : b === c.gz ? 'gzip' : null;
+    if (used) res.setHeader('Content-Encoding', used);
     res.statusCode = 200;
     res.setHeader('Content-Length', b.length);
     res.end(req.method === 'HEAD' ? undefined : b);
