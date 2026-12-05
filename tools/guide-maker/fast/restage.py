@@ -218,10 +218,39 @@ def closedsignco(x, y=146, t='บริษัทประกัน'):
     return (shadow(x, y, 12, .15) + f'<rect x="{x-1.8}" y="{y-34}" width="3.6" height="34" fill="#8a8f9a"/><g filter="{SH}"><rect x="{x-24}" y="{y-56}" width="48" height="24" rx="2" fill="#f6efe2"/></g>'
             f'<text x="{x}" y="{y-46}" font-size="5.6" text-anchor="middle" fill="#3a3a48" font-weight="900" font-family="sans-serif">{t}</text><rect x="{x-18}" y="{y-41}" width="36" height="7" rx="1.5" fill="#c0392b"/>'
             f'<text x="{x}" y="{y-35.8}" font-size="5" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">เลิกกิจการแล้ว</text>')
+def powerplant(x, y=146):
+    s_ = shadow(x, y, 50, .16)
+    for dx in (-26, 6):
+        s_ += f'<g filter="{SH}"><path d="M{x+dx-14} {y}q6-24 2-46h24q-4 22 2 46z" fill="#c8ccd4"/></g><path d="M{x+dx-12} {y-36}h24" stroke="#a8aeb8" stroke-width="2"/><path d="M{x+dx} {y-48}q-6-10 2-18q8-6 0-14" stroke="#fff" stroke-width="7" opacity=".6" fill="none" stroke-linecap="round"/>'
+    return s_ + f'<rect x="{x+22}" y="{y-30}" width="32" height="30" fill="#e0d8c8"/><rect x="{x+26}" y="{y-24}" width="8" height="8" fill="#8a9aaa"/><rect x="{x+40}" y="{y-24}" width="8" height="8" fill="#8a9aaa"/>'
+def moneyjar(x, y=116, t='86,000'):
+    return (f'<g filter="{SH}"><rect x="{x-14}" y="{y-34}" width="28" height="34" rx="5" fill="#e8f4f8" opacity=".9"/></g><rect x="{x-12}" y="{y-18}" width="24" height="16" rx="3" fill="#7ac08a"/>'
+            f'<rect x="{x-15}" y="{y-38}" width="30" height="5" rx="2" fill="#8a6abf"/><rect x="{x-12}" y="{y-30}" width="24" height="8" rx="1.5" fill="#fff"/><text x="{x}" y="{y-24}" font-size="5.4" text-anchor="middle" fill="#2e7a4a" font-weight="900" font-family="sans-serif">{t}</text>')
+def landline(x, y=116):
+    return (f'<g filter="{SH}"><path d="M{x-14} {y}l3-12h22l3 12z" fill="#e8dcc8"/></g><path d="M{x-15} {y-14}q15-8 30 0l-2 4q-13-5-26 0z" fill="#c0392b"/>'
+            + ''.join(f'<circle cx="{x-6+(i%3)*6}" cy="{y-6+(i//3)*3}" r="1" fill="#8a7a6a"/>' for i in range(6))
+            + f'<path d="M{x+18} {y-20}l5-4M{x+19} {y-14}h6M{x-18} {y-20}l-5-4" stroke="#e8833a" stroke-width="1.6" stroke-linecap="round"/>')
+def heartphone(x, y):
+    return (f'<g filter="{SH}"><rect x="{x}" y="{y}" width="28" height="46" rx="4" fill="#2a2a32"/></g><rect x="{x+2.4}" y="{y+5}" width="23" height="36" rx="1.5" fill="#fde8f0"/>'
+            f'<circle cx="{x+14}" cy="{y+16}" r="6" fill="#e8b896"/><path d="M{x+8} {y+14}q6-8 12 0" fill="#3a2a20"/><path d="M{x+20} {y+7}q2-3 4 0q2-3 4 0l-4 4z" fill="#e85a8a"/>'
+            f'<rect x="{x+6}" y="{y+26}" width="16" height="3" rx="1.5" fill="#e85a8a"/><text x="{x+14}" y="{y+36}" font-size="4.2" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">โอนลงทุน?</text>')
+def nightstand(x, y=146):
+    return shadow(x, y, 12, .15) + f'<rect x="{x-11}" y="{y-24}" width="22" height="24" rx="2" fill="#8a6a4a"/><rect x="{x-8}" y="{y-16}" width="16" height="6" rx="1" fill="#000" opacity=".1"/><path d="M{x-4} {y-24}v-8M{x} {y-32}h-8l3-10h10l3 10z" stroke="#5a4a3a" fill="#f8d878"/><circle cx="{x}" cy="{y-36}" r="12" fill="#f8d878" opacity=".18"/>'
+def notes(x, y):
+    return ''.join(f'<path d="M{x+i*12} {y+(i%2)*8}v-10l6-2v10" stroke="#8a6abf" stroke-width="1.4" fill="none"/><circle cx="{x+i*12-2}" cy="{y+(i%2)*8}" r="2.4" fill="#8a6abf"/>' for i in range(3))
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('minister-order-end-strike', 'msplant', L, lambda: powerplant(150) + signpost(236, 'หยุดงาน', 'กระทบประชาชน', '#c0392b') + streetlamp(268)),
+ ('condo-registered-land-locked', 'crdeed', L, lambda: counter(124, 150, '#d8e8d0', '#3a7a4a') + plate(160, 124, 78, 'สำนักงานที่ดิน', '#3a7a4a') + landtitle(140, 90) + magnifier(196, 98) + bookstack(222, 112, 3)),
+ ('lr-employer-federation-join', 'fdcafe', L, lambda: counter(124, 110, '#d8b890', '#6a4a32') + plate(149, 124, 60, 'คาเฟ่', '#6a4a32') + espresso(150, 112) + cup(186, 112) + signpost(262, 'สมาคม 2 แห่งขึ้นไป', 'ตั้งสหพันธ์ได้', '#3d7ea6')),
+ ('condo-neighbor-noise-night', 'cnwall', L, lambda: wallclock(140, 96, 12) + notes(216, 100) + bed(184) + nightstand(250)),
+ ('group-fund-admin-misuse', 'gfchat', L, lambda: teaktable(176, 146, 100) + moneyjar(160) + phonepost(190, 72, 'กลุ่มไลน์') + signpost(262, 'เงินกองกลาง', 'เอาไปใช้ = ยักยอก', '#8a4abf')),
+ ('guarantee-by-chat-signature', 'gcrule', L, lambda: teaktable(170, 146, 100) + laptop(150, 116, w=46) + paper(178, 90, 30, 26, 2, -4, head='#e8833a') + signpost(262, 'ค้ำประกัน', 'ต้องมีลายมือชื่อ', '#c8602a')),
+ ('cancel-notice-cannot-withdraw', 'cnphone', L, lambda: bricks(140) + sack(186, 146, '#d8d0c0') + phonepost(144, 76, 'เลิกสัญญา') + signpost(262, 'บอกเลิกแล้ว', 'ถอนไม่ได้', '#c0392b')),
+ ('elderly-dementia-scam-heavier', 'edcall', L, lambda: armchair(132, 146, '#c8a07a') + teaktable(190, 146, 56) + landline(190) + signpost(258, 'หลอกคนจิตอ่อนแอ', 'โทษหนักขึ้น', '#c0392b')),
+ ('romance-scam-investment-transfer', 'rsapp', L, lambda: bed(150) + nightstand(214) + heartphone(200, 74) + signpost(262, 'หลอกเอาเงิน', 'เป็นฉ้อโกง', '#c0392b')),
  ('class-action-officer-help', 'cogym', L, lambda: plate(124, 74, 92, 'ฟิตเนส 24 ชม.', '#5a4a8a') + shutter(126, 96, 96, 50) + dumbbells(252) + signpost(238, 'คดีแบบกลุ่ม', 'มีผู้ช่วยศาล', '#5a4a8a')),
  ('building-rule-query-local', 'bqsouvenir', L, lambda: awning(116, 236, 88, '#e8833a', '#fff6e0') + counter(124, 108, '#e8c090', '#9a6a2a', y=118) + plate(140, 126, 76, 'ร้านของฝาก', '#c8602a') + bucket(146, 118, '#f2c832') + box(178, 118, 26, 18, '#e8a86a') + tape(240, 286, 144) + signpost(262, 'ต่อเติมกันสาด', 'ถามท้องถิ่นก่อน', '#3d7ea6')),
  ('marketplace-meetup-gang-robbery', 'mglot', L, lambda: streetlamp(120) + usedcar(160, 146, '#5a6a8a') + hooded(214) + hooded(238, 146, '#2e2e3a') + hooded(262, 146, '#40404e')),
