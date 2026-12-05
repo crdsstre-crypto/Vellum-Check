@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vehicles as V
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'public', 'guide-panels')
 WH = re.compile(r'<circle cx="(-?[\d.]+)" cy="(-?[\d.]+)" r="([\d.]+)" fill="(#[0-9a-fA-F]{3,6})"/>')
-BODY = re.compile(r'''(<ellipse cx="(-?[\d.]+)" cy="(-?[\d.]+)" rx="[\d.]+" ry="[\d.]+" fill="#000" opacity="[\d.]+"/>)?<g filter="url\(#wsh'\+k\+'\)"><path d="M(-?[\d.]+) (-?[\d.]+)([^"]*)" fill="(#[0-9a-fA-F]{3,6}|url\([^)]*\))"/></g>''')
+BODY = re.compile(r'''(<ellipse cx="(-?[\d.]+)" cy="(-?[\d.]+)" rx="[\d.]+" ry="[\d.]+" fill="#000" opacity="[\d.]+"/>)?<g filter="url\(#wsh'\+k\+'\)">((?:<(?:path|rect)[^>]*/>){1,3})</g>''')
 SIMPLE = re.compile(r'<(path|circle|rect|ellipse)\b[^>]*/>')
 def dark(h):
     h = h[1:]
@@ -30,8 +30,11 @@ for p in sorted(glob.glob(ROOT + '/*.panels.js')):
                 # หาตัวถังก่อน (≤900 ตัวอักษร) หรือหลัง (≤200)
                 cand = []
                 for m in BODY.finditer(s, max(0, a.start()-900), b.end()+260):
-                    mx = float(m.group(4))
-                    if ax-24 <= mx <= ax+6 and ay-34 <= float(m.group(5)) <= ay+14: cand.append(m)
+                    xs_ = [first_xy(e) for e in re.findall(r'<[^>]+>', m.group(4))]
+                    xs_ = [v for v in xs_ if v]
+                    if not xs_: continue
+                    mx = min(v[0] for v in xs_); my = max(v[1] for v in xs_)
+                    if ax-26 <= mx <= ax+8 and ay-40 <= my <= ay+14: cand.append(m)
                 if not cand: continue
                 body = min(cand, key=lambda m: abs(m.start()-a.start()))
                 st0, en0 = min(body.start(), a.start()), max(body.end(), b.end())
@@ -53,11 +56,14 @@ for p in sorted(glob.glob(ROOT + '/*.panels.js')):
                     xy = first_xy(el)
                     if xy and not (x0 <= xy[0] <= x1 and ground-48 <= xy[1] <= ground+4) and not el.startswith('<text'):
                         if not (BODY.search(el) or WH.match(el)): keep += el
-                col = body.group(7)
+                fm = re.search(r'fill="(#[0-9a-fA-F]{3,6}|url\([^)]*\))"', body.group(4)); col = fm.group(1) if fm else '#4a8ac8'
+                tall = any(float(h) >= 28 for h in re.findall(r'<rect[^>]*height="([\d.]+)"', body.group(4)))
                 if not col.startswith('#') or not dark(col) and False: pass
                 if not col.startswith('#'): col = '#4a8ac8'
                 dx = bx-ax; cx = (ax+bx)/2
-                if dx > 50:
+                if tall:
+                    sc = dx/50; car = V.van(0, 0, col if col != '#4a8ac8' else '#f2f0ea'); kind = 'pickup'
+                elif dx > 52 and 'v-22h44' in body.group(4):
                     sc = dx/52; car = V.pickup(0, 0, col); kind = 'pickup'
                 else:
                     sc = dx/44; car = V.sedan(0, 0, col); kind = 'sedan'
