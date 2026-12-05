@@ -238,10 +238,75 @@ def nightstand(x, y=146):
     return shadow(x, y, 12, .15) + f'<rect x="{x-11}" y="{y-24}" width="22" height="24" rx="2" fill="#8a6a4a"/><rect x="{x-8}" y="{y-16}" width="16" height="6" rx="1" fill="#000" opacity=".1"/><path d="M{x-4} {y-24}v-8M{x} {y-32}h-8l3-10h10l3 10z" stroke="#5a4a3a" fill="#f8d878"/><circle cx="{x}" cy="{y-36}" r="12" fill="#f8d878" opacity=".18"/>'
 def notes(x, y):
     return ''.join(f'<path d="M{x+i*12} {y+(i%2)*8}v-10l6-2v10" stroke="#8a6abf" stroke-width="1.4" fill="none"/><circle cx="{x+i*12-2}" cy="{y+(i%2)*8}" r="2.4" fill="#8a6abf"/>' for i in range(3))
+def daydial(x, n='30', t='วัน', y=146, c='#e8833a'):
+    return (shadow(x, y, 9, .15) + f'<rect x="{x-1.8}" y="{y-28}" width="3.6" height="28" fill="#8a8f9a"/><g filter="{SH}"><circle cx="{x}" cy="{y-44}" r="17" fill="#fff"/></g>'
+            f'<circle cx="{x}" cy="{y-44}" r="13" fill="none" stroke="#eee" stroke-width="4"/><path d="M{x} {y-57}a13 13 0 1 1 -12.4 9" stroke="{c}" stroke-width="4" fill="none" stroke-linecap="round"/>'
+            f'<text x="{x}" y="{y-42}" font-size="9" text-anchor="middle" fill="#2a2a32" font-weight="900" font-family="sans-serif">{n}</text><text x="{x}" y="{y-35.6}" font-size="4.6" text-anchor="middle" fill="#6a6a72" font-weight="800" font-family="sans-serif">{t}</text>')
+def sewing(x, y=116):
+    return (f'<g filter="{SH}"><path d="M{x-20} {y}v-6h40v6z" fill="#5a6a7a"/><path d="M{x-16} {y-6}v-18q0-4 4-4h22q4 0 4 4v4h-20v14z" fill="#e8eef4"/></g>'
+            f'<rect x="{x-4}" y="{y-14}" width="3" height="8" fill="#8a8f9a"/><circle cx="{x+10}" cy="{y-24}" r="3" fill="#c0392b"/><path d="M{x-12} {y-20}h8" stroke="#3d7ea6" stroke-width="1.4"/>')
+def wrappedsofa(x, y=146, t='ยังไม่ชำระ'):
+    return (shadow(x, y, 32, .16) + f'<g filter="{SH}"><rect x="{x-30}" y="{y-34}" width="60" height="24" rx="6" fill="#4a7a5a"/></g><rect x="{x-34}" y="{y-20}" width="68" height="14" rx="5" fill="#5a8a6a"/>'
+            f'<rect x="{x-34}" y="{y-36}" width="68" height="32" rx="7" fill="#e8f4fa" opacity=".4"/><path d="M{x-26} {y-32}l10 24M{x+8} {y-34}l12 26" stroke="#fff" stroke-width="2" opacity=".6"/>'
+            f'<path d="M{x-24} {y-6}v6M{x+24} {y-6}v6" stroke="#3a2a20" stroke-width="3"/><g transform="rotate(-8 {x+20} {y-26})"><rect x="{x+6}" y="{y-32}" width="30" height="11" rx="1.5" fill="#fff" stroke="#c0392b"/><text x="{x+21}" y="{y-24.6}" font-size="5" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">{t}</text></g>')
+def hardhat(x, y=146):
+    return shadow(x, y, 9, .15) + f'<path d="M{x-9} {y-2}q0-11 9-11t9 11z" fill="#f2c832"/><rect x="{x-12}" y="{y-3}" width="24" height="3" rx="1.5" fill="#e0b020"/><path d="M{x} {y-13}v6" stroke="#e0b020" stroke-width="2"/>'
+def scaffold(x, y=146, w=86, h=86):
+    s_ = shadow(x+w/2, y, w*.5, .15) + f'<rect x="{x+10}" y="{y-h}" width="{w-20}" height="{h}" fill="#d8cfc4"/><rect x="{x+10}" y="{y-h}" width="{w-20}" height="{h*.33:.0f}" fill="#e8dcd0" stroke="#c0392b" stroke-dasharray="3 2"/>'
+    s_ += ''.join(f'<path d="M{x+i*w/3:.0f} {y}V{y-h-4}" stroke="#8a8f9a" stroke-width="2"/>' for i in range(4)) + ''.join(f'<path d="M{x} {y-j*h/4:.0f}h{w}" stroke="#8a8f9a" stroke-width="1.6"/>' for j in range(1, 5))
+    return s_ + f'<path d="M{x} {y}l{w/3:.0f} -{h/4:.0f}M{x+w/3:.0f} {y-h/4:.0f}l{w/3:.0f} {h/4:.0f}" stroke="#8a8f9a" stroke-width="1"/>'
+def stakes(x0, x1, y=150):
+    return f'<path d="M{x0} {y}H{x1}" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="5 3"/>' + ''.join(f'<path d="M{x} {y}v-12" stroke="#a87a4a" stroke-width="3"/><rect x="{x-2.4}" y="{y-14}" width="4.8" height="4" fill="#c0392b"/>' for x in (x0, x1))
+def hoteldoor(x, y=146):
+    return (shadow(x, y, 22, .12) + f'<rect x="{x-24}" y="{y-80}" width="48" height="80" fill="#e8dcc8"/><g filter="{SH}"><rect x="{x-20}" y="{y-76}" width="40" height="76" rx="1.5" fill="#a0683a"/></g>'
+            f'<rect x="{x-15}" y="{y-70}" width="30" height="28" rx="1" fill="#000" opacity=".07"/><circle cx="{x+14}" cy="{y-36}" r="2" fill="#e8c04a"/><g filter="{SH}"><rect x="{x-12}" y="{y-66}" width="24" height="20" rx="1" fill="#fffdf6"/></g>'
+            f'<rect x="{x-12}" y="{y-66}" width="24" height="5" fill="#c0392b"/><text x="{x}" y="{y-54}" font-size="3.8" text-anchor="middle" fill="#2a2a32" font-weight="900" font-family="sans-serif">ไม่รับผิดชอบ</text><text x="{x}" y="{y-49}" font-size="3.8" text-anchor="middle" fill="#2a2a32" font-weight="900" font-family="sans-serif">ทุกกรณี</text>')
+def metalbox(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-16}" y="{y-16}" width="32" height="16" rx="2" fill="#7a8a9a"/></g><rect x="{x-16}" y="{y-16}" width="32" height="4" rx="1" fill="#9aa8b8"/><rect x="{x-3}" y="{y-11}" width="6" height="5" rx="1" fill="#e8c04a"/><rect x="{x-12}" y="{y-21}" width="22" height="6" rx="1" fill="#f6efdc" transform="rotate(-6 {x} {y-18})"/>'
+def temple(x, y=146):
+    return (shadow(x, y, 34, .15) + f'<rect x="{x-30}" y="{y-8}" width="60" height="8" fill="#e8dcc0"/>' + ''.join(f'<rect x="{x-24+i*16}" y="{y-34}" width="4" height="26" fill="#f6efe2"/>' for i in range(4))
+            + f'<g filter="{SH}"><path d="M{x-38} {y-34}L{x} {y-58}L{x+38} {y-34}z" fill="#c0392b"/></g><path d="M{x-24} {y-46}L{x} {y-66}L{x+24} {y-46}z" fill="#e8a03a"/><path d="M{x-38} {y-34}l-6 -6M{x+38} {y-34}l6 -6M{x} {y-66}v-6" stroke="#e8c04a" stroke-width="2"/>')
+def palm(x, y=146):
+    return (shadow(x, y, 12, .14) + f'<path d="M{x} {y}q-4-30 2-56" stroke="#a07a4a" stroke-width="5" fill="none"/>'
+            + ''.join(f'<path d="M{x+2} {y-56}q{dx} -8 {dx*1.6:.0f} {dy}" stroke="#4a9a5a" stroke-width="4" fill="none" stroke-linecap="round"/>' for dx, dy in ((-14, 6), (14, 6), (-10, -4), (10, -4), (0, 10)))
+            + f'<circle cx="{x-1}" cy="{y-52}" r="3" fill="#8a6a2a"/><circle cx="{x+4}" cy="{y-51}" r="3" fill="#8a6a2a"/>')
+def chain(x, y=146):
+    return ''.join(f'<ellipse cx="{x+i*7}" cy="{y-2-(i%2)}" rx="4" ry="2.4" fill="none" stroke="#8a8f9a" stroke-width="1.6"/>' for i in range(5)) + f'<path d="M{x+34} {y-3}l4 -2M{x+36} {y-1}l5 1" stroke="#8a8f9a" stroke-width="1.6"/>'
+def garage(x, y=146, w=96, no='12/3'):
+    return (f'<rect x="{x}" y="{y-70}" width="{w}" height="70" fill="#e8e0d0"/><path d="M{x-6} {y-70}h{w+12}l-8 -10h-{w-4}z" fill="#8a6a4a"/><rect x="{x+8}" y="{y-60}" width="{w-16}" height="60" fill="#5a5a62" opacity=".35"/>'
+            f'<path d="M{x+24} {y}q8-30 4-60M{x+w-24} {y}q-8-30-4-60" stroke="#2a2a30" stroke-width="5" opacity=".15" fill="none"/><rect x="{x+w-28}" y="{y-80}" width="22" height="9" rx="1.5" fill="#3d7ea6"/><text x="{x+w-17}" y="{y-73.6}" font-size="5" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">{no}</text>')
+def doc2(x, y, t, c):
+    return (f'<g filter="{SH}"><rect x="{x}" y="{y}" width="30" height="38" rx="1" fill="#fffdf6"/></g><rect x="{x}" y="{y}" width="30" height="8" fill="{c}"/><text x="{x+15}" y="{y+6}" font-size="4.6" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">{t}</text>'
+            + ''.join(f'<rect x="{x+4}" y="{y+13+i*5}" width="{22-(i%2)*6}" height="1.6" fill="#c8bfae"/>' for i in range(4)) + f'<path d="M{x+6} {y+33}q4-4 7 0t7 0" stroke="#3d7ea6" fill="none"/>')
+def twosig(x, y):
+    return doc2(x, y, 'สัญญากู้', '#3d7ea6') + f'<path d="M{x+4} {y+28}q3-3 5 0t5 0M{x+16} {y+28}q3-3 5 0t5 0" stroke="#c0392b" fill="none"/>'
+def shopclosed(x, y=146, w=86):
+    return (f'<rect x="{x}" y="{y-74}" width="{w}" height="74" fill="#e8d0a8"/><path d="M{x-4} {y-74}h{w+8}" stroke="#a0683a" stroke-width="5"/><g filter="{SH}"><rect x="{x+w/2-18}" y="{y-62}" width="36" height="62" fill="#8a5a3a"/></g>'
+            f'<circle cx="{x+w/2+12}" cy="{y-30}" r="1.8" fill="#e8c04a"/><g transform="rotate(-3 {x+w/2} {y-44})"><g filter="{SH}"><rect x="{x+w/2-12}" y="{y-54}" width="24" height="18" fill="#fffdf6"/></g><rect x="{x+w/2-12}" y="{y-54}" width="24" height="4" fill="#c0392b"/><rect x="{x+w/2-9}" y="{y-46}" width="18" height="1.4" fill="#c8bfae"/><rect x="{x+w/2-9}" y="{y-42}" width="13" height="1.4" fill="#c8bfae"/></g>')
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('buyer-no-pickup', 'ucvault', R, lambda: wrappedsofa(170) + padlock(150, 112) + signpost(240, 'ยังไม่จ่าย', 'ยึดหน่วงของไว้ได้', '#c0392b')),
+ ('factory-fire-no-75-pay', 'ffline', L, lambda: teaktable(160, 146, 86) + sewing(150) + sewing(182) + signpost(252, 'หยุดชั่วคราว', 'จ่ายไม่ต่ำกว่า 75%', '#3d7ea6')),
+ ('pharmacist-tiktok-customer-meds', 'ptclip', L, lambda: armchair(130, 146, '#8a7ab8') + teaktable(194, 146, 58) + phonepost(182, 72, '300K views') + signpost(262, 'ความลับลูกค้า', 'ห้ามเปิดเผย', '#c0392b')),
+ ('hotel-sign-not-responsible', 'hsdoor', L, lambda: hoteldoor(160) + suitcase(214) + signpost(262, 'ป้ายยกเว้น', 'มักเป็นโมฆะ', '#3d7ea6')),
+ ('neighbor-illegal-build-victim', 'nbsite', R, lambda: scaffold(130) + hardhat(226) + daydial(244, '30')),
+ ('bought-house-kitchen-encroaches', 'bksurvey', L, lambda: woodhouse(160) + stakes(196, 226) + signpost(262, 'ครัวล้ำ 1 ม.', 'สุจริต จ่ายค่าที่', '#3a7a4a')),
+ ('land-tax-letter-delivery-extension', 'tldoor', R, lambda: shopclosed(120) + daydial(238, '7')),
+ ('estate-dispute-heirs', 'eshold', (98, 252), lambda: armchair(128, 146, '#a0683a') + teaktable(196, 146, 60) + metalbox(196) + plant(240, 146, .6)),
+ ('double-leased', 'dlcarpark', L, lambda: usedcar(170, 146, '#3d8ac8') + keyribbon(154, 112) + keyribbon(176, 112) + cone(120) + signpost(262, 'เช่าซ้อน', 'ใครได้รถก่อน สิทธิดีกว่า', '#3d7ea6')),
+ ('tour-cancelled-full-refund', 'tcoffice', L, lambda: counter(124, 150, '#cfe6f5', '#3d7ea6') + plate(162, 124, 74, 'บริษัททัวร์', '#3d7ea6') + globe(150, 84) + receipt(190, 92) + signpost(262, 'ยกเลิกเอง', 'ต้องคืนเงินเต็ม', '#c0392b')),
+ ('songkran-holiday-on-day-off', 'sgboard', L, lambda: machine(150) + pail(196, 146, '#5ab0e0') + signpost(254, 'วันหยุดประเพณี', 'ไม่น้อยกว่า 13 วัน', '#3d7ea6')),
+ ('insurer-capital-rumor-check', 'crmonthly', L, lambda: armchair(128, 146, '#c8a07a') + teaktable(188, 146, 56) + phonepost(176, 72, 'ข่าวใกล้ล้ม') + daydial(256, '30')),
+ ('two-friends-borrowed-one-vanished', 'tfpen', L, lambda: teaktable(184, 146, 110) + twosig(166, 78) + cup(212, 116) + cup(146, 116) + plant(256, 146, .6)),
+ ('rented-condo-airbnb-sublet', 'raapp', L, lambda: armchair(130, 146, '#7ab8a0') + teaktable(192, 146, 58) + phonepost(180, 72, 'คืนละ 1,500') + signpost(262, 'เช่าช่วง', 'ต้องได้รับอนุญาต', '#3a7a4a')),
+ ('deposit-item-lost', 'b2garage', L, lambda: garage(124) + chain(232)),
+ ('monk-property-temple-or-heirs', 'mpsplit', L, lambda: temple(164) + signpost(250, 'ทรัพย์หลังบวช', 'ตกเป็นของวัด', '#c8902a')),
+ ('disinherit-heir-by-will-or-letter', 'ditwo', L, lambda: teaktable(186, 146, 110) + doc2(150, 78, 'พินัยกรรม', '#3a7a4a') + doc2(190, 78, 'หนังสือมอบ', '#3d7ea6') + plant(258, 146, .6)),
+ ('old-possessor-title-no-sk1', 'opcoconut', L, lambda: palm(118) + woodhouse(176, 146, 64) + palm(230) + signpost(266, 'ไม่มี ส.ค.1', 'ยังมีช่องทาง', '#3a7a4a')),
+ ('property-insurance-transfer', 'pihandover', L, lambda: bunting(66, 100, 290, ['#3d7ea6', '#f2c832', '#e8833a']) + usedcar(168, 146, '#f6f6f2') + teaktable(244, 146, 40) + doc2(232, 86, 'กรมธรรม์', '#3d7ea6')),
+ ('shop-which-court-to-sue', 'wcwarehouse', L, lambda: shutter(122, 84, 90, 62, 'โกดัง') + crate(220, 146, w=34, h=24) + signpost(262, 'คดีที่ดิน', 'ศาลที่ทรัพย์ตั้งอยู่', '#3a7a4a')),
  ('minister-order-end-strike', 'msplant', L, lambda: powerplant(150) + signpost(236, 'หยุดงาน', 'กระทบประชาชน', '#c0392b') + streetlamp(268)),
  ('condo-registered-land-locked', 'crdeed', L, lambda: counter(124, 150, '#d8e8d0', '#3a7a4a') + plate(160, 124, 78, 'สำนักงานที่ดิน', '#3a7a4a') + landtitle(140, 90) + magnifier(196, 98) + bookstack(222, 112, 3)),
  ('lr-employer-federation-join', 'fdcafe', L, lambda: counter(124, 110, '#d8b890', '#6a4a32') + plate(149, 124, 60, 'คาเฟ่', '#6a4a32') + espresso(150, 112) + cup(186, 112) + signpost(262, 'สมาคม 2 แห่งขึ้นไป', 'ตั้งสหพันธ์ได้', '#3d7ea6')),
