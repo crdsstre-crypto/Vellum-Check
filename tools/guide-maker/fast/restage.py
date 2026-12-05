@@ -142,10 +142,62 @@ def bed(x0, w, n=5):
         x = x0+8+i*(w-16)/(n-1)
         s_ += f'<path d="M{x:.1f} 136v-8" stroke="#4a8a3a" stroke-width="1.4"/><path d="M{x:.1f} 130q-6-2-7-7q6 0 7 7zM{x:.1f} 129q5-3 6-8q-6 1-6 8z" fill="#6ab84a"/>'
     return s_
+def bicycle(x, y=146, c='#3d7ea6'):
+    return (shadow(x, y, 26, .16) + f'<circle cx="{x-15}" cy="{y-11}" r="10" fill="none" stroke="#2a2a30" stroke-width="2.6"/><circle cx="{x+15}" cy="{y-11}" r="10" fill="none" stroke="#2a2a30" stroke-width="2.6"/>'
+            f'<path d="M{x-15} {y-11}l9-15h16l5 15M{x-6} {y-26}l6 15 10-15M{x} {y-11}h-15" stroke="{c}" stroke-width="2.4" fill="none" stroke-linejoin="round"/>'
+            f'<path d="M{x-9} {y-30}h7M{x+8} {y-30}l3-4h5" stroke="#2a2a30" stroke-width="2.2" stroke-linecap="round"/>')
+def pegboard(x, y, w=70, h=40):
+    s_ = f'<g filter="{SH}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="#d8b888"/></g>' + ''.join(f'<circle cx="{x+6+i*8}" cy="{y+6+j*8}" r=".8" fill="#a8885a"/>' for i in range(int((w-8)/8)+1) for j in range(int((h-8)/8)+1))
+    s_ += f'<circle cx="{x+16}" cy="{y+18}" r="9" fill="none" stroke="#2a2a30" stroke-width="3"/><path d="M{x+16} {y+6}v3" stroke="#6a6a72" stroke-width="1.6"/>'
+    s_ += f'<path d="M{x+36} {y+10}v18M{x+44} {y+10}v14M{x+52} {y+10}v20" stroke="#8a8f9a" stroke-width="2.4" stroke-linecap="round"/><rect x="{x+58}" y="{y+10}" width="8" height="12" rx="1" fill="#e8833a"/>'
+    return s_
+def rightsenv(x, y, t, c):
+    return (f'<g transform="rotate({-4 if c<"#8" else 5} {x+18} {y+12})"><g filter="{SH}"><rect x="{x}" y="{y}" width="36" height="24" rx="2" fill="#fffaf0"/></g><path d="M{x} {y}l18 12 18-12" fill="none" stroke="#e6dccb" stroke-width="1.4"/>'
+            f'<rect x="{x+3}" y="{y+15}" width="30" height="7" rx="1.5" fill="{c}"/><text x="{x+18}" y="{y+20.4}" font-size="4.6" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">{t}</text></g>')
+def signpost(x, t1, t2='', c='#c0392b', y=146):
+    w = max(len(t1), len(t2))*4.4+12
+    return (shadow(x, y, 8, .15) + f'<rect x="{x-1.8}" y="{y-26}" width="3.6" height="26" fill="#8a8f9a"/><g filter="{SH}"><rect x="{x-w/2:.0f}" y="{y-46}" width="{w:.0f}" height="{22 if t2 else 14}" rx="2.4" fill="#fff"/></g>'
+            f'<rect x="{x-w/2+1.6:.0f}" y="{y-44.4}" width="{w-3.2:.0f}" height="{19 if t2 else 11}" rx="1.6" fill="none" stroke="{c}" stroke-width="1.4"/>'
+            f'<text x="{x}" y="{y-36}" font-size="6.4" text-anchor="middle" fill="{c}" font-weight="900" font-family="sans-serif">{t1}</text>'
+            + (f'<text x="{x}" y="{y-28}" font-size="5.6" text-anchor="middle" fill="#2a2a32" font-weight="800" font-family="sans-serif">{t2}</text>' if t2 else ''))
+def cashstack(x, y=116, t='1/3'):
+    return ''.join(f'<rect x="{x-11}" y="{y-3-i*3}" width="22" height="3" rx=".6" fill="{("#7ac08a","#8ad09a")[i%2]}" stroke="#4a8a5a" stroke-width=".5"/>' for i in range(5)) + f'<rect x="{x-8}" y="{y-24}" width="16" height="8" rx="1.5" fill="#fff" stroke="#e8833a"/><text x="{x}" y="{y-18}" font-size="5.6" text-anchor="middle" fill="#e8833a" font-weight="900" font-family="sans-serif">{t}</text>'
+def doors(x0, n=3):
+    return ''.join(f'<g filter="{SH}"><rect x="{x0+i*42}" y="84" width="30" height="62" rx="1.5" fill="{("#7ab8a8","#8ac0b0","#6aa898")[i%3]}"/></g><rect x="{x0+i*42+4}" y="90" width="22" height="22" rx="1" fill="#000" opacity=".06"/><circle cx="{x0+i*42+25}" cy="118" r="1.6" fill="#e8c04a"/><rect x="{x0+i*42+9}" y="76" width="12" height="6" rx="1" fill="#fffdf6"/><text x="{x0+i*42+15}" y="81" font-size="4.4" text-anchor="middle" fill="#2a2a32" font-weight="900" font-family="sans-serif">{101+i}</text>' for i in range(n))
+def wallet(x, y=116):
+    return (f'<g filter="{SH}"><path d="M{x-14} {y}v-14q0-3 3-3h22q3 0 3 3v14z" fill="#7a4a2a"/></g><rect x="{x-10}" y="{y-20}" width="18" height="9" rx="1" fill="#7ac08a" transform="rotate(-10 {x} {y-15})"/><rect x="{x-6}" y="{y-21}" width="18" height="9" rx="1" fill="#8ad09a" transform="rotate(8 {x+3} {y-16})"/><path d="M{x-14} {y-8}h28" stroke="#5a3418"/>')
+def woodhouse(x, y=146, w=78):
+    return (shadow(x, y, w*.55, .16) + f'<g filter="{SH}"><rect x="{x-w/2:.0f}" y="{y-46}" width="{w}" height="46" fill="#c89a6a"/></g><path d="M{x-w/2-8:.0f} {y-44}L{x} {y-74}L{x+w/2+8:.0f} {y-44}z" fill="#a0503a"/>'
+            + ''.join(f'<path d="M{x-w/2:.0f} {y-40+i*8}h{w}" stroke="#a8784a" stroke-width=".8"/>' for i in range(5))
+            + f'<rect x="{x-8}" y="{y-28}" width="16" height="28" fill="#7a4a2a"/><circle cx="{x+5}" cy="{y-14}" r="1.2" fill="#e8c04a"/><rect x="{x-w/2+8:.0f}" y="{y-36}" width="14" height="12" fill="#cfe6f5" stroke="#fff" stroke-width="1.4"/><rect x="{x+w/2-22:.0f}" y="{y-36}" width="14" height="12" fill="#cfe6f5" stroke="#fff" stroke-width="1.4"/>')
+def mannequin(x, y=146):
+    return (shadow(x, y, 12, .16) + f'<path d="M{x-8} {y}h16M{x} {y}v-30" stroke="#6a5a4a" stroke-width="2.4" stroke-linecap="round"/>'
+            f'<g filter="{SH}"><path d="M{x-10} {y-56}q10-6 20 0l-2 12q-1 6 4 14h-24q5-8 4-14z" fill="#f4efe6"/></g><path d="M{x-10} {y-56}q10-6 20 0" stroke="#c8b8a0" fill="none" stroke-dasharray="2 1.6"/><rect x="{x-2}" y="{y-62}" width="4" height="6" rx="1" fill="#6a5a4a"/>')
+def fabricrack(x, y=146):
+    cs = ['#c83a7a', '#8a6abf', '#e8b83a', '#3d9a8a']
+    return (shadow(x, y, 22, .14) + f'<path d="M{x-22} {y}v-62h44v62" stroke="#8a8f9a" stroke-width="2" fill="none"/>'
+            + ''.join(f'<path d="M{x-18+i*12} {y-62}v4" stroke="#8a8f9a"/><path d="M{x-23+i*12} {y-58}h10v26q-5 4-10 0z" fill="{cs[i]}"/>' for i in range(4)))
+def kiln(x, y=146):
+    return (shadow(x, y, 36, .2) + f'<g filter="{SH}"><path d="M{x-34} {y}v-26q0-30 34-30t34 30v26z" fill="#b8643a"/></g>'
+            + ''.join(f'<path d="M{x-30+(j%2)*7+i*14} {y-6-j*9}h10" stroke="#8a4424" stroke-width="1.2"/>' for i in range(5) for j in range(5))
+            + f'<path d="M{x-12} {y}v-14a12 12 0 0 1 24 0v14z" fill="#2a1a14"/><path d="M{x-7} {y-2}q7-12 14 0z" fill="#f2a03a"/>'
+            f'<path d="M{x+6} {y-54}l-4 10 6 6-5 10" stroke="#3a2418" stroke-width="2" fill="none"/><path d="M{x-4} {y-58}q-6-10 2-18q8-6 2-14" stroke="#4a4a52" stroke-width="5" opacity=".35" fill="none" stroke-linecap="round"/>')
+def brokenvase(x, y=146):
+    return (f'<path d="M{x-10} {y}l3-9 6 2-2 7z" fill="#d8784a"/><path d="M{x+2} {y}l2-8 7 1 1 7z" fill="#c8683a"/><path d="M{x+14} {y}l4-5 4 3-1 2z" fill="#d8784a"/>'
+            f'<path d="M{x-14} {y-1}h40" stroke="#000" stroke-opacity=".1" stroke-width="2"/>')
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('ss-benefits-plus-other-law', 'bbbike', L, lambda: pegboard(118, 82, 74, 38) + counter(150, 120, '#e8c060', '#3d6a9a') + plate(166, 124, 88, 'ร้านอะไหล่จักรยาน', '#3d6a9a') + rightsenv(160, 86, 'ประกันสังคม', '#3d7ea6') + rightsenv(206, 88, 'ค่าชดเชย', '#e8833a') + bicycle(126, 146)),
+ ('land-tax-records-hidden-assets', 'ltmove', (40, 290), lambda: pickup(178) + seizetag(160, 120) + hazardtape(100, 141, 186, -3) + signpost(254, 'ห้ามเคลื่อนย้าย', 'ของที่ยึด · คุก ≤ 1 ปี', '#c0392b') + cone(110, 146)),
+ ('joint-creditors', 'nqtable', L, lambda: lamp(190, 66, '#f2c94c', 8) + teaktable(190, 146, 124) + cashstack(156) + cashstack(190) + cashstack(224) + plant(118, 146, .7)),
+ ('agent-duties-money', 'fzwallet', R, lambda: doors(140, 3) + teaktable(170, 146, 70) + wallet(160) + cash(194, 108, -12) + signpost(116, 'ต้องส่งคืน', 'เจ้าของเงิน', '#2e7a4a')),
+ ('borrow-relative-house-free', 'bhmove', L, lambda: woodhouse(196) + plant(130, 146, .8) + signpost(256, 'อยู่ฟรี', 'ซ่อมเล็กเราจ่าย', '#3a7a4a')),
+ ('ss-small-shop-coverage-start', 'smdessert', L, lambda: counter(124, 150, '#f6d0dc', '#3a8a5a') + plate(162, 124, 74, 'ร้านขนมไทย', '#3a8a5a') + pastrytray(134, 104) + cake(214, 112) + signpost(258, 'ลูกจ้าง 6 คน', 'ต้องเข้าประกันสังคม', '#3d7ea6')),
+ ('debtor-fault-impossible-rescind', 'dfsilk', L, lambda: plate(118, 82, 70, 'ร้านตัดชุด', '#7a4a9a') + mannequin(150) + fabricrack(206) + signpost(258, 'ผ้าหาย!', 'ตัดชุดไม่ได้', '#c0392b')),
+ ('leased-property-lost', 'lqashes', (60, 290), lambda: burnt(128, 146, 70, 66) + box(206, 146, 30, 22) + box(224, 124, 24, 18) + signpost(262, 'บ้านไหม้ทั้งหลัง', 'สัญญาเช่าระงับ', '#c0392b')),
+ ('impossible-performance', 'gtkiln', L, lambda: kiln(170) + brokenvase(224) + signpost(262, 'เหตุสุดวิสัย', 'ไม่ใช่ความผิด', '#7a4a9a')),
  ('tenant-renovation-fixtures', 'n11tree', R, lambda: fence(96, 262) + plate(110, 100, 74, 'ที่ดินเช่า', '#3a7a4a') + tree(222, 146) + bed(120, 70, 5) + plant(104, 146, .55)),
  ('vat-foreign-service-reverse', 'vfdesign', L, lambda: armchair(118, 146, '#c8a07a') + counter(150, 118) + plate(163, 124, 92, 'ร้านเฟอร์นิเจอร์', '#3d6a8a') + laptop(186, 111, w=54, scr='#d6ecfb') + globe(240, 84)),
  ('condo-manager-hire-fire', 'mhvet', L, lambda: shelfwall(126, 84, 92, rows=2) + counter(126, 92, '#b8a8d8', '#6a5a8a', y=126) + plate(132, 128, 80, 'ร้านยาสัตว์', '#6a4a9a') + sack(240, 146, '#d8c8a0') + dog(262, 152, '#e8b070', .8) + hazardtape(226, 140, 34, -8)),
@@ -185,8 +237,8 @@ def run(only=None):
         m = re.search(r'\n [A-Za-z0-9_]+:function\(k\)', s[i+5:]); j = i+5+m.start() if m else len(s)
         b = s[i:j]
         if 'data-restage' in b: continue
-        r = b.find("return '<defs>"); line_end = b.find('\n', r)
-        L0 = b[r+8:line_end]
+        r = b.find("return '<defs>"); seg_ = b[r+8:]; e_ = seg_.find("';}")
+        L0 = re.sub(r"'\+\s*\n\s*'", '', seg_[:e_]); line_end = r+8+e_
         xs = [float(x) for x in re.findall(r"B\(([\d.]+),", b)]
         ch = split_top(L0); keep = []; ins = None
         for c in ch:
@@ -204,6 +256,9 @@ def run(only=None):
             keep.append(c)
         if ins is None:
             ins = next((k for k, c in enumerate(keep) if 'stroke-opacity' in c and '.05' in c), len(keep)-1) + 1
+        flo = [k for k, c in enumerate(keep) if (re.match(r'<rect y="1[2-4]\d"[^>]*width="360"', c) or ('.05"' in c and c.startswith('<path d="M')))]
+        if flo: ins = max(ins, flo[-1]+1)
+        while ins > 0 and keep[ins-1].startswith("'+") and not keep[ins-1].endswith("+'"): ins -= 1
         new = '<g data-restage="1">' + esc(fn()) + '</g>'
         keep.insert(ins, new)
         b2 = b[:r+8] + ''.join(keep) + b[line_end:]
