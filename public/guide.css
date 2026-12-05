@@ -2241,3 +2241,46 @@ html.gd-dark .sx-nolib { background: #2A2215; border-color: #4A3A1E; color: #F2D
 .gd-lc .gd-pub .gd-pub-s { display: inline; }
 .gd-lc .gd-pub { padding: 3px 9px; font-size: 11.5px; white-space: nowrap; }
 .gd-lc:has(.gd-lcread.done) h3::after { content: none; }
+
+/* ===== v150: ปุ่มโหมดมืด · ค้นบ่อย · ชิปหมวด (สวยขึ้นทุกจอ) ===== */
+html body .gd-subnav { align-items: center; }
+html body .gd-theme { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; flex: none; height: 36px; padding: 0 14px 0 5px !important; border-radius: 999px !important; font-size: 13px; font-weight: 600; color: #DCE3EE !important; background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04)) !important; border: 1px solid rgba(255,255,255,.16) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 4px 14px rgba(0,0,0,.18); transition: border-color .2s, background .2s, transform .15s; }
+html body .gd-theme:hover { border-color: rgba(240,138,36,.7) !important; color: #fff !important; }
+html body .gd-theme:active { transform: scale(.96); }
+html body .gd-theme:focus-visible { outline: 3px solid #F5B26B; outline-offset: 2px; }
+.gd-th-ic { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(145deg, #2C3F5E, #16243A); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); transition: background .3s, transform .4s cubic-bezier(.3,1.4,.5,1); }
+.gd-th-ic svg { width: 16px; height: 16px; fill: #FFD58A; stroke: none; }
+.gd-theme.is-dark .gd-th-ic { background: linear-gradient(145deg, #FFC56B, #F08A24); transform: rotate(180deg); }
+.gd-theme.is-dark .gd-th-ic svg { fill: #fff; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+@media (max-width: 560px) {
+  html body .gd-theme { width: 38px; height: 38px; padding: 0 !important; justify-content: center; position: sticky; right: 0; box-shadow: -10px 0 14px 4px #16263D, inset 0 1px 0 rgba(255,255,255,.12) !important; }
+  html.gd-dark body .gd-theme { box-shadow: -10px 0 14px 4px #0F1826, inset 0 1px 0 rgba(255,255,255,.12) !important; }
+  .gd-th-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .gd-th-ic { width: 28px; height: 28px; }
+}
+
+/* ค้นบ่อย: แถวเลื่อนนิ่มๆ มีจางขอบขวา ชิปทึบนุ่ม ไม่ใช่เส้นประ */
+html body .gd-main .sr-hint { margin: 8px 6px 0; font-size: 12.5px; color: #8792A4; }
+html body .gd-main .gd-hot { gap: 8px; padding: 8px 0 6px; margin: 0 calc(-1 * clamp(16px, 4vw, 40px)); padding-left: clamp(16px, 4vw, 40px); padding-right: 32px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+html body .gd-main .gd-hot::-webkit-scrollbar { display: none; }
+.gd-hot-l { display: inline-flex; align-items: center; gap: 4px; flex: none; font-size: 12.5px; font-weight: 700; color: #C0661A; }
+.gd-hot-l svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+html body .gd-main .gd-hot button, html body .gd-side-hot button { border: 1px solid #F3DDBF; background: linear-gradient(180deg, #FFFBF5, #FFF3E3); color: #94591B; font-weight: 600; padding: 5px 13px; border-radius: 999px; box-shadow: 0 1px 2px rgba(148,89,27,.08); transition: background .15s, border-color .15s, transform .12s; }
+html body .gd-side-hot button { padding: 3px 10px; }
+html body .gd-main .gd-hot button:hover, html body .gd-side-hot button:hover { border-style: solid; border-color: #EBA25A; background: #FFEBD2; }
+html body .gd-main .gd-hot button:active, html body .gd-side-hot button:active { transform: scale(.96); }
+
+/* ชิปหมวด */
+html body .gd-main > .gd-chips { gap: 8px; padding-top: 6px; padding-bottom: 10px; margin-bottom: 10px; padding-right: 32px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+html body .gd-main > .gd-chips button { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 15px; font-size: 14px; font-weight: 600; color: #3A4659; background: #fff; border: 1px solid #E2E7EE; border-radius: 999px; box-shadow: 0 1px 2px rgba(22,38,61,.05), 0 4px 12px rgba(22,38,61,.05); transition: background .15s, color .15s, border-color .15s, transform .12s; }
+html body .gd-main > .gd-chips button:hover { border-color: #C9D2DE; }
+html body .gd-main > .gd-chips button:active { transform: scale(.96); }
+html body .gd-main > .gd-chips button.on { color: #fff; background: linear-gradient(180deg, #24395A, #14233A); border-color: #14233A; box-shadow: 0 6px 16px rgba(20,35,58,.28), inset 0 1px 0 rgba(255,255,255,.14); }
+html body .gd-main > .gd-chips button.on::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #F5A04B; margin-left: 2px; }
+
+html.gd-dark body .gd-main .gd-hot button, html.gd-dark body .gd-side-hot button { background: #22190F; border-color: #4E361C; color: #E8BC80; box-shadow: none; }
+html.gd-dark .gd-hot-l { color: #F0A35A; }
+html.gd-dark body .gd-main > .gd-chips button { background: #131D2B; border-color: #273447; color: #C3CCD9; box-shadow: none; }
+html.gd-dark body .gd-main > .gd-chips button.on { background: linear-gradient(180deg, #F5A04B, #E07F1F); border-color: #E07F1F; color: #1B1006; }
+html.gd-dark body .gd-main > .gd-chips button.on::after { background: #1B1006; }
+@media (prefers-reduced-motion: reduce) { .gd-th-ic, html body .gd-theme, html body .gd-main > .gd-chips button { transition: none; } }
