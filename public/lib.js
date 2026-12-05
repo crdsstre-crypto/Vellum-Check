@@ -37,7 +37,8 @@
   (() => {
     const mq = matchMedia('(prefers-color-scheme: dark)');
     const get = () => { try { return localStorage.getItem('gdTheme'); } catch { return null; } };
-    const want = () => { const v = get(); return v ? v === 'dark' : mq.matches; };
+    let mem = null, last = 0; // mem = ค่าที่เลือกล่าสุด (ใช้ได้แม้เบราว์เซอร์บล็อก localStorage)
+    const want = () => { if (mem !== null) return mem; const v = get(); return v ? v === 'dark' : mq.matches; };
     const nav = document.querySelector('.lb-subnav'); let btn = null;
     const apply = () => {
       const d = want(); document.documentElement.classList.toggle('gd-dark', d);
@@ -46,7 +47,7 @@
     };
     if (nav) {
       btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gd-theme';
-      btn.addEventListener('click', () => { try { localStorage.setItem('gdTheme', want() ? 'light' : 'dark'); } catch {} apply(); document.dispatchEvent(new CustomEvent('gd-theme-toggle', { detail: { dark: want() } })); });
+      btn.addEventListener('click', () => { const now = Date.now(); if (now - last < 450) return; last = now; mem = !want(); try { localStorage.setItem('gdTheme', mem ? 'dark' : 'light'); } catch {} apply(); document.dispatchEvent(new CustomEvent('gd-theme-toggle', { detail: { dark: want() } })); });
       nav.appendChild(btn);
       // จอใหญ่: แถบเมนูรองถูกซ่อน → ย้ายปุ่มไปไว้ในเมนูหัวเว็บ (ก่อนปุ่มตรวจสัญญา)
       const wide = matchMedia('(min-width: 821px)'), top = document.querySelector('.lb-topnav');

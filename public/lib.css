@@ -1449,7 +1449,9 @@ html.gd-dark .lb-trust.lb-feat .lb-f-t b { color: #F1F5F9; } html.gd-dark .lb-f-
    ปุ่มสลับใช้คลาส .gd-theme ชุดเดียวกับหน้าเรียนรู้
    ===================================================================== */
 html.lb-lib .gd-theme { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; flex: none; height: 34px; padding: 0 13px 0 4px; border-radius: 999px; font: 600 13px/1 var(--ui); color: #DCE3EE; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
-html.lb-lib .gd-theme:hover { border-color: rgba(240,138,36,.7); color: #fff; }
+@media (hover: hover) { html.lb-lib .gd-theme:hover { border-color: rgba(240,138,36,.7); color: #fff; } }
+html.lb-lib .gd-theme:focus { outline: none; } html.lb-lib .gd-theme:focus-visible { outline: 2px solid #F5B26B; outline-offset: 2px; }
+html.lb-lib .gd-theme { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 html.lb-lib .gd-theme:active { transform: scale(.96); }
 html.lb-lib .gd-theme .gd-th-ic { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(145deg, #2C3F5E, #16243A); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); transition: background .3s, transform .4s cubic-bezier(.3,1.4,.5,1); }
 html.lb-lib .gd-theme .gd-th-ic svg { width: 16px; height: 16px; fill: #FFD58A; stroke: none; }

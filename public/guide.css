@@ -3118,3 +3118,8 @@ html.gd-dark body .gd-search.sr-box input, html.gd-dark body .gd-search input { 
 @media (prefers-reduced-motion: reduce) { html.gd-dark body, html.gd-dark body .gd-grid .gd-lc, html.gd-dark body .gd-prob-g button { transition: none; } html.gd-dark body .gd-grid .gd-lc:hover, html.gd-dark body .gd-prob-g button:hover { transform: none; } }
 html.gd-dark body .gd-pub.on { background: rgba(6,40,30,.82) !important; color: var(--vd-emerald) !important; border-color: var(--vd-emerald-bd) !important; }
 @media (max-width: 1023.98px) { html.gd-dark body .gd-lc .gd-pub { top: auto; bottom: 8px; left: 8px; } }
+
+/* ปุ่มกลางวัน/กลางคืน: จอสัมผัสไม่ค้างขอบส้มหลังแตะ · แตะทีเดียวติด */
+html body .gd-theme { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@media (hover: none) { html body .gd-theme:hover { border-color: rgba(255,255,255,.16) !important; color: #DCE3EE !important; } html.gd-dark body .gd-theme:hover { border-color: rgba(148,170,200,.22) !important; } }
+html body .gd-theme:focus:not(:focus-visible) { outline: none; }

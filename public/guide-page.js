@@ -1736,7 +1736,8 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
   // ---------- โหมดมืด: ตามการตั้งค่าเครื่อง หรือกดปุ่ม 🌙 ในแถบเมนู (จำไว้ในเครื่อง) ----------
   (() => {
     const mq = matchMedia('(prefers-color-scheme: dark)');
-    const want = () => { const v = LS.get('gdTheme'); return v ? v === 'dark' : mq.matches; };
+    let mem = null, last = 0; // ค่าที่เลือกล่าสุด (ใช้ได้แม้ localStorage ถูกบล็อก) · กันแตะซ้ำเร็ว
+    const want = () => { if (mem !== null) return mem; const v = LS.get('gdTheme'); return v ? v === 'dark' : mq.matches; };
     let btn = null;
     const apply = () => {
       const d = want(); document.documentElement.classList.toggle('gd-dark', d);
@@ -1746,7 +1747,7 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
     const nav = document.querySelector('.gd-subnav');
     if (nav) {
       btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gd-theme';
-      btn.addEventListener('click', () => { LS.set('gdTheme', want() ? 'light' : 'dark'); apply(); document.dispatchEvent(new CustomEvent('gd-theme-toggle', { detail: { dark: want() } })); });
+      btn.addEventListener('click', () => { const now = Date.now(); if (now - last < 450) return; last = now; mem = !want(); LS.set('gdTheme', mem ? 'dark' : 'light'); apply(); document.dispatchEvent(new CustomEvent('gd-theme-toggle', { detail: { dark: want() } })); });
       nav.appendChild(btn);
     }
     mq.addEventListener?.('change', apply);
