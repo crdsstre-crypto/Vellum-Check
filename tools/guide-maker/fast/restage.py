@@ -2754,6 +2754,31 @@ RECIPES[:0] = [
  ('pledged-shares-third-party', 'pgdue', (-20, 380), lambda: BG('shop', 'L') + big(safe(128), 128, 1.05) + sign2(226, 'ครบก่อนหนี้', 'ของเป็นประกันแทน', '#e07f1f')),
 ]
 
+# ชุด v35 (เรื่อง 475–481)
+RECIPES[:0] = [
+ ('bankrupt-debtor-duties-meeting', 'bdmeet', (-20, 380), lambda: BG('gov', 'L') + big(emptychairs(96, 3), 126, 1.0) + sign2(226, 'ประชุมเจ้าหนี้', 'ลูกหนี้ต้องมาตอบ', '#3d7ea6')),
+ ('bankrupt-debtor-duties-meeting', 'bdgate', (-20, 380), lambda: BG('outdoor', 'R') + big(irongate(218) + luggage_trolley(256), 222, 0.95) + sign2(124, 'หนีไม่มาศาล', 'ออกหมายจับได้', '#c0392b')),
+ ('bankrupt-debtor-duties-meeting', 'bdacct', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + bigregister(122, 116) + label(152, 108, '6 เดือน', bg='#2e8a6a', fg='#fff', fs=6), 132, 1.12) + sign2(226, 'บัญชีรับ–จ่าย', 'ส่งทุก 6 เดือน', '#2e8a6a')),
+ ('discharged-debtor-revoke-new-debt', 'rvland', (-20, 380), lambda: BG('outdoor', 'L') + big(grassplot(76, 96) + woodsign(126, 146, 'ขายทอดตลาด'), 126, 1.0) + sign2(226, 'ปลดแล้ว', 'ยังต้องช่วยขายทรัพย์', '#e07f1f')),
+ ('discharged-debtor-revoke-new-debt', 'rvbook', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(218, 146, 70) + bigregister(206, 116) + govenvelope(238, 116), 218, 1.12) + sign2(124, 'ไม่ส่งบัญชี', 'แจ้งเจ้าพนักงาน', '#c0392b')),
+ ('discharged-debtor-revoke-new-debt', 'rvnews', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + newspaper(132, 116, 'หนี้ใหม่'), 132, 1.12) + sign2(226, 'หนี้หลังปลด', 'ยื่นขอรับชำระได้', '#2e8a6a')),
+ ('bankrupt-discharge-creditor-view', 'bcnotice', (-20, 380), lambda: BG('office', 'L') + big(daydial(130, '14', 'วัน', 146, '#3d7ea6'), 130, 1.35) + sign2(226, 'แจ้งเจ้าหนี้', 'ล่วงหน้า 14 วัน', '#3d7ea6')),
+ ('bankrupt-discharge-creditor-view', 'bchearing', (-20, 380), lambda: BG('court', 'R') + big(teaktable(218, 146, 70) + piechart(218, 72, 50, 40) + gavel(240, 116), 218, 1.0) + sign2(124, 'จ่ายไม่ถึง 50%', 'ศาลปลดไม่ได้', '#c0392b')),
+ ('bankrupt-discharge-creditor-view', 'bcfree', (-20, 380), lambda: BG('outdoor', 'L') + big(courtfront(126, 146, 96), 126, 0.95) + sign2(226, 'ปลดแล้ว', 'อาจมีเงื่อนไข', '#7a5ab0')),
+ ('dorm-manager-license-shop', 'dmlaundry', (-20, 380), lambda: BG('home', 'L') + big(washers(106, 2), 128, 1.0) + sign2(226, 'ผู้จัดการหอ', 'อายุ 30 ปีขึ้นไป', '#3d7ea6')),
+ ('dorm-manager-license-shop', 'dmtravel', (-20, 380), lambda: BG('home', 'R') + big(luggage_trolley(218), 218, 1.1) + sign2(124, 'ไม่อยู่ ตั้งคนแทน', 'แจ้งใน 15 วัน', '#e07f1f')),
+ ('dorm-manager-license-shop', 'dmframe', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(132, 80, 'ใบอนุญาต 2 ปี', '#2e8a6a') + hourglass(156, 116), 132, 1.12) + sign2(226, 'ใบอนุญาต 2 ปี', 'ยื่นต่อก่อนหมด', '#2e8a6a')),
+ ('dorm-rules-sign-insurance', 'drlobby', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(132, 146, 66) + doc2(132, 80, 'กรมธรรม์', '#3d7ea6') + shield(156, 112), 132, 1.12) + sign2(226, 'ต้องมี', 'ประกันภัยผู้พัก', '#3d7ea6')),
+ ('dorm-rules-sign-insurance', 'drsign', (-20, 380), lambda: BG('outdoor', 'R') + big(woodsign(218, 146, 'หอพักสุขใจ'), 218, 1.1) + sign2(124, 'ป้ายชื่อ', 'ต้องขึ้นต้น "หอพัก"', '#e07f1f')),
+ ('dorm-rules-sign-insurance', 'drstaff', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'ประวัติพนักงาน', '#7a5ab0') + stamp(154, 116, '#2e8a6a'), 132, 1.12) + sign2(226, 'ตรวจประวัติ', 'ก่อนจ้างงาน', '#7a5ab0')),
+ ('dorm-register-duties-7days', 'rgfire', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + firstaid(132, 116), 132, 1.15) + sign2(226, 'ดูแลความปลอดภัย', 'เจ้าของ + ผู้จัดการ', '#c0392b')),
+ ('dorm-register-duties-7days', 'rgdesk', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + bigregister(208, 116) + label(240, 108, '7 วัน', bg='#c0392b', fg='#fff', fs=6.4), 218, 1.12) + sign2(124, 'ส่งทะเบียนผู้พัก', 'ภายใน 7 วัน', '#c0392b')),
+ ('dorm-register-duties-7days', 'rghall', (-20, 380), lambda: BG('condo', 'L') + big(door204(126, 146, '305', True), 126, 1.0) + sign2(226, 'คนนอกเข้าห้อง', 'ต้องได้รับอนุญาต', '#7a5ab0')),
+ ('dorm-renovate-rename-close', 'dcroof', (-20, 380), lambda: BG('outdoor', 'L') + big(scaffold(124, 146, 72, 72), 124, 1.0) + sign2(226, 'จะต่อเติม', 'ขอนายทะเบียนก่อน', '#3d7ea6')),
+ ('dorm-renovate-rename-close', 'dcmove', (-20, 380), lambda: BG('home', 'R') + big(daydial(218, '90', 'วัน', 146, '#c0392b'), 218, 1.35) + sign2(124, 'จะเลิกหอพัก', 'แจ้งผู้พัก 90 วัน', '#c0392b')),
+ ('dorm-renovate-rename-close', 'dcheir', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + familytree(132, 80), 132, 1.0) + sign2(226, 'ทายาทรับช่วง', 'ยื่นใน 180 วัน', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

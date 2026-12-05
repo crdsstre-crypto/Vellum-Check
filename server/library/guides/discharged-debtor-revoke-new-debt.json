@@ -127,8 +127,8 @@
       "panel": {
         "scene": "rvnews",
         "mood": "ok+inspect+paper+tiptoe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "หนี้หลังปลด **ยื่นได้**"
       },
       "items": [
