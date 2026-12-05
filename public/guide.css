@@ -2917,3 +2917,29 @@ html.gd-dark .gd-rcstar, html.gd-dark .gd-rcdel { background: rgba(19,29,43,.9);
   html body .gd-rc { padding: 9px; } html body .gd-rc-img { width: 60px; height: 60px; }
   html body .gd-prob-g button { min-height: 68px; }
 }
+
+/* ===== v165: หน้าต่างเลือกการเรียงแบบลอย ===== */
+.gd-fs { position: relative; display: inline-flex; flex: none; max-width: 46%; }
+.gd-mtool .gd-fs { max-width: 40%; }
+.gd-fs > select { pointer-events: none; max-width: 100% !important; width: 100%; }
+.gd-fs-btn { position: absolute; inset: 0; z-index: 1; width: 100%; padding: 0; border: 0; border-radius: 14px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gd-fs-btn:focus-visible { outline: 3px solid #F79432; outline-offset: 2px; }
+.gd-fs-btn[aria-expanded="true"] + *, .gd-fs:has(.gd-fs-btn[aria-expanded="true"]) > select { border-color: rgba(247,148,50,.7) !important; box-shadow: 0 0 0 4px rgba(247,148,50,.14); }
+@keyframes fsIn { from { opacity: 0; transform: translateY(-4px) scale(.96); } }
+@keyframes fsOut { to { opacity: 0; transform: scale(.97); } }
+.gd-fs-pop { position: fixed; z-index: 70; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 6px; background: #FFFCF7; border: 1px solid #EEDDC2; border-radius: 20px; box-shadow: inset 0 1px 0 #fff, 0 18px 40px rgba(23,42,69,.14), 0 4px 12px rgba(160,96,30,.08); animation: fsIn .2s cubic-bezier(.2,.8,.3,1) both; }
+.gd-fs-pop.is-out { animation: fsOut .15s ease-in both; pointer-events: none; }
+.gd-fs-o { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 0 12px 0 8px; font: inherit; font-size: 15px; font-weight: 500; text-align: left; color: #3A4659; background: transparent; border: 0; border-radius: 14px; cursor: pointer; transition: background .15s, color .15s; -webkit-tap-highlight-color: transparent; }
+.gd-fs-i { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: #F4F1EC; color: #8A93A2; transition: background .15s, color .15s; }
+.gd-fs-l { flex: 1; min-width: 0; }
+.gd-fs-ck { flex: none; color: #F79432; opacity: 0; transform: scale(.6); transition: opacity .15s, transform .2s; }
+.gd-fs-o:hover, .gd-fs-o:focus-visible { background: #FAF5EE; outline: none; }
+.gd-fs-o:focus-visible { box-shadow: inset 0 0 0 2px rgba(247,148,50,.55); }
+.gd-fs-o:active { background: #F6EDE0; }
+.gd-fs-o[aria-selected="true"] { color: #172A45; font-weight: 700; background: #FFF1DE; }
+.gd-fs-o[aria-selected="true"] .gd-fs-i { background: #FFE2BC; color: #D9741A; }
+.gd-fs-o[aria-selected="true"] .gd-fs-ck { opacity: 1; transform: none; }
+html.gd-dark .gd-fs-pop { background: #18222F; border-color: #3A2C1C; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+html.gd-dark .gd-fs-o { color: #C3CCD9; } html.gd-dark .gd-fs-o:hover { background: #1F2A3B; }
+html.gd-dark .gd-fs-o[aria-selected="true"] { background: #2A1F14; color: #F2F5F9; } html.gd-dark .gd-fs-i { background: #223044; } html.gd-dark .gd-fs-o[aria-selected="true"] .gd-fs-i { background: #3A2A18; color: #F5A04B; }
+@media (prefers-reduced-motion: reduce) { .gd-fs-pop, .gd-fs-pop.is-out { animation: none; } }

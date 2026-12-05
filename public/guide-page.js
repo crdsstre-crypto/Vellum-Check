@@ -1158,6 +1158,45 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
   });
   document.addEventListener('input', e => { const i = e.target.closest('.gd-mine2 .gd-mfind input'); if (i) { MS.q = i.value; mineApply(i.closest('.gd-mine2')); } });
   document.addEventListener('change', e => { const s2 = e.target.closest('.gd-mine2 .gd-msort'); if (s2) { MS.sort = s2.value; mineApply(s2.closest('.gd-mine2')); } });
+  // ---------- หน้าต่างเลือกการเรียงแบบลอย (แทนหน้าต่างระบบของ select · select เดิมยังเก็บค่าและยิง change ตามเดิม) ----------
+  const FS_IC = { new: '<path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/>', old: '<path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/>', az: '<path d="M4 7h9M4 12h7M4 17h5"/><path d="M17 5v14M14 16l3 3 3-3"/>', upd: '<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4.5v4h-4"/>' };
+  let fsOpen = null;
+  const fsClose = (focus) => { if (!fsOpen) return; const { pop, btn } = fsOpen; fsOpen = null; btn.setAttribute('aria-expanded', 'false'); pop.classList.add('is-out'); setTimeout(() => pop.remove(), 160); document.removeEventListener('pointerdown', fsOut, true); document.removeEventListener('keydown', fsKey, true); removeEventListener('scroll', fsScroll, true); removeEventListener('resize', fsScroll); if (focus) btn.focus(); };
+  const fsOut = e => { if (fsOpen && !fsOpen.pop.contains(e.target) && e.target !== fsOpen.btn) fsClose(); };
+  const fsScroll = e => { if (fsOpen && !(e && e.target && fsOpen.pop.contains(e.target))) fsClose(); };
+  const fsKey = e => {
+    if (!fsOpen) return; const items = [...fsOpen.pop.querySelectorAll('[role="option"]')]; let k = items.indexOf(document.activeElement);
+    if (e.key === 'Escape') { e.preventDefault(); fsClose(true); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); k = e.key === 'ArrowDown' ? (k + 1) % items.length : (k <= 0 ? items.length - 1 : k - 1); items[k].focus(); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); items[e.key === 'Home' ? 0 : items.length - 1].focus(); }
+    else if (e.key === 'Tab') fsClose();
+  };
+  function fsOpenFor(sel, btn) {
+    if (fsOpen) { const same = fsOpen.btn === btn; fsClose(); if (same) return; }
+    const pop = document.createElement('div'); pop.className = 'gd-fs-pop'; pop.setAttribute('role', 'listbox'); pop.setAttribute('aria-label', sel.getAttribute('aria-label') || 'เรียงลำดับ');
+    pop.innerHTML = [...sel.options].map(o => `<button type="button" role="option" class="gd-fs-o" data-v="${esc(o.value)}" aria-selected="${o.selected}"><span class="gd-fs-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${FS_IC[o.value] || FS_IC.new}</svg></span><span class="gd-fs-l">${esc(o.textContent)}</span><svg class="gd-fs-ck" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></button>`).join('');
+    document.body.appendChild(pop);
+    const r = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = innerHeight, pw = Math.min(Math.max(r.width, 220), vw - 24);
+    pop.style.width = pw + 'px';
+    const left = Math.max(12, Math.min(r.right - pw, vw - pw - 12)), ph = pop.offsetHeight, below = vh - r.bottom >= ph + 12 || r.top < ph + 12;
+    pop.style.left = left + 'px'; pop.style.top = (below ? r.bottom + 8 : r.top - ph - 8) + 'px';
+    pop.style.transformOrigin = `${Math.round(r.right - left - 24)}px ${below ? 'top' : 'bottom'}`;
+    pop.addEventListener('click', e => { const o = e.target.closest('[data-v]'); if (!o) return; pop.querySelectorAll('[role="option"]').forEach(x => x.setAttribute('aria-selected', String(x === o))); if (sel.value !== o.dataset.v) { sel.value = o.dataset.v; sel.dispatchEvent(new Event('change', { bubbles: true })); } setTimeout(() => fsClose(true), 90); });
+    fsOpen = { pop, btn }; btn.setAttribute('aria-expanded', 'true');
+    (pop.querySelector('[aria-selected="true"]') || pop.querySelector('[role="option"]')).focus({ preventScroll: true });
+    document.addEventListener('pointerdown', fsOut, true); document.addEventListener('keydown', fsKey, true); addEventListener('scroll', fsScroll, true); addEventListener('resize', fsScroll);
+  }
+  function fancySelect(sel) {
+    if (sel.dataset.fs) return; sel.dataset.fs = '1';
+    const wrap = document.createElement('span'); wrap.className = 'gd-fs'; sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel);
+    sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gd-fs-btn'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+    const lab = () => btn.setAttribute('aria-label', `${sel.getAttribute('aria-label') || 'เรียงลำดับ'}: ${sel.selectedOptions[0]?.textContent || ''}`); lab(); sel.addEventListener('change', lab);
+    btn.addEventListener('click', () => fsOpenFor(sel, btn));
+    btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); fsOpenFor(sel, btn); } });
+    wrap.appendChild(btn);
+  }
+  new MutationObserver(() => { document.querySelectorAll('select.gd-msort:not([data-fs]), .is-mine .gd-mtools select:not([data-fs])').forEach(fancySelect); }).observe(document.body, { childList: true, subtree: true });
   new MutationObserver(() => { const sec = document.querySelector('.gd-mine2:not([data-ap])'); if (sec) { sec.dataset.ap = '1'; mineApply(sec); } }).observe(document.body, { childList: true, subtree: true });
 
   // ---------- หน้า "ของฉัน" (/guide?mine=saved|qs|reading|done) ----------
