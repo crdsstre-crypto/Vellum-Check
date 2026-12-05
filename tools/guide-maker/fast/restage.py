@@ -2860,6 +2860,31 @@ RECIPES[:0] = [
  ('building-appeal-board-visit', 'aboffice', (-20, 380), lambda: BG('outdoor', 'L') + big(shopclosed(124, 146, 84), 124, 1.0) + sign2(226, 'เข้าตรวจร้าน', 'ได้ช่วงกลางวัน', '#e07f1f')),
 ]
 
+# ชุด v39 (เรื่อง 447–453)
+RECIPES[:0] = [
+ ('condo-shop-cost-proxy-lien', 'cplaundry', (-20, 380), lambda: BG('home', 'L') + big(washers(106, 2), 128, 1.0) + sign2(226, 'ค่าใช้จ่ายเฉพาะ', 'ห้องที่จ่ายเท่านั้นโหวต', '#3d7ea6')),
+ ('condo-shop-cost-proxy-lien', 'cpmeeting', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(218, 146, 70) + ballotbox(206, 116) + doc2(238, 80, 'ใบมอบฉันทะ', '#c0392b'), 218, 1.08) + sign2(124, 'มอบฉันทะ', 'ห้ามให้ผู้จัดการ', '#c0392b')),
+ ('condo-shop-cost-proxy-lien', 'cpoffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + bigregister(122, 116) + stamp(154, 116), 132, 1.12) + sign2(226, 'ค้างค่าส่วนกลาง', 'นิติบุคคลมีบุริมสิทธิ', '#e07f1f')),
+ ('cafe-screening-theater-license', 'cmcafe', (-20, 380), lambda: BG('shop', 'L') + big(cinemaseats(86, 3), 126, 1.0) + sign2(226, 'ฉายหนังเก็บเงิน', 'ต้องใบอนุญาตโรงมหรสพ', '#7a5ab0')),
+ ('cafe-screening-theater-license', 'cmscreen', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + crackedtv(218, 116), 218, 1.15) + sign2(124, 'ระบบความปลอดภัยเสีย', 'สั่งห้ามใช้ได้', '#c0392b')),
+ ('cafe-screening-theater-license', 'cmrenew', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ใบอนุญาตโรงมหรสพ', '#7a5ab0') + hourglass(156, 116), 132, 1.12) + sign2(226, 'ใบอนุญาต', 'ต่ออายุก่อนหมด', '#7a5ab0')),
+ ('shop-land-transfer-fee-2pct', 'lfagri', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot(124, 100, 'ราคาประเมิน'), 124, 1.0) + sign2(226, 'ค่าโอน 2%', 'คิดจากราคาประเมิน', '#3d7ea6')),
+ ('shop-land-transfer-fee-2pct', 'lfcounter', (-20, 380), lambda: BG('outdoor', 'R') + big(govbuilding(216, 146, 100), 216, 0.95) + sign2(124, 'ยกที่ให้ราชการ', 'ยกเว้นค่าโอน', '#2e8a6a')),
+ ('shop-land-transfer-fee-2pct', 'lfdeed', (-20, 380), lambda: BG('gov', 'L') + big(filecabinet(126), 126, 1.05) + sign2(226, 'ฉบับสำนักงานหาย', 'ทำใหม่ได้', '#e07f1f')),
+ ('condo-title-lost-mortgage-fix', 'ctnail', (-20, 380), lambda: BG('cosmetic', 'L') + big(salonchair(124), 124, 1.05) + sign2(226, 'ซื้อจากโครงการครั้งแรก', 'ต้องปลอดจำนอง', '#2e8a6a')),
+ ('condo-title-lost-mortgage-fix', 'ctland', (-20, 380), lambda: BG('home', 'R') + big(daydial(218, '30', 'วัน', 146, '#e07f1f'), 218, 1.35) + sign2(124, 'ไม่เห็นด้วย', 'คัดค้านใน 30 วัน', '#e07f1f')),
+ ('condo-title-lost-mortgage-fix', 'ctdeedrep', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(118, 80, 'ใบแทน', '#3d7ea6') + torndoc(152, 116), 132, 1.1) + sign2(226, 'หนังสือห้องชุดหาย', 'ขอใบแทนได้', '#3d7ea6')),
+ ('condo-annual-accounts-check', 'cacafe', (-20, 380), lambda: BG('home', 'L') + big(daydial(128, '120', 'วัน', 146, '#3d7ea6'), 128, 1.35) + sign2(226, 'อนุมัติงบดุล', 'ภายใน 120 วัน', '#3d7ea6')),
+ ('condo-annual-accounts-check', 'caoffice2', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(218, 146, 70) + piechart(218, 72, 48, 38), 218, 1.0) + sign2(124, 'เจ้าของร่วม', 'ขอตรวจดูได้', '#2e8a6a')),
+ ('condo-annual-accounts-check', 'caparking', (-20, 380), lambda: BG('outdoor', 'L') + big(carport(126, 146, 80) + usedcar(104, 146, '#e85a5a'), 126, 0.95) + sign2(226, 'ส่วนกลางเสียหาย', 'นิติบุคคลฟ้องแทน', '#7a5ab0')),
+ ('boundary-marker-move-permit', 'mkgarage', (-20, 380), lambda: BG('outdoor', 'L') + big(garage(112, 146, 80) + redpole(162), 124, 0.95) + sign2(226, 'ย้ายหมุดเขต', 'ต้องขออนุญาต', '#c0392b')),
+ ('boundary-marker-move-permit', 'mkland', (-20, 380), lambda: BG('gov', 'R') + big(daydial(218, '15', 'วัน', 146, '#7a5ab0'), 218, 1.35) + sign2(124, 'ไม่เห็นด้วย', 'อุทธรณ์ใน 15 วัน', '#7a5ab0')),
+ ('boundary-marker-move-permit', 'mksurvey', (-20, 380), lambda: BG('outdoor', 'L') + big(surveytripod(112) + redpole(150), 126, 1.05) + sign2(226, 'ช่างรังวัดเข้า', 'กลางวัน + แจ้งก่อน', '#e07f1f')),
+ ('building-rule-query-local', 'bqsouvenir', (-20, 380), lambda: BG('shop', 'L') + big(toyshelf(124), 124, 1.0) + sign2(226, 'หารือท้องถิ่น', 'ตอบใน 30 วัน', '#3d7ea6')),
+ ('building-rule-query-local', 'bqstreet', (-20, 380), lambda: BG('outdoor', 'R') + big(billboard(222), 222, 0.85) + sign2(124, 'ประกาศห้ามสร้าง', 'อยู่ได้ 1 ปี', '#e07f1f')),
+ ('building-rule-query-local', 'bqorder', (-20, 380), lambda: BG('outdoor', 'L') + big(notice_door(124), 124, 1.0) + sign2(226, 'ปิดคำสั่งไว้', '3 วัน ถือว่าทราบ', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

@@ -130,8 +130,8 @@
       "panel": {
         "scene": "ctdeedrep",
         "mood": "fold+relief+stamp+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "หาย **ขอใบแทน**ได้"
       },
       "items": [
