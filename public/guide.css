@@ -3206,3 +3206,13 @@ html body .gd-lc .gd-lc-foot .gd-lcread { position: static; inset: auto; top: au
 .gd-lc-foot .gd-lcread.part i { display: none; }
 .gd-lc-foot .gd-lcread.un { background: rgba(127, 142, 165, .14); color: #8a96a8; }
 @media (max-width: 1023.98px) { .gd-lc-foot .gd-lc-upd { display: none; } .gd-lc-foot .gd-lcread { margin-left: auto; } }
+/* v179: บนคอม (การ์ดแบบตาราง) ป้ายอยู่มุมล่างซ้ายของรูป เหนือชื่อหมวด */
+@media (min-width: 1024px) {
+  html body .gd-grid .gd-lc .gd-lc-foot .gd-lcread { position: absolute; z-index: 4; left: 12px; top: calc(var(--imgh) - 15px); bottom: auto; font-size: 12px; padding: 5px 10px 5px 6px; box-shadow: 0 3px 10px rgba(14, 26, 43, .18); }
+  html body .gd-grid .gd-lc .gd-lc-foot .gd-lcread.part { background: #fff; color: #2a3557; padding-left: 10px; overflow: hidden; }
+  html body .gd-grid .gd-lc .gd-lc-foot .gd-lcread.part i { display: block; }
+  html body .gd-grid .gd-lc .gd-lc-foot .gd-lcread.un { background: #fff; color: #5b6678; }
+  html.gd-dark body .gd-grid .gd-lc .gd-lc-foot .gd-lcread.part, html.gd-dark body .gd-grid .gd-lc .gd-lc-foot .gd-lcread.un { background: #1b2a42; color: #cfd8e6; }
+  .gd-grid .gd-lc { position: relative; }
+  .gd-grid .gd-lc .gd-lc-body { padding-top: 26px; }
+}
