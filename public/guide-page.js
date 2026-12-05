@@ -291,7 +291,7 @@
       const WHERE = { title: 'ตรงชื่อเรื่อง', cover: 'ตรงหัวข้อ', card: 'ตรงสรุป', q: 'ตรงคำถามในคู่มือ', sec: 'ตรงหัวข้อย่อย', intro: 'ตรงบทนำ', cat: 'ตรงหมวด', ans: 'พบในเนื้อหา' };
       const TYPES = [['', 'ทั้งหมด'], ['problem', 'ปัญหากฎหมาย'], ['know', 'ความรู้ทางกฎหมาย'], ['doc', 'ตัวอย่างเอกสาร'], ['law', 'มาตรากฎหมาย'], ['qa', 'สถานการณ์ในชีวิตประจำวัน']];
       const scard = c => { cardData.set(c.slug, c); const m = c.match || {}; const hls = strongHl(sLast || {}, m);
-        return `<article class="sr-card"><a class="sr-main" href="/guide/${esc(c.slug)}">
+        return `<article class="sr-card"><a class="sr-main${c.scene ? ' has-th' : ''}" href="/guide/${esc(c.slug)}">${c.scene ? `<span class="sr-thumb" aria-hidden="true"><span class="gd-lc-img sr-timg" data-sc="${esc(c.scene)}" data-mz="${esc(pickMood(c.mood, c.slug + '#c'))}" data-k="${++cardK}"></span></span>` : ''}
           <span class="sr-cat">${c.categoryIcon ? `<span aria-hidden="true">${esc(c.categoryIcon)}</span>` : ''}${esc(c.category)}${m.doc ? '<span class="sr-doc">มีตัวอย่างเอกสาร</span>' : ''}</span>
           <h3>${markQ(c.title, hls, 2)}</h3>
           ${m.snip?.text ? `<p class="sr-snip">${markQ(m.snip.text, hls, 2)}</p>` : ''}

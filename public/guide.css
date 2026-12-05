@@ -2429,3 +2429,22 @@ html.gd-dark .sr-md { background: #1C2738; color: #AEB8C6; box-shadow: none; }
 html.gd-dark body .sr-card:hover .sr-mt { background: #33251A; } html.gd-dark body .sr-card:hover .sr-md { background: #223044; }
 @media (prefers-reduced-motion: reduce) { .sr-mc { transition: none; } }
 .sr-mc { line-height: 1.2; padding-top: 2px; } .sr-admin { margin-top: -2px; }
+
+/* v155: ภาพย่อในผลค้นหา — ใช้ฉากการ์ด + น้องม้วนของคู่มือเรื่องนั้น (วาดเมื่อเลื่อนมาใกล้) */
+body .sr-main.has-th { display: grid; grid-template-columns: minmax(0, 1fr) 76px; column-gap: 14px; align-items: start; }
+body .sr-main.has-th > * { grid-column: 1; }
+body .sr-main.has-th > .sr-thumb { grid-column: 2; grid-row: 1 / span 3; }
+body .sr-main.has-th > .sr-foot { grid-column: 1 / -1; }
+.sr-thumb { position: relative; width: 76px; height: 76px; margin-top: 2px; border-radius: 16px; overflow: hidden; background: linear-gradient(145deg, #FFF5E8, #F6ECDD); box-shadow: inset 0 0 0 1px rgba(23,42,67,.06), 0 4px 12px rgba(160,96,30,.12); isolation: isolate; }
+.sr-thumb .sr-timg { position: absolute; left: 0; top: 0; width: 136px; height: 136px; flex: none; transform: scale(.5588); transform-origin: 0 0; transition: transform .35s cubic-bezier(.2,.8,.3,1); }
+.sr-thumb .sr-timg .gd-lc-amb { display: none; }
+.sr-thumb .sr-timg .gd-lc-frame { inset: 0; left: 0; width: auto; transform: none; border-radius: 0; box-shadow: none; }
+.sr-thumb .sr-timg * { animation-play-state: paused !important; }
+.sr-thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); pointer-events: none; }
+@media (hover: hover) { body .sr-card:hover .sr-thumb .sr-timg { transform: scale(.6); transform-origin: 30% 30%; } }
+body .sr-card { transition: border-color .2s, box-shadow .2s, transform .2s; }
+@media (hover: hover) { body .sr-card:hover { box-shadow: 0 10px 26px rgba(23,42,67,.09); border-color: #E3D6BE; } }
+@media (min-width: 900px) { body .sr-main.has-th { grid-template-columns: 84px minmax(0, 1fr); } body .sr-main.has-th > * { grid-column: 2; } body .sr-main.has-th > .sr-thumb { grid-column: 1; width: 84px; height: 84px; } body .sr-main.has-th > .sr-foot { grid-column: 2; } .sr-thumb .sr-timg { transform: scale(.6176); } @media (hover: hover) { body .sr-card:hover .sr-thumb .sr-timg { transform: scale(.66); } } }
+@media (max-width: 360px) { body .sr-main.has-th { grid-template-columns: minmax(0, 1fr) 64px; column-gap: 10px; } .sr-thumb { width: 64px; height: 64px; border-radius: 14px; } .sr-thumb .sr-timg { transform: scale(.47); } }
+html.gd-dark .sr-thumb { background: #1C2738; box-shadow: inset 0 0 0 1px #273447; }
+@media (prefers-reduced-motion: reduce) { .sr-thumb .sr-timg, body .sr-card { transition: none; } }
