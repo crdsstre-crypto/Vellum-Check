@@ -1228,9 +1228,17 @@ def _treerow():
 def _mountains2():
     return '<path d="M0 118l50-40 40 26 50-46 60 50 50-30 60 28 50-20v80h-360z" fill="#9ab8c8" opacity=".55"/>'
 # ---- BG v3: ผนังสองโทนสีชัด + พื้นหลายแบบ (ไม้/กระเบื้อง/หินขัด/พรม/หญ้า/ถนน) ไม่รก ----
-WALL3 = [('#fde2c8', '#f0a868'), ('#d6ecf8', '#6aa6d6'), ('#dcefd4', '#7fb86e'), ('#fbdbe6', '#e590ae'), ('#e6dcf6', '#9d86d2'),
-         ('#fbefc0', '#e2ba4c'), ('#d2f0ea', '#52b4a6'), ('#f6e0d0', '#c98e66'), ('#e2e8f2', '#7f90b0'), ('#ffe8de', '#ea8466'),
-         ('#eef6d8', '#a8c45a'), ('#f2e6dc', '#a07a5a')]
+WALL3 = [('#fde2c8', '#f0a868'), ('#cfe6f6', '#4f8fc8'), ('#d8efcf', '#6aac5a'), ('#fbd6e2', '#de7a9e'), ('#e3d8f6', '#8a72c8'),
+         ('#fbecb4', '#d8a830'), ('#c8eee6', '#3aa596'), ('#f4dcc8', '#b87a50'), ('#dfe5f0', '#5f72a0'), ('#ffe2d6', '#e06a4a'),
+         ('#eaf4d0', '#94b440'), ('#efe2d6', '#8a6448'), ('#2f4a6a', '#1e3450'), ('#3a6a5a', '#244a3e'), ('#f6f0e6', '#c8b8a0'), ('#ffd8a8', '#c8603a')]
+def _sidx():   # ลำดับฉากในเรื่องเดียวกัน → 3 ฉากในเรื่องเดียวไม่ซ้ำสี/พื้น
+    ks = [rr[1] for rr in RECIPES if rr[0] == CUR[0]]
+    seen = []
+    for k in ks:
+        if k not in seen: seen.append(k)
+    return seen.index(CUR[1]) if CUR[1] in seen else 0
+def _spick(n, salt=''):
+    return (int(_hl.md5((CUR[0] + salt).encode()).hexdigest(), 16) + _sidx() * (5 if n > 6 else 1)) % n
 def _fl(kind, salt='f'):
     r = lambda n, sl='': _pick(n, salt + sl)
     if kind == 'wood':
@@ -1278,10 +1286,19 @@ def _fullzone():
 def _wall3(theme):
     if theme in ('outdoor', 'warehouse'):
         return ''
-    up, lo = WALL3[_pick(len(WALL3), 'w3')]
+    up, lo = WALL3[_spick(len(WALL3), 'w3')]
+    dark = up.startswith(('#2', '#3'))
     split = (104, 112, 120)[_pick(3, 'sp')]
-    return (f'<rect width="360" height="146" fill="{up}" opacity=".9"/><rect y="{split}" width="360" height="{146 - split}" fill="{lo}" opacity=".55"/>'
-            f'<rect y="{split - 2}" width="360" height="3" fill="#fff" opacity=".7"/>')
+    g = (f'<rect width="360" height="146" fill="{up}" opacity="{".75" if dark else ".9"}"/><rect y="{split}" width="360" height="{146 - split}" fill="{lo}" opacity=".55"/>'
+         f'<rect y="{split - 2}" width="360" height="3" fill="#fff" opacity="{".35" if dark else ".7"}"/>')
+    v = _pick(4, 'lt')
+    if v == 0:   # มุมห้อง: ผนังข้างซ้ายเข้มกว่า
+        g += f'<path d="M0 0L30 14V146L0 160z" fill="{lo}" opacity=".5"/><path d="M30 14V146" stroke="#fff" stroke-opacity=".4"/>'
+    elif v == 1:   # แสงแดดส่องเฉียง
+        g += '<path d="M250 0h46L210 146h-46z" fill="#fff" opacity=".16"/><path d="M310 0h22L250 146h-24z" fill="#fff" opacity=".12"/>'
+    elif v == 2:   # แสงเย็นอุ่น
+        g += '<rect width="360" height="146" fill="#ffb060" opacity=".1"/>'
+    return g
 
 def BG(theme, lay='L'):
     M = 118 if lay == 'L' else 134          # ช่องว่างใต้บับเบิล ระหว่างน้องม้วน/คนกับของหลัก (ไม่ทับของหลัก)
@@ -1345,12 +1362,12 @@ def BG(theme, lay='L'):
         return '<g opacity=".8">' + t + '</g>'
     th = 'menu' if theme.startswith('menu:') else theme
     if th in X:   # v3: ตัดลายผนัง (รก) ออก เหลือของตกแต่งชิ้นเดียว
-        t = X[th][_pick(len(X[th]), 'v2')]
+        t = X[th][_spick(len(X[th]), 'v2')]
     if th not in ('outdoor', 'warehouse'):
         import re as _re
         t = _re.sub(r'<rect x="0" y="0" width="360" height="146" fill="#[0-9a-f]+" opacity="\.1[0-9]?"/>', '', t)
         t = _re.sub(r'<rect x="0" y="112" width="360" height="34" fill="[^"]+" opacity="[^"]+"/><rect x="0" y="110" width="360" height="2.4" fill="#fff" opacity=".55"/>', '', t)
-    fl = _fl(_FL.get(th, ['tiles'])[_pick(len(_FL.get(th, ['tiles'])), 'fk')]) if _fullzone() else ''
+    fl = _fl(_FL.get(th, ['tiles'])[_spick(len(_FL.get(th, ['tiles'])), 'fk')]) if _fullzone() else ''
     return _wall3(th) + fl + '<rect y="146" width="360" height="2.4" fill="#fff" opacity=".45"/><g opacity=".85">' + t + '</g>'
 RECIPES[:0] = [
  ('condo-shop-zone-renovate', 'znfront', (40, 296), lambda: BG('outdoor', 'R') + big(scaffold(190, 146, 56, 72) + hardhat(228), 196, 1.1) + sign2(124, 'กระทบส่วนกลาง', 'ต้องได้มติ ½', '#c0392b')),
