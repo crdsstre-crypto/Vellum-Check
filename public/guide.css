@@ -3722,3 +3722,28 @@ html.gd-dark body .gd-sum .gd-si svg { stroke-width: 2.2; filter: drop-shadow(0 
 html.gd-dark body .gd-sum li.k-t .gd-si { --c: #3F6FC4; --c2: #8FB0F0; }
 html.gd-dark body .gd-sum li.k-m .gd-si { --c: #1E8A61; --c2: #5FD3A5; }
 html.gd-dark body .gd-sum li.k-w .gd-si { --c: #C94343; --c2: #F28B8B; }
+/* v208 แผ่นตัวบท (โหมดมืด): พื้นแผงต่างๆ เดิมยังขาวแต่ตัวอักษรเป็นสีสว่าง → อ่านไม่ออก · เปลี่ยนเป็นพื้นกรมทั้งแผ่น (ตัวบทในกระดาษใช้ปุ่ม 🌙 กลางคืนของแผ่นเอง) */
+html.gd-dark body .gd-sheet.sx { --sxs: #16243A; --sxs2: #1C2D47; --sxl: rgba(255, 255, 255, .09); --sxt: #E9EEF6; --sxm: #A3B1C5; }
+html.gd-dark body .gd-sheet.sx .gd-sheet-h { background: linear-gradient(180deg, #172840, #13233A) !important; border-bottom: 1px solid var(--sxl) !important; box-shadow: 0 8px 16px -12px rgba(0, 0, 0, .7); }
+html.gd-dark body .gd-sheet.sx .gd-sheet-h h2, html.gd-dark body .gd-sheet.sx h3, html.gd-dark body .gd-sheet.sx h4 { color: var(--sxt) !important; }
+html.gd-dark body .gd-sheet.sx .gd-sheet-h p, html.gd-dark body .gd-sheet.sx .gd-sheet-h small { color: var(--sxm) !important; }
+html.gd-dark body .gd-sheet.sx .gd-grab { background: rgba(255, 255, 255, .25) !important; }
+html.gd-dark body .gd-sheet.sx .sx-prog { background: rgba(255, 255, 255, .08) !important; }
+html.gd-dark body .gd-sheet.sx .sx-t { background: rgba(255, 255, 255, .06) !important; color: var(--sxm) !important; border-color: var(--sxl) !important; }
+html.gd-dark body .gd-sheet.sx .sx-t.ok { background: rgba(95, 211, 165, .12) !important; color: #7FE0B8 !important; border-color: rgba(95, 211, 165, .3) !important; }
+html.gd-dark body .gd-sheet.sx .sx-t.warn { background: rgba(255, 179, 92, .12) !important; color: #FFC27A !important; border-color: rgba(255, 179, 92, .3) !important; }
+html.gd-dark body .gd-sheet.sx .sx-lv { background: rgba(255, 255, 255, .05) !important; border-color: var(--sxl) !important; }
+html.gd-dark body .gd-sheet.sx .sx-lv button { color: var(--sxm) !important; background: transparent !important; }
+html.gd-dark body .gd-sheet.sx .sx-lv button[aria-pressed="true"], html.gd-dark body .gd-sheet.sx .sx-lv button.on { background: var(--sxs2) !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255, 179, 92, .45) !important; }
+html.gd-dark body .gd-sheet.sx .sx-easy { background: var(--sxs2) !important; color: var(--sxt) !important; border-color: var(--sxl) !important; }
+html.gd-dark body .gd-sheet.sx .sx-badge { background: rgba(143, 176, 240, .12) !important; color: #A9C3F5 !important; border-color: rgba(143, 176, 240, .35) !important; }
+html.gd-dark body .gd-sheet.sx button:not(.gd-law):not(.gd-term) { background: var(--sxs2); color: var(--sxt); border-color: var(--sxl); }
+html.gd-dark body .gd-sheet.sx textarea { background: #0F1B2E !important; color: var(--sxt) !important; border-color: var(--sxl) !important; }
+html.gd-dark body .gd-sheet.sx .sx-b, html.gd-dark body .gd-sheet.sx .sx-doc { background: var(--sxs) !important; border-color: var(--sxl) !important; color: var(--sxt) !important; }
+html.gd-dark body .gd-sheet.sx .sx-b summary, html.gd-dark body .gd-sheet.sx .sx-doc h4 { color: var(--sxt) !important; }
+html.gd-dark body .gd-sheet.sx .sx-b a, html.gd-dark body .gd-sheet.sx .sx-doc a { color: #8FB0F0 !important; }
+html.gd-dark body .gd-sheet.sx .sx-doc *:not(a):not(.sx-t):not(svg):not(path) { border-color: var(--sxl) !important; }
+html.gd-dark body .gd-sheet.sx .sx-doc div, html.gd-dark body .gd-sheet.sx .sx-doc dd, html.gd-dark body .gd-sheet.sx .sx-doc p { color: var(--sxt); }
+html.gd-dark body .gd-sheet.sx .sx-doc small, html.gd-dark body .gd-sheet.sx .sx-doc dt { color: var(--sxm) !important; }
+html.gd-dark body .gd-sheet.sx .sx-none { background: rgba(255, 255, 255, .04) !important; color: var(--sxm) !important; border-color: var(--sxl) !important; }
+html.gd-dark body .gd-sheet.sx .gd-term.demo { color: var(--sxt) !important; }
