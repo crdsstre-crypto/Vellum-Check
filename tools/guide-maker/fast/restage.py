@@ -1139,6 +1139,8 @@ def BG(theme, lay='L'):
     M = 118 if lay == 'L' else 134          # ช่องว่างใต้บับเบิล ระหว่างน้องม้วน/คนกับของหลัก (ไม่ทับของหลัก)
     P = 268 if lay == 'L' else 96           # ข้างคน (ของเล็กวางพื้น)
     q = (f'<rect x="{M+34}" y="66" width="40" height="18" rx="2" fill="#1e2a3a"/><text x="{M+54}" y="79" font-size="9" text-anchor="middle" fill="#ffcf5a" font-weight="800" font-family="sans-serif">A15</text>') if lay == 'L' else ''
+    if theme.startswith('menu:'):
+        return '<g opacity=".8">' + _awning('#c0392b', '#fff4e0') + _menuboard(M, theme[5:]) + _bigpot(M + (44 if lay == 'L' else -44)) + '</g>'
     t = {
      'office': _wain() + _blinds(M-22, 66, 44, 36) + plant(P, 146, .7),
      'home': _wain('#a0603a', .06) + window(M-20, 68, 40, 34) + curtains(M-28, M+28, 64) + plant(P, 146, .8),
@@ -1198,7 +1200,7 @@ RECIPES[:0] = [
  ('patent-license-blocking-cancel', 'lcappeal', (96, 300), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + filestack(134, 116) + stamp(176, 116), 152, 1.22) + sign2(226, 'ไม่เห็นด้วย', 'อุทธรณ์ได้', '#c0392b')),
  ('condo-shop-zone-renovate', 'znvote', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 60) + ballotbox2(136, 116), 152, 1.22) + sign2(226, 'ยื่นแบบ', 'ก่อนประชุมใหญ่', '#2e8a6a')),
  ('condo-unit-debtfree-ad-copy', 'dfbakery', (96, 300), lambda: BG('bakery', 'L') + big(teaktable(152, 146, 64) + landtitle(132, 88, 'ปลอดหนี้'), 152, 1.22) + sign2(226, 'โอนห้อง', 'ต้องปลอดหนี้', '#2e5a8a')),
- ('condo-unit-debtfree-ad-copy', 'dfaccount', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + calendar6(176, 84) + cashstack(214, 116, '+500'), 196, 1.08) + sign2(124, 'ไม่ออกตามเวลา', 'ปรับรายวัน', '#c0392b')),
+ ('condo-unit-debtfree-ad-copy', 'dfaccount', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + calendar6(176, 84).replace('6 เดือน', 'ครบกำหนด') + cashstack(214, 116, '+500'), 196, 1.08) + sign2(124, 'ไม่ออกตามเวลา', 'ปรับรายวัน', '#c0392b')),
  ('condo-unit-debtfree-ad-copy', 'dfbrochure', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + landtitle(132, 88, 'ปลอดภาระ'), 152, 1.22) + sign2(226, 'โฆษณา', 'เป็นส่วนของสัญญา', '#2e5a8a')),
  ('relocation-welfare-order-appeal', 'rlpay', (40, 296), lambda: BG('gov', 'R') + big(daydial(204, '30', 'วัน', 146, '#2e8a6a'), 204, 1.55) + sign2(124, 'สั่งให้จ่าย', 'ภายใน 30 วัน', '#2e8a6a')),
  ('relocation-welfare-order-appeal', 'rlcourt', (96, 300), lambda: BG('court', 'L') + big(judgebench(116, 146, 72), 152, 1.22) + sign2(226, 'ทำตามศาลแล้ว', 'คดีอาญาระงับ', '#5a3a8a')),
@@ -1244,7 +1246,7 @@ RECIPES[:0] = [
  ('sbt-lending-pawn-shop', 'sbcounter', (40, 296), lambda: BG('gold', 'R') + big(_goldcase(196, 92), 196, 1.0) + sign2(124, 'ยื่นทุกเดือน', 'แม้ไม่มีรายรับ', '#c98410')),
  ('sbt-lending-pawn-shop', 'sbledger', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + calc(172, 116), 152, 1.22) + sign2(226, 'รายงาน', 'แยกทุกสาขา', '#c98410')),
  ('cit-net-profit-period', 'cpbakeshop', (96, 360), lambda: BG('bakery', 'L') + big(teaktable(152, 146, 64) + cakebox(152, 116), 152, 1.22) + sign2(226, 'ภาษีคิดจาก', 'กำไรสุทธิ', '#c85a8a')),
- ('cit-net-profit-period', 'cpcalendar', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + calendar6(178, 82), 196, 1.08) + sign2(124, 'ตั้งบริษัทใหม่', 'รอบแรกสั้นได้', '#3d7ea6')),
+ ('cit-net-profit-period', 'cpcalendar', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + calendar6(178, 82).replace('6 เดือน', 'รอบบัญชี'), 196, 1.08) + sign2(124, 'ตั้งบริษัทใหม่', 'รอบแรกสั้นได้', '#3d7ea6')),
  ('cit-net-profit-period', 'cpoven', (96, 360), lambda: BG('kitchen', 'L') + big(teaktable(152, 146, 66) + oven(132, 116), 152, 1.22) + sign2(226, 'เตาอบ', 'หักค่าเสื่อมได้', '#e07f1f')),
  ('cit-half-year-150days', 'chshop', (96, 360), lambda: BG('shop', 'L') + big(daydial(134, '2', 'เดือน', 146, '#c98410'), 134, 1.5) + sign2(226, 'ภาษีครึ่งปี', 'ยื่นใน 2 เดือน', '#c98410')),
  ('cit-half-year-150days', 'chestimate', (40, 296), lambda: BG('gov', 'R') + big(teaktable(196, 146, 64) + cashstack(196, 116, '+20%'), 196, 1.08) + sign2(124, 'ประมาณขาดเกิน 25%', 'เงินเพิ่ม 20%', '#c0392b')),
@@ -1259,6 +1261,31 @@ RECIPES[:0] = [
  ('sbt-lending-pawn-shop', 'sbgold', L, lambda: BG('gold', 'L') + showcase(122, 150) + plate(160, 124, 74, 'ร้านทอง', '#7a2a22') + doc2(160, 74, 'ตั๋วจำนำ', '#c0392b') + signpost(262, 'รับจำนำ', 'เสียภาษีธุรกิจเฉพาะ', '#7a2a22')),
  ('tax-settle-fine-extend', 'tsagree', R, lambda: BG('gov', 'R') + counter(110, 120, '#e8f0c8', '#5a7a2a') + plate(134, 124, 72, 'สรรพากร', '#5a7a2a') + doc2(136, 74, 'หนังสือยินยอม', '#5a7a2a') + stamp(188, 112) + signpost(244, 'ยอมจ่าย', 'คุ้มเงินเพิ่ม', '#5a7a2a')),
  ('tax-search-seize-books', 'tswarehouse', L, lambda: BG('warehouse', 'L') + shutter(122, 84, 72, 62, 'โกดัง') + sealedbox(200) + sealedbox(206, 122, 26, 20) + signpost(262, 'สงสัยเลี่ยงภาษี', 'ค้นและยึดได้', '#c0392b')),
+]
+
+# ชุด v6 (เรื่อง 678–681 + 697–699)
+RECIPES[:0] = [
+ ('lr-employer-federation-join', 'fdboard', (40, 296), lambda: BG('office', 'R') + big(chairs3(196, 146, ('#7a5ab0','#7a5ab0','#7a5ab0')), 196, 1.08) + sign2(124, 'กรรมการ', 'เลือกจากผู้แทน', '#7a5ab0')),
+ ('lr-employer-federation-join', 'fdcouncil', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ballotbox2(136, 116), 152, 1.22) + sign2(226, '5 แห่งขึ้นไป', 'ตั้งสภาองค์การได้', '#2e8a6a')),
+ ('lr-staff-union-first-meeting', 'unmeeting', (40, 296), lambda: BG('office', 'R') + big(daydial(204, '120', 'วัน', 146, '#3d7ea6'), 204, 1.5) + sign2(124, 'ประชุมใหญ่', 'ภายใน 120 วัน', '#3d7ea6')),
+ ('lr-staff-union-first-meeting', 'unrules', (96, 360), lambda: BG('gov', 'L') + big(daydial(134, '14', 'วัน', 146, '#c85a8a'), 134, 1.5) + sign2(226, 'แก้ข้อบังคับ', 'จดใน 14 วัน', '#c85a8a')),
+ ('lr-union-rep-leave-immune', 'lvbakery', (96, 360), lambda: BG('bakery', 'L') + big(teaktable(152, 146, 64) + calendar6(134, 82).replace('6 เดือน', 'วันลา'), 152, 1.22) + sign2(226, 'ลาไปเจรจา', 'นับเป็นวันทำงาน', '#2e8a6a')),
+ ('lr-union-rep-leave-immune', 'lvposter', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + shield(196, 112, '#7a5ab0'), 196, 1.08) + sign2(124, 'ชี้แจงข้อพิพาท', 'ฟ้องไม่ได้', '#7a5ab0')),
+ ('lr-union-rep-leave-immune', 'lvboard', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + idcard(150, 104), 152, 1.22) + sign2(226, 'กรรมการ', 'อายุ 20 ปีขึ้นไป', '#3d7ea6')),
+ ('tax-no-return-summons', 'tnabsent', (40, 296), lambda: BG('gov', 'R') + big(teaktable(196, 146, 64) + doc2(180, 80, 'หมายเรียก', '#c0392b') + stamp(216, 116), 196, 1.08) + sign2(124, 'ไม่ไปตามหมาย', 'ห้ามอุทธรณ์', '#c0392b')),
+ ('tax-no-return-summons', 'tnfine', (96, 360), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + cashstack(152, 116, '×2'), 152, 1.22) + sign2(226, 'ไม่ยื่นภาษี', 'เบี้ยปรับ 2 เท่า', '#c0392b')),
+ ('tax-surcharge-penalty-relief', 'tlflower', (96, 360), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + plant(136, 116, .7, '#e8a0b8', '#e85a8a') + cashstack(172, 116, '1.5%'), 152, 1.22) + sign2(226, 'จ่ายช้า', 'เงินเพิ่ม 1.5%/เดือน', '#c0392b')),
+ ('tax-surcharge-penalty-relief', 'tlrelief', (40, 296), lambda: BG('gov', 'R') + big(teaktable(196, 146, 64) + calendar6(178, 82).replace('6 เดือน', 'ขยายเวลา'), 196, 1.08) + sign2(124, 'ได้ขยายเวลา', 'เหลือ 0.75%', '#2e8a6a')),
+ ('tax-surcharge-penalty-relief', 'tlearly', (96, 360), lambda: BG('gov', 'L') + big(daydial(134, '7', 'วัน', 146, '#7a5ab0'), 134, 1.5) + sign2(226, 'ประเมินก่อน', 'จ่ายใน 7 วัน', '#7a5ab0')),
+ ('tax-appeal-30-days', 'tafish', (96, 360), lambda: BG('outdoor', 'L') + big(daydial(134, '30', 'วัน', 146, '#3d7ea6'), 134, 1.5) + sign2(226, 'อุทธรณ์', 'ภายใน 30 วัน', '#3d7ea6')),
+ ('tax-appeal-30-days', 'taban', (40, 296), lambda: BG('gov', 'R') + big(teaktable(196, 146, 64) + doc2(180, 80, 'หมายเรียก', '#c0392b') + padlock(216, 104), 196, 1.08) + sign2(124, 'ไม่ไปตามหมาย', 'อุทธรณ์ไม่ได้', '#c0392b')),
+ ('tax-appeal-30-days', 'tapay', (96, 360), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + cashstack(152, 116, 'ภาษี'), 152, 1.22) + sign2(226, 'อุทธรณ์อยู่', 'ยังต้องจ่ายภาษี', '#e07f1f')),
+ ('shop-owner-pit-filing', 'tpshop', (96, 360), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + calendar6(134, 82).replace('6 เดือน', 'มีนาคม'), 152, 1.22) + sign2(226, 'ยื่นประจำปี', 'ภายในมีนาคม', '#2e8a6a')),
+ ('shop-owner-pit-filing', 'tphalf', (40, 296), lambda: BG('outdoor', 'R') + big(shophouse(200), 196, 1.0) + sign2(124, 'ค้าขาย/ค่าเช่า', 'ยื่นครึ่งปี ก.ย.', '#3d7ea6')),
+ ('shop-owner-pit-filing', 'tpinstall', (96, 360), lambda: BG('gov', 'L') + big(teaktable(152, 146, 66) + cashstack(130, 116, 'งวด1') + cashstack(152, 116, 'งวด2') + cashstack(174, 116, 'งวด3'), 152, 1.22) + sign2(226, 'ภาษี ≥3,000', 'ผ่อนได้ 3 งวด', '#2e8a6a')),
+ ('lr-staff-union-first-meeting', 'unsushi', L, lambda: BG('menu:ซูชิ', 'L') + counter(122, 130, '#f6efe2', '#c0392b') + plate(152, 124, 70, 'ร้านซูชิ', '#c0392b') + sushi(144) + flagpole_banner(268, 146, '#c0392b')),
+ ('tax-no-return-summons', 'tnboat', L, lambda: BG('menu:ก๋วยเตี๋ยว', 'L') + counter(122, 150, '#cfe0ea', '#6a4a32') + plate(160, 124, 74, 'ก๋วยเตี๋ยวเรือ', '#6a4a32') + bowls(140) + book(184, 100, 26, 12, '#3d7ea6', 'ยอดขาย') + signpost(262, 'ไม่ยื่นภาษี', 'ถูกเรียกไต่สวนได้', '#c0392b')),
+ ('lr-employer-federation-join', 'fdcafe', L, lambda: BG('menu:คาเฟ่', 'L') + counter(124, 110, '#d8b890', '#6a4a32') + plate(149, 124, 60, 'คาเฟ่', '#6a4a32') + espresso(150, 112) + cup(186, 112) + signpost(262, 'สมาคม 2 แห่งขึ้นไป', 'ตั้งสหพันธ์ได้', '#3d7ea6')),
 ]
 
 def esc(s):
