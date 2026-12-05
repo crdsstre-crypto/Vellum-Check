@@ -4,6 +4,59 @@
 (() => {
   'use strict';
 
+  // 💡 เคล็ดลับจากน้องม้วน (แทนการ์ดคลิปซ้ำ ๆ) — เปลี่ยนทุกวัน กดดูข้อถัดไปได้ · คลิปวิธีใช้ยังเปิดได้จากปุ่มเล็ก
+  const TIPS = [
+    ['point+smile+mag+bob', 'พิมพ์เป็นภาษาคนก็ค้นเจอ', 'ลองพิมพ์ว่า “นายจ้างไม่จ่ายโอที” แทนชื่อกฎหมาย ระบบจะหาทั้งคู่มือและมาตราที่เกี่ยวข้อง'],
+    ['wave+star+pen+hop', 'กระโดดไปมาตราที่ต้องการ', 'พิมพ์ “มาตรา 575” หรือ “ม.118” ในช่องค้นหา จะพาไปยังมาตรานั้นทันที'],
+    ['thumb+laugh+clip+sway', 'ไฮไลต์และจดโน้ตได้', 'ในหน้าอ่าน แตะเลขมาตรา แล้วเลือก บันทึก · ไฮไลต์ · โน้ต เก็บไว้ในเครื่องคุณเท่านั้น'],
+    ['open+relief+cup+breathe', 'อ่านสบายตาแบบที่ชอบ', 'กด “ปรับการอ่าน” เพื่อขยายตัวอักษร เปลี่ยนพื้นหลังเป็นกระดาษ เขียวอ่อน หรือมืด'],
+    ['chin+think+phone+peek', 'อ่านต่อจากครั้งก่อน', 'คลังจำตำแหน่งที่อ่านล่าสุดไว้ กลับมาหน้าแรกจะมีปุ่มอ่านต่อให้'],
+    ['cheer+wink+shield+hop', 'ทุกฉบับบอกที่มา', 'ดูแหล่งข้อมูลและวันที่ได้ใต้ชื่อกฎหมาย ก่อนนำไปใช้จริงควรตรวจกับราชกิจจานุเบกษา'],
+    ['palm+smile+money+lean', 'มีคู่มือภาษาง่ายประกบ', 'กฎหมายที่มีป้าย 📘 คู่มือ แปลว่ามีเรื่องจริงอธิบายแบบภาษาคน กดอ่านต่อได้เลย'],
+  ];
+  function tipCard() {
+    try { if (localStorage.getItem('lbTipHide') === new Date().toISOString().slice(0, 10)) return ''; } catch {}
+    const i = Math.floor(Date.now() / 864e5) % TIPS.length;
+    return `<section class="lb-tip" data-tip="${i}" aria-label="เคล็ดลับการใช้คลังกฎหมาย"><div class="lb-tip-m" aria-hidden="true">${window.VCMascot ? VCMascot.svg(TIPS[i][0], 62) : ''}</div>
+      <div class="lb-tip-t"><small>💡 เคล็ดลับวันนี้ <span data-tipn>${i + 1}/${TIPS.length}</span></small><b data-tipb>${TIPS[i][1]}</b><p data-tipp>${TIPS[i][2]}</p>
+      <div class="lb-tip-a"><button type="button" class="lb-tip-next">เคล็ดลับถัดไป →</button><button type="button" class="lb-tip-vid gd-intro-go" data-vid="/guide-media/library-howto3" data-vtitle="ใช้คลังกฎหมายยังไง?" data-vdesc="ค้นหามาตรา เปิดอ่านตัวบทจริง และจัดการคลังความรู้ของคุณเอง ใน 30 วินาที" data-vlen="30 วินาที" data-chapters='[[0,"เริ่มต้น"],[4.4,"ค้นหาด้วยคำที่สงสัย"],[9.4,"เลือกดูตามหมวด"],[13.4,"อ่านตัวบท · สารบัญ"],[18.4,"ปรับตัวอักษร · บันทึก"],[24.2,"เริ่มใช้งาน"]]' data-vnote="ภาพในคลิปเป็นตัวอย่างจากคลัง · ก่อนนำไปใช้ควรตรวจกับราชกิจจานุเบกษา" aria-label="ดูคลิปวิธีใช้คลังกฎหมาย 30 วินาที">▶ ดูคลิป 30 วิ</button></div></div>
+      <button type="button" class="lb-tip-x" aria-label="ซ่อนเคล็ดลับวันนี้">✕</button></section>`;
+  }
+  document.addEventListener('click', e => {
+    const card = e.target.closest?.('.lb-tip'); if (!card) return;
+    if (e.target.closest('.lb-tip-x')) { try { localStorage.setItem('lbTipHide', new Date().toISOString().slice(0, 10)); } catch {} card.remove(); return; }
+    if (e.target.closest('.lb-tip-next')) {
+      const i = (Number(card.dataset.tip) + 1) % TIPS.length; card.dataset.tip = i;
+      card.querySelector('[data-tipb]').textContent = TIPS[i][1]; card.querySelector('[data-tipp]').textContent = TIPS[i][2]; card.querySelector('[data-tipn]').textContent = `${i + 1}/${TIPS.length}`;
+      if (window.VCMascot) card.querySelector('.lb-tip-m').innerHTML = VCMascot.svg(TIPS[i][0], 62);
+      card.classList.remove('is-flip'); void card.offsetWidth; card.classList.add('is-flip');
+    }
+  });
+
+  // ---------- โหมดกลางวัน/กลางคืน (ใช้ค่าเดียวกับหน้าเรียนรู้: localStorage gdTheme + คลาส gd-dark) ----------
+  (() => {
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    const get = () => { try { return localStorage.getItem('gdTheme'); } catch { return null; } };
+    const want = () => { const v = get(); return v ? v === 'dark' : mq.matches; };
+    const nav = document.querySelector('.lb-subnav'); let btn = null;
+    const apply = () => {
+      const d = want(); document.documentElement.classList.toggle('gd-dark', d);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', d ? '#08101C' : '#0E1A2B');
+      if (btn) { btn.classList.toggle('is-dark', d); btn.innerHTML = `<span class="gd-th-ic" aria-hidden="true">${d ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg>'}</span><span class="gd-th-l">${d ? 'โหมดสว่าง' : 'โหมดมืด'}</span>`; btn.setAttribute('aria-label', d ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด'); }
+    };
+    if (nav) {
+      btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gd-theme';
+      btn.addEventListener('click', () => { try { localStorage.setItem('gdTheme', want() ? 'light' : 'dark'); } catch {} apply(); document.dispatchEvent(new CustomEvent('gd-theme-toggle', { detail: { dark: want() } })); });
+      nav.appendChild(btn);
+      // จอใหญ่: แถบเมนูรองถูกซ่อน → ย้ายปุ่มไปไว้ในเมนูหัวเว็บ (ก่อนปุ่มตรวจสัญญา)
+      const wide = matchMedia('(min-width: 821px)'), top = document.querySelector('.lb-topnav');
+      const place = () => { if (wide.matches && top) top.insertBefore(btn, top.querySelector('.lb-back')); else nav.appendChild(btn); };
+      wide.addEventListener?.('change', place); place();
+    }
+    mq.addEventListener?.('change', apply);
+    apply();
+  })();
+
   // คลิปแนะนำวิธีใช้ (การ์ด .gd-intro บนหน้าแรก) — เปิดเป็นหน้าต่างเล่นวิดีโอ
   document.addEventListener('click', e => {
     const x = e.target.closest?.('.gd-intro-x[data-hide]');
@@ -207,7 +260,7 @@
         </div>
         <div class="lb-hero3-m" aria-hidden="true">${window.VCMascot ? VCMascot.svg('point+smile+mag+bob', 170) : ''}<span class="lb-bub">พิมพ์มาได้เลย<br>เดี๋ยวช่วยหาให้!</span></div>
       </section>
-      ${(() => { try { return localStorage.getItem('lbIntroHide'); } catch { return null; } })() ? '' : `<div class="gd-intro"><button type="button" class="gd-intro-go" data-vid="/guide-media/library-howto3" data-vtitle="ใช้คลังกฎหมายยังไง?" data-vdesc="ค้นหามาตรา เปิดอ่านตัวบทจริง และจัดการคลังความรู้ของคุณเอง ใน 30 วินาที" data-vlen="30 วินาที" data-chapters='[[0,"เริ่มต้น"],[4.4,"ค้นหาด้วยคำที่สงสัย"],[9.4,"เลือกดูตามหมวด"],[13.4,"อ่านตัวบท · สารบัญ"],[18.4,"ปรับตัวอักษร · บันทึก"],[24.2,"เริ่มใช้งาน"]]' data-vnote="ภาพในคลิปเป็นตัวอย่างจากคลัง · ก่อนนำไปใช้ควรตรวจกับราชกิจจานุเบกษา" aria-label="ดูคลิปวิธีใช้คลังกฎหมาย 30 วินาที"><span class="gd-intro-th" aria-hidden="true"><img src="/guide-media/library-howto3.jpg" alt="" width="54" height="96" loading="lazy"><i>▶</i></span><span class="gd-intro-t"><b>ใช้คลังกฎหมายยังไง?</b><small>ดูคลิป 30 วินาที · ค้นหา → เปิดอ่านตัวบท → ปรับตัวอักษร/บันทึก</small></span></button><button type="button" class="gd-intro-x" data-hide="lbIntroHide" aria-label="ซ่อนคลิปแนะนำ">✕</button></div>`}
+      ${tipCard()}
       <div class="lb-trust lb-feat" data-trust>
         <div class="lb-f lb-f-gold"><span class="lb-f-art" aria-hidden="true"><i class="lb-f-halo"></i><svg viewBox="0 0 72 72" class="lb-f-svg"><defs><linearGradient id="fgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A8"/><stop offset=".45" stop-color="#F5BE4C"/><stop offset="1" stop-color="#C98410"/></linearGradient><linearGradient id="fgD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#F4E6D1"/></linearGradient></defs><ellipse cx="38" cy="64" rx="20" ry="3.4" fill="rgba(150,90,20,.18)"/><g transform="rotate(-10 18 34)"><rect x="6" y="18" width="22" height="30" rx="3.5" fill="url(#fgD)" stroke="#E9CFA6"/><path d="M10.5 25h13M10.5 29.5h13M10.5 34h9" stroke="#D4B88E" stroke-width="1.6" stroke-linecap="round"/></g><path d="M38 12v44" stroke="url(#fgG)" stroke-width="4" stroke-linecap="round"/><path d="M22 20h32" stroke="url(#fgG)" stroke-width="3.6" stroke-linecap="round"/><circle cx="38" cy="12" r="4" fill="url(#fgG)"/><path d="M24 21 17.5 36M24 21l6.5 15M52 21l-6.5 15M52 21l6.5 15" stroke="#C98410" stroke-width="1.3"/><path d="M15.5 36h17a8.5 5.5 0 0 1-17 0zM43.5 36h17a8.5 5.5 0 0 1-17 0z" fill="url(#fgG)"/><path d="M27 58h22a3 3 0 0 0-3-4H30a3 3 0 0 0-3 4z" fill="url(#fgG)"/><path d="M36.3 14v40" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="lb-f-t"><b data-n>—</b><em>ฉบับในคลัง</em><small>ตัวบทจากกฤษฎีกา</small></span></div>
         <div class="lb-f lb-f-mint"><span class="lb-f-art" aria-hidden="true"><i class="lb-f-halo"></i><svg viewBox="0 0 72 72" class="lb-f-svg"><defs><linearGradient id="fsG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FE3B8"/><stop offset=".5" stop-color="#2FB57A"/><stop offset="1" stop-color="#178257"/></linearGradient><linearGradient id="fsD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E3F3EA"/></linearGradient></defs><ellipse cx="34" cy="64" rx="19" ry="3.4" fill="rgba(20,110,70,.18)"/><g transform="rotate(10 54 34)"><rect x="42" y="18" width="22" height="30" rx="3.5" fill="url(#fsD)" stroke="#BFE3CF"/><path d="M46.5 25h13M46.5 29.5h13M46.5 34h9" stroke="#9CCFB3" stroke-width="1.6" stroke-linecap="round"/><circle cx="57" cy="41.5" r="3" fill="none" stroke="#2FB57A" stroke-width="1.5"/></g><path d="M33 8 52 15v13.5c0 13-8.3 22-19 26.5-10.7-4.5-19-13.5-19-26.5V15z" fill="url(#fsG)"/><path d="M33 13.5 47 18.6v10c0 9.8-6 16.6-14 20.4-8-3.8-14-10.6-14-20.4v-10z" fill="#fff" fill-opacity=".18"/><path d="m24.5 30.5 6 6 11.5-12" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 17.5c3-1.4 6-2.4 9-3.3" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg></span><span class="lb-f-t"><b>ทุกฉบับ</b><em>บอกที่มา</em><small>ระบุแหล่งและวันที่</small></span></div>
