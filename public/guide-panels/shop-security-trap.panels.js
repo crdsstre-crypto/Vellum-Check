@@ -36,7 +36,7 @@ VCPanels({
   '<rect x="90" y="152" width="270" height="28" fill="#020617"/>'+'<path d="M150 112L330 80v76z" fill="url(#stb'+k+')"/>'+
   // ขโมย
   PR(292,114,.74,{hs:'cap',cap:'#0f172a',h:'#0f172a',c:'#334155',e:'shock'})+
-  '<g transform="translate(268 128) rotate(-30)"><rect width="22" height="4" rx="1" fill="#94a3b8"/></g>'+
+  '<g transform="translate(268 128) rotate(-30)"><rect width="22" height="4" rx="1" fill="#94a3b8"/></g><g data-inject="1"><ellipse cx="232" cy="146" rx="20" ry="3.6" fill="#000" opacity="0.16"/><g filter="url(#wsh'+k+')"><rect x="212" y="106" width="40" height="40" rx="3" fill="#5a5f6a"/></g><rect x="216" y="110" width="32" height="32" rx="2" fill="#2a2a30"/><rect x="218" y="126" width="28" height="14" fill="#7ac08a"/><rect x="220" y="116" width="24" height="8" fill="#8ad09a"/><path d="M252 108l14 6v28l-14 4" fill="#7a7f8a"/><circle cx="259" cy="126" r="3" fill="#c8ccd4"/><ellipse cx="289.0" cy="146" rx="16.5" ry="3.0" fill="#000" opacity="0.16"/><g filter="url(#wsh'+k+')"><rect x="274" y="124" width="30" height="22" fill="#b8864a"/></g><path d="M274 135.0h30M277 126l24 18" stroke="#7a5430" stroke-width="1.4"/><rect x="274" y="124" width="30" height="22" fill="none" stroke="#7a5430" stroke-width="1.4"/></g>'+
   PR(150,116,.8,{hs:'short',h:'#111',c:'#475569',e:'worried',a:'hold'})+
   '<g transform="translate(160 124)"><rect width="16" height="8" rx="2" fill="#fbbf24"/><circle cx="16" cy="4" r="4" fill="#fef9c3" class="cm-flicker"/></g>'+
   '<g transform="translate(126 98) rotate(-20)"><rect width="6" height="46" rx="2" fill="#a16207"/></g>';},
