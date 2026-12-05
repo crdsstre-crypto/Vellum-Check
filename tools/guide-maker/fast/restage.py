@@ -131,9 +131,22 @@ def motorbike(x, y=146):
 def kitchenshelf(x, y, w=60):
     return shelfwall(x, y, w, rows=1, items=('#e8e2d8', '#c8bcae', '#f2c832', '#c0392b'))
 
+def fence(x0, x1, y=146, c='#e8d8b8'):
+    s_ = f'<rect x="{x0}" y="{y-24}" width="{x1-x0}" height="3" fill="{c}"/><rect x="{x0}" y="{y-12}" width="{x1-x0}" height="3" fill="{c}"/>'
+    for x in range(int(x0)+2, int(x1)-4, 11):
+        s_ += f'<path d="M{x} {y}v-30l3-3 3 3v30z" fill="{c}"/><path d="M{x+1} {y}v-29" stroke="#000" stroke-opacity=".08"/>'
+    return s_
+def bed(x0, w, n=5):
+    s_ = shadow(x0+w/2, 147, w*.5, .14) + f'<rect x="{x0}" y="136" width="{w}" height="10" rx="2" fill="#a0683a"/><path d="M{x0+3} 137h{w-6}" stroke="#6e4426" stroke-width="3" stroke-linecap="round"/>'
+    for i in range(n):
+        x = x0+8+i*(w-16)/(n-1)
+        s_ += f'<path d="M{x:.1f} 136v-8" stroke="#4a8a3a" stroke-width="1.4"/><path d="M{x:.1f} 130q-6-2-7-7q6 0 7 7zM{x:.1f} 129q5-3 6-8q-6 1-6 8z" fill="#6ab84a"/>'
+    return s_
+R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('tenant-renovation-fixtures', 'n11tree', R, lambda: fence(96, 262) + plate(110, 100, 74, 'ที่ดินเช่า', '#3a7a4a') + tree(222, 146) + bed(120, 70, 5) + plant(104, 146, .55)),
  ('vat-foreign-service-reverse', 'vfdesign', L, lambda: armchair(118, 146, '#c8a07a') + counter(150, 118) + plate(163, 124, 92, 'ร้านเฟอร์นิเจอร์', '#3d6a8a') + laptop(186, 111, w=54, scr='#d6ecfb') + globe(240, 84)),
  ('condo-manager-hire-fire', 'mhvet', L, lambda: shelfwall(126, 84, 92, rows=2) + counter(126, 92, '#b8a8d8', '#6a5a8a', y=126) + plate(132, 128, 80, 'ร้านยาสัตว์', '#6a4a9a') + sack(240, 146, '#d8c8a0') + dog(262, 152, '#e8b070', .8) + hazardtape(226, 140, 34, -8)),
  ('neighbor-illegal-build-victim', 'nbmango', L, lambda: crack(236, 76) + drips(246, 112, 3) + counter(126, 126, '#e0b060', '#9a6a2a') + plate(154, 128, 70, 'ร้านผลไม้', '#c8903a') + crate(134, 112, w=34, h=12) + ''.join(fruit(140+i*7, 99-(i % 2)*2, '#f2b632', 4.4) for i in range(4)) + crate(174, 112, w=34, h=12) + ''.join(fruit(180+i*7, 99-(i % 2)*2, '#7ab86a', 4.4) for i in range(4)) + bucket(232, 112, '#f2b632')),

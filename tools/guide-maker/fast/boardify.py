@@ -31,19 +31,60 @@ def bbox(c):
     if not xs: return None
     return (min(xs)+tx, min(ys)+ty, max(xs)+tx, max(ys)+ty)
 
+def card(c):
+    return '<text' in c or bool(re.search(r'<rect[^>]*fill="#(?:f[0-9a-f]{5}|fff|e[89a-f][0-9a-f]{4})"', c))
+
 def board(x0, y0, x1, y1, k):
-    w, h = x1-x0, y1-y0
-    legs = ''
+    x0, y0, x1, y1 = round(x0), round(y0), round(x1), round(y1)
+    w, h, cx = x1-x0, y1-y0, (x0+x1)//2
+    S = "'+k+'"
+    g = '<g data-board="2">'
     if y1 < 140:
-        legs = (f'<path d="M{x0+14:.0f} {y1:.0f}l-5 {146-y1:.0f}M{x1-14:.0f} {y1:.0f}l5 {146-y1:.0f}" stroke="#9a6a3e" stroke-width="3.4" stroke-linecap="round"/>'
-                f'<ellipse cx="{(x0+x1)/2:.0f}" cy="147" rx="{w*.5:.0f}" ry="3.2" fill="#000" opacity=".12"/>')
-    return (f'<g data-board="1">{legs}<g filter="url(#wsh\'+k+\')"><rect x="{x0:.0f}" y="{y0:.0f}" width="{w:.0f}" height="{h:.0f}" rx="4" fill="#b8865a"/></g>'
-            f'<rect x="{x0+3:.0f}" y="{y0+3:.0f}" width="{w-6:.0f}" height="{h-6:.0f}" rx="2.4" fill="#fbf6ec"/>'
-            f'<rect x="{x0+3:.0f}" y="{y0+3:.0f}" width="{w-6:.0f}" height="{h-6:.0f}" rx="2.4" fill="none" stroke="#000" stroke-opacity=".06" stroke-width="2"/>'
-            f'<circle cx="{x0+9:.0f}" cy="{y0+8:.0f}" r="1.6" fill="#d9363e"/><circle cx="{x1-9:.0f}" cy="{y0+8:.0f}" r="1.6" fill="#3d7ea6"/></g>')
+        mid = (y1+146)//2
+        g += (f'<ellipse cx="{cx}" cy="147" rx="{w*.52:.0f}" ry="3.4" fill="#000" opacity=".13"/>'
+              f'<path d="M{cx} {y0+8}V146" stroke="#6e4426" stroke-width="3" stroke-linecap="round"/>'
+              f'<path d="M{x0+16} {y1-4}L{x0+8} 146M{x1-16} {y1-4}L{x1-8} 146" stroke="#a0683a" stroke-width="4.2" stroke-linecap="round"/>'
+              f'<path d="M{x0+13} {mid}H{x1-13}" stroke="#8a5530" stroke-width="2"/>'
+              f'<ellipse cx="{x0+8}" cy="146.6" rx="3.4" ry="1.3" fill="#5a381e"/><ellipse cx="{x1-8}" cy="146.6" rx="3.4" ry="1.3" fill="#5a381e"/>')
+    g += (f'<g filter="url(#wsh{S})"><rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="5" fill="#8a5530"/></g>'
+          f'<rect x="{x0+2}" y="{y0+2}" width="{w-4}" height="{h-4}" rx="4" fill="#b97a45"/>'
+          f'<path d="M{x0+5} {y0+2.6}H{x1-5}" stroke="#e8b886" stroke-width="1" opacity=".8"/>'
+          f'<rect x="{x0+5}" y="{y0+5}" width="{w-10}" height="{h-10}" rx="2.4" fill="#e9c896"/>'
+          f'<rect x="{x0+5}" y="{y0+5}" width="{w-10}" height="{h-10}" rx="2.4" fill="none" stroke="#6e4426" stroke-opacity=".18" stroke-width="2"/>')
+    for n in range(max(6, w*h//420)):
+        sx = x0+8+((n*37+x0*7) % max(1, w-16)); sy = y0+8+((n*23+y0*5) % max(1, h-16))
+        g += f'<circle cx="{sx}" cy="{sy}" r="{.7+(n%3)*.3:.1f}" fill="#b88a52" opacity=".45"/>'
+    g += (f'<rect x="{x0+6}" y="{y1-3}" width="{w-12}" height="4" rx="1.4" fill="#8a5530"/>'
+          f'<rect x="{x0+14}" y="{y1-5.6}" width="11" height="2.8" rx="1.4" fill="#d9363e"/><rect x="{x0+27}" y="{y1-5.6}" width="11" height="2.8" rx="1.4" fill="#3d7ea6"/>'
+          f'<rect x="{x1-24}" y="{y1-6.4}" width="10" height="4" rx="1" fill="#f4f1ea"/><rect x="{x1-24}" y="{y1-6.4}" width="10" height="1.6" fill="#4a4f5a"/>'
+          f'<circle cx="{x0+10}" cy="{y0+10}" r="2.3" fill="#e8833a"/><circle cx="{x0+9.3}" cy="{y0+9.3}" r=".8" fill="#fff" opacity=".7"/>'
+          f'<circle cx="{x1-10}" cy="{y0+10}" r="2.3" fill="#3d9a6a"/><circle cx="{x1-10.7}" cy="{y0+9.3}" r=".8" fill="#fff" opacity=".7"/></g>')
+    return g
+
+OLD = re.compile(r'<g data-board="1">.*?<circle[^>]*/><circle[^>]*/></g>', re.S)
+def layouts():
+    import json
+    m = {}
+    G = os.path.join(ROOT, '..', '..', 'server', 'library', 'guides')
+    for f in glob.glob(G+'/*.json'):
+        try: d = json.load(open(f))
+        except Exception: continue
+        for st in (d.get('steps') or d.get('sections') or []):
+            if isinstance(st, dict) and isinstance(st.get('panel'), dict) and st['panel'].get('scene'):
+                m[(os.path.basename(f)[:-5], st['panel']['scene'])] = st['panel'].get('layout') or 'left'
+    return m
+
+def free(occ, lo=8, hi=352, minw=56):
+    occ = sorted(occ); out = []; cur = lo
+    for a, b in occ:
+        if a > cur and a-cur >= minw: out.append((cur, min(a, hi)))
+        cur = max(cur, b)
+    if hi-cur >= minw: out.append((cur, hi))
+    return out
 
 def run(dry, only):
-    st = {'scene': 0, 'board': 0}
+    st = {'scene': 0, 'board': 0, 'old': 0}
+    LAY = layouts()
     for p in sorted(glob.glob(ROOT+'/*.panels.js')):
         sl = os.path.basename(p)[:-10]
         if only and sl not in only: continue
@@ -51,35 +92,39 @@ def run(dry, only):
         for m in list(re.finditer(r'\n ([A-Za-z0-9_]+):function\(k\)', s))[::-1]:
             i = m.start(); n = re.search(r'\n [A-Za-z0-9_]+:function\(k\)', s[i+5:]); j = i+5+n.start() if n else len(s)
             b = s[i:j]
+            if 'data-board="1"' in b:
+                nb = OLD.sub('', b); st['old'] += b.count('data-board="1"'); s = s[:i]+nb+s[j:]; j = i+len(nb); b = nb
             if 'data-restage' in b or 'data-board' in b: continue
             r = b.find("return '<defs>")
             if r < 0: continue
             le = b.find('\n', r); L0 = b[r+8:le]
             xs = [float(x) for x in re.findall(r"B\(([\d.]+),", b)]
-            if len(xs) != 1: continue
-            px = xs[0]
-            if px >= 290: z = (100, 286)
-            elif px <= 72: z = (94, 262)
-            else: continue
+            lay = LAY.get((sl, m.group(1)), 'left')
+            occ = [(x-36, x+36) for x in xs] + [{'left': (0, 102), 'right': (258, 360), 'center': (128, 232)}.get(lay, (0, 102))]
             st['scene'] += 1
-            ch = split_top(L0); fl = []
+            ch = split_top(L0); cand = []
             for idx, c in enumerate(ch):
                 if not c.startswith('<') or 'width="360"' in c or 'height="180"' in c or c.startswith('<defs') or '.05"' in c: continue
                 if re.match(r'<g (class="[^"]*blink|opacity="0?\.0|filter="url\(#wbl)', c): continue
                 bb = bbox(c)
                 if not bb: continue
-                cx = (bb[0]+bb[2])/2
-                if not (z[0] <= cx <= z[1]): continue
-                if bb[3] >= 136 or bb[2]-bb[0] > 150 or bb[3]-bb[1] > 80: continue   # ของตั้งพื้น/ชิ้นใหญ่ ไม่ต้อง
-                if bb[1] < 40: continue
-                fl.append((idx, bb))
-            if len(fl) < 2: continue
-            x0 = max(z[0], min(b_[0] for _, b_ in fl)-9); x1 = min(z[1], max(b_[2] for _, b_ in fl)+9)
-            y0 = max(58, min(b_[1] for _, b_ in fl)-9); y1 = min(132, max(b_[3] for _, b_ in fl)+9)
-            if x1-x0 < 50 or y1-y0 < 30 or x1-x0 > 186: continue
-            ch.insert(fl[0][0], board(x0, y0, x1, y1, 'k'))
+                if bb[3] >= 150 and bb[3]-bb[1] > 40: occ.append((bb[0], bb[2]))   # คนแบบอื่น/ของใหญ่ตั้งพื้น
+                cand.append((idx, bb))
+            ins = []
+            for z in free(occ):
+                fl = [(idx, bb) for idx, bb in cand if z[0] <= (bb[0]+bb[2])/2 <= z[1] and bb[3] < 136 and bb[1] >= 40 and bb[2]-bb[0] <= 150 and bb[3]-bb[1] <= 80 and bb[2]-bb[0] >= 10]
+                if not fl or not any(card(ch[idx]) for idx, _ in fl): continue
+                x0 = max(z[0]+2, min(b_[0] for _, b_ in fl)-9); x1 = min(z[1]-2, max(b_[2] for _, b_ in fl)+9)
+                y0 = max(58, min(b_[1] for _, b_ in fl)-9); y1 = min(132, max(b_[3] for _, b_ in fl)+10)
+                if len(fl) == 1 and (fl[0][1][2]-fl[0][1][0] < 22 or fl[0][1][3]-fl[0][1][1] < 14): continue
+                if x1-x0 < 44: cxx = (x0+x1)/2; x0, x1 = max(z[0]+2, cxx-24), min(z[1]-2, cxx+24)
+                if y1-y0 < 30: y0 = max(58, y1-32)
+                if x1-x0 < 44 or x1-x0 > 190: continue
+                ins.append((fl[0][0], board(x0, y0, x1, y1, 'k')))
+            if not ins: continue
+            for idx, g in sorted(ins, reverse=True): ch.insert(idx, g)
             b2 = b[:r+8] + ''.join(ch) + b[le:]
-            s = s[:i] + b2 + s[j:]; st['board'] += 1
+            s = s[:i] + b2 + s[j:]; st['board'] += len(ins)
         if s != o and not dry: open(p, 'w').write(s)
     print(st)
 
