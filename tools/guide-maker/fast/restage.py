@@ -1093,14 +1093,15 @@ def _city():
         s += f'<rect x="{x}" y="{146-h}" width="{w}" height="{h}" fill="#b8c8d8" opacity=".75"/>' + ''.join(f'<rect x="{x+5+(j%3)*(w-10)/3:.0f}" y="{146-h+6+(j//3)*12}" width="5" height="6" fill="#fff" opacity=".7"/>' for j in range(int(h/12)*3))
     return s + tree(128, 146) + tree(214, 146)
 def BG(theme, lay='L'):
-    M = 118 if lay == 'L' else 238          # ช่องว่างใต้บับเบิล ระหว่างน้องม้วน/คนกับของหลัก
+    M = 118 if lay == 'L' else 134          # ช่องว่างใต้บับเบิล ระหว่างน้องม้วน/คนกับของหลัก (ไม่ทับของหลัก)
     P = 268 if lay == 'L' else 96           # ข้างคน (ของเล็กวางพื้น)
+    q = (f'<rect x="{M+34}" y="66" width="40" height="18" rx="2" fill="#1e2a3a"/><text x="{M+54}" y="79" font-size="9" text-anchor="middle" fill="#ffcf5a" font-weight="800" font-family="sans-serif">A15</text>') if lay == 'L' else ''
     t = {
-     'office': _wain() + _blinds(M-22, 66, 44, 36) + wallclock(M+52 if lay == 'L' else M-60, 86) + plant(P, 146, .7),
-     'home': _wain('#a0603a', .06) + window(M-20, 68, 40, 34) + curtains(M-28, M+28, 64) + frame(M+44 if lay == 'L' else M-74, 82, 24, 18) + plant(P, 146, .8),
+     'office': _wain() + _blinds(M-22, 66, 44, 36) + plant(P, 146, .7),
+     'home': _wain('#a0603a', .06) + window(M-20, 68, 40, 34) + curtains(M-28, M+28, 64) + plant(P, 146, .8),
      'shop': '<rect x="0" y="62" width="360" height="8" fill="#e8833a" opacity=".5"/>' + shelfwall(M-38, 76, 76, 2),
      'kitchen': _tiles(70) + f'<path d="M{M-22} 66h44l8 16h-60z" fill="#c8ccd4"/><rect x="{M-16}" y="82" width="32" height="3" fill="#9aa0aa"/>' + steam(M, 104),
-     'gov': _wain('#2e4a7a', .05) + _seal(M, 82) + f'<rect x="{M+30 if lay == "L" else M-70}" y="74" width="40" height="18" rx="2" fill="#1e2a3a"/><text x="{M+50 if lay == "L" else M-50}" y="87" font-size="9" text-anchor="middle" fill="#ffcf5a" font-weight="800" font-family="sans-serif">A15</text>' + plant(P, 146, .7),
+     'gov': _wain('#2e4a7a', .05) + _seal(M, 82) + plant(P, 146, .7),
      'court': _panel_wood() + _seal(M, 84, '#b8902a'),
      'warehouse': '<rect x="0" y="0" width="360" height="146" fill="#8a96a8" opacity=".12"/>' + _racks(10, 340),
      'condo': _wain('#5a6a8a', .05) + _doors([M-36, M+4]) + porchlamp(M-16, 70),
@@ -1153,6 +1154,31 @@ RECIPES[:0] = [
  ('condo-unit-debtfree-ad-copy', 'dfbrochure', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + landtitle(132, 88, 'ปลอดภาระ'), 152, 1.22) + sign2(226, 'โฆษณา', 'เป็นส่วนของสัญญา', '#2e5a8a')),
  ('relocation-welfare-order-appeal', 'rlpay', (40, 296), lambda: BG('gov', 'R') + big(daydial(204, '30', 'วัน', 146, '#2e8a6a'), 204, 1.55) + sign2(124, 'สั่งให้จ่าย', 'ภายใน 30 วัน', '#2e8a6a')),
  ('relocation-welfare-order-appeal', 'rlcourt', (96, 300), lambda: BG('court', 'L') + big(judgebench(116, 146, 72), 152, 1.22) + sign2(226, 'ทำตามศาลแล้ว', 'คดีอาญาระงับ', '#5a3a8a')),
+]
+
+# ชุด v4 (เรื่อง 690–696) แบบเดียวกับ v3: BG + ของหลักชิ้นใหญ่ + sign2
+RECIPES[:0] = [
+ ('cit-related-transfer', 'crnoodle', (96, 300), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + bowls(140, 116, 2), 152, 1.22) + sign2(226, 'ราคาต่างจากปกติ', 'สรรพากรปรับได้', '#c0392b')),
+ ('cit-related-transfer', 'crreport', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + filestack(180, 116) + calc(214, 116), 196, 1.08) + sign2(124, 'ไม่มีธุรกรรม', 'ก็ต้องรายงาน', '#3d7ea6')),
+ ('cit-related-transfer', 'crprice', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + calc(172, 116), 152, 1.22) + sign2(226, 'ราคาภายในกลุ่ม', 'ต้องอธิบายได้', '#5a4ab0')),
+ ('cit-dissolve-merge-notice', 'ccwatch', (96, 300), lambda: BG('office', 'L') + big(daydial(134, '15', 'วัน', 146, '#3d7ea6'), 134, 1.5) + sign2(226, 'เลิกบริษัท', 'แจ้งใน 15 วัน', '#3d7ea6')),
+ ('cit-dissolve-merge-notice', 'ccmerge', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 66) + filestack(178, 116) + filestack(204, 116), 196, 1.08) + sign2(124, 'ควบรวม', 'บริษัทใหม่รับภาระ', '#7a5ab0')),
+ ('cit-dissolve-merge-notice', 'ccstock', (96, 300), lambda: BG('warehouse', 'L') + big(crate(144, 146, w=40, h=26) + crate(150, 120, w=30, h=22), 152, 1.22) + sign2(226, 'เลิกกิจการ', 'ตีราคาตลาดวันเลิก', '#c0392b')),
+ ('sbt-sell-shophouse-gross', 'shcurtain', (96, 300), lambda: BG('outdoor', 'L') + big(shophouse(152), 152, 1.0) + sign2(226, 'ขายตึกแถว', 'อาจเสีย SBT', '#c85a8a')),
+ ('sbt-sell-shophouse-gross', 'shprice', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + cashstack(196, 116, '6 ล้าน'), 196, 1.08) + sign2(124, 'คิดภาษีจาก', 'ราคาขายทั้งก้อน', '#c0392b')),
+ ('sbt-sell-shophouse-gross', 'shland', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + landtitle(132, 88), 152, 1.22) + sign2(226, 'ขายตึก', 'ยื่นแยกจากรายเดือน', '#2e8a6a')),
+ ('sbt-coop-exempt-vat-split', 'cpcoop', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + moneyjar(152, 116, 'เงินกู้'), 152, 1.22) + sign2(226, 'สหกรณ์ให้สมาชิกกู้', 'ได้ยกเว้น', '#2e8a6a')),
+ ('sbt-coop-exempt-vat-split', 'cpcart', (40, 296), lambda: BG('outdoor', 'R') + big(stall(196), 196, 1.0) + sign2(124, 'งานไม่เกี่ยวเนื่อง', 'ไปเสีย VAT', '#e07f1f')),
+ ('sbt-coop-exempt-vat-split', 'cpledger', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + calc(172, 116), 152, 1.22) + sign2(226, 'แยกบัญชี', 'ดอกเบี้ย/ค่าเช่า', '#7a5ab0')),
+ ('sbt-refund-3years-method', 'rfgold', (96, 300), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + goldchain(152, 116), 152, 1.22) + sign2(226, 'ขอคืนภาษี', 'ภายใน 3 ปี', '#c98410')),
+ ('sbt-refund-3years-method', 'rfmethod', (40, 296), lambda: BG('gov', 'R') + big(teaktable(196, 146, 64) + doc2(176, 82, 'วิธีคำนวณ', '#3d7ea6') + padlock(216, 104), 196, 1.08) + sign2(124, 'เลือกวิธีแล้ว', 'เปลี่ยนเองไม่ได้', '#3d7ea6')),
+ ('sbt-refund-3years-method', 'rfappeal', (96, 300), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + filestack(134, 116) + stamp(176, 116), 152, 1.22) + sign2(226, 'ไม่เห็นด้วย', 'อุทธรณ์ได้', '#c0392b')),
+ ('sbt-temporary-no-register', 'tpexchange', (96, 300), lambda: BG('outdoor', 'L') + big(stall(152, 146, '#2e8a6a'), 152, 1.0) + sign2(226, 'ทำชั่วคราว', 'อาจไม่ต้องจด', '#2e8a6a')),
+ ('sbt-temporary-no-register', 'tplending', (40, 296), lambda: BG('shop', 'R') + big(daydial(204, '30', 'วัน', 146, '#7a5ab0'), 204, 1.5) + sign2(124, 'เปิดร้าน', 'จดใน 30 วัน', '#7a5ab0')),
+ ('sbt-temporary-no-register', 'tppenalty', (96, 300), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + cashstack(152, 116, '5,000'), 152, 1.22) + sign2(226, 'ไม่จดทะเบียน', 'คุก 1 ด./ปรับ 5,000', '#c0392b')),
+ ('sbt-assessment-report-3days', 'asexchange', (96, 300), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + doc2(132, 80, 'หมายเรียก', '#c0392b') + stamp(176, 116), 152, 1.22) + sign2(226, 'ไม่ยื่น/ไม่ตอบ', 'ถูกประเมิน', '#c0392b')),
+ ('sbt-assessment-report-3days', 'asmarket', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + laptop(190, 116, 36) + magnifier(222, 104), 196, 1.08) + sign2(124, 'กำไรแลกเงิน', 'เทียบราคาตลาด', '#e07f1f')),
+ ('sbt-assessment-report-3days', 'asreport', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + calc(172, 116), 152, 1.22) + sign2(226, 'ลงรายงาน', 'ใน 3 วันทำการ', '#3d7ea6')),
 ]
 
 def esc(s):
