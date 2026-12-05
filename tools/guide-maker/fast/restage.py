@@ -474,6 +474,7 @@ def water(x0, x1, y=128):
 def mural(x, y, w=60, h=40):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#f2e8d0"/><path d="M{x+4} {y+h-6}q12-20 24-6t28-10" stroke="#3d7ea6" stroke-width="3" fill="none"/><circle cx="{x+18}" cy="{y+12}" r="6" fill="#f2c832"/><path d="M{x+w*.5} {y}l{w*.5} 0v{h}h-{w*.3}q-8-20-{w*.2}-{h}z" fill="#3a3a40" opacity=".8"/>'
 import vehicles as V
+def scooter_r(x, y=146): return V.scooter(x, y, '#3d7ea6').replace("'+k+'", K)
 def motorbike(x, y=146): return V.scooter(x, y, '#e8833a').replace("'+k+'", K)
 def tractor(x, y=146): return V.tractor(x, y).replace("'+k+'", K)
 def usedcar(x, y=146, c='#4a8ac8'): return V.sedan(x, y, c).replace("'+k+'", K)
@@ -573,10 +574,72 @@ def flowerarch(x, y=146, w=70):
     return s_
 def whitechairs(x0, n=4, y=146):
     return ''.join(f'<path d="M{x0+i*20} {y}v-14h12v14M{x0+i*20} {y-8}h12M{x0+i*20} {y-14}v-10h12v10" stroke="#f2ece4" stroke-width="2" fill="none"/><path d="M{x0+i*20} {y-14}v-10h12v10" stroke="#c8b8a8" stroke-width=".8" fill="none"/>' for i in range(n))
+def fallenbag(x, y=146):
+    return f'<g transform="rotate(-18 {x} {y-6})"><g filter="{SH}"><rect x="{x-11}" y="{y-14}" width="22" height="14" rx="3" fill="#a0502a"/></g><path d="M{x-6} {y-14}q6-10 12 0" stroke="#7a3a1a" stroke-width="2" fill="none"/></g>' + ''.join(f'<path d="M{x+14+i*6} {y-2}l3-2" stroke="#fff" stroke-width="1.6" opacity=".7"/>' for i in range(3))
+def gate(x, y=146):
+    return (shadow(x, y, 30, .14) + f'<rect x="{x-34}" y="{y-60}" width="8" height="60" fill="#5a5f6a"/><rect x="{x+26}" y="{y-60}" width="8" height="60" fill="#5a5f6a"/><rect x="{x-38}" y="{y-70}" width="76" height="12" rx="2" fill="#2a2a48"/>'
+            f'<text x="{x}" y="{y-61.6}" font-size="6.4" text-anchor="middle" fill="#f2c832" font-weight="900" font-family="sans-serif">CONCERT</text>'
+            f'<g filter="{SH}"><rect x="{x-8}" y="{y-34}" width="16" height="34" rx="2" fill="#3a3a48"/></g><rect x="{x-5}" y="{y-30}" width="10" height="7" rx="1" fill="#e85a5a"/><path d="M{x-3} {y-28}l6 4M{x+3} {y-28}l-6 4" stroke="#fff" stroke-width="1.2"/>')
+def postbox(x, y=146):
+    return shadow(x, y, 10, .15) + f'<rect x="{x-2}" y="{y-24}" width="4" height="24" fill="#5a5a62"/><g filter="{SH}"><path d="M{x-11} {y-24}v-22a11 11 0 0 1 22 0v22z" fill="#d9363e"/></g><rect x="{x-7}" y="{y-40}" width="14" height="3" rx="1.5" fill="#2a2a32"/>'
+def cafefront(x, y=146, w=96):
+    return (f'<rect x="{x}" y="{y-60}" width="{w}" height="60" fill="#e8d8c0"/>' + awning(x-4, x+w+4, y-66, '#8a5a3a', '#f6ead8')
+            + f'<rect x="{x+8}" y="{y-44}" width="{w*.45:.0f}" height="30" fill="#cfe6f5" stroke="#fff" stroke-width="2"/><rect x="{x+w*.62:.0f}" y="{y-46}" width="22" height="46" fill="#6a4426"/>'
+            + ''.join(f'<circle cx="{x+16+i*10}" cy="{y-24}" r="3" fill="#f6efe2"/>' for i in range(3)))
+def cleaningcart(x, y=146):
+    return shadow(x, y, 16, .14) + f'<rect x="{x-14}" y="{y-26}" width="28" height="20" rx="2" fill="#5ab0a0"/><circle cx="{x-9}" cy="{y-3}" r="3" fill="#3a3a42"/><circle cx="{x+9}" cy="{y-3}" r="3" fill="#3a3a42"/><path d="M{x+14} {y-26}l8-14" stroke="#a87a4a" stroke-width="2.4"/><path d="M{x-8} {y-26}v-8h6v8" fill="#f2c832"/>'
+def pipeleak(x0, x1, y=74):
+    return f'<rect x="{x0}" y="{y}" width="{x1-x0}" height="8" rx="4" fill="#8a9aa8"/><circle cx="{(x0+x1)/2}" cy="{y+4}" r="5" fill="#6a7a88"/>' + drips((x0+x1)/2-4, y+14, 2) + drips((x0+x1)/2-2, y+30, 2)
+def wetfloor(x, y=146):
+    return shadow(x, y, 9, .14) + f'<path d="M{x-9} {y}l9-28 9 28z" fill="#f2c832"/><path d="M{x} {y-20}v8" stroke="#2a2a32" stroke-width="2"/><circle cx="{x}" cy="{y-8}" r="1.2" fill="#2a2a32"/>'
+def weddingcake(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-16}" y="{y-10}" width="32" height="10" rx="2" fill="#fff"/></g><rect x="{x-11}" y="{y-19}" width="22" height="9" rx="2" fill="#fff"/><rect x="{x-6}" y="{y-27}" width="12" height="8" rx="2" fill="#fff"/><path d="M{x-16} {y-6}h32M{x-11} {y-15}h22" stroke="#f2b0c8" stroke-width="1.4"/><circle cx="{x}" cy="{y-30}" r="3" fill="#f2b0c8"/>'
+def plumeria(x, y=146):
+    return tree(x, y, '#6a9a4a') + ''.join(f'<circle cx="{x+dx}" cy="{y+dy}" r="3" fill="#fff"/><circle cx="{x+dx}" cy="{y+dy}" r="1.2" fill="#f2c832"/>' for dx, dy in ((-10, -56), (4, -62), (14, -48), (-14, -42), (8, -40)))
+def surveytripod(x, y=146):
+    return shadow(x, y, 12, .14) + f'<path d="M{x} {y-34}l-10 34M{x} {y-34}l10 34M{x} {y-34}v34" stroke="#c8a040" stroke-width="2"/><rect x="{x-8}" y="{y-44}" width="16" height="10" rx="2" fill="#f2c832"/><circle cx="{x+9}" cy="{y-39}" r="3" fill="#2a2a32"/>'
+def redpole(x, y=146):
+    return ''.join(f'<rect x="{x-2}" y="{y-60+i*10}" width="4" height="10" fill="{("#d9363e","#fff")[i%2]}"/>' for i in range(6))
+def pond(x, y=146, w=110):
+    return f'<ellipse cx="{x}" cy="{y-2}" rx="{w/2:.0f}" ry="10" fill="#4aa0c8"/><ellipse cx="{x}" cy="{y-4}" rx="{w/2-8:.0f}" ry="6" fill="#6ab8d8"/>' + ''.join(f'<path d="M{x-30+i*20} {y-4}q4-3 8 0q-4 3-8 0z" fill="#f2833a"/>' for i in range(4))
+def wirefence(x0, x1, y=146):
+    return f'<path d="M{x0} {y-30}H{x1}M{x0} {y-18}H{x1}" stroke="#8a8f9a" stroke-width="1"/>' + ''.join(f'<path d="M{x} {y}v-34" stroke="#8a6a4a" stroke-width="2.4"/>' for x in range(int(x0), int(x1)+1, 28))
+def hedge(x0, x1, y=146):
+    return ''.join(f'<circle cx="{x}" cy="{y-24}" r="14" fill="#3a8a3a"/><circle cx="{x+7}" cy="{y-32}" r="10" fill="#4a9a4a"/>' for x in range(int(x0)+10, int(x1), 18)) + f'<rect x="{x0}" y="{y-20}" width="{x1-x0}" height="20" fill="#3a7a3a"/>'
+def clothesline(x0, x1, y=96):
+    return f'<path d="M{x0} 146v-{146-y}M{x1} 146v-{146-y}" stroke="#8a8f9a" stroke-width="2"/><path d="M{x0} {y}q{(x1-x0)/2} 8 {x1-x0} 0" stroke="#5a5f6a" fill="none"/>' + ''.join(f'<rect x="{x0+12+i*22}" y="{y+3}" width="14" height="16" fill="{c}"/>' for i, c in enumerate(['#f2b0c8', '#9ac8e8', '#f6e8a0']))
+def factorywall(x, y=146, w=110):
+    return f'<rect x="{x}" y="{y-70}" width="{w}" height="70" fill="#a8aeb8"/><path d="M{x} {y-70}l{w/4:.0f} -12v12l{w/4:.0f} -12v12l{w/4:.0f} -12v12l{w/4:.0f} -12v12" fill="#8a909a"/><rect x="{x+w/2-18:.0f}" y="{y-44}" width="36" height="44" fill="#6a707a"/>'
+def carport(x, y=146, w=70):
+    return f'<path d="M{x} {y}v-48M{x+w} {y}v-48" stroke="#5a5f6a" stroke-width="3"/><path d="M{x-6} {y-48}h{w+12}l-6-8h-{w}z" fill="#8a9aa8"/>'
+def kioskq(x, y=146):
+    return shadow(x, y, 9, .14) + f'<g filter="{SH}"><rect x="{x-9}" y="{y-46}" width="18" height="46" rx="3" fill="#3d7ea6"/></g><rect x="{x-6}" y="{y-40}" width="12" height="9" rx="1" fill="#cfe6f5"/><rect x="{x-4}" y="{y-26}" width="8" height="2" fill="#fff"/>'
+def crossplate(x, y):
+    return f'<g filter="{SH}"><circle cx="{x}" cy="{y}" r="9" fill="#fff"/></g><path d="M{x-2.6} {y-6}h5.2v3.4h3.4v5.2h-3.4v3.4h-5.2v-3.4h-3.4v-5.2h3.4z" fill="#3aa86a"/>'
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('meetup-snatch-run-vehicle', 'f30fall', (92, 288), lambda: streetlamp(120) + fallenbag(176) + scooter_r(236)),
+ ('concert-ticket-resale-fake-qr-scam', 'f37fake', (92, 288), lambda: gate(190) + bunting(64, 230, 290, ['#f2c832', '#e85a8a', '#3d7ea6'])),
+ ('late-payment', 'ldpay', (40, 288), lambda: counter(110, 150, '#f6e8e0', '#d9363e') + plate(148, 124, 74, 'ไปรษณีย์', '#d9363e') + doc2(150, 74, 'หนังสือทวงถาม', '#d9363e') + envelope(206, 96) + postbox(270)),
+ ('land-tax-vacant-refund', 'lvshop', (92, 288), lambda: cafefront(120, 146, 110) + plant(250, 146, .8)),
+ ('court-hearing-report-deal-recorded', 'hrdesk', (40, 288), lambda: judgebench(110, 146, 120) + doc2(150, 70, 'รายงานศาล', '#6a4426')),
+ ('domestic-worker-fired-notice-wage', 'w52accused', (92, 288), lambda: armchair(132, 146, '#7ab8a0') + cleaningcart(196) + plant(250, 146, .8)),
+ ('condo-manager-committee', 'qmleak', (40, 288), lambda: pipeleak(110, 230, 86) + pail(170) + wetfloor(212) + roomdoors(110, 1)),
+ ('rescind-contract-deadline-impossible', 'o17cake', (92, 288), lambda: whitechairs(110, 4, 146) + teaktable(222, 146, 56) + weddingcake(222)),
+ ('lend-car-friend-crash-owner-liable', 'o46errand', (92, 288), lambda: shopclosed(112, 146, 70) + box(196, 146, 28, 20) + box(200, 126, 22, 18) + usedcar(250, 146, '#3d7ea6')),
+ ('promissory-note', 'pncourt', (40, 288), lambda: plumeria(118) + railing(150, 290) + teaktable(214, 146, 60) + doc2(200, 80, 'ตั๋วเงิน', '#2e7a7a')),
+ ('land-survey-boundary', 'svfield', (40, 288), lambda: grassplot(112, 120) + surveytripod(160) + redpole(206) + redpole(250)),
+ ('land-building-tax-home', 'tqhouse', (40, 288), lambda: woodhouse(150, 146, 80) + mailbox(214) + signpost(262, 'บ้านหลังหลัก', 'ยกเว้น 50 ล้าน', '#3a7a4a')),
+ ('co-owner-partition-debts', 'fmroof', (40, 288), lambda: woodhouse(160, 146, 92) + ladder(226)),
+ ('abandoned-items-animals', 'rwpond', (92, 288), lambda: wirefence(100, 270) + pond(184)),
+ ('boundary-fence-wall-shared-repair', 'n37hedge', (92, 288), lambda: hedge(100, 270) + shovel(150)),
+ ('home-extension-permit', 'bqbackyard', (40, 288), lambda: woodhouse(140, 146, 70) + clothesline(196, 270, 100)),
+ ('force-majeure-closure-ss-unemployment', 'w40flood', (92, 288), lambda: factorywall(110, 146, 140) + water(92, 288, 122)),
+ ('vat-audit-assessment-appeal', 'vasearch', (92, 288), lambda: archive_shelf(110, 72, 90, 3) + sealedbox(214) + daydial(262, '7')),
+ ('house-built-over-boundary-encroach', 'n35bad', (92, 288), lambda: carport(112, 146, 80) + usedcar(152, 146, '#5a6a8a') + '<path d="M226 150V80" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4 3"/>' + label(226, 76, 'แนวเขต', bg='#c0392b', fg='#fff', fs=5.4)),
+ ('ss-medical-hospital-emergency-other', 'w38start', (40, 288), lambda: crossplate(120, 92) + counter(110, 140, '#eef6fa', '#3aa86a') + plate(146, 124, 66, 'คลินิก', '#3aa86a') + kioskq(270)),
  ('court-mediation-settle', 'cmsummon', (40, 290), lambda: toolrack(112, 74) + '<rect x="120" y="142" width="104" height="4" fill="#5a5f6a"/><path d="M128 146v-8M216 146v-8" stroke="#e8c04a" stroke-width="4"/>' + usedcar(170, 138, '#3d7ea6') + workbench(256, 146, 44) + summonsenv(240, 94)),
  ('vat-credit-debit-note', 'vndebit', (0, 290), lambda: pricescreen(104, 84) + counter(120, 150, '#f2e8d8', '#8a5a32') + plate(162, 124, 66, 'ร้านค้า', '#8a5a32') + doc2(170, 74, 'ใบเพิ่มหนี้', '#e8833a') + calc(226, 112) + box(132, 112, 26, 16)),
  ('usufruct-costs-repairs', 'ktroof', (40, 290), lambda: shopclosed(112, 146, 84) + drips(150, 80, 3) + pail(162, 146) + ladder(222) + wrench(256, 136, 70)),
