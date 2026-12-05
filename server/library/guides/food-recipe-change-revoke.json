@@ -125,8 +125,8 @@
       "panel": {
         "scene": "fzrevoke",
         "mood": "cover+sad+coin+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขายของถูกเพิกถอน **คุก ≤ 3 ปี**"
       },
       "items": [

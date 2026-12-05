@@ -125,8 +125,8 @@
       "panel": {
         "scene": "fyexport",
         "mood": "chin+firm+coin+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ของส่งออกขายในไทย **คุก ≤ 3 ปี**"
       },
       "items": [

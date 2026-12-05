@@ -120,8 +120,8 @@
       "panel": {
         "scene": "fwappeal",
         "mood": "point+relief+money+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่ให้ย้าย **อุทธรณ์ 30 วัน**"
       },
       "items": [

@@ -135,8 +135,8 @@
       "panel": {
         "scene": "aerule",
         "mood": "open+shock+clip+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ฝ่าฝืนประกาศ **+ ปรับวันละ 500**"
       },
       "items": [

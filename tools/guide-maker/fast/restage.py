@@ -1389,6 +1389,31 @@ RECIPES[:0] = [
  ('vat-credit-debit-note', 'vndebit', L, lambda: BG('shop', 'L') + pricescreen(124, 72) + teaktable(194, 146, 100) + doc2(176, 78, 'ใบเพิ่มหนี้', '#e8833a') + calc(220, 116)),
 ]
 
+# ชุด v11 (เรื่อง 643–649)
+RECIPES[:0] = [
+ ('food-factory-move-display', 'fwstore', (-20, 380), lambda: BG('warehouse', 'R') + big(sealedbox(204, 146, 40, 28) + sealedbox(232, 146, 30, 22), 218, 1.08) + sign2(124, 'เก็บนอกสถานที่', 'ในใบอนุญาตไม่ได้', '#c0392b')),
+ ('food-factory-move-display', 'fwlost', (-20, 380), lambda: BG('kitchen', 'L') + big(daydial(134, '15', 'วัน', 146, '#2e8a6a'), 134, 1.5) + sign2(226, 'ใบอนุญาตหาย', 'ขอใบแทนใน 15 วัน', '#2e8a6a')),
+ ('food-factory-move-display', 'fwappeal', (-20, 380), lambda: BG('gov', 'L') + big(daydial(134, '30', 'วัน', 146, '#3d7ea6'), 134, 1.5) + sign2(226, 'ไม่ให้ย้าย', 'อุทธรณ์ใน 30 วัน', '#3d7ea6')),
+ ('food-registration-control', 'fxreg', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(218, 146, 60) + certframe(198, 82) + foodbox(238, 116), 218, 1.08) + sign2(124, 'ได้ใบสำคัญ', 'ก่อนผลิต', '#2e8a6a')),
+ ('food-registration-control', 'fxbefore', (-20, 380), lambda: BG('warehouse', 'L') + big(daydial(134, '60', 'วัน', 146, '#e07f1f'), 134, 1.5) + sign2(226, 'นำเข้าอยู่ก่อน', 'ยื่นใน 60 วัน', '#e07f1f')),
+ ('food-registration-control', 'fxshop', (-20, 380), lambda: BG('shop', 'L') + big(counter(112, 80, '#f2e2c8', '#8a5a32') + foodbox(130, 112) + foodbox(158, 112, '#f2f0ea', '#5aa06a'), 152, 1.22) + sign2(226, 'ร้านขายก็ผิด', 'ปรับตั้งแต่ 1,000', '#c0392b')),
+ ('food-recipe-change-revoke', 'fzsame', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(218, 146, 60) + bowls(208, 116, 2) + doc2(234, 80, 'สูตร', '#c85a8a'), 218, 1.08) + sign2(124, 'สูตรต้อง', 'ตรงกับทะเบียน', '#c85a8a')),
+ ('food-recipe-change-revoke', 'fzorder', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(126, 146, 64) + cashstack(126, 116, '500/วัน'), 126, 1.15) + sign2(226, 'ไม่แก้ตามคำสั่ง', 'ปรับวันละ 500', '#c0392b')),
+ ('food-recipe-change-revoke', 'fzrevoke', (-20, 380), lambda: BG('shop', 'L') + big(counter(112, 80, '#f2e2c8', '#8a5a32') + foodbox(132, 112) + seizetag(156, 108), 152, 1.22) + sign2(226, 'ขายของถูกเพิกถอน', 'คุกไม่เกิน 3 ปี', '#c0392b')),
+ ('food-fda-orders-suspend', 'fyorder', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(218, 146, 60) + doc2(204, 80, 'คำสั่งงดผลิต', '#c0392b') + cashstack(238, 116, '500'), 218, 1.08) + sign2(124, 'ไม่งดผลิต', 'ปรับวันละ 500', '#c0392b')),
+ ('food-fda-orders-suspend', 'fysuspend', (-20, 380), lambda: BG('kitchen', 'L') + big(daydial(134, '120', 'วัน', 146, '#c0392b'), 134, 1.5) + sign2(226, 'พักใช้ใบอนุญาต', 'ครั้งละไม่เกิน 120 วัน', '#c0392b')),
+ ('food-fda-orders-suspend', 'fyexport', (-20, 380), lambda: BG('warehouse', 'L') + big(crate(140, 146, w=44, h=28) + crate(150, 118, w=34, h=24), 152, 1.22) + sign2(226, 'ของส่งออก', 'เอามาขายในไทย คุก ≤3 ปี', '#c0392b')),
+ ('accounts-close-file-statements', 'abclose', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 60) + calendar6(196, 82).replace('6 เดือน', '12 เดือน'), 218, 1.08) + sign2(124, 'ปิดบัญชี', 'ทุก 12 เดือน', '#3d7ea6')),
+ ('accounts-close-file-statements', 'abfile', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(126, 146, 64) + filestack(108, 116) + stamp(150, 116), 126, 1.15) + sign2(226, 'บริษัทยื่นงบ', 'ใน 1 เดือนหลังประชุม', '#2e8a6a')),
+ ('accounts-close-file-statements', 'abaudit', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + certframe(130, 82) + ledger(162, 98), 152, 1.22) + sign2(226, 'งบการเงิน', 'ต้องผ่านผู้สอบบัญชี', '#7a5ab0')),
+ ('accounts-entries-thai-standard', 'aethai', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 60) + ledger(196, 98) + laptop(242, 116, 26), 218, 1.08) + sign2(124, 'ลงภาษาอังกฤษได้', 'ต้องมีไทยกำกับ', '#3d7ea6')),
+ ('accounts-entries-thai-standard', 'aereal', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + calc(172, 116), 152, 1.22) + sign2(226, 'บัญชีต้อง', 'ตรงความจริง', '#2e8a6a')),
+ ('accounts-entries-thai-standard', 'aerule', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(126, 146, 64) + cashstack(126, 116, '500/วัน'), 126, 1.15) + sign2(226, 'ฝ่าฝืนประกาศ', 'ปรับวันละ 500', '#c0392b')),
+ ('accounts-lost-books-presumption', 'alkeep', (-20, 380), lambda: BG('office', 'R') + big(daydial(212, '15', 'วัน', 146, '#3d7ea6'), 212, 1.3) + sign2(124, 'สมุดบัญชีหาย', 'แจ้งใน 15 วัน', '#3d7ea6')),
+ ('accounts-lost-books-presumption', 'alpresume', (-20, 380), lambda: BG('office', 'L') + big(archive_shelf(118, 80, 70, 3), 152, 1.22) + sign2(226, 'เก็บไม่ปลอดภัย', 'ถูกสันนิษฐานว่าผิด', '#c0392b')),
+ ('accounts-lost-books-presumption', 'alpublic', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + filestack(134, 116) + magnifier(174, 110, 6, 80), 152, 1.22) + sign2(226, 'งบที่ยื่นแล้ว', 'คนนอกขอดูได้', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
