@@ -2558,6 +2558,57 @@ RECIPES[:0] = [
  ('shop-false-docs-crime', 'fdaudit', (-20, 380), lambda: BG('office', 'L') + big(counter(100, 64, '#e8e0cc', '#2e6a4a', y=122) + doc2(116, 86, 'งบการเงิน', '#c0392b') + stamp(152, 120), 132, 1.1) + sign2(226, 'รับรองเท็จ + เอาไปใช้', 'ผิดทั้งคู่', '#c0392b')),
 ]
 
+# ชุด v32 (เรื่อง 496–502)
+def stairs_up(x, y=146):
+    return shadow(x, y, 26, .14) + ''.join(f'<rect x="{x-30+i*10}" y="{y-8-i*9}" width="{60-i*10}" height="9" fill="{("#c8945a","#b8844a")[i%2]}"/>' for i in range(6)) + f'<path d="M{x-30} {y-8}l50-54" stroke="#6a4426" stroke-width="2.4"/>'
+def karaoke(x, y=146):
+    return tvstand(x, y) + mic(x+34, y) + ''.join(f'<path d="M{x-30+i*12} {y-60}q2-6 4 0" stroke="#f27ab8" stroke-width="1.4" fill="none"/>' for i in range(5))
+def ovenshop(x, y=146):
+    return oven(x, y) + oven(x+40, y)
+def bumper(x, y=146):
+    return usedcar(x-24, y, '#f2c832') + van(x+52, y, '#f2f0ea').replace('#3d7ea6', '#e85a8a')
+def envelopes3(x, y=116):
+    return ''.join(f'<g transform="rotate({(-6,2,8)[i]} {x-18+i*18} {y-8})"><g filter="{SH}"><rect x="{x-28+i*18}" y="{y-16}" width="20" height="13" rx="1" fill="#fffaf0"/></g><path d="M{x-28+i*18} {y-16}l10 7 10-7" fill="none" stroke="#e6dccb"/></g>' for i in range(3))
+def branchfront(x, y=146):
+    return shopclosed(x, y, 84).replace('fill="#e8d0a8"', 'fill="#e2d6f2"') + label(x+42, y-82, 'สาขาเชียงใหม่', bg='#7a5ab0', fg='#fff', fs=5.4)
+def phonesrack(x0, w=84):
+    return showcase_phones(x0, w)
+def rentalcase(x, y=146):
+    return shadow(x, y, 20, .14) + f'<g filter="{SH}"><rect x="{x-20}" y="{y-60}" width="40" height="60" rx="2" fill="#8ab0a8"/></g><rect x="{x-16}" y="{y-56}" width="32" height="34" fill="#dff0ec" opacity=".8"/>' + ''.join(f'<rect x="{x-12+i*9}" y="{y-48}" width="6" height="{12+i*3}" rx="1" fill="{c}"/>' for i, c in enumerate(['#e85a8a', '#3d7ea6', '#f2c832'])) + label(x, y-66, 'ให้เช่า', bg='#fff', fg='#2e8a6a', fs=5.4)
+def ac_unit(x, y):
+    return f'<g filter="{SH}"><rect x="{x-24}" y="{y}" width="48" height="16" rx="3" fill="#f6f6f2"/></g><path d="M{x-20} {y+12}h40" stroke="#c8d0d8"/><circle cx="{x+18}" cy="{y+5}" r="1.4" fill="#5ae08a"/><path d="M{x-12} {y+18}q2 4 0 8M{x} {y+18}q2 4 0 8M{x+12} {y+18}q2 4 0 8" stroke="#bfe8f8" fill="none"/>'
+def clothes_shop_dust(x, y=146):
+    return shirtrack(x, y, ('#f6c8d8', '#e8eef6', '#f6efe2')) + ''.join(f'<circle cx="{x-20+i*10}" cy="{y-70+(i%2)*4}" r="1" fill="#c8bfae" opacity=".7"/>' for i in range(5))
+def powerstrip_chain(x, y=146):
+    return ''.join(f'<rect x="{x+i*26}" y="{y-6}" width="22" height="6" rx="2" fill="#f6f6f2" stroke="#c8ccd4" stroke-width=".6"/><path d="M{x+22+i*26} {y-3}q2 0 4 0" stroke="#5a5f6a" stroke-width="1.4"/>' for i in range(3)) + f'<path d="M{x+30} {y-10}q4-8 8 0q4-10 8 0" stroke="#e8833a" stroke-width="2.4" fill="none"/>' + f'<path d="M{x+34} {y-16}q4-12 10-6" fill="#f2a03a" opacity=".8"/>'
+def warehouse_fire(x, y=146):
+    return burnt(x, y, 70, 62) + flames(x+20, y-60) + flames(x+48, y-56)
+def smokemarket(x, y=146):
+    return stall(x, y, '#8a8f9a') + ''.join(f'<circle cx="{x-20+i*14}" cy="{y-80-(i%2)*8}" r="{8+(i%3)*2}" fill="#8a8f9a" opacity=".35"/>' for i in range(4))
+RECIPES[:0] = [
+ ('relative-lives-above-shop', 'rlleave', (-20, 380), lambda: BG('home', 'R') + big(stairs_up(214) + box(250, 146, 26, 18), 220, 1.0) + sign2(124, 'สิทธิอาศัยหมดแล้ว', 'ต้องคืนห้อง', '#3a7a4a')),
+ ('relative-lives-above-shop', 'rlmisuse', (-20, 380), lambda: BG('home', 'L') + big(karaoke(120), 132, 1.1) + sign2(226, 'ใช้ห้องผิดทาง', 'เจ้าของคัดค้านได้', '#c0392b')),
+ ('relative-lives-above-shop', 'rldeadline', (-20, 380), lambda: BG('office', 'L') + big(daydial(132, '1', 'ปี', 146, '#3a7a4a'), 132, 1.45) + sign2(226, 'คดีสิทธิเก็บกิน', 'ฟ้องภายใน 1 ปี', '#3a7a4a')),
+ ('shop-company-who-signs', 'coagent', (-20, 380), lambda: BG('bakery', 'R') + big(teaktable(218, 146, 70) + nameplate(204, 116, 'กรรมการ') + doc2(226, 80, 'สัญญา', '#3d7ea6'), 218, 1.06) + sign2(124, 'บริษัททำสัญญา', 'ผ่านผู้แทน', '#3d7ea6')),
+ ('shop-company-who-signs', 'coconflict', (-20, 380), lambda: BG('shop', 'L') + big(ovenshop(108), 130, 1.05) + sign2(226, 'ขัดประโยชน์ตัวเอง', 'ทำแทนบริษัทไม่ได้', '#c0392b')),
+ ('shop-company-who-signs', 'codamage', (-20, 380), lambda: BG('outdoor', 'L') + big(bumper(120), 136, 0.95) + sign2(226, 'ทำตามหน้าที่', 'บริษัทรับผิด', '#e07f1f')),
+ ('debtor-domicile-where-send', 'dmmove', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(218, 146, 70) + envelopes3(218), 218, 1.15) + sign2(124, 'มีหลายบ้าน', 'ส่งที่ไหนก็ได้', '#3d7ea6')),
+ ('debtor-domicile-where-send', 'dmchoose', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + doc2(114, 80, 'ที่อยู่ส่งหนังสือ', '#3d7ea6') + stamp(150, 116), 132, 1.15) + sign2(226, 'ตกลงที่อยู่ไว้', '= ภูมิลำเนาเฉพาะการ', '#3d7ea6')),
+ ('debtor-domicile-where-send', 'dmbranch', (-20, 380), lambda: BG('outdoor', 'L') + big(branchfront(94), 136, 1.0) + sign2(226, 'สั่งของที่สาขา', 'ส่งหนังสือที่สาขาได้', '#7a5ab0')),
+ ('customer-incapacitated-contract', 'icorder', (-20, 380), lambda: BG('shop', 'R') + big(phonesrack(182, 84), 224, 1.06) + sign2(124, 'คนไร้ความสามารถซื้อ', '= โมฆียะ', '#e07f1f')),
+ ('customer-incapacitated-contract', 'icepisode', (-20, 380), lambda: BG('shop', 'L') + big(counter(100, 64, '#f6efd8', '#7a5ab0', y=122) + receipt(120, 86) + label(150, 112, '?', bg='#fff', fg='#7a5ab0', fs=9), 132, 1.1) + sign2(226, 'ยังไม่มีคำสั่งศาล', 'ดูว่าร้านรู้หรือไม่', '#7a5ab0')),
+ ('customer-incapacitated-contract', 'icguard', (-20, 380), lambda: BG('shop', 'L') + big(rentalcase(128), 128, 1.1) + sign2(226, 'ค้ำ / กู้ / เช่านาน', 'ต้องขอผู้พิทักษ์', '#2e8a6a')),
+ ('sell-shop-what-goes-along', 'sgtree', (-20, 380), lambda: BG('outdoor', 'R') + big(mangotree(206) + fence(232, 290), 220, 1.0) + sign2(124, 'ไม้ยืนต้น', 'ติดไปกับที่ดิน', '#3a7a4a')),
+ ('sell-shop-what-goes-along', 'sgfixture', (-20, 380), lambda: BG('menu:คาเฟ่', 'L') + ac_unit(132, 68) + big(teaktable(132, 146, 60) + espresso(132, 116), 132, 1.1) + sign2(226, 'ติดไว้ชั่วคราว', 'ไม่ใช่ส่วนควบ', '#3d7ea6')),
+ ('sell-shop-what-goes-along', 'sgfruit', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 64) + landtitle(110, 88) + cashstack(156, 116, 'ค่าเช่า'), 132, 1.15) + sign2(226, 'ค่าเช่า', '= ดอกผลนิตินัย', '#c8902a')),
+ ('owner-gone-agent-property', 'ogsell', (-20, 380), lambda: BG('home', 'R') + big(clothes_shop_dust(220).replace('#f6c8d8', '#e85a8a').replace('#e8eef6', '#3d7ea6').replace('#f6efe2', '#f2c832'), 220, 1.1) + sign2(124, 'ทำเกินอำนาจ', 'ต้องขออนุญาตศาล', '#c0392b')),
+ ('owner-gone-agent-property', 'ogspecial', (-20, 380), lambda: BG('home', 'L') + big(stairs_up(128) + box(164, 146, 26, 18) + crack(150, 80), 132, 1.0) + sign2(226, 'ตัวแทนทำเสียหาย', 'ขอศาลถอดได้', '#c0392b')),
+ ('owner-gone-agent-property', 'ogcourt', (-20, 380), lambda: BG('outdoor', 'L') + big(courtfront(98, 146, 70), 134, 1.0) + sign2(226, 'ศาลสั่งได้', 'ให้ประกัน · แถลง · ถอด', '#2e4a7a')),
+ ('shop-fire-criminal-risk', 'frarson', (-20, 380), lambda: BG('outdoor', 'R') + big(warehouse_fire(178), 214, 1.0) + sign2(124, 'วางเพลิงโกดัง', 'โทษหนัก', '#c0392b')),
+ ('shop-fire-criminal-risk', 'frcareless', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 70) + powerstrip_chain(104, 116), 132, 1.2) + sign2(226, 'ประมาทจนไฟไหม้', 'ติดคุกได้', '#c0392b')),
+ ('shop-fire-criminal-risk', 'frassist', (-20, 380), lambda: BG('outdoor', 'L') + big(smokemarket(126) + pail(170), 138, 1.0) + sign2(226, 'จนท. เรียกแล้วไม่ช่วย', 'ผิดลหุโทษ', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

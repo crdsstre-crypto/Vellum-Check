@@ -120,8 +120,8 @@
       "panel": {
         "scene": "ogcourt",
         "mood": "bow+star+shield+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ศาลสั่ง **ประกัน · แถลง · ถอด**"
       },
       "items": [

@@ -130,8 +130,8 @@
       "panel": {
         "scene": "codamage",
         "mood": "cover+relief+coin+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ทำตามหน้าที่ → **บริษัทรับผิด**"
       },
       "items": [
