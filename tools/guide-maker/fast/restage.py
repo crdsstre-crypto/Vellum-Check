@@ -408,10 +408,57 @@ def goldchain(x, y=116):
 def bridal(x, y=146):
     return (shadow(x, y, 16, .16) + f'<path d="M{x} {y}v-24M{x-8} {y}h16" stroke="#6a5a4a" stroke-width="2"/><g filter="{SH}"><path d="M{x-8} {y-70}q8-5 16 0l-2 14q8 10 14 32h-40q6-22 14-32z" fill="#fff"/></g>'
             f'<path d="M{x-14} {y-30}q14 6 28 0" stroke="#f2d0dc" stroke-width="1.4" fill="none"/><rect x="{x-2}" y="{y-76}" width="4" height="6" fill="#6a5a4a"/>')
+def deskclock(x, y=116):
+    return f'<g filter="{SH}"><circle cx="{x}" cy="{y-16}" r="15" fill="#f6efe2" stroke="#a0683a" stroke-width="3"/></g><path d="M{x} {y-16}v-9M{x} {y-16}l6 3" stroke="#2a2a32" stroke-width="1.6" stroke-linecap="round"/><path d="M{x-10} {y}l3-4M{x+10} {y}l-3-4" stroke="#a0683a" stroke-width="3"/>'
+def railing(x0, x1, y=146):
+    return f'<path d="M{x0} {y-28}H{x1}" stroke="#8a6a4a" stroke-width="3"/>' + ''.join(f'<path d="M{x} {y}v-28" stroke="#a0784a" stroke-width="2.4"/>' for x in range(int(x0), int(x1)+1, 14))
+def carlift(x, y=146):
+    return (f'<rect x="{x-40}" y="{y-4}" width="80" height="4" fill="#5a5f6a"/><path d="M{x-30} {y}v-30M{x+30} {y}v-30" stroke="#e8c04a" stroke-width="4"/><rect x="{x-38}" y="{y-34}" width="76" height="4" fill="#8a8f9a"/>'
+            + usedcar(x, y-34, '#c0392b'))
+def bench(x, y=146):
+    return shadow(x, y, 26, .14) + f'<rect x="{x-26}" y="{y-20}" width="52" height="4" rx="1" fill="#5a6a5a"/><rect x="{x-26}" y="{y-34}" width="52" height="3" rx="1" fill="#5a6a5a"/><path d="M{x-22} {y}v-34M{x+22} {y}v-34" stroke="#3a4a3a" stroke-width="2.4"/>'
+def candles(x, y=116):
+    return (f'<path d="M{x-14} {y}h28l-4-6h-20z" fill="#c8a040"/><path d="M{x-6} {y-6}q-6-10 0-18q6 8 0 18zM{x+6} {y-6}q-6-10 0-18q6 8 0 18z" fill="#f2b0c8"/>'
+            + ''.join(f'<rect x="{x+dx-1.6}" y="{y-24}" width="3.2" height="18" fill="#f6efe2"/><path d="M{x+dx} {y-24}q-2-4 0-7q2 3 0 7z" fill="#f2a03a"/><circle cx="{x+dx}" cy="{y-27}" r="6" fill="#fff4c0" opacity=".3"/>' for dx in (-22, 22)))
+def torebarn(x, y=146, w=90):
+    return (shadow(x+w/2, y, w*.5, .15) + f'<rect x="{x}" y="{y-46}" width="{w}" height="46" fill="#c8b8a0"/><path d="M{x-6} {y-46}l{w/2+6} -18 {w/2+6} 18" fill="#a8b0b8"/><path d="M{x+w/2} {y-64}l{w/2+6} 18h-30l-8-8z" fill="#c8b8a0"/>'
+            f'<path d="M{x+w/2+4} {y-58}l6 6-4 4 6 4" stroke="#6a5a4a" stroke-width="1.4" fill="none"/><rect x="{x+w/2+28}" y="{y-80}" width="20" height="5" fill="#a8b0b8" transform="rotate(-25 {x+w/2+38} {y-78})"/>'
+            f'<rect x="{x+10}" y="{y-30}" width="24" height="30" fill="#7a6a5a"/><rect x="{x+w/2}" y="{y-24}" width="{w/2-6}" height="24" fill="#5a6a7a" opacity=".3"/>')
+def pump(x, y=146):
+    return (shadow(x, y, 16, .15) + f'<g filter="{SH}"><rect x="{x-14}" y="{y-20}" width="28" height="20" rx="3" fill="#3d7ea6"/></g><circle cx="{x-4}" cy="{y-10}" r="6" fill="#2e5a7a"/><path d="M{x+14} {y-12}h14v-30" stroke="#8a8f9a" stroke-width="3" fill="none"/>' + drips(x+26, y-6, 2))
+def balloons(x, y):
+    return ''.join(f'<path d="M{x+dx} {y+dy+9}q-2 14 2 28" stroke="#8a8f9a" stroke-width=".8" fill="none"/><ellipse cx="{x+dx}" cy="{y+dy}" rx="7" ry="9" fill="{c}"/><circle cx="{x+dx-2}" cy="{y+dy-3}" r="1.6" fill="#fff" opacity=".6"/>' for dx, dy, c in ((0, 0, '#e85a8a'), (12, 6, '#f2c832'), (-10, 8, '#3d7ea6')))
+def safe(x, y=146):
+    return (shadow(x, y, 20, .16) + f'<g filter="{SH}"><rect x="{x-20}" y="{y-40}" width="40" height="40" rx="3" fill="#5a5f6a"/></g><rect x="{x-16}" y="{y-36}" width="32" height="32" rx="2" fill="#2a2a30"/>'
+            f'<rect x="{x-14}" y="{y-20}" width="28" height="14" fill="#7ac08a"/><rect x="{x-12}" y="{y-30}" width="24" height="8" fill="#8ad09a"/><path d="M{x+20} {y-38}l14 6v28l-14 4" fill="#7a7f8a"/><circle cx="{x+27}" cy="{y-20}" r="3" fill="#c8ccd4"/>')
+def spray(x, y):
+    return f'<path d="M{x} {y}h10" stroke="#8a8f9a" stroke-width="4"/><path d="M{x+10} {y}q14-10 26 6M{x+10} {y+2}q16-2 22 14M{x+10} {y-2}q10-16 22-8" stroke="#7ab8e0" stroke-width="2" fill="none"/>' + drips(x+26, y+16, 3)
+def bubbletext(x, y, t, c='#3d7ea6'):
+    return label(x, y, t, bg=c, fg='#fff', fs=6)
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('estate-dispute-heirs', 'esclock', (98, 262), lambda: tree(118) + teaktable(184, 146, 60) + deskclock(184) + signpost(240, 'ฟ้องจัดการมรดก', 'ภายใน 5 ปี', '#3a7a4a')),
+ ('divorce-property-split', 'dvsign', L, lambda: railing(104, 290) + teaktable(180, 146, 90) + doc2(166, 78, 'บันทึกแบ่งทรัพย์', '#3d7ea6') + cup(206, 116) + signpost(262, 'แบ่งทรัพย์', 'เขียนรายการให้ครบ', '#3d7ea6')),
+ ('property-insurance-transfer', 'piassess', (98, 276), lambda: '<rect x="110" y="142" width="110" height="4" fill="#5a5f6a"/><path d="M118 146v-8M212 146v-8" stroke="#e8c04a" stroke-width="4"/>' + usedcar(164, 138, '#c0392b') + clipboard(214, 96) + signpost(254, 'ค่าตีราคาความเสียหาย', 'บริษัทจ่าย', '#5a8a3a')),
+ ('rental-car', 'rcdesk', (98, 260), lambda: counter(110, 140, '#f6f2ea', '#e8b830') + plate(140, 124, 80, 'RENT A CAR', '#e8b830', '#2a2a32') + doc2(150, 74, 'สัญญาเช่า', '#e8833a') + keyribbon(200, 106) + bigphone(222, 80)),
+ ('found-lost-property', 'flstreet', (98, 272), lambda: tree(120) + bench(178) + wallet(178, 146) + signpost(250, 'เก็บกระเป๋าได้', 'ต้องคืน/แจ้งตำรวจ', '#3a7a4a')),
+ ('minor-contract', 'mnroom', (98, 270), lambda: stringlights(70, '#f8d878', 100, 270, 18) + teaktable(170, 146, 76) + phonepost(158, 72, 'กู้ง่าย') + signpost(244, 'อายุไม่ครบ 20', '= ผู้เยาว์', '#8a4abf')),
+ ('sue-debtors-debtor', 'owwarehouse', L, lambda: crate(122, 146, w=40, h=26) + crate(164, 146, w=40, h=26) + crate(142, 120, w=40, h=26) + doc2(208, 96, 'ค้างชำระ 300,000', '#c0392b') + signpost(262, 'เงินที่คนอื่นค้าง', 'เป็นทรัพย์ลูกหนี้', '#5a6a7a')),
+ ('wrongful-death-claim', 'wdfund', (98, 262), lambda: teaktable(170, 146, 80) + candles(170) + signpost(240, 'ค่าปลงศพ', 'เรียกได้', '#a0683a')),
+ ('company-debt-director', 'lcbank', (98, 276), lambda: counter(116, 130, '#e0d8e8', '#5a3a6a') + plate(148, 124, 66, 'ธนาคาร', '#5a3a6a') + doc2(144, 74, 'สัญญาค้ำ', '#5a3a6a') + stamp(196, 112) + signpost(256, 'ค้ำส่วนตัว', 'หนี้ตามถึงตัว', '#c0392b')),
+ ('leased-property-lost', 'lqroof', R, lambda: torebarn(110) + signpost(240, 'ใช้ได้ 50%', 'ขอลดค่าเช่าได้', '#c8902a')),
+ ('landlocked-right-of-way', 'rosplit', R, lambda: armchair(124, 146, '#c88aa0') + teaktable(184, 146, 70) + landplot(166, 96) + signpost(244, 'ที่ตาบอดเพราะแบ่ง', 'ขอทางฟรีได้', '#3a7a4a')),
+ ('borrow-relative-house-free', 'bhrepair', R, lambda: pump(140) + wrench(176, 128, 60) + signpost(236, 'ซ่อมบำรุงปกติ', 'ผู้อยู่จ่าย', '#3d7ea6')),
+ ('divorce-property-split', 'dvoffice', L, lambda: counter(122, 150, '#d8eef0', '#2e7a8a') + plate(160, 124, 74, 'สำนักงานเขต', '#2e7a8a') + doc2(152, 74, 'ทะเบียนหย่า', '#2e7a8a') + stamp(206, 112) + signpost(262, 'หย่าโดยยินยอม', 'ต้องจดทะเบียน', '#2e7a8a')),
+ ('tricked-or-threatened-contract', 'ttsales', (98, 270), lambda: balloons(118, 76) + booth(174, 146, '#e85a8a').replace('DOI MIST', 'คอร์สพิเศษ') + signpost(246, 'โฆษณาไม่จริง', 'บอกล้างได้', '#c0392b')),
+ ('agent-conflict-kickback', 'zvcar', (98, 270), lambda: bunting(68, 100, 280, ['#3d7ea6', '#e8833a', '#f2c832']) + usedcar(160, 146, '#d9363e') + label(160, 116, 'ขาย', bg='#fff', fg='#c0392b') + cashenvelope(206, 124) + signpost(246, 'ตัวแทนซื้อเอง', 'ไม่ผูกพัน', '#c0392b')),
+ ('friend-loan-unpaid', 'fcchat', (98, 272), lambda: bed(156) + nightstand(226) + phonepost(214, 74, 'อ่านแล้ว')),
+ ('lost-cheque-crossing', 'xqbag', (98, 276), lambda: busstop(150) + handbag(206, 132, '#c85a8a') + signpost(256, 'เช็คขีดคร่อม', 'ปลอดภัยกว่า', '#3d7ea6')),
+ ('ex-partner-money', 'exnote', (98, 268), lambda: plant(112, 146, 1.1) + teaktable(176, 146, 80) + doc2(160, 78, 'บันทึกตกลง', '#3d7ea6') + signpost(246, 'ห้ามขู่ ห้ามประจาน', 'ทวงตามกฎหมาย', '#c0392b')),
+ ('neighbor-help', 'ngpipe', (98, 268), lambda: fence(100, 196) + woodhouse(150, 120, 70) + spray(198, 110) + signpost(250, 'ช่วยโดยไม่ได้ขอ', 'เพื่อประโยชน์เจ้าของ', '#3a7a4a')),
+ ('spouse-gives-away-money', 'mpsafe', (98, 276), lambda: photoframe(130, 76) + safe(150) + nightstand(204) + signpost(254, 'ได้มาระหว่างสมรส', 'เป็นสินสมรส', '#c85a8a')),
  ('mistake-concealment', 'ewring', (98, 276), lambda: showcase(118, 120) + plate(130, 124, 96, 'ร้านเครื่องประดับ', '#5a3a7a') + ringbox(156) + magnifier(196, 98) + signpost(256, 'ปกปิดว่าเพชรปลอม', 'เป็นโมฆียะ', '#5a3a7a')),
  ('sham-contract-void', 'ubhouse', (98, 270), lambda: woodhouse(156, 146, 84) + signpost(240, 'สัญญาลวง', 'เป็นโมฆะ', '#c0392b')),
  ('house-on-others-land', 'olwreck', R, lambda: rope(100, 196) + tinshed(116) + signpost(240, 'สร้างไม่สุจริต', 'อาจต้องรื้อเอง', '#c0392b')),
