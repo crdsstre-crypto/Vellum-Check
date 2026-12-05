@@ -435,10 +435,51 @@ def spray(x, y):
     return f'<path d="M{x} {y}h10" stroke="#8a8f9a" stroke-width="4"/><path d="M{x+10} {y}q14-10 26 6M{x+10} {y+2}q16-2 22 14M{x+10} {y-2}q10-16 22-8" stroke="#7ab8e0" stroke-width="2" fill="none"/>' + drips(x+26, y+16, 3)
 def bubbletext(x, y, t, c='#3d7ea6'):
     return label(x, y, t, bg=c, fg='#fff', fs=6)
+def cakebox(x, y=112):
+    return f'<g filter="{SH}"><rect x="{x-12}" y="{y-16}" width="24" height="16" rx="1.5" fill="#fff"/></g><path d="M{x} {y-16}v16M{x-12} {y-8}h24" stroke="#e85a8a" stroke-width="2"/><path d="M{x} {y-16}q-6-6-8 0q2 3 8 0q6 3 8 0q-2-6-8 0" fill="#e85a8a"/>'
+def podium(x, y=146):
+    return (shadow(x, y, 20, .15) + f'<g filter="{SH}"><path d="M{x-18} {y}l3-36h30l3 36z" fill="#8a5a3a"/></g><rect x="{x-22}" y="{y-40}" width="44" height="6" rx="1.5" fill="#6a4426"/>'
+            f'<g transform="rotate(-30 {x+6} {y-48})"><rect x="{x}" y="{y-52}" width="14" height="7" rx="2" fill="#5a3a24"/><rect x="{x+6}" y="{y-46}" width="2.4" height="12" fill="#5a3a24"/></g>')
+def trophy(x, y=116):
+    return f'<path d="M{x-8} {y-24}h16v6q0 10-8 10t-8-10z" fill="#e8c04a"/><path d="M{x-8} {y-20}q-6 0-5 5q1 4 6 3M{x+8} {y-20}q6 0 5 5q-1 4-6 3" stroke="#e8c04a" stroke-width="1.6" fill="none"/><rect x="{x-2}" y="{y-8}" width="4" height="4" fill="#c8a03a"/><rect x="{x-7}" y="{y-4}" width="14" height="4" rx="1" fill="#6a4426"/>'
+def curtains(x0, x1, y=60):
+    return f'<path d="M{x0} {y}h22q-6 40 4 86h-26z" fill="#a0302a"/><path d="M{x1} {y}h-22q6 40-4 86h26z" fill="#a0302a"/><path d="M{x0} {y}H{x1}" stroke="#e8c04a" stroke-width="3"/>'
+def rattan(x, y=146):
+    return shadow(x, y, 14, .14) + f'<path d="M{x-12} {y}l2-16h20l2 16M{x-10} {y-16}q-2-20 10-24q12 4 10 24" stroke="#b8844a" stroke-width="2.4" fill="#e8c890" fill-opacity=".5"/>' + ''.join(f'<path d="M{x-8+i*4} {y-34}v18" stroke="#c8945a" stroke-width=".8"/>' for i in range(5))
+def slope(x0, x1, y=146):
+    return f'<path d="M{x0} {y-50}q{(x1-x0)*.5} 10 {x1-x0} 50H{x0}z" fill="#7aa85a"/><path d="M{x0+10} {y-44}q{(x1-x0)*.4} 12 {(x1-x0)*.8} 40" stroke="#7ab8e0" stroke-width="3" fill="none" stroke-dasharray="6 4"/>'
+def watermark(x0, x1, y=120):
+    return f'<path d="M{x0} {y}H{x1}" stroke="#8a7a5a" stroke-width="3" opacity=".35"/><rect x="{x0}" y="{y}" width="{x1-x0}" height="{146-y}" fill="#8a7a5a" opacity=".08"/>'
+def hangplants(x0, n=2, y=70):
+    return ''.join(f'<path d="M{x0+i*40} 40v{y-40}" stroke="#8a8f9a"/><path d="M{x0+i*40-8} {y}h16l-3 8h-10z" fill="#c8744a"/><path d="M{x0+i*40-6} {y+6}q-4 10-2 16M{x0+i*40+5} {y+6}q4 8 2 14" stroke="#5aa06a" stroke-width="2.4" fill="none"/>' for i in range(n))
+def cactus(x, y=116):
+    return f'<path d="M{x-6} {y}l-1-8h14l-1 8z" fill="#c8744a"/><path d="M{x} {y-8}v-14q0-4 3-4t3 4v14" fill="#5a9e6f"/><path d="M{x+3} {y-14}h-6v-4" stroke="#5a9e6f" stroke-width="3" fill="none"/>'
+def pipecut(x0, x1, y=150):
+    return f'<rect x="{x0}" y="{y-4}" width="{x1-x0}" height="8" rx="4" fill="#8a9aa8"/><path d="M{x0} {y}H{x1}" stroke="#cfe6f5" stroke-width="2" stroke-dasharray="4 3"/>'
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('spouse-gives-away-money', 'mpprenup', (98, 276), lambda: counter(116, 130, '#f2ecc8', '#4a7a3a') + plate(140, 124, 84, 'สำนักงานเขต', '#4a7a3a') + doc2(144, 74, 'สัญญาก่อนสมรส', '#c85a8a') + ringbox(200) + signpost(256, 'ทำพร้อม', 'จดทะเบียนสมรส', '#c85a8a')),
+ ('sue-debtors-debtor', 'owscale', (98, 276), lambda: stringlights(70, '#f8d878', 100, 276, 18) + teaktable(180, 146, 90) + balance(170, 116) + cashstack(206, 116, '฿') + signpost(258, 'เรียกได้', 'ไม่เกินที่ค้างเรา', '#c8743a')),
+ ('third-party-beneficiary', 'tbcafe', L, lambda: showcase(122, 140) + plate(156, 124, 74, 'ร้านเบเกอรี', '#c85a8a') + cake(152, 112) + cakebox(196) + signpost(262, 'ระบุชื่อผู้รับเงิน', 'ให้ชัดในสัญญา', '#c85a8a')),
+ ('insurance-claim', 'isflood', (98, 260), lambda: watermark(98, 260, 112) + armchair(130, 146, '#8a9aa8') + teaktable(196, 146, 60) + doc2(182, 78, 'ใบเคลม', '#3d7ea6') + pail(240)),
+ ('drainage-pipes-neighbor', 'dwpipe', R, lambda: pipecut(96, 262) + streetlamp(116) + fence(150, 262) + signpost(210, 'ไม่มีทางอื่น', 'ต้องยอม แต่ได้ค่าทดแทน', '#3d7ea6')),
+ ('buyer-no-pickup', 'ucauction', (98, 276), lambda: bunting(66, 100, 276, ['#f2c832', '#3d7ea6', '#e8833a']) + podium(150) + wrappedsofa(212, 146, 'ประมูล') ),
+ ('promissory-note', 'pnsign', (98, 262), lambda: counter(110, 120, '#cfeae6', '#2e7a7a') + plate(130, 124, 80, 'สำนักงานสินเชื่อ', '#2e7a7a') + doc2(140, 74, 'ตั๋วเงิน ฿10,000', '#2e7a7a') + signpost(244, 'เซ็นตั๋วเงิน', 'รับผิดตามข้อความ', '#c0392b')),
+ ('spouse-support-alimony', 'hscalendar', (98, 276), lambda: hangplants(130, 2, 72) + railing(100, 276) + calendar6(150, 92) + signpost(250, 'รายได้เปลี่ยน', 'ขอลด/เพิ่มได้', '#3a8a5a')),
+ ('company-debt-director', 'lcoffice', L, lambda: plant(118, 146, 1.2) + teaktable(184, 146, 90) + laptop(176, 116, w=46) + plate(150, 82, 60, 'บจก. ของเรา', '#c8743a') + signpost(262, 'บริษัทจดทะเบียน', 'แยกจากตัวเรา', '#c8743a')),
+ ('tax-settle-fine-extend', 'tsagree', R, lambda: counter(110, 120, '#e8f0c8', '#5a7a2a') + plate(134, 124, 72, 'สรรพากร', '#5a7a2a') + doc2(136, 74, 'หนังสือยินยอม', '#5a7a2a') + stamp(188, 112) + signpost(244, 'ยอมจ่าย', 'คุ้มเงินเพิ่ม', '#5a7a2a')),
+ ('share-circle', 'srhelp', (98, 268), lambda: teaktable(176, 146, 100) + book(148, 102, 30, 14, '#e8833a', 'กติกาวง') + cactus(206) + receipt(214, 90) + plant(250, 146, .55)),
+ ('mistaken-transfer', 'mxcourt', (98, 268), lambda: govbuilding(110, 146, 96).replace('#e8c04a', '#3d7ea6') + signpost(240, 'คืนผ่านธนาคาร', 'ปลอดภัยทั้งสองฝ่าย', '#3d7ea6')),
+ ('life-insurance-claim', 'lihospital', (98, 268), lambda: bench(140) + doc2(162, 90, 'แบบเคลม', '#2e7a7a') + signpost(244, 'บอกว่าปกปิดโรค', 'บริษัทต้องพิสูจน์', '#2e7a7a')),
+ ('ss-benefits-plus-other-law', 'bbflood', R, lambda: shopclosed(108, 146, 80) + watermark(98, 262, 124) + crossedcal(198, 88) + signpost(244, 'น้ำท่วม', 'รัฐมนตรีเลื่อนได้', '#3d7ea6')),
+ ('neighbor-land-limits', 'n7deal', L, lambda: woodhouse(130, 146, 54) + fence(160, 230) + woodhouse(236, 146, 40) + signpost(194, 'ยกเลิกภาระจำยอม', 'ทำหนังสือ+จดทะเบียน', '#3a7a4a')),
+ ('public-reward-promise', 'rwcontest', (98, 260), lambda: curtains(100, 260) + beam(180, 62, 70) + stage(116, 128) + trophy(180, 136) + daydial(232, '30')),
+ ('rainwater-roof-drainage-neighbor', 'n15slope', L, lambda: slope(100, 220) + rain(14, 5) + woodhouse(246, 146, 46)),
+ ('making-a-will', 'wlnew', (98, 268), lambda: plant(112, 146, 1.1) + teaktable(184, 146, 90) + doc2(168, 78, 'พินัยกรรมใหม่', '#3a7a4a') + signpost(246, 'ทำฉบับใหม่', 'เพิกถอนได้ตลอด', '#3a7a4a')),
+ ('usufruct-habitation', 'uhhouse', (98, 262), lambda: mangotree(124) + rattan(176) + signpost(234, 'สิทธิอาศัย', 'อยู่ได้ไม่เสียค่าเช่า', '#3a7a4a')),
+ ('friend-loan-unpaid', 'fcplan', (98, 276), lambda: window(108, 70, 56, 44) + teaktable(192, 146, 80) + doc2(176, 78, 'จดหมายทวงถาม', '#c0392b') + signpost(258, 'ทวงเป็นหนังสือ', 'เก็บหลักฐานให้ครบ', '#c0392b')),
  ('estate-dispute-heirs', 'esclock', (98, 262), lambda: tree(118) + teaktable(184, 146, 60) + deskclock(184) + signpost(240, 'ฟ้องจัดการมรดก', 'ภายใน 5 ปี', '#3a7a4a')),
  ('divorce-property-split', 'dvsign', L, lambda: railing(104, 290) + teaktable(180, 146, 90) + doc2(166, 78, 'บันทึกแบ่งทรัพย์', '#3d7ea6') + cup(206, 116) + signpost(262, 'แบ่งทรัพย์', 'เขียนรายการให้ครบ', '#3d7ea6')),
  ('property-insurance-transfer', 'piassess', (98, 276), lambda: '<rect x="110" y="142" width="110" height="4" fill="#5a5f6a"/><path d="M118 146v-8M212 146v-8" stroke="#e8c04a" stroke-width="4"/>' + usedcar(164, 138, '#c0392b') + clipboard(214, 96) + signpost(254, 'ค่าตีราคาความเสียหาย', 'บริษัทจ่าย', '#5a8a3a')),
