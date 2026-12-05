@@ -381,10 +381,57 @@ def sushi(x, y=112, n=3):
 def stall(x, y=146, c='#f2a03a'):
     return (shadow(x, y, 30, .14) + f'<path d="M{x} {y}v-62" stroke="#8a8f9a" stroke-width="2.4"/><path d="M{x-34} {y-58}q34-20 68 0z" fill="{c}"/><path d="M{x-14} {y-64}q14-12 28 0" stroke="#fff" stroke-width="5" opacity=".6" fill="none"/>'
             + teaktable(x, y, 62) + ''.join(fruit(x-18+i*9, y-34, ('#e8833a', '#f2c832', '#7ab86a', '#e85a5a', '#e8833a')[i], 4) for i in range(5)))
+def tinshed(x, y=146, w=70):
+    return (shadow(x+w/2, y, w*.5, .15) + f'<rect x="{x}" y="{y-44}" width="{w}" height="44" fill="#a8b0b8"/>' + ''.join(f'<path d="M{x+i*6} {y-44}v44" stroke="#8a929c" stroke-width="1"/>' for i in range(1, int(w/6)))
+            + f'<path d="M{x-6} {y-44}l{w/2+6} -14 {w/2+6} 14z" fill="#8a929c"/><rect x="{x+w/2-9}" y="{y-26}" width="18" height="26" fill="#5a5f6a"/>')
+def rope(x0, x1, y=138):
+    return f'<path d="M{x0} {y}q{(x1-x0)/2} 6 {x1-x0} 0" stroke="#d9363e" stroke-width="1.6" fill="none"/>' + ''.join(f'<path d="M{x} 146v-10" stroke="#a87a4a" stroke-width="3"/>' for x in (x0, x1))
+def chequebook(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-20}" y="{y-6}" width="40" height="6" rx="1" fill="#3a6a5a"/></g><path d="M{x-18} {y-6}l2-12h36l-2 12z" fill="#e8f4ec"/><path d="M{x-12} {y-14}h18M{x-12} {y-10}q4-3 7 0t7 0" stroke="#3a6a5a" stroke-width="1" fill="none"/>'
+def busstop(x, y=146):
+    return (shadow(x, y, 34, .14) + f'<path d="M{x-30} {y}v-56M{x+30} {y}v-56" stroke="#8a8f9a" stroke-width="3"/><path d="M{x-36} {y-58}h72l-6 -8h-60z" fill="#e8b830"/>'
+            f'<rect x="{x-24}" y="{y-24}" width="48" height="4" rx="1" fill="#a87a4a"/><path d="M{x-20} {y-20}v20M{x+20} {y-20}v20" stroke="#8a8f9a" stroke-width="2"/><rect x="{x-26}" y="{y-50}" width="20" height="22" fill="#cfe6f5" opacity=".7"/><rect x="{x+34}" y="{y-80}" width="16" height="16" rx="8" fill="#3d7ea6"/><path d="M{x+42} {y-64}v64" stroke="#8a8f9a" stroke-width="2"/>')
+def paintset(x, y=146):
+    return (shadow(x, y, 20, .14) + f'<path d="M{x-12} {y}l-2-18h24l-2 18z" fill="#f6f2ec"/><ellipse cx="{x}" cy="{y-18}" rx="12" ry="2.6" fill="#f2a07a"/><path d="M{x-11} {y-10}h22" stroke="#e8833a" stroke-width="3"/>'
+            f'<rect x="{x+16}" y="{y-6}" width="22" height="6" rx="3" fill="#f2a07a"/><path d="M{x+27} {y-6}v-18h-6" stroke="#8a8f9a" stroke-width="2" fill="none"/>')
+def flames(x, y):
+    return f'<path d="M{x-14} {y}q-4-14 6-24q0 10 6 10q-2-14 8-22q2 16 10 20q4 8-2 16z" fill="#f2a03a"/><path d="M{x-6} {y}q-2-8 4-12q0 6 4 6q0-8 6-12q2 10 4 14q1 4-2 4z" fill="#f2d03a"/>'
+def ratesboard(x, y):
+    return (f'<g filter="{SH}"><rect x="{x}" y="{y}" width="54" height="34" rx="2" fill="#1e2a2a"/></g>'
+            + ''.join(f'<text x="{x+5}" y="{y+11+i*9}" font-size="6" fill="#7af0a0" font-weight="900" font-family="sans-serif">{c}</text><text x="{x+49}" y="{y+11+i*9}" font-size="6" text-anchor="end" fill="#f2c832" font-weight="900" font-family="sans-serif">{v}</text>' for i, (c, v) in enumerate((('USD', '35.2'), ('EUR', '38.1'), ('JPY', '0.23')))))
+def floorlamp(x, y=146):
+    return shadow(x, y, 8, .12) + f'<path d="M{x} {y}v-62M{x-6} {y}h12" stroke="#4a4a52" stroke-width="2"/><path d="M{x-10} {y-62}l4-12h12l4 12z" fill="#f2d890"/><circle cx="{x}" cy="{y-56}" r="18" fill="#fff4c0" opacity=".2"/>'
+def mat(x0, w, y=146):
+    return f'<path d="M{x0} {y}l6-6h{w}l-6 6z" fill="#d8b878"/>' + ''.join(f'<path d="M{x0+4+i*8} {y-1}l5-5" stroke="#b8985a" stroke-width="1"/>' for i in range(int(w/8)))
+def goldchain(x, y=116):
+    return f'<path d="M{x-10} {y-2}q10 8 20 0" stroke="#e8c04a" stroke-width="2.2" fill="none"/><circle cx="{x}" cy="{y+2}" r="2.4" fill="#e8c04a"/>'
+def bridal(x, y=146):
+    return (shadow(x, y, 16, .16) + f'<path d="M{x} {y}v-24M{x-8} {y}h16" stroke="#6a5a4a" stroke-width="2"/><g filter="{SH}"><path d="M{x-8} {y-70}q8-5 16 0l-2 14q8 10 14 32h-40q6-22 14-32z" fill="#fff"/></g>'
+            f'<path d="M{x-14} {y-30}q14 6 28 0" stroke="#f2d0dc" stroke-width="1.4" fill="none"/><rect x="{x-2}" y="{y-76}" width="4" height="6" fill="#6a5a4a"/>')
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('mistake-concealment', 'ewring', (98, 276), lambda: showcase(118, 120) + plate(130, 124, 96, 'ร้านเครื่องประดับ', '#5a3a7a') + ringbox(156) + magnifier(196, 98) + signpost(256, 'ปกปิดว่าเพชรปลอม', 'เป็นโมฆียะ', '#5a3a7a')),
+ ('sham-contract-void', 'ubhouse', (98, 270), lambda: woodhouse(156, 146, 84) + signpost(240, 'สัญญาลวง', 'เป็นโมฆะ', '#c0392b')),
+ ('house-on-others-land', 'olwreck', R, lambda: rope(100, 196) + tinshed(116) + signpost(240, 'สร้างไม่สุจริต', 'อาจต้องรื้อเอง', '#c0392b')),
+ ('cheque-endorse-aval', 'ybdesk', L, lambda: teaktable(180, 146, 110) + chequebook(166) + stamp(208, 116) + signpost(262, 'เซ็นโดยไม่ระบุ', 'ว่าแทนใคร = รับผิดเอง', '#3a6a5a')),
+ ('agent-rights-expenses', 'pqbus', (98, 268), lambda: busstop(150) + receipt(208, 104) + signpost(244, 'ค่าใช้จ่ายจำเป็น', 'เรียกคืนพร้อมดอกเบี้ย', '#3d7ea6')),
+ ('landlocked-right-of-way', 'roroad', (98, 268), lambda: '<path d="M150 146l20-40h30l20 40z" fill="#d8d0c4"/>' + plant(124, 146, .7, '#8a6abf', '#5aa06a') + pail(220, 146, '#8a8f9a') + cone(132) + signpost(250, 'ซ่อมทางเอง', 'ให้เสียหายน้อยที่สุด', '#3a7a4a')),
+ ('rental-repairs', 'rhpaint', L, lambda: paintset(150) + box(196, 146, 30, 20) + signpost(262, 'จะต่อเติม', 'ขออนุญาตก่อน', '#e8833a')),
+ ('goods-destroyed-before-delivery', 'rkcounter', L, lambda: armchair(126, 146, '#c8a07a') + teaktable(196, 146, 80) + label(196, 110, 'ขายแล้ว', bg='#c0392b', fg='#fff') + signpost(264, 'ยังไม่ได้ของ', 'ยังไม่จ่ายได้', '#6a4a32')),
+ ('wrongly-received-goods', 'qxparcel', (98, 268), lambda: door204(140, 146, '12/4', False) + box(176, 146, 34, 26, '#d8a86a') + label(193, 126, 'บ้านเลขที่ 12', fs=5) + signpost(248, 'รับไว้สุจริต', 'คืนตามสภาพที่มี', '#3d7ea6')),
+ ('agent-rights-expenses', 'pqbox', R, lambda: lamp(170, 64, '#f2c94c', 8) + shelfwall(116, 84, 90, rows=2, items=('#c8945a', '#d8a86a', '#b8844a')) + box(150, 146, 34, 24) + signpost(236, 'ยังไม่ได้ค่าใช้จ่าย', 'ยึดหน่วงของไว้ได้', '#c8743a')),
+ ('possessory-land-sale', 'mofence', L, lambda: '<path d="M110 132h60M110 124h60" stroke="#8a8f9a" stroke-width="1.2"/><path d="M112 146v-26M140 146v-26M168 146v-26" stroke="#8a6a4a" stroke-width="3"/><path d="M176 146l14-14M186 146l6-20" stroke="#8a6a4a" stroke-width="3"/><path d="M196 148q20-4 50-2M198 152q20-4 50-2" stroke="#6a5a4a" stroke-width="3" opacity=".35" fill="none"/>' + signpost(262, 'ถูกแย่งที่', 'ฟ้องภายใน 1 ปี', '#c0392b')),
+ ('overdraft-account', 'odstatement', (98, 262), lambda: floorlamp(112) + armchair(140, 146, '#7ab8a0') + teaktable(200, 146, 56) + doc2(186, 78, 'ใบแจ้งยอด', '#3d7ea6') + signpost(244, 'ขอใบแจ้งยอด', 'ตรวจดอกเบี้ย', '#3d7ea6')),
+ ('bought-stolen', 'sbcourt', (98, 260), lambda: floorlamp(112) + armchair(142, 146, '#5a6a9a') + teaktable(206, 146, 60) + phonepost(194, 72, 'ถูกผิดปกติ')),
+ ('gift-transfer-burden', 'ykoffice', (98, 268), lambda: counter(118, 120, '#e8e0c8', '#5a6a3a') + plate(134, 124, 88, 'สำนักงานที่ดิน', '#5a6a3a') + landtitle(134, 90) + stamp(196, 112) + signpost(250, 'ให้ที่ดิน', 'ต้องจดทะเบียน', '#5a6a3a')),
+ ('borrow-gold-goods', 'ygnote', (98, 272), lambda: mat(110, 120) + teaktable(170, 146, 70) + book(150, 102, 30, 14, '#c8a040', 'ยืมทอง 2 บาท') + goldchain(196) + plant(244, 146, .6)),
+ ('buyer-no-pickup', 'ucshop', L, lambda: bridal(140) + fabricrack(196) + crossedcal(230, 82) + signpost(262, 'ลูกค้าไม่มารับ', 'บอกกล่าวก่อนขาย', '#c85a8a')),
+ ('claim-other-insurer', 'cical', (98, 274), lambda: plant(112, 146, 1.1) + wallclock(150, 90, 11) + teaktable(196, 146, 70) + calendar6(176, 88) + signpost(252, 'ฟ้องภายใน 2 ปี', 'นับแต่วันเกิดเหตุ', '#3a7a4a')),
+ ('debt-object-choice', 'kyexchange', R, lambda: ratesboard(124, 70) + counter(118, 120, '#d8f0e4', '#2e7a5a') + plate(136, 124, 84, 'ร้านแลกเงิน', '#2e7a5a') + cash(200, 108, -6) + signpost(240, 'หนี้ดอลลาร์', 'จ่ายเป็นบาทได้', '#2e7a5a')),
+ ('co-owned-property', 'jocondo', (98, 276), lambda: window(110, 70, 60, 46, ('#9ac8f0', '#e0f0ff')) + armchair(136, 146, '#5a8ac8') + teaktable(200, 146, 60) + keyribbon(186, 112) + keyribbon(204, 113) + signpost(256, 'ไม่ได้ตกลงไว้', 'ถือว่าคนละครึ่ง', '#3d7ea6')),
+ ('secured-insurance-subrogation', 'vfburn', (98, 276), lambda: woodhouse(150, 146, 80) + flames(150, 76) + flames(176, 82) + signpost(252, 'สิทธิจำนอง', 'ครอบถึงเงินประกัน', '#2e4a7a')),
  ('land-registration-priority', 'rgoffice', (98, 262), lambda: ticketmachine(118) + chairs3(150, 146, ('#3d6a9a', '#3d6a9a', '#3d6a9a')) + signpost(240, 'จดทะเบียนก่อน', 'ได้สิทธิก่อน', '#3d6a9a')),
  ('tenant-died-deposit-family', 'tdroom', L, lambda: door204(146, 146, '305', False) + box(176, 146, 30, 22) + bucket(222, 146, '#f6f2ec') + signpost(262, 'ผู้เช่าเสียชีวิต', 'สัญญาเช่าระงับ', '#5a6a7a')),
  ('destroy-will-loan-paper', 'ddwill', L, lambda: nightstand(128) + teaktable(196, 146, 70) + torndoc(176, 76) + signpost(262, 'ฉีกพินัยกรรม', 'ผิดอาญา', '#c0392b')),
@@ -548,7 +595,7 @@ def run(only=None):
             keep.append(c)
         if ins is None:
             ins = next((k for k, c in enumerate(keep) if 'stroke-opacity' in c and '.05' in c), len(keep)-1) + 1
-        flo = [k for k, c in enumerate(keep) if (re.match(r'<rect y="1[2-4]\d"[^>]*width="360"', c) or ('.05"' in c and c.startswith('<path d="M')))]
+        flo = [k for k, c in enumerate(keep) if (re.match(r'<rect y="1[0-4]\d"[^>]*width="360"', c) or ('.05"' in c and c.startswith('<path d="M')))]
         if flo: ins = max(ins, flo[-1]+1)
         while ins > 0 and keep[ins-1].startswith("'+") and not keep[ins-1].endswith("+'"): ins -= 1
         new = '<g data-restage="1">' + esc(fn()) + '</g>'
