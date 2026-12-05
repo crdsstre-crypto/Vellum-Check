@@ -120,8 +120,8 @@
       "panel": {
         "scene": "sdorder",
         "mood": "scratch+sad+money+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ดอกผลที่ยึดไว้ **หักดอกเบี้ยก่อน**"
       },
       "items": [

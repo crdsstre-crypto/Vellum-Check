@@ -1464,6 +1464,37 @@ RECIPES[:0] = [
  ('cosmetic-reseller-rules', 'krfine', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + soaps(140, 116) + padlock(176, 109), 152, 1.22) + sign2(226, 'ขายครีมสารห้ามใช้', 'คุกไม่เกิน 3 ปี', '#c0392b')),
 ]
 
+# ชุด v14 (เรื่อง 622–628)
+def ballotbox(x, y=116):
+    return (f'<g filter="{SH}"><rect x="{x-14}" y="{y-22}" width="28" height="22" rx="2" fill="#e8eef6"/></g><rect x="{x-14}" y="{y-22}" width="28" height="5" fill="#3d7ea6"/><rect x="{x-6}" y="{y-21}" width="12" height="2" rx="1" fill="#1e2a3a"/>'
+            f'<rect x="{x-4}" y="{y-30}" width="9" height="11" fill="#fff" transform="rotate(8 {x} {y-25})"/><path d="M{x-2} {y-26}l2 2 3-4" stroke="#2e8a6a" stroke-width="1.2" fill="none" transform="rotate(8 {x} {y-25})"/><text x="{x}" y="{y-6}" font-size="5" text-anchor="middle" fill="#3d7ea6" font-weight="900" font-family="sans-serif">เลือกตั้ง</text>')
+def cornbasket(x, y=146):
+    return (shadow(x, y, 15, .15) + f'<path d="M{x-14} {y}l-3-18h34l-3 18z" fill="#c8945a"/>' + ''.join(f'<path d="M{x-14+i*7} {y-2}l-1-14" stroke="#a87a4a"/>' for i in range(5))
+            + ''.join(f'<ellipse cx="{x-9+i*6}" cy="{y-21-(i%2)*3}" rx="3.2" ry="7" fill="#f2c832" transform="rotate({(i-2)*12} {x-9+i*6} {y-21})"/><path d="M{x-9+i*6} {y-14}q-3-6 1-12" stroke="#7ab86a" stroke-width="1.6" fill="none"/>' for i in range(4)))
+RECIPES[:0] = [
+ ('welfare-committee-50-staff', 'wcform', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 60) + ballotbox(218, 116), 218, 1.08) + sign2(124, 'ครบ 50 คน', 'ต้องตั้งกรรมการ ≥ 5', '#3d7ea6')),
+ ('welfare-committee-50-staff', 'wcmeet', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + calendar6(128, 82).replace('6 เดือน', 'ทุก 3 เดือน') + doc2(160, 80, 'รายงานประชุม', '#2e8a6a'), 152, 1.22) + sign2(226, 'ประชุมกรรมการ', 'อย่างน้อยทุก 3 เดือน', '#2e8a6a')),
+ ('welfare-committee-50-staff', 'wcfine', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + cashstack(152, 116, '50,000'), 152, 1.22) + sign2(226, 'ไม่ตั้งกรรมการ', 'ปรับไม่เกิน 5 หมื่น', '#c0392b')),
+ ('employer-10k-fine-duties', 'sfpay', (-20, 380), lambda: BG('bakery', 'R') + big(counter(186, 72, '#f6e8d8', '#8a5a32') + payslips(208, 112, 3), 222, 1.08) + sign2(124, 'จ่ายนอกที่ทำงาน', 'ต้องลูกจ้างยอม', '#3d7ea6')),
+ ('employer-10k-fine-duties', 'sfclose', (-20, 380), lambda: BG('shop', 'L') + big(shutter(112, 92, 80, 54, 'หยุดชั่วคราว'), 152, 1.0) + sign2(226, 'หยุดกิจการ', 'แจ้ง ≥ 3 วันทำการ', '#e07f1f')),
+ ('employer-10k-fine-duties', 'sfsuspend', (-20, 380), lambda: BG('office', 'L') + big(daydial(134, '7', 'วัน', 146, '#7a5ab0'), 134, 1.5) + sign2(226, 'พักงานระหว่างสอบ', '≤ 7 วัน จ่าย ≥ 50%', '#7a5ab0')),
+ ('wage-committee-visit-shop', 'wgvisit', (-20, 380), lambda: BG('kitchen', 'R') + big(conveyor(184), 224, 1.0) + sign2(124, 'เข้าสำรวจได้', 'ในเวลาทำการ', '#3d7ea6')),
+ ('wage-committee-visit-shop', 'wgcard', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + idcard(136, 107, -3) + doc2(158, 80, 'หนังสือมอบ', '#3d7ea6'), 152, 1.22) + sign2(226, 'ขอดูบัตร', 'หรือหนังสือมอบหมาย', '#3d7ea6')),
+ ('wage-committee-visit-shop', 'wgsue', (-20, 380), lambda: BG('court', 'L') + big(judgebench(108, 146, 90), 152, 1.0) + sign2(226, 'รัฐฟ้องแทน', 'ลูกจ้างได้', '#2e4a7a')),
+ ('welfare-fund-employer-register', 'efjoin', (-20, 380), lambda: BG('parts', 'R') + big(teaktable(218, 146, 60) + moneyjar(218, 116, 'กองทุน'), 218, 1.08) + sign2(124, 'ลูกจ้าง ≥ 10 คน', 'ต้องเข้ากองทุน', '#2e8a6a')),
+ ('welfare-fund-employer-register', 'effile', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + doc2(124, 80, 'รายชื่อลูกจ้าง', '#c0392b') + certframe(160, 82), 152, 1.22) + sign2(226, 'ไม่ยื่น / กรอกเท็จ', 'คุกไม่เกิน 6 เดือน', '#c0392b')),
+ ('welfare-fund-employer-register', 'efprotect', (-20, 380), lambda: BG('office', 'L') + big(safe(146) + '<path d="M140 132l6 2v4q0 4-6 6q-6-2-6-6v-4z" fill="#2e8a6a"/>', 146, 1.3) + sign2(226, 'เงินกองทุน', 'ยึดไม่ได้', '#2e8a6a')),
+ ('seed-fertilizer-preferential-right', 'sdseed', (-20, 380), lambda: BG('shop', 'R') + big(cementbags(186), 222, 1.08) + sign2(124, 'ค่าปุ๋ย ค่าเมล็ด', 'ได้ก่อนจากผลผลิต', '#2e8a6a')),
+ ('seed-fertilizer-preferential-right', 'sdwage', (-20, 380), lambda: BG('outdoor', 'L') + big(cornbasket(136) + cornbasket(170), 152, 1.22) + sign2(226, 'คนงานเก็บเกี่ยว', 'ได้ค่าแรงก่อน', '#e07f1f')),
+ ('seed-fertilizer-preferential-right', 'sdorder', (-20, 380), lambda: BG('parts', 'L') + big(tractor(150) + chain(168, 146), 152, 1.22) + sign2(226, 'ยึดรถไว้ได้ดอกผล', 'หักดอกเบี้ยก่อน', '#3d7ea6')),
+ ('commercial-registration-who', 'crwho', (-20, 380), lambda: BG('shop', 'R') + big(counter(186, 72, '#f6d0dc', '#3a8a5a') + pastrytray(206, 104), 222, 1.08) + sign2(124, 'ขายของเป็นประจำ', 'ต้องจดพาณิชย์', '#3d7ea6')),
+ ('commercial-registration-who', 'crexempt', (-20, 380), lambda: BG('outdoor', 'L') + big(stall(152), 152, 1.1) + sign2(226, 'แผงลอย', 'ได้รับยกเว้น', '#2e8a6a')),
+ ('commercial-registration-who', 'crfine', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + cashstack(140, 116, '2,000') + doc2(160, 80, 'ใบปรับ', '#c0392b'), 152, 1.22) + sign2(226, 'ไม่จดใน 30 วัน', 'ปรับ + ปรับรายวัน', '#c0392b')),
+ ('commercial-registration-sign-change', 'rschange', (-20, 380), lambda: BG('outdoor', 'R') + big(cafefront(176, 146, 90), 222, 1.0) + sign2(124, 'ป้ายร้าน', 'ต้องมีอักษรไทย', '#3d7ea6')),
+ ('commercial-registration-sign-change', 'rssign', (-20, 380), lambda: BG('office', 'L') + big(box(120, 146, 30, 22) + box(126, 124, 24, 18) + box(156, 146, 28, 20), 152, 1.22) + sign2(226, 'ย้าย / เปลี่ยน / เลิก', 'แจ้งใน 30 วัน', '#3d7ea6')),
+ ('commercial-registration-sign-change', 'rsrevoke', (-20, 380), lambda: BG('warehouse', 'L') + big(sealedbox(112, 146, 40, 28) + sealedbox(138, 146, 30, 22), 128, 1.15) + sign2(226, 'ขายของปลอม', 'ถูกถอนทะเบียนได้', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

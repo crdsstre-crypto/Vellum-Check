@@ -115,8 +115,8 @@
       "panel": {
         "scene": "wcfine",
         "mood": "palm+cry+mag+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่ตั้ง **ปรับ ≤ 50,000**"
       },
       "items": [
