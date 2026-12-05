@@ -1024,10 +1024,35 @@ RECIPES = [
  ('wht-foreign-company-pay', 'wftea', L, lambda: logobox(150, 80, 'BRAND', '#e85a8a') + counter(122, 150, '#f6d8e4', '#5a8ab8') + bubbletea(150) + bubbletea(170, 112, '#c8a0d8') + globe(222, 84) + receipt(196, 92)),
 ]
 
+# ---- ชุด 5 ธ.ค. รอบ 2 (19 ฉากจืด · ฉากรุ่นเก่าที่พื้นหลังวาดด้วย JS ใส่ใน FRONT) ----
+RECIPES += [
+ ('loyalty-points-change', 'lpsalonapp', (20, 200), lambda: counter(52, 132, '#f6dcea', '#b85a8a') + plate(82, 124, 72, 'ร้านเสริมสวย', '#b85a8a') + soaps(150, 112) + doc2(84, 80, 'แต้ม 1,250', '#8a6abf')),
+ ('wrongful-death-claim', 'wdclock', (98, 270), lambda: teaktable(184, 146, 100) + deskclock(160, 116) + doc2(150, 82, 'คำฟ้อง', '#2e4a7a') + daydial(240, '1', 'ปี', 146, '#c0392b')),
+ ('shop-lease-takeover', 'szsold', (100, 140), lambda: signpost(118, 'เซ้งร้าน', 'สัญญา 3 ปี', '#c0392b')),
+ ('prepaid-membership', 'fnclaim', (90, 270), lambda: shopclosed(158, 146, 96) + signpost(234, 'ร้องเรียน', 'สคบ.', '#3d7ea6')),
+ ('booking-noshow-deposit', 'nsnailsalon', (40, 200), lambda: counter(50, 140, '#fde2ec', '#c85a8a') + plate(84, 124, 80, 'ร้านทำเล็บ', '#c85a8a') + bucket(150, 112, '#f29ab8') + doc2(84, 80, 'มัดจำ 30%', '#c85a8a')),
+ ('wrongful-death-claim', 'wdshop', (30, 330), lambda: shutter(36, 84, 96, 62, 'ปิดร้าน') + teaktable(272, 146, 76) + calc(252, 116) + payslips(276, 116, 3) + doc2(258, 84, 'ขาดแรงงาน', '#c0392b')),
+ ('child-support', 'kcpapa', (90, 270), lambda: teaktable(182, 146, 104) + familytree(140, 80) + doc2(210, 86, 'รับรองบุตร', '#3d7ea6') + deskclock(166, 116)),
+ ('lost-cheque-crossing', 'xqchain', (30, 150), lambda: sidetable(84) + chequebook(84, 116) + crossplate(110, 82)),
+ ('digital-records-scan', 'drbackoffice', (150, 232), lambda: teaktable(190, 146, 72) + monitor(190, 116)),
+ ('cheque-endorse-aval', 'ybsign', (30, 160), lambda: counter(30, 120, '#e8eef6', '#2e4a7a') + plate(52, 124, 76, 'ธนาคาร', '#2e4a7a') + chequebook(116, 112)),
+ ('broke-it-buy-it', 'bktoyaisle', (30, 120), lambda: shelfwall(34, 70, 86, 2) + brokenvase(100)),
+ ('ai-shop-images', 'aiproductshoot', (30, 150), lambda: ringlight(56) + teaktable(116, 146, 56) + cakebox(116, 116)),
+ ('agent-rights-expenses', 'pqhall', (220, 340), lambda: teaktable(276, 146, 84) + calc(256, 116) + payslips(282, 116, 2) + doc2(262, 84, 'ตั้งตัวแทน', '#3d7ea6')),
+ ('vat-abbrev-invoice-agent', 'vsrepair', (90, 290), lambda: counter(104, 176, '#e8eef6', '#3a5a7a') + plate(152, 124, 80, 'ร้านซ่อมแอร์', '#3a5a7a') + register(236, 112) + wrench(136, 108)),
+ ('counterfeit-cash-shop', 'cfnightcounter', (90, 140), lambda: signpost(112, 'ตรวจแบงก์', 'ก่อนรับ', '#c0392b')),
+ ('gift-transfer-burden', 'ykenvelope', (230, 340), lambda: teaktable(282, 146, 70) + ringbox(270, 116) + doc2(266, 84, 'หนังสือยกให้', '#c85a8a')),
+ ('wrongly-received-goods', 'qxbarn', (0, 0), lambda: barn(232, 146, 72)),
+ ('business-partners', 'ptdebt', (190, 268), lambda: cementbags(206) + handtruck(254)),
+ ('usufruct-habitation', 'uhoffice', (30, 120), lambda: teaktable(70, 146, 70) + landtitle(70, 104)),
+ ('trade-credit-unpaid', 'tcstoreroom', (230, 260), lambda: pallets(246, 146, 1)),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
 REDO = set()
+FRONT = {('prepaid-membership','fnclaim'),('booking-noshow-deposit','nsnailsalon'),('shop-lease-takeover','szsold'),('trade-credit-unpaid','tcstoreroom'),('loyalty-points-change','lpsalonapp')}
 def run(only=None):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from seg import split_top
@@ -1070,6 +1095,8 @@ def run(only=None):
         flo = [k for k, c in enumerate(keep) if (re.match(r'<rect y="1[0-4]\d"[^>]*width="360"', c) or ('.05"' in c and c.startswith('<path d="M')))]
         if flo: ins = max(ins, flo[-1]+1)
         while ins > 0 and keep[ins-1].startswith("'+") and not keep[ins-1].endswith("+'"): ins -= 1
+        if (slug, name) in FRONT:
+            ins = next((k for k, c in enumerate(keep) if k >= ins and re.search(r"(?:\bB|\bW|\bM|PR|hd)\(", c) and c.startswith("'+")), len(keep))
         new = '<g data-restage="1">' + esc(fn()) + '</g>'
         keep.insert(ins, new)
         b2 = b[:r+8] + ''.join(keep) + b[line_end:]
