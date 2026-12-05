@@ -32,7 +32,13 @@
     '.ls-nod{transform-box:fill-box;transform-origin:50% 90%;animation:lsNod 3.2s ease-in-out infinite}@keyframes lsNod{0%,30%,70%,100%{transform:rotate(0)}45%{transform:rotate(-3deg) translateY(1px)}55%{transform:rotate(1.5deg)}}' +
     '.ls-beam{animation:lsBeam 6s ease-in-out infinite}@keyframes lsBeam{0%,100%{opacity:.35}50%{opacity:.6}}' +
     '.ls-flick{animation:lsFlick 2.2s ease-in-out infinite}@keyframes lsFlick{0%,100%{opacity:.85}45%{opacity:1}60%{opacity:.75}}' +
-    '@media (prefers-reduced-motion:reduce){.ls-card{display:none!important}}';
+    '.ls-hero{position:relative;width:100%;max-width:760px;margin:14px auto 16px;aspect-ratio:400/128;border-radius:22px;overflow:hidden;isolation:isolate;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 30px -14px rgba(60,40,10,.35),0 0 0 1px rgba(120,90,40,.14)}' +
+    'html.gd-dark .ls-hero{box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 14px 34px -14px rgba(0,0,0,.6),0 0 0 1px rgba(148,170,200,.14)}' +
+    '@media (max-width:640px){.ls-hero{aspect-ratio:400/165;border-radius:18px;margin:12px auto 14px}}' +
+    '.ls-hero svg{position:absolute;inset:0;display:block;width:100%;height:100%;transition:opacity .9s ease}.ls-hero svg.ls-out{opacity:0}' +
+    '.ls-hero .ls-cap{font-size:13px;left:12px;top:10px;padding:5px 12px;transition:opacity .6s ease}.ls-hero .ls-cap.on{opacity:1}' +
+    '.ls-paused,.ls-paused *{animation-play-state:paused!important}' +
+    '@media (prefers-reduced-motion:reduce){.ls-card{display:none!important}.ls-hero *{animation:none!important;transition:none!important}}';
 
   function addCss() { if (document.getElementById('ls-css')) return; var s = document.createElement('style'); s.id = 'ls-css'; s.textContent = CSS; document.head.appendChild(s); }
 
@@ -57,7 +63,7 @@
   function sceneSvg(dark) {
     var wallA = dark ? '#1A2945' : '#F6EAD3', wallB = dark ? '#0E1828' : '#EAD6B2', dust = '', i;
     for (i = 0; i < 9; i++) dust += '<circle class="ls-dust" cx="' + (186 + (i * 37) % 32) + '" cy="' + (112 - (i % 3) * 3) + '" r="' + (0.7 + (i % 3) * .35) + '" fill="#FFE29A" style="--dx:' + ((i % 2 ? 1 : -1) * (3 + i % 4)) + 'px;animation-delay:-' + (i * .45).toFixed(2) + 's"/>';
-    return '<svg viewBox="0 0 400 165" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>' +
+    return '<svg data-d="' + (dark ? 1 : 0) + '" viewBox="0 0 400 165" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>' +
       '<linearGradient id="lsWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + wallA + '"/><stop offset="1" stop-color="' + wallB + '"/></linearGradient>' +
       '<linearGradient id="lsWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + (dark ? '#2E3F6E' : '#FFF6DE') + '"/><stop offset="1" stop-color="' + (dark ? '#1B2850' : '#F7DFA8') + '"/></linearGradient>' +
       '<linearGradient id="lsBeamG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></linearGradient>' +
@@ -121,6 +127,54 @@
     }, 2300);
     timer = setTimeout(close, 7000);
   }
-  document.addEventListener('gd-theme-toggle', function (e) { play(!!(e.detail && e.detail.dark)); });
+  // ---------- แบนเนอร์ในหน้าแรกของคลัง (ใต้กล่องค้นหา) ----------
+  var hero = null, heroBlink = 0, capT = 0;
+  var isDark = function () { return document.documentElement.classList.contains('gd-dark'); };
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('ls-paused', !e.isIntersecting); }); }) : null;
+  function heroBlinker() {
+    clearInterval(heroBlink);
+    heroBlink = setInterval(function () {
+      if (!hero || !hero.isConnected || hero.classList.contains('ls-paused')) return;
+      var sv = hero.querySelector(':scope > svg:not(.ls-out)'); if (!sv) return;
+      var a = sv.querySelector('.ls-m-a'), b = sv.querySelector('.ls-m-b'); if (!a) return;
+      a.style.display = 'none'; b.style.display = ''; setTimeout(function () { a.style.display = ''; b.style.display = 'none'; }, 180);
+    }, 2600);
+  }
+  function mountHero() {
+    var h3 = document.querySelector('#main .lb-hero3');
+    if (!h3) { hero = null; return; }
+    if (hero && hero.isConnected && hero.previousElementSibling === h3) return;
+    addCss();
+    hero = document.createElement('div'); hero.className = 'ls-hero';
+    hero.setAttribute('role', 'img'); hero.setAttribute('aria-label', 'ฉากน้องม้วนอ่านหนังสือในห้องสมุดกฎหมาย');
+    hero.innerHTML = sceneSvg(isDark()) + '<div class="ls-cap" aria-live="polite"></div>';
+    h3.after(hero); if (io) io.observe(hero); heroBlinker();
+  }
+  function heroSwap(dark) {
+    var old = hero.querySelector(':scope > svg:not(.ls-out)'); var tmp = document.createElement('div'); tmp.innerHTML = sceneSvg(dark);
+    var nw = tmp.firstChild; nw.classList.add('ls-out'); hero.insertBefore(nw, hero.querySelector('.ls-cap'));
+    requestAnimationFrame(function () { requestAnimationFrame(function () { nw.classList.remove('ls-out'); if (old) { old.classList.add('ls-out'); setTimeout(function () { old.remove(); }, 950); } }); });
+    var cap = hero.querySelector('.ls-cap'); cap.className = 'ls-cap ' + (dark ? 'n' : 'd') + ' on'; cap.textContent = dark ? 'อ่านกฎหมายยามค่ำคืน 🌙' : 'เปิดคลังรับเช้าวันใหม่ ☀️';
+    clearTimeout(capT); capT = setTimeout(function () { cap.classList.remove('on'); }, 3600);
+  }
+  function onToggle(e) {
+    var dark = !!(e.detail && e.detail.dark);
+    mountHero();
+    if (hero) {
+      var r = hero.getBoundingClientRect();
+      if (RM.matches || (r.bottom > 80 && r.top < innerHeight - 40)) { heroSwap(dark); return; }
+      heroSwap(dark);
+    }
+    play(dark);
+  }
+  function init() {
+    mountHero();
+    var main = document.getElementById('main');
+    if (main && 'MutationObserver' in window) new MutationObserver(function () { mountHero(); }).observe(main, { childList: true, subtree: true });
+    new MutationObserver(function () { if (hero && hero.isConnected) { var all = hero.querySelectorAll(':scope > svg'), sv = all[all.length - 1], d = isDark(); if (sv && (sv.getAttribute('data-d') === '1') !== d) heroSwap(d); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('visibilitychange', function () { if (hero) hero.classList.toggle('ls-paused', document.hidden); });
+  }
+  document.addEventListener('gd-theme-toggle', onToggle);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); }); else setTimeout(init, 0);
   window.VCLibScene = { play: play, close: close };
 })();
