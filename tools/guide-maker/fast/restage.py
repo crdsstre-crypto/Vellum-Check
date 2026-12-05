@@ -2241,6 +2241,49 @@ RECIPES[:0] = [
  ('hired-to-scare-rival-went-too-far', 'scpersonal', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 70) + familytree(104, 72), 132, 1.1) + sign2(226, 'เหตุส่วนตัว', 'ใช้เฉพาะคนนั้น', '#3d7ea6')),
 ]
 
+# แก้ 4 ฉากตามที่ผู้ใช้ส่งรูป (v27 รอบ 2)
+def stepboard(x, y=146):
+    s_ = shadow(x, y, 30, .15) + f'<path d="M{x-24} {y}l8-30M{x+24} {y}l-8-30" stroke="#8a5a32" stroke-width="3"/>'
+    s_ += f'<g filter="{SH}"><rect x="{x-40}" y="{y-80}" width="80" height="52" rx="3" fill="#8a5a32"/></g><rect x="{x-37}" y="{y-77}" width="74" height="46" rx="2" fill="#fbf6ec"/>'
+    for i, (c, t, h) in enumerate((('#3d7ea6', 'ตั้ง', 20), ('#e85a5a', '+', 28), ('#2e8a6a', '−', 14))):
+        bx = x-32+i*24
+        s_ += f'<rect x="{bx}" y="{y-36-h}" width="16" height="{h}" rx="2" fill="{c}"/><text x="{bx+8}" y="{y-39-h}" font-size="6" text-anchor="middle" fill="{c}" font-weight="900" font-family="sans-serif">{t}</text>'
+        if i < 2: s_ += f'<path d="M{bx+17} {y-48}h5l-2-2M{bx+22} {y-48}l-2 2" stroke="#8a8f9a" stroke-width="1.2" fill="none"/>'
+    return s_
+def gavel(x, y=116):
+    return f'<ellipse cx="{x+6}" cy="{y-1}" rx="9" ry="2.4" fill="#6a4426"/><g transform="rotate(-30 {x} {y-8})"><rect x="{x-9}" y="{y-14}" width="18" height="8" rx="2" fill="#7a4a2a"/><rect x="{x-1.4}" y="{y-6}" width="2.8" height="14" rx="1" fill="#a0683a"/></g>'
+def cashier_window(x0, w=96):
+    s_ = counter(x0, w, '#e8eef6', '#2e4a7a', y=118)
+    s_ += f'<rect x="{x0+4}" y="66" width="{w-8}" height="52" rx="2" fill="#cfe6f5" opacity=".45"/><rect x="{x0+4}" y="66" width="{w-8}" height="52" rx="2" fill="none" stroke="#8aa8c8" stroke-width="2"/><path d="M{x0+w/2} 66v52" stroke="#8aa8c8" stroke-width="2"/>'
+    s_ += f'<rect x="{x0+w/2-14:.0f}" y="108" width="28" height="10" rx="5" fill="#2e4a7a" opacity=".25"/><rect x="{x0+10}" y="70" width="34" height="9" rx="1.5" fill="#2e4a7a"/><text x="{x0+27}" y="76.6" font-size="5" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">ชำระค่าปรับ</text>'
+    return s_
+def receipt_flat(x, y, name, c='#3d7ea6'):
+    return f'<g transform="rotate(-4 {x} {y})"><path d="M{x-11} {y}l2-7h18l2 7z" fill="#fff" stroke="#c8bfae" stroke-width=".6"/></g><rect x="{x-8}" y="{y+1}" width="16" height="6" rx="1" fill="{c}"/><text x="{x}" y="{y+5.6}" font-size="4.2" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">{name}</text>'
+def coins(x, y):
+    return ''.join(f'<ellipse cx="{x+i*5}" cy="{y-i*1.6}" rx="4" ry="1.6" fill="#e8c04a" stroke="#b8902a" stroke-width=".5"/>' for i in range(3))
+def cafe_vandal(x, y=146, w=96):
+    s_ = shadow(x+w/2, y, w*.55, .16) + f'<rect x="{x}" y="{y-68}" width="{w}" height="68" fill="#efe2cc"/>' + awning(x-4, x+w+4, y-74, '#2e6a5a', '#f6efdc')
+    s_ += f'<rect x="{x+6}" y="{y-56}" width="{w*.52:.0f}" height="40" fill="#bfdcef"/><rect x="{x+6}" y="{y-56}" width="{w*.52:.0f}" height="40" fill="none" stroke="#fff" stroke-width="2.4"/>'
+    cx = x+6+w*.26
+    s_ += f'<path d="M{cx:.0f} {y-38}l-8-10M{cx:.0f} {y-38}l10-8M{cx:.0f} {y-38}l-6 12M{cx:.0f} {y-38}l12 6M{cx:.0f} {y-38}l2 14" stroke="#fff" stroke-width="1.4"/><circle cx="{cx:.0f}" cy="{y-38}" r="2" fill="#fff"/>'
+    s_ += f'<rect x="{x+w*.64:.0f}" y="{y-50}" width="22" height="50" rx="1" fill="#6a4426"/><circle cx="{x+w*.64+18:.0f}" cy="{y-24}" r="1.6" fill="#e8c04a"/>'
+    s_ += f'<path d="M{x+w*.6:.0f} {y-62}q8-6 10 4t12-2q6-4 10 6" stroke="#d9363e" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M{x+10} {y-8}q8-6 14 0t14-2" stroke="#8a4abf" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    s_ += f'<rect x="{x+w/2-18:.0f}" y="{y-66}" width="36" height="8" rx="1.5" fill="#2e6a5a"/><text x="{x+w/2:.0f}" y="{y-60}" font-size="5.4" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">CAFÉ</text>'
+    s_ += f'<path d="M{x+w+6} {y}l3-9 6 2-2 7zM{x+w+14} {y}l2-7 6 1 1 6z" fill="#c8744a"/><path d="M{x+w+8} {y-8}q2-8 6-10" stroke="#5aa06a" stroke-width="2" fill="none"/>'
+    return s_
+def wallframe_tree(x, y):
+    return f'<path d="M{x} {y-8}l-14 8M{x} {y-8}l14 8" stroke="#8a6a4a" stroke-width=".8"/><circle cx="{x}" cy="{y-8}" r="1.4" fill="#8a8f9a"/><g filter="{SH}"><rect x="{x-24}" y="{y}" width="48" height="36" rx="2" fill="#a0683a"/></g><rect x="{x-21}" y="{y+3}" width="42" height="30" fill="#fbf6ec"/>' + f'<path d="M{x} {y+10}v6M{x-12} {y+16}h24M{x-12} {y+16}v5M{x+12} {y+16}v5M{x-12} {y+25}v3" stroke="#8a7a6a" stroke-width="1.2"/><circle cx="{x}" cy="{y+8}" r="3" fill="#c8a040"/><circle cx="{x-12}" cy="{y+23}" r="3" fill="#c0392b"/><circle cx="{x+12}" cy="{y+23}" r="3" fill="#3d7ea6"/><circle cx="{x-12}" cy="{y+30}" r="2.6" fill="#3a9a5a"/>'
+def deskdrawer(x, y=146, w=70):
+    return shadow(x, y, w*.55, .15) + f'<g filter="{SH}"><rect x="{x-w/2:.0f}" y="{y-32}" width="{w}" height="6" rx="1.5" fill="#8a5a32"/></g><rect x="{x-w/2+3:.0f}" y="{y-26}" width="{w*.4:.0f}" height="26" fill="#a0683a"/><rect x="{x-w/2+6:.0f}" y="{y-22}" width="{w*.4-6:.0f}" height="8" rx="1" fill="#b87a45"/><rect x="{x-w/2+6:.0f}" y="{y-12}" width="{w*.4-6:.0f}" height="8" rx="1" fill="#b87a45"/><circle cx="{x-w/2+w*.2+3:.0f}" cy="{y-18}" r="1.2" fill="#e8c04a"/><circle cx="{x-w/2+w*.2+3:.0f}" cy="{y-8}" r="1.2" fill="#e8c04a"/><path d="M{x+w/2-5:.0f} {y-26}v26" stroke="#6a4426" stroke-width="3"/>'
+def keyonring(x, y):
+    return f'<circle cx="{x}" cy="{y-3}" r="3" fill="none" stroke="#c8a040" stroke-width="1.4"/><path d="M{x+2} {y-1}l8 2v2l-2 0v2l-2 0" stroke="#c8a040" stroke-width="1.6" fill="none"/>'
+RECIPES[:0] = [
+ ('suspended-sentence-reoffend-shop', 'spcalc', (-20, 380), lambda: BG('court', 'L') + big(stepboard(122) + teaktable(170, 146, 32) + gavel(166), 140, 1.1) + sign2(226, 'คิดโทษตามลำดับ', 'ตั้ง → เพิ่ม → ลด', '#2e4a7a')),
+ ('fine-only-pay-max-case-ends', 'fnmany', (-20, 380), lambda: BG('gov', 'L') + big(cashier_window(88, 92) + receipt_flat(112, 112, 'คนที่ 1') + receipt_flat(140, 112, 'คนที่ 2', '#e07f1f') + coins(160, 116), 134, 1.0) + sign2(226, 'ผู้กระทำหลายคน', 'ปรับเป็นรายตัว', '#3d7ea6')),
+ ('hired-to-scare-rival-went-too-far', 'scexceed', (-20, 380), lambda: BG('outdoor', 'R') + big(cafe_vandal(168, 146, 92), 220, 1.0) + sign2(124, 'คนรับจ้างทำเกินสั่ง', 'ผู้จ้างผิดเท่าที่สั่ง', '#c0392b')),
+ ('hired-to-scare-rival-went-too-far', 'scpersonal', (-20, 380), lambda: BG('gov', 'L') + wallframe_tree(130, 74) + big(deskdrawer(136, 146, 76) + keyonring(156, 114) + nameplate(124, 114, 'ร.ต.อ.'), 136, 1.05) + sign2(226, 'เหตุส่วนตัว', 'ใช้เฉพาะคนนั้น', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
