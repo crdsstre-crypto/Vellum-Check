@@ -1372,3 +1372,13 @@ def PEACOCK(x,y,s=1):
    '<path d="M0 -4q-2 -10 2 -14" stroke="#3b82f6" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="2" cy="-18" r="5.5" fill="#3b82f6" stroke="#1e3a8a"/>'
    '<path d="M7 -18l5 1 -5 2z" fill="#f59e0b"/><circle cx="3.5" cy="-19" r="1.7" fill="#fff"/><circle cx="3.8" cy="-19" r=".9" fill="#1c1917"/><ellipse cx="1" cy="-15.5" rx="1.4" ry=".8" fill="#f9a8d4"/>'
    + ''.join(f'<path d="M{-1+i*2} -23v-5" stroke="#1e3a8a" stroke-width=".8"/><circle cx="{-1+i*2}" cy="-28.5" r="1" fill="#5eead4"/>' for i in range(3)) + '</g>')
+
+def WALRUS(x,y,s=1):
+  # วอลรัสอ้วนกลมนั่งบนก้อนน้ำแข็ง เขี้ยวขาว หนวดฟู พัดลมมือ
+  return (f'<g transform="translate({x} {y}) scale({s})"><path d="M-26 22l6 -8h40l6 8z" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.4"/>'
+   '<ellipse cy="4" rx="22" ry="16" fill="#c4a484" stroke="#8b6b4a" stroke-width="1.4"/><ellipse cx="-2" cy="-10" rx="14" ry="11" fill="#c4a484" stroke="#8b6b4a" stroke-width="1.4"/>'
+   '<ellipse cx="-2" cy="-5" rx="8" ry="5" fill="#e7cfb4"/>' + ''.join(f'<circle cx="{-7+i*3.5}" cy="{-5+(i%2)}" r=".7" fill="#8b6b4a"/>' for i in range(4)) +
+   '<path d="M-5 -1v9M1 -1v9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M-5 -1v9M1 -1v9" stroke="#e5e7eb" stroke-width=".6"/>'
+   '<circle cx="-7" cy="-14" r="1.8" fill="#1c1917"/><circle cx="3" cy="-14" r="1.8" fill="#1c1917"/><circle cx="-6.4" cy="-14.6" r=".6" fill="#fff"/><circle cx="3.6" cy="-14.6" r=".6" fill="#fff"/>'
+   '<ellipse cx="-12" cy="-8" rx="2" ry="1.2" fill="#f9a8d4"/><ellipse cx="8" cy="-8" rx="2" ry="1.2" fill="#f9a8d4"/>'
+   '<path d="M14 0q8 -6 8 -14" stroke="#8b6b4a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M18 -16l8 -10 4 10z" fill="#60a5fa" stroke="#1d4ed8"/><path d="M20 -18l8 -6M22 -16l7 -3" stroke="#bfdbfe" stroke-width=".8"/></g>')
