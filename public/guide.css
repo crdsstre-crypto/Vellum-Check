@@ -3643,3 +3643,13 @@ html.gd-dark body .gd-ed > .gd-lc:nth-child(12n+1) { box-shadow: inset 0 0 0 1px
   html body .gd-ed > .gd-lc:is(:nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) h3 { font-size: 13px; }
   html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-img { height: 196px; } html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-frame { width: 167px; height: 196px; }
 }
+/* v199: Safari บน iPhone วาดเบลอพื้นหลังรูปล้นมุมโค้งเป็นสี่เหลี่ยมดำ → ตัดรูปด้วย clip-path + mask ให้มุมโค้งจริง */
+@media (max-width: 1023.98px) {
+  html body .gd-ed > .gd-lc { -webkit-mask-image: -webkit-radial-gradient(white, black); isolation: isolate; }
+  html body .gd-ed > .gd-lc .gd-lc-img { clip-path: inset(0 round 0); -webkit-clip-path: inset(0 round 0); transform: translateZ(0); }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+1), :nth-child(12n+2), :nth-child(12n+3), :nth-child(12n+9), :nth-child(12n+10)) .gd-lc-img { clip-path: inset(0 round 18px 18px 0 0); -webkit-clip-path: inset(0 round 18px 18px 0 0); }
+  html body .gd-ed > .gd-lc:nth-child(12n+8) .gd-lc-img { clip-path: inset(0 round 20px 0 0 20px); -webkit-clip-path: inset(0 round 20px 0 0 20px); }
+  html body .gd-ed > .gd-lc:is(:nth-child(12n+4), :nth-child(12n+5), :nth-child(12n+6), :nth-child(12n+7), :nth-child(12n+11), :nth-child(12n+12)) .gd-lc-img { clip-path: inset(0 round 11px); -webkit-clip-path: inset(0 round 11px); }
+  html body .gd-ed > .gd-lc .gd-lc-amb { inset: -24px; }
+}
+@media (max-width: 1023.98px) { html body .gd-ed .gd-lcstar, html.gd-dark body .gd-ed .gd-lcstar { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(15, 26, 44, .82) !important; } html body:not(.x) .gd-ed .gd-lcstar.on { background: #fff !important; } }
