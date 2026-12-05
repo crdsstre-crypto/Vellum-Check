@@ -1138,10 +1138,10 @@ html.gd-dark .lb-sum30-q a, .lb-bg-dark .lb-sum30-q a { background: #1B2A40; bor
   .lb-s30-t b { font-size: 17px; } .lb-s30-m svg { width: 42px; } .lb-s30-all { padding: 6px 10px; border-radius: 13px; } .lb-s30-all b { font-size: 15px; }
   .lb-s30-top a { grid-template-columns: 24px auto 1fr auto; gap: 8px; padding: 6px 8px; } .lb-s30-top .k { font-size: 14px; }
 }
-html.gd-dark .lb-s30, .lb-bg-dark .lb-s30 { background: #131F32 !important; border-color: #3A3020 !important; }
+html.gd-dark .lb-s30, .lb-bg-dark .lb-s30 { background: #131F32 !important; border-color: #3A4255 !important; }
 .lb-s30-top .k { color: #14202E !important; font-size: 15px !important; } .lb-s30-top .r { color: #fff !important; font-size: 12px !important; } .lb-s30-top .n { font-size: 12.5px !important; }
 @media (max-width: 760px) { .lb-s30-top .k { font-size: 14px !important; } }
-html.gd-dark .bt-hero { background: linear-gradient(120deg, #2a2218, #1c2230 60%); border-color: #29384D; }
+html.gd-dark .bt-hero { background: linear-gradient(120deg, #1C2A40, #1c2230 60%); border-color: #29384D; }
 html.gd-dark .bt-card, html.gd-dark .bt-badge { background: #1B2A40; border-color: #29384D; }
 html.gd-dark .bt-sk { background-image: linear-gradient(90deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, .11) 40%, rgba(255, 255, 255, .05) 80%); }
 /* หัวเว็บบนมือถือ: โลโก้ + แท็บ ติดอยู่บนสุดตลอด ไม่หาย ไม่หลบ (เว้นที่ใต้แถบสถานะ iPhone) */
@@ -1417,7 +1417,7 @@ html.gd-dark .gd-intro { background: #131F32; border-color: #29384D; box-shadow:
   .lb-trust.lb-feat .lb-f-t b { font-size: 25px; } .lb-trust.lb-feat .lb-f-mint .lb-f-t b { font-size: 17px; }
   .lb-f-t em { font-size: 13px; } .lb-f-t small { font-size: 11px; }
 }
-html.gd-dark .lb-trust.lb-feat > .lb-f-gold { background: radial-gradient(120% 120% at 0% 0%, #33261A, #241B12); }
+html.gd-dark .lb-trust.lb-feat > .lb-f-gold { background: radial-gradient(120% 120% at 0% 0%, #33261A, #1C2A40); }
 html.gd-dark .lb-trust.lb-feat > .lb-f-mint { background: radial-gradient(120% 120% at 100% 0%, #16302A, #10221C); }
 html.gd-dark .lb-trust.lb-feat .lb-f-t b { color: #F1F5F9; } html.gd-dark .lb-f-t small { color: #A8B5C7; } html.gd-dark .lb-trust.lb-feat .lb-legend { background: #131F32; }
 @media (prefers-reduced-motion: reduce) { .lb-trust.lb-feat, .lb-trust.lb-feat::before, .lb-f-svg, .lb-trust.lb-feat > .lb-f::after { animation: none; } .lb-trust.lb-feat > .lb-f::after { display: none; } }
