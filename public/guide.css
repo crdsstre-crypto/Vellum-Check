@@ -3153,3 +3153,5 @@ html.gd-dark body .gd-ms-c b, html.gd-dark body .gd-ms-k b, html.gd-dark body .g
 html.gd-dark body .gd-ms-k small, html.gd-dark body .gd-mempty, html.gd-dark body .gd-mempty p { color: #9EADC2; }
 html.gd-dark body .gd-mine-h small, html.gd-dark body .gd-mine-h p { color: #9EADC2; }
 html.gd-dark body .gd-lc-tag { color: #F2B06A; }
+html.gd-dark body .gd-tl-s small, html.gd-dark body .gd-tl-s { color: #9FC3B2; }
+html.gd-dark body .gd-lt-tip { color: #D9BE8C; }

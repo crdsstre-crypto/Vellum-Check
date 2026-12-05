@@ -125,7 +125,7 @@
       { const L0 = pre.slice(0, st); if (L0.lastIndexOf('<') > L0.lastIndexOf('>')) st = L0.lastIndexOf('<'); }   // ห้ามเริ่มกลางแท็ก HTML
       { const L = pre.slice(0, st); for (const tg of ['mark', 'b']) if ((L.match(new RegExp('<' + tg + '[ >]', 'g')) || []).length > (L.match(new RegExp('</' + tg + '>', 'g')) || []).length) st = L.lastIndexOf('<' + tg); }
       const lead = pre.slice(0, st), own = pre.slice(st).replace(/^\s+/, ' ');
-      const extra = inner.replace(/^(ส่วนหลัง|ส่วนแรก|ส่วนท้าย|ข้อนี้|ส่วนนี้)?\s*(เป็น)?/, '').replace(/ของผม/g, 'ของ Vellum');
+      const extra = inner.replace(/^(ส่วนหลัง|ส่วนแรก|ส่วนท้าย|ข้อนี้|ส่วนนี้)?\s*(เป็น)?/, '').replace(/ของผม/g, 'ของ Vellum').replace(/<[^>]+>/g, '').replace(/"/g, '&quot;');
       out += lead + ` <span class="gd-ownx"><span class="gd-own" title="ส่วนนี้เป็น${kind}ของ Vellum ไม่ใช่ถ้อยคำตัวบท${extra ? ' — ' + extra : ''}">💬 ${kind}</span>${own.trim()}</span>`;
       last = m.index + m[0].length;
     }
