@@ -2334,3 +2334,70 @@ html.gd-dark body .sr-hpanel .sr-opt.sr-hchip { background: #22190F; border-colo
 .gd-side .sr-hpanel .sr-hclr { width: 32px; padding: 0; justify-content: center; }
 .gd-side .sr-hpanel .sr-opt.sr-hit { min-height: 42px; gap: 9px; padding: 0 8px 0 10px; } .gd-side .sr-hpanel .sr-hit .sr-tt { font-size: 14px; }
 .sr-hti, body .sr-hpanel .sr-hclr { white-space: nowrap; }
+
+/* ===== v152: Premium Search Experience — ช่องค้นหา + แผงค้นหาล่าสุด (Navy #14243D · Orange #F79324 · Cream #FFF5E6) ===== */
+body .gd-search.sr-box input { height: 54px; padding: 0 98px 0 48px; font-size: 16px; color: #14243D; border-radius: 24px; border: 1.5px solid rgba(247,147,36,.22); background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(255,251,245,.96)); box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgba(20,36,61,.04), 0 10px 28px rgba(160,96,30,.09); transition: border-color .25s ease, box-shadow .25s ease, background .25s ease; }
+body .gd-search.sr-box input::placeholder { color: #A3ABB8; }
+body .gd-search.sr-box input:focus { outline: none; border-color: rgba(247,147,36,.75); background: #fff; box-shadow: 0 0 0 4px rgba(247,147,36,.14), 0 0 24px rgba(247,147,36,.18), 0 12px 30px rgba(160,96,30,.1); }
+body .sr-box .sr-ic { left: 17px; width: 20px; height: 20px; stroke: #14243D; opacity: .7; transition: stroke .2s, opacity .2s; }
+body .sr-box:focus-within .sr-ic { stroke: #E07F1F; opacity: 1; }
+.sr-go { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; background: linear-gradient(145deg, #FFB252, #F79324 55%, #E57A12); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 6px 14px rgba(247,147,36,.38); transition: transform .18s cubic-bezier(.3,1.4,.5,1), box-shadow .2s, filter .2s; }
+.sr-go svg { width: 19px; height: 19px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.sr-go:hover { filter: brightness(1.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 8px 20px rgba(247,147,36,.48); }
+.sr-go:hover svg, .sr-box.has-q .sr-go svg { transform: translateX(1.5px); }
+.sr-go:active { transform: translateY(-50%) scale(.92); }
+.sr-go:focus-visible { outline: 3px solid #14243D; outline-offset: 2px; }
+body .sr-box .sr-x { right: 54px; width: 28px; height: 28px; background: #F2EEE8; color: #6B5A48; }
+.gd-side .gd-search.sr-box input { height: 46px; padding-right: 84px; padding-left: 42px; border-radius: 20px; font-size: 15px; }
+.gd-side .sr-box .sr-ic { left: 14px; width: 18px; height: 18px; }
+.gd-side .sr-go { width: 34px; height: 34px; right: 6px; } .gd-side .sr-go svg { width: 16px; height: 16px; }
+.gd-side .sr-box .sr-x { right: 45px; width: 26px; height: 26px; }
+@media (max-width: 560px) { body .gd-search.sr-box input { height: 52px; } }
+
+/* แผงค้นหาล่าสุด v2: แถวโปร่ง ไอคอนในวงกลมส้มอ่อน รายการล่าสุดพื้นครีมมีแถบส้ม */
+body .sr-sug.sr-hpanel { top: calc(100% + 8px); padding: 4px 6px 0; border-radius: 24px; overflow: auto; background: rgba(255,255,255,.94); border: 1px solid rgba(247,147,36,.2); box-shadow: inset 0 1px 0 #fff, 0 24px 50px rgba(20,36,61,.12), 0 8px 18px rgba(160,96,30,.08); }
+body .sr-hpanel .sr-hhead { padding: 12px 10px 8px 12px; }
+body .sr-hpanel .sr-hbadge { width: auto; height: auto; background: none; box-shadow: none; color: #F79324; }
+body .sr-hpanel .sr-hbadge svg { width: 20px; height: 20px; stroke-width: 2.1; }
+body .sr-hpanel .sr-hti { font-size: 15px; color: #14243D; }
+body .sr-hpanel .sr-hclr { min-height: 32px; background: transparent; border-color: transparent; color: #E57A12; }
+body .sr-hpanel .sr-hclr:hover { background: #FFF5E6; border-color: rgba(247,147,36,.25); }
+body .sr-hpanel .sr-hclr:hover svg { animation: srShake .4s ease; }
+@keyframes srShake { 25% { transform: rotate(-12deg); } 75% { transform: rotate(10deg); } }
+body .sr-hpanel .sr-hlist { gap: 2px; padding-bottom: 8px; }
+body .sr-hpanel .sr-opt.sr-hit { position: relative; min-height: 48px; gap: 12px; padding: 0 12px 0 10px; border-radius: 14px; background: transparent; border: 0; }
+body .sr-hpanel .sr-opt.sr-hit:hover, body .sr-hpanel .sr-opt.sr-hit.on { background: #FBF7F1; border: 0; }
+body .sr-hpanel .sr-opt.sr-hit:active { transform: scale(.985); background: #FFEFD9; }
+body .sr-hpanel .sr-opt.sr-hit.is-latest { background: linear-gradient(90deg, #FFF0DC, #FFF5E6 60%, rgba(255,245,230,.4)); border: 0; }
+body .sr-hpanel .sr-opt.sr-hit.is-latest::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: #F79324; }
+body .sr-hpanel .sr-hclk { width: 30px; height: 30px; border-radius: 50%; background: #FFF1DE; color: #E8A15A; box-shadow: inset 0 0 0 1px rgba(247,147,36,.14); }
+body .sr-hpanel .sr-hit.is-latest .sr-hclk { background: #FFE2BC; color: #E57A12; }
+body .sr-hpanel .sr-hclk svg { width: 16px; height: 16px; }
+body .sr-hpanel .sr-hit .sr-tt { font-size: 15px; font-weight: 500; color: #14243D; }
+body .sr-hpanel .sr-hnew { display: none; }
+body .sr-hpanel .sr-hchev { stroke: #8A93A2; }
+/* ส่วนท้าย: คำค้นยอดนิยม พื้นไล่ครีม→ส้มอ่อน */
+body .sr-hpanel .sr-hrel { margin: 0 -6px; padding: 12px 14px 14px; border-top: 1px solid rgba(247,147,36,.16); background: linear-gradient(120deg, #FFF8EE 0%, #FFF0DD 60%, #FFE6C7 100%); }
+body .sr-hpanel .sr-hrel:first-child { margin-top: -4px; border-top: 0; }
+body .sr-hpanel .sr-hrl { margin: 0 2px 9px; font-size: 13px; font-weight: 600; color: #8A5A22; }
+body .sr-hpanel .sr-hrl svg { width: 17px; height: 17px; fill: #F79324; }
+body .sr-hpanel .sr-opt.sr-hchip { min-height: 34px; background: rgba(255,255,255,.85); border-color: rgba(247,147,36,.28); color: #A2601C; }
+.gd-side .sr-hpanel .sr-hclk { width: 26px; height: 26px; }
+
+html.gd-dark body .gd-search.sr-box input { background: #131D2B; border-color: #2E3B4E; color: #E6EBF2; box-shadow: 0 10px 28px rgba(0,0,0,.3); }
+html.gd-dark body .gd-search.sr-box input:focus { border-color: rgba(247,147,36,.7); box-shadow: 0 0 0 4px rgba(247,147,36,.16), 0 0 22px rgba(247,147,36,.14); }
+html.gd-dark body .sr-box .sr-x { background: #223044; color: #C3CCD9; }
+html.gd-dark body .sr-sug.sr-hpanel { background: rgba(19,29,43,.97); border-color: #3A2C1C; }
+html.gd-dark body .sr-hpanel .sr-hti, html.gd-dark body .sr-hpanel .sr-hit .sr-tt { color: #E6EBF2; }
+html.gd-dark body .sr-hpanel .sr-hclr { background: transparent; color: #F5A04B; }
+html.gd-dark body .sr-hpanel .sr-opt.sr-hit:hover, html.gd-dark body .sr-hpanel .sr-opt.sr-hit.on { background: #1C2738; }
+html.gd-dark body .sr-hpanel .sr-opt.sr-hit.is-latest { background: linear-gradient(90deg, #2E2114, rgba(46,33,20,.3)); }
+html.gd-dark body .sr-hpanel .sr-hclk { background: #2A1F14; color: #D99A55; box-shadow: none; }
+html.gd-dark body .sr-hpanel .sr-hrel { background: linear-gradient(120deg, #1A1D22, #2A1F14); border-color: #2C3646; }
+html.gd-dark body .sr-hpanel .sr-hrl { color: #D9B48A; }
+html.gd-dark body .sr-hpanel .sr-opt.sr-hchip { background: #22190F; border-color: #4E361C; color: #E8BC80; }
+@media (prefers-reduced-motion: reduce) { body .gd-search.sr-box input, .sr-go, .sr-go svg { transition: none; } body .sr-hpanel .sr-hclr:hover svg { animation: none; } }
+body .gd-search.sr-box input { padding-right: 56px; }
+body .gd-search.sr-box.has-q input { padding-right: 92px; }
+.gd-side .gd-search.sr-box input { padding-right: 46px; } .gd-side .gd-search.sr-box.has-q input { padding-right: 76px; }
+.gd-side .sr-hpanel .sr-hrl { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

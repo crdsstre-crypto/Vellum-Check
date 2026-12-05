@@ -404,13 +404,13 @@
         const lab = inp.closest('.gd-search'); if (!lab || lab.querySelector('.sr-x')) return;
         lab.classList.add('sr-box');
         lab.insertAdjacentHTML('afterbegin', '<svg class="sr-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>');
-        lab.insertAdjacentHTML('beforeend', '<button type="button" class="sr-x" aria-label="ล้างคำค้น">✕</button><div class="sr-sug" role="listbox" hidden></div>'); inp.placeholder = 'พิมพ์ปัญหาของคุณ เช่น เพื่อนยืมเงินไม่คืน'; if (lab.parentElement?.classList.contains('gd-msearch')) lab.insertAdjacentHTML('afterend', '<p class="sr-hint">พิมพ์เป็นประโยคได้เลย ไม่ต้องรู้ชื่อกฎหมาย</p>');
+        lab.insertAdjacentHTML('beforeend', '<button type="button" class="sr-x" aria-label="ล้างคำค้น">✕</button><button type="button" class="sr-go" aria-label="ค้นหา"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></button><div class="sr-sug" role="listbox" hidden></div>'); inp.placeholder = 'พิมพ์ปัญหาของคุณ เช่น เพื่อนยืมเงินไม่คืน'; if (lab.parentElement?.classList.contains('gd-msearch')) lab.insertAdjacentHTML('afterend', '<p class="sr-hint">พิมพ์เป็นประโยคได้เลย ไม่ต้องรู้ชื่อกฎหมาย</p>');
         inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list'); inp.setAttribute('aria-expanded', 'false');
         const box = lab.querySelector('.sr-sug'); const sid = 'srs' + Math.random().toString(36).slice(2, 7); box.id = sid; inp.setAttribute('aria-controls', sid);
         let outT = 0;
         const close = () => { inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); if (box.hidden) return; clearTimeout(outT); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.hidden = true; return; } box.classList.add('is-out'); outT = setTimeout(() => { box.hidden = true; box.classList.remove('is-out'); }, 150); };
-        const fit = () => { const vv = window.visualViewport; if (!vv || box.hidden) return; const top = box.getBoundingClientRect().top; box.style.maxHeight = Math.max(170, Math.min(440, vv.height + vv.offsetTop - top - 12)) + 'px'; };
-        const open = html => { if (!html) return close(); clearTimeout(outT); box.classList.remove('is-out'); box.classList.toggle('sr-hpanel', /sr-hhead|sr-hrel/.test(html)); box.innerHTML = html; box.hidden = false; inp.setAttribute('aria-expanded', 'true'); fit(); setTimeout(fit, 350); };
+        const fit = (lift) => { const vv = window.visualViewport; if (!vv || box.hidden) return; let top = box.getBoundingClientRect().top; if (lift && vv.height + vv.offsetTop - top < 240 && !lab.closest('.gd-side')) { const hb = document.querySelector('.hd-wrap')?.getBoundingClientRect().bottom || 0, dy = lab.getBoundingClientRect().top - hb - 12; if (dy > 8) { window.scrollBy(0, dy); top -= dy; } } box.style.maxHeight = Math.max(170, Math.min(440, vv.height + vv.offsetTop - top - 12)) + 'px'; };
+        const open = html => { if (!html) return close(); clearTimeout(outT); box.classList.remove('is-out'); box.classList.toggle('sr-hpanel', /sr-hhead|sr-hrel/.test(html)); box.innerHTML = html; box.hidden = false; inp.setAttribute('aria-expanded', 'true'); fit(true); setTimeout(fit, 350); };
         const opt = (i, ic, label, sub, data) => `<button type="button" role="option" id="${sid}-${i}" class="sr-opt" ${data}><span class="sr-oi" aria-hidden="true">${ic}</span><span class="sr-ot"><span class="sr-tt">${label}</span>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
         const showSug = async () => {
           const v = inp.value.trim(), my = ++sugTicket;
@@ -419,12 +419,12 @@
             if (my !== sugTicket || document.activeElement !== inp) return;
             let i = 0, h = '';
             if (!v) {
-              const hq = histQ(), pop = (r.popular || []).filter(t => !hq.includes(t)).slice(0, 6);
+              const hq = histQ(), pa = (r.popular || []).length ? r.popular : HOT, pf = pa.filter(t => !hq.includes(t)), pop = (pf.length ? pf : pa).slice(0, 6);
               const CLK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
               const CHV = '<svg class="sr-hchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>';
               if (hq.length) h += `<div class="sr-hhead"><span class="sr-hti"><span class="sr-hbadge" aria-hidden="true">${CLK}</span>ค้นหาล่าสุด</span><button type="button" class="sr-hclr" data-hclr aria-label="ล้างประวัติค้นหาทั้งหมด" title="ล้างทั้งหมด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5h5v2M6.5 7l1 12.5h9l1-12.5M10.5 11v5M13.5 11v5"/></svg><span class="sr-hclr-t">ล้างทั้งหมด</span></button></div><div class="sr-hlist">`
                 + hq.map((t, n) => `<button type="button" role="option" id="${sid}-${i++}" class="sr-opt sr-hit${n === 0 ? ' is-latest' : ''}" data-sv="${esc(t)}"><span class="sr-hclk" aria-hidden="true">${CLK}</span><span class="sr-ot"><span class="sr-tt">${esc(t)}</span></span>${n === 0 ? '<span class="sr-hnew">ล่าสุด</span>' : ''}${CHV}</button>`).join('') + '</div>';
-              if (pop.length) h += `<div class="sr-hrel"><p class="sr-hrl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/></svg>${hq.length ? 'ลองค้นเรื่องอื่น' : 'คนค้นบ่อย'}</p><div class="sr-hchips">` + pop.map(t => `<button type="button" role="option" id="${sid}-${i++}" class="sr-opt sr-hchip" data-sv="${esc(t)}">${esc(t)}</button>`).join('') + '</div></div>';
+              if (pop.length) h += `<div class="sr-hrel"><p class="sr-hrl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.8 4.9L16.7 9.7l-4.9 1.8L10 16.4l-1.8-4.9L3.3 9.7l4.9-1.8z"/><path d="M18 13.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></svg>ค้นหาง่ายขึ้น ด้วยคำค้นยอดนิยม</p><div class="sr-hchips">` + pop.map(t => `<button type="button" role="option" id="${sid}-${i++}" class="sr-opt sr-hchip" data-sv="${esc(t)}">${esc(t)}</button>`).join('') + '</div></div>';
             }
             else {
               if ((r.terms || []).length) h += `<p class="sr-sh">คำค้นใกล้เคียง</p>` + r.terms.slice(0, 3).map(t => opt(i++, '🔎', markQ(t, [v]), '', `data-sv="${esc(t)}"`)).join('');
@@ -453,6 +453,7 @@
           const v = o.dataset.sv != null ? o.dataset.sv : inp.value.trim();
           $qs.forEach(x => { x.value = v; }); syncClear(); clearTimeout(tq); q = v; sType = ''; reload(); inp.blur();
         });
+        lab.querySelector('.sr-go').addEventListener('click', () => { if (!inp.value.trim()) { inp.focus(); return; } inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); });
         lab.querySelector('.sr-x').addEventListener('click', () => { $qs.forEach(x => { x.value = ''; }); syncClear(); clearTimeout(tq); q = ''; sType = ''; try { history.replaceState(history.state, '', location.pathname); } catch {} reload(); inp.focus(); });
       });
       syncClear();
