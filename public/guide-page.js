@@ -1111,7 +1111,9 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
     document.title = 'ของฉัน · เรียนรู้ · Vellum';
     $main.classList.add('is-list', 'is-mine');
     document.querySelectorAll('.gd-subnav a').forEach(a => { if (/mine=/.test(a.getAttribute('href') || '')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    const T = [['history', '🕘 ประวัติการอ่าน'], ['saved', '⭐ เรื่องที่บันทึก'], ['qs', '📌 ข้อที่บันทึก'], ['reading', '📖 อ่านค้างไว้'], ['done', '✓ อ่านจบแล้ว']];
+    const MI = { history: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', saved: '<path d="m12 4 2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/>', qs: '<path d="M9 4h6l-1 5 3 3H7l3-3zM12 12v8"/>', reading: '<path d="M4 6.5c3-1.5 5.5-1.2 8 .5 2.5-1.7 5-2 8-.5V18c-3-1.4-5.5-1.1-8 .6-2.5-1.7-5-2-8-.6z"/><path d="M12 7v11.5"/>', done: '<circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.5 5-5.2"/>' };
+    const mic = k => `<svg class="gd-mti" viewBox="0 0 24 24" aria-hidden="true">${MI[k]}</svg>`;
+    const T = [['history', 'ประวัติการอ่าน'], ['saved', 'เรื่องที่บันทึก'], ['qs', 'ข้อที่บันทึก'], ['reading', 'อ่านค้างไว้'], ['done', 'อ่านจบแล้ว']];
     if (!T.some(t => t[0] === tab)) tab = 'saved';
     let q = '', sort = 'new';
     const data = () => {
@@ -1127,7 +1129,7 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
       <h1 class="gd-mine-h">${mascot('happy', 64)}<span>ของฉัน<small>เก็บไว้ในเครื่องนี้ · ไม่ต้องล็อกอิน</small></span></h1>
       <div class="gd-mstats"></div>
       <nav class="gd-mtabs" role="tablist"></nav>
-      <div class="gd-mtools"><label class="gd-search"><span class="gd-sr">ค้นหาในของฉัน</span><input type="search" placeholder="ค้นหาในของที่บันทึกไว้" maxlength="80"></label>
+      <div class="gd-mtools"><label class="gd-search"><span class="gd-sr">ค้นหาในของฉัน</span><svg class="gd-mts-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><input type="search" placeholder="ค้นหาในของที่บันทึกไว้" maxlength="80"></label>
         <select aria-label="เรียงลำดับ"><option value="new">บันทึกล่าสุดก่อน</option><option value="old">บันทึกเก่าสุดก่อน</option><option value="upd">มีอัปเดตก่อน</option></select></div>
       <div class="gd-mres"></div><button type="button" class="gd-hclr" hidden>ล้างประวัติการอ่าน</button>
       <p class="gd-mine-lib">ตัวบทมาตราที่บันทึกในคลังกฎหมาย → <a href="/library?saved=1">เปิดคลังกฎหมาย ของฉัน</a></p>`;
@@ -1137,17 +1139,23 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
     const stats = d => {
       const cats = {}; d.done.forEach(x => { cats[x.category] = (cats[x.category] || 0) + 1; });
       const top = Object.entries(cats).sort((a, b) => b[1] - a[1]);
-      const badge = n => n >= 50 ? ['🏆', 'ผู้รู้กฎหมายประจำบ้าน'] : n >= 20 ? ['🥇', 'นักอ่านตัวยง'] : n >= 5 ? ['🥈', 'เริ่มคล่องแล้ว'] : n >= 1 ? ['🥉', 'มือใหม่ไฟแรง'] : ['🌱', 'เริ่มอ่านเรื่องแรกกัน'];
-      const [bi, bt] = badge(d.done.length), next = [1, 5, 20, 50].find(x => x > d.done.length);
-      return `<div class="gd-ms-k"><b>${d.done.length}</b><small>เรื่องที่อ่านจบ</small></div><div class="gd-ms-k"><b>${top.length}</b><small>หมวด</small></div><div class="gd-ms-k"><b>${d.qs.length}</b><small>ข้อที่บันทึก</small></div>
-        <div class="gd-ms-b"><span>${bi}</span><p><b>${bt}</b><small>${next ? `อ่านจบอีก ${toTh(next - d.done.length)} เรื่องเพื่อเลื่อนขั้น` : 'สุดยอด! ครบทุกขั้นแล้ว'}</small></p></div>
-        ${top.length ? `<div class="gd-ms-c">${top.slice(0, 6).map(([c, n]) => `<span>${esc(c)} <b>${toTh(n)}</b></span>`).join('')}</div>` : ''}`;
+      const L = [[0, 'เริ่มอ่านเรื่องแรกกัน', 'sprout'], [1, 'มือใหม่ไฟแรง', 'bronze'], [5, 'เริ่มคล่องแล้ว', 'silver'], [20, 'นักอ่านตัวยง', 'gold'], [50, 'ผู้รู้กฎหมายประจำบ้าน', 'trophy']];
+      const n = d.done.length, li = L.reduce((a, x, k) => n >= x[0] ? k : a, 0), [lo, bt, tier] = L[li], nx = L[li + 1];
+      const pc = nx ? Math.round((n - lo) / (nx[0] - lo) * 100) : 100;
+      const SI = { done: '<circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.5 5-5.2"/>', cat: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>', qs: '<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.5L6 20V5a1 1 0 0 1 1-1z"/>' };
+      const kc = (k, v, l) => `<div class="gd-ms-k is-${k}"><span class="gd-ms-i" aria-hidden="true"><svg viewBox="0 0 24 24">${SI[k]}</svg></span><b>${toTh(v)}</b><small>${l}</small></div>`;
+      const MC = { sprout: ['#B9E6C9', '#4FB37A', '#2E8A57'], bronze: ['#F6C79A', '#D9894A', '#A65A24'], silver: ['#F2F5F8', '#C3CCD6', '#8B97A5'], gold: ['#FFE7A3', '#F5BE3C', '#C98A0F'], trophy: ['#FFE7A3', '#F5BE3C', '#C98A0F'] }[tier];
+      const medal = tier === 'sprout' ? `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="56" rx="14" ry="3" fill="rgba(120,70,20,.15)"/><path d="M32 52V30" stroke="#2E8A57" stroke-width="3.5" stroke-linecap="round"/><path d="M32 34c-10 0-15-6-15-14 9 0 15 5 15 14zM32 30c0-10 6-16 16-16 0 10-6 16-16 16z" fill="url(#mdG)"/><defs><linearGradient id="mdG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${MC[0]}"/><stop offset="1" stop-color="${MC[1]}"/></linearGradient></defs></svg>`
+        : `<svg viewBox="0 0 64 64"><defs><linearGradient id="mdG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${MC[0]}"/><stop offset=".5" stop-color="${MC[1]}"/><stop offset="1" stop-color="${MC[2]}"/></linearGradient><linearGradient id="mdR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F4A6E"/><stop offset="1" stop-color="#172A43"/></linearGradient></defs><path d="M20 4h9l5 16h-9zM44 4h-9l-5 16h9z" fill="url(#mdR)"/><path d="M27 4h3l4 14h-3z" fill="#F79324"/><ellipse cx="32" cy="59" rx="13" ry="2.6" fill="rgba(120,70,20,.16)"/><circle cx="32" cy="38" r="17" fill="url(#mdG)"/><circle cx="32" cy="38" r="12.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/><path d="M32 30.5l2.3 4.7 5.1.7-3.7 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.7-3.6 5.1-.7z" fill="#fff" fill-opacity=".9"/><path d="M20 31a14 14 0 0 1 9-8" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
+      return `<div class="gd-ms-row">${kc('done', n, 'เรื่องที่อ่านจบ')}${kc('cat', top.length, 'หมวดที่อ่าน')}${kc('qs', d.qs.length, 'ข้อที่บันทึก')}</div>
+        <div class="gd-ms-b is-${tier}"><span class="gd-ms-medal" aria-hidden="true">${medal}</span><div class="gd-ms-bt"><small class="gd-ms-lv">ระดับ ${toTh(li + 1)} จาก ${toTh(L.length)}</small><b>${bt}</b><div class="gd-ms-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="ความคืบหน้าสู่ระดับถัดไป"><i style="--w:${pc}%"></i></div><small>${nx ? `อ่านจบอีก <b>${toTh(nx[0] - n)}</b> เรื่อง เพื่อเป็น “${nx[1]}”` : 'สุดยอด! ครบทุกระดับแล้ว'}</small></div></div>
+        ${top.length ? `<div class="gd-ms-c">${top.slice(0, 6).map(([c, k]) => `<span>${esc(c)} <b>${toTh(k)}</b></span>`).join('')}</div>` : ''}`;
     };
     const $stats = $main.querySelector('.gd-mstats');
     const paint = () => {
       const d = data();
       $stats.innerHTML = stats(d);
-      $tabs.innerHTML = T.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-t="${k}">${l}<b>${toTh(d[k].length)}</b></button>`).join('');
+      $tabs.innerHTML = T.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-t="${k}">${mic(k)}${l}<b>${toTh(d[k].length)}</b></button>`).join('');
       $sort.hidden = tab !== 'saved';
       $clr.hidden = tab !== 'history' || !d.history.length;
       let list = d[tab].filter(match);
@@ -1155,8 +1163,9 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
         if (sort === 'old') list = [...list].reverse();
         if (sort === 'upd') list = [...list].sort((a, b) => ((b.updated > (b.seenUpd || '')) - (a.updated > (a.seenUpd || ''))));
       }
-      const empty = { history: 'ยังไม่มีประวัติ · เปิดอ่านคู่มือสักเรื่อง แล้วจะเห็นที่นี่', saved: 'ยังไม่มีเรื่องที่บันทึก · กด ☆ บนการ์ดหรือในหน้าคู่มือ', qs: 'ยังไม่มีข้อที่บันทึก · กด ☆ ข้างคำถามในหน้าคู่มือ', reading: 'ยังไม่มีเรื่องที่อ่านค้าง', done: 'ยังไม่มีเรื่องที่อ่านจบ' }[tab];
-      $res.innerHTML = !list.length ? `<div class="gd-mempty">${mascot(q ? 'curious' : 'sleep', 90)}<p>${q ? 'ไม่พบในของที่บันทึกไว้' : empty}</p><a href="/guide">ไปดูคู่มือทั้งหมด →</a></div>`
+      const EM = { history: ['ยังไม่มีประวัติการอ่าน', 'เปิดอ่านคู่มือสักเรื่อง แล้วจะกลับมาเจอได้ที่นี่'], saved: ['ชั้นหนังสือของคุณยังว่างอยู่', 'เริ่มบันทึกคู่มือที่สนใจ เพื่อกลับมาอ่านได้ทุกเมื่อ', 'กด ☆ บนการ์ดหรือในหน้าคู่มือเพื่อบันทึก'], qs: ['ยังไม่มีข้อที่บันทึก', 'เก็บคำถามที่ตรงกับเรื่องของคุณไว้ทีละข้อ', 'กด ☆ ข้างคำถามในหน้าคู่มือ'], reading: ['ยังไม่มีเรื่องที่อ่านค้าง', 'เรื่องที่เปิดอ่านแล้วยังไม่จบ จะมารออยู่ตรงนี้'], done: ['ยังไม่มีเรื่องที่อ่านจบ', 'อ่านคู่มือจนจบสักเรื่อง เพื่อเริ่มสะสมระดับ'] }[tab];
+      const [et, ed, eh] = q ? ['ไม่พบในของที่บันทึกไว้', `ลองคำอื่นแทน “${esc($q.value.trim())}” หรือดูคู่มือทั้งหมด`] : EM;
+      $res.innerHTML = !list.length ? `<div class="gd-mempty"><span class="gd-me-art" aria-hidden="true"><i></i>${mascot(q ? 'curious' : 'sleep', 96)}</span><h2>${et}</h2><p>${ed}</p>${eh ? `<small>${eh}</small>` : ''}<a class="gd-me-cta" href="/guide">ไปค้นหาคู่มือ<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></a></div>`
         : tab === 'qs' ? `<div class="gd-qs-list">${list.map(qItem).join('')}</div>`
         : tab === 'history' ? histGroups(list)
         : `<div class="gd-grid">${list.map(x => lcard({ ...x, _snap: 1 })).join('')}</div>`;
