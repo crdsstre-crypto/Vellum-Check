@@ -44,3 +44,34 @@ def INDOORBG(fy=146):
             + boards + f'<rect y="{fy}" width="360" height="{180-fy}" fill="url(#bfyfl\'+k+\')"/>')
 INDEFS = ('<radialGradient id="bfylite\'+k+\'" cx=".18" cy=".1" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>'
           '<linearGradient id="bfyfl\'+k+\'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".08"/><stop offset=".3" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>')
+
+def HOUSE(x, y, s=1, wall='#fff6e6', roof='#c75b4a', trim='#8a4a32'):
+    """บ้านไทยยกพื้นเล็ก: หลังคาจั่วมีเงา ชายคา หน้าต่างบานเปิด ประตูไม้ บันได กระถางต้นไม้ (จุดอ้างอิง = กลางฐาน)"""
+    return (f'<g transform="translate({x} {y}) scale({s})">'
+            '<ellipse cx="0" cy="1" rx="58" ry="4" fill="#000" opacity=".12"/>'
+            '<rect x="-44" y="-12" width="88" height="12" fill="#a07656"/><path d="M-40 -12v12M-14 -12v12M14 -12v12M40 -12v12" stroke="#7a5438" stroke-width="3"/>'
+            '<rect x="-46" y="-56" width="92" height="44" fill="' + wall + '"/>'
+            '<rect x="-46" y="-56" width="92" height="44" fill="url(#hsw\'+k+\')"/>'
+            + ''.join(f'<path d="M-46 {yy}h92" stroke="#000" stroke-opacity=".05"/>' for yy in range(-50, -12, 6)) +
+            '<path d="M-58 -54L0 -92L58 -54z" fill="' + roof + '"/><path d="M0 -92L58 -54H20z" fill="#000" opacity=".14"/>'
+            '<path d="M-62 -52L0 -94L62 -52" stroke="' + trim + '" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<path d="M-6 -82h12v10h-12z" fill="#fff" opacity=".6"/><path d="M-46 -56h92v4h-92z" fill="#000" opacity=".1"/>'
+            '<rect x="-36" y="-46" width="22" height="18" rx="1.5" fill="#bfe3f2" stroke="' + trim + '" stroke-width="2.2"/><path d="M-25 -46v18M-36 -37h22" stroke="' + trim + '" stroke-width="1.4"/><path d="M-34 -44l6 0-8 8z" fill="#fff" opacity=".7"/>'
+            '<rect x="14" y="-46" width="22" height="18" rx="1.5" fill="#bfe3f2" stroke="' + trim + '" stroke-width="2.2"/><path d="M25 -46v18M14 -37h22" stroke="' + trim + '" stroke-width="1.4"/><path d="M16 -44l6 0-8 8z" fill="#fff" opacity=".7"/>'
+            '<rect x="-8" y="-44" width="16" height="32" rx="1.5" fill="#9a6440"/><path d="M-4 -40v24M4 -40v24" stroke="#000" stroke-opacity=".15"/><circle cx="5" cy="-27" r="1.3" fill="#f2c94c"/>'
+            '<path d="M-10 -12h20l4 12h-28z" fill="#b08664"/><path d="M-11 -8h22M-12 -4h24" stroke="#7a5438" stroke-width="1"/>'
+            '<path d="M-52 -2q-2-10 4-14q6 4 4 14z" fill="#c9774f"/><circle cx="-50" cy="-18" r="7" fill="#5fa04a"/><circle cx="-46" cy="-22" r="5" fill="#7cbf5e"/>'
+            '<path d="M48 -2q-2-10 4-14q6 4 4 14z" fill="#c9774f"/><circle cx="50" cy="-18" r="7" fill="#5fa04a"/><circle cx="54" cy="-22" r="5" fill="#7cbf5e"/>'
+            '</g>')
+HOUSEDEFS = '<linearGradient id="hsw\'+k+\'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>'
+
+def TREE(x, y, s=1):
+    """ต้นไม้ใหญ่พุ่มกลมซ้อนชั้น ลำต้นมีกิ่ง (จุดอ้างอิง = โคนต้น)"""
+    return (f'<g transform="translate({x} {y}) scale({s})">'
+            '<ellipse cx="0" cy="1" rx="30" ry="4" fill="#000" opacity=".12"/>'
+            '<path d="M-6 0q2-30 -2-52M6 0q-2-30 4-52" stroke="none"/><path d="M-7 0q3-28 -1-56h12q-3 28 3 56z" fill="#7a5236"/>'
+            '<path d="M-1 -30q-10-6 -16-16M2 -38q10-4 14-14" stroke="#7a5236" stroke-width="4" fill="none" stroke-linecap="round"/>'
+            '<path d="M-3 -8q2-20 0-40" stroke="#5a3a24" stroke-width="1" opacity=".5" fill="none"/>'
+            '<circle cx="-18" cy="-60" r="20" fill="#3f8a3e"/><circle cx="16" cy="-62" r="22" fill="#3f8a3e"/><circle cx="0" cy="-80" r="22" fill="#4c9a48"/>'
+            '<circle cx="-10" cy="-86" r="12" fill="#6cb55a"/><circle cx="12" cy="-72" r="10" fill="#6cb55a" opacity=".8"/><circle cx="-24" cy="-66" r="8" fill="#6cb55a" opacity=".7"/>'
+            '<circle cx="20" cy="-50" r="10" fill="#2f6e30" opacity=".6"/></g>')
