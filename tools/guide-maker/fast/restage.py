@@ -1804,6 +1804,61 @@ RECIPES[:0] = [
  ('land-allot-cancel-project', 'cndone', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 64) + torndoc2(114, 76), 132, 1.2) + sign2(226, 'สั่งยกเลิกแล้ว', 'ใบอนุญาตสิ้นผล', '#5a6a7a')),
 ]
 
+# ชุด v21 (เรื่อง 573–579)
+def sootwall(x, y=146, w=80):
+    return f'<rect x="{x}" y="{y-70}" width="{w}" height="70" fill="#d8ccb8"/><path d="M{x+10} {y-30}q10-40 30-36q20 4 30-10" fill="#3a3a40" opacity=".35"/><path d="M{x+20} {y-20}q6-26 22-28" fill="#2a2a30" opacity=".3"/>' + stove(x+w/2, y)
+def bell(x, y=116):
+    return f'<path d="M{x-7} {y}q0-10 7-10t7 10z" fill="#e8c04a"/><rect x="{x-9}" y="{y-1}" width="18" height="2" rx="1" fill="#c8a03a"/><circle cx="{x}" cy="{y-11}" r="1.6" fill="#c8a03a"/>'
+def keyrack(x, y):
+    return f'<rect x="{x}" y="{y}" width="40" height="26" rx="2" fill="#a0683a"/>' + ''.join(f'<circle cx="{x+7+(i%4)*9}" cy="{y+6+(i//4)*12}" r="1.4" fill="#e8c04a"/><path d="M{x+7+(i%4)*9} {y+7+(i//4)*12}v5" stroke="#c8a03a" stroke-width="1.6"/>' for i in range(8))
+def gel(x, y=116):
+    return f'<rect x="{x-5}" y="{y-14}" width="10" height="14" rx="2" fill="#bfe8f0"/><rect x="{x-3}" y="{y-20}" width="6" height="6" fill="#3d7ea6"/><path d="M{x+3} {y-19}h5" stroke="#3d7ea6" stroke-width="2"/>'
+def mask(x, y=116):
+    return f'<path d="M{x-9} {y-2}q9 4 18 0v-8q-9-3-18 0z" fill="#cfe6f5"/><path d="M{x-9} {y-6}q-4 0-4-3M{x+9} {y-6}q4 0 4-3" stroke="#8ab0c8" fill="none"/><path d="M{x-6} {y-7}h12M{x-6} {y-4}h12" stroke="#a8c8dc" stroke-width=".6"/>'
+def flashlight(x, y=116):
+    return f'<rect x="{x-12}" y="{y-6}" width="16" height="6" rx="2" fill="#3a3a42"/><path d="M{x+4} {y-7}h4v8h-4z" fill="#5a5f6a"/><path d="M{x+8} {y-7}l20-6v18l-20-4z" fill="#fff6c8" opacity=".5"/>'
+def woodsign(x, y=146, t='เกสต์เฮาส์'):
+    return shadow(x, y, 20, .14) + f'<path d="M{x-16} {y}v-40M{x+16} {y}v-40" stroke="#6a4426" stroke-width="3"/><g filter="{SH}"><rect x="{x-30}" y="{y-56}" width="60" height="20" rx="3" fill="#a0683a"/></g><rect x="{x-27}" y="{y-53}" width="54" height="14" rx="2" fill="none" stroke="#e8c890" stroke-width=".8"/><text x="{x}" y="{y-43}" font-size="7" text-anchor="middle" fill="#fff6dc" font-weight="900" font-family="sans-serif">{t}</text>'
+def firemap2(x, y, w=40, h=30):
+    return f'<g filter="{SH}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="1.5" fill="#fff"/></g><rect x="{x}" y="{y}" width="{w}" height="6" fill="#c0392b"/><path d="M{x+4} {y+12}h{w-8}v{h-16}h-{w-8}z M{x+w/2} {y+12}v{h-16}" stroke="#8a8f9a" fill="none"/><path d="M{x+8} {y+20}h{w/2}l-4-3M{x+8+w/2} {y+20}l-4 3" stroke="#2e8a4a" stroke-width="1.6" fill="none"/><circle cx="{x+9}" cy="{y+22}" r="1.6" fill="#c0392b"/>'
+def boxsign(x, y=146):
+    return f'<path d="M{x-40} {y-80}h40" stroke="#5a5f6a" stroke-width="3"/><g filter="{SH}"><rect x="{x-6}" y="{y-96}" width="54" height="32" rx="3" fill="#f2c832"/></g><rect x="{x-3}" y="{y-93}" width="48" height="26" rx="2" fill="#fff6c8"/><text x="{x+21}" y="{y-77}" font-size="7" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">ก๋วยเตี๋ยว</text><path d="M{x} {y-64}l-6 14M{x+40} {y-64}l6 14" stroke="#5a5f6a" stroke-width="1.6"/>'
+def sidewalk(x0, x1, y=150):
+    return f'<rect x="{x0}" y="{y-6}" width="{x1-x0}" height="6" fill="#c8c4bc"/>' + ''.join(f'<path d="M{x} {y-6}v6" stroke="#a8a49c"/>' for x in range(int(x0), int(x1), 16))
+def holewall(x, y=146, w=90):
+    return f'<rect x="{x}" y="{y-80}" width="{w}" height="80" fill="#e8dcc8"/><path d="M{x+w*.25:.0f} {y}v-50l8-8 6 4 10-6 8 6 6-2v56z" fill="#5a4a3a" opacity=".55"/>' + ''.join(f'<rect x="{x+w*.2+i*7:.0f}" y="{y-6-(i%2)*4}" width="6" height="5" fill="#a8a49c"/>' for i in range(6))
+def foldtable(x, y=146):
+    return shadow(x, y, 18, .14) + f'<rect x="{x-18}" y="{y-24}" width="36" height="3" rx="1" fill="#e8e0d0"/><path d="M{x-14} {y}l20-21M{x+14} {y}l-20-21" stroke="#8a8f9a" stroke-width="1.6"/>'
+def ropebarrier(x0, x1, y=146):
+    return ''.join(f'<rect x="{x-2}" y="{y-34}" width="4" height="34" fill="#c8a040"/><circle cx="{x}" cy="{y-35}" r="3" fill="#e8c04a"/><ellipse cx="{x}" cy="{y}" rx="7" ry="2" fill="#a8802a"/>' for x in (x0, x1)) + f'<path d="M{x0} {y-30}q{(x1-x0)/2} 12 {x1-x0} 0" stroke="#c0392b" stroke-width="3" fill="none"/>'
+def mezzanine(x, y=146):
+    return f'<rect x="{x-40}" y="{y-60}" width="80" height="5" fill="#8a5a32"/><path d="M{x+30} {y-55}v55" stroke="#6a4426" stroke-width="3"/>' + ''.join(f'<path d="M{x-36+i*7} {y-6-i*7}h10" stroke="#a87a4a" stroke-width="3"/>' for i in range(8))
+def wetwall(x, y=146, w=60):
+    return f'<rect x="{x}" y="{y-80}" width="{w}" height="80" fill="#e0d8cc"/><path d="M{x+w/2} {y-80}v80" stroke="#b8b0a4" stroke-width="3"/><path d="M{x+w/2-14} {y-40}q6 20 14 30q8-14 12-34" fill="#8a9aa8" opacity=".35"/>' + drips(x+w/2-4, y-14, 2)
+RECIPES[:0] = [
+ ('guesthouse-close-fire-fee', 'clfire', (-20, 380), lambda: BG('kitchen', 'R') + big(sootwall(178, 146, 82), 218, 1.05) + sign2(124, 'ที่พักไฟไหม้', 'แจ้งภายใน 15 วัน', '#c0392b')),
+ ('guesthouse-close-fire-fee', 'clquit', (-20, 380), lambda: BG('home', 'L') + big(suitcase(108) + suitcase(132, 146, '#e8833a') + calendar6(150, 82).replace('6 เดือน', '15 วัน') + teaktable(166, 146, 30), 136, 1.1) + sign2(226, 'จะเลิกกิจการ', 'แจ้งล่วงหน้า ≥ 15 วัน', '#e07f1f')),
+ ('guesthouse-close-fire-fee', 'clannual', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + unpaidbill(112, 82) + moneyjar(152, 116, '+5%'), 132, 1.15) + sign2(226, 'ค้างค่าธรรมเนียมรายปี', 'เพิ่ม 5% ต่อเดือน', '#c0392b')),
+ ('hotel-guest-register-fines', 'rgcheckin', (-20, 380), lambda: BG('home', 'R') + keyrack(204, 70) + big(counter(184, 76, '#e8d8b8', '#8a5a32') + bell(204, 118) + doc2(226, 86, 'บัตรผู้พัก', '#3d7ea6'), 222, 1.05) + sign2(124, 'ลงทะเบียนผู้พัก', 'ทันทีที่เข้าพัก', '#3d7ea6')),
+ ('hotel-guest-register-fines', 'rgsend', (-20, 380), lambda: BG('condo', 'L') + big(postbox(118) + teaktable(160, 146, 40) + regmail(146, 98), 136, 1.1) + sign2(226, 'ส่งสำเนาทะเบียน', 'ให้นายทะเบียนทุกสัปดาห์', '#3d7ea6')),
+ ('hotel-guest-register-fines', 'rgfake', (-20, 380), lambda: BG('home', 'L') + big(counter(100, 64, '#e8d8b8', '#8a5a32', y=122) + idcard(124, 113, -3) + magnifier(150, 112, 6, 80), 132, 1.1) + sign2(226, 'แขกแจ้งเท็จในบัตร', 'คุกไม่เกิน 1 เดือน', '#c0392b')),
+ ('guesthouse-refuse-guest', 'rfwhy', (-20, 380), lambda: BG('outdoor', 'R') + big(woodsign(214, 146, 'รีสอร์ต') + streetlamp(256), 222, 1.0) + sign2(124, 'ปฏิเสธแขกได้', 'ตาม 4 เหตุในกฎหมาย', '#3d7ea6')),
+ ('guesthouse-refuse-guest', 'rfsick', (-20, 380), lambda: BG('home', 'L') + big(counter(100, 64, '#eef6fa', '#3aa86a', y=122) + gel(116, 122) + mask(136, 122) + landline(156, 122), 132, 1.1) + sign2(226, 'รับแขกป่วยไว้', 'ต้องแจ้งสาธารณสุข', '#3aa86a')),
+ ('guesthouse-refuse-guest', 'rfpolice', (-20, 380), lambda: BG('condo', 'L') + big(roomdoors(98, 2), 134, 1.0) + sign2(226, 'สงสัยมั่วสุม', 'แจ้งตำรวจทันที', '#c0392b')),
+ ('hotel-signs-fire-map-fines', 'sglist', (-20, 380), lambda: BG('home', 'R') + big(woodsign(200) + certframe(228, 70), 220, 1.05) + sign2(124, 'ชื่อ ใบอนุญาต ราคา', 'ต้องติดให้เห็นชัด', '#3d7ea6')),
+ ('hotel-signs-fire-map-fines', 'sgfire', (-20, 380), lambda: BG('home', 'L') + exitsign(166, 74) + big(door204(132, 146, '201', False) + firemap2(118, 90, 28, 22), 132, 1.05) + sign2(226, 'แผนผังหนีไฟ', 'ต้องติดทุกห้อง', '#c0392b')),
+ ('hotel-signs-fire-map-fines', 'sgcover', (-20, 380), lambda: BG('office', 'L') + big(suitcase(100) + daydial(138, '90', 'วัน', 146, '#7a5ab0'), 124, 1.0) + sign2(226, 'ให้คนทำแทน ≤ 90 วัน', 'แจ้งภายใน 3 วัน', '#7a5ab0')),
+ ('shop-sign-is-building', 'sbsize', (-20, 380), lambda: BG('noodle', 'R') + sidewalk(170, 290) + big(boxsign(196), 214, 1.0) + sign2(124, 'ป้ายเกิน 1 ตร.ม.', 'หรือหนักเกิน 10 กก.', '#e07f1f')),
+ ('shop-sign-is-building', 'sbpermit', (-20, 380), lambda: BG('gov', 'L') + big(counter(100, 64, '#e8eef6', '#2e4a7a', y=122) + blueprint(112, 88, 36, 28) + stamp(154, 120), 132, 1.1) + sign2(226, 'ป้ายที่เป็นอาคาร', 'ต้องขอ / แจ้งก่อน', '#2e4a7a')),
+ ('shop-sign-is-building', 'sbdouble', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 64) + calc(116, 116) + label(150, 104, '× 2', bg='#c0392b', fg='#fff', fs=8), 132, 1.2) + sign2(226, 'อาคารพาณิชย์ผิด', 'โทษเพิ่มเป็น 2 เท่า', '#c0392b')),
+ ('shop-contractor-who-liable', 'ctwho', (-20, 380), lambda: BG('outdoor', 'R') + big(holewall(178, 146, 86) + hardhat(258), 218, 1.0) + sign2(124, 'รื้อใกล้ทางเท้า < 2 ม.', 'ต้องขออนุญาต', '#c0392b')),
+ ('shop-contractor-who-liable', 'ctdouble', (-20, 380), lambda: BG('outdoor', 'L') + big(foldtable(128) + doc2(116, 86, 'สัญญาจ้าง', '#e07f1f') + hardhat(152, 146), 132, 1.2) + sign2(226, 'ผู้รับเหมาทำผิด', 'โทษเพิ่ม 2 เท่า', '#c0392b')),
+ ('shop-contractor-who-liable', 'ctcompany', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 70) + nameplate(116) + nameplate(148, 116, 'บริษัท'), 132, 1.2) + sign2(226, 'กรรมการสั่ง / ละเว้น', 'ต้องรับโทษด้วย', '#c0392b')),
+ ('shop-stop-order-still-open', 'sostop', (-20, 380), lambda: BG('menu:ชาบู', 'R') + big(mezzanine(214) + ropebarrier(184, 244), 214, 1.0) + sign2(124, 'ระงับ + ห้ามใช้', 'และต้องติดป้าย', '#c0392b')),
+ ('shop-stop-order-still-open', 'soopen', (-20, 380), lambda: BG('shop', 'L') + big(daydial(126, '3', 'หมื่น/วัน', 146, '#c0392b'), 126, 1.4) + sign2(226, 'ยังฝ่าฝืนใช้ต่อ', 'ปรับ ≤ 30,000 ต่อวัน', '#c0392b')),
+ ('shop-stop-order-still-open', 'soneighbor', (-20, 380), lambda: BG('shop', 'L') + big(wetwall(100, 146, 70) + pail(184), 140, 1.0) + sign2(226, 'เพื่อนบ้านเดือดร้อน', '= ผู้เสียหาย', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

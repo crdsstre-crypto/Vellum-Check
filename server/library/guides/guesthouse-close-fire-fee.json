@@ -135,8 +135,8 @@
       "panel": {
         "scene": "clannual",
         "mood": "cross+think+coin+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ค้างจ่าย **+5%/เดือน**"
       },
       "items": [

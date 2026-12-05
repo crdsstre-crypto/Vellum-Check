@@ -125,8 +125,8 @@
       "panel": {
         "scene": "rfpolice",
         "mood": "scratch+relief+pen+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "สงสัยมั่วสุม → **แจ้งตำรวจทันที**"
       },
       "items": [

@@ -135,8 +135,8 @@
       "panel": {
         "scene": "rgfake",
         "mood": "point+smile+clip+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "แจ้งเท็จในบัตร → **คุก ≤ 1 เดือน**"
       },
       "items": [
