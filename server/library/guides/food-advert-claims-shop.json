@@ -135,8 +135,8 @@
       "panel": {
         "scene": "fainspect",
         "mood": "point+star+coin+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขัดขวางเจ้าหน้าที่ **คุก ≤ 1 เดือน**"
       },
       "items": [

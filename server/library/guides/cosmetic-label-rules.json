@@ -125,8 +125,8 @@
       "panel": {
         "scene": "klfix",
         "mood": "wave+firm+shield+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ร้านขาย **ก็โดนแต่เบากว่า**"
       },
       "items": [

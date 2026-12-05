@@ -1439,6 +1439,31 @@ RECIPES[:0] = [
  ('food-factory-license-3yr', 'fqstaff', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(152, 146, 64) + bowls(140, 116, 2) + idcard(174, 107, -3), 152, 1.22) + sign2(226, 'ลูกจ้างทำผิด', 'เจ้าของรับผิดด้วย', '#c0392b')),
 ]
 
+# ชุด v13 (เรื่อง 629–635)
+RECIPES[:0] = [
+ ('food-impure-fake-shop', 'fdimpure', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(218, 146, 60) + foodbox(206, 116) + bowls(236, 116, 1), 218, 1.08) + sign2(124, 'เก็บไม่สะอาด', '= อาหารไม่บริสุทธิ์', '#c0392b')),
+ ('food-impure-fake-shop', 'fdfake', (-20, 380), lambda: BG('shop', 'L') + big(counter(112, 80, '#f2e2c8', '#8a5a32') + foodbox(130, 112) + seizetag(160, 108), 152, 1.22) + sign2(226, 'ผสมแล้วขายเป็นของแท้', '= อาหารปลอม', '#c0392b')),
+ ('food-impure-fake-shop', 'fdstandard', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + cashstack(152, 116, '50,000'), 152, 1.22) + sign2(226, 'ผิดมาตรฐาน', 'ปรับไม่เกิน 5 หมื่น', '#c0392b')),
+ ('food-advert-claims-shop', 'faclaim', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(218, 146, 60) + foodbox(206, 116) + doc2(232, 80, 'โฆษณา', '#c0392b'), 218, 1.08) + sign2(124, 'โฆษณาเกินจริง', 'คุกไม่เกิน 3 ปี', '#c0392b')),
+ ('food-advert-claims-shop', 'faapprove', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(126, 146, 60) + doc2(106, 80, 'ขออนุญาต', '#2e8a6a') + stamp(146, 116), 126, 1.15) + sign2(226, 'โฆษณาสรรพคุณ', 'ส่ง อย. ตรวจก่อน', '#2e8a6a')),
+ ('food-advert-claims-shop', 'fainspect', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 64) + idcard(122, 107, -3), 124, 1.12) + sign2(226, 'ขัดขวางเจ้าหน้าที่', 'คุกไม่เกิน 1 เดือน', '#c0392b')),
+ ('accounting-books-shop-company', 'acduty', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 60) + ledger(196, 98) + certframe(236, 82), 218, 1.08) + sign2(124, 'ห้าง / บริษัท', 'ทำบัญชีตั้งแต่วันจด', '#3d7ea6')),
+ ('accounting-books-shop-company', 'ackeep', (-20, 380), lambda: BG('office', 'L') + big(daydial(134, '15', 'วัน', 146, '#3d7ea6'), 134, 1.5) + sign2(226, 'เอกสารบัญชีหาย', 'แจ้งใน 15 วัน', '#3d7ea6')),
+ ('accounting-books-shop-company', 'acfalse', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + seizetag(176, 111), 152, 1.22) + sign2(226, 'ลงบัญชีเท็จ', 'คุกไม่เกิน 3 ปี', '#c0392b')),
+ ('cosmetic-notify-handmade', 'knnotify', (-20, 380), lambda: BG('cosmetic', 'R') + big(teaktable(218, 146, 60) + bowls(206, 116, 1) + soaps(236, 116), 218, 1.08) + sign2(124, 'แบ่งใส่ตลับขาย', 'ถือว่าผลิต', '#c85a8a')),
+ ('cosmetic-notify-handmade', 'knexpire', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 64) + certframe(98, 82) + calendar6(122, 82).replace('6 เดือน', '3 ปี'), 124, 1.12) + sign2(226, 'ใบรับจดแจ้ง', 'มีอายุ 3 ปี', '#7a5ab0')),
+ ('cosmetic-notify-handmade', 'knsample', (-20, 380), lambda: BG('cosmetic', 'L') + big(teaktable(152, 146, 64) + soaps(140, 116) + doc2(162, 80, 'จดแจ้ง', '#c85a8a'), 152, 1.22) + sign2(226, 'รับจ้างผลิต', 'ก็ต้องจดแจ้ง', '#c85a8a')),
+ ('cosmetic-label-rules', 'klthai', (-20, 380), lambda: BG('cosmetic', 'R') + big(teaktable(218, 146, 60) + soaps(206, 116) + doc2(236, 80, 'ฉลากไทย', '#2e8a6a'), 218, 1.08) + sign2(124, 'ฉลากต้องภาษาไทย', 'และมีครบทุกข้อ', '#2e8a6a')),
+ ('cosmetic-label-rules', 'klmust', (-20, 380), lambda: BG('warehouse', 'L') + big(crate(140, 146, w=44, h=28) + crate(150, 118, w=34, h=24), 152, 1.22) + sign2(226, 'สินค้านำเข้า', 'ติดฉลากไทยก่อนขาย', '#3d7ea6')),
+ ('cosmetic-label-rules', 'klfix', (-20, 380), lambda: BG('cosmetic', 'L') + big(counter(112, 80, '#fde2ec', '#b85a8a') + soaps(140, 112), 152, 1.22) + sign2(226, 'ร้านขายก็ผิด', 'แต่โทษเบากว่า', '#e07f1f')),
+ ('cosmetic-unsafe-fake', 'kfunsafe', (-20, 380), lambda: BG('cosmetic', 'R') + big(teaktable(218, 146, 60) + soaps(208, 116) + seizetag(240, 111), 218, 1.08) + sign2(124, 'ใส่สารห้ามใช้', 'คุกไม่เกิน 5 ปี', '#c0392b')),
+ ('cosmetic-unsafe-fake', 'kffake', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 64) + soaps(112, 116) + magnifier(148, 110, 6, 80), 124, 1.12) + sign2(226, 'สารสำคัญขาด >20%', '= เครื่องสำอางปลอม', '#c0392b')),
+ ('cosmetic-unsafe-fake', 'kfstandard', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + cashstack(152, 116, '40,000'), 152, 1.22) + sign2(226, 'ผิดมาตรฐาน', 'ปรับไม่เกิน 4 หมื่น', '#c0392b')),
+ ('cosmetic-reseller-rules', 'krsell', (-20, 380), lambda: BG('cosmetic', 'R') + big(counter(186, 72, '#fde2ec', '#b85a8a') + soaps(222, 112), 222, 1.08) + sign2(124, 'แค่ขายก็ผิด', 'ถ้าไม่ได้จดแจ้ง', '#c0392b')),
+ ('cosmetic-reseller-rules', 'krexpired', (-20, 380), lambda: BG('cosmetic', 'L') + big(teaktable(124, 146, 64) + soaps(112, 116) + calendar6(128, 82).replace('6 เดือน', 'หมดอายุ'), 124, 1.12) + sign2(226, 'ขายของหมดอายุ', 'ปรับไม่เกิน 1 หมื่น', '#c0392b')),
+ ('cosmetic-reseller-rules', 'krfine', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + soaps(140, 116) + padlock(176, 109), 152, 1.22) + sign2(226, 'ขายครีมสารห้ามใช้', 'คุกไม่เกิน 3 ปี', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
