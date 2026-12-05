@@ -339,10 +339,72 @@ def bowls(x, y=112, n=2):
     return ''.join(f'<path d="M{x+i*18-8} {y-7}h16q-1 7-8 7t-8-7z" fill="#f6f2ea"/><path d="M{x+i*18-7} {y-7}h14" stroke="#c8602a" stroke-width="2"/>' + steam(x+i*18, y-10) for i in range(n))
 def deskwin(x, y=70):
     return window(x, y, 60, 46)
+def ringbox(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-9}" y="{y-9}" width="18" height="9" rx="2" fill="#c0392b"/></g><path d="M{x-9} {y-9}q9-12 18 0z" fill="#a0302a"/><circle cx="{x}" cy="{y-11}" r="3.6" fill="none" stroke="#e8c04a" stroke-width="1.6"/><circle cx="{x}" cy="{y-15}" r="1.6" fill="#cfefff"/>'
+def torndoc(x, y):
+    return (f'<g transform="rotate(-8 {x+10} {y+18})"><g filter="{SH}"><path d="M{x} {y}h18l-3 10 4 8-3 10 2 10h-18z" fill="#fffdf6"/></g><rect x="{x+3}" y="{y+5}" width="10" height="2" fill="#3a7a4a"/></g>'
+            f'<g transform="rotate(10 {x+30} {y+20})"><g filter="{SH}"><path d="M{x+22} {y+2}h16v38h-16l2-10-4-8 3-10z" fill="#fffdf6"/></g><rect x="{x+26}" y="{y+12}" width="9" height="1.6" fill="#c8bfae"/></g>')
+def hospitalbed(x, y=146):
+    return (shadow(x, y, 36, .14) + f'<rect x="{x-34}" y="{y-24}" width="68" height="8" rx="2" fill="#e8eef4"/><rect x="{x-32}" y="{y-30}" width="64" height="7" rx="3" fill="#cfe6f5"/>'
+            f'<rect x="{x-36}" y="{y-40}" width="4" height="40" fill="#a8b0b8"/><rect x="{x+32}" y="{y-32}" width="4" height="32" fill="#a8b0b8"/><rect x="{x-30}" y="{y-36}" width="16" height="7" rx="3" fill="#fff"/>'
+            f'<circle cx="{x-26}" cy="{y-3}" r="3" fill="#5a5f6a"/><circle cx="{x+26}" cy="{y-3}" r="3" fill="#5a5f6a"/>')
+def monitor(x, y=146):
+    return (shadow(x, y, 8, .14) + f'<rect x="{x-1.6}" y="{y-44}" width="3.2" height="44" fill="#8a8f9a"/><g filter="{SH}"><rect x="{x-14}" y="{y-66}" width="28" height="22" rx="2.4" fill="#2a2a32"/></g>'
+            f'<path d="M{x-11} {y-55}h5l2-6 3 12 3-9 2 3h7" stroke="#5af08a" stroke-width="1.4" fill="none"/>')
+def tanks(x, y=146, n=2):
+    return shadow(x+n*14, y, n*16, .15) + ''.join(f'<g filter="{SH}"><rect x="{x+i*28}" y="{y-56}" width="24" height="56" rx="10" fill="#cfe6f5"/></g><rect x="{x+i*28}" y="{y-36}" width="24" height="4" fill="#3d7ea6"/><path d="M{x+i*28+12} {y-56}v-8h10" stroke="#8a8f9a" stroke-width="2.4" fill="none"/>' for i in range(n))
+def forklift(x, y=146):
+    return (shadow(x, y, 26, .18) + f'<circle cx="{x-12}" cy="{y-6}" r="6" fill="#2a2a30"/><circle cx="{x+12}" cy="{y-6}" r="6" fill="#2a2a30"/>'
+            f'<g filter="{SH}"><path d="M{x-20} {y-8}v-14h30l6 14z" fill="#f2b632"/></g><path d="M{x-16} {y-22}v-22h18v22" stroke="#3a3a42" stroke-width="2.4" fill="none"/><path d="M{x+18} {y}v-44M{x+18} {y-2}h14" stroke="#5a5f6a" stroke-width="3"/>')
+def pallets(x, y=146, n=2):
+    return ''.join(f'<rect x="{x}" y="{y-6-i*24}" width="40" height="6" fill="#c8945a"/><rect x="{x+2}" y="{y-24-i*24}" width="36" height="18" fill="#d8b080"/><path d="M{x+20} {y-24-i*24}v18" stroke="#c09060"/>' for i in range(n)) + shadow(x+20, y, 22, .15)
+def cans(x, y=146):
+    return ''.join(f'<rect x="{x+i*7}" y="{y-10}" width="6" height="10" rx="1.4" fill="{c}"/><rect x="{x+i*7}" y="{y-10}" width="6" height="2" fill="#d8dee4"/>' for i, c in enumerate(['#2e8a4a', '#e8c04a'])) + f'<g transform="rotate(80 {x+20} {y-3})"><rect x="{x+17}" y="{y-8}" width="6" height="10" rx="1.4" fill="#2e8a4a"/></g>'
+def moneybag(x, y=116, t='≤1'):
+    return f'<g filter="{SH}"><path d="M{x-11} {y}q-3-14 6-18l-3-5h16l-3 5q9 4 6 18z" fill="#d8b070"/></g><path d="M{x-5} {y-18}h10" stroke="#8a6a3a" stroke-width="2"/><text x="{x}" y="{y-5}" font-size="6.4" text-anchor="middle" fill="#6a4a1a" font-weight="900" font-family="sans-serif">{t}</text>'
+def cctv(x, y):
+    return f'<path d="M{x} {y}v6" stroke="#8a8f9a" stroke-width="2"/><g transform="rotate(14 {x} {y+6})"><rect x="{x-4}" y="{y+5}" width="18" height="8" rx="2" fill="#e8eef2"/><circle cx="{x+12}" cy="{y+9}" r="2.4" fill="#2a2a32"/><circle cx="{x-1}" cy="{y+9}" r="1.2" fill="#d9363e"/></g>'
+def door204(x, y=146, no='204', ajar=True):
+    return (f'<rect x="{x-20}" y="{y-76}" width="40" height="76" fill="#5a4a6a"/><g filter="{SH}"><path d="M{x-18} {y}v-74h{30 if ajar else 36}l{6 if ajar else 0} 4v70z" fill="#a0683a"/></g>'
+            f'<circle cx="{x+8}" cy="{y-36}" r="2" fill="#e8c04a"/><rect x="{x-8}" y="{y-68}" width="16" height="7" rx="1" fill="#fffdf6"/><text x="{x}" y="{y-62.6}" font-size="5" text-anchor="middle" fill="#2a2a32" font-weight="900" font-family="sans-serif">{no}</text>')
+def xray(x, y=146):
+    return (shadow(x+20, y, 40, .15) + f'<rect x="{x-20}" y="{y-14}" width="80" height="8" rx="2" fill="#5a5f6a"/><path d="M{x-20} {y-6}v6M{x+56} {y-6}v6" stroke="#4a4f5a" stroke-width="3"/>'
+            f'<g filter="{SH}"><path d="M{x} {y-14}v-30h40v30z" fill="#a8b8c8"/></g><rect x="{x+4}" y="{y-40}" width="32" height="18" rx="1" fill="#2a3a4a"/><path d="M{x+4} {y-30}h32" stroke="#5ae0f0" stroke-width="1.2" opacity=".8"/>'
+            f'<path d="M{x+2} {y-14}v-12h4v12M{x+10} {y-14}v-12h4v12M{x+18} {y-14}v-12h4v12M{x+26} {y-14}v-12h4v12M{x+34} {y-14}v-12h4v12" fill="#2a2a30" opacity=".4"/>')
+def showcase(x0, w, y=146):
+    return (counter(x0, w, '#7a2a22', '#e8c04a', y=118) + f'<rect x="{x0+6}" y="{y-24}" width="{w-12}" height="14" rx="1" fill="#cfefff" opacity=".55"/>'
+            + ''.join(f'<path d="M{x0+12+i*14} {y-20}q5 8 10 0" stroke="#e8c04a" stroke-width="1.6" fill="none"/>' for i in range(int((w-20)/14))))
+def tripodphone(x, y=146):
+    return f'<path d="M{x} {y-40}l-8 40M{x} {y-40}l8 40M{x} {y-40}v40" stroke="#4a4a52" stroke-width="1.6"/><g filter="{SH}"><rect x="{x-6}" y="{y-58}" width="12" height="20" rx="2" fill="#2a2a32"/></g><circle cx="{x}" cy="{y-53}" r="1.4" fill="#d9363e"/>'
+def sushi(x, y=112, n=3):
+    return ''.join(f'<ellipse cx="{x+i*18}" cy="{y-2}" rx="8" ry="2.4" fill="#e8eef2"/><rect x="{x+i*18-5}" y="{y-8}" width="10" height="5" rx="2" fill="#fff"/><rect x="{x+i*18-5}" y="{y-10}" width="10" height="3" rx="1.4" fill="{("#f27a5a","#f2a07a","#e85a5a")[i%3]}"/>' for i in range(n))
+def stall(x, y=146, c='#f2a03a'):
+    return (shadow(x, y, 30, .14) + f'<path d="M{x} {y}v-62" stroke="#8a8f9a" stroke-width="2.4"/><path d="M{x-34} {y-58}q34-20 68 0z" fill="{c}"/><path d="M{x-14} {y-64}q14-12 28 0" stroke="#fff" stroke-width="5" opacity=".6" fill="none"/>'
+            + teaktable(x, y, 62) + ''.join(fruit(x-18+i*9, y-34, ('#e8833a', '#f2c832', '#7ab86a', '#e85a5a', '#e8833a')[i], 4) for i in range(5)))
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('land-registration-priority', 'rgoffice', (98, 262), lambda: ticketmachine(118) + chairs3(150, 146, ('#3d6a9a', '#3d6a9a', '#3d6a9a')) + signpost(240, 'จดทะเบียนก่อน', 'ได้สิทธิก่อน', '#3d6a9a')),
+ ('tenant-died-deposit-family', 'tdroom', L, lambda: door204(146, 146, '305', False) + box(176, 146, 30, 22) + bucket(222, 146, '#f6f2ec') + signpost(262, 'ผู้เช่าเสียชีวิต', 'สัญญาเช่าระงับ', '#5a6a7a')),
+ ('destroy-will-loan-paper', 'ddwill', L, lambda: nightstand(128) + teaktable(196, 146, 70) + torndoc(176, 76) + signpost(262, 'ฉีกพินัยกรรม', 'ผิดอาญา', '#c0392b')),
+ ('labour-case-missed-hearing-7days', 'lhfile', L, lambda: courtcounter(120, 146, 110) + plate(140, 120, 70, 'ศาลแรงงาน', '#3d6a9a') + doc2(160, 70, 'บันทึกคำฟ้อง', '#3d6a9a') + signpost(262, 'ขาดนัด', 'ขอใหม่ใน 7 วัน', '#c0392b')),
+ ('defamation-post-court-remedies', 'dmpost', L, lambda: teaktable(184, 146, 110) + laptop(150, 116, w=44) + phonepost(178, 72, 'โพสต์ใส่ร้าย') + signpost(262, 'ชนะคดีแล้ว', 'ขอคำสั่งเพิ่มได้', '#3d6a9a')),
+ ('engagement-misconduct-compensation', 'emdebt', L, lambda: armchair(128, 146, '#e8a0b0') + teaktable(196, 146, 70) + ringbox(180) + doc2(196, 78, 'ใบยืมเงิน', '#c0392b')),
+ ('built-in-kitchen-late-defects', 'bicalendar', L, lambda: box(124, 146, 36, 26, '#c8945a') + box(130, 120, 28, 20, '#d8a86a') + box(164, 146, 30, 22, '#c8945a') + daydial(234, '40', 'จาก 45 วัน')),
+ ('lr-staff-union-first-meeting', 'unsushi', L, lambda: counter(122, 130, '#f6efe2', '#c0392b') + plate(152, 124, 70, 'ร้านซูชิ', '#c0392b') + sushi(144) + flagpole_banner(268, 146, '#c0392b')),
+ ('oral-will-emergency-witnesses', 'owhospital', L, lambda: monitor(122) + hospitalbed(176) + signpost(256, 'ใกล้ตาย', 'พูดเป็นพินัยกรรมได้', '#3d7ea6')),
+ ('patent-license-blocking-cancel', 'lcfilter', L, lambda: tanks(116, 146, 2) + teaktable(222, 146, 70) + doc2(194, 78, 'ใบอนุญาต 1', '#3d7ea6') + doc2(226, 78, 'ใบอนุญาต 2', '#3a7a4a')),
+ ('drunk-at-work-fired', 'ddwarehouse', L, lambda: pallets(116) + forklift(196) + cans(228) + signpost(264, 'เมาขณะทำงาน', 'เลิกจ้างได้', '#c0392b')),
+ ('vat-pause-transfer-close', 'vcrepair', L, lambda: scaffold(116, 146, 84, 74) + plate(122, 116, 70, 'ปิดปรับปรุง', '#c0392b') + daydial(240, '30')),
+ ('lay-judge-employee-workday', 'ljwarehouse', L, lambda: shelfwall(116, 78, 100, rows=3, items=('#c8945a', '#d8a86a', '#b8844a')) + handtruck(232) + signpost(264, 'ผู้พิพากษาสมทบ', 'อายุ 30 ปีขึ้นไป', '#3d6a9a')),
+ ('dorm-money-fines-settle', 'fnwallet', L, lambda: copier(132) + teaktable(206, 146, 70) + moneybag(192, 116, '≤1') + moneybag(222, 116, '≤3') + signpost(266, 'เงินประกัน ≤ 1 เดือน', 'ล่วงหน้า ≤ 3 เดือน', '#3d7ea6')),
+ ('bank-insider-loan-limits', 'bkfamily', L, lambda: counter(122, 150, '#e8e0cc', '#2e4a7a') + plate(160, 124, 74, 'สินเชื่อ', '#2e4a7a') + doc2(152, 74, 'คำขอกู้', '#2e4a7a') + stamp(206, 112) + signpost(262, 'ผู้บริหาร+ญาติ', 'ห้ามปล่อยกู้พิเศษ', '#c0392b')),
+ ('landlord-enters-room-no-notice', 'lecctv', L, lambda: door204(152) + cctv(186, 72) + keyribbon(196, 120) + signpost(262, 'เข้าห้องไม่บอก', 'ทำไม่ได้', '#c0392b')),
+ ('fake-card-courier-abroad', 'fcbag', L, lambda: xray(130) + suitcase(232) + signpost(266, 'หิ้วบัตรปลอม', 'คุก 3–10 ปี', '#c0392b')),
+ ('sbt-lending-pawn-shop', 'sbgold', L, lambda: showcase(122, 150) + plate(160, 124, 74, 'ร้านทอง', '#7a2a22') + doc2(160, 74, 'ตั๋วจำนำ', '#c0392b') + signpost(262, 'รับจำนำ', 'เสียภาษีธุรกิจเฉพาะ', '#7a2a22')),
+ ('public-indecent-stunt-for-views', 'psmarket', L, lambda: stall(156) + tripodphone(224) + signpost(262, 'ทำอนาจารกลางตลาด', 'ผิดลหุโทษ', '#c0392b')),
+ ('relocation-welfare-order-appeal', 'rlfactory', L, lambda: box(118, 146, 34, 24, '#c8945a') + box(124, 122, 28, 20, '#d8a86a') + box(156, 146, 30, 22, '#c8945a') + handtruck(200) + daydial(244, '60')),
  ('lender-extends-time-guarantor-freed', 'egnote', L, lambda: counter(122, 150, '#d8e8d0', '#3a7a4a') + plate(150, 124, 96, 'สหกรณ์ออมทรัพย์', '#3a7a4a') + doc2(152, 74, 'ผ่อนเวลา 1 ปี', '#3a7a4a') + stamp(206, 112) + signpost(262, 'ผ่อนเวลาให้ลูกหนี้', 'ผู้ค้ำหลุดพ้น', '#3a7a4a')),
  ('scam-money-recovery-page', 'rrdm', L, lambda: armchair(128, 146, '#8a7ab8') + teaktable(192, 146, 60) + phonepost(180, 72, 'ทีมทนาย?') + signpost(262, 'ทักมาเอง', 'ระวังมิจฉาชีพ', '#c0392b')),
  ('line-message-not-a-will', 'lwphone', L, lambda: armchair(128, 146, '#7ab8c8') + teaktable(192, 146, 60) + phonepost(180, 72, 'ข้อความพ่อ') + signpost(262, 'แชตไลน์', 'ไม่ใช่พินัยกรรม', '#c0392b')),
