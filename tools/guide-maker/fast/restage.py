@@ -124,7 +124,7 @@ def minitrain(x, y=146):
     return (shadow(x+20, y, 30, .12) + f'<path d="M{x-14} {y-1}h70" stroke="#8a6a4a" stroke-width="2"/>' + ''.join(f'<path d="M{x-12+i*8} {y-3}v4" stroke="#8a6a4a" stroke-width="2"/>' for i in range(9))
             + f'<g filter="{SH}"><rect x="{x}" y="{y-16}" width="18" height="12" rx="2" fill="#c0392b"/><rect x="{x+22}" y="{y-12}" width="16" height="8" rx="2" fill="#3d7ea6"/></g><rect x="{x+10}" y="{y-24}" width="6" height="8" fill="#2a2a32"/>'
             + ''.join(f'<circle cx="{x+cx}" cy="{y-3}" r="2.6" fill="#2a2a32"/>' for cx in (4, 14, 26, 34)))
-def motorbike(x, y=146):
+def motorbike_old(x, y=146):
     return (shadow(x, y, 30, .18) + f'<rect x="{x-28}" y="{y-6}" width="56" height="6" rx="1.5" fill="#5a5f6a"/>'
             f'<circle cx="{x-16}" cy="{y-15}" r="9" fill="#2a2a30"/><circle cx="{x-16}" cy="{y-15}" r="3.6" fill="#a8aeb8"/><circle cx="{x+17}" cy="{y-15}" r="9" fill="#2a2a30"/><circle cx="{x+17}" cy="{y-15}" r="3.6" fill="#a8aeb8"/>'
             f'<g filter="{SH}"><path d="M{x-16} {y-17}q4-14 18-14h8l6-10h6l-4 12q-2 10 0 12z" fill="#e8833a"/></g><rect x="{x-14}" y="{y-34}" width="20" height="5" rx="2.5" fill="#2a2a32"/><path d="M{x+20} {y-41}l6-2" stroke="#2a2a32" stroke-width="2.4" stroke-linecap="round"/>')
@@ -300,13 +300,13 @@ def towelcam(x, y=146):
             f'<g filter="{SH}"><rect x="{x-10}" y="{y-20}" width="22" height="14" rx="2.4" fill="#2a2a30"/></g><circle cx="{x+1}" cy="{y-13}" r="4.6" fill="#5a6a7a" stroke="#a8b0b8"/><rect x="{x-8}" y="{y-23}" width="7" height="3" rx="1" fill="#2a2a30"/>' + drips(x+14, y-22, 2))
 def beachumbrella(x, y=146):
     return shadow(x, y, 20, .12) + f'<path d="M{x} {y}v-56" stroke="#8a8f9a" stroke-width="2.4"/><path d="M{x-28} {y-52}q28-22 56 0z" fill="#f2a03a"/><path d="M{x-10} {y-60}q10-14 20 0" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>'
-def scooterdown(x, y=146):
+def scooterdown_old(x, y=146):
     return (shadow(x, y, 24, .16) + f'<g transform="rotate(-62 {x} {y-4})"><circle cx="{x-14}" cy="{y-8}" r="7" fill="#2a2a30"/><circle cx="{x+14}" cy="{y-8}" r="7" fill="#2a2a30"/>'
             f'<path d="M{x-14} {y-10}q6-10 18-10h6l4-10h5l-3 10q-1 6 1 10z" fill="#c0392b"/></g>')
 def barn(x, y=146, w=84):
     return (shadow(x+w/2, y, w*.5, .15) + f'<g filter="{SH}"><path d="M{x} {y}v-46l{w/2} -24 {w/2} 24v46z" fill="#b8483a"/></g><path d="M{x+w/2-20} {y}v-36h40v36" fill="#7a2a22"/>'
             f'<path d="M{x+w/2-20} {y-36}l40 36M{x+w/2+20} {y-36}l-40 36" stroke="#e8dcc8" stroke-width="2"/><path d="M{x} {y-46}l{w/2} -24 {w/2} 24" stroke="#e8dcc8" stroke-width="2.4" fill="none"/>')
-def tarptruck(x, y=146):
+def tarptruck_old(x, y=146):
     return (shadow(x, y, 34, .18) + f'<circle cx="{x-18}" cy="{y-7}" r="7" fill="#2a2a30"/><circle cx="{x+20}" cy="{y-7}" r="7" fill="#2a2a30"/>'
             f'<g filter="{SH}"><path d="M{x-36} {y-8}q0-24 10-30h46q14 4 18 18v12z" fill="#5a7a5a"/></g><path d="M{x-28} {y-34}q6 10 2 24M{x-6} {y-38}q4 14 0 28M{x+16} {y-36}q-4 12 2 26" stroke="#4a6a4a" stroke-width="1.6" fill="none"/>')
 def grassplot(x, w, c='#8ac46a', star=False):
@@ -354,7 +354,7 @@ def monitor(x, y=146):
 def tanks(x, y=146, n=2):
     return shadow(x+n*14, y, n*16, .15) + ''.join(f'<g filter="{SH}"><rect x="{x+i*28}" y="{y-56}" width="24" height="56" rx="10" fill="#cfe6f5"/></g><rect x="{x+i*28}" y="{y-36}" width="24" height="4" fill="#3d7ea6"/><path d="M{x+i*28+12} {y-56}v-8h10" stroke="#8a8f9a" stroke-width="2.4" fill="none"/>' for i in range(n))
 def forklift(x, y=146):
-    return (shadow(x, y, 26, .18) + f'<circle cx="{x-12}" cy="{y-6}" r="6" fill="#2a2a30"/><circle cx="{x+12}" cy="{y-6}" r="6" fill="#2a2a30"/>'
+    return (shadow(x, y, 26, .18) + f'<circle cx="{x-12}" cy="{y-6}" r="6" fill="#25252d"/><circle cx="{x+12}" cy="{y-6}" r="6" fill="#25252d"/>'
             f'<g filter="{SH}"><path d="M{x-20} {y-8}v-14h30l6 14z" fill="#f2b632"/></g><path d="M{x-16} {y-22}v-22h18v22" stroke="#3a3a42" stroke-width="2.4" fill="none"/><path d="M{x+18} {y}v-44M{x+18} {y-2}h14" stroke="#5a5f6a" stroke-width="3"/>')
 def pallets(x, y=146, n=2):
     return ''.join(f'<rect x="{x}" y="{y-6-i*24}" width="40" height="6" fill="#c8945a"/><rect x="{x+2}" y="{y-24-i*24}" width="36" height="18" fill="#d8b080"/><path d="M{x+20} {y-24-i*24}v18" stroke="#c09060"/>' for i in range(n)) + shadow(x+20, y, 22, .15)
@@ -461,7 +461,7 @@ def tvstand(x, y=146):
 def sofa(x, y=146, c='#c88aa0', w=70):
     return (shadow(x, y, w*.5, .16) + f'<g filter="{SH}"><rect x="{x-w/2+6:.0f}" y="{y-36}" width="{w-12}" height="22" rx="6" fill="{c}"/></g><rect x="{x-w/2:.0f}" y="{y-22}" width="{w}" height="14" rx="5" fill="{c}"/>'
             f'<rect x="{x-w/2-2:.0f}" y="{y-28}" width="10" height="20" rx="4" fill="{c}"/><rect x="{x+w/2-8:.0f}" y="{y-28}" width="10" height="20" rx="4" fill="{c}"/><path d="M{x-w/2+6:.0f} {y-8}v8M{x+w/2-6:.0f} {y-8}v8" stroke="#5a3a2a" stroke-width="2.4"/>')
-def tractor(x, y=146):
+def tractor_old(x, y=146):
     return (shadow(x, y, 22, .16) + f'<circle cx="{x-12}" cy="{y-11}" r="11" fill="#2a2a30"/><circle cx="{x-12}" cy="{y-11}" r="4" fill="#8a8f9a"/><circle cx="{x+14}" cy="{y-6}" r="6" fill="#2a2a30"/>'
             f'<g filter="{SH}"><path d="M{x-4} {y-12}v-14h22v14z" fill="#d9363e"/></g><path d="M{x-16} {y-24}v-16h12v16" stroke="#3a3a42" stroke-width="2" fill="#cfe6f5" fill-opacity=".5"/><path d="M{x+14} {y-26}v-8" stroke="#3a3a42" stroke-width="2.4"/>')
 def ypost(x, y=146):
@@ -473,6 +473,15 @@ def water(x0, x1, y=128):
     return f'<rect x="{x0}" y="{y}" width="{x1-x0}" height="{150-y}" fill="#7a9ab8" opacity=".75"/><path d="M{x0} {y}q10-3 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="#cfe6f5" stroke-width="1.6" fill="none"/>'
 def mural(x, y, w=60, h=40):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#f2e8d0"/><path d="M{x+4} {y+h-6}q12-20 24-6t28-10" stroke="#3d7ea6" stroke-width="3" fill="none"/><circle cx="{x+18}" cy="{y+12}" r="6" fill="#f2c832"/><path d="M{x+w*.5} {y}l{w*.5} 0v{h}h-{w*.3}q-8-20-{w*.2}-{h}z" fill="#3a3a40" opacity=".8"/>'
+import vehicles as V
+def motorbike(x, y=146): return V.scooter(x, y, '#e8833a').replace("'+k+'", K)
+def tractor(x, y=146): return V.tractor(x, y).replace("'+k+'", K)
+def usedcar(x, y=146, c='#4a8ac8'): return V.sedan(x, y, c).replace("'+k+'", K)
+def pickup(x, y=146): return V.pickup(x, y).replace("'+k+'", K)
+def tarptruck(x, y=146):
+    return V.pickup(x, y, '#8a9aa8').replace("'+k+'", K) + f'<path d="M{x-44} {y-27}q22-14 46 0v6h-46z" fill="#5a7a5a"/><path d="M{x-36} {y-34}q4 6 2 12M{x-16} {y-37}q3 7 0 14" stroke="#4a6a4a" stroke-width="1.4" fill="none"/>'
+def scooterdown(x, y=146):
+    return f'<g transform="rotate(-70 {x} {y-3})">' + V.scooter(x, y, '#c0392b').replace("'+k+'", K) + '</g>'
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
@@ -690,6 +699,7 @@ RECIPES = [
 def esc(s):
     return pk._lit(s)[1:-1]
 
+REDO = set()
 def run(only=None):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from seg import split_top
@@ -700,7 +710,14 @@ def run(only=None):
         i = s.find('\n ' + name + ':function(k)')
         m = re.search(r'\n [A-Za-z0-9_]+:function\(k\)', s[i+5:]); j = i+5+m.start() if m else len(s)
         b = s[i:j]
-        if 'data-restage' in b: continue
+        if 'data-restage' in b:
+            if not REDO or (slug, name) not in REDO: continue
+            k0 = b.find('<g data-restage="1">'); dpt = 0; k1 = k0
+            for mm in re.finditer(r'<(/?)g\b[^>]*?(/?)>', b[k0:]):
+                if mm.group(1): dpt -= 1
+                elif not mm.group(2): dpt += 1
+                if dpt == 0: k1 = k0 + mm.end(); break
+            b = b[:k0] + b[k1:]
         r = b.find("return '<defs>"); seg_ = b[r+8:]; e_ = seg_.find("';}")
         L0 = re.sub(r"'\+\s*\n\s*'", '', seg_[:e_]); line_end = r+8+e_
         xs = [float(x) for x in re.findall(r"B\(([\d.]+),", b)]
@@ -731,4 +748,8 @@ def run(only=None):
     print('restaged', done)
 
 if __name__ == '__main__':
-    run(sys.argv[1:] or None)
+    a = sys.argv[1:]
+    if a and a[0] == '--redo':
+        REDO = set(tuple(x.split(':')) for x in a[1:]); run([x.split(':')[0] for x in a[1:]])
+    else:
+        run(a or None)
