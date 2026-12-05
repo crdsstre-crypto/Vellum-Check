@@ -1859,6 +1859,58 @@ RECIPES[:0] = [
  ('shop-stop-order-still-open', 'soneighbor', (-20, 380), lambda: BG('shop', 'L') + big(wetwall(100, 146, 70) + pail(184), 140, 1.0) + sign2(226, 'เพื่อนบ้านเดือดร้อน', '= ผู้เสียหาย', '#3d7ea6')),
 ]
 
+# ชุด v22 (เรื่อง 566–572)
+def grillstove(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-14}" y="{y-6}" width="28" height="6" rx="1.5" fill="#3a3a42"/></g><path d="M{x-12} {y-6}q12-14 24 0z" fill="#8a8f9a"/><path d="M{x-8} {y-10}h16M{x-6} {y-13}h12" stroke="#5a5f6a"/>' + steam(x, y-18)
+def easeldraw(x, y=146):
+    return easel(x, y)
+def sewingtable(x, y=146):
+    return teaktable(x, y, 64) + sewing(x, y-30)
+def curtainroll(x, y=146):
+    return fabricrolls(x, y)
+def spraybooth(x, y=146):
+    return (f'<rect x="{x-44}" y="{y-80}" width="88" height="80" fill="#cfd8dc" opacity=".6"/>' + sedan_cover(x, y)
+            + ''.join(f'<circle cx="{x-30+i*9}" cy="{y-50-(i%3)*8}" r="{1.6+(i%2)}" fill="#e85a5a" opacity=".3"/>' for i in range(8)))
+def sedan_cover(x, y=146):
+    return f'<ellipse cx="{x}" cy="{y}" rx="38" ry="4" fill="#000" opacity=".18"/><path d="M{x-38} {y-4}q0-20 14-24l14-12h22l14 12q14 4 14 24z" fill="#a8b4c4"/><path d="M{x-30} {y-10}q30-6 60 0" stroke="#8a96a8" fill="none"/><path d="M{x-20} {y-26}q10 10 0 20M{x+14} {y-30}q-8 12 2 24" stroke="#8a96a8" fill="none"/>'
+def shiftboard(x, y):
+    s_ = f'<g filter="{SH}"><rect x="{x}" y="{y}" width="54" height="38" rx="2" fill="#fff"/></g><rect x="{x}" y="{y}" width="54" height="7" fill="#3a3a48"/><text x="{x+27}" y="{y+5.6}" font-size="4.6" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">ตารางกะ</text>'
+    for r, c in enumerate(['#f2c832', '#3d7ea6', '#e85a8a']):
+        s_ += f'<rect x="{x+4}" y="{y+11+r*9}" width="10" height="6" rx="1" fill="{c}"/>' + ''.join(f'<rect x="{x+17+i*9}" y="{y+11+r*9}" width="7" height="6" rx="1" fill="{c}" opacity=".35"/>' for i in range(4))
+    return s_
+def gasmask(x, y=116):
+    return f'<path d="M{x-8} {y-14}q8-6 16 0v8q-8 6-16 0z" fill="#3a3a42"/><circle cx="{x-6}" cy="{y-4}" r="3.4" fill="#5a5f6a"/><circle cx="{x+6}" cy="{y-4}" r="3.4" fill="#5a5f6a"/><path d="M{x-4} {y-12}h8" stroke="#8ad0ea" stroke-width="2"/>'
+def xmastree(x, y=146):
+    return shadow(x, y, 10, .14) + f'<rect x="{x-2}" y="{y-8}" width="4" height="8" fill="#6a4426"/><path d="M{x-14} {y-8}l14-16 14 16zM{x-11} {y-18}l11-14 11 14zM{x-8} {y-28}l8-12 8 12z" fill="#2e8a4a"/><circle cx="{x}" cy="{y-42}" r="2.4" fill="#f2c832"/>' + ''.join(f'<circle cx="{x+dx}" cy="{y+dy}" r="1.6" fill="{c}"/>' for dx, dy, c in ((-6, -12, '#e85a5a'), (5, -20, '#3d7ea6'), (-3, -26, '#f2c832'), (7, -11, '#e85a8a')))
+def croissants(x, y=116):
+    return ''.join(f'<path d="M{x-14+i*12} {y-3}q6-10 12 0q-6 3-12 0z" fill="#e0a050"/><path d="M{x-11+i*12} {y-5}l2-2M{x-8+i*12} {y-6}v-2M{x-5+i*12} {y-5}l-1-2" stroke="#b8803a" stroke-width=".8"/>' for i in range(3))
+def bunkbed(x, y=146):
+    return (shadow(x, y, 26, .14) + f'<path d="M{x-26} {y}v-64M{x+26} {y}v-64" stroke="#8a5a32" stroke-width="3"/><rect x="{x-24}" y="{y-16}" width="48" height="6" rx="2" fill="#e8eef6"/><rect x="{x-24}" y="{y-48}" width="48" height="6" rx="2" fill="#e8eef6"/>'
+            f'<path d="M{x-26} {y-10}h52M{x-26} {y-42}h52M{x-26} {y-58}h52" stroke="#a0683a" stroke-width="2.4"/><rect x="{x-22}" y="{y-21}" width="12" height="5" rx="2" fill="#fff"/><rect x="{x-22}" y="{y-53}" width="12" height="5" rx="2" fill="#fff"/>')
+RECIPES[:0] = [
+ ('shop-association-merge-dissolve', 'mgjoin', (-20, 380), lambda: BG('cosmetic', 'R') + mirror(242, 66) + big(salonchair(206) + salonchair(240), 222, 1.08) + sign2(124, 'ควบรวมสมาคม', 'มติเกินกึ่งหนึ่ง', '#3d7ea6')),
+ ('shop-association-merge-dissolve', 'mgdebt', (-20, 380), lambda: BG('office', 'L') + big(van(128) + box(170, 146, 22, 16), 140, 1.0) + sign2(226, 'สมาคมใหม่รับ', 'ทั้งทรัพย์สินและหนี้', '#e07f1f')),
+ ('shop-association-merge-dissolve', 'mgend', (-20, 380), lambda: BG('office', 'L') + big(box(104, 146, 30, 22) + box(108, 124, 24, 18) + teaktable(160, 146, 40) + moneyjar(160, 116, 'เงินเหลือ'), 134, 1.1) + sign2(226, 'เงินเหลือหลังเลิก', 'แบ่งสมาชิกไม่ได้', '#c0392b')),
+ ('shop-labour-inspector-visit', 'inenter', (-20, 380), lambda: BG('menu:หมูกระทะ', 'R') + big(teaktable(218, 146, 70) + grillstove(206) + idcard(240, 107, -3), 218, 1.08) + sign2(124, 'เจ้าหน้าที่เข้าตรวจ', 'ได้ในเวลาทำการ', '#3d7ea6')),
+ ('shop-labour-inspector-visit', 'inblock', (-20, 380), lambda: BG('shop', 'L') + big(shutter(100, 92, 70, 54, '') + stopsign(184, 146), 140, 1.0) + sign2(226, 'ขัดขวางเจ้าหน้าที่', 'คุกไม่เกิน 1 ปี', '#c0392b')),
+ ('shop-labour-inspector-visit', 'inorder', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + regmail(110, 94) + doc2(146, 80, 'คำสั่ง', '#2e8a6a'), 132, 1.15) + sign2(226, 'ทำตามคำสั่งทัน', 'คดีอาญาระงับ', '#2e8a6a')),
+ ('shop-10-staff-register-form', 'tnreg', (-20, 380), lambda: BG('bakery', 'R') + big(counter(186, 72, '#f6e8d8', '#8a5a32') + croissants(212, 118) + folders(240, 118), 222, 1.08) + sign2(124, 'ทำทะเบียนลูกจ้าง', 'ภายใน 15 วัน', '#3d7ea6')),
+ ('shop-10-staff-register-form', 'tnform', (-20, 380), lambda: BG('shop', 'L') + big(xmastree(106) + teaktable(152, 146, 50) + envelope(144, 104) + calendar6(156, 82).replace('6 เดือน', 'ม.ค.'), 134, 1.1) + sign2(226, 'ยื่นแบบประจำปี', 'ภายในเดือน ม.ค.', '#3d7ea6')),
+ ('shop-10-staff-register-form', 'tndrop', (-20, 380), lambda: BG('shop', 'L') + big(chairs3(108, 146, ('#c8945a', '#c8945a', '#c8945a')) + book(158, 108, 26, 14, '#2e8a6a', 'ข้อบังคับ') + teaktable(164, 146, 30), 136, 1.05) + sign2(226, 'ลูกจ้างลดลง', 'ยังต้องทำตาม', '#e07f1f')),
+ ('shop-piece-rate-holiday-pay', 'pcavg', (-20, 380), lambda: BG('shop', 'R') + big(sewingtable(204) + fabricrolls(236, 146), 222, 1.05) + sign2(124, 'ค่าแรงตามชิ้น', 'วันหยุดจ่ายเฉลี่ย', '#3d7ea6')),
+ ('shop-piece-rate-holiday-pay', 'pcmin', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 64) + balance(132, 116), 132, 1.2) + sign2(226, 'ค่าแรงขั้นต่ำ', 'ใช้กับทุกคน', '#2e8a6a')),
+ ('shop-piece-rate-holiday-pay', 'pcdays', (-20, 380), lambda: BG('shop', 'L') + bunting(64, 96, 200, ['#f2c832', '#e85a5a', '#3d7ea6']) + big(teaktable(132, 146, 64) + calendar6(118, 82).replace('6 เดือน', 'วันหยุด'), 132, 1.15) + sign2(226, 'วันลา / วันหยุด', 'นับเป็นอายุงาน', '#3d7ea6')),
+ ('shop-hazard-work-no-ot', 'hzban', (-20, 380), lambda: BG('parts', 'R') + big(spraybooth(214), 214, 1.0) + sign2(124, 'งานอันตราย', 'ห้าม OT / วันหยุด', '#c0392b')),
+ ('shop-hazard-work-no-ot', 'hzplan', (-20, 380), lambda: BG('parts', 'L') + big(shiftboard(104, 76) + teaktable(132, 146, 60) + hardhat(132, 116), 132, 1.1) + sign2(226, 'งานล้น', 'เพิ่มคน / เพิ่มกะ', '#2e8a6a')),
+ ('shop-hazard-work-no-ot', 'hzleave', (-20, 380), lambda: BG('gov', 'L') + crossplate(116, 84) + big(bench(132) + doc2(150, 92, 'ใบรับรองแพทย์', '#3aa86a'), 132, 1.1) + sign2(226, 'ลาทำหมัน', 'ตามใบรับรองแพทย์', '#3aa86a')),
+ ('shop-company-labour-fine-settle', 'stdir', (-20, 380), lambda: BG('menu:ซูชิ', 'R') + big(counter(186, 72, '#f6efe2', '#c0392b') + sushi(208) + nameplate(244, 118, 'กรรมการ'), 222, 1.06) + sign2(124, 'กรรมการสั่ง / ละเลย', 'ต้องรับโทษด้วย', '#c0392b')),
+ ('shop-company-labour-fine-settle', 'stfine', (-20, 380), lambda: BG('gov', 'L') + big(counter(100, 64, '#e8eef6', '#2e4a7a', y=122) + receipt(118, 86) + cashstack(150, 122, 'ค่าปรับ'), 132, 1.1) + sign2(226, 'จ่ายค่าปรับใน 30 วัน', 'คดีเลิกกัน', '#2e8a6a')),
+ ('shop-company-labour-fine-settle', 'stcomply', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 64) + payslips(116, 116, 4) + doc2(146, 80, 'ลงชื่อรับ', '#2e8a6a'), 132, 1.15) + sign2(226, 'ทำตามทันเวลา', 'คดีระงับ', '#2e8a6a')),
+ ('hostel-add-rooms-rename-transfer', 'hsrooms', (-20, 380), lambda: BG('home', 'R') + big(holewall(176, 146, 50) + bunkbed(246), 220, 1.0) + sign2(124, 'เพิ่มห้องพัก', 'ต้องขออนุญาตก่อน', '#3d7ea6')),
+ ('hostel-add-rooms-rename-transfer', 'hsname', (-20, 380), lambda: BG('shop', 'L') + big(woodsign(130, 146, 'โฮสเทลใหม่') + ladder(166), 140, 1.05) + sign2(226, 'เปลี่ยนชื่อไม่ขอ', 'ปรับไม่เกิน 1 แสน', '#c0392b')),
+ ('hostel-add-rooms-rename-transfer', 'hssell', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 64) + folders(118, 116) + keyribbon(150, 112), 132, 1.2) + sign2(226, 'ขายกิจการ', 'โอนใบอนุญาตต้องขอ', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

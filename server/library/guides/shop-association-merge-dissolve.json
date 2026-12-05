@@ -130,8 +130,8 @@
       "panel": {
         "scene": "mgend",
         "mood": "cover+sleepy+shield+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เงินเหลือ **แบ่งสมาชิกไม่ได้**"
       },
       "items": [

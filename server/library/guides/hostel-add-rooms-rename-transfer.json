@@ -130,8 +130,8 @@
       "panel": {
         "scene": "hssell",
         "mood": "palm+laugh+pen+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "โอนใบอนุญาต **ต้องได้รับอนุญาต**"
       },
       "items": [
