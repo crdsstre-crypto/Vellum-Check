@@ -1595,6 +1595,57 @@ RECIPES[:0] = [
  ('contract-farming-register-notify', 'cfold', (-20, 380), lambda: BG('warehouse', 'L') + big(dryingrack(132), 132, 1.2) + sign2(226, 'ทำอยู่แล้ว', 'แจ้งภายใน 30 วัน', '#e07f1f')),
 ]
 
+# ชุด v17 (เรื่อง 601–607)
+def emptyrack(x, y=146):
+    return shadow(x, y, 26, .14) + f'<path d="M{x-26} {y}v-60h52v60M{x-32} {y}h12M{x+20} {y}h12" stroke="#8a8f9a" stroke-width="2.4" fill="none"/>' + ''.join(f'<path d="M{x-16+i*12} {y-60}v3l-5 4h10l-5-4" stroke="#5a5f6a" stroke-width="1" fill="none"/>' for i in range(3)) + box(x-30, y, 24, 16, '#d8b080') + f'<path d="M{x-24} {y-14}h4M{x-16} {y-10}h3" stroke="#fff" stroke-width="1" opacity=".5"/>'
+def bigregister(x, y=116):
+    return (f'<g filter="{SH}"><rect x="{x-24}" y="{y-8}" width="48" height="8" rx="1.5" fill="#3a2a20"/></g><path d="M{x-22} {y-8}q11-6 22 0q11-6 22 0v-2q-11-6-22 0q-11-6-22 0z" fill="#f6f2e8"/>'
+            + ''.join(f'<path d="M{x-20} {y-10+i*0}h{18}" stroke="#c8bfae" stroke-width=".8" transform="translate(0 {-i*0})"/>' for i in range(1))
+            + f'<path d="M{x+3} {y-11}h17" stroke="#c0392b" stroke-width="1.6"/><path d="M{x-20} {y-12}h16M{x+3} {y-14}h15" stroke="#c8bfae" stroke-width=".8"/>')
+def tentfold(x, y=146):
+    return shadow(x+10, y, 30, .14) + ''.join(f'<rect x="{x-20}" y="{y-6-i*6}" width="50" height="5" rx="1" fill="{("#e8e0d0","#c8c0b0")[i%2]}"/>' for i in range(5)) + f'<rect x="{x+34}" y="{y-40}" width="10" height="40" rx="3" fill="#3d7ea6"/><rect x="{x+46}" y="{y-36}" width="10" height="36" rx="3" fill="#e8833a"/>'
+def coinstacks(x, y=116):
+    return ''.join(''.join(f'<ellipse cx="{x-14+i*14}" cy="{y-2-j*3}" rx="5" ry="1.8" fill="{("#e8c04a","#d8b03a")[j%2]}" stroke="#b8902a" stroke-width=".5"/>' for j in range(h)) for i, h in enumerate((5, 2, 5)))
+def hourglass(x, y=116):
+    return f'<path d="M{x-6} {y-20}h12M{x-6} {y}h12" stroke="#8a5a32" stroke-width="2.4"/><path d="M{x-5} {y-19}q0 8 5 9q5-1 5-9zM{x-5} {y-1}q0-8 5-9q5 1 5 9z" fill="#cfe6f5" stroke="#8a8f9a" stroke-width=".8"/><path d="M{x-3} {y-1}q3-4 6 0z" fill="#e8c04a"/>'
+def easel(x, y=146):
+    return f'<path d="M{x} {y-50}l-12 50M{x} {y-50}l12 50M{x} {y-40}v40" stroke="#a87a4a" stroke-width="2.4"/><g filter="{SH}"><rect x="{x-16}" y="{y-56}" width="32" height="26" fill="#fff"/></g><circle cx="{x-6}" cy="{y-46}" r="4" fill="#f2a03a"/><path d="M{x-14} {y-34}q8-10 14-4t14-6" stroke="#3d7ea6" stroke-width="2.4" fill="none"/><rect x="{x-18}" y="{y-30}" width="36" height="3" fill="#8a5a32"/>'
+def paintsplash(x, y=150):
+    return f'<path d="M{x-12} {y}q4-6 10-2q6-6 10 0q8 0 6 4q-12 3-26-2z" fill="#e85a8a" opacity=".85"/><circle cx="{x+16}" cy="{y-3}" r="1.6" fill="#e85a8a"/><circle cx="{x-16}" cy="{y-2}" r="1.2" fill="#e85a8a"/>'
+def crackedtv(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-22}" y="{y-30}" width="44" height="28" rx="2" fill="#2a2a32"/></g><rect x="{x-19}" y="{y-27}" width="38" height="22" fill="#3d5a7a"/><path d="M{x-4} {y-26}l3 7-6 4 7 4-3 6M{x-1} {y-19}l9-3" stroke="#e8eef6" stroke-width="1.2" fill="none"/><path d="M{x-6} {y-2}h12v2h-12z" fill="#2a2a32"/>'
+def cctvcam(x, y):
+    return cctv(x, y)
+def birthdaycake(x, y=116, n='20'):
+    return f'<g filter="{SH}"><rect x="{x-16}" y="{y-14}" width="32" height="14" rx="3" fill="#f6d0dc"/></g><path d="M{x-16} {y-10}q4 4 8 0t8 0t8 0t8 0" stroke="#fff" stroke-width="2.4" fill="none"/><text x="{x}" y="{y-3}" font-size="6" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">{n}</text><path d="M{x-5} {y-14}v-8M{x+5} {y-14}v-8" stroke="#3d7ea6" stroke-width="2.4"/><path d="M{x-5} {y-24}q-2-3 0-5q2 2 0 5zM{x+5} {y-24}q-2-3 0-5q2 2 0 5z" fill="#f2a03a"/>'
+def camerashelf(x0, w=84):
+    return counter(x0, w, '#2a3440', '#1e2630', y=118) + f'<rect x="{x0+6}" y="122" width="{w-12}" height="14" rx="1" fill="#cfe6f5" opacity=".5"/>' + ''.join(f'<rect x="{x0+12+i*18}" y="125" width="12" height="9" rx="2" fill="#2a2a32"/><circle cx="{x0+18+i*18}" cy="129.5" r="3" fill="#5a6a7a" stroke="#a8b0b8" stroke-width=".8"/>' for i in range(int((w-16)/18)))
+def twoshops(x, y=146):
+    return ''.join(f'<rect x="{x+i*48}" y="{y-60}" width="44" height="60" fill="{c}"/>' + awning(x+i*48-2, x+i*48+46, y-66, d, '#fff4e0') + f'<rect x="{x+i*48+14}" y="{y-36}" width="16" height="36" fill="#6a4426"/><rect x="{x+i*48+6}" y="{y-56}" width="32" height="8" rx="1" fill="#fff"/><text x="{x+i*48+22}" y="{y-50}" font-size="5" text-anchor="middle" fill="{d}" font-weight="900" font-family="sans-serif">สาขา {i+1}</text>' for i, (c, d) in enumerate((('#f2e2c8', '#c0392b'), ('#e2ecf2', '#2e6a8a'))))
+RECIPES[:0] = [
+ ('company-struck-off-dormant', 'soletter', (-20, 380), lambda: BG('shop', 'R') + big(emptyrack(214), 214, 1.15) + sign2(124, 'ไม่ตอบใน 30 วัน', 'เข้าขั้นขีดชื่อ', '#c0392b')),
+ ('company-struck-off-dormant', 'sostruck', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 64) + bigregister(132) + chain(146, 116), 132, 1.2) + sign2(226, 'ขีดชื่อแล้ว', 'ความรับผิดยังอยู่', '#c0392b')),
+ ('company-struck-off-dormant', 'soresign', (-20, 380), lambda: BG('gov', 'L') + big(counter(102, 64, '#f6e8e0', '#d9363e', y=122) + regmail(118, 96), 134, 1.1) + sign2(226, 'ใบลาออก', 'มีผลเมื่อไปถึง', '#3d7ea6')),
+ ('joint-buyers-shop-debt', 'jdorder', (-20, 380), lambda: BG('office', 'R') + big(tentfold(196), 214, 1.15) + sign2(124, 'ร่วมกันสั่งของ', 'เป็นลูกหนี้ร่วม', '#3d7ea6')),
+ ('joint-buyers-shop-debt', 'jdpay', (-20, 380), lambda: BG('shop', 'L') + big(counter(100, 64, '#f2e2c8', '#8a5a32', y=122) + coinstacks(132, 118), 132, 1.15) + sign2(226, 'ยกหนี้ให้คนหนึ่ง', 'ลดแค่ส่วนของเขา', '#e07f1f')),
+ ('joint-buyers-shop-debt', 'jdfree', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + envelope(112, 104) + envelope(136, 104) + hourglass(156), 132, 1.2) + sign2(226, 'ทวงคนเดียว', 'มีผลแค่คนนั้น', '#3d7ea6')),
+ ('customer-refuses-goods-deposit', 'dprefuse', (-20, 380), lambda: BG('bakery', 'R') + big(counter(186, 72, '#f6d0dc', '#c85a8a') + cakebox(212, 118) + cakebox(232, 118), 222, 1.08) + sign2(124, 'ลูกค้าไม่ยอมรับ', 'วางทรัพย์แล้วหลุดพ้น', '#2e8a6a')),
+ ('customer-refuses-goods-deposit', 'dpoffice', (-20, 380), lambda: BG('gov', 'L') + big(counter(100, 64, '#e8eef6', '#2e4a7a', y=122) + receipt(120, 86) + stamp(146, 120), 132, 1.1) + sign2(226, 'วางทรัพย์แล้ว', 'แจ้งลูกค้าทันที', '#2e4a7a')),
+ ('customer-refuses-goods-deposit', 'dpauction', (-20, 380), lambda: BG('gov', 'L') + big(podium(118) + teaktable(160, 146, 40) + cake(160, 116), 136, 1.1) + sign2(226, 'ของเสียง่าย', 'ขอศาลขายทอดตลาด', '#e07f1f')),
+ ('minor-purchase-ratify', 'mrbuy', (-20, 380), lambda: BG('shop', 'R') + big(camerashelf(184, 80) + camera(222, 118), 224, 1.06) + sign2(124, 'เด็กซื้อผ่อน', 'พ่อแม่บอกล้างได้', '#c0392b')),
+ ('minor-purchase-ratify', 'mrcancel', (-20, 380), lambda: BG('home', 'L') + big(sofa2(132, 146, '#7ab8a0', 70), 132, 1.1) + sign2(226, 'พ่อแม่ยอมรับแล้ว', 'สัญญาสมบูรณ์แต่แรก', '#2e8a6a')),
+ ('minor-purchase-ratify', 'mrratify', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 60) + birthdaycake(132), 132, 1.25) + sign2(226, 'บอกล้างได้ภายใน', '1 ปี / 10 ปี', '#7a5ab0')),
+ ('kids-class-damage-liability', 'kcclass', (-20, 380), lambda: BG('home', 'R') + big(easel(196) + easel(232) + paintsplash(214), 214, 1.15) + sign2(124, 'เด็กทำของเขาเสีย', 'ร้านต้องรับผิดด้วย', '#c0392b')),
+ ('kids-class-damage-liability', 'kcbreak', (-20, 380), lambda: BG('home', 'L') + cctv(176, 70) + big(teaktable(132, 146, 60) + clipboard(118, 82), 132, 1.2) + sign2(226, 'ดูแลดีแล้ว', 'ร้านพ้นผิดได้', '#2e8a6a')),
+ ('kids-class-damage-liability', 'kcrecourse', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 60) + crackedtv(126) + receipt(150, 88), 132, 1.2) + sign2(226, 'จ่ายแทนแล้ว', 'ไล่เบี้ยคืนได้', '#3d7ea6')),
+ ('manager-change-unregistered', 'mgold', (-20, 380), lambda: BG('outdoor', 'R') + big(twoshops(166), 214, 1.0) + sign2(124, 'เปลี่ยนผู้จัดการ', 'จดใน 14 วัน', '#3d7ea6')),
+ ('manager-change-unregistered', 'mgsign', (-20, 380), lambda: BG('warehouse', 'L') + big(vegcrates(92), 128, 1.15) + sign2(226, 'ซัพสุจริต', 'ห้างอ้างไม่มีอำนาจไม่ได้', '#e07f1f')),
+ ('manager-change-unregistered', 'mgregister', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 64) + doc2(114, 80, 'จดเปลี่ยน', '#2e4a7a') + stamp(150, 116), 132, 1.2) + sign2(226, 'แจ้งคู่ค้า', 'เป็นหนังสือด้วย', '#2e4a7a')),
+ ('court-arbitration-midcase', 'cainvite', (-20, 380), lambda: BG('court', 'R') + big(judgebench(160, 146, 110), 214, 1.0) + sign2(124, 'คดีในศาล', 'ส่งให้คนกลางชี้ได้', '#2e4a7a')),
+ ('court-arbitration-midcase', 'caappoint', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 70) + nameplate(112) + nameplate(132, 116, 'อนุญาโตฯ') + nameplate(152), 132, 1.15) + sign2(226, 'ตั้งแล้ว', 'ถอนเองไม่ได้', '#c0392b')),
+ ('court-arbitration-midcase', 'cafee', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + moneyjar(118, 116, 'ค่าตอบแทน') + doc2(140, 80, 'ใบแจ้งหนี้', '#c0392b'), 132, 1.2) + sign2(226, 'ไม่ได้ตกลงค่าตอบแทน', 'ศาลกำหนดให้', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

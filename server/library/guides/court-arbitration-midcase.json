@@ -120,8 +120,8 @@
       "panel": {
         "scene": "cafee",
         "mood": "cross+shock+sign+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่ได้ตกลงค่าตอบแทน **ศาลสั่ง**"
       },
       "items": [
