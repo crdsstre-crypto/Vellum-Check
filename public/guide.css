@@ -1960,6 +1960,8 @@ body .gd-main .gd-h2 { font-size: var(--t-h2); line-height: 1.35; margin: var(--
 /* ภาพการ์ตูนเปิดหัวข้อ: เตี้ยลง ~18% */
 body .gd-main .gd-cm { height: 156px; margin: 0 0 var(--s-3); }
 @media (min-width: 560px) { body .gd-main .gd-cm { height: 200px; } }
+/* จอกว้าง: ภาพฉากออกแบบไว้ 2:1 ถ้าสูงคงที่ภาพจะถูกขยายจนคนหัวขาด → ให้สูงตามความกว้าง และไม่กว้างเกิน 760px */
+@media (min-width: 560px) { body .gd-main .gd-cm { height: auto; aspect-ratio: 2.3 / 1; max-width: 760px; margin-left: auto; margin-right: auto; } }
 /* การ์ดคำถาม: ป้าย Q อยู่ข้างคำถามเท่านั้น คำตอบใช้ความกว้างเต็มการ์ด */
 body .gd-main .gd-item { padding: var(--s-3); border-width: 1.5px; border-radius: 16px; margin-bottom: var(--s-2); box-shadow: 0 2px 0 #efe6d2; }
 body .gd-main .gd-item::before { left: var(--s-3); top: var(--s-3); width: 26px; height: 26px; font-size: 13px; }
