@@ -1746,7 +1746,7 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
     const nav = document.querySelector('.gd-subnav');
     if (nav) {
       btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gd-theme';
-      btn.addEventListener('click', () => { LS.set('gdTheme', want() ? 'light' : 'dark'); apply(); });
+      btn.addEventListener('click', () => { LS.set('gdTheme', want() ? 'light' : 'dark'); apply(); document.dispatchEvent(new CustomEvent('gd-theme-toggle', { detail: { dark: want() } })); });
       nav.appendChild(btn);
     }
     mq.addEventListener?.('change', apply);
