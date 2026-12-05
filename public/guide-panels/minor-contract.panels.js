@@ -112,6 +112,6 @@ VCPanels({
   '<rect y="140" width="360" height="40" fill="#9aa3ad"/><rect y="164" width="360" height="16" fill="#848e98"/>'+
   '<g filter="url(#wsh'+k+')"><path d="M130 160v-14q0-8 10-10l16-3 12-12h34l14 12 10 3q6 2 6 9v15z" fill="#f4f4f8"/></g><path d="M162 132l10-10h12v10zM190 122h12l10 10h-22z" fill="#bfe3ff"/><path d="M132 146l6 3-4 4 5 4" stroke="#5a6a7a" stroke-width="1.6" fill="none"/><circle cx="150" cy="160" r="8" fill="#2a2a32"/><circle cx="216" cy="160" r="8" fill="#2a2a32"/>'+
   '<g transform="rotate(-70 106 150)"><g filter="url(#wsh'+k+')"><path d="M88 150h30l8-10h8" stroke="#e5484d" stroke-width="6" fill="none" stroke-linecap="round"/></g><circle cx="88" cy="156" r="7" fill="#2a2a32"/><circle cx="126" cy="156" r="7" fill="#2a2a32"/></g>'+
-  '<g transform="rotate(-6 182 98)"><g filter="url(#wsh'+k+')"><rect x="160" y="90" width="44" height="15" rx="3" fill="#fff8de"/></g><text x="182" y="100.6" text-anchor="middle" font-size="6.4" font-weight="900" fill="#c0392b" font-family="sans-serif">ใครจ่าย?</text></g>'+
+  '<g transform="rotate(-6 182 98)"><g filter="url(#wsh'+k+')"><rect x="160" y="90" width="44" height="15" rx="3" fill="#fff8de"/></g><rect data-tape="1" x="174.1" y="87.0" width="15.8" height="6" rx="1" fill="#f7cfd8" opacity=".9" transform="rotate(4 182.0 90.0)"/><text x="182" y="100.6" text-anchor="middle" font-size="6.4" font-weight="900" fill="#c0392b" font-family="sans-serif">ใครจ่าย?</text></g>'+
   '<g transform="translate(0 24)">'+B(312,'#7a5fc0','#e8b896',3)+W(312,86,1,'worried')+'</g>';}
 });

@@ -84,7 +84,7 @@ VCPanels({
   '<g fill="#5a9a4a"><path d="M60 124q-2-40 4-60q-24 4 -30 20q14-8 26 -4z"/><path d="M64 64q22-6 34 10q-16-4 -34-10z"/></g><path d="M64 124v-60" stroke="#6a8a3a" stroke-width="5"/>'+
   '<path d="M300 124v-70" stroke="#5a4a42" stroke-width="4"/><path d="M292 56h16" stroke="#5a4a42" stroke-width="3"/>'+
   '<g stroke="#8a8a92" stroke-width="3"><path d="M232 130v-26M256 130v-26"/></g><path d="M222 112h44M222 122h44" stroke="#a8a8b0" stroke-width="2"/>'+
-  '<path d="M110 132v-26" stroke="#6a4a2a" stroke-width="3"/><g transform="rotate(-5 110 100)"><g filter="url(#wsh'+k+')"><rect x="88" y="92" width="44" height="16" rx="2" fill="#f4e0b8"/></g><text x="110" y="103" text-anchor="middle" font-size="6.4" font-weight="900" fill="#6a3a1a" font-family="sans-serif">ใช้มา 10 ปี</text></g>';},
+  '<path d="M110 132v-26" stroke="#6a4a2a" stroke-width="3"/><g transform="rotate(-5 110 100)"><g filter="url(#wsh'+k+')"><rect x="88" y="92" width="44" height="16" rx="2" fill="#f4e0b8"/></g><rect data-tape="1" x="102.1" y="89.0" width="15.8" height="6" rx="1" fill="#f6e3a0" opacity=".9" transform="rotate(4 110.0 92.0)"/><text x="110" y="103" text-anchor="middle" font-size="6.4" font-weight="900" fill="#6a3a1a" font-family="sans-serif">ใช้มา 10 ปี</text></g>';},
  // [ภาพประกอบนิทาน ทางเข้าบ้านสวนยามเช้าแดดใส ฟ้าเหลืองนวล ไม้ดอกสีม่วง] คนงานเทคอนกรีตทางผ่าน ป้าย "ออกเงินเอง" ชายร่าเริงยกปฏิทิน (น้องม้วนซ้าย)
  roroad:function(k){
   var W=function(x,y,s,f){var e=f==='tired'?'<path d="M-11 -1.6q3-1.6 6 .2M5 -1.4q3-1.8 6-.2" stroke="#5a4636" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M-10.4 3q2.6 2.4 5.2 0M4.6 3q2.6 2.4 5.2 0" stroke="#5a4636" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M-3.6 12q3.6 2.8 7.2 0" stroke="#b0503a" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
@@ -111,7 +111,7 @@ VCPanels({
   '<rect y="132" width="360" height="48" fill="#a8cc80"/><path d="M130 180l30-48h60l30 48z" fill="#d8d4cc"/><path d="M150 180l18-48M230 180l-18-48" stroke="#bcb8b0" stroke-width="1.4"/><path d="M190 132v48" stroke="#c8c4bc" stroke-width="1" stroke-dasharray="4 3"/>'+
   '<g fill="#a86ac8">'+[40,58,76,96].map(function(x){return '<circle cx="'+x+'" cy="'+(124-(x%3)*3)+'" r="5"/>';}).join('')+'</g><path d="M36 132h66" stroke="#5a8a3a" stroke-width="6"/>'+
   '<g filter="url(#wsh'+k+')"><path d="M106 128h26l-4 14h-18z" fill="#e8a03a"/></g><ellipse cx="119" cy="128" rx="13" ry="3" fill="#b8b4ac"/>'+
-  '<path d="M232 132v-26" stroke="#6a4a2a" stroke-width="3"/><g filter="url(#wsh'+k+')"><rect x="208" y="92" width="48" height="16" rx="2" fill="#fff"/></g><text x="232" y="103" text-anchor="middle" font-size="6.4" font-weight="900" fill="#2e6a3a" font-family="sans-serif">ออกเงินเอง</text>'+
+  '<path d="M232 132v-26" stroke="#6a4a2a" stroke-width="3"/><g filter="url(#wsh'+k+')"><rect x="208" y="92" width="48" height="16" rx="2" fill="#fff"/></g><rect data-tape="1" x="224.0" y="89.0" width="16.0" height="6" rx="1" fill="#f6e3a0" opacity=".9" transform="rotate(4 232.0 92.0)"/><text x="232" y="103" text-anchor="middle" font-size="6.4" font-weight="900" fill="#2e6a3a" font-family="sans-serif">ออกเงินเอง</text>'+
   '<g transform="translate(0 24)">'+B(306,'#3a8a7a','#c8946a',3)+M(306,86,1,'smile',false)+'</g>'+
   '<path d="M288 150q-12-20 -6-40M324 150q12-20 6-40" stroke="#3a8a7a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="282" cy="108" r="3.6" fill="#c8946a"/><circle cx="330" cy="108" r="3.6" fill="#c8946a"/>';}
 });

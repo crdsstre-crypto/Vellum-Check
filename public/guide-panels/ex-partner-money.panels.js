@@ -29,7 +29,7 @@ VCPanels({
   '<rect y="140" width="360" height="40" fill="#9ac07a"/><path d="M0 140q90-6 180 0t180 0" fill="#aad08a"/>'+
   '<g filter="url(#wsh'+k+')"><rect x="116" y="112" width="130" height="8" rx="2" fill="#a8744a"/><rect x="116" y="96" width="130" height="6" rx="2" fill="#a8744a"/></g><path d="M124 120v22M238 120v22" stroke="#6a4a2a" stroke-width="5"/>'+
   '<g filter="url(#wsh'+k+')"><rect x="138" y="84" width="34" height="28" fill="url(#exg2'+k+')"/><rect x="134" y="78" width="42" height="9" fill="#3a8ac0"/></g><rect x="152" y="78" width="6" height="34" fill="#e8584e"/><path d="M155 78q-12-14-16-4t16 4q12-14 16-4t-16 4z" fill="#e8584e"/>'+
-  '<g filter="url(#wsh'+k+')"><rect x="186" y="94" width="22" height="18" rx="2" fill="#fafafa"/></g><rect x="192" y="97" width="10" height="12" rx="2" fill="#2a2a32"/><circle cx="197" cy="107" r="1" fill="#8a8a92"/>'+
+  '<g filter="url(#wsh'+k+')"><rect x="186" y="94" width="22" height="18" rx="2" fill="#fafafa"/></g><rect data-tape="1" x="193.0" y="91.0" width="7.9" height="6" rx="1" fill="#f6e3a0" opacity=".9" transform="rotate(4 197.0 94.0)"/><rect x="192" y="97" width="10" height="12" rx="2" fill="#2a2a32"/><circle cx="197" cy="107" r="1" fill="#8a8a92"/>'+
   '<g transform="translate(0 24)">'+B(300,'#a85aa8','#f0c4a0',2)+W(300,86,1,'think')+'</g>'+
   '<path d="M280 146q-20.2 -10.6 -34 -26" stroke="#a85aa8" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="245" cy="119" r="3.6" fill="#f0c4a0"/>';},
  // [ภาพประกอบนิทาน ห้องนอนกลางคืนแสงจันทร์สีน้ำเงิน ผ้าม่านโปร่ง ไฟสายดาวห้อยหัวเตียง] โทรศัพท์ยักษ์แชต "ขอยืม 50,000 นะ คืนสิ้นเดือน" คำว่า "ยืม" ไฮไลต์ ปุ่มแคปจอ ชายจริงจัง (น้องม้วนขวา)

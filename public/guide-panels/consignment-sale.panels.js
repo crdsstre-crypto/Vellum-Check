@@ -121,6 +121,6 @@ VCPanels({
   '<rect x="185" y="110" width="34" height="22" rx="2" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="4 3"/><text x="202" y="124" text-anchor="middle" font-size="6" font-weight="900" fill="#e5484d" font-family="sans-serif">ของหาย</text>'+
   '<rect y="164" width="360" height="16" fill="#7a8898"/>'+
   '<g transform="translate(0 24)">'+B(312,'#2f4a7a','#e8b896',3)+W(312,86,1,'firm')+
-   '<g transform="rotate(-8 270 112)"><g filter="url(#wsh'+k+')"><rect x="252" y="96" width="38" height="30" rx="1" fill="#fffdf6"/></g><text x="271" y="106" text-anchor="middle" font-size="4.8" font-weight="900" fill="#2a2a32" font-family="sans-serif">ใบรับฝาก</text><path d="M257 112h28M257 118h20" stroke="#d8cfc0" stroke-width="1.2"/></g>'+
+   '<g transform="rotate(-8 270 112)"><g filter="url(#wsh'+k+')"><rect x="252" y="96" width="38" height="30" rx="1" fill="#fffdf6"/></g><rect data-tape="1" x="264.2" y="93.0" width="13.7" height="6" rx="1" fill="#f6e3a0" opacity=".9" transform="rotate(4 271.0 96.0)"/><text x="271" y="106" text-anchor="middle" font-size="4.8" font-weight="900" fill="#2a2a32" font-family="sans-serif">ใบรับฝาก</text><path d="M257 112h28M257 118h20" stroke="#d8cfc0" stroke-width="1.2"/></g>'+
    '<circle cx="288" cy="124" r="3.6" fill="#e8b896"/></g>';}
 });

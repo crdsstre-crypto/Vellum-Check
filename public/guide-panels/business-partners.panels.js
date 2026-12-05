@@ -25,7 +25,7 @@ VCPanels({
   var pl='';for(var i=0;i<18;i++){pl+='<rect x="'+(i*20)+'" y="0" width="19" height="150" fill="'+(i%2?'#ecd6b0':'#e4cca4')+'"/>';}
   return '<defs>'+WD+MD+'</defs>'+pl+
   '<g filter="url(#wsh'+k+')"><rect x="96" y="66" width="70" height="44" rx="3" fill="#2e3a34"/></g><text x="131" y="80" text-anchor="middle" font-size="6.4" font-weight="900" fill="#f4efe4" font-family="sans-serif">MENU</text><path d="M104 88h30M104 96h40M104 104h26" stroke="#c8d0c4" stroke-width="1.6"/>'+
-  '<g class="cm-pop"><g filter="url(#wsh'+k+')"><rect x="176" y="112" width="46" height="18" rx="4" fill="#fff4c8"/></g><text x="199" y="124.5" text-anchor="middle" font-size="7" font-weight="900" fill="#2e8a6e" font-family="sans-serif">เปิดแล้ว</text></g>'+
+  '<g class="cm-pop"><g filter="url(#wsh'+k+')"><rect x="176" y="112" width="46" height="18" rx="4" fill="#fff4c8"/></g><rect data-tape="1" x="191.0" y="109.0" width="16.0" height="6" rx="1" fill="#f6e3a0" opacity=".9" transform="rotate(4 199.0 112.0)"/><text x="199" y="124.5" text-anchor="middle" font-size="7" font-weight="900" fill="#2e8a6e" font-family="sans-serif">เปิดแล้ว</text></g>'+
   '<g transform="translate(0 34)">'+B(250,'#c96a4a','#e8b896',3)+W(250,86,1,'smile')+'</g>'+
   '<g transform="translate(0 34)">'+B(312,'#3a6a5a','#e2b088',3)+'<path d="M306 112l6 7 6-7" fill="#fff"/>'+M(312,86,1,'smile',false)+'</g>'+
   '<g filter="url(#wsh'+k+')"><rect x="96" y="142" width="264" height="38" fill="#8a5a34"/></g><rect x="96" y="138" width="264" height="6" fill="#a8744a"/><path d="M126 138v-10h12v10M130 128q0-6 4-6" fill="#fff" stroke="#c8c0b0"/>';},
@@ -85,7 +85,7 @@ VCPanels({
   '<rect y="148" width="360" height="32" fill="#2e2626"/><g filter="url(#wsh'+k+')"><rect x="70" y="138" width="80" height="10" rx="2" fill="#a8744a"/></g>'+
   '<g filter="url(#wsh'+k+')"><path d="M80 136l2-28h28l2 28zM112 136l2-28h26l-2 28z" fill="#fffdf2"/></g><path d="M86 116h20M86 122h18M86 128h20M118 116h18M118 122h14M118 128h16" stroke="#9ab0c4" stroke-width="1.4"/><path d="M111 108v28" stroke="#c8c0b0"/>'+
   '<g transform="translate(0 24)">'+B(300,'#5a6a8a','#e2b088',2)+'<path d="M294 112l6 7 6-7" fill="#fff"/>'+M(300,86,1,'think',true)+'</g>'+
-  '<g filter="url(#wsh'+k+')"><rect x="206" y="96" width="44" height="30" rx="2" fill="#fff"/></g><path d="M212 120l8-8 8 4 14-12" stroke="#2e8a6e" stroke-width="2" fill="none"/>'+
+  '<g filter="url(#wsh'+k+')"><rect x="206" y="96" width="44" height="30" rx="2" fill="#fff"/></g><rect data-tape="1" x="220.1" y="93.0" width="15.8" height="6" rx="1" fill="#f7cfd8" opacity=".9" transform="rotate(4 228.0 96.0)"/><path d="M212 120l8-8 8 4 14-12" stroke="#2e8a6e" stroke-width="2" fill="none"/>'+
   '<path d="M280 146q-14 -8 -28 -16" stroke="#5a6a8a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="250" cy="128" r="3.6" fill="#e2b088"/>';},
  // [ภาพประกอบนิทาน สำนักงานไกล่เกลี่ยแสงเช้า ผนังครีมลายตารางจาง โต๊ะกลม] หญิงยิ้มแบ่งเหรียญเป็นสองกอง พร้อมบันทึก "ชำระบัญชี" (น้องม้วนซ้าย)
  ptsplit:function(k){
