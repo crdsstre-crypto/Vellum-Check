@@ -3744,3 +3744,14 @@ html.gd-dark body .gd-sum li.k-w .gd-si { --c: #C94343; --c2: #F28B8B; }
 .gd-sheet.sx.dark .sx-tools button[aria-pressed="true"] { background: #22324A; color: #fff; border-color: #F2A04A; }
 .gd-sheet.sx.dark .sx-lv button { color: #A8B5C7; }
 .gd-sheet.sx.dark .sx-lv button[aria-selected="true"] { box-shadow: inset 0 0 0 1px rgba(255, 179, 92, .5); }
+/* v210 แผ่นตัวบท: หัวแผ่นเต็มกว้าง (เดิมเว้นขอบ 16px เห็นเนื้อหาลอดข้าง) · การ์ด PDF พื้นไล่สีอุ่นนุ่ม ขอบบาง */
+.gd-sheet.sx .gd-sheet-h { margin: 0 -16px 4px; padding: 10px 16px 8px; top: 3px; }
+.gd-sheet.sx.dark .gd-sheet-h { background: #131F32; box-shadow: 0 8px 14px -12px rgba(0, 0, 0, .8); }
+.gd-sheet.sx .sx-dmain { position: relative; padding: 14px; border-radius: 16px;
+  background: linear-gradient(135deg, #FFF4EE 0%, #FFF9F1 60%, #FFFDF8 100%); box-shadow: inset 0 0 0 1px rgba(226, 120, 90, .18), 0 6px 16px -12px rgba(160, 70, 40, .35); }
+.gd-sheet.sx .sx-dmain .sx-pdfi { filter: drop-shadow(0 4px 6px rgba(200, 60, 50, .18)); }
+.gd-sheet.sx.dark .sx-dmain { background: linear-gradient(135deg, rgba(232, 96, 80, .14) 0%, rgba(247, 148, 50, .07) 55%, rgba(255, 255, 255, .02) 100%), #182840;
+  box-shadow: inset 0 0 0 1px rgba(255, 150, 120, .2), inset 0 1px 0 rgba(255, 255, 255, .05), 0 8px 18px -12px rgba(0, 0, 0, .7); }
+.gd-sheet.sx.dark .sx-dmain .sx-pdfi { filter: drop-shadow(0 4px 8px rgba(232, 96, 80, .35)); }
+.gd-sheet.sx.dark .sx-dmain b { color: #F4F7FB; }
+.gd-sheet.sx.dark .sx-dmain small { color: #B4C0D2; }
