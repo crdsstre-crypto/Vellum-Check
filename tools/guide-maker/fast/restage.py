@@ -549,10 +549,45 @@ def conveyor(x, y=146):
     return shadow(x+40, y, 42, .14) + f'<rect x="{x}" y="{y-26}" width="80" height="8" rx="4" fill="#3a3a42"/><path d="M{x+6} {y-18}v18M{x+74} {y-18}v18" stroke="#5a5f6a" stroke-width="4"/>' + ''.join(f'<rect x="{x+6+i*24}" y="{y-40}" width="16" height="14" fill="#d8a86a"/>' for i in range(3)) + f'<circle cx="{x+82}" cy="{y-50}" r="4" fill="#e85a3a"/><path d="M{x+82} {y-46}v20" stroke="#5a5f6a" stroke-width="2"/>'
 def thaimap(x, y):
     return f'<g filter="{SH}"><rect x="{x}" y="{y}" width="44" height="52" rx="2" fill="#fffdf6"/></g><path d="M{x+16} {y+6}q10-2 14 6q4 6 0 12q-2 6 4 10l-4 4q-6-4-8 2l-2 10q-4-8-6-14q-4-6-2-12q-2-10 4-18z" fill="#8ac46a"/><circle cx="{x+22}" cy="{y+30}" r="14" fill="none" stroke="#c0392b" stroke-width="1.4"/><path d="M{x+12} {y+20}l20 20" stroke="#c0392b" stroke-width="1.4"/>'
+def ladder(x, y=146, h=60):
+    return shadow(x+6, y, 12, .14) + f'<path d="M{x} {y}l8-{h}M{x+16} {y}l8-{h}" stroke="#c8a060" stroke-width="2.6"/>' + ''.join(f'<path d="M{x+1.4*i/1.1+i*0.9:.1f} {y-8-i*10}h16" stroke="#c8a060" stroke-width="2"/>' for i in range(5))
+def workbench(x, y=146, w=46):
+    return shadow(x, y, w*.5, .15) + f'<g filter="{SH}"><rect x="{x-w/2:.0f}" y="{y-30}" width="{w}" height="6" rx="1" fill="#8a5a32"/></g><rect x="{x-w/2+3:.0f}" y="{y-24}" width="4" height="24" fill="#6a4426"/><rect x="{x+w/2-7:.0f}" y="{y-24}" width="4" height="24" fill="#6a4426"/><rect x="{x-w/2+3:.0f}" y="{y-12}" width="{w-6}" height="3" fill="#6a4426"/>'
+def shirtrack(x, y=146, cs=('#f6f2ec', '#fff', '#e8eef6')):
+    s_ = shadow(x, y, 30, .14) + f'<path d="M{x-30} {y}v-68h60v68M{x-36} {y}h12M{x+24} {y}h12" stroke="#8a8f9a" stroke-width="2.4" fill="none"/>'
+    for i, c in enumerate(cs):
+        xx = x-18+i*18
+        s_ += f'<path d="M{xx} {y-68}v3l-6 4h12l-6-4" stroke="#5a5f6a" stroke-width="1" fill="none"/><g filter="{SH}"><path d="M{xx-7} {y-61}l-5 4 3 4 2-2v16h14v-16l2 2 3-4-5-4q-2 3-7 3t-7-3z" fill="{c}"/></g><text x="{xx}" y="{y-48}" font-size="4.2" text-anchor="middle" fill="#3d7ea6" font-weight="900" font-family="sans-serif">ABC</text>'
+    return s_
+def heatpress(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-16}" y="{y-6}" width="32" height="6" rx="1" fill="#5a5f6a"/></g><rect x="{x-14}" y="{y-20}" width="28" height="6" rx="1.5" fill="#8a8f9a"/><path d="M{x+12} {y-14}v8M{x+12} {y-20}l8-8" stroke="#3a3a42" stroke-width="2.4"/><rect x="{x-12}" y="{y-10}" width="18" height="4" fill="#fff"/>'
+def elevator(x, y=146):
+    return (f'<rect x="{x-24}" y="{y-74}" width="48" height="74" fill="#c8ccd4"/><g filter="{SH}"><rect x="{x-20}" y="{y-66}" width="40" height="66" fill="#a8b0ba"/></g><path d="M{x} {y-66}v66" stroke="#8a929c" stroke-width="1.4"/>'
+            f'<rect x="{x+26}" y="{y-46}" width="8" height="14" rx="2" fill="#5a5f6a"/><path d="M{x+30} {y-43}l-2 3h4z" fill="#f2c832"/><rect x="{x-14}" y="{y-80}" width="28" height="6" rx="1" fill="#2a2a32"/><text x="{x}" y="{y-75.4}" font-size="4.4" text-anchor="middle" fill="#f2c832" font-weight="900" font-family="sans-serif">ส่วนกลาง</text>')
+def flowerarch(x, y=146, w=70):
+    s_ = f'<path d="M{x-w/2:.0f} {y}v-50q0-26 {w/2:.0f}-26t{w/2:.0f} 26v50" stroke="#e8dcc8" stroke-width="4" fill="none"/>'
+    for i in range(11):
+        import math
+        a = math.pi*(i/10); fx = x-math.cos(a)*w/2; fy = y-50-math.sin(a)*26
+        s_ += f'<circle cx="{fx:.1f}" cy="{fy:.1f}" r="5" fill="{("#f2b0c8","#fff","#f6d0dc")[i%3]}"/>'
+    return s_
+def whitechairs(x0, n=4, y=146):
+    return ''.join(f'<path d="M{x0+i*20} {y}v-14h12v14M{x0+i*20} {y-8}h12M{x0+i*20} {y-14}v-10h12v10" stroke="#f2ece4" stroke-width="2" fill="none"/><path d="M{x0+i*20} {y-14}v-10h12v10" stroke="#c8b8a8" stroke-width=".8" fill="none"/>' for i in range(n))
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('court-mediation-settle', 'cmsummon', (40, 290), lambda: toolrack(112, 74) + '<rect x="120" y="142" width="104" height="4" fill="#5a5f6a"/><path d="M128 146v-8M216 146v-8" stroke="#e8c04a" stroke-width="4"/>' + usedcar(170, 138, '#3d7ea6') + workbench(256, 146, 44) + summonsenv(240, 94)),
+ ('vat-credit-debit-note', 'vndebit', (0, 290), lambda: pricescreen(104, 84) + counter(120, 150, '#f2e8d8', '#8a5a32') + plate(162, 124, 66, 'ร้านค้า', '#8a5a32') + doc2(170, 74, 'ใบเพิ่มหนี้', '#e8833a') + calc(226, 112) + box(132, 112, 26, 16)),
+ ('usufruct-costs-repairs', 'ktroof', (40, 290), lambda: shopclosed(112, 146, 84) + drips(150, 80, 3) + pail(162, 146) + ladder(222) + wrench(256, 136, 70)),
+ ('village-roads-parks-developer-duty', 'n36road', (92, 290), lambda: potholes(96, 290) + cone(150) + cone(220) + streetlamp(256)),
+ ('shared-lottery-win', 'lwshop', (40, 264), lambda: lotterystall(176) + plant(118, 146, .7)),
+ ('fake-brand-goods-online', 'f6label', (92, 290), lambda: shirtrack(140) + workbench(226, 146, 60) + heatpress(226, 116)),
+ ('condo-title-common-share', 'ctroom', (40, 290), lambda: door204(132, 146, '1205', False) + elevator(204) + plant(250, 146, .7)),
+ ('installment-sale', 'isshop', (40, 290), lambda: fridge(124, 146, False) + label(124, 104, 'ผ่อน 0%', bg='#e85a5a', fg='#fff', fs=5.6) + washers(146, 1) + tvstand(232) + label(232, 92, 'เช่าซื้อ?', bg='#3d7ea6', fg='#fff', fs=5.6)),
+ ('penalty-clause-claim-rules', 'o19none', (92, 290), lambda: flowerarch(190, 136, 76) + stage(124, 136) + mic(160, 136) + whitechairs(120, 6, 158)),
+ ('dorm-manager-license-shop', 'dmtravel', (92, 290), lambda: counter(110, 120, '#e8c090', '#9a6a2a', y=118) + plate(130, 126, 80, 'หอพัก', '#9a6a2a') + label(150, 112, 'แจ้งใน 15 วัน', bg='#fff', fg='#c0392b', fs=5.6) + suitcase(250)),
+ ('unfair-employment-terms', 'w12noncomp', (92, 290), lambda: thaimap(104, 60) + armchair(132, 146, '#a88ac8') + teaktable(206, 146, 70) + doc2(192, 78, 'สัญญาจ้าง', '#7a4a9a')),
  ('rehab-missed-claim', 'rmforgot', L, lambda: vegcrates(120) + crate(196, 146, w=34, h=20) + signpost(262, 'ไม่ยื่นคำขอรับชำระหนี้', 'หมดสิทธิ', '#c0392b')),
  ('neighbor-overhang-airspace-ac', 'n48awning', L, lambda: woodhouse(150, 146, 70) + awningext(186, 260, 96) + aircon(232, 112) + signpost(268, 'เหนือที่ดิน', 'ก็เป็นแดนเรา', '#3a7a4a')),
  ('court-mediation-settle', 'cmsummon', L, lambda: toolrack(120, 70) + '<rect x="130" y="142" width="104" height="4" fill="#5a5f6a"/><path d="M138 146v-8M226 146v-8" stroke="#e8c04a" stroke-width="4"/>' + usedcar(180, 138, '#3d7ea6') + summonsenv(236, 84)),
@@ -810,9 +845,11 @@ REDO = set()
 def run(only=None):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from seg import split_top
-    done = 0
+    done = 0; seen_ = set()
     for slug, name, (z0, z1), fn in RECIPES:
         if only and slug not in only: continue
+        if (slug, name) in seen_: continue
+        seen_.add((slug, name))
         p = os.path.join(ROOT, slug + '.panels.js'); s = open(p).read()
         i = s.find('\n ' + name + ':function(k)')
         m = re.search(r'\n [A-Za-z0-9_]+:function\(k\)', s[i+5:]); j = i+5+m.start() if m else len(s)
