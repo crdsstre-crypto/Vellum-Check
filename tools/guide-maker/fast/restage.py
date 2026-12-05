@@ -1092,6 +1092,49 @@ def _city():
     for i, (x, w, h) in enumerate([(0, 40, 70), (44, 30, 92), (78, 46, 60), (232, 36, 84), (272, 44, 64), (320, 40, 96)]):
         s += f'<rect x="{x}" y="{146-h}" width="{w}" height="{h}" fill="#b8c8d8" opacity=".75"/>' + ''.join(f'<rect x="{x+5+(j%3)*(w-10)/3:.0f}" y="{146-h+6+(j//3)*12}" width="5" height="6" fill="#fff" opacity=".7"/>' for j in range(int(h/12)*3))
     return s + tree(128, 146) + tree(214, 146)
+def _goldcase(x, w=76):
+    s = f'<rect x="{x-w/2}" y="96" width="{w}" height="50" rx="2" fill="#7a1e1e"/><rect x="{x-w/2+4}" y="72" width="{w-8}" height="26" rx="2" fill="#fff7dc" opacity=".55" stroke="#e8c870" stroke-width="1.6"/>'
+    for i in range(int((w-14)/12)):
+        cx = x-w/2+11+i*12
+        s += f'<path d="M{cx-4} 78q4 10 8 0" stroke="#e8b830" stroke-width="2" fill="none"/><circle cx="{cx}" cy="90" r="2.6" fill="#f2c94c"/>'
+    return s + f'<rect x="{x-w/2+6}" y="104" width="{w-12}" height="3" fill="#e8c870" opacity=".8"/>'
+def _goldbanner(x):
+    return f'<rect x="{x-36}" y="56" width="72" height="14" rx="2" fill="#c0392b"/><rect x="{x-34}" y="58" width="68" height="10" rx="1.5" fill="none" stroke="#f2c94c" stroke-width=".9"/><text x="{x}" y="66.5" font-size="8" text-anchor="middle" fill="#f8d878" font-weight="900" font-family="sans-serif">ห้างทอง</text>'
+def _breadshelf(x, w=78):
+    s = ''
+    for r in range(2):
+        y = 92 + r*22
+        s += f'<rect x="{x-w/2}" y="{y+12}" width="{w}" height="3.4" fill="#a8784a"/>'
+        for i in range(int(w/16)):
+            bx = x-w/2+4+i*16
+            s += (f'<ellipse cx="{bx+6}" cy="{y+7}" rx="7" ry="5" fill="#d89a52"/><path d="M{bx+2} {y+5}l3 3M{bx+6} {y+4}l3 3" stroke="#f6d7a0" stroke-width="1"/>' if (i+r) % 2 == 0
+                  else f'<path d="M{bx} {y+12}q6-14 12 0z" fill="#c8843e"/><path d="M{bx+4} {y+7}h4" stroke="#f6d7a0"/>')
+    return s
+def _awning(c1, c2, y=58):
+    return ''.join(f'<path d="M{x} {y}h18v8q-4 5-9 0q-5 5-9 0z" fill="{c1 if (x//18) % 2 == 0 else c2}" opacity=".8"/>' for x in range(0, 360, 18))
+def _menuboard(x, t, c='#2e5a4a'):
+    return (f'<path d="M{x-24} 62l24-8 24 8" stroke="#6a5a4a" stroke-width="1"/><rect x="{x-32}" y="62" width="64" height="36" rx="3" fill="{c}"/><text x="{x}" y="74" font-size="8" text-anchor="middle" fill="#fff6dc" font-weight="900" font-family="sans-serif">{t}</text>'
+            + ''.join(f'<rect x="{x-24}" y="{80+i*5}" width="{30-i*4}" height="1.8" fill="#fff6dc" opacity=".7"/><rect x="{x+14}" y="{80+i*5}" width="8" height="1.8" fill="#f2c94c"/>' for i in range(3)))
+def _bigpot(x):
+    return f'<rect x="{x-14}" y="100" width="28" height="22" rx="3" fill="#b8bcc4"/><rect x="{x-17}" y="98" width="34" height="4" rx="2" fill="#8a8f9a"/>' + steam(x, 94)
+def _mirror(x):
+    return (f'<rect x="{x-20}" y="66" width="40" height="44" rx="20" fill="#fbe4ee" stroke="#e8a8c0" stroke-width="2.4"/><rect x="{x-14}" y="72" width="28" height="32" rx="14" fill="#fff" opacity=".7"/>'
+            + ''.join(f'<circle cx="{x-24+i*8}" cy="64" r="2" fill="#fff6c4"/>' for i in range(7)))
+def _bottleshelf(x, w=70):
+    cs = ['#f29ab8', '#c8a0e8', '#f8d0a0', '#a0d8d0', '#f2b8c8']
+    s = ''
+    for r in range(2):
+        y = 94 + r*20
+        s += f'<rect x="{x-w/2}" y="{y+12}" width="{w}" height="3" fill="#e8c8d4"/>'
+        for i in range(int(w/11)):
+            s += f'<rect x="{x-w/2+3+i*11}" y="{y+2+(i%2)*2}" width="7" height="{10-(i%2)*2}" rx="2" fill="{cs[(i+r)%5]}"/><rect x="{x-w/2+4.5+i*11}" y="{y-1+(i%2)*2}" width="4" height="3" fill="#8a8f9a"/>'
+    return s
+def _pegboard(x, w=80):
+    s = f'<rect x="{x-w/2}" y="66" width="{w}" height="46" rx="2" fill="#d8b888"/>' + ''.join(f'<circle cx="{x-w/2+6+i*8}" cy="{70+j*8}" r=".8" fill="#a8885a"/>' for i in range(int(w/8)) for j in range(5))
+    s += f'<path d="M{x-28} 72v22M{x-30} 72h4" stroke="#5a6a7a" stroke-width="2.4"/><path d="M{x-12} 72l2 24" stroke="#c0392b" stroke-width="3"/><circle cx="{x+8}" cy="84" r="9" fill="none" stroke="#3a3a42" stroke-width="3.4"/><path d="M{x+24} 74v18M{x+20} 74h8" stroke="#8a8f9a" stroke-width="2.4"/>'
+    return s
+def _tires(x):
+    return ''.join(f'<ellipse cx="{x}" cy="{140-i*9}" rx="14" ry="5" fill="#2e2e36"/><ellipse cx="{x}" cy="{139-i*9}" rx="6" ry="2" fill="#5a5a62"/>' for i in range(4))
 def BG(theme, lay='L'):
     M = 118 if lay == 'L' else 134          # ช่องว่างใต้บับเบิล ระหว่างน้องม้วน/คนกับของหลัก (ไม่ทับของหลัก)
     P = 268 if lay == 'L' else 96           # ข้างคน (ของเล็กวางพื้น)
@@ -1106,6 +1149,11 @@ def BG(theme, lay='L'):
      'warehouse': '<rect x="0" y="0" width="360" height="146" fill="#8a96a8" opacity=".12"/>' + _racks(10, 340),
      'condo': _wain('#5a6a8a', .05) + _doors([M-36, M+4]) + porchlamp(M-16, 70),
      'outdoor': _city(),
+     'gold': '<rect x="0" y="0" width="360" height="146" fill="#c0392b" opacity=".10"/>' + _wain('#7a1e1e', .08) + _goldbanner(M) + _goldcase(M, 80) + plant(P, 146, .7),
+     'bakery': _awning('#a8603a', '#fff4e0') + _breadshelf(M, 80),
+     'noodle': _awning('#c0392b', '#fff4e0') + _menuboard(M, 'ก๋วยเตี๋ยว') + _bigpot(M + (44 if lay == 'L' else -44)),
+     'cosmetic': '<rect x="0" y="0" width="360" height="146" fill="#f29ab8" opacity=".10"/>' + _mirror(M - 18) + _bottleshelf(M + 30 if lay == 'L' else M - 30, 56),
+     'parts': _wain('#3a4a5a', .07) + _pegboard(M, 80) + _tires(P),
     }[theme]
     return '<g opacity=".8">' + t + '</g>'
 RECIPES[:0] = [
@@ -1135,10 +1183,10 @@ RECIPES[:0] = [
  ('food-banned-storage-penalty', 'bnnaem', (96, 300), lambda: BG('kitchen', 'L') + big(teaktable(152, 146, 64) + foodbox(140, 116) + padlock(170, 108), 152, 1.22) + sign2(226, 'ประกาศห้าม', 'ฝ่าฝืนคุก 5 ปี', '#c0392b')),
  ('food-banned-storage-penalty', 'bnfridge', (40, 296), lambda: BG('kitchen', 'R') + big(fridge(196), 196, 1.08) + sign2(124, 'เก็บผิดวิธี', 'ปรับ 1 หมื่น', '#c0392b')),
  ('food-banned-storage-penalty', 'bnsummon', (96, 300), lambda: BG('condo', 'L') + big(mailbox(152), 152, 1.22) + sign2(226, 'ได้หนังสือเรียก', 'ไปให้ถ้อยคำ', '#c0392b')),
- ('cosmetic-banned-ingredient-sell', 'cbserum', (96, 300), lambda: BG('shop', 'L') + big(counter(112, 80, '#fde2ec', '#b85a8a') + soaps(140, 112), 152, 1.22) + sign2(226, 'มีประกาศ', 'ห้ามขายได้', '#b85a8a')),
+ ('cosmetic-banned-ingredient-sell', 'cbserum', (96, 300), lambda: BG('cosmetic', 'L') + big(counter(112, 80, '#fde2ec', '#b85a8a') + soaps(140, 112), 152, 1.22) + sign2(226, 'มีประกาศ', 'ห้ามขายได้', '#b85a8a')),
  ('cosmetic-banned-ingredient-sell', 'cbpenalty', (40, 296), lambda: BG('gov', 'R') + big(teaktable(196, 146, 64) + cashstack(182, 116, '2 แสน') + cashstack(212, 116, '5 หมื่น'), 196, 1.08) + sign2(124, 'ผู้ผลิต 2 แสน', 'ผู้ขาย 5 หมื่น', '#c0392b')),
  ('cosmetic-banned-ingredient-sell', 'cbstock', (96, 300), lambda: BG('warehouse', 'L') + big(crate(144, 146, w=40, h=26) + crate(150, 120, w=30, h=22), 152, 1.22) + sign2(226, 'ถูกห้าม', 'หยุดขายทันที', '#c0392b')),
- ('cosmetic-ad-warning-sample', 'adsample', (40, 296), lambda: BG('shop', 'R') + big(teaktable(196, 146, 64) + soaps(196, 116), 196, 1.08) + sign2(124, 'ตัวอย่างแจก', 'ยกเว้นจดแจ้ง', '#8a5ab0')),
+ ('cosmetic-ad-warning-sample', 'adsample', (40, 296), lambda: BG('cosmetic', 'R') + big(teaktable(196, 146, 64) + soaps(196, 116), 196, 1.08) + sign2(124, 'ตัวอย่างแจก', 'ยกเว้นจดแจ้ง', '#8a5ab0')),
  ('cosmetic-ad-warning-sample', 'adauction', (96, 300), lambda: BG('court', 'L') + big(podium(152), 152, 1.22) + sign2(226, 'ของยึดใกล้หมดอายุ', 'ขายทอดตลาด', '#c0392b')),
  ('patent-pending-copy-damages', 'pdcamp', (96, 300), lambda: BG('outdoor', 'L') + big(teaktable(152, 146, 64) + lanterns(132, 172, 104), 152, 1.22) + sign2(226, 'ก่อนออกสิทธิบัตร', 'ยังไม่ละเมิด', '#2e8a6a')),
  ('patent-pending-copy-damages', 'pdclaim', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + doc2(184, 82, 'ข้อถือสิทธิ', '#5a4ab0') + magnifier(214, 104), 196, 1.08) + sign2(124, 'ต่างนิดหน่อย', 'อาจยังอยู่ในขอบเขต', '#5a4ab0')),
@@ -1149,7 +1197,7 @@ RECIPES[:0] = [
  ('patent-license-blocking-cancel', 'lccancel', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + torndoc(180, 84), 196, 1.08) + sign2(124, 'เหตุหมดไป', 'ยกเลิกได้', '#c0392b')),
  ('patent-license-blocking-cancel', 'lcappeal', (96, 300), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + filestack(134, 116) + stamp(176, 116), 152, 1.22) + sign2(226, 'ไม่เห็นด้วย', 'อุทธรณ์ได้', '#c0392b')),
  ('condo-shop-zone-renovate', 'znvote', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 60) + ballotbox2(136, 116), 152, 1.22) + sign2(226, 'ยื่นแบบ', 'ก่อนประชุมใหญ่', '#2e8a6a')),
- ('condo-unit-debtfree-ad-copy', 'dfbakery', (96, 300), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + landtitle(132, 88, 'ปลอดหนี้'), 152, 1.22) + sign2(226, 'โอนห้อง', 'ต้องปลอดหนี้', '#2e5a8a')),
+ ('condo-unit-debtfree-ad-copy', 'dfbakery', (96, 300), lambda: BG('bakery', 'L') + big(teaktable(152, 146, 64) + landtitle(132, 88, 'ปลอดหนี้'), 152, 1.22) + sign2(226, 'โอนห้อง', 'ต้องปลอดหนี้', '#2e5a8a')),
  ('condo-unit-debtfree-ad-copy', 'dfaccount', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + calendar6(176, 84) + cashstack(214, 116, '+500'), 196, 1.08) + sign2(124, 'ไม่ออกตามเวลา', 'ปรับรายวัน', '#c0392b')),
  ('condo-unit-debtfree-ad-copy', 'dfbrochure', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + landtitle(132, 88, 'ปลอดภาระ'), 152, 1.22) + sign2(226, 'โฆษณา', 'เป็นส่วนของสัญญา', '#2e5a8a')),
  ('relocation-welfare-order-appeal', 'rlpay', (40, 296), lambda: BG('gov', 'R') + big(daydial(204, '30', 'วัน', 146, '#2e8a6a'), 204, 1.55) + sign2(124, 'สั่งให้จ่าย', 'ภายใน 30 วัน', '#2e8a6a')),
@@ -1158,7 +1206,7 @@ RECIPES[:0] = [
 
 # ชุด v4 (เรื่อง 690–696) แบบเดียวกับ v3: BG + ของหลักชิ้นใหญ่ + sign2
 RECIPES[:0] = [
- ('cit-related-transfer', 'crnoodle', (96, 300), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + bowls(140, 116, 2), 152, 1.22) + sign2(226, 'ราคาต่างจากปกติ', 'สรรพากรปรับได้', '#c0392b')),
+ ('cit-related-transfer', 'crnoodle', (96, 300), lambda: BG('noodle', 'L') + big(teaktable(152, 146, 64) + bowls(140, 116, 2), 152, 1.22) + sign2(226, 'ราคาต่างจากปกติ', 'สรรพากรปรับได้', '#c0392b')),
  ('cit-related-transfer', 'crreport', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + filestack(180, 116) + calc(214, 116), 196, 1.08) + sign2(124, 'ไม่มีธุรกรรม', 'ก็ต้องรายงาน', '#3d7ea6')),
  ('cit-related-transfer', 'crprice', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + calc(172, 116), 152, 1.22) + sign2(226, 'ราคาภายในกลุ่ม', 'ต้องอธิบายได้', '#5a4ab0')),
  ('cit-dissolve-merge-notice', 'ccwatch', (96, 300), lambda: BG('office', 'L') + big(daydial(134, '15', 'วัน', 146, '#3d7ea6'), 134, 1.5) + sign2(226, 'เลิกบริษัท', 'แจ้งใน 15 วัน', '#3d7ea6')),
@@ -1170,7 +1218,7 @@ RECIPES[:0] = [
  ('sbt-coop-exempt-vat-split', 'cpcoop', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + moneyjar(152, 116, 'เงินกู้'), 152, 1.22) + sign2(226, 'สหกรณ์ให้สมาชิกกู้', 'ได้ยกเว้น', '#2e8a6a')),
  ('sbt-coop-exempt-vat-split', 'cpcart', (40, 296), lambda: BG('outdoor', 'R') + big(stall(196), 196, 1.0) + sign2(124, 'งานไม่เกี่ยวเนื่อง', 'ไปเสีย VAT', '#e07f1f')),
  ('sbt-coop-exempt-vat-split', 'cpledger', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + calc(172, 116), 152, 1.22) + sign2(226, 'แยกบัญชี', 'ดอกเบี้ย/ค่าเช่า', '#7a5ab0')),
- ('sbt-refund-3years-method', 'rfgold', (96, 300), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + goldchain(152, 116), 152, 1.22) + sign2(226, 'ขอคืนภาษี', 'ภายใน 3 ปี', '#c98410')),
+ ('sbt-refund-3years-method', 'rfgold', (96, 300), lambda: BG('gold', 'L') + big(teaktable(152, 146, 64) + goldchain(152, 116), 152, 1.22) + sign2(226, 'ขอคืนภาษี', 'ภายใน 3 ปี', '#c98410')),
  ('sbt-refund-3years-method', 'rfmethod', (40, 296), lambda: BG('gov', 'R') + big(teaktable(196, 146, 64) + doc2(176, 82, 'วิธีคำนวณ', '#3d7ea6') + padlock(216, 104), 196, 1.08) + sign2(124, 'เลือกวิธีแล้ว', 'เปลี่ยนเองไม่ได้', '#3d7ea6')),
  ('sbt-refund-3years-method', 'rfappeal', (96, 300), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + filestack(134, 116) + stamp(176, 116), 152, 1.22) + sign2(226, 'ไม่เห็นด้วย', 'อุทธรณ์ได้', '#c0392b')),
  ('sbt-temporary-no-register', 'tpexchange', (96, 300), lambda: BG('outdoor', 'L') + big(stall(152, 146, '#2e8a6a'), 152, 1.0) + sign2(226, 'ทำชั่วคราว', 'อาจไม่ต้องจด', '#2e8a6a')),
@@ -1190,20 +1238,27 @@ RECIPES[:0] = [
  ('tax-search-seize-books', 'tstranslate', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 66) + doc2(124, 80, 'CONTRACT', '#3d7ea6') + doc2(158, 84, 'ฉบับแปล', '#2e8a6a'), 152, 1.22) + sign2(226, 'เอกสารอังกฤษ', 'อาจถูกสั่งแปล', '#3d7ea6')),
  ('tax-settle-fine-extend', 'tscafe', (96, 360), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + cashstack(152, 116, 'ค่าปรับ'), 152, 1.22) + sign2(226, 'ไม่ควรติดคุก', 'เปรียบเทียบปรับได้', '#2e8a6a')),
  ('tax-settle-fine-extend', 'tsabroad', (96, 360), lambda: BG('home', 'L') + big(suitcase(144, 146, '#c85a8a') + suitcase(170, 146, '#4a8ac8'), 152, 1.22) + sign2(226, 'อยู่ต่างประเทศ', 'ขอขยายเวลาได้', '#c85a8a')),
- ('tax-secrecy-special-books', 'scjewel', (96, 360), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + ringbox(138, 116) + padlock(172, 104), 152, 1.22) + sign2(226, 'เจ้าหน้าที่', 'ห้ามเปิดเผยข้อมูล', '#7a5ab0')),
+ ('tax-secrecy-special-books', 'scjewel', (96, 360), lambda: BG('gold', 'L') + big(teaktable(152, 146, 64) + ringbox(138, 116) + padlock(172, 104), 152, 1.22) + sign2(226, 'เจ้าหน้าที่', 'ห้ามเปิดเผยข้อมูล', '#7a5ab0')),
  ('tax-secrecy-special-books', 'scpublic', (40, 296), lambda: BG('gov', 'R') + big(teaktable(196, 146, 64) + doc2(180, 82, 'ประกาศ', '#c0392b') + stamp(216, 116), 196, 1.08) + sign2(124, 'อธิบดี', 'เปิดเผยบางเรื่องได้', '#c0392b')),
  ('tax-secrecy-special-books', 'scbook', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + stamp(176, 116), 152, 1.22) + sign2(226, 'สั่งทำบัญชีพิเศษ', 'ต้องทำตาม', '#7a5ab0')),
- ('sbt-lending-pawn-shop', 'sbcounter', (40, 296), lambda: BG('shop', 'R') + big(counter(152, 88, '#f2e2c8', '#8a5a32') + register(180, 112), 196, 1.08) + sign2(124, 'ยื่นทุกเดือน', 'แม้ไม่มีรายรับ', '#c98410')),
+ ('sbt-lending-pawn-shop', 'sbcounter', (40, 296), lambda: BG('gold', 'R') + big(_goldcase(196, 92), 196, 1.0) + sign2(124, 'ยื่นทุกเดือน', 'แม้ไม่มีรายรับ', '#c98410')),
  ('sbt-lending-pawn-shop', 'sbledger', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + calc(172, 116), 152, 1.22) + sign2(226, 'รายงาน', 'แยกทุกสาขา', '#c98410')),
- ('cit-net-profit-period', 'cpbakeshop', (96, 360), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + cakebox(152, 116), 152, 1.22) + sign2(226, 'ภาษีคิดจาก', 'กำไรสุทธิ', '#c85a8a')),
+ ('cit-net-profit-period', 'cpbakeshop', (96, 360), lambda: BG('bakery', 'L') + big(teaktable(152, 146, 64) + cakebox(152, 116), 152, 1.22) + sign2(226, 'ภาษีคิดจาก', 'กำไรสุทธิ', '#c85a8a')),
  ('cit-net-profit-period', 'cpcalendar', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + calendar6(178, 82), 196, 1.08) + sign2(124, 'ตั้งบริษัทใหม่', 'รอบแรกสั้นได้', '#3d7ea6')),
  ('cit-net-profit-period', 'cpoven', (96, 360), lambda: BG('kitchen', 'L') + big(teaktable(152, 146, 66) + oven(132, 116), 152, 1.22) + sign2(226, 'เตาอบ', 'หักค่าเสื่อมได้', '#e07f1f')),
  ('cit-half-year-150days', 'chshop', (96, 360), lambda: BG('shop', 'L') + big(daydial(134, '2', 'เดือน', 146, '#c98410'), 134, 1.5) + sign2(226, 'ภาษีครึ่งปี', 'ยื่นใน 2 เดือน', '#c98410')),
  ('cit-half-year-150days', 'chestimate', (40, 296), lambda: BG('gov', 'R') + big(teaktable(196, 146, 64) + cashstack(196, 116, '+20%'), 196, 1.08) + sign2(124, 'ประมาณขาดเกิน 25%', 'เงินเพิ่ม 20%', '#c0392b')),
  ('cit-half-year-150days', 'chaudit', (96, 360), lambda: BG('office', 'L') + big(daydial(134, '150', 'วัน', 146, '#2e8a6a'), 134, 1.5) + sign2(226, 'ยื่นทั้งปี', 'ภายใน 150 วัน', '#2e8a6a')),
- ('cit-no-books-5pct', 'cnparts', (96, 360), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + wrench(136, 108) + cashstack(172, 116, '5%'), 152, 1.22) + sign2(226, 'ไม่ทำบัญชี', 'เสีย 5% ของยอดขาย', '#c0392b')),
+ ('cit-no-books-5pct', 'cnparts', (96, 360), lambda: BG('parts', 'L') + big(teaktable(152, 146, 64) + wrench(136, 108) + cashstack(172, 116, '5%'), 152, 1.22) + sign2(226, 'ไม่ทำบัญชี', 'เสีย 5% ของยอดขาย', '#c0392b')),
  ('cit-no-books-5pct', 'cnauditor', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + certframe(174, 76) + stamp(214, 116), 196, 1.08) + sign2(124, 'ผู้สอบบัญชี', 'ต้องมีใบอนุญาต', '#7a5ab0')),
  ('cit-no-books-5pct', 'cnfix', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + calc(172, 116), 152, 1.22) + sign2(226, 'ทำบัญชีให้ครบ', 'ไม่ต้องเสีย 5%', '#2e8a6a')),
+]
+
+# ฉากที่สวยอยู่แล้ว: ไม่ลบของ แค่เติมพื้นหลังให้ตรงร้าน
+RECIPES[:0] = [
+ ('sbt-lending-pawn-shop', 'sbgold', L, lambda: BG('gold', 'L') + showcase(122, 150) + plate(160, 124, 74, 'ร้านทอง', '#7a2a22') + doc2(160, 74, 'ตั๋วจำนำ', '#c0392b') + signpost(262, 'รับจำนำ', 'เสียภาษีธุรกิจเฉพาะ', '#7a2a22')),
+ ('tax-settle-fine-extend', 'tsagree', R, lambda: BG('gov', 'R') + counter(110, 120, '#e8f0c8', '#5a7a2a') + plate(134, 124, 72, 'สรรพากร', '#5a7a2a') + doc2(136, 74, 'หนังสือยินยอม', '#5a7a2a') + stamp(188, 112) + signpost(244, 'ยอมจ่าย', 'คุ้มเงินเพิ่ม', '#5a7a2a')),
+ ('tax-search-seize-books', 'tswarehouse', L, lambda: BG('warehouse', 'L') + shutter(122, 84, 72, 62, 'โกดัง') + sealedbox(200) + sealedbox(206, 122, 26, 20) + signpost(262, 'สงสัยเลี่ยงภาษี', 'ค้นและยึดได้', '#c0392b')),
 ]
 
 def esc(s):
