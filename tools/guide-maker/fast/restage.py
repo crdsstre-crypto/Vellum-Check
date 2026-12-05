@@ -1,0 +1,202 @@
+# จัดฉากของรอบข้างใหม่ให้ตรงชื่อเรื่อง (เก็บพื้นหลัง/คน/น้องม้วนไว้ ลบของกลางฉาก แล้ววางชุดใหม่ที่ตั้งบนพื้น/เคาน์เตอร์จริง)
+# ใช้: python3 restage.py [slug ...]   (ไม่ใส่ = ทำทุกฉากใน RECIPES)
+import re, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pk import *
+import pk
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'public', 'guide-panels')
+
+# ---------- ชิ้นส่วนใหม่ (ตั้งบนพื้นเสมอ) ----------
+def counter(x0, w, c='#c8915a', top='#8a5a32', y=112):
+    return (shadow(x0+w/2, 147, w*.52, .18) + f'<g filter="{SH}"><rect x="{x0}" y="{y+3}" width="{w}" height="{146-y-3}" rx="2" fill="{c}"/></g>'
+            f'<rect x="{x0+6}" y="{y+10}" width="{w-12}" height="{146-y-18}" rx="2" fill="#000" opacity=".07"/>'
+            f'<path d="M{x0+w/3:.0f} {y+10}v{146-y-18}M{x0+2*w/3:.0f} {y+10}v{146-y-18}" stroke="#000" stroke-opacity=".08"/>'
+            f'<rect x="{x0-4}" y="{y-2}" width="{w+8}" height="6" rx="2" fill="{top}"/><rect x="{x0-4}" y="{y-2}" width="{w+8}" height="1.6" rx=".8" fill="#fff" opacity=".3"/>')
+def plate(x, y, w, t, c='#2e5a4a', fg='#fff6dc'):
+    """ป้ายร้านติดผนัง มีน็อต 2 ตัว"""
+    return (f'<g filter="{SH}"><rect x="{x}" y="{y}" width="{w}" height="17" rx="3" fill="{c}"/></g><rect x="{x+2}" y="{y+2}" width="{w-4}" height="13" rx="2" fill="none" stroke="{fg}" stroke-opacity=".5" stroke-width=".8"/>'
+            f'<circle cx="{x+5}" cy="{y+8.5}" r="1.1" fill="{fg}" opacity=".7"/><circle cx="{x+w-5}" cy="{y+8.5}" r="1.1" fill="{fg}" opacity=".7"/>'
+            f'<text x="{x+w/2}" y="{y+12}" font-size="7.6" text-anchor="middle" fill="{fg}" font-weight="800" font-family="sans-serif">{t}</text>')
+def shelfwall(x, y, w, rows=2, items=('#e8833a', '#3d7ea6', '#5a9e6f', '#e0b040', '#c0504a', '#8a6abf')):
+    s = ''
+    for r in range(rows):
+        yy = y + r*20
+        for i in range(int((w-6)/11)):
+            c = items[(i+r*2) % len(items)]; h = 11 + (i % 3)*2
+            s += f'<rect x="{x+4+i*11}" y="{yy+16-h}" width="9" height="{h}" rx="1.5" fill="{c}"/><rect x="{x+5+i*11}" y="{yy+18-h}" width="7" height="2.4" fill="#fff" opacity=".5"/>'
+        s += f'<g filter="{SH}"><rect x="{x}" y="{yy+16}" width="{w}" height="4" rx="1" fill="#a8784a"/></g>'
+    return s
+def crack(x, y):
+    return (f'<path d="M{x} {y}l5 9-4 7 6 9-3 8 5 10" stroke="#6a5a4a" stroke-width="1.8" fill="none" stroke-linejoin="round"/>'
+            f'<path d="M{x+6} {y+16}l7-3M{x+4} {y+33}l-6 4" stroke="#6a5a4a" stroke-width="1.1"/>')
+def drips(x, y, n=3):
+    return ''.join(f'<path d="M{x+i*7} {y+(i%2)*6}q-2.4 4 0 5.6q2.4-1.6 0-5.6z" fill="#7ab8e0"/>' for i in range(n))
+def calc(x, y):
+    return (f'<g filter="{SH}"><rect x="{x}" y="{y-20}" width="15" height="20" rx="2" fill="#3a4a5a"/></g><rect x="{x+2}" y="{y-18}" width="11" height="5" rx="1" fill="#bfe8c8"/>'
+            + ''.join(f'<rect x="{x+2+(i%3)*4}" y="{y-11+(i//3)*4}" width="3" height="3" rx=".6" fill="#e8e2d0"/>' for i in range(6)))
+def payslips(x, y, n=4):
+    return ''.join(f'<g transform="rotate({(-6,3,-2,5,-4)[i]} {x+13} {y})"><g filter="{SH}"><rect x="{x}" y="{y-16-i*1.5}" width="26" height="16" rx="1" fill="#fffdf6"/></g><rect x="{x+3}" y="{y-13-i*1.5}" width="12" height="2" fill="#3d7ea6"/><rect x="{x+3}" y="{y-9-i*1.5}" width="18" height="1.4" fill="#c8bfae"/><text x="{x+22}" y="{y-3-i*1.5}" font-size="4" text-anchor="end" fill="#5a9e6f" font-weight="900" font-family="sans-serif">฿</text></g>' for i in range(n))
+def chickens(x, y, n=2):
+    s = f'<path d="M{x-6} {y}h{n*16+4}" stroke="#7a6a5a" stroke-width="1.6"/>'
+    for i in range(n):
+        cx = x+i*16
+        s += f'<path d="M{cx} {y}v4" stroke="#7a6a5a"/><path d="M{cx-6} {y+8}q6-6 12 0q2 10-6 14q-8-4-6-14z" fill="#f2c88a"/><path d="M{cx-3} {y+10}q3-2 6 0" stroke="#fff" stroke-opacity=".5" fill="none"/>'
+    return s
+def pot(x, y=112, c='#c0392b'):
+    return (f'<g filter="{SH}"><path d="M{x-12} {y}v-12q0-3 3-3h18q3 0 3 3v12z" fill="#b8bcc4"/></g><rect x="{x-14}" y="{y-16}" width="28" height="3" rx="1.5" fill="#8a8f9a"/>' + steam(x, y-20))
+def drum(x, y=146):
+    return (shadow(x, y, 24, .16) + f'<g filter="{SH}"><ellipse cx="{x}" cy="{y-14}" rx="13" ry="13" fill="#c0392b"/></g><ellipse cx="{x}" cy="{y-14}" rx="9" ry="9" fill="#f6f0e6"/>'
+            f'<rect x="{x+14}" y="{y-26}" width="14" height="14" rx="2" fill="#a8302a"/><ellipse cx="{x+21}" cy="{y-26}" rx="7" ry="2" fill="#f6f0e6"/>'
+            f'<path d="M{x-20} {y}l4-30M{x-24} {y-31}h16" stroke="#8a8f9a" stroke-width="1.4"/><ellipse cx="{x-16}" cy="{y-32}" rx="9" ry="2" fill="#e8c04a"/>')
+def mic(x, y=146):
+    return f'<path d="M{x-6} {y}h12M{x} {y}v-40" stroke="#4a4a52" stroke-width="2" stroke-linecap="round"/><rect x="{x-2.6}" y="{y-48}" width="5.2" height="9" rx="2.6" fill="#2a2a32"/>'
+def beam(x, y0, w=46):
+    return f'<path d="M{x-4} {y0}h8l{w/2} {146-y0}h-{w+8}z" fill="#fff6c8" opacity=".22"/><rect x="{x-6}" y="{y0-6}" width="12" height="7" rx="2" fill="#3a3a42"/>'
+def stage(x0, w):
+    return shadow(x0+w/2, 147, w*.5, .16) + f'<rect x="{x0}" y="{136}" width="{w}" height="10" rx="1.5" fill="#6a4a3a"/><rect x="{x0}" y="136" width="{w}" height="2" fill="#fff" opacity=".2"/>'
+def pizzaoven(x, y=112):
+    return (f'<g filter="{SH}"><path d="M{x-22} {y}v-6q0-22 22-22t22 22v6z" fill="#c8744a"/></g>'
+            + ''.join(f'<path d="M{x-20+i*8} {y-8-(i%2)*6}h6" stroke="#a8582e" stroke-width="1.2"/>' for i in range(6))
+            + f'<path d="M{x-9} {y}v-8a9 9 0 0 1 18 0v8z" fill="#2a1a14"/><path d="M{x-6} {y-2}q6-8 12 0z" fill="#f2a03a"/>')
+def soaps(x, y=112):
+    cs = ['#a8dcc8', '#f6c8d8', '#f8e0a0', '#c8d8f8']
+    return ''.join(f'<g filter="{SH}"><rect x="{x+(i%4)*15}" y="{y-9-(i//4)*9}" width="13" height="8" rx="2.6" fill="{cs[(i+i//4)%4]}"/></g><rect x="{x+3+(i%4)*15}" y="{y-6-(i//4)*9}" width="7" height="1.4" rx=".7" fill="#fff" opacity=".7"/>' for i in range(7))
+def adscreen(x, y, w=64, h=40):
+    return (f'<g filter="{SH}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#2a2a32"/></g><rect x="{x+3}" y="{y+3}" width="{w-6}" height="{h-6}" rx="1.5" fill="#d8f4ec"/>'
+            f'<rect x="{x+w/2-9}" y="{y+8}" width="18" height="11" rx="3.6" fill="#a8dcc8"/><text x="{x+w/2}" y="{y+16}" font-size="5" text-anchor="middle" fill="#2e6a5a" font-weight="900" font-family="sans-serif">SOAP</text>'
+            f'<rect x="{x+3}" y="{y+h-12}" width="{w-6}" height="9" fill="#f2c832"/><text x="{x+w/2}" y="{y+h-5.6}" font-size="5.2" text-anchor="middle" fill="#2a2a2a" font-weight="900" font-family="sans-serif">⚠ คำเตือน</text>'
+            f'<rect x="{x+w/2-2}" y="{y+h}" width="4" height="6" fill="#4a4a52"/>')
+def shrine(x, y=146):
+    return (shadow(x, y, 10, .15) + f'<rect x="{x-2.4}" y="{y-40}" width="4.8" height="40" fill="#e8d8b8"/><rect x="{x-12}" y="{y-42}" width="24" height="4" fill="#c8a040"/>'
+            f'<g filter="{SH}"><rect x="{x-9}" y="{y-60}" width="18" height="18" fill="#f6efe2"/></g><path d="M{x-13} {y-60}l13-12 13 12z" fill="#c0392b"/><path d="M{x} {y-74}v4" stroke="#e8b83a" stroke-width="1.6"/>'
+            f'<rect x="{x-4}" y="{y-55}" width="8" height="10" fill="#c8a040"/><circle cx="{x+12}" cy="{y-46}" r="2" fill="#f29ab8"/>')
+def walkway(x0, x1):
+    return ''.join(f'<path d="M{x} 150l-6 30" stroke="#fff" stroke-width="5" opacity=".45"/>' for x in range(int(x0), int(x1), 16))
+def bucket(x, y=112, c='#f29ab8'):
+    return (f'<path d="M{x-8} {y}l-2-14h20l-2 14z" fill="#8a9aa8"/>'
+            + ''.join(f'<path d="M{x-4+i*4} {y-14}v-{10+(i%2)*5}" stroke="#4a8a4a" stroke-width="1.2"/><circle cx="{x-4+i*4}" cy="{y-25-(i%2)*5}" r="4" fill="{c}"/><circle cx="{x-4+i*4}" cy="{y-25-(i%2)*5}" r="1.6" fill="#fff" opacity=".5"/>' for i in range(3)))
+def wetdoc(x, y):
+    return (f'<g transform="rotate(-6 {x+15} {y+18})"><g filter="{SH}"><rect x="{x}" y="{y}" width="30" height="36" rx="1" fill="#eef4fa"/></g><rect x="{x+4}" y="{y+5}" width="16" height="3" fill="#3d7ea6"/>'
+            + ''.join(f'<rect x="{x+4}" y="{y+12+i*5}" width="{20-(i%2)*6}" height="1.6" fill="#a8b8c8"/>' for i in range(4))
+            + f'<path d="M{x+6} {y+28}q8 4 18-2" stroke="#7ab8e0" stroke-width="3" opacity=".5" fill="none"/></g>' + drips(x+8, y+40, 2))
+def phonephoto(x, y):
+    return (f'<g transform="rotate(8 {x+10} {y+16})"><g filter="{SH}"><rect x="{x}" y="{y}" width="20" height="34" rx="3" fill="#2a2a32"/></g><rect x="{x+2}" y="{y+4}" width="16" height="26" rx="1" fill="#fffdf6"/>'
+            f'<rect x="{x+4}" y="{y+7}" width="10" height="2" fill="#3d7ea6"/><rect x="{x+4}" y="{y+12}" width="12" height="1.2" fill="#c8bfae"/><rect x="{x+4}" y="{y+15}" width="9" height="1.2" fill="#c8bfae"/><path d="M{x+5} {y+24}q3-3 5 0t5 0" stroke="#3d7ea6" fill="none"/></g>')
+def burnt(x, y=146, w=58, h=62):
+    return (shadow(x+w/2, y, w*.5, .2) + f'<rect x="{x}" y="{y-h}" width="{w}" height="{h}" fill="#7a7a80"/><path d="M{x} {y-h}l{w*.3} -8 {w*.4} 6 {w*.3} -4v6h-{w}z" fill="#4a4a50"/>'
+            f'<rect x="{x+8}" y="{y-h+12}" width="{w*.3}" height="16" fill="#2a2a30"/><rect x="{x+w*.55}" y="{y-h+12}" width="{w*.3}" height="16" fill="#2a2a30"/>'
+            f'<rect x="{x+6}" y="{y-26}" width="{w-12}" height="26" fill="#3a3a40"/><path d="M{x+10} {y-h+12}q4-10 2-18M{x+w*.6} {y-h+10}q5-9 1-16" stroke="#9a9aa2" stroke-width="3" opacity=".35" fill="none" stroke-linecap="round"/>')
+def silk(x, y, c):
+    return f'<g filter="{SH}"><rect x="{x}" y="{y-9}" width="34" height="9" rx="4.5" fill="{c}"/></g><ellipse cx="{x+34}" cy="{y-4.5}" rx="2.4" ry="4.5" fill="#fff" opacity=".45"/><path d="M{x+4} {y-6}h24" stroke="#fff" stroke-opacity=".35"/>'
+def typodoc(x, y):
+    return (f'<g filter="{SH}"><rect x="{x}" y="{y}" width="34" height="40" rx="1" fill="#fffdf6"/></g><rect x="{x}" y="{y}" width="34" height="7" fill="#5a4a7a"/>'
+            f'<text x="{x+17}" y="{y+5.4}" font-size="4.6" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">คำชี้ขาด</text>'
+            + ''.join(f'<rect x="{x+4}" y="{y+11+i*5}" width="{24-(i%2)*7}" height="1.6" fill="#c8bfae"/>' for i in range(4))
+            + f'<text x="{x+8}" y="{y+36}" font-size="6" fill="#2a2a32" font-weight="900" font-family="sans-serif">฿ 18<tspan fill="#c0392b">0</tspan>,000</text><ellipse cx="{x+23}" cy="{y+34}" rx="5" ry="4.6" fill="none" stroke="#c0392b" stroke-width="1.2"/>')
+def potsbench(x0, w):
+    s = shadow(x0+w/2, 147, w*.5, .16) + f'<g filter="{SH}"><rect x="{x0}" y="122" width="{w}" height="5" rx="1" fill="#a87a4a"/></g><rect x="{x0+4}" y="127" width="4" height="19" fill="#8a5a32"/><rect x="{x0+w-8}" y="127" width="4" height="19" fill="#8a5a32"/>'
+    for i in range(int(w/26)):
+        s += plant(x0+13+i*26, 122, s=.62, pot=('#c8744a', '#e8d8c0', '#5a8aa8')[i % 3], leaf=('#5aa06a', '#3a8a5a', '#7ab86a')[i % 3])
+    return s
+def regmail(x, y):
+    return (f'<g transform="rotate(-5 {x+16} {y+11})"><g filter="{SH}"><rect x="{x}" y="{y}" width="32" height="22" rx="1.5" fill="#fffaf0"/></g><path d="M{x} {y}l16 11 16-11" stroke="#e6dccb" fill="none" stroke-width="1.4"/>'
+            f'<rect x="{x+2}" y="{y+14}" width="16" height="6" rx="1" fill="#c0392b"/><text x="{x+10}" y="{y+18.6}" font-size="3.8" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">ลงทะเบียน</text></g>')
+def wrench(x, y, rot=-30):
+    return f'<g transform="rotate({rot} {x} {y})"><rect x="{x-2}" y="{y}" width="4" height="22" rx="2" fill="#8a8f9a"/><path d="M{x-6} {y+2}a6 6 0 1 1 12 0l-3 0-1-3h-4l-1 3z" fill="#8a8f9a"/></g>'
+def tires(x, y=146, n=3):
+    return shadow(x, y, 18, .18) + ''.join(f'<ellipse cx="{x}" cy="{y-5-i*9}" rx="16" ry="5" fill="#2a2a30"/><ellipse cx="{x}" cy="{y-6-i*9}" rx="8" ry="2.2" fill="#5a5a62"/>' for i in range(n))
+def bubbletea(x, y=112, c='#d8b890'):
+    return (f'<path d="M{x-6} {y}l-2-22h16l-2 22z" fill="{c}"/><path d="M{x-7.6} {y-22}h15.2" stroke="#fff" stroke-width="1.4" opacity=".8"/><rect x="{x-9}" y="{y-25}" width="18" height="3" rx="1.5" fill="#f6f2ec"/>'
+            f'<path d="M{x+2} {y-25}l3-9" stroke="#e85a8a" stroke-width="2"/>' + ''.join(f'<circle cx="{x-4+i*3}" cy="{y-3}" r="1.3" fill="#3a2a20"/>' for i in range(3)))
+def piechart(x, y, w=58, h=46):
+    return (f'<g filter="{SH}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="#fff"/></g><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="none" stroke="#b8c0c8" stroke-width="1.6"/>'
+            f'<circle cx="{x+18}" cy="{y+h/2+2}" r="13" fill="#3d7ea6"/><path d="M{x+18} {y+h/2+2}v-13a13 13 0 0 1 12.4 9z" fill="#e8833a"/><path d="M{x+18} {y+h/2+2}l12.4-4a13 13 0 0 1-6 15z" fill="#5a9e6f"/>'
+            + ''.join(f'<rect x="{x+36}" y="{y+12+i*9}" width="5" height="5" rx="1" fill="{c}"/><rect x="{x+43}" y="{y+13.4+i*9}" width="10" height="2" fill="#c8bfae"/>' for i, c in enumerate(['#3d7ea6', '#e8833a', '#5a9e6f'])))
+def firemap(x, y, w=62, h=44):
+    return (f'<g filter="{SH}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="#f8fbff"/></g><rect x="{x}" y="{y}" width="{w}" height="7" fill="#c0392b"/>'
+            f'<text x="{x+w/2}" y="{y+5.4}" font-size="4.6" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">แผนผังเขตเพลิงไหม้</text>'
+            f'<path d="M{x+4} {y+20}h{w-8}M{x+4} {y+32}h{w-8}M{x+20} {y+10}v{h-14}M{x+42} {y+10}v{h-14}" stroke="#c8d4e0" stroke-width="2"/>'
+            f'<path d="M{x+16} {y+14}h22v16h-14v8h-8z" fill="#e8833a" opacity=".45" stroke="#c0392b" stroke-dasharray="2 1.4"/>')
+def slide(x, y=146):
+    return (shadow(x+10, y, 34, .15) + f'<path d="M{x-24} {y}v-50M{x-10} {y}v-50" stroke="#3d7ea6" stroke-width="3"/>' + ''.join(f'<path d="M{x-24} {y-8-i*10}h14" stroke="#3d7ea6" stroke-width="2"/>' for i in range(5))
+            + f'<rect x="{x-27}" y="{y-54}" width="20" height="5" rx="2" fill="#f2c832"/><path d="M{x-8} {y-52}q20 4 30 34q4 14 18 18" stroke="#e8833a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M{x-8} {y-54}q20 4 30 34q4 14 18 18" stroke="#fff" stroke-opacity=".4" stroke-width="1.6" fill="none"/>')
+def minitrain(x, y=146):
+    return (shadow(x+20, y, 30, .12) + f'<path d="M{x-14} {y-1}h70" stroke="#8a6a4a" stroke-width="2"/>' + ''.join(f'<path d="M{x-12+i*8} {y-3}v4" stroke="#8a6a4a" stroke-width="2"/>' for i in range(9))
+            + f'<g filter="{SH}"><rect x="{x}" y="{y-16}" width="18" height="12" rx="2" fill="#c0392b"/><rect x="{x+22}" y="{y-12}" width="16" height="8" rx="2" fill="#3d7ea6"/></g><rect x="{x+10}" y="{y-24}" width="6" height="8" fill="#2a2a32"/>'
+            + ''.join(f'<circle cx="{x+cx}" cy="{y-3}" r="2.6" fill="#2a2a32"/>' for cx in (4, 14, 26, 34)))
+def motorbike(x, y=146):
+    return (shadow(x, y, 30, .18) + f'<rect x="{x-28}" y="{y-6}" width="56" height="6" rx="1.5" fill="#5a5f6a"/>'
+            f'<circle cx="{x-16}" cy="{y-15}" r="9" fill="#2a2a30"/><circle cx="{x-16}" cy="{y-15}" r="3.6" fill="#a8aeb8"/><circle cx="{x+17}" cy="{y-15}" r="9" fill="#2a2a30"/><circle cx="{x+17}" cy="{y-15}" r="3.6" fill="#a8aeb8"/>'
+            f'<g filter="{SH}"><path d="M{x-16} {y-17}q4-14 18-14h8l6-10h6l-4 12q-2 10 0 12z" fill="#e8833a"/></g><rect x="{x-14}" y="{y-34}" width="20" height="5" rx="2.5" fill="#2a2a32"/><path d="M{x+20} {y-41}l6-2" stroke="#2a2a32" stroke-width="2.4" stroke-linecap="round"/>')
+def kitchenshelf(x, y, w=60):
+    return shelfwall(x, y, w, rows=1, items=('#e8e2d8', '#c8bcae', '#f2c832', '#c0392b'))
+
+# ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
+L = (98, 288)   # น้องม้วนซ้าย คนขวา
+RECIPES = [
+ ('vat-foreign-service-reverse', 'vfdesign', L, lambda: armchair(118, 146, '#c8a07a') + counter(150, 118) + plate(163, 124, 92, 'ร้านเฟอร์นิเจอร์', '#3d6a8a') + laptop(186, 111, w=54, scr='#d6ecfb') + globe(240, 84)),
+ ('condo-manager-hire-fire', 'mhvet', L, lambda: shelfwall(126, 84, 92, rows=2) + counter(126, 92, '#b8a8d8', '#6a5a8a', y=126) + plate(132, 128, 80, 'ร้านยาสัตว์', '#6a4a9a') + sack(240, 146, '#d8c8a0') + dog(262, 152, '#e8b070', .8) + hazardtape(226, 140, 34, -8)),
+ ('neighbor-illegal-build-victim', 'nbmango', L, lambda: crack(236, 76) + drips(246, 112, 3) + counter(126, 126, '#e0b060', '#9a6a2a') + plate(154, 128, 70, 'ร้านผลไม้', '#c8903a') + crate(134, 112, w=34, h=12) + ''.join(fruit(140+i*7, 99-(i % 2)*2, '#f2b632', 4.4) for i in range(4)) + crate(174, 112, w=34, h=12) + ''.join(fruit(180+i*7, 99-(i % 2)*2, '#7ab86a', 4.4) for i in range(4)) + bucket(232, 112, '#f2b632')),
+ ('shops-joint-suit-lawyer', 'jsmarket', L, lambda: stringlights(84, '#f8d878', 100, 290, 20) + counter(110, 82, '#f2a65a', '#b8602a') + plate(121, 124, 60, 'ส้มตำ', '#c0502a') + counter(202, 82, '#5aa88a', '#2e6a5a') + plate(213, 124, 60, 'ข้าวมันไก่', '#2e6a5a') + pot(150) + bucket(130, 112, '#e8833a') + regmail(226, 90)),
+ ('cafe-ride-architect-plan-rules', 'crfamily', L, lambda: plate(114, 82, 84, 'คาเฟ่ครอบครัว', '#3a8a5a') + slide(206, 146) + minitrain(110, 146) + plant(276, 146, .8)),
+ ('band-performer-moral-rights', 'brcafe', L, lambda: neon(160, 84, 'LIVE MUSIC', '#f27ab8') + beam(200, 70, 70) + stage(112, 176) + drum(214, 136) + mic(160, 136) + plant(278, 146, .7)),
+ ('foreigner-land-for-shop', 'flitalian', L, lambda: counter(124, 116, '#e8dcc8', '#c0392b') + plate(132, 124, 100, 'ร้านอาหารอิตาเลียน', '#2e7a4a') + pizzaoven(160) + globe(224, 84) + landtitle(238, 72)),
+ ('shop-criminal-mediation-police', 'cmchicken', L, lambda: shopwindow(118, 70, 76, 48) + crack(146, 74) + crack(170, 80) + chickens(214, 72, 3) + plate(206, 98, 64, 'ข้าวมันไก่', '#c0392b') + counter(122, 156, '#f2d08a', '#9a6a2a', y=122) + pot(150, 120) + bigphone(236, 90)),
+ ('issues-day-closing-statement', 'idbike', L, lambda: toolrack(122, 72) + plate(204, 84, 58, 'อู่ซ่อมรถ', '#5a6a7a') + motorbike(176) + tires(256) + clipboard(224, 104)),
+ ('wht-staff-salary-annual', 'wsfloor', L, lambda: yearcal(124, 70) + counter(126, 150, '#e8b060', '#9a6a2a') + pot(150) + payslips(186, 112, 4) + calc(232, 112) + plate(196, 78, 70, 'ตามสั่ง', '#e8833a')),
+ ('arbitration-award-typo-costs', 'ahfactory', L, lambda: toolrack(124, 70) + teaktable(196, 146, 110) + typodoc(160, 76) + courtenvelope(206, 98) + plank(212, 136) + plank(214, 128)),
+ ('fire-zone-45-day-ban', 'fzsilk', L, lambda: burnt(112, 146, 60, 64) + burnt(176, 146, 56, 58) + crate(240, 146, w=40, h=22) + silk(243, 124, '#c83a7a') + silk(244, 115, '#e8b83a') + countdown(238, 76, '45 วัน', '#f2c832')),
+ ('shop-documents-in-court', 'dcflower', L, lambda: counter(124, 156, '#f6d0dc', '#b85a7a') + plate(165, 124, 74, 'ร้านดอกไม้', '#c85a8a') + bucket(140, 112, '#f29ab8') + bucket(162, 112, '#f2c832') + wetdoc(186, 74) + phonephoto(240, 76)),
+ ('land-tax-exempt-adjacent-plots', 'lxgrocery', L, lambda: plate(124, 70, 74, 'ร้านของชำ', '#e8833a') + shelfwall(122, 88, 86, rows=2) + counter(122, 86, '#e8c090', '#9a6a2a', y=128) + walkway(214, 290) + shrine(246)),
+ ('condo-annual-accounts-check', 'cacafe', L, lambda: plate(124, 70, 60, 'คาเฟ่', '#6a4a32') + balancesheet(206, 64) + counter(126, 150, '#d8b890', '#6a4a32') + espresso(160, 112) + ''.join(cup(196+i*12, 112) for i in range(2)) + unpaidbill(232, 78)),
+ ('fire-zone-redevelopment-plan', 'fpdessert', L, lambda: firemap(226, 84) + booth(160, 146, '#e85a8a').replace('DOI MIST', 'ขนมไทย') + pastrytray(132, 104) + cake(178, 104)),
+ ('class-action-settle-replace', 'csfood', L, lambda: piechart(118, 70) + plate(196, 94, 80, 'ร้านอาหาร', '#e8833a') + tables(150, 146) + chairs3(206, 146) ),
+ ('land-tax-letter-delivery-extension', 'tlplants', L, lambda: plate(124, 70, 74, 'ร้านต้นไม้', '#3a7a4a') + potsbench(116, 108) + mailbox(250, 146)),
+ ('arbitration-award-refuse-enforce', 'aefruit', L, lambda: crate(124, 146, w=40, h=26) + crate(166, 146, w=40, h=26) + crate(144, 120, w=40, h=26) + plate(131, 99, 66, 'ผลไม้อบแห้ง', '#c8743a') + handtruck(222, 146) + summonsenv(150, 72)),
+ ('wht-not-deducted-liable', 'wmgarage', L, lambda: toolrack(122, 70) + counter(124, 120, '#8a8f9a', '#4a4f5a') + plate(152, 124, 64, 'อู่ซ่อมรถ', '#5a6a7a') + wrench(150, 92) + cashenvelope(176, 96) + tires(262)),
+ ('cosmetic-ad-warning-sample', 'adsoap', L, lambda: adscreen(196, 64) + plate(122, 72, 64, 'สบู่ทำมือ', '#3a8a7a') + counter(122, 150, '#d8f0e8', '#3a8a7a') + soaps(138, 112) + plant(256, 112, .55)),
+ ('wht-foreign-company-pay', 'wftea', L, lambda: logobox(150, 80, 'BRAND', '#e85a8a') + counter(122, 150, '#f6d8e4', '#5a8ab8') + bubbletea(150) + bubbletea(170, 112, '#c8a0d8') + globe(222, 84) + receipt(196, 92)),
+]
+
+def esc(s):
+    return pk._lit(s)[1:-1]
+
+def run(only=None):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from seg import split_top
+    done = 0
+    for slug, name, (z0, z1), fn in RECIPES:
+        if only and slug not in only: continue
+        p = os.path.join(ROOT, slug + '.panels.js'); s = open(p).read()
+        i = s.find('\n ' + name + ':function(k)')
+        m = re.search(r'\n [A-Za-z0-9_]+:function\(k\)', s[i+5:]); j = i+5+m.start() if m else len(s)
+        b = s[i:j]
+        if 'data-restage' in b: continue
+        r = b.find("return '<defs>"); line_end = b.find('\n', r)
+        L0 = b[r+8:line_end]
+        xs = [float(x) for x in re.findall(r"B\(([\d.]+),", b)]
+        ch = split_top(L0); keep = []; ins = None
+        for c in ch:
+            prop = False
+            if c.startswith('<') and 'width="360"' not in c and 'height="180"' not in c and not c.startswith('<defs') and 'stroke-opacity="0.05"' not in c and 'stroke-opacity=".05"' not in c \
+               and not re.match(r'<g (class="[^"]*blink|opacity="0?\.0|filter="url\(#wbl)', c):
+                mm = re.search(r'translate\((-?[\d.]+)|(?:x|cx|x1)="(-?[\d.]+)"|d="M(-?[\d.]+)', c)
+                if mm:
+                    x = float([g for g in mm.groups() if g is not None][0])
+                    near_person = c.startswith('<ellipse') and any(abs(x-px) < 26 for px in xs)
+                    if z0 <= x <= z1 and not near_person: prop = True
+            if prop:
+                if ins is None: ins = len(keep)
+                continue
+            keep.append(c)
+        if ins is None:
+            ins = next((k for k, c in enumerate(keep) if 'stroke-opacity' in c and '.05' in c), len(keep)-1) + 1
+        new = '<g data-restage="1">' + esc(fn()) + '</g>'
+        keep.insert(ins, new)
+        b2 = b[:r+8] + ''.join(keep) + b[line_end:]
+        s = s[:i] + b2 + s[j:]
+        open(p, 'w').write(s); done += 1
+    print('restaged', done)
+
+if __name__ == '__main__':
+    run(sys.argv[1:] or None)
