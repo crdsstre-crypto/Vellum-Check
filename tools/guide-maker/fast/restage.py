@@ -2284,6 +2284,72 @@ RECIPES[:0] = [
  ('hired-to-scare-rival-went-too-far', 'scpersonal', (-20, 380), lambda: BG('gov', 'L') + wallframe_tree(130, 74) + big(deskdrawer(136, 146, 76) + keyonring(156, 114) + nameplate(124, 114, 'ร.ต.อ.'), 136, 1.05) + sign2(226, 'เหตุส่วนตัว', 'ใช้เฉพาะคนนั้น', '#3d7ea6')),
 ]
 
+# ชุด v28 (เรื่อง 524–530)
+def herbshop(x, y=146, w=90):
+    s_ = shadow(x+w/2, y, w*.55, .15) + f'<rect x="{x}" y="{y-66}" width="{w}" height="66" fill="#e2ecd8"/>' + awning(x-4, x+w+4, y-72, '#2e7a4a', '#f2f6e8')
+    s_ += _rolldoor(x+8, w-16).replace('y="70"', f'y="{y-58}"').replace('height="76"', 'height="58"').replace('y="64"', f'y="{y-64}"')
+    s_ += f'<g transform="rotate(-4 {x+w/2} {y-30})"><g filter="{SH}"><rect x="{x+w/2-16}" y="{y-40}" width="32" height="20" fill="#fff"/></g><rect x="{x+w/2-16}" y="{y-40}" width="32" height="5" fill="#c0392b"/><text x="{x+w/2}" y="{y-26}" font-size="4.8" text-anchor="middle" fill="#2a2a32" font-weight="900" font-family="sans-serif">คำสั่งศาล</text></g>'
+    return s_ + f'<rect x="{x+w/2-20}" y="{y-70}" width="40" height="8" rx="1.5" fill="#2e7a4a"/><text x="{x+w/2}" y="{y-64}" font-size="5" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">ยาสมุนไพร</text>'
+def marketgate(x, y=146):
+    return (f'<path d="M{x-40} {y}v-70M{x+40} {y}v-70" stroke="#c0392b" stroke-width="5"/><rect x="{x-48}" y="{y-82}" width="96" height="16" rx="3" fill="#c0392b"/><text x="{x}" y="{y-70.6}" font-size="8" text-anchor="middle" fill="#fff6c8" font-weight="900" font-family="sans-serif">ตลาดสด</text>'
+            + hazardtape(x-38, y-26, 76, 0) + shadow(x, y, 44, .12))
+def antiques(x, y=146):
+    return shadow(x+20, y, 34, .14) + box(x-10, y, 30, 20, '#a8805a') + f'<path d="M{x+30} {y}l-4-18h16l-4 18z" fill="#c8a040"/><ellipse cx="{x+34}" cy="{y-18}" rx="8" ry="2" fill="#a88030"/>' + f'<rect x="{x+48}" y="{y-26}" width="16" height="26" rx="2" fill="#7a5a3a"/><circle cx="{x+56}" cy="{y-17}" r="5" fill="#f6efe2"/><path d="M{x+56} {y-17}v-3M{x+56} {y-17}l2 1" stroke="#2a2a32" stroke-width=".8"/>' + f'<path d="M{x-6} {y-20}l6-10 8 4" stroke="#8a8f9a" stroke-width="2" fill="none"/>'
+def twobikes(x, y=146):
+    return bicycle(x, y, '#3d7ea6') + bicycle(x+52, y, '#3d7ea6')
+def floodmarket(x, y=146):
+    return water(x-40, x+90, 126) + stall(x+20, y, '#e8833a').replace('fill="#e8833a"', 'fill="#e8833a"') + rain(10, 13)
+def goldcounter(x0, w=90):
+    return counter(x0, w, '#7a1e1e', '#e8c04a', y=118) + f'<rect x="{x0+6}" y="122" width="{w-12}" height="14" rx="1" fill="#fff7dc" opacity=".55"/>' + ''.join(f'<path d="M{x0+12+i*14} 126q5 8 10 0" stroke="#e8b830" stroke-width="1.8" fill="none"/>' for i in range(int((w-20)/14))) + f'<rect x="{x0+w-34}" y="108" width="24" height="10" rx="1" fill="#3a2a20"/><rect x="{x0+w-30}" y="110" width="16" height="4" fill="#7ac08a"/>'
+def safe_alarm(x, y=146):
+    return safe(x, y) + f'<circle cx="{x+30}" cy="{y-70}" r="6" fill="#e85a5a"/><path d="M{x+20} {y-78}l-4-4M{x+40} {y-78}l4-4M{x+30} {y-80}v-5" stroke="#e85a5a" stroke-width="1.6"/><path d="M{x+30} {y-64}v-4" stroke="#8a8f9a"/>'
+def toyshelf(x, y=146):
+    s_ = shadow(x, y, 30, .14) + f'<rect x="{x-30}" y="{y-60}" width="60" height="60" fill="#f6d0dc"/>' + ''.join(f'<rect x="{x-30}" y="{y-40+r*20}" width="60" height="3" fill="#e0a0b8"/>' for r in range(2))
+    s_ += f'<circle cx="{x-18}" cy="{y-48}" r="6" fill="#c8945a"/><circle cx="{x-22}" cy="{y-54}" r="2.4" fill="#c8945a"/><circle cx="{x-14}" cy="{y-54}" r="2.4" fill="#c8945a"/><rect x="{x-4}" y="{y-54}" width="10" height="12" rx="2" fill="#3d9ae0"/><circle cx="{x+18}" cy="{y-48}" r="6" fill="#f2c832"/>'
+    s_ += f'<rect x="{x-24}" y="{y-34}" width="14" height="10" rx="1" fill="#e85a5a"/><circle cx="{x+2}" cy="{y-28}" r="5" fill="#7ab86a"/><path d="M{x+12} {y-24}l6-10 6 10z" fill="#8a6abf"/>'
+    return s_ + f'<rect x="{x-24}" y="{y-16}" width="48" height="12" rx="2" fill="#5ab0e0"/><circle cx="{x-16}" cy="{y-2}" r="3" fill="#2a2a32"/><circle cx="{x+16}" cy="{y-2}" r="3" fill="#2a2a32"/>'
+def cashdrawer_open(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-18}" y="{y-10}" width="36" height="10" rx="1.5" fill="#3a3a48"/></g><path d="M{x-16} {y}h32l4 6h-40z" fill="#5a5a6a"/>' + ''.join(f'<rect x="{x-13+i*7}" y="{y+1}" width="5" height="3" fill="{("#7ac08a","#e8c04a")[i%2]}"/>' for i in range(4))
+def steeltable_bottle(x, y=146):
+    return shadow(x, y, 26, .14) + f'<rect x="{x-26}" y="{y-30}" width="52" height="4" rx="1" fill="#c8ccd4"/><path d="M{x-22} {y}v-26M{x+22} {y}v-26" stroke="#a8aeb8" stroke-width="2.4"/>' + f'<rect x="{x}" y="{y-37.6}" width="18" height="7.6" rx="2" fill="#2e7a4a"/><rect x="{x+18}" y="{y-35.6}" width="6" height="3.6" fill="#2e7a4a"/><ellipse cx="{x+30}" cy="{y-30.6}" rx="6" ry="1.2" fill="#c8a040" opacity=".6"/>' + bowls(x-12, y-30, 1)
+def brokenplates(x, y=150):
+    return ''.join(f'<path d="M{x+dx} {y}l{a} -{b} {c} {d}z" fill="#f6f6f2" stroke="#c8d0d8" stroke-width=".6"/>' for dx, a, b, c, d in ((-20, 4, 6, 6, 4), (-6, 3, 7, 7, 5), (8, 5, 5, 5, 3), (20, 4, 6, 6, 4)))
+def ticketbook(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-12}" y="{y-16}" width="24" height="16" rx="1.5" fill="#fff"/></g><rect x="{x-12}" y="{y-16}" width="24" height="5" fill="#e07f1f"/><text x="{x}" y="{y-12}" font-size="3.8" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">ใบสั่ง</text><path d="M{x-8} {y-7}h16M{x-8} {y-4}h10" stroke="#c8bfae"/>'
+def throwarc(x0, x1, y=96):
+    return f'<path d="M{x0} {y+20}q{(x1-x0)/2} -40 {x1-x0} 0" stroke="#8a8f9a" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/>'
+def cctvscreens(x, y):
+    return ''.join(f'<g filter="{SH}"><rect x="{x+i*30}" y="{y}" width="26" height="20" rx="2" fill="#2a2a32"/></g><rect x="{x+i*30+2}" y="{y+2}" width="22" height="16" fill="#3d5a7a"/><circle cx="{x+i*30+13}" cy="{y+8}" r="3" fill="#e8b896"/><path d="M{x+i*30+8} {y+18}q5-6 10 0" fill="#8a96a8"/><text x="{x+i*30+20}" y="{y+6}" font-size="3" fill="#e85a5a" font-family="sans-serif">REC</text>' for i in range(2))
+def sharptable(x, y=146):
+    return teaktable(x, y, 60) + f'<path d="M{x+30} {y-30}l6-2-2 6z" fill="#e85a5a"/><circle cx="{x+33}" cy="{y-30}" r="6" fill="none" stroke="#e85a5a" stroke-width="1.2" stroke-dasharray="2 1.4"/>' + bowls(x-6, y-30, 1)
+def fakebrand_rack(x, y=146):
+    return shirtrack(x, y, ('#f6f2ec', '#fff', '#e8eef6'))
+def goodconduct(x, y=116):
+    return doc2(x-34, y-38, 'ใบรับรอง', '#2e8a6a') + cashenvelope(x+10, y-8)
+RECIPES[:0] = [
+ ('court-ban-occupation-zone-bond', 'sfban', (-20, 380), lambda: BG('outdoor', 'R') + big(herbshop(174, 146, 90), 220, 1.0) + sign2(124, 'ทำผิดเพราะอาชีพ', 'ห้ามประกอบ ≤ 5 ปี', '#c0392b')),
+ ('court-ban-occupation-zone-bond', 'sfzone', (-20, 380), lambda: BG('outdoor', 'L') + big(marketgate(134), 134, 1.0) + sign2(226, 'ห้ามเข้าเขต', '≤ 5 ปีหลังพ้นโทษ', '#c0392b')),
+ ('court-ban-occupation-zone-bond', 'sfbond', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 64) + doc2(116, 80, 'ทัณฑ์บน', '#2e4a7a') + gavel(152), 132, 1.15) + sign2(226, 'จะก่อเหตุร้าย', 'ศาลสั่งทำทัณฑ์บน', '#2e4a7a')),
+ ('didnt-know-law-mistake-necessity', 'mslaw', (-20, 380), lambda: BG('shop', 'R') + big(antiques(186), 214, 1.15) + sign2(124, 'อ้างไม่รู้กฎหมาย', 'แก้ตัวไม่ได้', '#c0392b')),
+ ('didnt-know-law-mistake-necessity', 'msfact', (-20, 380), lambda: BG('outdoor', 'L') + big(twobikes(108), 134, 1.0) + sign2(226, 'สำคัญผิดว่าของตัวเอง', 'อาจไม่ผิด', '#2e8a6a')),
+ ('didnt-know-law-mistake-necessity', 'msnecessity', (-20, 380), lambda: BG('outdoor', 'L') + big(floodmarket(116), 136, 1.0) + sign2(226, 'จำเป็นจริง', 'ไม่ต้องรับโทษ', '#2e8a6a')),
+ ('family-theft-attempt-accomplice', 'ftfamily', (-20, 380), lambda: BG('gold', 'R') + big(goldcounter(182, 84), 224, 1.06) + sign2(124, 'ลักทรัพย์ญาติสายตรง', 'ยอมความได้', '#c8902a')),
+ ('family-theft-attempt-accomplice', 'ftattempt', (-20, 380), lambda: BG('office', 'L') + big(safe_alarm(124), 132, 1.2) + sign2(226, 'พยายามลัก', 'โทษ 2 ใน 3', '#c0392b')),
+ ('family-theft-attempt-accomplice', 'ftgroup', (-20, 380), lambda: BG('gold', 'L') + cctv(170, 66) + big(cctvscreens(100, 84) + teaktable(128, 146, 66), 128, 1.1) + sign2(226, 'ร่วมกันทำ', 'เป็นตัวการทุกคน', '#c0392b')),
+ ('young-staff-minor-offender', 'ygkid', (-20, 380), lambda: BG('shop', 'R') + big(toyshelf(214), 214, 1.15) + sign2(124, 'อายุไม่เกิน 12 ปี', 'ไม่ต้องรับโทษ', '#2e8a6a')),
+ ('young-staff-minor-offender', 'ygteen', (-20, 380), lambda: BG('shop', 'L') + big(counter(100, 64, '#f6d0dc', '#c85a8a', y=122) + cashdrawer_open(132, 118), 132, 1.1) + sign2(226, 'อายุ 15–18 ปี', 'ลงโทษได้ ลดกึ่งหนึ่ง', '#e07f1f')),
+ ('young-staff-minor-offender', 'ygadult', (-20, 380), lambda: BG('shop', 'L') + big(counter(100, 64, '#e2d6f2', '#7a5ab0', y=122) + bell(132, 122), 132, 1.1) + sign2(226, 'อายุ 18–20 ปี', 'ศาลลดโทษได้', '#7a5ab0')),
+ ('drunk-mental-illness-official-order', 'drdrunk', (-20, 380), lambda: BG('menu:ข้าวต้ม', 'R') + big(steeltable_bottle(214), 214, 1.15) + sign2(124, 'อ้างว่าเมา', 'แก้ตัวไม่ได้', '#c0392b')),
+ ('drunk-mental-illness-official-order', 'drmental', (-20, 380), lambda: BG('kitchen', 'L') + big(steeltable_bottle(124) + brokenplates(162), 136, 1.05) + sign2(226, 'ไม่รู้ผิดชอบ', 'ไม่ต้องรับโทษ', '#2e8a6a')),
+ ('drunk-mental-illness-official-order', 'drorder', (-20, 380), lambda: BG('outdoor', 'L') + big(stall(128) + teaktable(176, 146, 26) + ticketbook(176), 140, 1.0) + sign2(226, 'ทำตามคำสั่งโดยสุจริต', 'ไม่ต้องรับโทษ', '#2e8a6a')),
+ ('aimed-one-hit-another-wrong-person', 'msaim', (-20, 380), lambda: BG('outdoor', 'R') + big(stall(214, 146, '#e85a8a'), 214, 1.0) + sign2(124, 'ปาพลาดโดนคนอื่น', 'ถือว่าเจตนา', '#c0392b')),
+ ('aimed-one-hit-another-wrong-person', 'mswrong', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 70) + cctvscreens(104, 90), 132, 1.1) + sign2(226, 'ทำร้ายผิดคน', 'อ้างไม่เจตนาไม่ได้', '#c0392b')),
+ ('aimed-one-hit-another-wrong-person', 'msresult', (-20, 380), lambda: BG('noodle', 'L') + big(sharptable(128), 132, 1.15) + sign2(226, 'ผลหนักขึ้น', 'ต้องเป็นผลธรรมดา', '#3d7ea6')),
+ ('repeat-offense-mitigation-shop', 'rponeact', (-20, 380), lambda: BG('shop', 'R') + big(fakebrand_rack(212), 214, 1.1) + sign2(124, 'กรรมเดียวหลายบท', 'ใช้บทหนักสุด', '#c0392b')),
+ ('repeat-offense-mitigation-shop', 'rprepeat', (-20, 380), lambda: BG('outdoor', 'L') + big(courtfront(98, 146, 70), 134, 1.0) + sign2(226, 'ผิดซ้ำใน 5 ปี', 'เพิ่มโทษ 1 ใน 3', '#c0392b')),
+ ('repeat-offense-mitigation-shop', 'rpmitigate', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 70) + goodconduct(132, 116), 132, 1.15) + sign2(226, 'มีเหตุบรรเทา', 'ลดได้ไม่เกินครึ่ง', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
