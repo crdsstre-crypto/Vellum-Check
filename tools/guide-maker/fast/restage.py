@@ -2350,6 +2350,63 @@ RECIPES[:0] = [
  ('repeat-offense-mitigation-shop', 'rpmitigate', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 70) + goodconduct(132, 116), 132, 1.15) + sign2(226, 'มีเหตุบรรเทา', 'ลดได้ไม่เกินครึ่ง', '#2e8a6a')),
 ]
 
+# ชุด v29 (เรื่อง 517–523)
+def furnset(x, y=146):
+    return sofa2(x, y, '#c8945a', 64) + f'<path d="M{x+42} {y}v-40" stroke="#5a5f6a" stroke-width="2"/><path d="M{x+34} {y-40}h16l-3-10h-10z" fill="#f2d890"/>'
+def quotepaper(x, y=116, a='฿12,000', b='฿18,000'):
+    return f'<g transform="rotate(-4 {x} {y-14})"><g filter="{SH}"><rect x="{x-16}" y="{y-34}" width="32" height="34" fill="#fff"/></g><rect x="{x-16}" y="{y-34}" width="32" height="7" fill="#3d7ea6"/><text x="{x}" y="{y-28.6}" font-size="4.2" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">ใบเสนอราคา</text><text x="{x}" y="{y-17}" font-size="5.6" text-anchor="middle" fill="#8a8f9a" font-weight="900" font-family="sans-serif">{a}</text><path d="M{x-11} {y-19}h22" stroke="#c0392b" stroke-width="1.4"/><text x="{x}" y="{y-7}" font-size="6.4" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">{b}</text></g>'
+def paperreams(x, y=146):
+    return shadow(x+16, y, 26, .14) + ''.join(f'<rect x="{x+(i%2)*26}" y="{y-12-(i//2)*12}" width="24" height="12" rx="1" fill="#fff" stroke="#d8dee4"/><rect x="{x+(i%2)*26}" y="{y-8-(i//2)*12}" width="24" height="4" fill="{("#3d7ea6","#2e8a6a")[i%2]}"/>' for i in range(3)) + f'<rect x="{x+26}" y="{y-24}" width="24" height="12" rx="1" fill="none" stroke="#c0392b" stroke-dasharray="2 1.6"/><text x="{x+38}" y="{y-15}" font-size="7" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">?</text>'
+def sticks(x, y=146):
+    return ''.join(f'<path d="M{x+i*10} {y}l{6-i*3} -40" stroke="#8a5a32" stroke-width="3" stroke-linecap="round"/>' for i in range(3))
+def stage_road(x, y=146):
+    return stage(x-50, 100) + f'<rect x="{x-50}" y="{y+2}" width="100" height="4" fill="#4a4a52"/>' + cone(x-60) + cone(x+60)
+def droopwire(x0, x1, y=74):
+    return f'<path d="M{x0} 146v-{146-y}M{x1} 146v-{146-y}" stroke="#8a6a4a" stroke-width="3"/><path d="M{x0} {y}q{(x1-x0)*.3:.0f} 30 {(x1-x0)*.45:.0f} 50M{x1} {y}q-{(x1-x0)*.3:.0f} 30 -{(x1-x0)*.45:.0f} 50" stroke="#2a2a32" stroke-width="1.4" fill="none"/>'
+def dirtmound(x, y=146):
+    return f'<path d="M{x-34} {y}q16-30 34-30t34 30z" fill="#a0683a"/><path d="M{x-20} {y-12}q6-4 12 0M{x+6} {y-18}q6-3 10 2" stroke="#7a4a2a" fill="none"/>'
+def seafoodtank(x, y=146):
+    return shadow(x, y, 26, .14) + f'<g filter="{SH}"><rect x="{x-26}" y="{y-40}" width="52" height="34" rx="2" fill="#bfe8f8" opacity=".85"/></g><rect x="{x-26}" y="{y-40}" width="52" height="34" rx="2" fill="none" stroke="#8ab0c8" stroke-width="2"/><rect x="{x-28}" y="{y-6}" width="56" height="6" fill="#5a6a7a"/>' + ''.join(f'<path d="M{x-16+i*14} {y-20}q5-4 10 0q-5 4-10 0zM{x-16+i*14} {y-20}l-4-3v6z" fill="#f2833a"/>' for i in range(3))
+def fireworks(x, y):
+    return ''.join(f'<path d="M{x} {y}l{dx} {dy}" stroke="{c}" stroke-width="1.6" stroke-linecap="round"/>' for dx, dy, c in ((0, -12, '#f2c832'), (9, -8, '#e85a8a'), (12, 0, '#5ae0f0'), (9, 8, '#f2c832'), (0, 12, '#e85a8a'), (-9, 8, '#5ae0f0'), (-12, 0, '#f2c832'), (-9, -8, '#e85a8a')))
+def ricecurry(x0, w=80):
+    return counter(x0, w, '#f6e2c8', '#c8602a') + ''.join(f'<rect x="{x0+8+i*22}" y="106" width="18" height="10" rx="2" fill="#c8ccd4"/><ellipse cx="{x0+17+i*22}" cy="106" rx="9" ry="2.6" fill="{c}"/>' for i, c in enumerate(['#e8833a', '#7ab86a', '#c0392b']))
+def lockeddoor(x, y=146):
+    return door204(x, y, 'ห้องเก็บของ', False) + padlock(x+10, y-30)
+def impoundlot(x, y=146):
+    return f'<rect x="{x-60}" y="{y-30}" width="120" height="3" fill="#8a8f9a"/>' + ''.join(f'<path d="M{x-60+i*24} {y}v-32" stroke="#8a8f9a" stroke-width="2"/>' for i in range(6)) + pickup(x, y)
+def boltcutter(x, y=116):
+    return f'<path d="M{x-16} {y-2}l14-6M{x-16} {y-8}l14 2" stroke="#c0392b" stroke-width="3.4" stroke-linecap="round"/><path d="M{x-2} {y-8}l12-2M{x-2} {y-4}l12 0" stroke="#5a5f6a" stroke-width="2.4" stroke-linecap="round"/>'
+def bigcal30(x, y):
+    return bigcal(x, y, 'ค่าปรับ', ('30',)).replace('28)', '30)')
+def broom(x, y=146):
+    return f'<path d="M{x} {y-6}l14-50" stroke="#a87a4a" stroke-width="2.4"/><path d="M{x-8} {y}l6-12h8l2 12z" fill="#e8c060"/>' + ''.join(f'<path d="M{x-6+i*3} {y}l1-10" stroke="#c8a040"/>' for i in range(5))
+def leafpile(x, y=146):
+    return ''.join(f'<ellipse cx="{x+dx}" cy="{y-dy}" rx="4" ry="2" fill="{c}" transform="rotate({(dx*7)%60} {x+dx} {y-dy})"/>' for dx, dy, c in ((-8, 2, '#c8a040'), (-2, 4, '#e8833a'), (4, 2, '#7ab86a'), (8, 5, '#c8a040'), (0, 7, '#e8833a')))
+RECIPES[:0] = [
+ ('tax-official-offers-discount', 'txoffer', (-20, 380), lambda: BG('home', 'R') + big(furnset(206), 214, 1.25) + sign2(124, 'ประเมินภาษีต่ำแลกเงิน', 'ผิดทั้งสองฝ่าย', '#c0392b')),
+ ('tax-official-offers-discount', 'txovercharge', (-20, 380), lambda: BG('shop', 'L') + big(counter(100, 64, '#f2e2c8', '#8a5a32', y=122) + receipt(116, 86) + cashstack(150, 122, 'เกิน'), 132, 1.1) + sign2(226, 'เจ้าหน้าที่เก็บเกิน', 'จำคุก 5–20 ปี', '#c0392b')),
+ ('tax-official-offers-discount', 'txdelay', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 64) + folders(118, 116) + folders(118, 108) + hourglass(154), 132, 1.15) + sign2(226, 'ดองเรื่องโดยมิชอบ', 'จำคุก 1–10 ปี', '#c0392b')),
+ ('selling-to-government-officer-fraud', 'gvinflate', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(218, 146, 70) + quotepaper(218, 118), 218, 1.0) + sign2(124, 'เขียนราคาเกินแบ่งเงิน', 'รัฐเสียหาย ผิด', '#c0392b')),
+ ('selling-to-government-officer-fraud', 'gvshort', (-20, 380), lambda: BG('office', 'L') + big(paperreams(110), 132, 1.5) + sign2(226, 'ส่งไม่ครบแต่เซ็นรับ', 'จำคุก 5–20 ปี', '#c0392b')),
+ ('selling-to-government-officer-fraud', 'gvinterest', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 70) + nameplate(116, 116, 'จัดซื้อ') + doc2(140, 80, 'สัญญา', '#c0392b'), 132, 1.15) + sign2(226, 'มีส่วนได้เสีย', 'จำคุก 1–10 ปี', '#c0392b')),
+ ('threaten-official-auction-court', 'thcoerce', (-20, 380), lambda: BG('outdoor', 'R') + big(govbuilding(176, 146, 74) + sticks(258), 220, 0.9) + sign2(124, 'ขู่ให้ถอนคำสั่ง', 'จำคุกไม่เกิน 4 ปี', '#c0392b')),
+ ('threaten-official-auction-court', 'thauction', (-20, 380), lambda: BG('court', 'L') + big(podium(116) + chairs3(150, 146, ('#3d6a9a', '#3d6a9a', '#3d6a9a')), 134, 1.05) + sign2(226, 'กันคนประมูล', 'ผิดกฎหมาย', '#c0392b')),
+ ('threaten-official-auction-court', 'thcourt', (-20, 380), lambda: BG('court', 'L') + big(judgebench(98, 146, 80), 136, 1.0) + sign2(226, 'ดูหมิ่นศาล', 'จำคุก 1–7 ปี', '#c0392b')),
+ ('grand-opening-public-danger', 'opgun', (-20, 380), lambda: BG('menu:ซีฟู้ด', 'R') + fireworks(250, 62) + big(seafoodtank(214), 214, 1.2) + sign2(124, 'ยิงปืนฉลองในชุมชน', 'ผิดกฎหมาย', '#c0392b')),
+ ('grand-opening-public-danger', 'oproad', (-20, 380), lambda: BG('outdoor', 'L') + big(droopwire(100, 176, 80) + cone(116) + cone(160), 138, 1.0) + sign2(226, 'เวทีขวางถนน / สายขาด', 'ผิดกฎหมาย', '#c0392b')),
+ ('grand-opening-public-danger', 'opflood', (-20, 380), lambda: BG('outdoor', 'L') + big(dirtmound(110) + woodhouse(166, 146, 40) + watermark(144, 188, 128), 136, 1.0) + sign2(226, 'ถมดินจนน้ำท่วม', 'จำคุกไม่เกิน 5 ปี', '#c0392b')),
+ ('staff-harm-child-trust-embezzle', 'htinjury', (-20, 380), lambda: BG('kitchen', 'R') + big(ricecurry(186, 76), 224, 1.06) + sign2(124, 'ทำร้ายจนสาหัส', 'จำคุก 6 เดือน–10 ปี', '#c0392b')),
+ ('staff-harm-child-trust-embezzle', 'htchild', (-20, 380), lambda: BG('home', 'L') + big(lockeddoor(132), 132, 1.0) + sign2(226, 'ทารุณเด็กที่พึ่งเรา', 'ผิดกฎหมาย', '#c0392b')),
+ ('staff-harm-child-trust-embezzle', 'htbroker', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + cashenvelope(120, 108) + doc2(146, 80, 'มัดจำ', '#e07f1f'), 132, 1.15) + sign2(226, 'นายหน้าเบียดบังเงิน', 'จำคุกไม่เกิน 5 ปี', '#c0392b')),
+ ('seized-items-confiscation-return', 'cfcar', (-20, 380), lambda: BG('gov', 'R') + big(impoundlot(214), 214, 1.0) + sign2(124, 'ของคนอื่นที่ไม่รู้เห็น', 'ศาลไม่ริบ', '#2e8a6a')),
+ ('seized-items-confiscation-return', 'cftool', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(132, 146, 64) + boltcutter(122) + cashenvelope(150, 108), 132, 1.15) + sign2(226, 'เงินสินบน', 'ต้องริบ', '#c0392b')),
+ ('seized-items-confiscation-return', 'cfdeliver', (-20, 380), lambda: BG('court', 'L') + big(daydial(132, '1', 'ปี', 146, '#7a5ab0'), 132, 1.45) + sign2(226, 'ขอคืนของกลาง', 'ยื่นภายใน 1 ปี', '#7a5ab0')),
+ ('fine-unpaid-detention-community', 'fnlate', (-20, 380), lambda: BG('shop', 'R') + big(counter(186, 72, '#f2e2c8', '#8a5a32') + bigcal(198, 80, 'ค่าปรับ', ('30',)), 222, 1.0) + sign2(124, 'ไม่จ่ายใน 30 วัน', 'ยึดทรัพย์ / กักขัง', '#c0392b')),
+ ('fine-unpaid-detention-community', 'fndays', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + calc(118, 116) + label(150, 104, '500 = 1 วัน', bg='#fff', fg='#3d7ea6', fs=5.6), 132, 1.15) + sign2(226, '500 บาท = 1 วัน', 'กักขังไม่เกิน 1 ปี', '#3d7ea6')),
+ ('fine-unpaid-detention-community', 'fnservice', (-20, 380), lambda: BG('outdoor', 'L') + big(broom(124) + leafpile(150) + bench(176), 144, 1.0) + sign2(226, 'ไม่มีเงินจ่าย', 'ขอทำงานบริการสังคม', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
