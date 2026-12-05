@@ -141,8 +141,8 @@
       "panel": {
         "scene": "slmail",
         "mood": "palm+think+pen+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "คู่ฉบับ **ต้องดูต้นฉบับ**"
       },
       "items": [

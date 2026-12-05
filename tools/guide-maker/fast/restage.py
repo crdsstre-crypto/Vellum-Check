@@ -1313,6 +1313,31 @@ RECIPES[:0] = [
  ('wht-foreign-company-pay', 'wftea', L, lambda: BG('menu:ชานม', 'L') + logobox(150, 80, 'BRAND', '#e85a8a') + counter(122, 150, '#f6d8e4', '#5a8ab8') + bubbletea(150) + bubbletea(170, 112, '#c8a0d8') + globe(222, 84) + receipt(196, 92)),
 ]
 
+# ชุด v8 (เรื่อง 664–670)
+RECIPES[:0] = [
+ ('vat-foreign-service-reverse', 'vfcraft', (40, 296), lambda: BG('shop', 'R') + big(suitcase(206, 146, '#3a8a5a') + suitcase(232, 146, '#c0503a'), 220, 1.35) + sign2(124, 'ช่างต่างชาติมาชั่วคราว', 'ร้านนำส่ง VAT', '#e07f1f')),
+ ('vat-foreign-service-reverse', 'vfdesk', (96, 360), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + doc2(132, 80, 'ภ.พ.36', '#7a5ab0') + stamp(176, 116), 152, 1.22) + sign2(226, 'ยื่นแบบ', 'เหมือนผู้จดทะเบียน', '#7a5ab0')),
+ ('vat-import-customs-bonded', 'vicustoms', (96, 360), lambda: BG('warehouse', 'L') + big(crate(140, 146, w=44, h=28) + crate(150, 118, w=34, h=24), 152, 1.22) + sign2(226, 'VAT นำเข้า', 'จ่ายที่ศุลกากร', '#3d7ea6')),
+ ('vat-import-customs-bonded', 'vibonded', (40, 296), lambda: BG('warehouse', 'R') + big(sealedbox(186, 146, 40, 28) + sealedbox(212, 146, 30, 22) + padlock(196, 108), 196, 1.08) + sign2(124, 'ออกจากคลังทัณฑ์บน', 'ต้องจ่าย VAT', '#c0392b')),
+ ('vat-import-customs-bonded', 'viresale', (96, 360), lambda: BG('home', 'L') + big(teaktable(152, 146, 64) + lanterns(132, 172, 104), 152, 1.22) + sign2(226, 'ซื้อต่อของยกเว้น', 'ผู้รับโอนเสีย', '#c85a8a')),
+ ('vat-popup-booth-special-rate', 'vbrate', (40, 296), lambda: BG('outdoor', 'R') + big(shadow(222, 146, 22, .16) + cashstack(222, 146, '2.5%'), 222, 1.7) + sign2(124, 'อัตรา 2.5%', 'ห้ามออกใบกำกับ', '#c0392b')),
+ ('vat-popup-booth-special-rate', 'vbscale', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + certframe(130, 78) + stamp(176, 116), 152, 1.22) + sign2(226, 'เกณฑ์ขึ้น', 'ทะเบียนยังอยู่', '#2e8a6a')),
+ ('stamp-receipt-must-issue', 'srtill', (96, 360), lambda: BG('shop', 'L') + big(counter(112, 80, '#f2e2c8', '#8a5a32') + register(132, 112), 152, 1.22) + sign2(226, 'ออกใบรับทันที', 'ไม่ต้องรอขอ', '#2e8a6a')),
+ ('stamp-receipt-must-issue', 'srbook', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + regbook(174, 88), 196, 1.08) + sign2(124, 'ไม่มีต้นขั้ว', 'ถือว่าไม่ได้ออก', '#c0392b')),
+ ('stamp-receipt-must-issue', 'srask', (96, 360), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + receipt(140, 96) + cashstack(172, 116, '500'), 152, 1.22) + sign2(226, 'ขอแล้วไม่ออก', 'ปรับไม่เกิน 500', '#c0392b')),
+ ('stamp-lease-hire-contract', 'slshop', (96, 360), lambda: BG('outdoor', 'L') + big(shophouse(152), 152, 1.0) + sign2(226, 'สัญญาเช่า', '1 บาททุกพัน', '#2e8a6a')),
+ ('stamp-lease-hire-contract', 'slsign', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 66) + doc2(176, 80, 'จ้างทำของ', '#e07f1f') + doc2(204, 84, 'กู้ยืม', '#3d7ea6'), 196, 1.08) + sign2(124, 'สัญญาหลายเรื่อง', 'ติดอากรครบทุกเรื่อง', '#e07f1f')),
+ ('stamp-lease-hire-contract', 'slmail', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 66) + doc2(124, 80, 'ต้นฉบับ', '#3d7ea6') + doc2(158, 84, 'คู่ฉบับ', '#8a93a2'), 152, 1.22) + sign2(226, 'คู่ฉบับ', 'ต้องดูต้นฉบับ', '#3d7ea6')),
+ ('stamp-late-pay-evidence', 'slcourt', (96, 360), lambda: BG('court', 'L') + big(judgebench(116, 146, 72), 152, 1.22) + sign2(226, 'ไม่ติดอากร', 'ใช้เป็นพยานไม่ได้', '#c0392b')),
+ ('stamp-late-pay-evidence', 'slcounter', (40, 296), lambda: BG('gov', 'R') + big(daydial(212, '15', 'วัน', 146, '#2e8a6a'), 212, 1.3) + sign2(124, 'ยื่นใน 15 วัน', 'ไม่มีเงินเพิ่ม', '#2e8a6a')),
+ ('stamp-late-pay-evidence', 'slstamp', (96, 360), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + doc2(132, 80, 'สัญญา', '#7a5ab0') + stamp(176, 116, '#7a5ab0'), 152, 1.22) + sign2(226, 'สลักหลังแล้ว', 'ถือว่าบริบูรณ์', '#7a5ab0')),
+ ('stamp-inspector-surcharge', 'sistore', (96, 360), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + regbook(126, 88) + magnifier(178, 104), 152, 1.22) + sign2(226, 'ตรวจได้', 'ในเวลาเปิดร้าน', '#3d7ea6')),
+ ('stamp-inspector-surcharge', 'sifine', (40, 296), lambda: BG('gov', 'R') + big(teaktable(218, 146, 60) + cashstack(218, 116, '×6'), 218, 1.3) + sign2(124, 'ตรวจพบ', 'เงินเพิ่ม 6 เท่า', '#c0392b')),
+ ('stamp-inspector-surcharge', 'siappeal', (96, 360), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + doc2(132, 80, 'หนังสือเรียก', '#2e8a6a') + stamp(176, 116), 152, 1.22) + sign2(226, 'เรียกผู้มีหน้าที่', 'ก่อนเรียกคนอื่น', '#2e8a6a')),
+ ('vat-popup-booth-special-rate', 'vbfair', L, lambda: BG('outdoor', 'L') + bunting(68, 100, 290, ['#e85a8a', '#3d7ea6', '#f2c832']) + booth(166, 146, '#e85a8a').replace('DOI MIST', 'บูธ 10 วัน') + signpost(256, 'บูธเฉพาะกิจ', 'ไม่ต้องแจ้งสาขา', '#3d7ea6')),
+ ('vat-foreign-service-reverse', 'vfdesign', L, lambda: BG('home', 'L') + armchair(118, 146, '#c8a07a') + counter(150, 118) + plate(163, 124, 92, 'ร้านเฟอร์นิเจอร์', '#3d6a8a') + laptop(186, 111, w=54, scr='#d6ecfb') + globe(240, 84)),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
