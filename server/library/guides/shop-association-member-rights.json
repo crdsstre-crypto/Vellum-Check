@@ -135,8 +135,8 @@
       "panel": {
         "scene": "mbout",
         "mood": "cross+sleepy+none+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ทำเพื่อสมาชิก → **คุ้มกันแพ่ง/อาญา**"
       },
       "items": [

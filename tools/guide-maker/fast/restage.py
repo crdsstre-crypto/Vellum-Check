@@ -1136,6 +1136,56 @@ def _pegboard(x, w=80):
     return s
 def _tires(x):
     return ''.join(f'<ellipse cx="{x}" cy="{140-i*9}" rx="14" ry="5" fill="#2e2e36"/><ellipse cx="{x}" cy="{139-i*9}" rx="6" ry="2" fill="#5a5a62"/>' for i in range(4))
+CUR = ('', '')
+import hashlib as _hl
+def _pick(n, salt=''):
+    return int(_hl.md5((CUR[0] + ':' + CUR[1] + salt).encode()).hexdigest(), 16) % n
+WALLS = ['#f6c89a', '#bfe0f2', '#cfe8c8', '#f2d0dc', '#e2d6f2', '#f6e6a8', '#c8ece6', '#f2dcc8']
+def _tint(c, o=.16):
+    return f'<rect x="0" y="0" width="360" height="146" fill="{c}" opacity="{o}"/>'
+def _artframe(x, y, w=40, h=30, v=0):
+    arts = [f'<rect x="{x+3}" y="{y+3}" width="{w-6}" height="{h-6}" fill="#cfe6f5"/><path d="M{x+4} {y+h-4}l{w*.3:.0f}-{h*.45:.0f} {w*.2:.0f} {h*.25:.0f} {w*.3:.0f}-{h*.3:.0f} 0 {h*.5:.0f}z" fill="#5a9e6f"/><circle cx="{x+w-10}" cy="{y+9}" r="3.4" fill="#f2c832"/>',
+            f'<rect x="{x+3}" y="{y+3}" width="{w-6}" height="{h-6}" fill="#fde2ec"/><circle cx="{x+w*.35:.0f}" cy="{y+h*.5:.0f}" r="{h*.22:.0f}" fill="#e85a8a"/><rect x="{x+w*.5:.0f}" y="{y+h*.3:.0f}" width="{w*.3:.0f}" height="{h*.4:.0f}" fill="#3d7ea6"/>',
+            f'<rect x="{x+3}" y="{y+3}" width="{w-6}" height="{h-6}" fill="#f6efe2"/><path d="M{x+6} {y+h-8}q{w*.2:.0f}-{h*.5:.0f} {w*.4:.0f} 0t{w*.4:.0f} 0" stroke="#e8833a" stroke-width="2.4" fill="none"/><circle cx="{x+w*.7:.0f}" cy="{y+10}" r="3" fill="#e8833a"/>']
+    return f'<g filter="{SH}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="1.5" fill="#fff"/></g>' + arts[v % 3]
+def _clock(x, y, r=11):
+    return f'<g filter="{SH}"><circle cx="{x}" cy="{y}" r="{r}" fill="#fff"/></g><circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="#3a4a5a" stroke-width="2"/><path d="M{x} {y}v-{r*.6:.1f}M{x} {y}l{r*.45:.1f} {r*.2:.1f}" stroke="#3a4a5a" stroke-width="1.6" stroke-linecap="round"/>'
+def _pendants(x, n=3, c='#f2c832'):
+    return ''.join(f'<path d="M{x-24+i*24} 0v{40+(i%2)*8}" stroke="#5a5f6a"/><path d="M{x-31+i*24} {40+(i%2)*8}h14l-3-8h-8z" fill="{c}"/><circle cx="{x-24+i*24}" cy="{44+(i%2)*8}" r="9" fill="#fff6c8" opacity=".35"/>' for i in range(n))
+def _wallshelf(x, y):
+    return f'<rect x="{x-26}" y="{y}" width="52" height="3" fill="#a0683a"/>' + plant(x-14, y, .5) + f'<rect x="{x}" y="{y-14}" width="5" height="14" fill="#3d7ea6"/><rect x="{x+6}" y="{y-12}" width="5" height="12" fill="#e8833a"/><rect x="{x+12}" y="{y-15}" width="5" height="15" fill="#2e8a6a"/>'
+def _poster(x, y, c='#3d7ea6'):
+    return f'<g transform="rotate(-2 {x} {y+20})"><g filter="{SH}"><rect x="{x-16}" y="{y}" width="32" height="40" fill="#fff"/></g><rect x="{x-16}" y="{y}" width="32" height="12" fill="{c}"/><rect x="{x-11}" y="{y+17}" width="22" height="2" fill="#c8bfae"/><rect x="{x-11}" y="{y+22}" width="16" height="2" fill="#c8bfae"/><rect x="{x-11}" y="{y+27}" width="20" height="2" fill="#c8bfae"/><circle cx="{x}" cy="{y-1}" r="1.6" fill="#d9363e"/></g>'
+def _hangplants(x):
+    return ''.join(f'<path d="M{x-16+i*32} 0v{56+i*6}" stroke="#8a8f9a"/><path d="M{x-24+i*32} {56+i*6}h16l-3 9h-10z" fill="#c8744a"/><path d="M{x-21+i*32} {64+i*6}q-4 12-2 20M{x-12+i*32} {64+i*6}q4 10 2 16" stroke="#5aa06a" stroke-width="2.4" fill="none"/>' for i in range(2))
+def _arch_window(x, y):
+    return f'<path d="M{x-18} {y+40}v-26a18 18 0 0 1 36 0v26z" fill="#cfe6f5"/><path d="M{x-18} {y+40}v-26a18 18 0 0 1 36 0v26z M{x} {y-4}v44M{x-18} {y+20}h36" stroke="#fff" stroke-width="2.4" fill="none"/>'
+def _sunset():
+    return '<rect x="0" y="0" width="360" height="146" fill="#f6b88a" opacity=".35"/><circle cx="280" cy="64" r="18" fill="#ffd27a" opacity=".85"/>'
+def _hills():
+    return '<path d="M0 120q60-40 120-14t120-20t120 10v50h-360z" fill="#a8d0a0" opacity=".6"/><path d="M0 132q80-24 180-6t180-10v30h-360z" fill="#8ac48a" opacity=".5"/>'
+def _clouds():
+    return ''.join(f'<g fill="#fff" opacity=".85"><ellipse cx="{x}" cy="{y}" rx="16" ry="6"/><ellipse cx="{x+10}" cy="{y-4}" rx="10" ry="6"/></g>' for x, y in ((70, 34), (220, 26), (300, 46)))
+def _street_awnings():
+    return ''.join(f'<rect x="{x}" y="66" width="56" height="80" fill="{c}" opacity=".55"/><path d="M{x-2} 66h60l-4 10h-52z" fill="{d}" opacity=".7"/>' for x, c, d in ((0, '#f2e2c8', '#c0392b'), (60, '#e2ecf2', '#2e6a8a'), (240, '#f6e6c8', '#2e8a4a'), (300, '#f2d8e0', '#c85a8a')))
+def _flag(x):
+    return f'<path d="M{x} 146V58" stroke="#8a8f9a" stroke-width="2"/><path d="M{x} 60h26v6h-26zM{x} 66h26v6h-26zM{x} 72h26v6h-26zM{x} 78h26v6h-26zM{x} 84h26v6h-26z" fill="#fff"/><path d="M{x} 60h26v6h-26zM{x} 84h26v6h-26z" fill="#d9363e"/><path d="M{x} 72h26v6h-26z" fill="#2e4a7a"/><path d="M{x} 66h26v6h-26zM{x} 78h26v6h-26z" fill="#fff"/>'
+def _rolldoor(x, w=70):
+    return f'<rect x="{x}" y="70" width="{w}" height="76" fill="#a8aeb8"/>' + ''.join(f'<path d="M{x} {74+i*6}h{w}" stroke="#8a929c"/>' for i in range(12)) + f'<rect x="{x-4}" y="64" width="{w+8}" height="7" fill="#6a707a"/>'
+def _highwin(n=4):
+    return ''.join(f'<rect x="{20+i*90}" y="22" width="50" height="18" fill="#cfe6f5" opacity=".8"/><path d="M{45+i*90} 22v18" stroke="#fff" stroke-width="2"/>' for i in range(n))
+def _neon(x, t, c='#f27ab8'):
+    return f'<rect x="{x-26}" y="68" width="52" height="18" rx="9" fill="#2a2a38" opacity=".85"/><text x="{x}" y="81" font-size="9" text-anchor="middle" fill="{c}" font-weight="900" font-family="sans-serif">{t}</text>'
+def _chalkprice(x):
+    return f'<rect x="{x-24}" y="64" width="48" height="34" rx="2" fill="#2e3a34"/><rect x="{x-24}" y="64" width="48" height="34" rx="2" fill="none" stroke="#a0683a" stroke-width="2"/>' + ''.join(f'<rect x="{x-18}" y="{70+i*7}" width="{22-i*3}" height="1.8" fill="#fff" opacity=".8"/><rect x="{x+8}" y="{70+i*7}" width="8" height="1.8" fill="#f2c832"/>' for i in range(4))
+def _utensils(x):
+    return f'<rect x="{x-30}" y="72" width="60" height="3" fill="#8a8f9a"/>' + ''.join(f'<path d="M{x-24+i*12} 75v{14+(i%2)*6}" stroke="#8a8f9a" stroke-width="1.6"/><circle cx="{x-24+i*12}" cy="{91+(i%2)*6}" r="3" fill="#a8aeb8"/>' for i in range(5))
+def _jars(x):
+    return f'<rect x="{x-30}" y="96" width="60" height="3" fill="#a0683a"/>' + ''.join(f'<rect x="{x-26+i*13}" y="{82+(i%2)*2}" width="10" height="{14-(i%2)*2}" rx="2" fill="{c}" opacity=".85"/><rect x="{x-27+i*13}" y="{80+(i%2)*2}" width="12" height="3" rx="1" fill="#c0392b"/>' for i, c in enumerate(['#f2c832', '#e8833a', '#7ab86a', '#e8e0d0']))
+def _curtain_drape(x0, x1):
+    return f'<path d="M{x0} 52h{x1-x0}v10q-{(x1-x0)/4:.0f} 10-{(x1-x0)/2:.0f} 0q-{(x1-x0)/4:.0f} 10-{(x1-x0)/2:.0f} 0z" fill="#8a2a2a" opacity=".6"/>'
+def _noticeb(x, y):
+    return f'<g filter="{SH}"><rect x="{x-24}" y="{y}" width="48" height="32" rx="2" fill="#c8945a"/></g><rect x="{x-21}" y="{y+3}" width="42" height="26" fill="#e8c896"/><rect x="{x-17}" y="{y+6}" width="14" height="10" fill="#fff"/><rect x="{x+1}" y="{y+8}" width="14" height="12" fill="#fde2ec"/><rect x="{x-12}" y="{y+18}" width="12" height="8" fill="#e8f4ec"/>'
 def BG(theme, lay='L'):
     M = 118 if lay == 'L' else 134          # ช่องว่างใต้บับเบิล ระหว่างน้องม้วน/คนกับของหลัก (ไม่ทับของหลัก)
     P = 268 if lay == 'L' else 96           # ข้างคน (ของเล็กวางพื้น)
@@ -1158,6 +1208,33 @@ def BG(theme, lay='L'):
      'cosmetic': '<rect x="0" y="0" width="360" height="146" fill="#f29ab8" opacity=".10"/>' + (_mirror(M - 18) + _bottleshelf(M + 30, 56) if lay == 'L' else _bottleshelf(176, 60)),
      'parts': _wain('#3a4a5a', .07) + _pegboard(M, 80) + _tires(P),
     }[theme]
+    v = _pick(5); w = WALLS[_pick(len(WALLS), 'w')]
+    X = {
+     'office': [_tint(w) + _wain() + _clock(M, 82) + plant(P, 146, .7),
+                _tint(w) + _wain() + _artframe(M-20, 68, 40, 30, _pick(3, 'a')) + plant(P, 146, .9),
+                _tint(w) + _pendants(M+30) + _wain() + plant(P, 146, .6),
+                _tint(w) + _wain() + _wallshelf(M, 96),
+                _tint(w) + _wain() + _poster(M, 66, ['#3d7ea6', '#2e8a6a', '#e07f1f'][_pick(3, 'p')]) + plant(P, 146, .7)],
+     'home': [_tint(w) + _wain('#a0603a', .06) + _artframe(M-20, 68, 40, 30, _pick(3, 'a')) + plant(P, 146, .8),
+              _tint(w) + _hangplants(M) + _wain('#a0603a', .06),
+              _tint(w) + _wain('#a0603a', .06) + _arch_window(M, 66) + plant(P, 146, .8),
+              _tint(w) + _wain('#a0603a', .06) + _clock(M, 80) + _wallshelf(M, 104),
+              _tint(w) + _pendants(M+20, 2, '#e8833a') + _wain('#a0603a', .06) + plant(P, 146, .9)],
+     'gov': [_tint(w, .12) + _wain('#2e4a7a', .05) + _flag(M-14) + plant(P, 146, .7),
+             _tint(w, .12) + _wain('#2e4a7a', .05) + _noticeb(M, 68),
+             _tint(w, .12) + _wain('#2e4a7a', .05) + _clock(M, 80) + plant(P, 146, .8),
+             _tint(w, .12) + _wain('#2e4a7a', .05) + _poster(M, 66, '#2e4a7a')],
+     'shop': [_tint(w) + _neon(M, 'OPEN', ['#f27ab8', '#5ae0f0', '#f2c832'][_pick(3, 'n')]) + _wain('#8a5a32', .05),
+              _tint(w) + _chalkprice(M) + _wain('#8a5a32', .05),
+              _tint(w) + _awning(['#e85a5a', '#3d7ea6', '#2e8a6a', '#e8833a'][_pick(4, 'aw')], '#fff4e0') + _wain('#8a5a32', .05),
+              _tint(w) + _pendants(M+30, 3, '#e8833a') + _wain('#8a5a32', .05)],
+     'kitchen': [_tiles(70) + _utensils(M), _tint(w, .12) + _tiles(70) + _jars(M), _tint(w, .12) + _tiles(84) + _clock(M, 72)],
+     'court': [_curtain_drape(0, 360) + _panel_wood() + _seal(M, 84, '#b8902a'), _panel_wood() + _clock(M, 82), _tint('#c8a060', .14) + _seal(M, 84, '#b8902a') + _wain('#6a4426', .08)],
+     'warehouse': [_tint('#8a96a8', .12) + _rolldoor(M-35, 70), _tint('#a8b4c4', .14) + _highwin(), _tint('#c8b8a0', .12) + _highwin(3) + _rolldoor(M-30, 60)],
+     'outdoor': [_sunset() + _hills() + tree(M, 146), _tint('#bfe6fb', .45) + _clouds() + _hills() + tree(M+4, 146, '#5aa06a'), _tint('#dff0fb', .4) + _clouds() + _street_awnings(), _city()],
+    }
+    if theme in X and _pick(4, 'keep') != 0 and not __import__('os').environ.get('BGOLD'):
+        opts = X[theme]; t = opts[v % len(opts)]
     return '<g opacity=".8">' + t + '</g>'
 RECIPES[:0] = [
  ('condo-shop-zone-renovate', 'znfront', (40, 296), lambda: BG('outdoor', 'R') + big(scaffold(190, 146, 56, 72) + hardhat(228), 196, 1.1) + sign2(124, 'กระทบส่วนกลาง', 'ต้องได้มติ ½', '#c0392b')),
@@ -1911,6 +1988,51 @@ RECIPES[:0] = [
  ('hostel-add-rooms-rename-transfer', 'hssell', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 64) + folders(118, 116) + keyribbon(150, 112), 132, 1.2) + sign2(226, 'ขายกิจการ', 'โอนใบอนุญาตต้องขอ', '#e07f1f')),
 ]
 
+# ชุด v23 (เรื่อง 559–565) + พื้นหลังสุ่มแบบไม่ซ้ำ (BG variants)
+def giftbox(x, y=116, c='#e85a5a'):
+    return f'<g filter="{SH}"><rect x="{x-10}" y="{y-14}" width="20" height="14" rx="1.5" fill="{c}"/></g><rect x="{x-11}" y="{y-17}" width="22" height="4" rx="1" fill="{c}"/><path d="M{x} {y-17}v17" stroke="#f2c832" stroke-width="2.4"/><path d="M{x} {y-17}q-6-8-8-2q2 3 8 2q6 1 8-2q-2-6-8 2" fill="#f2c832"/>'
+def steamer(x, y=116):
+    return f'<g filter="{SH}"><ellipse cx="{x}" cy="{y-4}" rx="16" ry="5" fill="#c8945a"/></g><rect x="{x-16}" y="{y-16}" width="32" height="12" fill="#d8a86a"/><rect x="{x-16}" y="{y-26}" width="32" height="10" fill="#c8945a"/><ellipse cx="{x}" cy="{y-26}" rx="16" ry="4" fill="#e0bc8c"/>' + steam(x, y-32)
+def protestsign(x, y=146, t='ขึ้นค่าแรง!'):
+    return shadow(x, y, 8, .14) + f'<path d="M{x} {y}v-44" stroke="#a87a4a" stroke-width="2.4"/><g filter="{SH}"><rect x="{x-22}" y="{y-66}" width="44" height="24" rx="2" fill="#fff"/></g><text x="{x}" y="{y-51}" font-size="6.4" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">{t}</text>'
+def digiclock(x, y, t='24:00'):
+    return f'<g filter="{SH}"><rect x="{x-20}" y="{y}" width="40" height="16" rx="3" fill="#1e2a2a"/></g><text x="{x}" y="{y+12}" font-size="9" text-anchor="middle" fill="#ff7a5a" font-weight="900" font-family="sans-serif">{t}</text>'
+def siren(x, y=146):
+    return shadow(x, y, 10, .14) + f'<rect x="{x-2}" y="{y-36}" width="4" height="36" fill="#8a8f9a"/><path d="M{x-10} {y-36}q0-14 10-14t10 14z" fill="#e85a5a"/><path d="M{x} {y-50}v14" stroke="#fff" stroke-width="1" opacity=".5"/><path d="M{x-16} {y-50}l-6-4M{x+16} {y-50}l6-4M{x-18} {y-42}h-6M{x+18} {y-42}h6" stroke="#e85a5a" stroke-width="1.6"/>'
+def ropelights_shops(x, y=146):
+    return ''.join(f'<rect x="{x+i*42}" y="{y-54}" width="38" height="54" fill="{c}"/><path d="M{x+i*42-3} {y-54}l22-12 22 12z" fill="#a0683a"/><rect x="{x+i*42+12}" y="{y-30}" width="14" height="30" fill="#6a4426"/>' for i, c in enumerate(['#e8c890', '#d8b880'])) + f'<path d="M{x-6} {y-62}q46 10 90 0" stroke="#5a5f6a" fill="none"/>' + ''.join(f'<circle cx="{x+i*12}" cy="{y-60+(4 if 2<i<6 else 2)}" r="2" fill="#f8d878"/>' for i in range(8))
+def podium2(x, y=146):
+    return podium(x, y) + mic(x+16, y-40)
+def banner_hang(x, y, t, c='#2e4a7a'):
+    return f'<path d="M{x-30} {y}h60" stroke="#5a5f6a"/><g filter="{SH}"><path d="M{x-28} {y}h56v20l-28 6-28-6z" fill="{c}"/></g><text x="{x}" y="{y+13}" font-size="6.4" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">{t}</text>'
+def rolltape_calc(x, y=116):
+    return calc(x, y) + f'<path d="M{x+7} {y-20}q8-16 0-30q-6 10 4 18" fill="#fff" stroke="#c8bfae" stroke-width=".6"/>'
+def medshelf(x, y):
+    return shelfwall(x, y, 76, rows=2, items=('#fff', '#e8f4ec', '#fde2ec', '#cfe6f5', '#f6e8d0', '#e8eef8'))
+RECIPES[:0] = [
+ ('shop-labour-arbitrator-pick', 'arstuck', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(218, 146, 70) + steamer(206) + daydial(244, '5', 'วัน', 116, '#e07f1f'), 218, 1.06) + sign2(124, 'ไกล่เกลี่ย 5 วัน', 'ยังไม่จบ', '#e07f1f')),
+ ('shop-labour-arbitrator-pick', 'arhear', (-20, 380), lambda: BG('office', 'L') + big(roundtable2(132) + doc2(118, 80, 'หนังสือนัด', '#3d7ea6') + teacup(150, 116), 132, 1.2) + sign2(226, 'คนกลางแจ้งนัด', 'ภายใน 7 วัน', '#3d7ea6')),
+ ('shop-labour-arbitrator-pick', 'aryear', (-20, 380), lambda: BG('shop', 'L') + lanterns(96, 200, 66) + big(teaktable(132, 146, 64) + giftbox(118, 116) + doc2(146, 80, 'คำชี้ขาด', '#2e8a6a'), 132, 1.15) + sign2(226, 'คำชี้ขาดผูกพัน', '1 ปี', '#2e8a6a')),
+ ('shop-outsider-joins-strike', 'otrally', (-20, 380), lambda: BG('shop', 'R') + big(protestsign(196, 156) + protestsign(234, 156, 'หยุดงาน'), 216, 0.95) + sign2(124, 'คนนอกร่วมม็อบ', 'คุกไม่เกิน 1 เดือน', '#c0392b')),
+ ('shop-outsider-joins-strike', 'otnotice', (-20, 380), lambda: BG('shop', 'L') + big(shutter(100, 92, 70, 54, 'แจ้งหยุดงาน') + digiclock(174, 96), 140, 1.0) + sign2(226, 'จะหยุดงาน', 'แจ้งก่อน ≥ 24 ชม.', '#e07f1f')),
+ ('shop-outsider-joins-strike', 'otbribe', (-20, 380), lambda: BG('menu:คาเฟ่', 'L') + big(teaktable(132, 146, 64) + cashenvelope(126, 108) + cup(156, 116), 132, 1.2) + sign2(226, 'ผู้แทนรับเงิน', 'คุกไม่เกิน 1 ปี', '#c0392b')),
+ ('shop-emergency-wage-freeze-lockout', 'crfreeze', (-20, 380), lambda: BG('shop', 'R') + big(cementbags(180) + rebars(236), 214, 1.08) + sign2(124, 'วิกฤต', 'รมต. ห้ามขึ้นค่าจ้างได้', '#c0392b')),
+ ('shop-emergency-wage-freeze-lockout', 'crorder', (-20, 380), lambda: BG('shop', 'L') + big(shutter(100, 92, 70, 54, 'ปิดงาน') + govenvelope(176, 140), 140, 1.0) + sign2(226, 'รมต. สั่ง', 'รับกลับ + จ่ายค่าจ้าง', '#2e4a7a')),
+ ('shop-emergency-wage-freeze-lockout', 'cremerg', (-20, 380), lambda: BG('outdoor', 'L') + big(siren(116) + hazardtape(130, 140, 50, 0), 136, 1.1) + sign2(226, 'พื้นที่ฉุกเฉิน', 'ห้ามปิดงาน', '#c0392b')),
+ ('shop-owners-form-employer-association', 'asfound', (-20, 380), lambda: BG('outdoor', 'R') + water(92, 300, 134) + big(ropelights_shops(170), 214, 1.0) + sign2(124, 'ผู้เริ่มก่อการ', 'อย่างน้อย 3 คน', '#3d7ea6')),
+ ('shop-owners-form-employer-association', 'asrules', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + doc2(108, 80, 'ข้อบังคับ', '#3d7ea6') + doc2(134, 80, 'ข้อบังคับ', '#3d7ea6') + doc2(160, 80, 'ข้อบังคับ', '#3d7ea6'), 132, 1.05) + sign2(226, 'ชื่อต้องมีคำว่า', '"สมาคมนายจ้าง"', '#3d7ea6')),
+ ('shop-owners-form-employer-association', 'asfirst', (-20, 380), lambda: BG('gov', 'L') + big(podium2(124) + chairs3(160, 146, ('#3d6a9a', '#3d6a9a', '#3d6a9a')), 136, 1.05) + sign2(226, 'ประชุมใหญ่ครั้งแรก', 'ภายใน 120 วัน', '#2e4a7a')),
+ ('shop-association-member-rights', 'mbbook', (-20, 380), lambda: BG('shop', 'R') + big(washers(184, 2) + ledger(196, 92), 218, 1.05) + sign2(124, 'สมาชิก', 'ขอตรวจบัญชีได้', '#2e8a6a')),
+ ('shop-association-member-rights', 'mbtalk', (-20, 380), lambda: BG('office', 'L') + banner_hang(132, 62, 'สมาคมนายจ้าง') + big(teaktable(132, 146, 70) + folders(118, 116) + doc2(146, 80, 'ข้อตกลง', '#2e8a6a'), 132, 1.15) + sign2(226, 'สมาคมเจรจา', 'ทำข้อตกลงแทนได้', '#2e8a6a')),
+ ('shop-association-member-rights', 'mbout', (-20, 380), lambda: BG('gov', 'L') + big(shield(132, 132, '#2e8a6a') + teaktable(132, 146, 50), 132, 1.3) + sign2(226, 'ทำเพื่อสมาชิก', 'คุ้มกันแพ่ง / อาญา', '#2e8a6a')),
+ ('shop-association-board-meeting-audit', 'bdwho', (-20, 380), lambda: BG('gov', 'R') + crossplate(242, 74) + big(counter(184, 76, '#eef6fa', '#3aa86a') + gel(206, 118) + gel(222, 118) + nameplate(244, 118, 'กรรมการ'), 222, 1.05) + sign2(124, 'กรรมการสมาคม', 'สัญชาติไทยโดยการเกิด', '#3aa86a')),
+ ('shop-association-board-meeting-audit', 'bdgm', (-20, 380), lambda: BG('gov', 'L') + big(podium2(116) + chairs3(152, 146, ('#c0392b', '#c0392b', '#c0392b')), 134, 1.05) + sign2(226, 'จะแจกเงินสมาชิก', 'ต้องผ่านประชุมใหญ่', '#c0392b')),
+ ('shop-association-board-meeting-audit', 'bdaudit', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + rolltape_calc(118) + doc2(140, 80, 'งบดุล', '#3d7ea6'), 132, 1.15) + sign2(226, 'งบดุลประจำปี', 'ส่งนายทะเบียน 30 วัน', '#3d7ea6')),
+ ('shop-association-registrar-inspect', 'rginspect', (-20, 380), lambda: BG('office', 'R') + big(filecabinet(200) + filecabinet(234), 218, 1.05) + sign2(124, 'นายทะเบียนตรวจได้', 'ในเวลาทำการ', '#3d7ea6')),
+ ('shop-association-registrar-inspect', 'rgremove', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 74) + nameplate(110) + nameplate(132, 116, 'ว่าง') + nameplate(154), 132, 1.15) + sign2(226, 'ปลดกรรมการได้', 'ตาม 3 เหตุ', '#c0392b')),
+ ('shop-association-registrar-inspect', 'rgappeal', (-20, 380), lambda: BG('gov', 'L') + big(daydial(132, '15', 'วัน', 146, '#7a5ab0'), 132, 1.45) + sign2(226, 'ไม่เห็นด้วย', 'อุทธรณ์ใน 15 วัน', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
@@ -1960,6 +2082,8 @@ def run(only=None):
         while ins > 0 and keep[ins-1].startswith("'+") and not keep[ins-1].endswith("+'"): ins -= 1
         if (slug, name) in FRONT:
             ins = next((k for k, c in enumerate(keep) if k >= ins and re.search(r"(?:\bB|\bW|\bM|PR|hd)\(", c) and c.startswith("'+")), len(keep))
+        global CUR
+        CUR = (slug, name)
         new = '<g data-restage="1">' + esc(fn()) + '</g>'
         keep.insert(ins, new)
         b2 = b[:r+8] + ''.join(keep) + b[line_end:]
