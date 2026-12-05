@@ -1750,6 +1750,60 @@ RECIPES[:0] = [
  ('ocpb-order-documents-shop', 'odignore', (-20, 380), lambda: BG('office', 'L') + big(daydial(132, '10', 'วัน', 146, '#7a5ab0'), 132, 1.5) + sign2(226, 'ไม่เห็นด้วยคำสั่ง', 'อุทธรณ์ใน 10 วัน', '#7a5ab0')),
 ]
 
+# ชุด v20 (เรื่อง 580–586)
+def zonemap(x, y, w=60, h=44):
+    return (f'<g filter="{SH}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="#fff"/></g><rect x="{x+3}" y="{y+3}" width="{w*.45:.0f}" height="{h*.5:.0f}" fill="#f2c832" opacity=".8"/><rect x="{x+3+w*.45:.0f}" y="{y+3}" width="{w*.5:.0f}" height="{h*.5:.0f}" fill="#e85a5a" opacity=".7"/>'
+            f'<rect x="{x+3}" y="{y+3+h*.5:.0f}" width="{w-6}" height="{h*.42:.0f}" fill="#7ab86a" opacity=".8"/><path d="M{x+3} {y+h*.5+3:.0f}H{x+w-3}M{x+w*.48:.0f} {y+3}V{y+h-3}" stroke="#fff" stroke-width="2"/><circle cx="{x+w*.7:.0f}" cy="{y+h*.3:.0f}" r="3" fill="#2e4a7a"/>')
+def concretefence(x0, x1, y=146):
+    return f'<rect x="{x0}" y="{y-26}" width="{x1-x0}" height="26" fill="#c8c4bc"/>' + ''.join(f'<rect x="{x}" y="{y-30}" width="7" height="30" fill="#b0aca4"/>' for x in range(int(x0), int(x1), 24)) + f'<path d="M{x0} {y-14}H{x1}" stroke="#a8a49c"/>'
+def parkinglot(x0, x1, y=146):
+    return f'<path d="M{x0} {y+4}l10-14h{x1-x0-20}l10 14z" fill="#8a8a92"/>' + ''.join(f'<path d="M{x} {y+2}l5-10" stroke="#fff" stroke-width="1.6"/>' for x in range(int(x0)+16, int(x1)-8, 26))
+def brickwall(x0, x1, y=146, h=40):
+    s_ = f'<rect x="{x0}" y="{y-h}" width="{x1-x0}" height="{h}" fill="#c8744a"/>'
+    for r in range(int(h/8)):
+        off = 0 if r % 2 else 8
+        s_ += f'<path d="M{x0} {y-h+r*8}H{x1}" stroke="#a8582e"/>' + ''.join(f'<path d="M{x} {y-h+r*8}v8" stroke="#a8582e"/>' for x in range(int(x0)+off, int(x1), 16))
+    return s_
+def roller(x, y=146):
+    return shadow(x, y, 24, .16) + f'<rect x="{x-24}" y="{y-14}" width="20" height="14" rx="7" fill="#5a5f6a"/><g filter="{SH}"><rect x="{x-6}" y="{y-28}" width="30" height="20" rx="2" fill="#f2c832"/></g><rect x="{x+4}" y="{y-38}" width="16" height="12" fill="#cfe6f5" stroke="#3a3a42" stroke-width="1.4"/><circle cx="{x+16}" cy="{y-6}" r="6" fill="#2a2a30"/>'
+def halfroad(x0, x1, y=150):
+    return f'<path d="M{x0} {y}l12-14h{(x1-x0)*.55:.0f}v14z" fill="#4a4a52"/><path d="M{x0+(x1-x0)*.55+12:.0f} {y-14}h{(x1-x0)*.45-12:.0f}l0 14h-{(x1-x0)*.45-12:.0f}z" fill="#b89870"/><path d="M{x0+20} {y-7}h{(x1-x0)*.4:.0f}" stroke="#f6f2ea" stroke-width="1.6" stroke-dasharray="6 4"/>'
+def billboard(x, y=146):
+    return (f'<path d="M{x-20} {y}v-46M{x+20} {y}v-46" stroke="#5a5f6a" stroke-width="3"/><g filter="{SH}"><rect x="{x-38}" y="{y-80}" width="76" height="38" rx="2" fill="#fff"/></g><rect x="{x-35}" y="{y-77}" width="70" height="32" fill="#9ad0f0"/>'
+            f'<path d="M{x-35} {y-56}h70v11h-70z" fill="#5ab8e0"/><path d="M{x-28} {y-52}q10-3 20 0t20 0" stroke="#fff" fill="none"/><path d="M{x+10} {y-74}l10 12h-20z" fill="#5a9e6f"/><text x="{x-14}" y="{y-64}" font-size="6" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">สระว่ายน้ำ!</text>')
+def meshfence(x0, x1, y=146):
+    return f'<rect x="{x0}" y="{y-40}" width="{x1-x0}" height="40" fill="none" stroke="#8a8f9a" stroke-width="1"/>' + ''.join(f'<path d="M{x} {y-40}l12 40M{x+12} {y-40}l-12 40" stroke="#a8aeb8" stroke-width=".6"/>' for x in range(int(x0), int(x1), 8)) + ''.join(f'<path d="M{x} {y}v-42" stroke="#6a6f7a" stroke-width="2.4"/>' for x in (x0, x1))
+def swing(x, y=146):
+    return shadow(x, y, 20, .12) + f'<path d="M{x-20} {y}l8-44h24l8 44" stroke="#c0392b" stroke-width="3" fill="none"/><path d="M{x-4} {y-44}v30M{x+4} {y-44}v30" stroke="#8a8f9a"/><rect x="{x-7}" y="{y-14}" width="14" height="3" rx="1" fill="#f2c832"/>'
+def receiptprinter(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-12}" y="{y-12}" width="24" height="12" rx="2" fill="#3a3a48"/></g><path d="M{x-7} {y-12}v-14h14v14" fill="#fff" stroke="#d8dee4"/><path d="M{x-4} {y-22}h8M{x-4} {y-19}h6M{x-4} {y-16}h8" stroke="#c8bfae"/>'
+def torndoc2(x, y, t='ใบอนุญาต'):
+    return (f'<g transform="rotate(-8 {x+10} {y+18})"><g filter="{SH}"><path d="M{x} {y}h18l-3 10 4 8-3 10 2 10h-18z" fill="#fffdf6"/></g><rect x="{x}" y="{y}" width="17" height="6" fill="#2e8a6a"/></g>'
+            f'<g transform="rotate(10 {x+30} {y+20})"><g filter="{SH}"><path d="M{x+22} {y+2}h16v38h-16l2-10-4-8 3-10z" fill="#fffdf6"/></g><rect x="{x+23}" y="{y+2}" width="15" height="6" fill="#2e8a6a"/></g>')
+RECIPES[:0] = [
+ ('shop-local-rules-vs-ministry', 'lrlayers', (-20, 380), lambda: BG('outdoor', 'R') + big(grassplot(170, 90) + stakes(182, 258, 146) + cone(272), 218, 1.1) + sign2(124, 'กฎกระทรวง', '= มาตรฐานกลาง', '#2e4a7a')),
+ ('shop-local-rules-vs-ministry', 'lrlocal', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 70) + doc2(112, 80, 'ข้อบัญญัติ', '#2e4a7a') + stamp(152, 116), 132, 1.15) + sign2(226, 'ข้อบัญญัติท้องถิ่น', 'ต้องผ่านการเห็นชอบ', '#2e4a7a')),
+ ('shop-local-rules-vs-ministry', 'lrfreeze', (-20, 380), lambda: BG('office', 'L') + big(easel(132).replace('#9ac8e8', '#fff') + zonemap(104, 70, 56, 40), 132, 1.0) + sign2(226, 'ขัดผังเมือง', 'ใช้ผังเมืองเป็นหลัก', '#e07f1f')),
+ ('shop-fence-parking-is-building', 'fpfence', (-20, 380), lambda: BG('shop', 'R') + big(concretefence(172, 262), 218, 1.1) + sign2(124, 'รั้วติดที่สาธารณะ', '= อาคาร', '#c0392b')),
+ ('shop-fence-parking-is-building', 'fpparking', (-20, 380), lambda: BG('shop', 'L') + big(parkinglot(92, 190) + pickup(140), 140, 1.0) + sign2(226, 'ลานจอดรถ', 'อาจนับเป็นอาคาร', '#e07f1f')),
+ ('shop-fence-parking-is-building', 'fpdemolish', (-20, 380), lambda: BG('outdoor', 'L') + big(brickwall(98, 176) + tape(110, 164, 150, '1.5 ม.'), 136, 1.0) + sign2(226, 'รื้อห่างถนน < 2 ม.', 'ต้องขอ / แจ้งก่อน', '#c0392b')),
+ ('land-split-ten-plots-permit', 'spcount', (-20, 380), lambda: BG('outdoor', 'R') + big(grassplot(166, 46) + grassplot(216, 46, '#a8d878') + stakes(176, 256, 146), 214, 1.05) + sign2(124, 'แบ่งขาย ≥ 10 แปลง', '= ต้องขอจัดสรร', '#3a7a4a')),
+ ('land-split-ten-plots-permit', 'spfreeze', (-20, 380), lambda: BG('gov', 'L') + big(counter(100, 64, '#e8e0c8', '#5a6a3a', y=122) + landtitle(108, 88) + stamp(150, 120), 132, 1.1) + sign2(226, 'ไม่เห็นด้วยคำสั่ง', 'อุทธรณ์ใน 30 วัน', '#7a5ab0')),
+ ('land-split-ten-plots-permit', 'sppenalty', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 64) + cashstack(118, 116, 'ปรับ') + doc2(142, 80, 'ใบปรับ', '#c0392b'), 132, 1.15) + sign2(226, 'จัดสรรโดยไม่ขอ', 'คุก ≤ 2 ปี + ปรับ', '#c0392b')),
+ ('land-allot-permit-steps', 'apdocs', (-20, 380), lambda: BG('gov', 'R') + big(counter(184, 76, '#e8e0c8', '#5a6a3a') + folders(206, 118) + landtitle(226, 90), 222, 1.06) + sign2(124, 'ยื่นขอจัดสรร', 'ที่สำนักงานที่ดินจังหวัด', '#5a6a3a')),
+ ('land-allot-permit-steps', 'apguarantee', (-20, 380), lambda: BG('outdoor', 'L') + big(halfroad(92, 196) + roller(152, 140) + cone(108), 140, 1.0) + sign2(226, 'สาธารณูปโภคยังไม่เสร็จ', 'ให้ธนาคารค้ำประกัน', '#2e4a7a')),
+ ('land-allot-permit-steps', 'apappeal', (-20, 380), lambda: BG('gov', 'L') + big(daydial(132, '45', 'วัน', 146, '#2e8a6a'), 132, 1.5) + sign2(226, 'กรรมการไม่ตอบใน 45 วัน', 'ถือว่าเห็นชอบ', '#2e8a6a')),
+ ('land-allot-advert-truth', 'adclaim', (-20, 380), lambda: BG('outdoor', 'R') + big(billboard(214), 214, 1.0) + sign2(124, 'โฆษณาไม่ตรงจริง', 'ปรับไม่เกิน 1 แสน', '#c0392b')),
+ ('land-allot-advert-truth', 'adcontract', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + doc2(110, 80, 'แบบมาตรฐาน', '#2e8a6a') + doc2(146, 80, 'ร่างเอง', '#c0392b'), 132, 1.15) + sign2(226, 'ไม่ตามแบบ + ไม่เป็นคุณ', 'ข้อนั้นไม่มีผล', '#c0392b')),
+ ('land-allot-advert-truth', 'adreceipt', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + receiptprinter(118) + cashstack(150, 116, 'จอง'), 132, 1.2) + sign2(226, 'รับเงินจอง', 'ออกใบเสร็จลงชื่อ', '#2e8a6a')),
+ ('land-allot-off-plan-order', 'opblock', (-20, 380), lambda: BG('outdoor', 'R') + big(halfroad(170, 270) + meshfence(196, 246), 218, 1.0) + sign2(124, 'ถนนส่วนกลาง', '= ภาระจำยอม ห้ามปิด', '#c0392b')),
+ ('land-allot-off-plan-order', 'optransfer', (-20, 380), lambda: BG('outdoor', 'L') + big(swing(116) + bench(162), 140, 1.0) + sign2(226, 'สวน / ถนนส่วนกลาง', 'ห้ามโอนขาย', '#c0392b')),
+ ('land-allot-off-plan-order', 'opdissolve', (-20, 380), lambda: BG('office', 'L') + big(shutter(100, 88, 70, 58, 'ปิดทำการ') + box(176, 146, 26, 18), 136, 1.0) + sign2(226, 'บริษัทเลิกกิจการ', 'ใช้ ม.40 โดยอนุโลม', '#5a6a7a')),
+ ('land-allot-cancel-project', 'cnfile', (-20, 380), lambda: BG('outdoor', 'R') + big(grassplot(166, 90, '#a8c070') + daydial(232, '60', 'วัน', 146, '#e07f1f'), 214, 1.05) + sign2(124, 'ขอยกเลิกโครงการ', 'ปิดประกาศ 60 วัน', '#e07f1f')),
+ ('land-allot-cancel-project', 'cnobject', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 70) + doc2(110, 80, 'คัดค้าน', '#c0392b') + doc2(146, 80, 'คัดค้าน', '#c0392b'), 132, 1.15) + sign2(226, 'ผู้ซื้อคัดค้าน', 'คำขอถูกยกเลิก', '#2e8a6a')),
+ ('land-allot-cancel-project', 'cndone', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 64) + torndoc2(114, 76), 132, 1.2) + sign2(226, 'สั่งยกเลิกแล้ว', 'ใบอนุญาตสิ้นผล', '#5a6a7a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

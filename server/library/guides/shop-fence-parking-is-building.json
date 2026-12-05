@@ -125,8 +125,8 @@
       "panel": {
         "scene": "fpdemolish",
         "mood": "scratch+wink+shield+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "รื้อห่างถนน < **2 ม.** → ขอ/แจ้ง"
       },
       "items": [
