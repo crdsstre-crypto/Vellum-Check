@@ -125,8 +125,8 @@
       "panel": {
         "scene": "pcappeal",
         "mood": "chin+sad+money+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "อุทธรณ์ **อาจต้องวางเพิ่ม**"
       },
       "items": [

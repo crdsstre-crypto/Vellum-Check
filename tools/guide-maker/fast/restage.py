@@ -474,6 +474,7 @@ def water(x0, x1, y=128):
 def mural(x, y, w=60, h=40):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#f2e8d0"/><path d="M{x+4} {y+h-6}q12-20 24-6t28-10" stroke="#3d7ea6" stroke-width="3" fill="none"/><circle cx="{x+18}" cy="{y+12}" r="6" fill="#f2c832"/><path d="M{x+w*.5} {y}l{w*.5} 0v{h}h-{w*.3}q-8-20-{w*.2}-{h}z" fill="#3a3a40" opacity=".8"/>'
 import vehicles as V
+def van(x, y=146, c='#f2f0ea'): return V.van(x, y, c).replace("'+k+'", K)
 def scooter_r(x, y=146): return V.scooter(x, y, '#3d7ea6').replace("'+k+'", K)
 def motorbike(x, y=146): return V.scooter(x, y, '#e8833a').replace("'+k+'", K)
 def tractor(x, y=146): return V.tractor(x, y).replace("'+k+'", K)
@@ -1543,6 +1544,55 @@ RECIPES[:0] = [
  ('customer-locked-in-shop', 'lkcold', (-20, 380), lambda: BG('shop', 'R') + big(glassdoor_chain(214), 214, 1.0) + sign2(124, 'ล็อกร้านขังคนไว้', 'ประมาท คุก ≤ 1 ปี', '#c0392b')),
  ('customer-locked-in-shop', 'lkclose', (-20, 380), lambda: BG('warehouse', 'L') + big(coldroom(130), 130, 1.0) + sign2(226, 'ติดจนบาดเจ็บสาหัส', 'โทษหนักขึ้น', '#c0392b')),
  ('customer-locked-in-shop', 'lkharm', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + clipboard(140, 82) + padlock(172, 109), 152, 1.22) + sign2(226, 'ก่อนปิดร้าน', 'เดินตรวจทุกห้อง', '#2e8a6a')),
+]
+
+# ชุด v16 (เรื่อง 608–614)
+def copier2(x, y=146):
+    return (shadow(x, y, 20, .15) + f'<g filter="{SH}"><rect x="{x-20}" y="{y-40}" width="40" height="40" rx="2" fill="#e8eef2"/></g><rect x="{x-22}" y="{y-46}" width="44" height="7" rx="1.5" fill="#c8d0d8"/>'
+            f'<rect x="{x-16}" y="{y-30}" width="32" height="6" fill="#5a6a7a"/><rect x="{x-12}" y="{y-18}" width="24" height="10" fill="#fff" stroke="#c8d0d8"/><circle cx="{x+14}" cy="{y-36}" r="1.6" fill="#5ae08a"/>'
+            + ''.join(f'<rect x="{x+24}" y="{y-6-i*3}" width="18" height="3" fill="#fff" stroke="#d8dee4" stroke-width=".6"/>' for i in range(4)))
+def ribbonenv(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-16}" y="{y-14}" width="32" height="14" rx="1.5" fill="#f6efdc"/></g><path d="M{x-16} {y-7}h32M{x} {y-14}v14" stroke="#c0392b" stroke-width="2"/><circle cx="{x}" cy="{y-7}" r="3" fill="#c0392b"/>'
+def witnessbench(x, y=146):
+    return shadow(x, y, 30, .14) + f'<rect x="{x-30}" y="{y-22}" width="60" height="5" rx="1.5" fill="#8a5a32"/><rect x="{x-30}" y="{y-36}" width="60" height="4" rx="1.5" fill="#8a5a32"/><path d="M{x-26} {y}v-36M{x+26} {y}v-36" stroke="#6a4426" stroke-width="3"/>'
+def witnessbox(x, y=146, c='#8a5a32'):
+    return shadow(x, y, 16, .14) + f'<g filter="{SH}"><rect x="{x-16}" y="{y-34}" width="32" height="34" rx="1.5" fill="{c}"/></g><rect x="{x-18}" y="{y-38}" width="36" height="5" rx="1.5" fill="#6a4426"/><rect x="{x-11}" y="{y-28}" width="22" height="20" rx="1" fill="#000" opacity=".1"/>'
+def fabricrolls(x, y=146):
+    cs = ['#c83a7a', '#3d9a8a', '#e8b83a', '#5a6abf', '#e8833a']
+    return shadow(x+20, y, 30, .14) + ''.join(f'<rect x="{x+i*10-4}" y="{y-44+(i%2)*6}" width="9" height="{44-(i%2)*6}" rx="4" fill="{c}"/><ellipse cx="{x+i*10+0.5}" cy="{y-44+(i%2)*6}" rx="4.5" ry="1.6" fill="#fff" opacity=".5"/>' for i, c in enumerate(cs))
+def hoesrack(x, y):
+    return f'<rect x="{x}" y="{y}" width="44" height="4" rx="1" fill="#8a6a4a"/>' + ''.join(f'<path d="M{x+6+i*14} {y+4}v34" stroke="#a87a4a" stroke-width="2.4"/><path d="M{x+i*14} {y+36}h12l-2 6h-8z" fill="#8a8f9a"/>' for i in range(3))
+def nameplate(x, y=116, t='กรรมการ'):
+    return f'<path d="M{x-14} {y}l3-8h22l3 8z" fill="#3a3a48"/><rect x="{x-11}" y="{y-8}" width="22" height="6" fill="#e8c04a"/><text x="{x}" y="{y-3.6}" font-size="4" text-anchor="middle" fill="#2a2a32" font-weight="900" font-family="sans-serif">{t}</text>'
+def raft(x, y=146):
+    return (f'<rect x="{x-46}" y="{y-6}" width="92" height="8" rx="2" fill="#a07a4a"/>' + ''.join(f'<ellipse cx="{x-36+i*24}" cy="{y+4}" rx="10" ry="4" fill="#5a7a9a"/>' for i in range(4))
+            + f'<path d="M{x-40} {y-6}v-40M{x+40} {y-6}v-40" stroke="#8a5a32" stroke-width="3"/><path d="M{x-48} {y-46}L{x} {y-62}L{x+48} {y-46}z" fill="#c0603a"/>'
+            + ''.join(f'<circle cx="{x-24+i*16}" cy="{y-40}" r="3" fill="#f8d878"/><path d="M{x-24+i*16} {y-46}v3" stroke="#5a5f6a"/>' for i in range(4)) + teaktable(x, y-6, 40))
+def coffeeseedlings(x, y=146, n=6):
+    return ''.join(f'<path d="M{x+i*13-5} {y}l-1-10h12l-1 10z" fill="#2a2a30"/><path d="M{x+i*13} {y-10}v-8" stroke="#4a8a3a" stroke-width="1.4"/><path d="M{x+i*13} {y-14}q-6-2-7-7q6 0 7 7zM{x+i*13} {y-16}q6-2 6-7q-6 1-6 7z" fill="#6ab84a"/>' for i in range(n)) + shadow(x+n*6, y, n*8, .12)
+def dryingrack(x, y=146):
+    return shadow(x, y, 34, .14) + f'<rect x="{x-34}" y="{y-24}" width="68" height="5" fill="#a87a4a"/><path d="M{x-30} {y}v-19M{x+30} {y}v-19" stroke="#8a5a32" stroke-width="3"/>' + ''.join(f'<circle cx="{x-30+(i%17)*3.7:.1f}" cy="{y-26-(i//17)*2}" r="1.6" fill="{("#c0392b","#a02a22")[i%2]}"/>' for i in range(34))
+RECIPES[:0] = [
+ ('court-arbitration-award', 'awhear', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 76) + nameplate(198) + nameplate(222, 116, 'อนุญาโตฯ') + nameplate(246), 218, 1.06) + sign2(124, 'อนุญาโตตุลาการ', 'ต้องฟังทุกฝ่าย', '#3d7ea6')),
+ ('court-arbitration-award', 'awvote', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 60) + ribbonenv(132), 132, 1.2) + sign2(226, 'ศาลพิพากษา', 'ตามคำชี้ขาด', '#2e4a7a')),
+ ('court-arbitration-award', 'awappeal', (-20, 380), lambda: BG('court', 'L') + big(daydial(132, '3', 'เหตุ', 146, '#c0392b'), 132, 1.5) + sign2(226, 'อุทธรณ์ได้', 'แค่ 3 เหตุ', '#c0392b')),
+ ('shop-staff-witness-court', 'wtroom', (-20, 380), lambda: BG('court', 'R') + big(witnessbench(216), 216, 1.15) + sign2(124, 'พยานรอนอกห้อง', 'ห้ามฟังคนอื่นเบิกความ', '#2e4a7a')),
+ ('shop-staff-witness-court', 'wtask', (-20, 380), lambda: BG('court', 'L') + big(witnessbox(112) + witnessbox(152), 132, 1.15) + sign2(226, 'คำให้การขัดกัน', 'ศาลถามพร้อมกันได้', '#2e4a7a')),
+ ('shop-staff-witness-court', 'wtsign', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 60) + doc2(118, 80, 'คำเบิกความ', '#2e4a7a') + '<path d="M144 116l12-8" stroke="#2a2a32" stroke-width="2.2" stroke-linecap="round"/>', 132, 1.2) + sign2(226, 'พยานพูดไม่ได้', 'ตอบด้วยการเขียน', '#2e8a6a')),
+ ('court-papers-copies-delivery', 'cpcopies', (-20, 380), lambda: BG('cosmetic', 'R') + big(copier2(206), 214, 1.1) + sign2(124, 'ฟ้อง 3 คน', 'ทำสำเนา 3 ชุด', '#3d7ea6')),
+ ('court-papers-copies-delivery', 'cplawyer', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 60) + envelope(122, 104) + nameplate(150, 116, 'ทนายความ'), 132, 1.2) + sign2(226, 'ส่งให้ทนายเขา', 'ถือว่าส่งชอบ', '#2e8a6a')),
+ ('court-papers-copies-delivery', 'cpdeadline', (-20, 380), lambda: BG('gov', 'L') + wallclock(118, 84, 12) + big(counter(102, 64, '#e8eef6', '#2e4a7a', y=122) + doc2(120, 86, 'คำร้อง', '#2e4a7a'), 134, 1.1) + sign2(226, 'ยื่นเจ้าหน้าที่ทัน', '= ทันเวลา', '#2e8a6a')),
+ ('court-costs-after-payment', 'pcdeposit', (-20, 380), lambda: BG('warehouse', 'R') + big(fabricrolls(196), 216, 1.15) + sign2(124, 'วางเงินแล้ว', 'ค่าหลังนั้นไม่ต้องรับ', '#2e8a6a')),
+ ('court-costs-after-payment', 'pcaccept', (-20, 380), lambda: BG('home', 'L') + big(van(128) , 128, 1.0) + sign2(226, 'โจทก์ไม่ยอมรับของ', 'โจทก์จ่ายค่าฤชาเอง', '#e07f1f')),
+ ('court-costs-after-payment', 'pcappeal', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 60) + moneyjar(132, 116, 'วางเพิ่ม'), 132, 1.2) + sign2(226, 'จะอุทธรณ์', 'อาจต้องวางเงินเพิ่ม', '#c0392b')),
+ ('land-tax-records-hidden-assets', 'ltcall', (-20, 380), lambda: BG('shop', 'R') + hoesrack(196, 72) + big(cementbags(190), 214, 1.1) + sign2(124, 'เรียกส่งเอกสาร', 'ต้องให้เวลา ≥ 7 วัน', '#3d7ea6')),
+ ('land-tax-records-hidden-assets', 'ltfine', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + nameplate(116) + nameplate(148) + doc2(130, 80, 'ใบปรับ', '#c0392b'), 132, 1.2) + sign2(226, 'กรรมการสั่งเอง', 'กรรมการโดนด้วย', '#c0392b')),
+ ('land-tax-who-pays-where', 'lwwho', (-20, 380), lambda: BG('outdoor', 'R') + water(92, 300, 132) + big(raft(212), 212, 1.0) + sign2(124, 'เช่าที่รัฐ', 'ก็ต้องเสียภาษี', '#3d7ea6')),
+ ('land-tax-who-pays-where', 'lwpay', (-20, 380), lambda: BG('gov', 'L') + big(counter(102, 64, '#e8eef6', '#2e4a7a', y=122) + receipt(126, 84) + stamp(150, 120), 134, 1.1) + sign2(226, 'วันลงชื่อในใบเสร็จ', '= วันที่จ่าย', '#2e8a6a')),
+ ('land-tax-who-pays-where', 'lwboard', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 70) + nameplate(132, 116, 'ผู้ว่าฯ'), 132, 1.2) + sign2(226, 'คณะกรรมการอุทธรณ์', 'ผู้ว่าฯ เป็นประธาน', '#2e4a7a')),
+ ('contract-farming-register-notify', 'cfscope', (-20, 380), lambda: BG('outdoor', 'R') + big(coffeeseedlings(184, 146, 5), 210, 1.45) + sign2(124, 'เกษตรกร ≥ 10 ราย', '+ ให้พันธุ์ = เข้าข่าย', '#2e8a6a')),
+ ('contract-farming-register-notify', 'cfnotify', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 64) + laptop(118, 116, w=36) + doc2(144, 80, 'แบบแจ้ง', '#2e8a6a'), 132, 1.2) + sign2(226, 'ไม่แจ้งธุรกิจ', 'ปรับไม่เกิน 3 แสน', '#c0392b')),
+ ('contract-farming-register-notify', 'cfold', (-20, 380), lambda: BG('warehouse', 'L') + big(dryingrack(132), 132, 1.2) + sign2(226, 'ทำอยู่แล้ว', 'แจ้งภายใน 30 วัน', '#e07f1f')),
 ]
 
 def esc(s):
