@@ -482,10 +482,62 @@ def tarptruck(x, y=146):
     return V.pickup(x, y, '#8a9aa8').replace("'+k+'", K) + f'<path d="M{x-44} {y-27}q22-14 46 0v6h-46z" fill="#5a7a5a"/><path d="M{x-36} {y-34}q4 6 2 12M{x-16} {y-37}q3 7 0 14" stroke="#4a6a4a" stroke-width="1.4" fill="none"/>'
 def scooterdown(x, y=146):
     return f'<g transform="rotate(-70 {x} {y-3})">' + V.scooter(x, y, '#c0392b').replace("'+k+'", K) + '</g>'
+def gradcap(x, y=116):
+    return f'<path d="M{x-12} {y-14}l12-5 12 5-12 5z" fill="#2a2a32"/><path d="M{x-7} {y-11}v5q7 4 14 0v-5" fill="#2a2a32"/><path d="M{x+10} {y-13}v8" stroke="#e8c04a" stroke-width="1.2"/><circle cx="{x+10}" cy="{y-4}" r="1.6" fill="#e8c04a"/>'
+def camera(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-13}" y="{y-14}" width="26" height="14" rx="2.4" fill="#2a2a30"/></g><rect x="{x-6}" y="{y-17}" width="9" height="4" rx="1" fill="#2a2a30"/><circle cx="{x+1}" cy="{y-7}" r="5" fill="#5a6a7a" stroke="#a8b0b8" stroke-width="1.4"/><circle cx="{x+2.4}" cy="{y-8.4}" r="1.2" fill="#fff" opacity=".7"/>'
+def pit(x, y=146, w=60):
+    return f'<path d="M{x-w/2:.0f} {y}q{w/2:.0f} 18 {w} 0z" fill="#7a4a2a"/><path d="M{x-w/2-10:.0f} {y}q8-8 16-2M{x+w/2-6:.0f} {y-2}q8-6 16 2" fill="#a0683a"/><path d="M{x-8} {y+4}q-2-10 8-12q10 2 8 12z" fill="#c8744a"/><path d="M{x-6} {y-6}h12" stroke="#a8582e" stroke-width="2"/>' + ''.join(f'<circle cx="{x-3+i*3}" cy="{y-8-(i%2)}" r="1.6" fill="#e8c04a"/>' for i in range(3))
+def shovel(x, y=146):
+    return f'<path d="M{x} {y}l10-40" stroke="#a0683a" stroke-width="3"/><path d="M{x-5} {y+2}q-2-9 6-12l4 2q2 8-6 12z" fill="#8a8f9a"/>'
+def treadmills(x, y=146, n=2):
+    return ''.join(shadow(x+i*44, y, 20, .14) + f'<path d="M{x+i*44-20} {y-4}h34l6-4" stroke="#3a3a42" stroke-width="5" stroke-linecap="round"/><path d="M{x+i*44+14} {y-6}l6-34h6" stroke="#5a5f6a" stroke-width="3" fill="none"/><rect x="{x+i*44+18}" y="{y-46}" width="12" height="8" rx="1.5" fill="#2a3a4a"/>' for i in range(n))
+def exitsign(x, y):
+    return f'<g filter="{SH}"><rect x="{x}" y="{y}" width="26" height="12" rx="2" fill="#2e8a4a"/></g><text x="{x+13}" y="{y+9}" font-size="7" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">EXIT</text>'
+def roomdoors(x0, n=3, y=146):
+    return ''.join(f'<g filter="{SH}"><rect x="{x0+i*44}" y="{y-66}" width="28" height="66" rx="1.5" fill="#8a5a3a"/></g><circle cx="{x0+i*44+22}" cy="{y-32}" r="1.6" fill="#e8c04a"/><rect x="{x0+i*44+7}" y="{y-60}" width="14" height="7" rx="1" fill="#e8dcc0"/><text x="{x0+i*44+14}" y="{y-54.6}" font-size="5" text-anchor="middle" fill="#2a2a32" font-weight="900" font-family="sans-serif">{301+i}</text>' for i in range(n))
+def tamarind(x, y=146):
+    return tree(x, y, '#5a8a3a') + f'<circle cx="{x+20}" cy="{y-56}" r="14" fill="#5a8a3a"/><circle cx="{x-20}" cy="{y-58}" r="12" fill="#5a8a3a"/>' + ''.join(f'<path d="M{x-14+i*8} {y-44}q2 5 0 8" stroke="#8a5a2a" stroke-width="2" fill="none"/>' for i in range(4))
+def framehouse(x, y=146, w=80):
+    return (shadow(x+w/2, y, w*.5, .14) + f'<rect x="{x}" y="{y-36}" width="{w}" height="36" fill="#c8ccd4"/><rect x="{x+6}" y="{y-30}" width="16" height="12" fill="#5a6a7a" opacity=".4"/><rect x="{x+w-22}" y="{y-30}" width="16" height="12" fill="#5a6a7a" opacity=".4"/>'
+            f'<path d="M{x} {y-36}v-30M{x+w/2} {y-36}v-30M{x+w} {y-36}v-30M{x} {y-66}h{w}" stroke="#a87a4a" stroke-width="3"/><path d="M{x} {y-50}h{w}" stroke="#a87a4a" stroke-width="2"/><rect x="{x+w*.6:.0f}" y="{y-66}" width="{w*.4:.0f}" height="16" fill="#e8833a" opacity=".35" stroke="#c0392b" stroke-dasharray="3 2"/>')
+def stationery(x, y=146):
+    return box(x, y, 36, 24, '#d8b080', '#c8a070') + f'<path d="M{x+6} {y-24}l2-10M{x+12} {y-24}l1-12M{x+18} {y-24}l-1-9" stroke-width="2.4" stroke="#e8833a"/><path d="M{x+12} {y-24}l1-12" stroke="#3d7ea6" stroke-width="2.4"/><rect x="{x+22}" y="{y-34}" width="10" height="10" fill="#fff"/>'
+def dowry(x, y=116):
+    return f'<path d="M{x-16} {y}h32l-6-6h-20z" fill="#c8a040"/><path d="M{x-10} {y-6}h20" stroke="#a88030"/>' + ''.join(f'<rect x="{x-11+i*2}" y="{y-10-i*3}" width="20" height="4" rx=".6" fill="{("#e85a8a","#7ac08a","#e85a8a")[i]}"/>' for i in range(3)) + f'<circle cx="{x}" cy="{y-22}" r="3" fill="none" stroke="#e8c04a" stroke-width="1.4"/>'
+def pool(x0, x1, y=146):
+    return f'<path d="M{x0} {y}l8-12h{x1-x0-16}l8 12z" fill="#5ab8e0"/><path d="M{x0+14} {y-6}q10-3 20 0t20 0t20 0" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7"/><path d="M{x1-14} {y-12}v-14h6M{x1-8} {y-12}v-14" stroke="#c8ccd4" stroke-width="1.6" fill="none"/>'
+def lounger(x, y=146):
+    return f'<path d="M{x-16} {y-8}h22l8-10" stroke="#e8e0d0" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M{x-14} {y-8}v8M{x+4} {y-8}v8" stroke="#8a8f9a" stroke-width="2"/>'
+def stove(x, y=146):
+    return shadow(x, y, 24, .14) + f'<rect x="{x-24}" y="{y-28}" width="48" height="28" rx="2" fill="#8a8f9a"/><rect x="{x-20}" y="{y-20}" width="40" height="14" rx="1.5" fill="#5a5f6a"/><rect x="{x-26}" y="{y-32}" width="52" height="5" rx="1.5" fill="#c8ccd4"/>' + pot(x-10, y-32, '#c0392b') + pot(x+12, y-32)
+def familytree(x, y):
+    return (f'<g filter="{SH}"><rect x="{x}" y="{y}" width="56" height="40" rx="2" fill="#fffdf6"/></g><path d="M{x+28} {y+10}v8M{x+14} {y+18}h28M{x+14} {y+18}v6M{x+42} {y+18}v6M{x+14} {y+28}v4" stroke="#8a7a6a" stroke-width="1.2"/>'
+            f'<circle cx="{x+28}" cy="{y+8}" r="3.4" fill="#c8a040"/><circle cx="{x+14}" cy="{y+26}" r="3.4" fill="#c0392b"/><path d="M{x+10} {y+22}l8 8M{x+18} {y+22}l-8 8" stroke="#c0392b" stroke-width="1.2"/><circle cx="{x+42}" cy="{y+26}" r="3.4" fill="#3d7ea6"/><circle cx="{x+14}" cy="{y+34}" r="3.4" fill="#3a9a5a"/>')
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('graduation-photo-ceremony-cancelled', 'gpchat', R, lambda: armchair(120, 146, '#e8a0b0') + teaktable(182, 146, 66) + camera(170) + gradcap(196) + signpost(242, 'เลื่อนก่อนรับปริญญา', 'ขอเงินคืนได้', '#c85a8a')),
+ ('built-on-wrong-land', 'n16eave', R, lambda: woodhouse(130, 146, 60) + woodhouse(210, 146, 56) + '<path d="M170 150V70" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4 3"/>' + label(170, 66, 'แนวเขต', bg='#c0392b', fg='#fff', fs=5.4)),
+ ('found-buried-treasure-own-land', 'n40jar', L, lambda: pit(170) + shovel(214) + signpost(262, 'ไม่มีเจ้าของ', 'ตกเป็นของรัฐ', '#a0683a')),
+ ('prepaid-membership', 'fngym', (98, 262), lambda: treadmills(132, 146, 2) + plate(118, 78, 92, 'ฟิตเนส · ปิดแล้ว', '#3a3a48') + signpost(244, 'ร้านไม่ให้บริการ', 'เลิกสัญญา ขอเงินคืน', '#c0392b')),
+ ('hotel-manager-duties', 'hmcorridor', R, lambda: roomdoors(110, 3) + exitsign(176, 74)),
+ ('split-land-no-road-boundary-tree', 'n31tree', R, lambda: fence(96, 264) + tamarind(178) + signpost(240, 'ต้นไม้บนแนวเขต', 'เป็นของร่วมกัน', '#3a7a4a')),
+ ('house-built-not-match-permit-plan', 'n42wrong', L, lambda: framehouse(120) + blueprint(214, 96) + signpost(266, 'สร้างไม่ตรงแบบ', 'ผิดกฎหมาย', '#c0392b')),
+ ('co-guarantors', 'kgfree', (98, 262), lambda: lamp(180, 64, '#e8c04a', 6) + armchair(124, 146, '#c8a060') + teaktable(190, 146, 70) + doc2(176, 78, 'ปลดผู้ค้ำ', '#c8902a') + signpost(244, 'ปลดคนหนึ่ง', 'คนอื่นได้ประโยชน์', '#c8902a')),
+ ('seller-died-before-land-transfer', 'o47died', L, lambda: tree(130) + grassplot(150, 80) + stakes(160, 236, 146) + signpost(266, 'หน้าที่โอน', 'ตกทอดถึงทายาท', '#3a7a4a')),
+ ('wht-government-buyer-1pct', 'wgschool', L, lambda: govbuilding(112, 146, 92).replace('#e8c04a', '#3d7ea6') + stationery(214) + signpost(266, 'รัฐจ่ายบริษัท', 'หัก 1%', '#3d7ea6')),
+ ('water-leak-from-upstairs-unit', 'n44bath', L, lambda: leakstain(176, 66) + bed(170) + pail(234) + signpost(268, 'ประมาท', 'ต้องชดใช้', '#3d7ea6')),
+ ('engagement-broken-ring-dowry-return', 'o48bride', R, lambda: mat(108, 120) + teaktable(160, 146, 80) + dowry(146) + ringbox(180) + signpost(240, 'หญิงผิด', 'คืนของหมั้น+สินสอด', '#3a8a6a')),
+ ('common-area-land-tax-exempt', 'n1pool', L, lambda: pool(112, 236) + lounger(250) + plant(118, 132, .5) + signpost(270, 'ส่วนกลาง', 'ได้รับยกเว้น', '#3d7ea6')),
+ ('defame-deceased-online-court', 'f26court', R, lambda: judgebench(112, 146, 110) + balance(167, 98)),
+ ('land-survey-boundary', 'svletter', R, lambda: fence(140, 264) + mailbox(124) + regmail(170, 98) + daydial(244, '30')),
+ ('pay-for-others', 'tpdesk', (98, 262), lambda: photoframe(124, 76) + armchair(126, 146, '#c8945a') + teaktable(192, 146, 64) + cashenvelope(180, 116) + signpost(244, 'จ่ายแทนได้', 'ถ้าไม่ขัดใจลูกหนี้', '#c8743a')),
+ ('work-break-weekly-off', 'w9kitchen', L, lambda: stove(150) + wallclock(206, 84, 11) + signpost(262, 'ทำครบ 5 ชม.', 'ต้องได้พัก', '#c0392b')),
+ ('hired-work-destroyed-maker-dies', 'o27fabric', L, lambda: mannequin(148) + fabricrack(204) + signpost(264, 'วัสดุเราไม่ดี', 'ช่างไม่ต้องรับผิด', '#7a4a9a')),
+ ('grandchild-inherit-by-representation', 'b55grandparent', R, lambda: armchair(120, 146, '#a0683a') + teaktable(182, 146, 70) + familytree(154, 70) + plant(238, 146, .6)),
+ ('life-insurance-claim', 'lisurrender', (98, 262), lambda: railing(100, 262) + hangplants(130, 2, 72) + teaktable(196, 146, 60) + calc(186, 116) + doc2(198, 80, 'คืนกรมธรรม์', '#3d7ea6')),
  ('sue-debtors-debtor', 'owsofa', R, lambda: tvstand(120) + sofa(186) + signpost(244, 'ลูกหนี้นิ่งเฉย', 'เจ้าหนี้ใช้สิทธิแทนได้', '#c85a8a')),
  ('shop-land-split-survey', 'lsplot', L, lambda: tree(116) + grassplot(130, 54) + grassplot(188, 54, '#a8d878') + stakes(140, 236, 146) + signpost(266, 'แบ่งแปลง', 'ยื่นคำขอพร้อมโฉนด', '#3a7a4a')),
  ('child-property-parents', 'cpgarden', L, lambda: woodhouse(160, 146, 80) + label(160, 92, 'จำนอง', bg='#c0392b', fg='#fff') + rain(16, 7) + signpost(248, 'ใช้ทรัพย์ลูกผิดทาง', 'ศาลถอนอำนาจได้', '#c0392b')),
