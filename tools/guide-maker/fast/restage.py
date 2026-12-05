@@ -283,10 +283,62 @@ def twosig(x, y):
 def shopclosed(x, y=146, w=86):
     return (f'<rect x="{x}" y="{y-74}" width="{w}" height="74" fill="#e8d0a8"/><path d="M{x-4} {y-74}h{w+8}" stroke="#a0683a" stroke-width="5"/><g filter="{SH}"><rect x="{x+w/2-18}" y="{y-62}" width="36" height="62" fill="#8a5a3a"/></g>'
             f'<circle cx="{x+w/2+12}" cy="{y-30}" r="1.8" fill="#e8c04a"/><g transform="rotate(-3 {x+w/2} {y-44})"><g filter="{SH}"><rect x="{x+w/2-12}" y="{y-54}" width="24" height="18" fill="#fffdf6"/></g><rect x="{x+w/2-12}" y="{y-54}" width="24" height="4" fill="#c0392b"/><rect x="{x+w/2-9}" y="{y-46}" width="18" height="1.4" fill="#c8bfae"/><rect x="{x+w/2-9}" y="{y-42}" width="13" height="1.4" fill="#c8bfae"/></g>')
+def timeclock(x, y):
+    return f'<g filter="{SH}"><rect x="{x}" y="{y}" width="26" height="34" rx="3" fill="#5a6a7a"/></g><rect x="{x+4}" y="{y+4}" width="18" height="8" rx="1" fill="#1e2430"/><text x="{x+13}" y="{y+10.4}" font-size="5.4" text-anchor="middle" fill="#7af0a0" font-weight="900" font-family="sans-serif">08:05</text><rect x="{x+7}" y="{y+16}" width="12" height="3" fill="#2a2a30"/><rect x="{x+9}" y="{y+19}" width="8" height="12" fill="#f6efdc"/>'
+def shield(x, y=112, c='#3d7ea6'):
+    return f'<g filter="{SH}"><path d="M{x} {y-34}l14 5v11q0 12-14 18q-14-6-14-18v-11z" fill="{c}"/></g><path d="M{x-6} {y-19}l5 5 8-9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M{x-10} {y}h20" stroke="#000" stroke-opacity=".1" stroke-width="2"/>'
+def fridge(x, y=146, note=True):
+    s_ = shadow(x, y, 16, .15) + f'<g filter="{SH}"><rect x="{x-16}" y="{y-74}" width="32" height="74" rx="4" fill="#e8eef2"/></g><path d="M{x-16} {y-48}h32" stroke="#c8d0d8" stroke-width="1.6"/><rect x="{x+10}" y="{y-66}" width="2.4" height="12" rx="1" fill="#a8b0b8"/><rect x="{x+10}" y="{y-40}" width="2.4" height="14" rx="1" fill="#a8b0b8"/>'
+    if note: s_ += f'<g transform="rotate(-5 {x-3} {y-62})"><rect x="{x-11}" y="{y-70}" width="16" height="16" fill="#f8e070"/><rect x="{x-9}" y="{y-65}" width="11" height="1.4" fill="#8a7a3a"/><rect x="{x-9}" y="{y-61}" width="8" height="1.4" fill="#8a7a3a"/><circle cx="{x-3}" cy="{y-70}" r="1.8" fill="#d9363e"/></g>'
+    return s_
+def sealedbox(x, y=146, w=32, h=24):
+    return box(x, y, w, h, '#d8b080', '#c8a070') + f'<path d="M{x+3} {y-h+3}l{w-6} {h-6}M{x+w-3} {y-h+3}l-{w-6} {h-6}" stroke="#c0392b" stroke-width="3"/><rect x="{x+w/2-8}" y="{y-h/2-4}" width="16" height="8" rx="1" fill="#fff"/><text x="{x+w/2}" y="{y-h/2+1.6}" font-size="4.4" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">ปิดผนึก</text>'
+def beach(x0, x1):
+    return f'<path d="M{x0} 146q20-4 40 0t40 0t40 0t40 0t40 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7"/><rect x="{x0}" y="146" width="{x1-x0}" height="6" fill="#f2dca8" opacity=".6"/>'
+def towelcam(x, y=146):
+    return (f'<path d="M{x-24} {y}l6-8h40l-6 8z" fill="#e85a6a"/><path d="M{x-18} {y-8}l2 8M{x-6} {y-8}l2 8M{x+6} {y-8}l2 8" stroke="#fff" stroke-width="2.4" opacity=".7"/>'
+            f'<g filter="{SH}"><rect x="{x-10}" y="{y-20}" width="22" height="14" rx="2.4" fill="#2a2a30"/></g><circle cx="{x+1}" cy="{y-13}" r="4.6" fill="#5a6a7a" stroke="#a8b0b8"/><rect x="{x-8}" y="{y-23}" width="7" height="3" rx="1" fill="#2a2a30"/>' + drips(x+14, y-22, 2))
+def beachumbrella(x, y=146):
+    return shadow(x, y, 20, .12) + f'<path d="M{x} {y}v-56" stroke="#8a8f9a" stroke-width="2.4"/><path d="M{x-28} {y-52}q28-22 56 0z" fill="#f2a03a"/><path d="M{x-10} {y-60}q10-14 20 0" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>'
+def scooterdown(x, y=146):
+    return (shadow(x, y, 24, .16) + f'<g transform="rotate(-62 {x} {y-4})"><circle cx="{x-14}" cy="{y-8}" r="7" fill="#2a2a30"/><circle cx="{x+14}" cy="{y-8}" r="7" fill="#2a2a30"/>'
+            f'<path d="M{x-14} {y-10}q6-10 18-10h6l4-10h5l-3 10q-1 6 1 10z" fill="#c0392b"/></g>')
+def barn(x, y=146, w=84):
+    return (shadow(x+w/2, y, w*.5, .15) + f'<g filter="{SH}"><path d="M{x} {y}v-46l{w/2} -24 {w/2} 24v46z" fill="#b8483a"/></g><path d="M{x+w/2-20} {y}v-36h40v36" fill="#7a2a22"/>'
+            f'<path d="M{x+w/2-20} {y-36}l40 36M{x+w/2+20} {y-36}l-40 36" stroke="#e8dcc8" stroke-width="2"/><path d="M{x} {y-46}l{w/2} -24 {w/2} 24" stroke="#e8dcc8" stroke-width="2.4" fill="none"/>')
+def tarptruck(x, y=146):
+    return (shadow(x, y, 34, .18) + f'<circle cx="{x-18}" cy="{y-7}" r="7" fill="#2a2a30"/><circle cx="{x+20}" cy="{y-7}" r="7" fill="#2a2a30"/>'
+            f'<g filter="{SH}"><path d="M{x-36} {y-8}q0-24 10-30h46q14 4 18 18v12z" fill="#5a7a5a"/></g><path d="M{x-28} {y-34}q6 10 2 24M{x-6} {y-38}q4 14 0 28M{x+16} {y-36}q-4 12 2 26" stroke="#4a6a4a" stroke-width="1.6" fill="none"/>')
+def grassplot(x, w, c='#8ac46a', star=False):
+    s_ = f'<path d="M{x} 150l8-16h{w}l-8 16z" fill="{c}"/><path d="M{x+8} 134h{w}" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2" opacity=".8"/>'
+    if star: s_ += f'<path d="M{x+w/2+4} 116l3 6 6 1-4.4 4 1 6-5.6-3-5.6 3 1-6-4.4-4 6-1z" fill="#f2c832"/><path d="M{x+w/2+4} 128v8" stroke="#8a8f9a" stroke-width="1.6"/>'
+    return s_
+def roundtablecup(x):
+    return teaktable(x, 146, 60)
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
 RECIPES = [
+ ('deepfake-face-ad-harm', 'ffclip', L, lambda: armchair(128, 146, '#b88ac8') + teaktable(192, 146, 60) + phonepost(180, 72, 'รีวิวปลอม') + signpost(262, 'ตัดต่อหน้าคนอื่น', 'อาจหมิ่นประมาท', '#c0392b')),
+ ('agent-conflict-kickback', 'zvtwo', R, lambda: photoframe(150, 80) + teaktable(170, 146, 80) + doc2(156, 78, 'หนังสือแต่งตั้ง', '#3a7a4a') + plant(220, 146, .7) + signpost(246, 'ตัวแทนหลายคน', 'ต้องทำร่วมกัน', '#3a7a4a')),
+ ('personal-leave-child-doctor', 'plform', L, lambda: teaktable(190, 146, 128) + laptop(150, 116, w=44) + doc2(178, 78, 'ใบลากิจ', '#3d7ea6') + doc2(212, 78, 'ใบนัดแพทย์', '#c0392b')),
+ ('minor-contract', 'mncrash', (98, 276), lambda: usedcar(192, 146, '#f6f6f2') + scooterdown(128) + signpost(258, 'เด็กทำละเมิด', 'พ่อแม่รับผิดร่วม', '#c0392b')),
+ ('work-rules-late-fine-line', 'wrbook', L, lambda: timeclock(126, 76) + counter(122, 150, '#e8d8b8', '#3a7a4a') + plate(160, 124, 74, 'ร้านอาหาร', '#3a7a4a') + book(166, 98, 26, 14, '#c0392b', 'ข้อบังคับ') + pot(222) + signpost(262, 'ลูกจ้าง 10 คน', 'ต้องมีข้อบังคับ', '#3a7a4a')),
+ ('fake-monk-online-donation', 'fmlive', L, lambda: armchair(128, 146, '#c8a07a') + teaktable(192, 146, 60) + phonepost(180, 72, 'LIVE บริจาค') + signpost(262, 'แต่งเป็นพระหลอก', 'ผิดทันที', '#c0392b')),
+ ('insurance-claim', 'isclaim', (98, 262), lambda: bookshelf(112, 68, 70, 3) + teaktable(196, 146, 60) + folders(196, 116) + signpost(244, 'เรียกค่าสินไหม', 'ภายใน 2 ปี', '#3d7ea6')),
+ ('spouse-support-alimony', 'hskitchen', L, lambda: counter(122, 150, '#cfeae6', '#3a8a8a') + pot(150) + unpaidbill(176, 82) + cup(222, 112) + signpost(262, 'สามีภริยา', 'ต้องอุปการะกัน', '#3a8a8a')),
+ ('dorm-duty-fines-award-perks', 'awshield', L, lambda: counter(122, 150, '#d8b890', '#6a4a32') + plate(160, 124, 74, 'หอพัก', '#6a4a32') + shield(150) + finereceipt(176, 86) + signpost(262, 'ไม่ทำประกัน', 'ปรับ ≤ 300,000', '#c0392b')),
+ ('state-allotted-land-baijong', 'saplot', L, lambda: grassplot(118, 110) + stakes(130, 222, 146) + signpost(250, 'ใบจอง', 'ยังไม่ใช่โฉนด', '#3a7a4a') + plant(116, 146, .5)),
+ ('borrowed-item-damage', 'b1camera', (98, 276), lambda: beach(98, 276) + beachumbrella(150) + towelcam(196) + signpost(256, 'ยืมฟรี', 'ต้องดูแลอย่างดี', '#3d7ea6')),
+ ('like-task-job-scam', 'ltphone', L, lambda: armchair(128, 146, '#e8a06a') + teaktable(192, 146, 60) + phonepost(180, 72, 'ค้าง 85,000') + signpost(262, 'ต้องโอนก่อน', 'คือกลโกง', '#c0392b')),
+ ('ss-retired-staff-pension-pause', 'rtplant', L, lambda: potsbench(116, 108) + signpost(254, 'กลับเป็นผู้ประกันตน', 'งดบำนาญชั่วคราว', '#3d7ea6')),
+ ('penalty-clause', 'pqlate', (98, 262), lambda: scaffold(108, 146, 80, 80) + crate(196, 146, w=30, h=20) + signpost(240, 'ส่งงานช้า', 'เบี้ยปรับตามสัญญา', '#c0392b')),
+ ('neighbor-help', 'ngnote', (98, 268), lambda: fridge(122) + counter(150, 80, '#cfe6c8', '#5a8a5a') + envelope(170, 98) + receipt(204, 88) + signpost(250, 'แจ้งเจ้าของทันที', 'เก็บใบเสร็จ+รูป', '#3a7a4a')),
+ ('tax-search-seize-books', 'tswarehouse', L, lambda: shutter(122, 84, 72, 62, 'โกดัง') + sealedbox(200) + sealedbox(206, 122, 26, 20) + signpost(262, 'สงสัยเลี่ยงภาษี', 'ค้นและยึดได้', '#c0392b')),
+ ('mistake-wrong-item-contract', 'o4land', (98, 276), lambda: grassplot(104, 70, '#a8d878', True) + grassplot(184, 66, '#c8c870') + signpost(256, 'ผิดตัวทรัพย์', 'สัญญาเป็นโมฆะ', '#c0392b')),
+ ('hide-assets-from-creditor', 'b6truck', R, lambda: barn(160) + tarptruck(126) + signpost(250, 'ย้ายซ่อนทรัพย์', 'หนีเจ้าหนี้ ผิด', '#c0392b')),
+ ('boss-asks-false-testimony-confess', 'bfhr', L, lambda: teaktable(184, 146, 116) + laptop(148, 116, w=44) + phonepost(176, 72, 'ช่วยเป็นพยาน') + doc2(208, 78, 'หนังสือเตือน', '#c0392b')),
+ ('shop-land-intrusion-markers', 'limarker', R, lambda: shopclosed(108, 146, 70) + stakes(194, 230, 146) + signpost(250, 'ย้ายหมุดเขต', 'โทษหนักกว่า', '#c0392b')),
  ('buyer-no-pickup', 'ucvault', R, lambda: wrappedsofa(170) + padlock(150, 112) + signpost(240, 'ยังไม่จ่าย', 'ยึดหน่วงของไว้ได้', '#c0392b')),
  ('factory-fire-no-75-pay', 'ffline', L, lambda: teaktable(160, 146, 86) + sewing(150) + sewing(182) + signpost(252, 'หยุดชั่วคราว', 'จ่ายไม่ต่ำกว่า 75%', '#3d7ea6')),
  ('pharmacist-tiktok-customer-meds', 'ptclip', L, lambda: armchair(130, 146, '#8a7ab8') + teaktable(194, 146, 58) + phonepost(182, 72, '300K views') + signpost(262, 'ความลับลูกค้า', 'ห้ามเปิดเผย', '#c0392b')),
