@@ -2033,6 +2033,60 @@ RECIPES[:0] = [
  ('shop-association-registrar-inspect', 'rgappeal', (-20, 380), lambda: BG('gov', 'L') + big(daydial(132, '15', 'วัน', 146, '#7a5ab0'), 132, 1.45) + sign2(226, 'ไม่เห็นด้วย', 'อุทธรณ์ใน 15 วัน', '#7a5ab0')),
 ]
 
+# ชุด v24 (เรื่อง 552–558)
+def busboard(x, y):
+    return f'<g filter="{SH}"><rect x="{x}" y="{y}" width="56" height="30" rx="2" fill="#1e2a3a"/></g>' + ''.join(f'<text x="{x+5}" y="{y+11+i*9}" font-size="5.4" fill="#f2c832" font-weight="900" font-family="sans-serif">{t}</text><text x="{x+51}" y="{y+11+i*9}" font-size="5.4" text-anchor="end" fill="#7af0a0" font-weight="900" font-family="sans-serif">{h}</text>' for i, (t, h) in enumerate((('เชียงใหม่', '08:30'), ('ขอนแก่น', '09:15'), ('ภูเก็ต', '10:00'))))
+def luggage_trolley(x, y=146):
+    return suitcase(x) + suitcase(x+22, y, '#e8833a')
+def lockers(x, y=146, n=4):
+    return shadow(x+n*9, y, n*10, .14) + ''.join(f'<g filter="{SH}"><rect x="{x+i*18}" y="{y-64}" width="16" height="64" rx="1" fill="{("#8ab0c8","#9ac0d8")[i%2]}"/></g><rect x="{x+i*18+11}" y="{y-38}" width="2" height="8" rx="1" fill="#5a6a7a"/><path d="M{x+i*18+3} {y-58}h10M{x+i*18+3} {y-55}h10" stroke="#5a6a7a" stroke-width=".8"/>' for i in range(n))
+def apron(x, y):
+    return f'<path d="M{x} {y}v4M{x-6} {y+4}h12l2 22h-16z" fill="#e85a5a" stroke="#c0392b" stroke-width=".6"/><path d="M{x-4} {y+12}h8" stroke="#fff"/>'
+def wok(x, y=116):
+    return f'<path d="M{x-16} {y-6}q16 12 32 0z" fill="#3a3a42"/><path d="M{x+16} {y-6}l12-3" stroke="#6a4426" stroke-width="3" stroke-linecap="round"/>' + steam(x, y-12) + f'<path d="M{x-14} {y}q14 6 28 0" stroke="#f2a03a" stroke-width="2" fill="none" opacity=".6"/>'
+def spatowels(x, y=116):
+    return ''.join(f'<rect x="{x-14+i*10}" y="{y-8-(i%2)*2}" width="9" height="8" rx="4" fill="{("#fff","#e8f4ec","#f6efe2")[i%3]}"/>' for i in range(3)) + f'<rect x="{x+18}" y="{y-10}" width="6" height="10" rx="1" fill="#f6efdc"/><path d="M{x+21} {y-10}q-2-3 0-5q2 2 0 5z" fill="#f2a03a"/>'
+def frozenacct(x, y=146):
+    return atm(x, y) + label(x, y-80, 'อายัด', bg='#c0392b', fg='#fff', fs=6)
+def kbbq(x, y=116):
+    return f'<circle cx="{x}" cy="{y-4}" r="10" fill="#3a3a42"/><circle cx="{x}" cy="{y-4}" r="7" fill="none" stroke="#8a8f9a" stroke-width="1"/><path d="M{x-6} {y-6}h12M{x-6} {y-2}h12" stroke="#c0392b" stroke-width="2"/>' + steam(x, y-14)
+def corkpost(x, y):
+    return f'<g filter="{SH}"><rect x="{x-26}" y="{y}" width="52" height="36" rx="2" fill="#b97a45"/></g><rect x="{x-23}" y="{y+3}" width="46" height="30" fill="#e9c896"/><rect x="{x-14}" y="{y+6}" width="28" height="24" fill="#fff"/><rect x="{x-14}" y="{y+6}" width="28" height="5" fill="#2e8a6a"/><circle cx="{x}" cy="{y+6}" r="1.6" fill="#d9363e"/>'
+def carwash(x, y=146):
+    return sedan_foam(x, y) + pail(x+46, y, '#3d9ac8')
+def sedan_foam(x, y=146):
+    return usedcar(x, y, '#3d7ea6') + ''.join(f'<circle cx="{x-28+i*8}" cy="{y-30-(i%3)*3}" r="{4+(i%2)}" fill="#fff" opacity=".9"/>' for i in range(8))
+def crosscal(x, y):
+    s_ = f'<g filter="{SH}"><rect x="{x}" y="{y}" width="44" height="34" rx="2" fill="#fff"/></g><rect x="{x}" y="{y}" width="44" height="7" rx="2" fill="#c0392b"/>'
+    for i in range(14):
+        cx = x+4+(i%7)*5.6; cy = y+11+(i//7)*10
+        s_ += f'<rect x="{cx:.1f}" y="{cy}" width="4.4" height="7" rx=".6" fill="#e8eef2"/>'
+        if i in (8, 9, 10): s_ += f'<path d="M{cx:.1f} {cy}l4.4 7M{cx+4.4:.1f} {cy}l-4.4 7" stroke="#c0392b" stroke-width="1.2"/>'
+    return s_
+RECIPES[:0] = [
+ ('shop-labour-court-where-sued', 'lcwhy', (-20, 380), lambda: BG('bakery', 'R') + big(counter(186, 72, '#f6e8d8', '#8a5a32') + croissants(208, 118) + govenvelope(238, 118), 222, 1.06) + sign2(124, 'เรื่องจ้างงาน', 'ฟ้องที่ศาลแรงงาน', '#2e4a7a')),
+ ('shop-labour-court-where-sued', 'lcwhere', (-20, 380), lambda: BG('gov', 'L') + busboard(100, 68) + big(luggage_trolley(116), 132, 1.15) + sign2(226, 'ฟ้องได้ที่', 'ที่ลูกจ้างทำงาน', '#3d7ea6')),
+ ('shop-labour-court-where-sued', 'lcprov', (-20, 380), lambda: BG('outdoor', 'L') + big(govbuilding(98, 146, 70), 134, 1.0) + sign2(226, 'ไม่มีศาลแรงงาน', 'ฟ้องศาลจังหวัด', '#2e4a7a')),
+ ('shop-labour-evidence-preserve', 'kpcam', (-20, 380), lambda: BG('shop', 'R') + cctv(250, 66) + big(counter(186, 72, '#e8eef6', '#3a5a7a') + register(214, 112), 222, 1.06) + sign2(124, 'กลัวหลักฐานหาย', 'ขอศาลสืบไว้ก่อน', '#3d7ea6')),
+ ('shop-labour-evidence-preserve', 'kpseize', (-20, 380), lambda: BG('gov', 'L') + big(luggage_trolley(108) + seizetag(126, 120), 128, 1.15) + sign2(226, 'กรณีฉุกเฉิน', 'ขอยึด / อายัดไว้ก่อน', '#c0392b')),
+ ('shop-labour-evidence-preserve', 'kpdetain', (-20, 380), lambda: BG('court', 'L') + big(judgebench(98, 146, 80), 136, 1.0) + sign2(226, 'ฝ่าฝืนคำสั่งศาล', 'กักขังไม่เกิน 6 เดือน', '#c0392b')),
+ ('shop-labour-trial-judge-asks', 'trask', (-20, 380), lambda: BG('court', 'R') + big(judgebench(164, 146, 104), 214, 1.0) + sign2(124, 'ศาลเป็นคน', 'ซักถามพยานเอง', '#2e4a7a')),
+ ('shop-labour-trial-judge-asks', 'trlist', (-20, 380), lambda: BG('parts', 'L') + big(teaktable(132, 146, 64) + crackedphones(118) + calendar6(150, 82).replace('6 เดือน', '≤ 7 วัน'), 132, 1.15) + sign2(226, 'เลื่อนนัด', 'ครั้งละไม่เกิน 7 วัน', '#e07f1f')),
+ ('shop-labour-trial-judge-asks', 'trfair', (-20, 380), lambda: BG('gov', 'L') + big(roundtable2(132) + balance(132, 116), 132, 1.2) + sign2(226, 'ศาลคำนึงถึง', 'ฐานะของกิจการด้วย', '#2e8a6a')),
+ ('shop-labour-judgment-beyond-claim', 'jdread', (-20, 380), lambda: BG('court', 'R') + big(witnessbench(206) + daydial(250, '3', 'วัน', 146, '#3d7ea6'), 222, 1.05) + sign2(124, 'สืบพยานเสร็จ', 'อ่านคำพิพากษาใน 3 วัน', '#2e4a7a')),
+ ('shop-labour-judgment-beyond-claim', 'jdbeyond', (-20, 380), lambda: BG('menu:ตามสั่ง', 'L') + big(stove(126) + payslips(166, 116, 2) + teaktable(170, 146, 30), 140, 1.05) + sign2(226, 'เพื่อความเป็นธรรม', 'ให้เกินคำขอได้', '#e07f1f')),
+ ('shop-labour-judgment-beyond-claim', 'jdbind', (-20, 380), lambda: BG('home', 'L') + big(lockers(98, 146, 4) + apron(118, 90), 132, 1.05) + sign2(226, 'ศาลกำหนดได้', 'ให้ผูกพันลูกจ้างอื่น', '#3d7ea6')),
+ ('shop-labour-appeal-no-stay', 'stlaw', (-20, 380), lambda: BG('home', 'R') + big(teaktable(218, 146, 70) + spatowels(204) + folders(240, 116), 218, 1.06) + sign2(124, 'อุทธรณ์ข้อกฎหมาย', 'ภายใน 15 วัน', '#7a5ab0')),
+ ('shop-labour-appeal-no-stay', 'stexec', (-20, 380), lambda: BG('outdoor', 'L') + big(frozenacct(134), 134, 1.1) + sign2(226, 'ยื่นอุทธรณ์แล้ว', 'ไม่หยุดการบังคับคดี', '#c0392b')),
+ ('shop-labour-appeal-no-stay', 'stmore', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 60) + hourglass(124) + doc2(142, 80, 'คำร้อง', '#2e4a7a'), 132, 1.2) + sign2(226, 'ศาลแรงงาน', 'ย่น / ขยายเวลาได้', '#2e4a7a')),
+ ('shop-staff-demands-agreement-post', 'agtable', (-20, 380), lambda: BG('menu:ปิ้งย่าง', 'R') + big(teaktable(218, 146, 76) + kbbq(204) + kbbq(232) + nameplate(218, 116, 'ผู้แทน ≤ 7'), 218, 1.06) + sign2(124, 'ผู้แทนลูกจ้าง', 'ไม่เกิน 7 คน', '#3d7ea6')),
+ ('shop-staff-demands-agreement-post', 'agpost', (-20, 380), lambda: BG('home', 'L') + corkpost(124, 72) + big(lockers(104, 146, 3), 128, 1.0) + sign2(226, 'ประกาศ 30 วัน', 'จดทะเบียนใน 15 วัน', '#2e8a6a')),
+ ('shop-staff-demands-agreement-post', 'agbind', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(132, 146, 64) + doc2(116, 80, 'สัญญาจ้าง', '#c0392b') + doc2(146, 80, 'ข้อตกลง', '#2e8a6a'), 132, 1.15) + sign2(226, 'สัญญาจ้างใหม่', 'ห้ามขัดข้อตกลง', '#c0392b')),
+ ('shop-no-fire-during-demands', 'nfrule', (-20, 380), lambda: BG('outdoor', 'R') + big(sedan_foam(200) + pail(254, 146, '#3d9ac8'), 222, 1.0) + sign2(124, 'ระหว่างเจรจา', 'ห้ามไล่ออก / ย้าย', '#c0392b')),
+ ('shop-no-fire-during-demands', 'nfexcept', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + crosscal(110, 78), 132, 1.15) + sign2(226, 'หายไป 3 วันทำงานติด', 'เป็นข้อยกเว้น', '#e07f1f')),
+ ('shop-no-fire-during-demands', 'nfstrike', (-20, 380), lambda: BG('outdoor', 'L') + big(cone(108) + cone(152) + hazardtape(108, 136, 44, 0), 130, 1.15) + sign2(226, 'ระหว่างนี้ลูกจ้าง', 'ห้ามนัดหยุดงาน', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

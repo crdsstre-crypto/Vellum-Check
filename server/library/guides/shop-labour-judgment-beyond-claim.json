@@ -125,8 +125,8 @@
       "panel": {
         "scene": "jdbind",
         "mood": "point+think+mag+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ศาลกำหนด → **ผูกพันลูกจ้างอื่น**ได้"
       },
       "items": [

@@ -125,8 +125,8 @@
       "panel": {
         "scene": "kpdetain",
         "mood": "open+cry+sign+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ฝ่าฝืนคำสั่ง → **กักขัง ≤ 6 เดือน**"
       },
       "items": [
