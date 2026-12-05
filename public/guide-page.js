@@ -407,8 +407,10 @@
         lab.insertAdjacentHTML('beforeend', '<button type="button" class="sr-x" aria-label="ล้างคำค้น">✕</button><div class="sr-sug" role="listbox" hidden></div>'); inp.placeholder = 'พิมพ์ปัญหาของคุณ เช่น เพื่อนยืมเงินไม่คืน'; if (lab.parentElement?.classList.contains('gd-msearch')) lab.insertAdjacentHTML('afterend', '<p class="sr-hint">พิมพ์เป็นประโยคได้เลย ไม่ต้องรู้ชื่อกฎหมาย</p>');
         inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list'); inp.setAttribute('aria-expanded', 'false');
         const box = lab.querySelector('.sr-sug'); const sid = 'srs' + Math.random().toString(36).slice(2, 7); box.id = sid; inp.setAttribute('aria-controls', sid);
-        const close = () => { box.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); };
-        const open = html => { if (!html) return close(); box.innerHTML = html; box.hidden = false; inp.setAttribute('aria-expanded', 'true'); };
+        let outT = 0;
+        const close = () => { inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); if (box.hidden) return; clearTimeout(outT); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.hidden = true; return; } box.classList.add('is-out'); outT = setTimeout(() => { box.hidden = true; box.classList.remove('is-out'); }, 150); };
+        const fit = () => { const vv = window.visualViewport; if (!vv || box.hidden) return; const top = box.getBoundingClientRect().top; box.style.maxHeight = Math.max(170, Math.min(440, vv.height + vv.offsetTop - top - 12)) + 'px'; };
+        const open = html => { if (!html) return close(); clearTimeout(outT); box.classList.remove('is-out'); box.classList.toggle('sr-hpanel', /sr-hhead|sr-hrel/.test(html)); box.innerHTML = html; box.hidden = false; inp.setAttribute('aria-expanded', 'true'); fit(); setTimeout(fit, 350); };
         const opt = (i, ic, label, sub, data) => `<button type="button" role="option" id="${sid}-${i}" class="sr-opt" ${data}><span class="sr-oi" aria-hidden="true">${ic}</span><span class="sr-ot"><span class="sr-tt">${label}</span>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
         const showSug = async () => {
           const v = inp.value.trim(), my = ++sugTicket;
@@ -416,7 +418,14 @@
             const r = await get('/api/guides/suggest?q=' + encodeURIComponent(v));
             if (my !== sugTicket || document.activeElement !== inp) return;
             let i = 0, h = '';
-            if (!v) { const hq = histQ(); if (hq.length) h += `<p class="sr-sh">ค้นหาล่าสุด <button type="button" class="sr-hclr" data-hclr>ล้าง</button></p>` + hq.map(t => opt(i++, '🕘', esc(t), '', `data-sv="${esc(t)}"`)).join(''); if ((r.popular || []).length) h += `<p class="sr-sh">คำค้นยอดนิยม</p>` + r.popular.map(t => opt(i++, '🔥', esc(t), '', `data-sv="${esc(t)}"`)).join(''); }
+            if (!v) {
+              const hq = histQ(), pop = (r.popular || []).filter(t => !hq.includes(t)).slice(0, 6);
+              const CLK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+              const CHV = '<svg class="sr-hchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>';
+              if (hq.length) h += `<div class="sr-hhead"><span class="sr-hti"><span class="sr-hbadge" aria-hidden="true">${CLK}</span>ค้นหาล่าสุด</span><button type="button" class="sr-hclr" data-hclr aria-label="ล้างประวัติค้นหาทั้งหมด" title="ล้างทั้งหมด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5h5v2M6.5 7l1 12.5h9l1-12.5M10.5 11v5M13.5 11v5"/></svg><span class="sr-hclr-t">ล้างทั้งหมด</span></button></div><div class="sr-hlist">`
+                + hq.map((t, n) => `<button type="button" role="option" id="${sid}-${i++}" class="sr-opt sr-hit${n === 0 ? ' is-latest' : ''}" data-sv="${esc(t)}"><span class="sr-hclk" aria-hidden="true">${CLK}</span><span class="sr-ot"><span class="sr-tt">${esc(t)}</span></span>${n === 0 ? '<span class="sr-hnew">ล่าสุด</span>' : ''}${CHV}</button>`).join('') + '</div>';
+              if (pop.length) h += `<div class="sr-hrel"><p class="sr-hrl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/></svg>${hq.length ? 'ลองค้นเรื่องอื่น' : 'คนค้นบ่อย'}</p><div class="sr-hchips">` + pop.map(t => `<button type="button" role="option" id="${sid}-${i++}" class="sr-opt sr-hchip" data-sv="${esc(t)}">${esc(t)}</button>`).join('') + '</div></div>';
+            }
             else {
               if ((r.terms || []).length) h += `<p class="sr-sh">คำค้นใกล้เคียง</p>` + r.terms.slice(0, 3).map(t => opt(i++, '🔎', markQ(t, [v]), '', `data-sv="${esc(t)}"`)).join('');
               if ((r.titles || []).length) h += `<p class="sr-sh">คู่มือที่ตรง${r.via ? ` “${esc(r.via)}”` : ''}${r.total ? ` · ทั้งหมด ${toTh(r.total)} เรื่อง` : ''}</p>` + r.titles.slice(0, 4).map(c => opt(i++, esc(c.categoryIcon || '📘'), esc(c.title), esc(c.category), `data-sg="${esc(c.slug)}"`)).join('');

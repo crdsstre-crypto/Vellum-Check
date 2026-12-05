@@ -2284,3 +2284,53 @@ html.gd-dark body .gd-main > .gd-chips button { background: #131D2B; border-colo
 html.gd-dark body .gd-main > .gd-chips button.on { background: linear-gradient(180deg, #F5A04B, #E07F1F); border-color: #E07F1F; color: #1B1006; }
 html.gd-dark body .gd-main > .gd-chips button.on::after { background: #1B1006; }
 @media (prefers-reduced-motion: reduce) { .gd-th-ic, html body .gd-theme, html body .gd-main > .gd-chips button { transition: none; } }
+
+/* ===== v151: แผงค้นหาล่าสุด (Search History Panel) · ครีมส้ม สะอาด แตะง่าย ===== */
+@keyframes srIn { from { opacity: 0; transform: translateY(-6px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes srOut { to { opacity: 0; transform: translateY(-4px) scale(.99); } }
+body .sr-sug:not([hidden]) { animation: srIn .2s cubic-bezier(.2,.8,.3,1) both; transform-origin: top center; }
+body .sr-sug.is-out { animation: srOut .15s ease-in both; pointer-events: none; }
+body .sr-sug.sr-hpanel { z-index: 60; padding: 6px 6px 8px; border-radius: 22px; border: 1px solid rgba(240,170,100,.28); background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,250,244,.96)); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 44px rgba(120,70,20,.14), 0 4px 12px rgba(14,26,43,.06); overscroll-behavior: contain; }
+.sr-hhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 10px; }
+.sr-hti { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #1F2A3A; }
+.sr-hbadge { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 9px; background: linear-gradient(145deg, #FFE7CC, #FFD3A3); color: #C2620E; box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
+.sr-hbadge svg, .sr-hclk svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+body .sr-hpanel .sr-hclr { float: none; display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 11px; font-size: 12.5px; font-weight: 600; color: #C2620E; background: rgba(255,237,214,.6); border: 1px solid rgba(240,170,100,.32); border-radius: 999px; transition: background .15s, transform .12s; }
+.sr-hclr svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+body .sr-hpanel .sr-hclr:hover { background: #FFE3C2; } body .sr-hpanel .sr-hclr:active { transform: scale(.95); }
+.sr-hlist { display: grid; gap: 4px; }
+body .sr-hpanel .sr-opt.sr-hit { display: flex; align-items: center; gap: 11px; min-height: 48px; padding: 0 10px 0 12px; border-radius: 14px; background: rgba(246,247,250,.75); border: 1px solid transparent; transition: background .15s, border-color .15s, transform .12s; }
+body .sr-hpanel .sr-opt.sr-hit:hover, body .sr-hpanel .sr-opt.sr-hit.on { background: #FFF4E6; border-color: rgba(240,170,100,.35); }
+body .sr-hpanel .sr-opt.sr-hit:active { transform: scale(.985); background: #FFEBD3; }
+body .sr-hpanel .sr-opt.sr-hit.is-latest { background: linear-gradient(90deg, #FFF1E0, #FFF8F0); border-color: rgba(240,170,100,.3); }
+.sr-hclk { flex: none; display: grid; place-items: center; color: #9AA4B3; }
+.sr-hit.is-latest .sr-hclk { color: #E07F1F; }
+body .sr-hpanel .sr-hit .sr-ot { flex: 1; min-width: 0; }
+body .sr-hpanel .sr-hit .sr-tt { display: block; font-size: 15px; font-weight: 500; color: #1F2A3A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sr-hnew { flex: none; font-size: 11px; font-weight: 700; color: #C2620E; background: #FFE2BF; border-radius: 999px; padding: 1px 8px; }
+.sr-hchev { flex: none; width: 18px; height: 18px; fill: none; stroke: #B6BECA; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s, stroke .15s; }
+.sr-hit:hover .sr-hchev, .sr-hit.on .sr-hchev { stroke: #E07F1F; transform: translateX(2px); }
+.sr-hrel { margin-top: 8px; padding: 10px 6px 2px; border-top: 1px solid rgba(240,170,100,.22); }
+.sr-hlist + .sr-hrel { margin-top: 8px; } .sr-hrel:first-child { margin-top: 0; border-top: 0; }
+.sr-hrl { display: flex; align-items: center; gap: 6px; margin: 0 4px 8px; font-size: 12.5px; font-weight: 600; color: #8A6A48; }
+.sr-hrl svg { width: 14px; height: 14px; fill: #F0A04B; }
+.sr-hchips { display: flex; flex-wrap: wrap; gap: 6px; }
+body .sr-hpanel .sr-opt.sr-hchip { display: inline-flex; width: auto; min-height: 36px; align-items: center; padding: 0 13px; font-size: 13.5px; font-weight: 600; color: #94591B; background: #fff; border: 1px solid #F3DDBF; border-radius: 999px; transition: background .15s, transform .12s; }
+body .sr-hpanel .sr-opt.sr-hchip:hover, body .sr-hpanel .sr-opt.sr-hchip.on { background: #FFF1E0; border-color: #EBA25A; }
+body .sr-hpanel .sr-opt.sr-hchip:active { transform: scale(.95); }
+body .sr-hpanel .sr-opt + .sr-sh { border-top: 0; }
+@media (max-width: 560px) { body .sr-sug.sr-hpanel { border-radius: 20px; } body .sr-hpanel .sr-opt.sr-hit { min-height: 46px; } }
+html.gd-dark body .sr-sug.sr-hpanel { background: rgba(19,29,43,.97); border-color: #3A2C1C; box-shadow: 0 18px 44px rgba(0,0,0,.45); }
+html.gd-dark .sr-hti, html.gd-dark body .sr-hpanel .sr-hit .sr-tt { color: #E6EBF2; }
+html.gd-dark .sr-hbadge { background: #3A2610; color: #F5A04B; box-shadow: none; }
+html.gd-dark body .sr-hpanel .sr-hclr { background: #2A1D10; border-color: #4E361C; color: #F0A35A; }
+html.gd-dark body .sr-hpanel .sr-opt.sr-hit { background: #18233360; }
+html.gd-dark body .sr-hpanel .sr-opt.sr-hit.is-latest, html.gd-dark body .sr-hpanel .sr-opt.sr-hit:hover, html.gd-dark body .sr-hpanel .sr-opt.sr-hit.on { background: #2A1F14; border-color: #4E361C; }
+html.gd-dark .sr-hnew { background: #4E361C; color: #FFC888; }
+html.gd-dark .sr-hrel { border-color: #2C3646; } html.gd-dark .sr-hrl { color: #C9A27A; }
+html.gd-dark body .sr-hpanel .sr-opt.sr-hchip { background: #22190F; border-color: #4E361C; color: #E8BC80; }
+@media (prefers-reduced-motion: reduce) { body .sr-sug:not([hidden]), body .sr-sug.is-out { animation: none; } }
+.gd-side .sr-hpanel .sr-hclr-t, .gd-side .sr-hnew { display: none; }
+.gd-side .sr-hpanel .sr-hclr { width: 32px; padding: 0; justify-content: center; }
+.gd-side .sr-hpanel .sr-opt.sr-hit { min-height: 42px; gap: 9px; padding: 0 8px 0 10px; } .gd-side .sr-hpanel .sr-hit .sr-tt { font-size: 14px; }
+.sr-hti, body .sr-hpanel .sr-hclr { white-space: nowrap; }
