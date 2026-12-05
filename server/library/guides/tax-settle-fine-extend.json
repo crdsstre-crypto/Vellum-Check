@@ -132,8 +132,8 @@
       "panel": {
         "scene": "tsabroad",
         "mood": "thumb+sleepy+cal+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "อยู่ต่างประเทศ **ขอขยายเวลาได้**"
       },
       "items": [

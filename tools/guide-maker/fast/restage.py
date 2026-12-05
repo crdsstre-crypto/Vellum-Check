@@ -1181,6 +1181,31 @@ RECIPES[:0] = [
  ('sbt-assessment-report-3days', 'asreport', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + calc(172, 116), 152, 1.22) + sign2(226, 'ลงรายงาน', 'ใน 3 วันทำการ', '#3d7ea6')),
 ]
 
+# ชุด v5 (เรื่อง 682–689) แบบเดียวกับ v3/v4 · ข้ามฉากที่สวยอยู่แล้ว (tswarehouse tsagree sbgold)
+RECIPES[:0] = [
+ ('tax-arrears-seizure', 'tafix', (96, 360), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + seizetag(128, 100) + padlock(172, 104), 152, 1.22) + sign2(226, 'ค้างภาษี', 'ยึดได้ไม่ต้องขอศาล', '#c0392b')),
+ ('tax-arrears-seizure', 'tatruck', (40, 296), lambda: BG('outdoor', 'R') + big(pickup(200), 196, 1.0) + sign2(124, 'ถูกยึดแล้ว', 'ห้ามย้ายห้ามโอน', '#c0392b')),
+ ('tax-arrears-seizure', 'tareceipt', (96, 360), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + receipt(132, 98) + stamp(176, 116), 152, 1.22) + sign2(226, 'จ่ายภาษีแล้ว', 'เก็บใบเสร็จไว้', '#2e8a6a')),
+ ('tax-search-seize-books', 'tsdoor', (40, 296), lambda: BG('office', 'R') + big(door204(200, 146, 'ห้อง 3', False), 196, 1.0) + sign2(124, 'ขัดขวางการค้น', 'จำคุก ≤1 เดือน', '#c0392b')),
+ ('tax-search-seize-books', 'tstranslate', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 66) + doc2(124, 80, 'CONTRACT', '#3d7ea6') + doc2(158, 84, 'ฉบับแปล', '#2e8a6a'), 152, 1.22) + sign2(226, 'เอกสารอังกฤษ', 'อาจถูกสั่งแปล', '#3d7ea6')),
+ ('tax-settle-fine-extend', 'tscafe', (96, 360), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + cashstack(152, 116, 'ค่าปรับ'), 152, 1.22) + sign2(226, 'ไม่ควรติดคุก', 'เปรียบเทียบปรับได้', '#2e8a6a')),
+ ('tax-settle-fine-extend', 'tsabroad', (96, 360), lambda: BG('home', 'L') + big(suitcase(144, 146, '#c85a8a') + suitcase(170, 146, '#4a8ac8'), 152, 1.22) + sign2(226, 'อยู่ต่างประเทศ', 'ขอขยายเวลาได้', '#c85a8a')),
+ ('tax-secrecy-special-books', 'scjewel', (96, 360), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + ringbox(138, 116) + padlock(172, 104), 152, 1.22) + sign2(226, 'เจ้าหน้าที่', 'ห้ามเปิดเผยข้อมูล', '#7a5ab0')),
+ ('tax-secrecy-special-books', 'scpublic', (40, 296), lambda: BG('gov', 'R') + big(teaktable(196, 146, 64) + doc2(180, 82, 'ประกาศ', '#c0392b') + stamp(216, 116), 196, 1.08) + sign2(124, 'อธิบดี', 'เปิดเผยบางเรื่องได้', '#c0392b')),
+ ('tax-secrecy-special-books', 'scbook', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + stamp(176, 116), 152, 1.22) + sign2(226, 'สั่งทำบัญชีพิเศษ', 'ต้องทำตาม', '#7a5ab0')),
+ ('sbt-lending-pawn-shop', 'sbcounter', (40, 296), lambda: BG('shop', 'R') + big(counter(152, 88, '#f2e2c8', '#8a5a32') + register(180, 112), 196, 1.08) + sign2(124, 'ยื่นทุกเดือน', 'แม้ไม่มีรายรับ', '#c98410')),
+ ('sbt-lending-pawn-shop', 'sbledger', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + calc(172, 116), 152, 1.22) + sign2(226, 'รายงาน', 'แยกทุกสาขา', '#c98410')),
+ ('cit-net-profit-period', 'cpbakeshop', (96, 360), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + cakebox(152, 116), 152, 1.22) + sign2(226, 'ภาษีคิดจาก', 'กำไรสุทธิ', '#c85a8a')),
+ ('cit-net-profit-period', 'cpcalendar', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + calendar6(178, 82), 196, 1.08) + sign2(124, 'ตั้งบริษัทใหม่', 'รอบแรกสั้นได้', '#3d7ea6')),
+ ('cit-net-profit-period', 'cpoven', (96, 360), lambda: BG('kitchen', 'L') + big(teaktable(152, 146, 66) + oven(132, 116), 152, 1.22) + sign2(226, 'เตาอบ', 'หักค่าเสื่อมได้', '#e07f1f')),
+ ('cit-half-year-150days', 'chshop', (96, 360), lambda: BG('shop', 'L') + big(daydial(134, '2', 'เดือน', 146, '#c98410'), 134, 1.5) + sign2(226, 'ภาษีครึ่งปี', 'ยื่นใน 2 เดือน', '#c98410')),
+ ('cit-half-year-150days', 'chestimate', (40, 296), lambda: BG('gov', 'R') + big(teaktable(196, 146, 64) + cashstack(196, 116, '+20%'), 196, 1.08) + sign2(124, 'ประมาณขาดเกิน 25%', 'เงินเพิ่ม 20%', '#c0392b')),
+ ('cit-half-year-150days', 'chaudit', (96, 360), lambda: BG('office', 'L') + big(daydial(134, '150', 'วัน', 146, '#2e8a6a'), 134, 1.5) + sign2(226, 'ยื่นทั้งปี', 'ภายใน 150 วัน', '#2e8a6a')),
+ ('cit-no-books-5pct', 'cnparts', (96, 360), lambda: BG('shop', 'L') + big(teaktable(152, 146, 64) + wrench(136, 108) + cashstack(172, 116, '5%'), 152, 1.22) + sign2(226, 'ไม่ทำบัญชี', 'เสีย 5% ของยอดขาย', '#c0392b')),
+ ('cit-no-books-5pct', 'cnauditor', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + certframe(174, 76) + stamp(214, 116), 196, 1.08) + sign2(124, 'ผู้สอบบัญชี', 'ต้องมีใบอนุญาต', '#7a5ab0')),
+ ('cit-no-books-5pct', 'cnfix', (96, 360), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(126, 98) + calc(172, 116), 152, 1.22) + sign2(226, 'ทำบัญชีให้ครบ', 'ไม่ต้องเสีย 5%', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
