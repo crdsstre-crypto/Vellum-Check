@@ -125,8 +125,8 @@
       "panel": {
         "scene": "asprotect",
         "mood": "point+sleepy+mag+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ทักท้วง **เป็นลายลักษณ์อักษร**"
       },
       "items": [

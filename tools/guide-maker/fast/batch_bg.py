@@ -18,7 +18,9 @@ def run(tag, rows, keep):
     kept=[]
     for ln in s.split('\n'):
         m=re.match(r" \('([^']+)', '(%s)', (R|L|\(\d+, \d+\)), lambda: (.*)\),\s*$"%('|'.join(keep) or 'zzzz'),ln)
-        if m: blk+=f" ('{m.group(1)}', '{m.group(2)}', {m.group(3)}, lambda: BG('{keep[m.group(2)]}', '{m.group(3)}') + {m.group(4)}),\n"; kept.append(f'{m.group(1)}:{m.group(2)}')
+        if m:
+            z=m.group(3); ly=z if z in ('L','R') else ('L' if int(z[1:].split(',')[0])>=80 else 'R')
+            blk+=f" ('{m.group(1)}', '{m.group(2)}', {z}, lambda: BG('{keep[m.group(2)]}', '{ly}') + {m.group(4)}),\n"; kept.append(f'{m.group(1)}:{m.group(2)}')
     blk+="]\n"
     s=s[:b]+'\n'+blk+s[b:]; open(p,'w').write(s)
     open('/tmp/g/cur.txt','w').write(' '.join(f'{r[0]}:{r[1]}' for r in rows)+' '+' '.join(kept))
