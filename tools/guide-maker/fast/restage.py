@@ -2138,6 +2138,62 @@ RECIPES[:0] = [
  ('shop-own-welfare-reduce-sso-rate', 'wfask', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 72) + folders(116, 116) + doc2(146, 80, 'ระเบียบ', '#2e4a7a'), 132, 1.15) + sign2(226, 'แสดงระเบียบ', 'ต่อคณะกรรมการ', '#2e4a7a')),
 ]
 
+# ชุด v26 (เรื่อง 538–544)
+def uvlamp(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-12}" y="{y-6}" width="24" height="6" rx="1.5" fill="#3a3a48"/></g><path d="M{x-8} {y-6}v-12h16v12" fill="#2a2a38"/><rect x="{x-7}" y="{y-16}" width="14" height="3" fill="#a87af0"/><path d="M{x-10} {y-4}l-4 4M{x+10} {y-4}l4 4" stroke="#c8a0ff" stroke-width="1.2" opacity=".7"/>' + cash(x-16, y-2, -6)
+def archivebox(x, y=146):
+    return box(x-16, y, 32, 22, '#c8b090', '#b8a080') + f'<rect x="{x-8}" y="{y-16}" width="16" height="7" fill="#fff"/><text x="{x}" y="{y-10.6}" font-size="4.4" text-anchor="middle" fill="#5a4a3a" font-weight="900" font-family="sans-serif">คดีเก่า</text>'
+def piggy(x, y=116, c='#f2a0b8'):
+    return f'<g filter="{SH}"><ellipse cx="{x}" cy="{y-9}" rx="13" ry="9" fill="{c}"/></g><circle cx="{x+12}" cy="{y-10}" r="4" fill="{c}"/><circle cx="{x+13}" cy="{y-10}" r="1" fill="#c8607a"/><path d="M{x-6} {y-18}l3-4 3 4" fill="{c}"/><rect x="{x-3}" y="{y-19}" width="6" height="1.6" rx=".8" fill="#5a3a3a"/><path d="M{x-8} {y-1}v2M{x+6} {y-1}v2" stroke="{c}" stroke-width="3"/><circle cx="{x+5}" cy="{y-12}" r="1" fill="#2a2a32"/>'
+def saucebottles(x, y=116):
+    return ''.join(f'<rect x="{x-14+i*9}" y="{y-18}" width="7" height="18" rx="2" fill="#d9363e"/><rect x="{x-12.6+i*9}" y="{y-23}" width="4" height="5" fill="#2e8a4a"/><rect x="{x-14+i*9}" y="{y-12}" width="7" height="6" fill="#fff6dc"/>' for i in range(4))
+def labelprinter(x, y=146):
+    return shadow(x, y, 22, .15) + f'<g filter="{SH}"><rect x="{x-22}" y="{y-34}" width="44" height="34" rx="3" fill="#5a6a7a"/></g><rect x="{x-18}" y="{y-28}" width="36" height="10" rx="1.5" fill="#3a4a5a"/><circle cx="{x-24}" cy="{y-26}" r="9" fill="#f6efdc" stroke="#c8bfae"/><circle cx="{x-24}" cy="{y-26}" r="3" fill="#8a8f9a"/><path d="M{x-16} {y-18}h28v10h-28z" fill="#fff"/><rect x="{x-12}" y="{y-16}" width="10" height="5" fill="#d9363e"/><rect x="{x+1}" y="{y-16}" width="10" height="5" fill="#d9363e"/>'
+def courtfront(x, y=146, w=100):
+    return govbuilding(x, y, w).replace('#e8c04a', '#b8902a')
+def lockedfile(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-14}" y="{y-20}" width="28" height="20" rx="2" fill="#2e4a7a"/></g><rect x="{x-11}" y="{y-24}" width="16" height="5" rx="1" fill="#f2c832"/>' + padlock(x+4, y-6)
+def districtmap(x, y, w=60, h=42):
+    return (f'<g filter="{SH}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="#f6f2e8"/></g><path d="M{x+6} {y+10}q14-6 24 4t24-2v{h-14}h-48z" fill="#cfe8c8"/><path d="M{x+4} {y+h-12}q20-8 52 4" stroke="#8ab8e0" stroke-width="2.4" fill="none"/>'
+            + ''.join(f'<path d="M{x+px} {y+py}q-4-6 0-10q4 4 0 10z" fill="#d9363e"/><circle cx="{x+px}" cy="{y+py-6}" r="1.4" fill="#fff"/>' for px, py in ((16, 20), (34, 30), (46, 18))))
+def fertbags(x, y=146):
+    return ''.join(f'<rect x="{x+i*24}" y="{y-26}" width="22" height="26" rx="4" fill="{c}"/><rect x="{x+i*24+4}" y="{y-18}" width="14" height="8" rx="1" fill="#fff"/><text x="{x+i*24+11}" y="{y-12}" font-size="4.4" text-anchor="middle" fill="{d}" font-weight="900" font-family="sans-serif">{t}</text>' for i, (c, d, t) in enumerate((('#7ab86a', '#2e6a2e', 'ปุ๋ย A'), ('#e8c060', '#8a6a1a', 'ปุ๋ย B')))) + shadow(x+23, y, 26, .14)
+def auctionsign(x, y=146):
+    return podium(x, y) + label(x+30, y-70, 'ขายทอดตลาด', bg='#c0392b', fg='#fff', fs=5.6)
+def emptychairs(x, n=4, y=146):
+    return chairs3(x, y, ('#c8945a', '#c8945a', '#c8945a')) + (chairs3(x+66, y, ('#c8945a', '#c8945a', '#c8945a')) if n > 3 else '')
+def mixer(x, y=116):
+    return f'<g filter="{SH}"><path d="M{x-10} {y}h20l-2-6h-16z" fill="#c0392b"/></g><path d="M{x-8} {y-6}v-20q0-4 4-4h12q4 0 4 4v4h-12v16z" fill="#d9363e"/><path d="M{x-4} {y-10}q4 6 8 0" fill="#c8ccd4"/><path d="M{x} {y-14}v6" stroke="#8a8f9a" stroke-width="1.6"/>'
+def chain3(x, y):
+    return ''.join(f'<g filter="{SH}"><rect x="{x+i*26}" y="{y}" width="20" height="14" rx="2" fill="#fff"/></g><rect x="{x+i*26}" y="{y}" width="20" height="4" fill="{c}"/>' + (f'<path d="M{x+i*26+20} {y+7}h6" stroke="#5a5f6a" stroke-width="1.6"/>' if i < 2 else '') for i, c in enumerate(['#2e4a7a', '#e07f1f', '#2e8a6a']))
+def creditorq(x, y=146):
+    return podium(x, y) + ''.join(f'<rect x="{x+20+i*14}" y="{y-14}" width="10" height="14" rx="2" fill="#5a6a8a"/><circle cx="{x+25+i*14}" cy="{y-18}" r="4" fill="#e8b896"/><text x="{x+25+i*14}" y="{y-5}" font-size="5" text-anchor="middle" fill="#fff" font-weight="900" font-family="sans-serif">{i+1}</text>' for i in range(3))
+def deliveryvan_night(x, y=146):
+    return van(x, y, '#f2f0ea') + digiclock(x+6, y-86, '21:00')
+RECIPES[:0] = [
+ ('same-type-repeat-3-years-half', 'smagain', (-20, 380), lambda: BG('shop', 'R') + big(counter(186, 72, '#d8f0e4', '#2e7a5a') + uvlamp(226, 118), 222, 1.06) + sign2(124, 'ผิดกลุ่มเดิมใน 3 ปี', 'โทษเพิ่มกึ่งหนึ่ง', '#c0392b')),
+ ('same-type-repeat-3-years-half', 'smexclude', (-20, 380), lambda: BG('office', 'L') + big(archivebox(114) + archivebox(118, 124) + filecabinet(160), 136, 1.05) + sign2(226, 'ประมาท / ทำตอนเด็ก', 'ไม่นับเป็นผิดซ้ำ', '#2e8a6a')),
+ ('same-type-repeat-3-years-half', 'smparent', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 64) + piggy(122) + doc2(146, 80, 'ข้อกำหนดศาล', '#2e4a7a'), 132, 1.15) + sign2(226, 'เด็กก่อเหตุ', 'พ่อแม่อาจต้องจ่าย', '#e07f1f')),
+ ('label-order-printer-fine-settle', 'lborder', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(218, 146, 70) + saucebottles(214), 218, 1.08) + sign2(124, 'ไม่แก้ฉลาก', 'ตามคำสั่ง = คุก/ปรับ', '#c0392b')),
+ ('label-order-printer-fine-settle', 'lbprinter', (-20, 380), lambda: BG('warehouse', 'L') + big(labelprinter(134), 134, 1.2) + sign2(226, 'โรงพิมพ์รับทำฉลากผิด', 'ถูกปรับด้วย', '#c0392b')),
+ ('label-order-printer-fine-settle', 'lbsettle', (-20, 380), lambda: BG('gov', 'L') + big(counter(100, 64, '#e8eef6', '#2e4a7a', y=122) + receipt(118, 86) + cashstack(150, 122, 'ค่าปรับ'), 132, 1.1) + sign2(226, 'จ่ายตามเปรียบเทียบ', 'คดีเลิกกัน', '#2e8a6a')),
+ ('ocpb-sues-for-buyer-foundation-misuse', 'ocsue', (-20, 380), lambda: BG('outdoor', 'R') + big(courtfront(170, 146, 90), 216, 1.0) + sign2(124, 'สคบ.', 'ฟ้องแทนผู้บริโภคได้', '#2e4a7a')),
+ ('ocpb-sues-for-buyer-foundation-misuse', 'ocfake', (-20, 380), lambda: BG('menu:คาเฟ่', 'L') + big(teaktable(132, 146, 64) + cashenvelope(122, 108) + cup(154, 116), 132, 1.2) + sign2(226, 'จ้างสมาคมฟ้องกลั่นแกล้ง', 'มีโทษ', '#c0392b')),
+ ('ocpb-sues-for-buyer-foundation-misuse', 'ocsecret', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + lockedfile(132), 132, 1.25) + sign2(226, 'เปิดเผยความลับร้าน', 'มีโทษ', '#c0392b')),
+ ('competition-law-who-covered-admin-fine', 'cpwho', (-20, 380), lambda: BG('shop', 'R') + big(fertbags(190), 214, 1.15) + sign2(124, 'สหกรณ์ / ราชการ', 'ได้รับยกเว้น', '#2e8a6a')),
+ ('competition-law-who-covered-admin-fine', 'cpmarket', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 70) + districtmap(102, 72), 132, 1.1) + sign2(226, 'ตลาด = ของทดแทนกันได้', '+ พื้นที่ขาย', '#3d7ea6')),
+ ('competition-law-who-covered-admin-fine', 'cpfine', (-20, 380), lambda: BG('court', 'L') + big(podium(118) + teaktable(160, 146, 34) + seizetag(160, 112), 136, 1.1) + sign2(226, 'ไม่จ่ายค่าปรับปกครอง', 'ยึดขายทอดตลาดได้', '#c0392b')),
+ ('shop-not-register-staff-social-security', 'sscomplain', (-20, 380), lambda: BG('gov', 'R') + big(counter(184, 76, '#e8eef6', '#2e4a7a') + folders(206, 118) + stamp(240, 118), 222, 1.06) + sign2(124, 'สปส. ขึ้นทะเบียน', 'ให้ลูกจ้างเองได้', '#2e4a7a')),
+ ('shop-not-register-staff-social-security', 'ssfalse', (-20, 380), lambda: BG('noodle', 'L') + big(teaktable(132, 146, 64) + bowls(118, 116, 1) + payslips(148, 116, 2), 132, 1.15) + sign2(226, 'ไม่ยื่น / ยื่นเท็จ', 'มีโทษ', '#c0392b')),
+ ('shop-not-register-staff-social-security', 'ssremain', (-20, 380), lambda: BG('shop', 'L') + big(emptychairs(100, 3) + teaktable(170, 146, 30) + book(160, 110, 20, 10, '#3d7ea6', 'สมทบ'), 136, 1.05) + sign2(226, 'ลูกจ้างลดลง', 'ยังต้องส่งต่อ', '#e07f1f')),
+ ('agency-staff-subcontractor-social-security', 'agkitchen', (-20, 380), lambda: BG('bakery', 'R') + big(oven(200) + teaktable(244, 146, 34) + mixer(244), 222, 1.06) + sign2(124, 'ใช้งานที่ร้าน', 'ร้านเป็นนายจ้าง', '#3d7ea6')),
+ ('agency-staff-subcontractor-social-security', 'agchain', (-20, 380), lambda: BG('outdoor', 'L') + chain3(96, 66) + big(scaffold(104, 146, 62, 62) + hardhat(178), 136, 1.0) + sign2(226, 'ผู้รับเหมาตลอดสาย', 'ร่วมรับผิด', '#e07f1f')),
+ ('agency-staff-subcontractor-social-security', 'agpriority', (-20, 380), lambda: BG('court', 'L') + big(creditorq(104), 128, 1.05) + sign2(226, 'หนี้เงินสมทบ', 'บุริมสิทธิเท่าภาษี', '#2e4a7a')),
+ ('sso-inspector-visits-shop', 'isvisit', (-20, 380), lambda: BG('shop', 'R') + big(counter(186, 72, '#e8eef6', '#3a5a7a') + idcard(208, 113, -3) + idcard(230, 113, 4), 222, 1.06) + sign2(124, 'ในเวลาทำการ', 'เจ้าหน้าที่เข้าตรวจได้', '#3d7ea6')),
+ ('sso-inspector-visits-shop', 'issearch', (-20, 380), lambda: BG('outdoor', 'L') + big(van(130), 130, 1.0) + sign2(226, 'ค้นได้แต่ต้อง', 'มีเหตุ + ในเวลา', '#e07f1f')),
+ ('sso-inspector-visits-shop', 'isregister', (-20, 380), lambda: BG('shop', 'L') + big(counter(100, 64, '#f2e2c8', '#8a5a32', y=122) + ledger(112, 104) + idcard(152, 119, -3), 132, 1.1) + sign2(226, 'ต้องมีทะเบียน', 'ผู้ประกันตนที่ร้าน', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

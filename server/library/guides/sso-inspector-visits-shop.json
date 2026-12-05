@@ -125,8 +125,8 @@
       "panel": {
         "scene": "isregister",
         "mood": "stop+inspect+camera+tiptoe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ต้องมี**ทะเบียนผู้ประกันตน**ที่ร้าน"
       },
       "items": [

@@ -115,8 +115,8 @@
       "panel": {
         "scene": "agpriority",
         "mood": "tap+worried+helmet+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "หนี้สมทบ → **บุริมสิทธิเท่าภาษี**"
       },
       "items": [
