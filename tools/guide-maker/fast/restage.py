@@ -1708,6 +1708,48 @@ RECIPES[:0] = [
  ('partnership-convert-company', 'cvhandover', (-20, 380), lambda: BG('shop', 'L') + big(signswap(132), 132, 1.05) + sign2(226, 'หนี้ของห้างเดิม', 'บริษัทรับไปด้วย', '#3d7ea6')),
 ]
 
+# ชุด v19 (เรื่อง 587–593)
+def salonchair(x, y=146):
+    return (shadow(x, y, 16, .15) + f'<path d="M{x} {y}v-16M{x-12} {y}h24" stroke="#8a8f9a" stroke-width="3"/><g filter="{SH}"><rect x="{x-14}" y="{y-30}" width="28" height="14" rx="4" fill="#c0392b"/></g>'
+            f'<rect x="{x-12}" y="{y-54}" width="24" height="26" rx="6" fill="#c0392b"/><path d="M{x-16} {y-28}h6M{x+10} {y-28}h6" stroke="#8a8f9a" stroke-width="3" stroke-linecap="round"/>')
+def mirror(x, y):
+    return f'<g filter="{SH}"><rect x="{x-16}" y="{y}" width="32" height="40" rx="14" fill="#c8a040"/></g><rect x="{x-13}" y="{y+3}" width="26" height="34" rx="12" fill="#d8eef8"/><path d="M{x-6} {y+8}l-4 8M{x} {y+8}l-6 12" stroke="#fff" stroke-width="1.6" opacity=".8"/>'
+def brochure(x, y=116, t='10%'):
+    return f'<g transform="rotate(-8 {x} {y-12})"><g filter="{SH}"><path d="M{x-14} {y}v-24l9 2v24zM{x-5} {y+2}v-24l9-2v24zM{x+4} {y}v-24l9 2v24z" fill="#fff"/></g><rect x="{x-12}" y="{y-20}" width="6" height="8" fill="#2e8a6a"/><text x="{x+8}" y="{y-10}" font-size="5" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">{t}</text></g>'
+def filecabinet(x, y=146, t='5 ปี'):
+    return shadow(x, y, 16, .15) + f'<g filter="{SH}"><rect x="{x-16}" y="{y-62}" width="32" height="62" rx="2" fill="#8a96a8"/></g>' + ''.join(f'<rect x="{x-13}" y="{y-58+i*19}" width="26" height="16" rx="1" fill="#a8b4c4"/><rect x="{x-5}" y="{y-52+i*19}" width="10" height="3" rx="1" fill="#5a6a7a"/>' for i in range(3)) + f'<rect x="{x-8}" y="{y-56}" width="16" height="6" fill="#fff"/><text x="{x}" y="{y-51.6}" font-size="4.4" text-anchor="middle" fill="#c0392b" font-weight="900" font-family="sans-serif">{t}</text>'
+def stopsign(x, y=116):
+    return f'<path d="M{x} {y}v-12" stroke="#8a8f9a" stroke-width="1.6"/><path d="M{x-4} {y-22}h8l4 4v8l-4 4h-8l-4-4v-8z" fill="#d9363e"/><path d="M{x-3} {y-15}h6" stroke="#fff" stroke-width="1.6"/>'
+def creamshelf(x, y):
+    return shelfwall(x, y, 76, rows=2, items=('#fde2ec', '#f6e8d0', '#e8f4ec', '#fff', '#f2d0dc', '#e8eef8'))
+def crackedphones(x, y=116):
+    return ''.join(f'<g transform="rotate({(-6,4,-2)[i]} {x-14+i*14} {y-8})"><rect x="{x-19+i*14}" y="{y-18}" width="10" height="18" rx="2" fill="#2a2a32"/><rect x="{x-18+i*14}" y="{y-16}" width="8" height="13" fill="#3d5a7a"/><path d="M{x-16+i*14} {y-15}l3 5-2 4 3 3" stroke="#e8eef6" stroke-width=".7" fill="none"/></g>' for i in range(3))
+def govenvelope(x, y=116):
+    return f'<g transform="rotate(-5 {x} {y-10})"><g filter="{SH}"><rect x="{x-18}" y="{y-20}" width="36" height="20" rx="1.5" fill="#f6efdc"/></g><path d="M{x-18} {y-20}l18 12 18-12" stroke="#e6dccb" fill="none"/><circle cx="{x+10}" cy="{y-7}" r="4" fill="#2e4a7a"/><path d="M{x+8} {y-7}h4M{x+10} {y-9}v4" stroke="#e8c04a" stroke-width=".8"/></g>'
+RECIPES[:0] = [
+ ('shop-sell-life-insurance-side', 'laneed', (-20, 380), lambda: BG('shop', 'R') + big(showcase_phones(182, 84) + label(224, 142, 'ประกันชีวิต?', bg='#fff', fg='#c0392b', fs=5.4), 224, 1.06) + sign2(124, 'ขายประกันชีวิต', 'ต้องมีใบอนุญาต', '#c0392b')),
+ ('shop-sell-life-insurance-side', 'larenew', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + certframe(110, 82) + calendar6(150, 82).replace('6 เดือน', '2 เดือน'), 132, 1.15) + sign2(226, 'ใบอนุญาตมีอายุ 1 ปี', 'ต่อก่อนหมด 2 เดือน', '#3d7ea6')),
+ ('shop-sell-life-insurance-side', 'laname', (-20, 380), lambda: BG('shop', 'L') + big(shopclosed(104, 146, 62) + ladder(170), 136, 1.0) + sign2(226, 'ใช้ชื่อ "ประกันชีวิต"', 'ต้องได้รับอนุญาต', '#c0392b')),
+ ('insurance-agent-collect-premium', 'prmissing', (-20, 380), lambda: BG('cosmetic', 'R') + mirror(232, 66) + big(salonchair(222), 222, 1.15) + sign2(124, 'จ่ายเบี้ยผ่านตัวแทน', 'บริษัทร่วมรับผิด', '#2e8a6a')),
+ ('insurance-agent-collect-premium', 'prpolicy', (-20, 380), lambda: BG('condo', 'L') + big(mailbox(126) + teaktable(170, 146, 30) + regmail(156, 98), 140, 1.1) + sign2(226, 'ได้กรมธรรม์แล้ว', '= ถือว่าจ่ายแล้ว', '#2e8a6a')),
+ ('insurance-agent-collect-premium', 'prwho', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 64) + doc2(118, 80, 'หนังสือมอบอำนาจ', '#c0392b') + stopsign(152), 132, 1.15) + sign2(226, 'ไม่มีหนังสือมอบ', 'ห้ามรับเบี้ย', '#c0392b')),
+ ('life-policy-advert-favor', 'brfavor', (-20, 380), lambda: BG('outdoor', 'R') + big(teaktable(218, 146, 70) + brochure(200) + doc2(222, 80, 'กรมธรรม์', '#2e4a7a') + crate(246, 146, w=28, h=18), 218, 1.06) + sign2(124, 'โฆษณาขัดกรมธรรม์', 'ตีความเป็นคุณผู้ซื้อ', '#2e8a6a')),
+ ('life-policy-advert-favor', 'brform', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + doc2(110, 80, 'แบบที่อนุมัติ', '#2e8a6a') + doc2(146, 80, 'ฉบับที่ได้', '#c0392b'), 132, 1.15) + sign2(226, 'กรมธรรม์ผิดแบบ', 'เลือกได้ / เลิกได้', '#e07f1f')),
+ ('life-policy-advert-favor', 'brdelay', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 64) + folders(118, 116) + folders(146, 116), 132, 1.2) + sign2(226, 'ประวิงการจ่ายเงิน', 'ปรับไม่เกิน 5 แสน', '#c0392b')),
+ ('shop-insurance-broker-company', 'bkwho', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + folders(210, 116) + nameplate(240, 116, 'นายหน้า'), 218, 1.08) + sign2(124, 'นายหน้า', 'ไม่ใช่ตัวแทน', '#3d7ea6')),
+ ('shop-insurance-broker-company', 'bkstaff', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + stopsign(118) + idcard(146, 107, -3), 132, 1.2) + sign2(226, 'ไม่มีใบอนุญาต', 'ห้ามชี้ช่องขาย', '#c0392b')),
+ ('shop-insurance-broker-company', 'bkledger', (-20, 380), lambda: BG('office', 'L') + big(filecabinet(118) + filecabinet(152), 136, 1.15) + sign2(226, 'เก็บสมุดบัญชี', 'อย่างน้อย 5 ปี', '#3d7ea6')),
+ ('foreign-insurance-solicit-name', 'fiforeign', (-20, 380), lambda: BG('shop', 'R') + ratesboard(196, 70) + big(counter(186, 72, '#d8f0e4', '#2e7a5a') + brochure(222, 118, 'USD'), 222, 1.08) + sign2(124, 'ชวนซื้อประกันนอก', 'คุกไม่เกิน 6 เดือน', '#c0392b')),
+ ('foreign-insurance-solicit-name', 'fibrochure', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + brochure(120, 116, '?') + stamp(152, 116), 132, 1.2) + sign2(226, 'โบรชัวร์ไม่ผ่านบริษัท', 'ห้ามใช้', '#c0392b')),
+ ('foreign-insurance-solicit-name', 'fiprotect', (-20, 380), lambda: BG('shop', 'L') + big(counter(100, 64, '#f2e2c8', '#8a5a32', y=122) + label(132, 112, 'ไม่ได้ขายประกัน', bg='#fff', fg='#2e8a6a', fs=5.4), 132, 1.15) + sign2(226, 'ร้านทั่วไป', 'ห้ามใช้คำว่าประกันชีวิต', '#e07f1f')),
+ ('ocpb-inspector-visit-shop', 'oivisit', (-20, 380), lambda: BG('cosmetic', 'R') + big(counter(186, 72, '#fde2ec', '#b85a8a') + soaps(206, 112) + idcard(244, 107, -3), 222, 1.08) + sign2(124, 'เก็บตัวอย่าง', 'ไม่ต้องจ่ายเงิน', '#c85a8a')),
+ ('ocpb-inspector-visit-shop', 'oiid', (-20, 380), lambda: BG('shop', 'L') + big(door204(132, 146, 'ร้าน', False) + teaktable(170, 146, 30) + idcard(170, 107, -3), 146, 1.05) + sign2(226, 'ขอดูบัตร', 'เจ้าหน้าที่ต้องแสดง', '#3d7ea6')),
+ ('ocpb-inspector-visit-shop', 'oisearch', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + ledger(112, 98) + doc2(146, 80, 'หนังสือเรียก', '#c0392b'), 132, 1.15) + sign2(226, 'ขัดขวางเจ้าหน้าที่', 'คุกไม่เกิน 1 เดือน', '#c0392b')),
+ ('ocpb-order-documents-shop', 'odletter', (-20, 380), lambda: BG('parts', 'R') + big(teaktable(218, 146, 70) + crackedphones(204) + govenvelope(238), 218, 1.08) + sign2(124, 'ไม่ส่งเอกสาร', 'คุกไม่เกิน 1 เดือน', '#c0392b')),
+ ('ocpb-order-documents-shop', 'odexplain', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 70) + folders(118, 116) + balance(152, 116), 132, 1.15) + sign2(226, 'ร้านมีสิทธิ์', 'ชี้แจงก่อนถูกสั่ง', '#2e8a6a')),
+ ('ocpb-order-documents-shop', 'odignore', (-20, 380), lambda: BG('office', 'L') + big(daydial(132, '10', 'วัน', 146, '#7a5ab0'), 132, 1.5) + sign2(226, 'ไม่เห็นด้วยคำสั่ง', 'อุทธรณ์ใน 10 วัน', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

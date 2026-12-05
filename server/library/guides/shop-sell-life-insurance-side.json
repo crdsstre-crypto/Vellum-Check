@@ -125,8 +125,8 @@
       "panel": {
         "scene": "laname",
         "mood": "scratch+firm+mag+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ใช้ชื่อนี้ **ต้องมีสิทธิ**"
       },
       "items": [

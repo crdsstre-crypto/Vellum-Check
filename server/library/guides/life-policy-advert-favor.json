@@ -130,8 +130,8 @@
       "panel": {
         "scene": "brdelay",
         "mood": "palm+hmm+none+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ประวิงจ่าย **ปรับ ≤ 5 แสน**"
       },
       "items": [

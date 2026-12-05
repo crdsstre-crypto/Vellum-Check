@@ -125,8 +125,8 @@
       "panel": {
         "scene": "bkledger",
         "mood": "up+laugh+money+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เก็บสมุดบัญชี **≥ 5 ปี**"
       },
       "items": [
