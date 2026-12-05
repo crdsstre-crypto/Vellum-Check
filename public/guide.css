@@ -3674,3 +3674,21 @@ html.gd-dark body .gd-ed > .gd-lc:nth-child(12n+1) { box-shadow: inset 0 0 0 1px
 .gd-lay-t.is-plain .gd-lay-ind { transform: translateX(100%); }
 @media (min-width: 1024px) { .gd-lay-t { left: auto; right: 28px; bottom: 28px; transform: translateY(100px); } .gd-lay-t.on { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .gd-lay-t, .gd-lay-ind { transition: opacity .2s; } }
+/* v202 ตัวสลับมุมมอง: ขอบไล่สีทอง-ฟ้า · ตัวชี้มีเงาวาว + แสงวิ่งตอนเปลี่ยน · ไอคอนเด้ง */
+html body .gd-lay-t { padding: 5px; border: 1px solid transparent;
+  background: linear-gradient(180deg, rgba(31, 52, 86, .96), rgba(14, 26, 46, .97)) padding-box,
+    linear-gradient(135deg, rgba(255, 196, 120, .75), rgba(255, 255, 255, .12) 40%, rgba(120, 160, 230, .45)) border-box;
+  box-shadow: 0 18px 40px -12px rgba(6, 14, 30, .75), 0 6px 18px -8px rgba(247, 148, 50, .35), inset 0 1px 0 rgba(255, 255, 255, .08); }
+html body .gd-lay-t button { min-width: 112px; height: 42px; font-size: 14.5px; color: #B9C6D8; letter-spacing: .01em; }
+html body .gd-lay-t button svg { transition: transform .35s cubic-bezier(.3, 1.4, .4, 1); }
+html body .gd-lay-t button[aria-checked="true"] svg { transform: scale(1.12); }
+html body .gd-lay-t button[aria-checked="true"] { text-shadow: 0 1px 0 rgba(255, 255, 255, .35); }
+html body .gd-lay-ind { top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); overflow: hidden;
+  background: linear-gradient(180deg, #FFC676 0%, #F99A36 50%, #EA7B1B 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -2px 4px rgba(170, 70, 0, .25), 0 0 0 1px rgba(255, 200, 130, .45), 0 8px 18px -6px rgba(247, 148, 50, .75); }
+html body .gd-lay-ind::before { content: ''; position: absolute; left: 10%; right: 10%; top: 1px; height: 45%; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0)); }
+html body .gd-lay-ind::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -50%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-18deg); }
+html body .gd-lay-t.shine .gd-lay-ind::after { animation: gdLayShine .7s .15s ease; }
+@keyframes gdLayShine { to { left: 120%; } }
+html body .gd-lay-t.is-plain .gd-lay-ind { transform: translateX(100%); }
+@media (prefers-reduced-motion: reduce) { html body .gd-lay-t.shine .gd-lay-ind::after { animation: none; } }

@@ -2860,7 +2860,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F2A04A; color: #1b
       const anchor = [...document.querySelectorAll('.gd-grid[data-ed] > .gd-lc')].find(a => a.getBoundingClientRect().bottom > 120);
       document.querySelectorAll('.gd-grid[data-ed]').forEach(g => g.classList.toggle('gd-ed', !p));
       anchor?.scrollIntoView({ block: 'start' }); scrollBy(0, -130);
-      paint();
+      paint(); box.classList.remove('shine'); void box.offsetWidth; box.classList.add('shine');
     });
     paint(); document.body.appendChild(box);
     let raf = 0;
