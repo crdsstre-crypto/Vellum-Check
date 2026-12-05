@@ -1288,3 +1288,38 @@ body.vp-on { overflow: hidden; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 13'%3E%3Cpath d='M2 .5h5.6L10.5 3.4V11a1.5 1.5 0 0 1-1.5 1.5H2A1.5 1.5 0 0 1 .5 11V2A1.5 1.5 0 0 1 2 .5Z' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M3 6h6M3 8.2h6M3 10.4h4' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 13'%3E%3Cpath d='M2 .5h5.6L10.5 3.4V11a1.5 1.5 0 0 1-1.5 1.5H2A1.5 1.5 0 0 1 .5 11V2A1.5 1.5 0 0 1 2 .5Z' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M3 6h6M3 8.2h6M3 10.4h4' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 html.gd-dark .lb-brow .m-sec, html.gd-dark .lb-book-m .m-sec { color: #A9C2EA; background: rgba(124, 155, 203, .12); border-color: rgba(124, 155, 203, .3); }
+/* ===== Statistics & Trust bar (หน้าแรกคลัง): กระจกขาว · ตัวเลขเด่น · ไอคอนขยับเบา ๆ ===== */
+.lb-trust { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 0; padding: 6px; margin: 6px 0 24px; border-radius: 24px; border: 1px solid rgba(20, 32, 46, .07); background: linear-gradient(160deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .78)); -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2); box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 18px 40px -18px rgba(14, 26, 43, .22), 0 4px 12px rgba(14, 26, 43, .04); }
+.lb-trust .lb-tr-i { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 19px; border: 0; transition: transform .35s cubic-bezier(.2, .7, .2, 1), background .3s, box-shadow .35s; }
+.lb-trust .lb-tr-i + .lb-tr-i { padding-left: 18px; border-left: 0; }
+.lb-trust .lb-tr-i + .lb-tr-i::before { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 1px; background: linear-gradient(180deg, transparent, rgba(20, 32, 46, .12), transparent); }
+.lb-trust .lb-tr-ic { width: 48px; height: 48px; border-radius: 15px; background: linear-gradient(145deg, #FFF3E2, #FFE4C2); color: #C9640F; box-shadow: 0 1px 0 #fff inset, 0 6px 14px -6px rgba(232, 121, 26, .45); transition: transform .45s cubic-bezier(.2, .8, .2, 1.3); }
+.lb-trust .lb-tr-ic.g { background: linear-gradient(145deg, #EAF7F1, #D3EFE2); color: #1E7C59; box-shadow: 0 1px 0 #fff inset, 0 6px 14px -6px rgba(30, 124, 89, .4); }
+.lb-trust .lb-tr-ic .lb-ic { width: 24px; height: 24px; stroke-width: 1.7; }
+.lb-tr-t { display: grid; line-height: 1.25; min-width: 0; }
+.lb-trust .lb-tr-t b { font: 800 28px/1.05 var(--ui); letter-spacing: -.01em; color: #14202E; margin: 0; font-variant-numeric: tabular-nums; }
+.lb-trust .lb-tr-i + .lb-tr-i .lb-tr-t b { font-size: 22px; line-height: 1.2; }
+.lb-tr-t em { font-style: normal; font-weight: 700; font-size: 14px; color: #B85A0C; margin-top: 2px; }
+.lb-tr-ic.g + .lb-tr-t em { color: #1E7C59; }
+.lb-trust .lb-tr-t small { display: block; margin-top: 3px; font-size: 12px; color: #7A8597; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-trust .lb-legend { grid-column: 1 / -1; justify-content: center; margin: 2px 0 0; padding: 10px 8px 8px; border-top: 1px solid rgba(20, 32, 46, .06); }
+@media (hover: hover) {
+  .lb-trust .lb-tr-i:hover { transform: translateY(-3px); background: #fff; box-shadow: 0 14px 28px -16px rgba(14, 26, 43, .35); }
+  .lb-trust .lb-tr-i:hover .lb-tr-ic { transform: translateY(-2px) rotate(-6deg) scale(1.06); }
+  .lb-trust .lb-tr-i:hover .lb-tr-ic.g { transform: translateY(-2px) scale(1.08); }
+}
+@media (min-width: 900px) { .lb-trust { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; } .lb-trust .lb-legend { grid-column: auto; border-top: 0; align-self: center; display: grid; grid-template-columns: auto auto; gap: 6px; padding: 6px 16px; position: relative; } .lb-trust .lb-legend::before { content: ""; position: absolute; left: 0; top: 10%; bottom: 10%; width: 1px; background: linear-gradient(180deg, transparent, rgba(20, 32, 46, .12), transparent); } }
+@media (max-width: 899.98px) { .lb-trust .lb-legend { display: none; } }
+@media (max-width: 560px) {
+  .lb-trust { padding: 4px; border-radius: 22px; margin: 4px 0 18px; }
+  .lb-trust .lb-tr-i { gap: 10px; padding: 12px 10px; }
+  .lb-trust .lb-tr-i + .lb-tr-i { padding-left: 12px; }
+  .lb-trust .lb-tr-ic { width: 40px; height: 40px; border-radius: 13px; }
+  .lb-trust .lb-tr-ic .lb-ic { width: 21px; height: 21px; }
+  .lb-trust .lb-tr-t b { font-size: 24px; } .lb-trust .lb-tr-i + .lb-tr-i .lb-tr-t b { font-size: 18px; }
+  .lb-tr-t em { font-size: 12.5px; } .lb-trust .lb-tr-t small { font-size: 10.5px; white-space: normal; }
+}
+@media (max-width: 360px) { .lb-trust .lb-tr-ic { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lb-trust .lb-tr-i, .lb-trust .lb-tr-ic { transition: none; } }
+html.gd-dark .lb-trust { background: linear-gradient(160deg, rgba(26, 34, 48, .92), rgba(20, 28, 40, .85)); border-color: #2B3749; }
+html.gd-dark .lb-trust .lb-tr-t b { color: #F2F5F9; } html.gd-dark .lb-trust .lb-tr-i:hover { background: #1F2A3B; }
