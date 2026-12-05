@@ -1154,7 +1154,7 @@ def BG(theme, lay='L'):
      'gold': '<rect x="0" y="0" width="360" height="146" fill="#c0392b" opacity=".10"/>' + _wain('#7a1e1e', .08) + _goldbanner(M) + _goldcase(M, 80) + plant(P, 146, .7),
      'bakery': _awning('#a8603a', '#fff4e0') + _breadshelf(M, 80),
      'noodle': _awning('#c0392b', '#fff4e0') + _menuboard(M, 'ก๋วยเตี๋ยว') + _bigpot(M + (44 if lay == 'L' else -44)),
-     'cosmetic': '<rect x="0" y="0" width="360" height="146" fill="#f29ab8" opacity=".10"/>' + _mirror(M - 18) + _bottleshelf(M + 30 if lay == 'L' else M - 30, 56),
+     'cosmetic': '<rect x="0" y="0" width="360" height="146" fill="#f29ab8" opacity=".10"/>' + (_mirror(M - 18) + _bottleshelf(M + 30, 56) if lay == 'L' else _bottleshelf(176, 60)),
      'parts': _wain('#3a4a5a', .07) + _pegboard(M, 80) + _tires(P),
     }[theme]
     return '<g opacity=".8">' + t + '</g>'
@@ -1412,6 +1412,31 @@ RECIPES[:0] = [
  ('accounts-lost-books-presumption', 'alkeep', (-20, 380), lambda: BG('office', 'R') + big(daydial(212, '15', 'วัน', 146, '#3d7ea6'), 212, 1.3) + sign2(124, 'สมุดบัญชีหาย', 'แจ้งใน 15 วัน', '#3d7ea6')),
  ('accounts-lost-books-presumption', 'alpresume', (-20, 380), lambda: BG('office', 'L') + big(archive_shelf(118, 80, 70, 3), 152, 1.22) + sign2(226, 'เก็บไม่ปลอดภัย', 'ถูกสันนิษฐานว่าผิด', '#c0392b')),
  ('accounts-lost-books-presumption', 'alpublic', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 64) + filestack(134, 116) + magnifier(174, 110, 6, 80), 152, 1.22) + sign2(226, 'งบที่ยื่นแล้ว', 'คนนอกขอดูได้', '#2e8a6a')),
+]
+
+# ชุด v12 (เรื่อง 636–642)
+RECIPES[:0] = [
+ ('cosmetic-advert-claims', 'kaclaim', (-20, 380), lambda: BG('cosmetic', 'R') + big(teaktable(218, 146, 60) + soaps(218, 116), 218, 1.08) + sign2(124, 'อ้างรักษาสิว', 'ห้ามโฆษณา', '#c0392b')),
+ ('cosmetic-advert-claims', 'kaprove', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(126, 146, 60) + cashstack(126, 116, 'รายวัน'), 126, 1.15) + sign2(226, 'ไม่ทำตามคำสั่ง', 'ถูกปรับรายวัน', '#c0392b')),
+ ('cosmetic-advert-claims', 'kastop', (-20, 380), lambda: BG('office', 'L') + big(daydial(134, '60', 'วัน', 146, '#2e8a6a'), 134, 1.5) + sign2(226, 'ยื่นขอแล้วไม่ตอบ', '60 วัน = ผ่าน', '#2e8a6a')),
+ ('cosmetic-notify-refused-appeal', 'kdname', (-20, 380), lambda: BG('cosmetic', 'R') + big(teaktable(218, 146, 60) + soaps(206, 116) + doc2(234, 80, 'ชื่อสินค้า', '#c0392b'), 218, 1.08) + sign2(124, 'ชื่อโอ้อวด', 'ไม่รับจดแจ้ง', '#c0392b')),
+ ('cosmetic-notify-refused-appeal', 'kdlost', (-20, 380), lambda: BG('gov', 'L') + big(daydial(134, '15', 'วัน', 146, '#3d7ea6'), 134, 1.5) + sign2(226, 'ใบจดแจ้งหาย', 'ขอใบแทนใน 15 วัน', '#3d7ea6')),
+ ('cosmetic-notify-refused-appeal', 'kdappeal', (-20, 380), lambda: BG('gov', 'L') + big(daydial(134, '30', 'วัน', 146, '#7a5ab0'), 134, 1.5) + sign2(226, 'ไม่เห็นด้วย', 'อุทธรณ์ใน 30 วัน', '#7a5ab0')),
+ ('cosmetic-produce-as-notified', 'kpsame', (-20, 380), lambda: BG('cosmetic', 'R') + big(teaktable(218, 146, 60) + bowls(208, 116, 2) + doc2(234, 80, 'สูตร', '#c85a8a'), 218, 1.08) + sign2(124, 'สูตรต้อง', 'ตรงที่จดแจ้ง', '#c85a8a')),
+ ('cosmetic-produce-as-notified', 'kporder', (-20, 380), lambda: BG('outdoor', 'L') + big(factorywall(150, 146, 96), 152, 1.0) + sign2(226, 'สั่งแก้ไข', 'ประกาศชื่อได้', '#c0392b')),
+ ('cosmetic-produce-as-notified', 'kprevoke', (-20, 380), lambda: BG('warehouse', 'L') + big(crate(140, 146, w=44, h=28) + crate(150, 118, w=34, h=24) + seizetag(150, 112), 152, 1.22) + sign2(226, 'ผลิตหลังเพิกถอน', 'คุกไม่เกิน 1 ปี', '#c0392b')),
+ ('cosmetic-revoked-drug-claim', 'kvwhy', (-20, 380), lambda: BG('cosmetic', 'R') + big(teaktable(218, 146, 60) + soaps(206, 116) + stamp(242, 116), 218, 1.08) + sign2(124, 'อ้างว่าเป็นยา', 'ถูกเพิกถอนได้', '#c0392b')),
+ ('cosmetic-revoked-drug-claim', 'kvmail', (-20, 380), lambda: BG('condo', 'L') + big(mailbox(152), 152, 1.22) + sign2(226, 'ส่งไปรษณีย์', 'ครบ 7 วัน = ได้รับ', '#3d7ea6')),
+ ('cosmetic-revoked-drug-claim', 'kvappeal', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(126, 146, 60) + doc2(108, 80, 'คำสั่ง', '#c0392b') + stamp(146, 116), 126, 1.15) + sign2(226, 'อุทธรณ์แล้ว', 'คำสั่งยังบังคับ', '#c0392b')),
+ ('cosmetic-inspector-recall', 'kiwho', (-20, 380), lambda: BG('cosmetic', 'R') + big(teaktable(218, 146, 60) + idcard(218, 107, -3), 218, 1.08) + sign2(124, 'ขอดูบัตร', 'ก่อนให้ตรวจ', '#3d7ea6')),
+ ('cosmetic-inspector-recall', 'kirecall', (-20, 380), lambda: BG('warehouse', 'L') + big(sealedbox(140, 146, 40, 28) + sealedbox(166, 146, 30, 22), 152, 1.22) + sign2(226, 'ฝ่าฝืนคำสั่งเรียกคืน', 'คุกไม่เกิน 6 เดือน', '#c0392b')),
+ ('cosmetic-inspector-recall', 'kiback', (-20, 380), lambda: BG('gov', 'L') + big(daydial(134, '90', 'วัน', 146, '#2e8a6a'), 134, 1.5) + sign2(226, 'ขอของคืน', 'อย่าเกิน 90 วัน', '#2e8a6a')),
+ ('cosmetic-export-import-check', 'keexport', (-20, 380), lambda: BG('warehouse', 'R') + big(crate(206, 146, w=40, h=26) + crate(214, 120, w=30, h=22) + globe(240, 110, 11), 218, 1.08) + sign2(124, 'ของส่งออก', 'ก็ต้องจดแจ้ง', '#3d7ea6')),
+ ('cosmetic-export-import-check', 'keleft', (-20, 380), lambda: BG('shop', 'L') + big(counter(112, 80, '#fde2ec', '#b85a8a') + soaps(140, 112), 152, 1.22) + sign2(226, 'ของส่งออก', 'ห้ามขายในไทย', '#c0392b')),
+ ('cosmetic-export-import-check', 'kereport', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + doc2(130, 80, 'รายงาน', '#7a5ab0') + calendar6(160, 82).replace('6 เดือน', '30 วัน'), 152, 1.22) + sign2(226, 'ไม่ส่งรายงาน', 'คุกไม่เกิน 2 เดือน', '#7a5ab0')),
+ ('food-factory-license-3yr', 'fqneed', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(218, 146, 60) + certframe(196, 82) + foodbox(240, 116), 218, 1.08) + sign2(124, 'โรงงานอาหาร', 'ต้องมีใบอนุญาต', '#2e8a6a')),
+ ('food-factory-license-3yr', 'fqexpire', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + calendar6(126, 82).replace('6 เดือน', '31 ธ.ค.') + certframe(164, 82), 152, 1.22) + sign2(226, 'ใบอนุญาตใช้ได้', 'ถึง 31 ธ.ค. ปีที่ 3', '#3d7ea6')),
+ ('food-factory-license-3yr', 'fqstaff', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(152, 146, 64) + bowls(140, 116, 2) + idcard(174, 107, -3), 152, 1.22) + sign2(226, 'ลูกจ้างทำผิด', 'เจ้าของรับผิดด้วย', '#c0392b')),
 ]
 
 def esc(s):

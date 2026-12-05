@@ -135,8 +135,8 @@
       "panel": {
         "scene": "kastop",
         "mood": "bow+think+none+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่ตอบ 60 วัน **= ผ่าน**"
       },
       "items": [

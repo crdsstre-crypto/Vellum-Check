@@ -11,8 +11,9 @@ def run(tag, rows, keep):
             o=f"big(daydial({dx}, '{n}', '{u}', 146, '{c}'), {dx}, {k})"
         else:
             k=1.22 if lay=='L' else 1.08; ox=152 if lay=='L' else 196
+            if '@' in obj: obj,ox=obj.rsplit('@',1)
             if '|' in obj: obj,k=obj.split('|')
-            if '@' in obj: obj,ox=obj.split('@')
+            if '|' in str(ox): ox,k=ox.split('|')
             o=f"big({obj}, {ox}, {k})"
         blk+=f" ('{sl}', '{sc}', {z}, lambda: BG('{th}', '{lay}') + {o} + sign2({sx}, '{t1}', '{t2}', '{c}')),\n"
     kept=[]
