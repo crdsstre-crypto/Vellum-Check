@@ -1374,3 +1374,55 @@ html.gd-dark .gd-intro { background: #131D2B; border-color: #273447; box-shadow:
 .lb-name .gd-nv-tag { display: inline-block; margin-left: 2px; font-size: 12.5px; font-weight: 700; line-height: 1.6; color: #1b1006; background: #FFD7A8; border-radius: 999px; padding: 1px 10px; vertical-align: 2px; }
 .lb-mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(145deg, #FFB25C, #EE7A12); box-shadow: 0 4px 12px rgba(240,138,36,.35), inset 0 1px 0 rgba(255,255,255,.45); font-size: 19px; }
 @media (max-width: 520px) { .lb-name .gd-nv-tag { font-size: 11.5px; padding: 1px 8px; } }
+
+/* ===== v49: Feature Card "ฉบับในคลัง · ทุกฉบับบอกที่มา" — ทองแชมเปญ | เขียวมินต์ ===== */
+@keyframes lbfIn { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+@keyframes lbfFloat { 50% { transform: translateY(-4px); } }
+@keyframes lbfSweep { 0%, 70% { transform: translateX(-120%) skewX(-18deg); } 100% { transform: translateX(260%) skewX(-18deg); } }
+@keyframes lbfGlow { 50% { opacity: 1; } }
+.lb-trust.lb-feat { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; margin: 6px 0 22px; border-radius: 26px; border: 0; background: none; box-shadow: 0 2px 4px rgba(23,42,69,.04), 0 14px 34px rgba(23,42,69,.09), 0 30px 60px -30px rgba(200,130,40,.25); isolation: isolate; animation: lbfIn .7s .1s cubic-bezier(.2,.8,.3,1) both; }
+.lb-trust.lb-feat::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: 27px; background: linear-gradient(100deg, rgba(247,180,90,.75), rgba(255,255,255,.6) 50%, rgba(80,200,140,.7)); opacity: .55; animation: lbfGlow 4s ease-in-out infinite; }
+.lb-trust.lb-feat > .lb-f { position: relative; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 14px 14px 14px 10px; overflow: hidden; transition: transform .2s; -webkit-tap-highlight-color: transparent; }
+.lb-trust.lb-feat > .lb-f-gold { border-radius: 26px 0 0 26px; background: radial-gradient(120% 120% at 0% 0%, #FFF6E2 0%, #FFE9C4 55%, #FDDCA6 100%); }
+.lb-trust.lb-feat > .lb-f-mint { border-radius: 0 26px 26px 0; background: radial-gradient(120% 120% at 100% 0%, #F1FCF6 0%, #DDF5E8 55%, #C7EDD9 100%); }
+.lb-trust.lb-feat > .lb-f-mint::before { content: ""; position: absolute; left: 0; top: 16%; bottom: 16%; width: 1px; background: linear-gradient(transparent, rgba(255,255,255,.95), transparent); }
+.lb-trust.lb-feat > .lb-f::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); transform: translateX(-120%) skewX(-18deg); animation: lbfSweep 7s 1.2s ease-in-out infinite; pointer-events: none; }
+.lb-trust.lb-feat > .lb-f-mint::after { animation-delay: 1.8s; }
+.lb-trust.lb-feat > .lb-f:active { transform: scale(.98); }
+.lb-f-art { position: relative; flex: none; display: grid; place-items: center; width: 64px; height: 64px; }
+.lb-f-halo { position: absolute; inset: 2px; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,130,.9), rgba(255,200,110,0) 70%); }
+.lb-f-mint .lb-f-halo { background: radial-gradient(circle, rgba(150,235,190,.9), rgba(150,235,190,0) 70%); }
+.lb-f-svg { position: relative; width: 62px; height: 62px; filter: drop-shadow(0 6px 8px rgba(120,70,10,.18)); animation: lbfFloat 4.5s ease-in-out infinite; }
+.lb-f-mint .lb-f-svg { filter: drop-shadow(0 6px 8px rgba(15,90,55,.2)); animation-delay: -2.2s; }
+.lb-f-t { min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.lb-trust.lb-feat .lb-f-t b { margin: 0; font: 800 30px/1.05 var(--ui); letter-spacing: -.01em; color: #172A45; font-variant-numeric: tabular-nums; }
+.lb-trust.lb-feat .lb-f-mint .lb-f-t b { font-size: 20px; line-height: 1.35; color: #0F3D2A; }
+.lb-f-t em { margin-top: 2px; font-style: normal; font-size: 14px; font-weight: 800; color: #B35A08; }
+.lb-f-mint .lb-f-t em { color: #178257; }
+.lb-f-t small { margin-top: 2px; font-size: 12px; color: #7A6A55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-f-mint .lb-f-t small { color: #4E7363; }
+.lb-trust.lb-feat .lb-legend { display: none; }
+@media (hover: hover) { .lb-trust.lb-feat:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(23,42,69,.05), 0 20px 40px rgba(23,42,69,.11), 0 30px 60px -28px rgba(200,130,40,.3); } .lb-trust.lb-feat { transition: transform .25s, box-shadow .25s; } }
+@media (min-width: 900px) {
+  .lb-trust.lb-feat { grid-template-columns: 1fr 1fr auto; background: #fff; }
+  .lb-trust.lb-feat > .lb-f { padding: 18px 22px 18px 16px; gap: 16px; }
+  .lb-trust.lb-feat > .lb-f-mint { border-radius: 0; }
+  .lb-f-art { width: 76px; height: 76px; } .lb-f-svg { width: 74px; height: 74px; }
+  .lb-trust.lb-feat .lb-f-t b { font-size: 34px; } .lb-trust.lb-feat .lb-f-mint .lb-f-t b { font-size: 23px; }
+  .lb-trust.lb-feat .lb-legend { display: grid; grid-template-columns: auto auto; align-content: center; gap: 6px; margin: 0; padding: 14px 20px; border-radius: 0 26px 26px 0; background: rgba(255,255,255,.9); }
+}
+@media (max-width: 380px) {
+  .lb-trust.lb-feat > .lb-f { gap: 8px; padding: 12px 10px 12px 6px; }
+  .lb-f-art { width: 50px; height: 50px; } .lb-f-svg { width: 48px; height: 48px; }
+  .lb-trust.lb-feat .lb-f-t b { font-size: 25px; } .lb-trust.lb-feat .lb-f-mint .lb-f-t b { font-size: 17px; }
+  .lb-f-t em { font-size: 13px; } .lb-f-t small { font-size: 11px; }
+}
+html.gd-dark .lb-trust.lb-feat > .lb-f-gold { background: radial-gradient(120% 120% at 0% 0%, #33261A, #241B12); }
+html.gd-dark .lb-trust.lb-feat > .lb-f-mint { background: radial-gradient(120% 120% at 100% 0%, #16302A, #10221C); }
+html.gd-dark .lb-trust.lb-feat .lb-f-t b { color: #F2F5F9; } html.gd-dark .lb-f-t small { color: #A9B4C4; } html.gd-dark .lb-trust.lb-feat .lb-legend { background: #131D2B; }
+@media (prefers-reduced-motion: reduce) { .lb-trust.lb-feat, .lb-trust.lb-feat::before, .lb-f-svg, .lb-trust.lb-feat > .lb-f::after { animation: none; } .lb-trust.lb-feat > .lb-f::after { display: none; } }
+@media (max-width: 899px) {
+  .lb-trust.lb-feat > .lb-f { gap: 8px; padding: 12px 10px 12px 6px; }
+  .lb-f-art { width: 54px; height: 54px; } .lb-f-svg { width: 52px; height: 52px; }
+  .lb-f-t small { white-space: normal; overflow: visible; line-height: 1.35; }
+}
