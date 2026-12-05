@@ -3705,3 +3705,10 @@ html body .gd-lay-t.is-mini > :not(.gd-lay-mini) { display: none; }
 html body .gd-lay-t.is-mini .gd-lay-mini { display: grid; place-items: center; min-width: 0; width: 44px; height: 44px; padding: 0; border-radius: 50%; color: #FFB35C; }
 html body .gd-lay-t.is-mini .gd-lay-mini svg { width: 20px; height: 20px; }
 @media (min-width: 1024px) { html body .gd-lay-t.is-mini { right: 28px; } }
+/* v204 สรุปใน 30 วินาที: เลขลำดับ/ไอคอนหน้าแต่ละข้อเห็นชัด (โหมดมืดเดิมจางจนมองไม่เห็น) */
+html body .gd-sum .gd-si { width: 26px; height: 26px; border-radius: 9px; font-size: 13.5px; font-weight: 800; line-height: 1; color: #fff; border: 0;
+  background: linear-gradient(180deg, #FFB35C, #EC7A17); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 3px 8px -3px rgba(236, 122, 23, .6); }
+html body .gd-sum li.k-t .gd-si { background: linear-gradient(180deg, #6E9BE6, #3F6FC4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 3px 8px -3px rgba(63, 111, 196, .6); }
+html body .gd-sum li.k-m .gd-si { background: linear-gradient(180deg, #3CC08E, #249B70); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 3px 8px -3px rgba(36, 155, 112, .6); }
+html body .gd-sum li.k-w .gd-si { background: linear-gradient(180deg, #EF6B6B, #C94343); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 3px 8px -3px rgba(201, 67, 67, .6); }
+html.gd-dark body .gd-sum .gd-si { border: 0; }
