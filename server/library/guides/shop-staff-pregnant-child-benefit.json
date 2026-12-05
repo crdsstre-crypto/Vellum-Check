@@ -125,8 +125,8 @@
       "panel": {
         "scene": "bbchild",
         "mood": "shrug+hopeful+calendar+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "สงเคราะห์บุตร → **≥ 12 เดือน**"
       },
       "items": [

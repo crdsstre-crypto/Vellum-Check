@@ -2087,6 +2087,57 @@ RECIPES[:0] = [
  ('shop-no-fire-during-demands', 'nfstrike', (-20, 380), lambda: BG('outdoor', 'L') + big(cone(108) + cone(152) + hazardtape(108, 136, 44, 0), 130, 1.15) + sign2(226, 'ระหว่างนี้ลูกจ้าง', 'ห้ามนัดหยุดงาน', '#c0392b')),
 ]
 
+# ชุด v25 (เรื่อง 545–551)
+def sportsrack(x, y=146):
+    return shadow(x, y, 26, .14) + f'<path d="M{x-26} {y}v-50h52v50" stroke="#8a8f9a" stroke-width="2" fill="none"/><path d="M{x-26} {y-26}h52" stroke="#8a8f9a" stroke-width="2"/>' + ''.join(f'<circle cx="{x-16+i*16}" cy="{y-34}" r="7" fill="{c}"/>' for i, c in enumerate(['#e8833a', '#fff', '#f2c832'])) + f'<path d="M{x-12} {y-34}h8M{x+16} {y-38}v8" stroke="#2a2a32" stroke-width=".8"/>' + ''.join(f'<rect x="{x-20+i*14}" y="{y-12}" width="10" height="10" rx="2" fill="{c}"/>' for i, c in enumerate(['#3d7ea6', '#e85a5a', '#2e8a6a']))
+def flybills(x, y):
+    return ''.join(f'<g transform="rotate({(-18,12,-6)[i]} {x+i*16} {y+i*6})"><rect x="{x+i*16-8}" y="{y+i*6-6}" width="16" height="12" fill="#fff" stroke="#c8bfae" stroke-width=".6"/><path d="M{x+i*16-5} {y+i*6-2}h10M{x+i*16-5} {y+i*6+1}h7" stroke="#e85a5a" stroke-width="1"/></g>' for i in range(3))
+def pinkbook(x, y=116):
+    return f'<g transform="rotate(-6 {x} {y-8})"><g filter="{SH}"><rect x="{x-11}" y="{y-16}" width="22" height="16" rx="1.5" fill="#f2a0c0"/></g><rect x="{x-11}" y="{y-16}" width="4" height="16" fill="#e07aa0"/><circle cx="{x+2}" cy="{y-8}" r="3" fill="#fff"/></g>'
+def ambulance(x, y=146):
+    return van(x, y, '#ffffff') + f'<path d="M{x-34} {y-26}h60" stroke="#c0392b" stroke-width="3"/><path d="M{x-14} {y-42}h6v-4h4v4h6v4h-6v4h-4v-4h-6z" fill="#c0392b"/><rect x="{x+2}" y="{y-56}" width="10" height="4" rx="1.5" fill="#e85a5a"/>'
+def crib(x, y=146):
+    return shadow(x, y, 22, .14) + f'<rect x="{x-24}" y="{y-34}" width="48" height="4" fill="#e8c8a0"/><rect x="{x-24}" y="{y-12}" width="48" height="4" fill="#e8c8a0"/>' + ''.join(f'<path d="M{x-22+i*6} {y-30}v18" stroke="#e8c8a0" stroke-width="1.6"/>' for i in range(8)) + f'<path d="M{x-24} {y}v-36M{x+24} {y}v-36" stroke="#c8a070" stroke-width="3"/><path d="M{x-16} {y-14}q16-8 32 0" fill="#cfe6f5"/>'
+def babybottle(x, y=116):
+    return f'<rect x="{x-4}" y="{y-14}" width="8" height="14" rx="2" fill="#f6f6f2" stroke="#c8d0d8" stroke-width=".6"/><path d="M{x-3} {y-14}l1-4h4l1 4z" fill="#f2c88a"/><path d="M{x-4} {y-6}h8" stroke="#8ab0d8"/>'
+def flooded_shop(x, y=146):
+    return shopclosed(x, y, 80) + watermark(x-6, x+86, y-30)
+def survey_counter(x0, w=80):
+    return counter(x0, w, '#d8b890', '#6a4a32') + espresso(x0+20, 112) + doc2(x0+42, 74, 'แบบสำรวจ', '#3d7ea6')
+def eraser(x, y=116):
+    return f'<rect x="{x-6}" y="{y-5}" width="12" height="5" rx="1" fill="#f2a0b0"/><rect x="{x}" y="{y-5}" width="6" height="5" rx="1" fill="#3d7ea6"/>'
+def stripestall(x, y=146):
+    return stall(x, y, '#3d9ac8')
+def parallelbars(x, y=146):
+    return shadow(x, y, 30, .12) + f'<path d="M{x-30} {y-26}h60M{x-30} {y-34}h60" stroke="#8a8f9a" stroke-width="3" stroke-linecap="round"/>' + ''.join(f'<path d="M{x-28+i*56} {y}v-36" stroke="#5a5f6a" stroke-width="2.4"/>' for i in range(2)) + f'<circle cx="{x+40}" cy="{y-8}" r="8" fill="#e8833a"/>'
+def twoforms(x, y=116):
+    return doc2(x-34, y-38, 'เงินป่วย', '#3d7ea6') + doc2(x+4, y-38, 'ทุพพลภาพ', '#7a5ab0') + f'<path d="M{x+16} {y-8}l3 3 6-7" stroke="#2e8a6a" stroke-width="2" fill="none"/>'
+def bwphoto(x, y):
+    return f'<g filter="{SH}"><rect x="{x-20}" y="{y}" width="40" height="28" rx="1" fill="#3a2a20"/></g><rect x="{x-17}" y="{y+3}" width="34" height="22" fill="#d8d4cc"/>' + ''.join(f'<circle cx="{x-10+i*10}" cy="{y+11}" r="3.4" fill="#8a8580"/><path d="M{x-15+i*10} {y+25}q5-9 10 0z" fill="#8a8580"/>' for i in range(3))
+RECIPES[:0] = [
+ ('shop-company-director-sso-settle', 'cpdirector', (-20, 380), lambda: BG('shop', 'R') + big(sportsrack(214), 214, 1.15) + sign2(124, 'กรรมการสั่งการ', 'ต้องรับโทษด้วย', '#c0392b')),
+ ('shop-company-director-sso-settle', 'cpsettle', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 64) + doc2(114, 80, 'เปรียบเทียบปรับ', '#2e4a7a') + cashstack(150, 116, 'ค่าปรับ'), 132, 1.15) + sign2(226, 'จ่ายใน 30 วัน', 'คดีเลิกกัน', '#2e8a6a')),
+ ('shop-company-director-sso-settle', 'cpleak', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 64) + folders(116, 116) + payslips(146, 116, 3), 132, 1.15) + sign2(226, 'ข้อมูลร้านรั่ว', 'ผู้ทำมีโทษ', '#c0392b')),
+ ('shop-staff-pregnant-child-benefit', 'bbbirth', (-20, 380), lambda: BG('shop', 'R') + big(counter(186, 72, '#f6d0dc', '#c85a8a') + bucket(204, 118, '#f29ab8') + pinkbook(236), 222, 1.06) + sign2(124, 'คลอดบุตร', 'ฝากครรภ์ถึงทารก', '#c85a8a')),
+ ('shop-staff-pregnant-child-benefit', 'bbhospital', (-20, 380), lambda: BG('gov', 'L') + crossplate(118, 80) + big(ambulance(138), 138, 1.0) + sign2(226, 'รักษานอกสิทธิ', 'ได้เงินทดแทนตามอัตรา', '#3d7ea6')),
+ ('shop-staff-pregnant-child-benefit', 'bbchild', (-20, 380), lambda: BG('home', 'L') + big(crib(118).replace('#e8c8a0', '#c8945a').replace('#c8a070', '#8a5a32') + teaktable(164, 146, 30) + babybottle(164), 136, 1.1) + sign2(226, 'สงเคราะห์บุตร', 'ส่งสมทบ ≥ 12 เดือน', '#2e8a6a')),
+ ('shop-flood-sso-deadline-extension', 'fdext', (-20, 380), lambda: BG('outdoor', 'R') + big(flooded_shop(176) + daydial(258, '15', 'วัน', 146, '#3d7ea6'), 222, 1.0) + sign2(124, 'มีเหตุจำเป็น', 'ขอขยายใน 15 วัน', '#3d7ea6')),
+ ('shop-flood-sso-deadline-extension', 'fdfl', (-20, 380), lambda: BG('shop', 'L') + water(80, 200, 136) + big(teaktable(132, 146, 60) + calendar6(118, 82).replace('6 เดือน', 'ครบกำหนด') + pail(160, 116), 132, 1.1) + sign2(226, 'ขยายเวลาแล้ว', 'แต่เงินเพิ่มยังนับ', '#e07f1f')),
+ ('shop-flood-sso-deadline-extension', 'fdcut', (-20, 380), lambda: BG('outdoor', 'L') + big(woodhouse(132, 146, 60) + watermark(96, 170, 128), 132, 1.0) + sign2(226, 'เขตภัยพิบัติ', 'ลดเงินสมทบ ≤ 6 เดือน', '#2e8a6a')),
+ ('sso-survey-form-shop-owner', 'svform', (-20, 380), lambda: BG('menu:คาเฟ่', 'R') + big(survey_counter(184, 80), 222, 1.06) + sign2(124, 'ไม่ส่งแบบสำรวจคืน', 'ปรับไม่เกิน 5,000', '#c0392b')),
+ ('sso-survey-form-shop-owner', 'svfalse', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 64) + payslips(112, 116, 2) + doc2(140, 80, 'แบบสำรวจ', '#3d7ea6') + eraser(164), 132, 1.15) + sign2(226, 'กรอกเท็จ', 'คุกไม่เกิน 6 เดือน', '#c0392b')),
+ ('sso-survey-form-shop-owner', 'svsecret', (-20, 380), lambda: BG('gov', 'L') + big(safe(132) + teaktable(176, 146, 30) + sealedbox(162, 116, 24, 16), 140, 1.1) + sign2(226, 'ข้อมูลแบบสำรวจ', 'เป็นความลับ', '#2e8a6a')),
+ ('ex-shop-staff-section39-continue', 'q39join', (-20, 380), lambda: BG('outdoor', 'R') + big(stripestall(214), 214, 1.08) + sign2(124, 'ส่งมาแล้ว ≥ 12 เดือน', 'สมัคร ม.39 ใน 6 เดือน', '#3d7ea6')),
+ ('ex-shop-staff-section39-continue', 'q39end', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(132, 146, 64) + crosscal(110, 78), 132, 1.15) + sign2(226, 'ไม่ส่ง 3 เดือนติด', 'สิ้นสภาพ', '#c0392b')),
+ ('ex-shop-staff-section39-continue', 'q39count', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 64) + book(112, 104, 22, 12, '#3d7ea6', 'ม.33') + book(140, 104, 22, 12, '#2e8a6a', 'ม.39'), 132, 1.2) + sign2(226, 'ม.33 + ม.39', 'นับรวมทุกช่วง', '#2e8a6a')),
+ ('shop-staff-disability-benefit', 'dsbcheck', (-20, 380), lambda: BG('parts', 'R') + big(teaktable(218, 146, 70) + folders(206, 116) + calendar6(232, 82).replace('6 เดือน', '15 เดือน'), 218, 1.06) + sign2(124, 'ส่งสมทบ ≥ 3 เดือน', 'ใน 15 เดือนก่อน', '#3d7ea6')),
+ ('shop-staff-disability-benefit', 'dsbcare', (-20, 380), lambda: BG('gov', 'L') + big(parallelbars(126), 132, 1.1) + sign2(226, 'เงินทดแทนรายเดือน', 'ไม่เกิน 50% ค่าจ้าง', '#2e8a6a')),
+ ('shop-staff-disability-benefit', 'dsbpick', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 72) + twoforms(132), 132, 1.15) + sign2(226, 'ป่วย + ทุพพลภาพ', 'ต้องเลือกอย่างเดียว', '#7a5ab0')),
+ ('shop-own-welfare-reduce-sso-rate', 'wfplan', (-20, 380), lambda: BG('gold', 'R') + big(teaktable(218, 146, 70) + doc2(204, 80, 'สวัสดิการ', '#c8902a') + stamp(240, 116), 218, 1.06) + sign2(124, 'จัดสวัสดิการไว้', 'ก่อนกฎหมายใช้', '#c8902a')),
+ ('shop-own-welfare-reduce-sso-rate', 'wfnew', (-20, 380), lambda: BG('home', 'L') + bwphoto(116, 68) + big(lockers(104, 146, 3), 128, 1.0) + sign2(226, 'ใช้ได้เฉพาะคนที่', 'เข้างานก่อนกฎหมายใช้', '#e07f1f')),
+ ('shop-own-welfare-reduce-sso-rate', 'wfask', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 72) + folders(116, 116) + doc2(146, 80, 'ระเบียบ', '#2e4a7a'), 132, 1.15) + sign2(226, 'แสดงระเบียบ', 'ต่อคณะกรรมการ', '#2e4a7a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
