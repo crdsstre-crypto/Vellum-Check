@@ -2943,3 +2943,25 @@ html.gd-dark .gd-fs-pop { background: #18222F; border-color: #3A2C1C; box-shadow
 html.gd-dark .gd-fs-o { color: #C3CCD9; } html.gd-dark .gd-fs-o:hover { background: #1F2A3B; }
 html.gd-dark .gd-fs-o[aria-selected="true"] { background: #2A1F14; color: #F2F5F9; } html.gd-dark .gd-fs-i { background: #223044; } html.gd-dark .gd-fs-o[aria-selected="true"] .gd-fs-i { background: #3A2A18; color: #F5A04B; }
 @media (prefers-reduced-motion: reduce) { .gd-fs-pop, .gd-fs-pop.is-out { animation: none; } }
+
+/* ===== v166: ชั้นของฉันบนคอม/โน้ตบุ๊ก — หัว+ทางลัดแถวเดียว · การ์ดเป็นตาราง ไม่เหลือที่ว่างฝั่งขวา ===== */
+@media (min-width: 768px) {
+  html body .gd-mqa { max-width: none; }
+  html body .gd-mtool { max-width: none; }
+}
+@media (min-width: 1024px) {
+  html body .gd-mine2 { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; align-items: center; padding: 18px 20px 6px; }
+  html body .gd-mine2 > * { grid-column: 1 / -1; }
+  html body .gd-mine2 > .gd-m2-h { grid-column: 1; margin: 0; gap: 14px; justify-content: flex-start; }
+  html body .gd-mine2 > .gd-m2-h .gd-mine-all { margin: 0; }
+  html body .gd-mine2 > .gd-mqa { grid-column: 2; justify-self: end; width: 100%; max-width: 620px; margin: 0; }
+  html body .gd-mine2 > .gd-cont { max-width: none; margin: 16px 0 0; }
+  html body .gd-mine2 > .gd-mtool { margin: 16px 0 10px; }
+  html body .gd-mine2 .gd-rrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; overflow: visible; margin: 0; padding: 2px 0 14px; scroll-snap-type: none; }
+  html body .gd-mine2 .gd-rrow[hidden], html body .gd-mine2 .gd-mrow[hidden] { display: none; }
+  html body .gd-mine2 .gd-rrow > .gd-rc, html body .gd-mine2 .gd-rrow > .gd-mq { flex: none; width: auto; min-width: 0; }
+  html body .gd-mine2 .gd-rrow > :nth-child(n+7):not(.gd-rc-more) { display: none; }
+  html body .gd-mine2 .gd-rrow > .gd-rc-more { min-height: 100%; }
+  html body .gd-mine2 .gd-mrow-e { max-width: 560px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { html body .gd-mine2 .gd-rrow > :nth-child(n+5):not(.gd-rc-more) { display: none; } }
