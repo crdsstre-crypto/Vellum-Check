@@ -135,8 +135,8 @@
       "panel": {
         "scene": "bkuabroad",
         "mood": "chin+relief+sign+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "มีผลแค่ **ทรัพย์ในไทย**"
       },
       "items": [

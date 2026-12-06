@@ -3031,6 +3031,40 @@ RECIPES[:0] = [
  ('setoff-after-garnish', 'sgexempt', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + piggy(132, 116), 132, 1.15) + sign2(226, 'ทรัพย์ที่ยึดไม่ได้', '= โอนไม่ได้', '#7a5ab0')),
 ]
 
+# ชุด v44 (เรื่อง 412–418)
+def lathe(x, y=146):
+    return (shadow(x, y, 40, .14) + f'<rect x="{x-38}" y="{y-14}" width="76" height="14" fill="#5a6470"/><g filter="{SH}"><rect x="{x-40}" y="{y-44}" width="80" height="30" rx="3" fill="#3d7ea6"/></g>'
+            f'<rect x="{x-34}" y="{y-40}" width="22" height="22" rx="2" fill="#2e6a8e"/><circle cx="{x-23}" cy="{y-29}" r="6" fill="#d8dce2" stroke="#8a94a0"/><rect x="{x-10}" y="{y-32}" width="44" height="6" fill="#c8ccd2"/>'
+            f'<rect x="{x+20}" y="{y-40}" width="14" height="22" rx="2" fill="#2e6a8e"/><circle cx="{x+27}" cy="{y-46}" r="3" fill="#e0b040"/><path d="M{x+27} {y-49}v-8" stroke="#5a5f6a" stroke-width="1.4"/>')
+def toolbox2(x, y=146):
+    return shadow(x, y, 20, .12) + f'<g filter="{SH}"><rect x="{x-20}" y="{y-20}" width="40" height="20" rx="2" fill="#c0392b"/></g><path d="M{x-10} {y-20}v-6h20v6" fill="none" stroke="#5a5f6a" stroke-width="2"/><rect x="{x-20}" y="{y-12}" width="40" height="2" fill="#8a2a1e"/><path d="M{x+14} {y-22}l12-16" stroke="#8a94a0" stroke-width="3" stroke-linecap="round"/><circle cx="{x+27}" cy="{y-40}" r="4" fill="none" stroke="#8a94a0" stroke-width="2.4"/>'
+def globe(x, y=116):
+    return (f'<path d="M{x} {y}v-4M{x-10} {y}h20" stroke="#7a4a2a" stroke-width="2.4"/><path d="M{x+14} {y-20}a16 16 0 0 1-26 14" fill="none" stroke="#b8902a" stroke-width="1.6"/>'
+            f'<circle cx="{x}" cy="{y-20}" r="13" fill="#6aa6d6"/><path d="M{x-8} {y-28}q6 2 4 8q-4 2-2 8M{x+4} {y-30}q6 4 2 10q4 4 0 8" fill="#7ab86a"/>')
+RECIPES[:0] = [
+ ('movable-seller-privilege', 'mvpright', (-20, 380), lambda: BG('warehouse', 'R') + big(lathe(218), 218, 1.15) + sign2(124, 'ผู้ขายเงินเชื่อ', 'บุริมสิทธิเหนือเครื่อง', '#3d7ea6')),
+ ('movable-seller-privilege', 'mvporder', (-20, 380), lambda: BG('shop', 'L') + big(toolbox2(126), 126, 1.4) + sign2(226, 'ลำดับบุริมสิทธิ', 'เช่า → ซ่อม → ผู้ขาย', '#e07f1f')),
+ ('movable-seller-privilege', 'mvplost', (-20, 380), lambda: BG('outdoor', 'L') + big(pickup(124) + box(124, 116, 30, 22), 124, 1.0) + sign2(226, 'ขายส่งมอบคนนอกแล้ว', '= หมดบุริมสิทธิ', '#c0392b')),
+ ('bankrupt-unclaimed-fees', 'bkuunpaid', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + coinstacks(206, 116) + hourglass(242, 116), 218, 1.15) + sign2(124, 'เงินปันผลไม่มีคนรับ', 'เก็บ 5 ปี 2 เดือน', '#e07f1f')),
+ ('bankrupt-unclaimed-fees', 'bkunotice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + envelopes3(132), 132, 1.15) + sign2(226, 'หนังสือแจ้งไม่ถึงบางคน', 'การประชุมไม่เสีย', '#3d7ea6')),
+ ('bankrupt-unclaimed-fees', 'bkuabroad', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + globe(132, 116), 132, 1.2) + sign2(226, 'ล้มละลายในไทย', 'มีผลแค่ทรัพย์ในไทย', '#7a5ab0')),
+ ('bankrupt-buyer-credit-crime', 'bkcrcredit', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(218, 146, 70) + receiptlong(208, 116) + label(240, 108, '≥ 2,000', bg='#c0392b', fg='#fff', fs=6), 218, 1.15) + sign2(124, 'ซื้อเชื่อไม่บอกว่าล้มละลาย', '= มีความผิด', '#c0392b')),
+ ('bankrupt-buyer-credit-crime', 'bkcrname', (-20, 380), lambda: BG('outdoor', 'L') + big(shopclosed(124, 146, 84), 124, 1.0) + sign2(226, 'ใช้ชื่อคนอื่นบังหน้า', '= มีความผิด', '#c0392b')),
+ ('bankrupt-buyer-credit-crime', 'bkcrreport', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'สำนวนสอบสวน', '#3d7ea6') + nameplate(154, 116, 'เจ้าพนักงาน'), 132, 1.1) + sign2(226, 'เจ้าพนักงานพิทักษ์ทรัพย์', 'มีอำนาจสอบสวน', '#3d7ea6')),
+ ('bankrupt-creditor-crimes', 'bkcdoffer', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + ribbonenv(122, 116) + ballotbox(154, 116), 132, 1.15) + sign2(226, 'รับเงินแลกโหวต', 'ปรับ 5 เท่า', '#c0392b')),
+ ('bankrupt-creditor-crimes', 'bkcdfake', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(218, 146, 70) + doc2(218, 80, 'ขอรับชำระหนี้', '#c0392b') + label(244, 106, 'ปลอม', bg='#c0392b', fg='#fff', fs=6), 218, 1.12) + sign2(124, 'ยื่นหนี้ไม่จริง', 'จำคุก ≤ 2 ปี', '#c0392b')),
+ ('bankrupt-creditor-crimes', 'bkcdfile', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'อ้างเป็นเจ้าหนี้', '#e07f1f') + gavel(154, 116), 132, 1.1) + sign2(226, 'อ้างเป็นเจ้าหนี้เท็จ', 'ปรับ 5,000', '#e07f1f')),
+ ('bankrupt-asset-hiding', 'bkhstore', (-20, 380), lambda: BG('warehouse', 'R') + big(sedan_cover(218), 218, 1.0) + sign2(124, 'รับฝากซ่อนทรัพย์', 'ผิดด้วย', '#c0392b')),
+ ('bankrupt-asset-hiding', 'bkhflee', (-20, 380), lambda: BG('office', 'L') + planewin(78, 62, 96, 46) + big(luggage_trolley(126), 126, 1.1) + sign2(226, 'หนีพร้อมทรัพย์', 'เกิน 2,000 = ผิด', '#c0392b')),
+ ('bankrupt-asset-hiding', 'bkhseize', (-20, 380), lambda: BG('court', 'L') + big(daydial(128, '14', 'วัน', 146, '#3d7ea6'), 128, 1.35) + sign2(226, 'ค้านเจ้าพนักงาน', 'ร้องศาลใน 14 วัน', '#3d7ea6')),
+ ('bankrupt-prefiling-fraud', 'bkpsell', (-20, 380), lambda: BG('outdoor', 'L') + big(sidewalk_boxes(124), 124, 1.05) + sign2(226, 'เทขายของติดหนี้', 'จำคุก ≤ 2 ปี', '#c0392b')),
+ ('bankrupt-prefiling-fraud', 'bkpbooks', (-20, 380), lambda: BG('office', 'R') + big(archivebox(218), 218, 1.5) + sign2(124, 'บัญชีหาย', 'สันนิษฐานว่าลูกหนี้ทำ', '#e07f1f')),
+ ('bankrupt-prefiling-fraud', 'bkpmissing', (-20, 380), lambda: BG('kitchen', 'L') + big(emptyrack(124), 124, 1.15) + sign2(226, 'ทรัพย์หายอธิบายไม่ได้', 'จำคุก ≤ 1 ปี', '#7a5ab0')),
+ ('landlord-hotel-carrier-privilege', 'lhproom', (-20, 380), lambda: BG('condo', 'L') + big(bunkbed(110) + box(156, 146, 26, 22), 128, 1.0) + sign2(226, 'ของที่ผู้เช่าเอาเข้ามา', 'มีบุริมสิทธิ', '#3d7ea6')),
+ ('landlord-hotel-carrier-privilege', 'lhpdeposit', (-20, 380), lambda: BG('home', 'R') + big(daydial(218, '3', 'งวด', 146, '#e07f1f'), 218, 1.35) + sign2(124, 'แบ่งเฉลี่ยกับคนอื่น', 'ได้แค่ 3 งวด', '#e07f1f')),
+ ('landlord-hotel-carrier-privilege', 'lhpcarrier', (-20, 380), lambda: BG('outdoor', 'L') + big(van(124), 124, 1.0) + sign2(226, 'ผู้ขนส่ง', 'บุริมสิทธิของบนรถ', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

@@ -125,8 +125,8 @@
       "panel": {
         "scene": "mvplost",
         "mood": "bow+sad+cal+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขาย+ส่งมอบคนนอกแล้ว = **หมดสิทธิ**"
       },
       "items": [
