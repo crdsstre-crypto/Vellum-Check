@@ -5485,6 +5485,39 @@ RECIPES[:0] = [
  ('marriage-fraud-duress-annulment', 'o52mistake', (-20, 380), lambda: BG('office', 'L') + big(teaktable(194, 146, 64) + rings(184, 118) + label(212, 100, '90 วัน', bg='#e07f1f', fg='#fff', fs=6.5), 194, 0.95) + sign2(284, 'สำคัญผิดตัวคู่สมรส', 'เพิกถอนใน 90 วัน', '#e07f1f')),
 ]
 
+# ชุด v111 (เรื่อง 84–87)
+def wreathstand(x, y=146, t='ค่าทำศพ'):
+    return (shadow(x, y, 16, .14) + f'<path d="M{x} {y-50}l-14 50M{x} {y-50}l14 50M{x} {y-50}v50" stroke="#7a5a3a" stroke-width="2.4"/>'
+            + wreath(x, y-62).replace('r="14"', 'r="20"') + label(x, y-22, t, bg='#5a5f6a', fg='#fff', fs=6))
+RECIPES[:0] = [
+ ('lease-ended-still-living-return', 'n26stay', (-20, 380), lambda: BG('condo', 'L') + big(door204(124, 146, 'ห้องเช่า', True) + label(124, 60, 'ยังอยู่ต่อ', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'หมดสัญญา เจ้าของเงียบ', 'เป็นเช่าไม่มีกำหนด', '#3d7ea6')),
+ ('lease-ended-still-living-return', 'n26return', (-20, 380), lambda: BG('home', 'L') + big(teaktable(194, 146, 64) + bigkey(190, 118, 'คืนห้อง'), 194, 0.9) + sign2(284, 'ไม่มีบันทึกสภาพ', 'ถือว่ารับไปสภาพดี', '#e07f1f')),
+ ('essential-service-dispute-committee', 'w20hosp', (-20, 380), lambda: BG('outdoor', 'R') + big(ambulance(242) + label(242, 70, 'กิจการจำเป็น', bg='#3d7ea6', fg='#fff', fs=6), 242, 0.95) + sign2(124, 'กิจการจำเป็น', 'กรรมการตัดสินข้อพิพาท', '#3d7ea6')),
+ ('essential-service-dispute-committee', 'w20unfair', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + hardhat(116, 118) + label(142, 92, 'รับกลับ', bg='#2e8a6a', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'เลิกจ้างไม่เป็นธรรม', 'สั่งรับกลับได้', '#2e8a6a')),
+ ('essential-service-dispute-committee', 'w20inspect', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'บันทึกตรวจ', '#7a5ab0') + magnifier2(146, 118, 'ตรวจ'), 124, 1.05) + sign2(226, 'กรรมการ', 'เข้าตรวจได้', '#7a5ab0')),
+ ('minor-marriage-parent-consent-void', 'o51consent', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + rings(110, 118) + doc2(142, 88, 'หนังสือยินยอม', '#7a5ab0'), 124, 1.1) + sign2(226, 'ผู้เยาว์จะสมรส', 'ต้องได้ความยินยอม', '#7a5ab0')),
+ ('minor-marriage-parent-consent-void', 'o51court', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + rings(230, 118) + gavel(258, 118) + label(240, 86, 'ขอศาลอนุญาต', bg='#3d7ea6', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'พ่อแม่ไม่ยอม', 'ขอศาลอนุญาตได้', '#3d7ea6')),
+ ('minor-marriage-parent-consent-void', 'o51void', (-20, 380), lambda: BG('gov', 'L') + big(daydial(194, '1', 'ปี', 146, '#c0392b'), 194, 0.9) + sign2(284, 'ไม่ได้ยินยอม', 'เพิกถอนได้ใน 1 ปี', '#c0392b')),
+ ('labour-court-lay-judge-no-local-court', 'w19layjudge', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 64) + nameplate(108, 118, 'ฝ่ายลูกจ้าง') + nameplate(142, 118, 'ฝ่ายนายจ้าง'), 124, 1.25) + sign2(226, 'ผู้พิพากษาสมทบ', 'ตัวแทนสองฝ่าย', '#3d7ea6')),
+ ('labour-court-lay-judge-no-local-court', 'w19silent', (-20, 380), lambda: BG('warehouse', 'L') + big(witnessbox(124) + label(124, 96, 'ศาลเรียกพยาน', bg='#7a5ab0', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'จำเลยเงียบ', 'ศาลเรียกพยานเองได้', '#7a5ab0')),
+ ('fake-news-panic-share-online', 'f51dam', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'เขื่อนแตกแล้ว!') , 124, 1.05) + sign2(226, 'แกล้งบอกความเท็จ', 'คนแตกตื่น = ผิด', '#c0392b')),
+ ('fake-news-panic-share-online', 'f51mom', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 118, 'แชร์ต่อ'), 240, 1.05) + sign2(124, 'ไม่รู้ว่าเท็จ', 'อาจขาดเจตนา', '#e07f1f')),
+ ('condo-neighbor-noise-night', 'cnlog', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + digiclock(240, 98, '23:40') + label(240, 90, 'อัดเสียงไว้', bg='#3d7ea6', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'อัดเสียงไว้', 'พร้อมวันเวลา', '#3d7ea6')),
+ ('rented-house-damaged-rent-cut', 'n24fire', (-20, 380), lambda: BG('home', 'L') + big(warehouse_fire(89) + label(124, 72, 'เสียหายหมด', bg='#c0392b', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'บ้านเช่าเสียหายหมด', 'สัญญาระงับ', '#c0392b')),
+ ('online-defamation-court-order-remove-publish', 'f50post', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + megaphone(114, 118) + doc2(146, 88, 'โพสต์หมิ่น', '#c0392b'), 124, 1.1) + sign2(226, 'หมิ่นด้วยการโฆษณา', 'โทษหนักขึ้น', '#c0392b')),
+ ('online-defamation-court-order-remove-publish', 'f50order', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + newspaper(240, 118, 'ประกาศคำพิพากษา'), 240, 1.15) + sign2(124, 'ศาลสั่ง', 'ลบ + ประกาศคำพิพากษา', '#3d7ea6')),
+ ('online-defamation-court-order-remove-publish', 'f50heir', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'ร้องทุกข์แทน', '#7a5ab0') + photoframe_bw(214, 84), 194, 0.9) + sign2(284, 'ผู้เสียหายตาย', 'ลูกร้องทุกข์แทนได้', '#7a5ab0')),
+ ('disabled-off-duty-sso-income', 'w18claim', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '3/15', 'เดือน', 146, '#3d7ea6'), 240, 1.05) + sign2(124, 'ส่งสมทบ', '≥ 3 ใน 15 เดือน', '#3d7ea6')),
+ ('disabled-off-duty-sso-income', 'w18income', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + cashstack(116, 118, '50%') + label(142, 92, '≤ 50%', bg='#2e8a6a', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'ขาดรายได้', '≤ 50% ของค่าจ้าง', '#2e8a6a')),
+ ('disabled-off-duty-sso-income', 'w18family', (-20, 380), lambda: BG('gov', 'L') + big(wreathstand(124), 124, 1.1) + sign2(226, 'เสียชีวิต', 'ได้ค่าทำศพ', '#5a5f6a')),
+ ('bought-house-kitchen-encroaches', 'bktalk', (-20, 380), lambda: BG('shop', 'R') + big(surveytripod(240) + label(240, 90, 'รังวัดก่อน', bg='#e07f1f', fg='#fff', fs=6), 240, 1.3) + sign2(124, 'อย่ารีบรื้อ', 'ขอรังวัดก่อน', '#e07f1f')),
+ ('bigamy-second-marriage-void-rights', 'o50found', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + rings(110, 118) + rings(142, 118) + label(124, 88, 'โมฆะ', bg='#c0392b', fg='#fff', fs=7), 124, 1.15) + sign2(226, 'สมรสซ้อน', 'เป็นโมฆะ', '#c0392b')),
+ ('bigamy-second-marriage-void-rights', 'o50property', (-20, 380), lambda: BG('warehouse', 'R') + big(splithouse(242, 146, 'ครึ่ง', 'ครึ่ง'), 242, 0.95) + sign2(124, 'ทำมาหาได้ร่วมกัน', 'แบ่งคนละครึ่ง', '#7a5ab0')),
+ ('work-rules-handbook-10staff', 'w17book', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ข้อบังคับ', '#3d7ea6') + label(146, 100, '10 คน', bg='#3d7ea6', fg='#fff', fs=6.5), 124, 1.05) + sign2(226, 'ลูกจ้าง 10 คน', 'ต้องมีข้อบังคับ', '#3d7ea6')),
+ ('work-rules-handbook-10staff', 'w17board', (-20, 380), lambda: BG('outdoor', 'R') + big(teaktable(240, 146, 60) + filetower(240, 118) + label(240, 76, '≥ 8 เรื่อง', bg='#2e8a6a', fg='#fff', fs=6.5), 240, 1.05) + sign2(124, 'ต้องมีอย่างน้อย', '8 เรื่อง', '#2e8a6a')),
+ ('work-rules-handbook-10staff', 'w17ten', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + megaphone(190, 118), 194, 0.9) + sign2(284, 'แก้ข้อบังคับ', 'ต้องประกาศ', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

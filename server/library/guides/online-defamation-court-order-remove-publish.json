@@ -77,8 +77,8 @@
       "panel": {
         "scene": "f50heir",
         "mood": "palm+think+cal+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ผู้เสียหายตาย **ลูกร้องทุกข์แทน**"
       },
       "items": [

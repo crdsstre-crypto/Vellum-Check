@@ -115,8 +115,8 @@
       "panel": {
         "scene": "w19silent",
         "mood": "rub+firm+scale+duck",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "จำเลยเงียบ → **ศาลเรียกพยาน**"
       },
       "items": [

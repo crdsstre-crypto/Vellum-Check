@@ -82,8 +82,8 @@
       "panel": {
         "scene": "n26return",
         "mood": "up+think+pen+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่มีบันทึกสภาพ **ถือว่ารับไปสภาพดี**"
       },
       "items": [
