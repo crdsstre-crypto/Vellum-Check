@@ -99,8 +99,8 @@
       "panel": {
         "scene": "clevidence",
         "mood": "scratch+think+umbrella+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "กลัวหลักฐานหาย **ขอสืบไว้ก่อน**"
       },
       "items": [

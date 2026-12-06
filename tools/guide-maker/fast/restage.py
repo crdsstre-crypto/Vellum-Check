@@ -5671,6 +5671,36 @@ RECIPES[:0] = [
  ('state-allotted-land-baijong', 'safarm', (-20, 380), lambda: BG('shop', 'R') + big(ricefield2(240) + label(240, 92, 'ได้เอกสารสิทธิ', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'ทำประโยชน์ครบ', 'ได้เอกสารสิทธิ', '#2e8a6a')),
 ]
 
+# ชุด v117 (เรื่อง 72–74)
+RECIPES[:0] = [
+ ('remote-access-app-fake-agency-drain', 'f39install', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'ติดตั้งแอปรีโมต'), 124, 1.05) + sign2(226, 'อ้างหน่วยงานให้โอน', 'เป็นฉ้อโกง', '#c0392b')),
+ ('remote-access-app-fake-agency-drain', 'f39elder', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + photoframe_bw(232, 84) + label(258, 100, 'ผู้สูงอายุ', bg='#c0392b', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'อาศัยความอ่อนแอ', 'โทษหนักขึ้น', '#c0392b')),
+ ('certification-mark-rules', 'cmloom', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + certstamp(108, 118) + doc2(142, 88, 'หนังสืออนุญาต', '#3d7ea6'), 124, 1.05) + sign2(226, 'อนุญาตใช้ตรารับรอง', 'ต้องเป็นหนังสือ', '#3d7ea6')),
+ ('certification-mark-rules', 'cmowner', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + certstamp(238, 118) + label(240, 80, 'ใช้เองไม่ได้', bg='#c0392b', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'เจ้าของตรารับรอง', 'ใช้เองไม่ได้', '#c0392b')),
+ ('certification-mark-rules', 'cmrules', (-20, 380), lambda: BG('gov', 'L') + big(daydial(124, '60', 'วัน', 146, '#7a5ab0'), 124, 1.1) + sign2(226, 'ร้านเสียหาย', 'อุทธรณ์ได้ใน 60 วัน', '#7a5ab0')),
+ ('bought-used-car-seized-seller-liable', 'o39finance', (-20, 380), lambda: BG('outdoor', 'L') + big(usedcar(114, 146, '#5a5f6a') + label(114, 88, 'ถูกยึด', bg='#e07f1f', fg='#fff', fs=6.5), 114, 0.9) + sign2(226, 'มีสิทธิอยู่ก่อน', 'ผู้ขายต้องรับผิด', '#e07f1f')),
+ ('bought-used-car-seized-seller-liable', 'o39knew', (-20, 380), lambda: BG('warehouse', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'ติดไฟแนนซ์', '#5a5f6a') + magnifier2(258, 118, 'รู้แล้ว'), 240, 1.05) + sign2(124, 'รู้อยู่แล้วตอนซื้อ', 'ผู้ขายไม่ต้องรับผิด', '#5a5f6a')),
+ ('manager-sales-no-ot', 'w2office', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + nameplate(110, 118, 'ผู้จัดการ') + doc2(142, 88, 'อำนาจจ้าง', '#7a5ab0'), 124, 1.1) + sign2(226, 'ต้องมีอำนาจจริง', 'จ้าง/เลิกจ้างได้', '#7a5ab0')),
+ ('manager-sales-no-ot', 'w2sales', (-20, 380), lambda: BG('outdoor', 'R') + big(motorbike(240) + label(240, 74, 'งานนอกสถานที่', bg='#e07f1f', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'งานนอกสถานที่', 'ได้ค่าตอบแทนแทน', '#e07f1f')),
+ ('duress-signed-contract-voidable', 'o38threat', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + torndoc(104, 84) + label(140, 96, 'บอกล้างได้', bg='#c0392b', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'ขู่ภัยร้ายแรง', 'สัญญาบอกล้างได้', '#c0392b')),
+ ('duress-signed-contract-voidable', 'o38right', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + govenvelope(232, 118) + label(256, 92, 'ทวงตามสิทธิ', bg='#5a5f6a', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ขู่ฟ้องตามสิทธิ', 'ไม่ใช่การข่มขู่', '#5a5f6a')),
+ ('duress-signed-contract-voidable', 'o38deadline', (-20, 380), lambda: BG('home', 'L') + big(daydial(194, '1', 'ปี', 146, '#e07f1f'), 194, 0.9) + sign2(284, 'บอกล้างได้', 'ใน 1 ปีหลังพ้นการขู่', '#e07f1f')),
+ ('crypto-forex-investment-group-scam', 'f38profit', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'กำไร +300%'), 124, 1.05) + sign2(226, 'กำไรปลอมให้โอนเพิ่ม', 'เป็นฉ้อโกง', '#c0392b')),
+ ('crypto-forex-investment-group-scam', 'f38group', (-20, 380), lambda: BG('shop', 'R') + big(shopcrowd(244, 146, 4) + label(244, 70, 'ชวนคนมาก', bg='#c0392b', fg='#fff', fs=6), 244, 0.95) + sign2(124, 'ชวนคนจำนวนมาก', 'ฉ้อโกงประชาชน', '#c0392b')),
+ ('consumer-trial-appeal', 'ctnotice', (-20, 380), lambda: BG('court', 'L') + big(emptychairs(96, 3) + label(124, 92, 'ขาดนัด', bg='#e07f1f', fg='#fff', fs=6.5), 124, 1.05) + sign2(226, 'ขาดนัด', 'ถือว่าสละสิทธินัดนั้น', '#e07f1f')),
+ ('consumer-trial-appeal', 'cthearing', (-20, 380), lambda: BG('court', 'R') + big(podiummic(236) + label(240, 70, 'รอศาลอนุญาต', bg='#3d7ea6', fg='#fff', fs=6), 240, 1.0) + sign2(124, 'ทนายจะถามพยาน', 'ต้องรอศาลอนุญาต', '#3d7ea6')),
+ ('consumer-trial-appeal', 'ctappeal', (-20, 380), lambda: BG('gov', 'L') + big(daydial(124, '1', 'เดือน', 146, '#3d7ea6'), 124, 1.1) + sign2(226, 'อุทธรณ์คดีผู้บริโภค', 'ภายใน 1 เดือน', '#3d7ea6')),
+ ('condo-registered-land-locked', 'crlock', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + pinkbook(232, 118) + padlock(254, 98) + label(240, 82, 'จำนองเพิ่มไม่ได้', bg='#c0392b', fg='#fff', fs=5.6), 240, 1.15) + sign2(124, 'ที่ดินคอนโด', 'จำนองเพิ่มไม่ได้', '#c0392b')),
+ ('rent-due-date-defect-notice', 'rdroom', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + bigcal(99, 74, 'ค่าเช่า', ('31',)), 124, 1.05) + sign2(226, 'ไม่กำหนดวันจ่าย', 'จ่ายสิ้นเดือน', '#3d7ea6')),
+ ('rent-due-date-defect-notice', 'rdleak', (-20, 380), lambda: BG('kitchen', 'R') + big(leakstain(236, 70) + pail(240) + label(260, 116, 'แจ้งโดยพลัน', bg='#e07f1f', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ห้องชำรุด', 'แจ้งเจ้าของโดยพลัน', '#e07f1f')),
+ ('gift-with-burden-child-not-pay', 'o37unpaid', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 60) + pinkbook(110, 118) + doc2(142, 88, 'ภาระ: เลี้ยงพ่อ', '#c0392b'), 124, 1.1) + sign2(226, 'ไม่ทำตามภาระ', 'เรียกบ้านคืนได้', '#c0392b')),
+ ('gift-with-burden-child-not-pay', 'o37third', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + doc2(232, 86, 'คนอื่นเรียกเอง', '#5a5f6a') + label(258, 100, 'พ่อเรียกไม่ได้', bg='#5a5f6a', fg='#fff', fs=5.4), 240, 1.05) + sign2(124, 'คนอื่นเรียกเอง', 'พ่อเรียกคืนไม่ได้', '#5a5f6a')),
+ ('gift-with-burden-child-not-pay', 'o37value', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(194, 146, 64) + pinkbook(184, 118) + coinstacks(212, 118), 194, 0.9) + sign2(284, 'ภาระเกินราคาบ้าน', 'จ่ายเท่าราคาบ้าน', '#3d7ea6')),
+ ('consumer-lawsuit-filing', 'clcounter', (-20, 380), lambda: BG('shop', 'L') + big(podiummic(120) + label(124, 70, 'ฟ้องปากเปล่า', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'ฟ้องปากเปล่าได้', 'ไม่ต้องจ้างทนาย', '#2e8a6a')),
+ ('consumer-lawsuit-filing', 'clfoundation', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + doc2(232, 86, 'หนังสือลูกค้า', '#3d7ea6') + stamp(258, 116, '#3d7ea6'), 240, 1.05) + sign2(124, 'มูลนิธิจะยอมความ', 'ต้องมีหนังสือลูกค้า', '#3d7ea6')),
+ ('consumer-lawsuit-filing', 'clevidence', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'สืบพยานไว้ก่อน', '#7a5ab0') + hourglass(146, 118), 124, 1.05) + sign2(226, 'กลัวหลักฐานหาย', 'ขอสืบไว้ก่อน', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

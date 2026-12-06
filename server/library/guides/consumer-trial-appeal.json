@@ -119,8 +119,8 @@
       "panel": {
         "scene": "ctappeal",
         "mood": "cheer+sleepy+cup+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "อุทธรณ์คดีผู้บริโภค **ภายใน 1 เดือน**"
       },
       "items": [
