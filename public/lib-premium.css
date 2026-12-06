@@ -837,3 +837,17 @@ html.lb-lib body .lb-gpop .lb-gpop-f, html.lb-lib body .lb-gpop .lb-gpop-b > p {
     font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1, "tnum" 1; border-right: 1px solid var(--s-ln) !important; padding-right: 8px !important; box-sizing: content-box; }
   html.lb-lib body .lb-s30 ol.lb-s30-top li:first-child .r { font-size: 23px !important; }
 }
+/* v73 จำนวนเรื่อง: ตัวเลขหนา + "เรื่อง" เล็กใต้ ไม่มีกล่อง · ป้ายอ่านก่อนย้ายไปซ้ายบน ไม่ชิดกัน */
+@media (max-width: 760px) {
+  html.lb-lib body .lb-s30 ol.lb-s30-top a { grid-template-columns: 30px auto minmax(0, 1fr) 34px 8px !important; gap: 10px !important; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top .n, html.lb-lib body .lb-s30 ol.lb-s30-top li:first-child .n { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0 !important; background: none !important; border-radius: 0; line-height: 1 !important; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top .n b { font-size: 15px; font-weight: 800; color: var(--s-tx); line-height: 1.1; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top .n small { font-size: 10px; font-weight: 600; color: var(--s-mu); line-height: 1.2; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top li:nth-child(-n+3) .n b { color: #C2610F; }
+  html.gd-dark.lb-lib body .lb-s30 ol.lb-s30-top li:nth-child(-n+3) .n b { color: #FFB35C; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top li:first-child .n b { font-size: 17px; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top a::after { font-size: 16px; opacity: .7; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top li:first-child { margin-top: 12px !important; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top li:first-child a::before { right: auto !important; left: 48px; top: -10px !important; padding: 2px 10px 2px 8px !important; font-size: 10.5px !important; letter-spacing: .02em;
+    background: linear-gradient(135deg, #E08A3C, #B65A17) !important; box-shadow: 0 4px 10px -4px rgba(150, 70, 10, .6); content: "★ อ่านก่อน" !important; }
+}
