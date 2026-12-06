@@ -3829,52 +3829,54 @@ html.gd-dark body .gd-flags .gd-flag small { color: #F2B0A6; background: rgba(24
   html body .gd-ed > .gd-lc:nth-child(12n+1) h3 { font-size: 22px !important; }
   html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-img { min-height: 240px !important; }
 }
-/* ===== v217 สารบัญ "ในเรื่องนี้" (คอม) แบบพรีเมียม ===== */
+/* ===== v219 สารบัญ "ในเรื่องนี้" (คอม) สไตล์เส้นเวลาแบบนิตยสาร: วงแหวนความคืบหน้า + รางที่เติมสีตามที่อ่าน ===== */
 @media (min-width: 1100px) {
-  html body .gd-toc { padding: 16px 12px 12px !important; border-radius: 22px !important; border: 1px solid #EFE4D2 !important; overflow: auto; scrollbar-width: thin;
-    background: radial-gradient(120% 60% at 0% 0%, rgba(247, 148, 50, .10), transparent 60%), linear-gradient(180deg, #FFFDF9, #FFF8EF) !important;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 18px 40px -22px rgba(120, 70, 20, .35) !important; }
-  html body .gd-toc-h { gap: 10px !important; padding: 0 4px 2px !important; }
-  html body .gd-toc-m { width: 42px; height: 42px; display: grid !important; place-items: center; border-radius: 14px; background: linear-gradient(145deg, #FFE9CF, #FFD3A1); box-shadow: inset 0 0 0 1px rgba(232, 121, 26, .25); }
-  html body .gd-toc-m svg { width: 32px; height: 32px; }
-  html body .gd-toc-h b { font-size: 15.5px !important; font-weight: 800; }
-  html body .gd-toc-h small { font-size: 12px !important; margin-top: 1px; }
-  html body .gd-toc-p { min-width: 46px !important; padding: 4px 9px !important; font-size: 12.5px !important; background: linear-gradient(135deg, #FFB25E, #E8791A) !important; color: #fff !important; box-shadow: 0 4px 12px -4px rgba(232, 121, 26, .6); font-variant-numeric: tabular-nums; }
-  html body .gd-toc.fin .gd-toc-p { background: linear-gradient(135deg, #3CC08E, #1E8E64) !important; box-shadow: 0 4px 12px -4px rgba(30, 142, 100, .6); }
-  html body .gd-toc-bar { height: 6px !important; margin: 12px 4px 12px !important; background: rgba(232, 121, 26, .12) !important; }
-  html body .gd-toc-bar i { background: linear-gradient(90deg, #FFC27A, #E8791A) !important; box-shadow: 0 0 10px rgba(232, 121, 26, .55); border-radius: 6px; }
-  html body .gd-toc ol { display: grid; gap: 3px; }
-  html body .gd-toc ol::before { left: 20px !important; top: 16px !important; bottom: 16px !important; width: 2px !important; border-radius: 2px; background: linear-gradient(180deg, #F2C28E, #EFE4D2 70%) !important; }
-  html body .gd-toc a { align-items: center !important; gap: 11px !important; padding: 8px 10px 8px 8px !important; border-radius: 14px !important; font-size: 14px; transition: background .2s, color .2s, transform .2s; }
-  html body .gd-toc a:hover { transform: translateX(2px); }
-  html body .gd-toc a .n { width: 26px !important; height: 26px !important; margin: 0 !important; font-size: 12px !important; }
-  html body .gd-toc a.done { color: #8a7a5c !important; }
-  html body .gd-toc a.done .n { font-size: 0 !important; }
-  html body .gd-toc a.done .n::after { font-size: 13px !important; font-weight: 900; }
-  html body .gd-toc a.on { background: linear-gradient(90deg, rgba(232, 121, 26, .16), rgba(232, 121, 26, .04)) !important; box-shadow: inset 3px 0 0 #E8791A; }
-  html body .gd-toc a.on .n { background: linear-gradient(135deg, #FFB25E, #E8791A) !important; color: #fff !important; box-shadow: 0 0 0 4px rgba(232, 121, 26, .18), 0 4px 10px -3px rgba(232, 121, 26, .7) !important; }
-  html body .gd-toc a.flag { margin-top: 4px; background: rgba(217, 71, 59, .06); }
-  html body .gd-toc a.flag .n { background: #FDE4E6 !important; color: #C23845 !important; box-shadow: 0 0 0 2px #F7C5CA !important; }
-  html body .gd-toc a.flag.on { background: linear-gradient(90deg, rgba(217, 71, 59, .16), rgba(217, 71, 59, .04)) !important; box-shadow: inset 3px 0 0 #D9473B; }
-  html body .gd-toc a.flag.on .n { background: #D9473B !important; color: #fff !important; }
-  html body .gd-toc-top { margin-top: 10px !important; padding: 8px !important; border: 0 !important; border-radius: 12px !important; font-weight: 700; color: #B45A0C !important; background: rgba(232, 121, 26, .08) !important; transition: background .2s; }
-  html body .gd-toc-top:hover { background: rgba(232, 121, 26, .16) !important; }
+  html body .gd-toc { --p: 0; padding: 6px 4px 6px 10px !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; overflow: auto; scrollbar-width: none; }
+  html body .gd-toc-h { gap: 12px !important; padding: 0 0 14px !important; margin-bottom: 10px; border-bottom: 1px solid rgba(138, 122, 92, .18); }
+  html body .gd-toc-m { position: relative; width: 48px; height: 48px; flex: none; display: grid !important; place-items: center; border-radius: 50%;
+    background: conic-gradient(#E8791A calc(var(--p) * 1%), rgba(232, 121, 26, .14) 0); transition: background .3s; }
+  html body .gd-toc-m::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #FBF8F2; }
+  html body .gd-toc-m svg { position: relative; width: 32px; height: 32px; }
+  html body .gd-toc.fin .gd-toc-m { background: conic-gradient(#23946B 100%, transparent 0); }
+  html body .gd-toc-h b { font-size: 11.5px !important; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #B45A0C !important; }
+  html body .gd-toc-h small { font-size: 15px !important; font-weight: 700; color: #14202E !important; margin-top: 2px; white-space: normal !important; }
+  html body .gd-toc-p { min-width: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; font-size: 13px !important; font-weight: 800; color: #B45A0C !important; font-variant-numeric: tabular-nums; align-self: flex-start; margin-top: 4px; }
+  html body .gd-toc.fin .gd-toc-p { color: #17734f !important; background: none !important; }
+  html body .gd-toc-bar { display: none !important; }
+  html body .gd-toc ol { position: relative; display: grid; gap: 2px; padding-left: 2px !important; }
+  html body .gd-toc ol::before { left: 9px !important; top: 14px !important; bottom: 14px !important; width: 2px !important; background: rgba(138, 122, 92, .2) !important; border-radius: 2px; }
+  html body .gd-toc ol::after { content: ""; position: absolute; left: 9px; top: 14px; width: 2px; height: calc((100% - 28px) * var(--p) / 100); border-radius: 2px; background: linear-gradient(180deg, #FFB25E, #E8791A); box-shadow: 0 0 8px rgba(232, 121, 26, .5); transition: height .25s; }
+  html body .gd-toc.fin ol::after { background: #23946B; box-shadow: none; }
+  html body .gd-toc a { align-items: flex-start !important; gap: 14px !important; padding: 7px 6px 7px 3px !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; transform: none !important; color: #7A6F5E !important; font-size: 14px; font-weight: 500 !important; line-height: 1.45 !important; }
+  html body .gd-toc a:hover { color: #14202E !important; }
+  html body .gd-toc a .n { width: 12px !important; height: 12px !important; margin: 5px 0 0 !important; font-size: 0 !important; border-radius: 50% !important; background: #FBF8F2 !important; box-shadow: 0 0 0 2px rgba(138, 122, 92, .35) !important; transition: transform .2s, background .2s, box-shadow .2s; }
+  html body .gd-toc a .n::after { content: none !important; }
+  html body .gd-toc a.done { color: #A39785 !important; }
+  html body .gd-toc a.done .n { background: #E8791A !important; box-shadow: 0 0 0 2px #E8791A !important; }
+  html body .gd-toc a.on { color: #14202E !important; font-weight: 800 !important; }
+  html body .gd-toc a.on .n { transform: scale(1.25); background: #fff !important; box-shadow: 0 0 0 3px #E8791A, 0 0 0 7px rgba(232, 121, 26, .18) !important; }
+  html body .gd-toc a.on .t { background: linear-gradient(transparent 62%, rgba(255, 178, 94, .45) 0); }
+  html body .gd-toc a.flag { color: #B4414B !important; margin-top: 6px; }
+  html body .gd-toc a.flag .n { border-radius: 3px !important; transform: rotate(45deg); background: #FDE4E6 !important; box-shadow: 0 0 0 2px #E07A84 !important; }
+  html body .gd-toc a.flag.on .n, html body .gd-toc a.flag.done .n { background: #D9473B !important; box-shadow: 0 0 0 2px #D9473B, 0 0 0 6px rgba(217, 71, 59, .18) !important; transform: rotate(45deg) scale(1.15); }
+  html body .gd-toc-top { margin: 12px 0 0 !important; padding: 0 0 0 30px !important; width: auto !important; border: 0 !important; background: none !important; text-align: left; font-size: 12.5px !important; font-weight: 700; color: #8a7a5c !important; }
+  html body .gd-toc-top:hover { color: #E8791A !important; }
   /* โหมดมืด */
-  html.gd-dark body .gd-toc { border-color: rgba(148, 170, 200, .14) !important;
-    background: radial-gradient(120% 60% at 0% 0%, rgba(247, 148, 50, .14), transparent 60%), linear-gradient(180deg, #17243A, #111C2E) !important;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 20px 44px -20px rgba(0, 0, 0, .75) !important; }
-  html.gd-dark body .gd-toc-m { background: linear-gradient(145deg, rgba(247, 148, 50, .28), rgba(247, 148, 50, .10)); box-shadow: inset 0 0 0 1px rgba(247, 148, 50, .3); }
-  html.gd-dark body .gd-toc-bar { background: rgba(255, 255, 255, .07) !important; }
-  html.gd-dark body .gd-toc ol::before { background: linear-gradient(180deg, rgba(242, 160, 74, .55), rgba(148, 170, 200, .14) 70%) !important; }
-  html.gd-dark body .gd-toc a { color: #B4C0D0 !important; }
-  html.gd-dark body .gd-toc a:hover { background: rgba(255, 255, 255, .05) !important; color: #fff !important; }
-  html.gd-dark body .gd-toc a.done { color: #7F8DA2 !important; }
-  html.gd-dark body .gd-toc a .n { background: #111C2E !important; }
-  html.gd-dark body .gd-toc a.done .n { background: #F2A04A !important; color: #1b1006 !important; }
-  html.gd-dark body .gd-toc a.on { color: #fff !important; background: linear-gradient(90deg, rgba(242, 160, 74, .22), rgba(242, 160, 74, .04)) !important; box-shadow: inset 3px 0 0 #F2A04A; }
-  html.gd-dark body .gd-toc a.on .n { background: linear-gradient(135deg, #FFC27A, #F2A04A) !important; color: #1b1006 !important; box-shadow: 0 0 0 4px rgba(242, 160, 74, .2), 0 0 14px rgba(242, 160, 74, .5) !important; }
-  html.gd-dark body .gd-toc a.flag { background: rgba(255, 110, 120, .07); }
-  html.gd-dark body .gd-toc a.flag .n { background: #3A1D24 !important; color: #FF9AA3 !important; box-shadow: 0 0 0 2px #5A2A32 !important; }
-  html.gd-dark body .gd-toc a.flag.on { background: linear-gradient(90deg, rgba(255, 110, 120, .2), rgba(255, 110, 120, .04)) !important; box-shadow: inset 3px 0 0 #FF7A85; }
-  html.gd-dark body .gd-toc-top { color: #F2A04A !important; background: rgba(242, 160, 74, .1) !important; }
+  html.gd-dark body .gd-toc-h { border-bottom-color: rgba(148, 170, 200, .14); }
+  html.gd-dark body .gd-toc-m { background: conic-gradient(#F2A04A calc(var(--p) * 1%), rgba(242, 160, 74, .16) 0); }
+  html.gd-dark body .gd-toc-m::before, html.gd-dark body .gd-toc a .n { background: #0F1A2C !important; }
+  html.gd-dark body .gd-toc.fin .gd-toc-m { background: conic-gradient(#42B58A 100%, transparent 0); }
+  html.gd-dark body .gd-toc-h b, html.gd-dark body .gd-toc-p { color: #F2A04A !important; }
+  html.gd-dark body .gd-toc-h small { color: #F1F5F9 !important; }
+  html.gd-dark body .gd-toc ol::before { background: rgba(148, 170, 200, .18) !important; }
+  html.gd-dark body .gd-toc a { color: #8F9DB2 !important; }
+  html.gd-dark body .gd-toc a:hover, html.gd-dark body .gd-toc a.on { color: #fff !important; }
+  html.gd-dark body .gd-toc a.done { color: #6F7D92 !important; }
+  html.gd-dark body .gd-toc a .n { box-shadow: 0 0 0 2px rgba(148, 170, 200, .35) !important; }
+  html.gd-dark body .gd-toc a.done .n { background: #F2A04A !important; box-shadow: 0 0 0 2px #F2A04A !important; }
+  html.gd-dark body .gd-toc a.on .n { background: #0F1A2C !important; box-shadow: 0 0 0 3px #F2A04A, 0 0 12px 4px rgba(242, 160, 74, .35) !important; }
+  html.gd-dark body .gd-toc a.on .t { background: linear-gradient(transparent 62%, rgba(242, 160, 74, .3) 0); }
+  html.gd-dark body .gd-toc a.flag { color: #FF9AA3 !important; }
+  html.gd-dark body .gd-toc a.flag .n { background: #3A1D24 !important; box-shadow: 0 0 0 2px #C9535E !important; }
+  html.gd-dark body .gd-toc-top { color: #8C9AAF !important; } html.gd-dark body .gd-toc-top:hover { color: #F2A04A !important; }
 }

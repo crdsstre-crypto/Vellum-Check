@@ -2418,7 +2418,7 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F2A04A; color: #1b
       as.forEach((x, i) => { x.classList.toggle('on', i === k); x.classList.toggle('done', i < k); });
       if (body) {
         const r = body.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight * 0.6)));
-        const pc = Math.round(p * 100); $p.textContent = pc >= 100 ? '✓' : pc + '%'; $bar.style.width = pc + '%';
+        const pc = Math.round(p * 100); $p.textContent = pc >= 100 ? '✓' : pc + '%'; $bar.style.width = pc + '%'; nav.style.setProperty('--p', Math.min(100, pc));
         if (mins) $left.textContent = pc >= 100 ? 'อ่านจบแล้ว!' : pc < 3 ? `อ่าน ~${toTh(mins)} นาที` : `เหลือ ~${toTh(Math.max(1, Math.ceil(mins * (1 - p))))} นาที`;
         const mood = pc >= 100 ? 'party' : pc > 50 ? 'happy' : 'curious';
         if (mood !== lastMood) { lastMood = mood; $m.innerHTML = mascot(mood, 34); }
