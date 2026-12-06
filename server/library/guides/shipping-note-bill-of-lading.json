@@ -93,8 +93,8 @@
       "panel": {
         "scene": "sdpickup",
         "mood": "cheer+wink+cup+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "รับของ **ต้องเวนคืนใบตราส่ง**"
       },
       "items": [

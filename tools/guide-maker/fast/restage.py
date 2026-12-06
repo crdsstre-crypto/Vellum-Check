@@ -4644,6 +4644,35 @@ RECIPES[:0] = [
  ('live-auction-nonpayer', 'larules', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'กติกาประมูล'), 126, 1.05) + sign2(226, 'ปักหมุดกติกา', 'ก่อนเริ่มสู้ราคา', '#2e8a6a')),
 ]
 
+# ชุด v82 (เรื่อง 190–192)
+def ladingdoc(x, y=116, t='ใบตราส่ง'):
+    return doc2(x, y - 36, t, '#2e6a8e') + f'<path d="M{x-8} {y-12}h16l-3 5h-10z" fill="#3d7ea6"/><path d="M{x-2} {y-12}v-6h6" stroke="#3d7ea6" fill="none"/>'
+def lineframe(x, y=116):
+    return bigphone2(x, y, 'บ้านยกให้ลูกคนเล็ก') + f'<rect x="{x-12}" y="{y-46}" width="10" height="5" rx="1" fill="#06c755"/><text x="{x-7}" y="{y-42.4}" font-size="3.4" text-anchor="middle" fill="#fff" font-weight="700">LINE</text>'
+RECIPES[:0] = [
+ ('receipt-proof-debt-payment', 'b23ask', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + doc2(124, 90, 'สัญญากู้ (คืน)', '#2e8a6a'), 124, 1.05) + sign2(226, 'จ่ายครบแล้ว', 'ขอสัญญากู้คืนได้', '#2e8a6a')),
+ ('receipt-proof-debt-payment', 'b23rent', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + receiptlong(230, 120) + receiptlong(254, 120), 240, 1.1) + sign2(124, 'ใบเสร็จงวดหลัง', 'ช่วยพิสูจน์งวดก่อน', '#3d7ea6')),
+ ('receipt-proof-debt-payment', 'b23split', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + debtstack(124, 120), 124, 1.15) + sign2(226, 'หนี้หลายก้อน', 'ระบุก้อนที่จ่าย', '#7a5ab0')),
+ ('car-in-my-name-partner-pays', 'cnfinance', (-20, 380), lambda: BG('outdoor', 'L') + big(usedcar(124, 146, '#e85a8a') + label(124, 92, 'ชื่อเรา', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'ชื่อในสัญญาเช่าซื้อ', 'คือคนที่ถูกทวง', '#e07f1f')),
+ ('car-in-my-name-partner-pays', 'cnclaim', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 120, 'ผ่อนเองนะ'), 240, 1.15) + sign2(124, 'มีหลักฐานตกลงกัน', 'เรียกคืนได้', '#2e8a6a')),
+ ('car-in-my-name-partner-pays', 'cnnow', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + bigregister(114, 120) + label(140, 104, 'ไฟแนนซ์', bg='#c0392b', fg='#fff', fs=5.6), 124, 1.1) + sign2(226, 'คุยไฟแนนซ์', 'ก่อนถูกยึดรถ', '#c0392b')),
+ ('pay-wrong-person-partial-payment', 'b22fake', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 120, 'โอนให้ผมแทนได้'), 124, 1.15) + sign2(226, 'จ่ายผิดคน', 'หนี้ยังไม่หมด', '#c0392b')),
+ ('pay-wrong-person-partial-payment', 'b22part', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + coins(230, 120) + label(258, 104, 'บางส่วน', bg='#e07f1f', fg='#fff', fs=5.6), 240, 1.1) + sign2(124, 'เจ้าหนี้', 'ไม่ต้องรับบางส่วน', '#e07f1f')),
+ ('pay-wrong-person-partial-payment', 'b22gold', (-20, 380), lambda: BG('gold', 'L') + big(teaktable(110, 146, 56) + goldtray(110, 120), 110, 1.15) + sign2(226, 'เจ้าหนี้ยอมรับของแทน', 'หนี้ระงับ', '#2e8a6a')),
+ ('debt-sold-collection-notice', 'b21letter', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + openedenv(124, 120), 124, 1.25) + sign2(226, 'โอนหนี้', 'ต้องแจ้งลูกหนี้เป็นหนังสือ', '#3d7ea6')),
+ ('debt-sold-collection-notice', 'b21paid', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + receiptlong(230, 120) + shield(258, 108, '#2e8a6a'), 240, 1.1) + sign2(124, 'จ่ายก่อนได้รับแจ้ง', 'หลุดพ้น', '#2e8a6a')),
+ ('debt-sold-collection-notice', 'b21consent', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + doc2(124, 90, 'ยินยอมโอนหนี้', '#c0392b'), 124, 1.05) + sign2(226, 'เซ็นยินยอมเฉยๆ', 'เสียข้อต่อสู้', '#c0392b')),
+ ('line-message-not-a-will', 'lwphone', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + lineframe(124, 120), 124, 1.1) + sign2(226, 'ข้อความในไลน์', 'ไม่ใช่พินัยกรรม', '#c0392b')),
+ ('line-message-not-a-will', 'lwhouse', (-20, 380), lambda: BG('outdoor', 'R') + big(framehouse(242, 146, 76), 242, 1.0) + sign2(124, 'ไม่มีพินัยกรรม', 'ไปตามทายาทโดยธรรม', '#3d7ea6')),
+ ('line-message-not-a-will', 'lwproper', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(118, 90, 'พินัยกรรม', '#7a5ab0') + stamp(140, 120, '#7a5ab0'), 124, 1.05) + sign2(226, 'ทำพินัยกรรม', 'ให้ถูกแบบ', '#2e8a6a')),
+ ('forged-altered-bill', 'fbforge', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + billdraft(132, 116, 'ลายเซ็นปลอม', 'ปลอม'), 132, 1.15) + sign2(226, 'ลายเซ็นปลอม', 'ใช้กับคนนั้นไม่ได้', '#c0392b')),
+ ('forged-altered-bill', 'fbalter', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 62) + bigcheque2(240, 116, '10,000→90,000'), 240, 1.05) + sign2(124, 'แก้จำนวนเงิน', 'คือข้อสำคัญ', '#e07f1f')),
+ ('forged-altered-bill', 'fbbank', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + bigcheque2(122, 116) + shield(160, 104, '#3d7ea6'), 132, 1.05) + sign2(226, 'ธนาคารจ่ายโดยสุจริต', 'ถือว่าจ่ายถูก', '#3d7ea6')),
+ ('shipping-note-bill-of-lading', 'sdnote', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(132, 146, 66) + ladingdoc(122, 116, 'ใบกำกับของ') + box(158, 116, 22, 18), 132, 1.1) + sign2(226, 'บริษัทขนส่งขอ', 'ใบกำกับของ', '#3d7ea6')),
+ ('shipping-note-bill-of-lading', 'sdlading', (-20, 380), lambda: BG('outdoor', 'R') + big(portcontainers(236), 236, 1.0) + sign2(124, 'ขอใบตราส่ง', 'จากผู้ขนส่ง', '#2e8a6a')),
+ ('shipping-note-bill-of-lading', 'sdpickup', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + ladingdoc(122, 116) + handshake2(160, 116), 132, 1.05) + sign2(226, 'รับของปลายทาง', 'ต้องเวนคืนใบตราส่ง', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

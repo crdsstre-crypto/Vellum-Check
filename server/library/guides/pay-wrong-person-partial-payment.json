@@ -52,7 +52,7 @@
     {
       "title": "ขอจ่ายเป็นงวด",
       "panel": {
-        "scene": "b22partial",
+        "scene": "b22part",
         "mood": "palm+hmm+money+peek",
         "layout": "right",
         "bubble": "talk",
@@ -82,8 +82,8 @@
       "panel": {
         "scene": "b22gold",
         "mood": "cross+firm+coin+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เจ้าหนี้ยอมรับของแทน **หนี้ระงับ**"
       },
       "items": [

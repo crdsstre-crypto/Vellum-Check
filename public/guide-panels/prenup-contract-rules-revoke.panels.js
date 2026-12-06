@@ -1,7 +1,7 @@
 // ภาพช่องการ์ตูนของคู่มือ prenup-contract-rules-revoke
 VCPanels({
 // [ภาพประกอบนิทาน เช้าที่สำนักงานเขต ทะเบียนสมรส สัญญาก่อนสมรสแนบท้าย พยานสองคน โทนชมพูพาสเทลกับฟ้าใส แสงเช้า] ทะเบียนสมรส สัญญาแนบ พยานสองคน แหวน หนูแฮมสเตอร์ ชายมั่นใจ (น้องม้วนขวา)
- o22form:function(k){  var W=function(x,y,s,f){var e=f==='tired'?'<path d="M-11 -1.6q3-1.6 6 .2M5 -1.4q3-1.8 6-.2" stroke="#5a4636" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M-10.4 3q2.6 2.4 5.2 0M4.6 3q2.6 2.4 5.2 0" stroke="#5a4636" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M-3.6 12q3.6 2.8 7.2 0" stroke="#b0503a" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+ o22formp:function(k){  var W=function(x,y,s,f){var e=f==='tired'?'<path d="M-11 -1.6q3-1.6 6 .2M5 -1.4q3-1.8 6-.2" stroke="#5a4636" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M-10.4 3q2.6 2.4 5.2 0M4.6 3q2.6 2.4 5.2 0" stroke="#5a4636" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M-3.6 12q3.6 2.8 7.2 0" stroke="#b0503a" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
    :'<ellipse cx="-7.4" cy="3" rx="1.9" ry="2.5" fill="#3a2a20"/><ellipse cx="7.4" cy="3" rx="1.9" ry="2.5" fill="#3a2a20"/><circle cx="-6.8" cy="2.2" r=".7" fill="#fff"/><circle cx="8" cy="2.2" r=".7" fill="#fff"/>'+
     (f==='worried'?'<path d="M-11 -1.2l6-2.6M11 -1.2l-6-2.6" stroke="#5a4636" stroke-width="1.1" stroke-linecap="round"/><path d="M-2.8 12.6q2.8-1.8 5.6 0" stroke="#b0503a" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
     :f==='firm'?'<path d="M-11 -2.6l6 .8M11 -2.6l-6 .8" stroke="#5a4636" stroke-width="1.2" stroke-linecap="round"/><path d="M-3.4 11.6q3.4 1.6 6.8 0" stroke="#b0503a" stroke-width="1.3" fill="none" stroke-linecap="round"/>'

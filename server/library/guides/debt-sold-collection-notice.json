@@ -82,8 +82,8 @@
       "panel": {
         "scene": "b21consent",
         "mood": "cross+firm+pen+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เซ็นยินยอมเฉย ๆ **เสียข้อต่อสู้**"
       },
       "items": [
