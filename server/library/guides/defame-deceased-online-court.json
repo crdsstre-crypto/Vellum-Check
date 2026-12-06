@@ -82,8 +82,8 @@
       "panel": {
         "scene": "f26family",
         "mood": "thumb+think+pen+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ผู้ตาย **ลูกร้องทุกข์แทนได้**"
       },
       "items": [

@@ -109,8 +109,8 @@
       "panel": {
         "scene": "scarchive",
         "mood": "palm+relief+umbrella+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ทำซ้ำเพื่อราชการ **ได้ แต่มีขอบเขต**"
       },
       "items": [

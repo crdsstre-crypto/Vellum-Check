@@ -5927,6 +5927,33 @@ RECIPES[:0] = [
  ('hired-work-destroyed-maker-dies', 'o27artist', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'ส่วนที่ใช้ได้', '#3d7ea6') + coinstacks(214, 118), 194, 0.9) + sign2(284, 'ช่างเสียชีวิต', 'จ่ายตามส่วนที่ใช้ได้', '#3d7ea6')),
 ]
 
+# ชุด v123 (เรื่อง 60–62)
+RECIPES[:0] = [
+ ('ethnic-community-traditional-home-protect', 'n35privacy', (-20, 380), lambda: BG('outdoor', 'L') + big(bungalow(124) + label(124, 60, 'บ้านดั้งเดิม', bg='#2e8a6a', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'ชุมชนดั้งเดิม', 'อยู่สงบ ไม่ถูกรบกวน', '#2e8a6a')),
+ ('ethnic-community-traditional-home-protect', 'n35deal', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ข้อตกลงก่อนรื้อ', '#3d7ea6') + stamp(146, 116, '#3d7ea6'), 124, 1.05) + sign2(226, 'ตกลงเป็นหนังสือ', 'ก่อนรื้อ', '#3d7ea6')),
+ ('utility-fee-burden-public-ownership', 'n34fee', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + receiptlong(116, 118) + label(144, 90, 'ค่าน้ำ ค่าไฟ', bg='#e07f1f', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ค่าบริการสาธารณะ', 'ห้ามแพงเกินควร', '#e07f1f')),
+ ('utility-fee-burden-public-ownership', 'n34own', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + piechart(96, 70) + label(144, 66, '≥ 51%', bg='#3d7ea6', fg='#fff', fs=7), 124, 1.05) + sign2(226, 'โครงข่ายพื้นฐาน', 'รัฐถือ ≥ 51%', '#3d7ea6')),
+ ('stolen-phone-bank-transfer', 'sphour', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'ระงับซิม + แอป'), 124, 1.05) + sign2(226, 'ภายใน 1 ชั่วโมงแรก', 'ระงับทุกอย่าง', '#c0392b')),
+ ('stolen-phone-bank-transfer', 'spbank', (-20, 380), lambda: BG('outdoor', 'R') + big(atm(242) + label(242, 70, 'ขอรายการโอน', bg='#3d7ea6', fg='#fff', fs=6), 242, 1.0) + sign2(124, 'ขอรายการโอน', 'เป็นหนังสือ', '#3d7ea6')),
+ ('state-commission-copyright', 'scclient', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'สัญญาโอนสิทธิ์', '#3d7ea6') + label(146, 100, 'เป็นหนังสือ', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'อยากเก็บลิขสิทธิ์', 'ต้องเขียนเป็นหนังสือ', '#3d7ea6')),
+ ('state-commission-copyright', 'scposter', (-20, 380), lambda: BG('warehouse', 'R') + big(daydial(240, '50', 'ปี', 146, '#7a5ab0'), 240, 1.05) + sign2(124, 'นับ 50 ปี', 'จากวันโฆษณาครั้งแรก', '#7a5ab0')),
+ ('state-commission-copyright', 'scarchive', (-20, 380), lambda: BG('court', 'L') + big(copier2(124) + label(124, 90, 'มีขอบเขต', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ทำซ้ำเพื่อราชการ', 'ได้ แต่มีขอบเขต', '#2e8a6a')),
+ ('hotel-sign-not-responsible', 'hscamera', (-20, 380), lambda: BG('condo', 'R') + big(safe(242) + label(242, 94, 'ฝาก + บอกราคา', bg='#e07f1f', fg='#fff', fs=6), 242, 1.1) + sign2(124, 'ของมีค่า', 'ฝากและบอกราคา', '#e07f1f')),
+ ('defame-deceased-online-court', 'f26post', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'โพสต์ใส่ร้ายผู้ตาย'), 124, 1.05) + sign2(226, 'ใส่ร้ายผู้ตาย', 'ก็เป็นหมิ่นประมาท', '#c0392b')),
+ ('defame-deceased-online-court', 'f26family', (-20, 380), lambda: BG('home', 'L') + big(teaktable(194, 146, 64) + photoframe_bw(182, 86) + label(214, 100, 'ร้องทุกข์แทน', bg='#7a5ab0', fg='#fff', fs=5.6), 194, 0.9) + sign2(284, 'ผู้ตายถูกหมิ่น', 'ลูกร้องทุกข์แทนได้', '#7a5ab0')),
+ ('court-order-perform-third-party', 'o26transfer', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + pinkbook(114, 118) + gavel(146, 118) + label(124, 84, 'คำพิพากษาแทน', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ไม่ยอมโอน', 'ใช้คำพิพากษาแทน', '#3d7ea6')),
+ ('court-order-perform-third-party', 'o26contractor', (-20, 380), lambda: BG('outdoor', 'R') + big(scaffold(204, 146, 74, 80) + label(241, 56, 'จ้างคนอื่นแทน', bg='#e07f1f', fg='#fff', fs=6), 241, 1.0) + sign2(124, 'ผู้รับจ้างทิ้งงาน', 'จ้างคนอื่นทำแทนได้', '#e07f1f')),
+ ('patent-opposition-90days', 'poboard', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 60) + newspaper(124, 118, 'ประกาศคำขอ') + label(124, 84, '90 วัน', bg='#3d7ea6', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'เห็นประกาศแล้ว', 'เริ่มนับ 90 วัน', '#3d7ea6')),
+ ('patent-opposition-90days', 'polab', (-20, 380), lambda: BG('kitchen', 'R') + big(labbench(240) + label(240, 76, 'ยื่นเองใน 180 วัน', bg='#2e8a6a', fg='#fff', fs=5.6), 240, 1.05) + sign2(124, 'ค้านสำเร็จ', 'ยื่นเองใน 180 วัน', '#2e8a6a')),
+ ('patent-opposition-90days', 'porebut', (-20, 380), lambda: BG('gov', 'L') + big(daydial(124, '90', 'วัน', 146, '#c0392b'), 124, 1.1) + sign2(226, 'ไม่โต้แย้งใน 90 วัน', 'คำขอหลุด', '#c0392b')),
+ ('game-account-sold-reclaimed', 'garecover', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'ไอดีถูกดึงคืน'), 124, 1.05) + sign2(226, 'ขายไอดีแล้วแอบดึงคืน', 'อาจฉ้อโกง', '#c0392b')),
+ ('game-account-sold-reclaimed', 'gaproof', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 118, 'แคปแชตไว้'), 240, 1.05) + sign2(124, 'แคปทุกอย่าง', 'ก่อนโดนบล็อก', '#3d7ea6')),
+ ('fake-monk-donation-scam', 'f25robe', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + almsbowl(124, 118) + label(124, 88, 'แต่งเป็นพระหลอก', bg='#c0392b', fg='#fff', fs=5.6), 124, 1.2) + sign2(226, 'ห่มจีวรหลอกคน', 'ผิดกฎหมาย', '#c0392b')),
+ ('fake-monk-donation-scam', 'f25page', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 118, 'บริจาคด่วน!'), 240, 1.05) + sign2(124, 'เพจบริจาคปลอม', 'ฉ้อโกงประชาชน', '#c0392b')),
+ ('community-forest-resource-share', 'n33culture', (-20, 380), lambda: BG('shop', 'L') + big(temple(124) + label(124, 64, 'ประเพณีท้องถิ่น', bg='#e0a020', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'ประเพณีท้องถิ่น', 'รัฐต้องรักษา', '#e0a020')),
+ ('community-forest-resource-share', 'n33plan', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'ยื่นหนังสือ ม.57', '#3d7ea6') + govenvelope(146, 118), 124, 1.05) + sign2(226, 'ยื่นหนังสือ', 'อ้างมาตรา 57', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
