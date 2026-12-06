@@ -82,8 +82,8 @@
       "panel": {
         "scene": "f27fraud",
         "mood": "thumb+think+shield+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "หลอกเอาเงิน **เป็นฉ้อโกง**"
       },
       "items": [

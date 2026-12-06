@@ -82,8 +82,8 @@
       "panel": {
         "scene": "o27artist",
         "mood": "palm+relief+money+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ช่างเสียชีวิต **จ่ายตามส่วนที่ใช้ได้**"
       },
       "items": [

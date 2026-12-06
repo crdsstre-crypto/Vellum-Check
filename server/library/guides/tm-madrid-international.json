@@ -104,8 +104,8 @@
       "panel": {
         "scene": "mdinbound",
         "mood": "cover+firm+pen+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขาเข้าไทย **นับวันยื่นที่ต้นทาง**"
       },
       "items": [

@@ -1312,6 +1312,31 @@ def _fl(kind, salt='f'):
     if kind == 'paving':
         c = [('#d8b89a', '#b8987a'), ('#c8ccd4', '#a0a6b0'), ('#e0c8a8', '#c0a07a')][r(3, 'c')]
         return f'<rect y="146" width="360" height="34" fill="{c[0]}"/>' + ''.join(f'<path d="M0 {y}h360" stroke="{c[1]}"/>' for y in (152, 159, 167, 175)) + ''.join(f'<path d="M{x + (k % 2) * 9} {y}v{h}" stroke="{c[1]}"/>' for k, (y, h) in enumerate(((146, 6), (152, 7), (159, 8), (167, 8), (175, 5))) for x in range(0, 360, 18))
+    if kind == 'herring':
+        c = [('#d8a86a', '#b8884a'), ('#c89060', '#9a6a40'), ('#e8c898', '#c8a070')][r(3, 'c')]
+        g = f'<rect y="146" width="360" height="34" fill="{c[0]}"/>'
+        g += ''.join(f'<path d="M{x} {y}l9 5l9-5" stroke="{c[1]}" stroke-width="1.1" fill="none"/>' for x in range(-9, 360, 18) for y in (150, 158, 166, 174))
+        return g
+    if kind == 'hex':
+        c = [('#f2f6f8', '#b8c8d4'), ('#f6efe6', '#d8b898'), ('#eef6ee', '#a8c8a8')][r(3, 'c')]
+        g = f'<rect y="146" width="360" height="34" fill="{c[0]}"/>'
+        g += ''.join(f'<path d="M{x+(k%2)*8} {146+k*8}l4-3h8l4 3l-4 3h-8z" stroke="{c[1]}" stroke-width="1" fill="none"/>' for k in range(5) for x in range(0, 360, 16))
+        return g
+    if kind == 'marble':
+        b = ['#f4f2ee', '#eae6e2', '#f2eee8'][r(3, 'c')]
+        g = f'<rect y="146" width="360" height="34" fill="{b}"/>' + ''.join(f'<path d="M{x} 146l{(x - 180) * .12:.1f} 34" stroke="#d8d2ca" stroke-width="1.2"/>' for x in range(0, 380, 60))
+        g += ''.join(f'<path d="M{(i*71)%360} {150+(i*11)%24}q12-4 22 2t20-2" stroke="#c8c0b8" stroke-width=".7" fill="none"/>' for i in range(9))
+        return g + '<rect y="146" width="360" height="4" fill="#fff" opacity=".5"/>'
+    if kind == 'rug':
+        base = _fl('wood', salt + 'rw')
+        c = [('#c85a5a', '#f2c8a8'), ('#3d7ea6', '#c8e0f0'), ('#7a5ab0', '#e2d6f2'), ('#2e8a6a', '#cfe8c8')][r(4, 'c')]
+        return base + f'<path d="M30 152h300l12 24H18z" fill="{c[0]}" opacity=".85"/><path d="M42 156h276l8 16H34z" fill="none" stroke="{c[1]}" stroke-width="1.6"/>'
+    if kind == 'deck':
+        c = [('#b8865a', '#8a5a32'), ('#a8a098', '#7a726a')][r(2, 'c')]
+        return f'<rect y="146" width="360" height="34" fill="{c[0]}"/>' + ''.join(f'<path d="M0 {y}h360" stroke="{c[1]}" stroke-width="1.2"/>' for y in (152, 158, 165, 172)) + ''.join(f'<circle cx="{x}" cy="{y}" r=".8" fill="{c[1]}"/>' for x in range(20, 360, 60) for y in (149, 155, 161, 168))
+    if kind == 'brickpave':
+        c = [('#c8785a', '#a05a3e'), ('#b8a088', '#8a7460')][r(2, 'c')]
+        return f'<rect y="146" width="360" height="34" fill="{c[0]}"/>' + ''.join(f'<path d="M0 {y}h360" stroke="{c[1]}"/>' for y in (152, 158, 165, 172)) + ''.join(f'<path d="M{x + (k % 2) * 12} {y}v{h}" stroke="{c[1]}"/>' for k, (y, h) in enumerate(((146, 6), (152, 6), (158, 7), (165, 7), (172, 8))) for x in range(0, 360, 24))
     if kind == 'road':
         return '<rect y="146" width="360" height="10" fill="#d8d2c6"/><rect y="155" width="360" height="2" fill="#a8a296"/><rect y="157" width="360" height="23" fill="#6a6f78"/>' + ''.join(f'<rect x="{x}" y="167" width="20" height="2.4" fill="#f6f2e6"/>' for x in range(6, 360, 40))
     return ''
@@ -1320,6 +1345,9 @@ _FL = {'office': ['wood', 'carpet', 'tiles', 'terrazzo', 'concrete'], 'home': ['
        'court': ['wood', 'carpet', 'terrazzo'], 'warehouse': ['concrete'], 'condo': ['tiles', 'wood', 'terrazzo'],
        'outdoor': ['grass', 'paving', 'road', 'grass', 'paving'], 'gold': ['carpet', 'terrazzo', 'checker'],
        'bakery': ['checker', 'wood', 'tiles'], 'noodle': ['tiles', 'checker', 'paving'], 'cosmetic': ['terrazzo', 'checker', 'wood'], 'parts': ['concrete', 'tiles'], 'menu': ['tiles', 'checker', 'paving']}
+_FLX = {'office': ['herring', 'marble', 'rug', 'hex'], 'home': ['herring', 'rug', 'hex', 'deck'], 'shop': ['hex', 'marble', 'brickpave'], 'kitchen': ['hex', 'terrazzo', 'herring'],
+        'gov': ['marble', 'hex'], 'court': ['marble', 'herring', 'rug'], 'warehouse': ['deck', 'brickpave'], 'condo': ['marble', 'herring', 'rug', 'deck'], 'outdoor': ['brickpave', 'deck']}
+_FLROT = {}
 _FULLZ = None
 def _fullzone():
     global _FULLZ
@@ -1717,7 +1745,15 @@ def BG(theme, lay='L'):
         import re as _re
         t = _re.sub(r'<rect x="0" y="0" width="360" height="146" fill="#[0-9a-f]+" opacity="\.1[0-9]?"/>', '', t)
         t = _re.sub(r'<rect x="0" y="112" width="360" height="34" fill="[^"]+" opacity="[^"]+"/><rect x="0" y="110" width="360" height="2.4" fill="#fff" opacity=".55"/>', '', t)
-    fl = _fl(_FL.get(th, ['tiles'])[_spick(len(_FL.get(th, ['tiles'])), 'fk')]) if _fullzone() else ''
+    if __import__('os').environ.get('PVROT') and _fullzone():   # v8: หมุนพื้นไม่ซ้ำ
+        kinds = list(dict.fromkeys(_FL.get(th, ['tiles']) + _FLX.get(th, [])))
+        r0 = _FLROT.setdefault(th, [_spick(len(kinds), 'fk'), 0]); fk = kinds[(r0[0] + r0[1]) % len(kinds)]; r0[1] += 1
+        if fk == _FLROT.get('_last') and len(kinds) > 1:
+            fk = kinds[(r0[0] + r0[1]) % len(kinds)]; r0[1] += 1
+        _FLROT['_last'] = fk
+        fl = _fl(fk)
+    else:
+        fl = _fl(_FL.get(th, ['tiles'])[_spick(len(_FL.get(th, ['tiles'])), 'fk')]) if _fullzone() else ''
     wl = _wall3(th)
     if WALLMAT == 'window':
         t = ''
@@ -1726,7 +1762,12 @@ def BG(theme, lay='L'):
         if __import__('os').environ.get('PVROT'):   # v8: หมุนครบทุกแบบในธีมก่อนซ้ำ (ภายในรอบเดียว)
             opts = opts + _PLZ.get(th, [])
             r0 = _PVROT.setdefault(th, [_spick(len(opts), 'pv'), 0])
-            pi = (r0[0] + r0[1]) % len(opts); r0[1] += 1
+            for _ in range(len(opts)):
+                pi = (r0[0] + r0[1]) % len(opts); r0[1] += 1
+                nm = getattr(opts[pi], '__name__', '') + str(pi if getattr(opts[pi], '__name__', '') == '<lambda>' else '')
+                if nm not in _PVROT.get('_recent', [])[-6:]:
+                    break
+            _PVROT.setdefault('_recent', []).append(nm)
             t = '<g opacity=".95">' + opts[pi]() + '</g>'
         else:
             t = '<g opacity=".95">' + opts[_spick(len(opts), 'pv')]() + '</g>'
@@ -5857,6 +5898,33 @@ RECIPES[:0] = [
  ('neighbor-religious-ritual-home-noise', 'n37rules', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'กติกาเดียวกัน', '#3d7ea6') + balance2(146, 118), 124, 1.05) + sign2(226, 'กติกาเดียวกัน', 'ใช้กับทุกศาสนา', '#3d7ea6')),
  ('group-fund-admin-misuse', 'gftable', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + receiptlong(228, 118) + doc2(258, 88, 'ตารางสลิป', '#3d7ea6'), 240, 1.1) + sign2(124, 'รวมสลิป', 'ทำเป็นตาราง', '#3d7ea6')),
  ('cancel-notice-cannot-withdraw', 'cntalk', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 64) + handshake2(240, 118) + label(240, 86, 'ตกลงใหม่', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'อยากทำต่อ', 'ต้องตกลงใหม่', '#2e8a6a')),
+]
+
+# ชุด v122 (เรื่อง 62–63)
+RECIPES[:0] = [
+ ('revoke-gift-ungrateful-child', 'o28abuse', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + pinkbook(116, 118) + label(142, 90, 'เรียกคืนได้', bg='#c0392b', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ลูกทำร้าย/ไม่เลี้ยงดู', 'เรียกของให้คืนได้', '#c0392b')),
+ ('revoke-gift-ungrateful-child', 'o28deadline', (-20, 380), lambda: BG('court', 'R') + big(daydial(240, '6', 'เดือน', 146, '#e07f1f'), 240, 1.05) + sign2(124, 'รู้เหตุแล้ว', 'ฟ้องภายใน 6 เดือน', '#e07f1f')),
+ ('reshipping-parcel-job-stolen-goods', 'rslabel', (-20, 380), lambda: BG('warehouse', 'L') + big(sealedcrates(90) + label(124, 104, 'รับแล้วส่งต่อ', bg='#c0392b', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'รับพัสดุแล้วส่งต่อ', 'อาจผิดรับของโจร', '#c0392b')),
+ ('reshipping-parcel-job-stolen-goods', 'rspolice', (-20, 380), lambda: BG('gov', 'R') + big(policebox(242) + label(242, 120, 'ปรึกษาทนาย', bg='#3d7ea6', fg='#fff', fs=6), 242, 0.8) + sign2(124, 'หยุดรับทันที', 'ปรึกษาทนาย', '#3d7ea6')),
+ ('new-housing-rule-public-hearing', 'n36burden', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + handcuffs(116, 118) + label(142, 92, 'เฉพาะผิดร้ายแรง', bg='#7a5ab0', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'โทษอาญา', 'เฉพาะผิดร้ายแรง', '#7a5ab0')),
+ ('new-housing-rule-public-hearing', 'n36read', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + lawbooks(124, 118) + label(124, 82, 'อ่านง่าย', bg='#2e8a6a', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'ตัวบทกฎหมาย', 'เข้าถึงง่าย เข้าใจง่าย', '#2e8a6a')),
+ ('graduation-photo-ceremony-cancelled', 'gpflood', (-20, 380), lambda: BG('outdoor', 'L') + big(flooded_shop(84) + label(124, 70, 'งานยกเลิก', bg='#5a5f6a', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'ไม่มีใครผิด', 'ไม่ได้ค่าจ้าง', '#5a5f6a')),
+ ('fake-rider-official-theft', 'f28porch', (-20, 380), lambda: BG('condo', 'L') + big(archivebox(116) + archivebox(142) + label(128, 112, 'พัสดุหน้าบ้าน', bg='#c0392b', fg='#fff', fs=6), 128, 1.25) + sign2(226, 'หยิบพัสดุหน้าบ้าน', 'เป็นลักทรัพย์', '#c0392b')),
+ ('fake-rider-official-theft', 'f28fake', (-20, 380), lambda: BG('outdoor', 'R') + big(motorbike(240) + label(240, 74, 'ไรเดอร์ปลอม', bg='#c0392b', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'ปลอมตัวมาขโมย', 'โทษหนักขึ้น', '#c0392b')),
+ ('fake-rider-official-theft', 'f28night', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + handcuffs(184, 118) + label(212, 100, '≤ 7 ปี', bg='#c0392b', fg='#fff', fs=6.5), 194, 0.95) + sign2(284, 'เข้าหลายเหตุหนัก', 'โทษถึง 7 ปี', '#c0392b')),
+ ('arbitration-hearing-steps', 'ahstart', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + govenvelope(116, 118) + label(142, 92, 'เริ่มนับ', bg='#3d7ea6', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'อีกฝ่ายได้รับหนังสือ', 'เริ่มนับวันแล้ว', '#3d7ea6')),
+ ('arbitration-hearing-steps', 'ahdefault', (-20, 380), lambda: BG('kitchen', 'R') + big(emptychairs(222, 2) + label(240, 92, 'เงียบ ≠ ยอม', bg='#e07f1f', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'อีกฝ่ายเงียบ', 'ไม่ได้แปลว่ายอม', '#e07f1f')),
+ ('arbitration-hearing-steps', 'ahsettle', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 64) + handshake2(124, 118) + label(124, 86, 'ชี้ขาดตามยอม', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'ตกลงกันได้', 'ขอคำชี้ขาดตามยอม', '#2e8a6a')),
+ ('villa-friends-damage-joint', 'vfsign', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ลงชื่อ 4 คน', '#e07f1f') + label(146, 100, 'รับผิดร่วม', bg='#e07f1f', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'ลงชื่อร่วมกัน', 'รับผิดร่วมกัน', '#e07f1f')),
+ ('villa-friends-damage-joint', 'vfsplit', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 64) + coinstacks(240, 118) + label(240, 88, 'แบ่งเท่าๆ กัน', bg='#3d7ea6', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ในกลุ่มเพื่อน', 'แบ่งจ่ายเท่ากัน', '#3d7ea6')),
+ ('tm-madrid-international', 'mdglobe', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 60) + globe2(124, 118) + label(124, 80, 'ต้องมีคำขอไทยก่อน', bg='#c0392b', fg='#fff', fs=5.4), 124, 1.15) + sign2(226, 'ไม่มีคำขอในไทย', 'ยื่นมาดริดไม่ได้', '#c0392b')),
+ ('tm-madrid-international', 'mdbase', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + globe2(232, 118) + torndoc(250, 86), 240, 1.15) + sign2(124, 'ฐานในไทยล้ม', 'ต่างประเทศสะเทือน', '#e07f1f')),
+ ('tm-madrid-international', 'mdinbound', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + globe2(116, 118) + label(144, 90, 'วันยื่นต้นทาง', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'ยื่นเข้าไทย', 'นับวันยื่นที่ต้นทาง', '#3d7ea6')),
+ ('shop-threat-delete-review', 'stproof', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 118, 'แคปรีวิวไว้'), 240, 1.05) + sign2(124, 'อย่าลบเพราะกลัว', 'แคปหลักฐานก่อน', '#3d7ea6')),
+ ('online-seller-false-origin-weight', 'f27durian', (-20, 380), lambda: BG('shop', 'L') + big(vegcrates(124) + label(124, 80, 'แหล่งที่มาเท็จ', bg='#c0392b', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'โกหกแหล่งที่มา', 'ผิดกฎหมาย', '#c0392b')),
+ ('online-seller-false-origin-weight', 'f27weight', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + balance2(240, 118) + label(240, 80, 'ตาชั่งโกง', bg='#c0392b', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ตาชั่งผิดอัตรา', 'เอาเปรียบ ผิด', '#c0392b')),
+ ('online-seller-false-origin-weight', 'f27fraud', (-20, 380), lambda: BG('office', 'L') + big(teaktable(194, 146, 64) + cashstack(184, 118, '฿') + label(212, 100, 'ฉ้อโกง', bg='#c0392b', fg='#fff', fs=6.5), 194, 0.95) + sign2(284, 'หลอกเอาเงิน', 'เป็นฉ้อโกง', '#c0392b')),
+ ('hired-work-destroyed-maker-dies', 'o27artist', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'ส่วนที่ใช้ได้', '#3d7ea6') + coinstacks(214, 118), 194, 0.9) + sign2(284, 'ช่างเสียชีวิต', 'จ่ายตามส่วนที่ใช้ได้', '#3d7ea6')),
 ]
 
 def esc(s):
