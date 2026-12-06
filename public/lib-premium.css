@@ -347,3 +347,37 @@ html.lb-lib body .lb-lx .lb-row-m > span.m-add { flex-basis: auto; order: 9; mar
 html:not(.gd-dark).lb-lib body .lb-lx .lb-row-m > span.lb-brow-g { color: #3F67B5 !important; background: rgba(63, 103, 181, .08) !important; }
 @media (max-width: 719.98px) { html body .lb-lx > li.lb-brow:nth-child(n+6) { display: none !important; } }
 html.lb-lib body .lb-lx .lb-row-m > span.lb-brow-g { flex: none !important; flex-basis: auto !important; width: auto !important; }
+/* ===== v34 ภาพประกอบ ===== */
+/* 1) หมวด: ภาพวาดประจำหมวดในวงแสงสีหมวด (เด่น/กลาง/กว้าง) แทนไอคอนเส้นและลายจาง */
+.lb-tc-art { position: absolute; z-index: 0; pointer-events: none; display: grid; place-items: center; border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--tc) 30%, transparent), color-mix(in srgb, var(--tc) 6%, transparent) 62%, transparent 70%); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.lb-tc-art svg { width: 82%; height: 82%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .25)); }
+html body .lb-tx > a.lb-tc:hover .lb-tc-art { transform: translateY(-3px) rotate(-3deg) scale(1.04); }
+html body .lb-tx > a.lb-tc.has-art .lb-tc-wm { display: none !important; }
+html body .lb-tx > a.lb-tc.has-art > :not(.lb-tc-art) { position: relative; z-index: 1; }
+html body .lb-tx > a.lb-tc.has-art .lb-tc-chev { position: absolute; }
+/* เด่น */
+html body .lb-tx > a.lb-tc.lb-b-feat.has-art .lb-tc-ic { display: none; }
+html body .lb-tx > a.lb-tc.lb-b-feat .lb-tc-art { right: -6px; top: 8px; width: 132px; height: 132px; }
+html body .lb-tx > a.lb-tc.lb-b-feat.has-art .lb-topic3-b b { padding-right: 96px; }
+html body .lb-tx > a.lb-tc.lb-b-feat.has-art .lb-topic3-b small { padding-right: 100px; }
+/* กลาง: ภาพมุมขวาล่าง */
+html body .lb-tx > a.lb-tc.lb-b-med .lb-tc-art { right: -14px; bottom: -14px; width: 96px; height: 96px; opacity: .95; }
+html body .lb-tx > a.lb-tc.lb-b-med.has-art .lb-topic3-b small { padding-right: 52px; }
+html body .lb-tx > a.lb-tc.lb-b-med.has-art .lb-tc-bar { max-width: calc(100% - 64px); }
+/* กว้าง: ภาพแทนไอคอนด้านขวา */
+html body .lb-tx > a.lb-tc.lb-b-wide .lb-tc-art { right: 30px; top: 50%; width: 84px; height: 84px; margin-top: -42px; }
+html body .lb-tx > a.lb-tc.lb-b-wide.has-art .lb-topic3-b { padding-right: 84px; }
+@media (min-width: 900px) { html body .lb-tx > a.lb-tc.lb-b-feat .lb-tc-art { right: 18px; top: 18px; width: 190px; height: 190px; } html body .lb-tx > a.lb-tc.lb-b-feat.has-art .lb-topic3-b b, html body .lb-tx > a.lb-tc.lb-b-feat.has-art .lb-topic3-b small { padding-right: 0; } html body .lb-tx > a.lb-tc.lb-b-med .lb-tc-art { width: 128px; height: 128px; } }
+
+/* 2) กฎหมายที่ใช้บ่อย: ปกภาพจากฉากคู่มือ แสดงเต็มภาพเป็นกรอบรูปบนพื้นไล่สี */
+.lb-thumb { display: none; }
+html body .lb-shelf > a.lb-book .lb-thumb.has-th { display: flex; align-items: center; justify-content: flex-start; height: 96px; margin: 0 0 4px; }
+html body .lb-shelf > a.lb-book:first-child .lb-thumb.has-th { height: 112px; }
+.lb-thumb.has-th svg { display: block; height: 100%; width: auto; max-width: 100%; border-radius: 14px; box-shadow: 0 0 0 1px var(--lv-b), 0 10px 22px -12px rgba(0, 0, 0, .55); transform: rotate(-1.5deg); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+html body .lb-shelf > a.lb-book:hover .lb-thumb.has-th svg { transform: rotate(0) scale(1.04); }
+html body .lb-shelf > a.lb-book.has-th .lb-book-i { display: none !important; }
+/* 3) เพิ่มล่าสุด: ภาพย่อจากฉากคู่มือแทนเลขลำดับ */
+html.lb-lib body .lb-lx .lb-brow-i.has-th, html body .lb-lx .lb-brow-i.has-th { width: 46px !important; height: 54px !important; border-radius: 10px !important; overflow: hidden; padding: 0 !important; box-shadow: inset 0 0 0 1px var(--lv-b), 0 4px 10px -6px rgba(0, 0, 0, .6) !important; }
+html body .lb-lx .lb-brow-i.has-th::before { content: none !important; }
+html body .lb-lx .lb-brow-i.has-th svg { width: 100%; height: 100%; display: block; }

@@ -408,6 +408,20 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
   // คลังกฎหมาย ↔ คู่มือ: กฎหมายฉบับนี้/มาตรานี้ มีคู่มือภาษาง่ายเรื่องไหนอธิบาย
   // ?law=ชื่อกฎหมาย → { total, secs:{มาตรา:จำนวนเรื่อง}, guides:[การ์ด 8 เรื่องที่อ้างบ่อยสุด] }
   // ?law=…&sec=… → { items:[{ slug, title, category, categoryIcon, q, id }] }
+  // 🖼 ภาพประกอบของกฎหมายหลายฉบับในคำขอเดียว (หน้าแรกคลัง): ฉากการ์ดของคู่มือที่อ้างฉบับนั้นมากที่สุด
+  app.get('/api/guides/law-scenes', async (req, res) => {
+    const admin = await viewerIsAdmin(req);
+    res.setHeader('Cache-Control', admin ? 'no-store' : 'public, max-age=300');
+    const laws = String((req.query || {}).laws || '').split('|').slice(0, 24).map(x => x.trim()).filter(Boolean), out = {};
+    for (const law of laws) {
+      const lk = lawKey(str(law, 200)); if (!lk) continue;
+      const per = new Map();
+      for (const [k, arr] of index.cites) { if (!k.startsWith(lk + '|')) continue; for (const a of arr) { const x = index.bySlug.get(a[0]); if (x && (admin || visible(x.card)) && x.card.scene) per.set(a[0], (per.get(a[0]) || 0) + 1); } }
+      const best = [...per].sort((a, b) => b[1] - a[1])[0];
+      if (best) { const c = index.bySlug.get(best[0]).card; out[law] = { slug: c.slug, scene: c.scene }; }
+    }
+    sendJson(req, res, { scenes: out });
+  });
   app.get('/api/guides/by-law', async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     const admin = await viewerIsAdmin(req);
