@@ -306,8 +306,11 @@
       const tps = [...d.topics].sort((a, b) => (b.n || 0) - (a.n || 0));
       const tIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${TOPIC_IC[k] || TOPIC_IC.contract}</svg>`;
       q('[data-tn]').textContent = tps.length ? `${toTh(tps.length)} หมวด` : '';
-      q('[data-topics]').innerHTML = tps.length ? tps.map((t, i) => { const [c, , ex] = TOPIC_LOOK[t.key] || ['#4A5A73', '📘', '']; const feat = false, wide = false, r4 = (tps.length - 1) % 4, last = tps.length - 1 - i, dsp = false && ((r4 === 2 && last < 2) ? 2 : (r4 === 1 && last === 0) ? 4 : (r4 === 3 && last === 0) ? 2 : 0);
-        return `<a class="lb-topic3 lb-tc${feat ? ' is-feat' : ''}${wide ? ' is-wide' : ''}${dsp ? ' d' + dsp : ''}" href="/library?topic=${esc(t.key)}" data-nav style="--tc:${c};--i:${i}"><span class="lb-tc-ic">${tIc(t.key)}</span><span class="lb-topic3-b"><b>${esc(t.label)}</b>${ex ? `<small>${esc(ex)}</small>` : ''}<span class="lb-topic3-n">${toTh(t.n)} ฉบับ</span></span>${feat ? '<span class="lb-tc-go">สำรวจหมวดนี้ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></span>' : '<i class="lb-tc-chev" aria-hidden="true"></i>'}</a>`; }).join('') : '<p class="lb-empty">ยังไม่มีหมวดหมู่</p>';
+      // Bento: [0] เด่น · [1,2] กลาง · [3] กว้าง · ที่เหลือกะทัดรัด (ถ้าเหลือเศษ ใบท้ายกว้าง) — สีประจำหมวดใช้แค่ไอคอน/ลายจาง
+      const nC = Math.max(0, tps.length - 4), lastWide = nC % 2 === 1;
+      q('[data-topics]').innerHTML = tps.length ? tps.map((t, i) => { const [c, , ex] = TOPIC_LOOK[t.key] || ['#4A5A73', '📘', ''];
+        const k = i === 0 ? 'feat' : i <= 2 ? 'med' : i === 3 || (lastWide && i === tps.length - 1) ? 'wide' : 'cmp';
+        return `<a class="lb-topic3 lb-tc lb-b-${k}" href="/library?topic=${esc(t.key)}" data-nav style="--tc:${c};--i:${i}"><span class="lb-tc-wm" aria-hidden="true">${tIc(t.key)}</span><span class="lb-tc-ic">${tIc(t.key)}</span><span class="lb-topic3-b"><b>${esc(t.label)}</b>${ex ? `<small>${esc(ex)}</small>` : ''}<span class="lb-topic3-n">${toTh(t.n)} ฉบับ</span></span>${k === 'feat' ? '<span class="lb-tc-go">สำรวจหมวดนี้ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></span>' : '<i class="lb-tc-chev" aria-hidden="true"></i>'}</a>`; }).join('') : '<p class="lb-empty">ยังไม่มีหมวดหมู่</p>';
       q('[data-popular]').innerHTML = d.popular.length ? d.popular.slice(0, 8).map(bookCard).join('') : '<p class="lb-empty">คลังยังว่าง</p>';
       setTimeout(() => markCounts($main), 0);
       q('[data-latest]').innerHTML = d.latest.length ? d.latest.map(lawRow).join('') : '<li class="lb-empty">คลังยังว่าง แอดมินนำเข้าข้อมูลได้ที่หน้า "จัดการข้อมูล"</li>';
