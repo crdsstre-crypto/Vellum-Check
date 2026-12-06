@@ -244,7 +244,7 @@
   const BOOK = [[/ไซเบอร์|คอมพิวเตอร์|อิเล็กทรอนิกส์|ข้อมูลส่วนบุคคล|เทคโนโลยี|ดิจิทัล/, '#3567C9', '💻'], [/สถานพยาบาล|การแพทย์|ยา |สาธารณสุข|โรคติดต่อ/, '#0F8B8D', '🏥'], [/รถยนต์|จราจร|ขนส่ง|ผู้ประสบภัยจากรถ/, '#C2571A', '🚗'], [/ครอบครัว|ทะเบียนราษฎร|มรดก|ผู้สูงอายุ|เด็ก/, '#C2477A', '👪'], [/ฟอกเงิน|ยาเสพติด|อาวุธ/, '#8B2E3C', '🚔'], [/นำเที่ยว|ท่องเที่ยว|โรงแรม/, '#1F8A6E', '✈️'], [/รัฐธรรมนูญ|เลือกตั้ง|ข้าราชการ|เจ้าหน้าที่|ปกครอง/, '#4A4E8C', '🏛️'],[/แรงงาน|ประกันสังคม|เงินทดแทน|กองทุนสำรอง/, '#2F6FB5', '💼'], [/ที่ดิน|อาคาร|หอพัก|เช่า|จัดสรร/, '#2E8B57', '🏠'], [/อาญา|อาชญากรรม/, '#B23A48', '⚖️'], [/แพ่งและพาณิชย์/, '#8A5A1E', '📜'],
     [/วิธีพิจารณา|ศาล|ไกล่เกลี่ย|อนุญาโต/, '#5B4BA8', '🏛️'], [/ล้มละลาย|สถาบันการเงิน|ดอกเบี้ย|ทวงถาม|หลักประกัน|ประกันวินาศภัย|ประกันชีวิต/, '#7A3E9D', '💳'], [/ผู้บริโภค|อาหาร|เครื่องสำอาง|ขายตรง/, '#D9731A', '🛒'], [/ลิขสิทธิ์|เครื่องหมายการค้า|สิทธิบัตร/, '#1F8A8A', '©️'], [/รัษฎากร|ภาษี|บัญชี/, '#3C6E47', '🧾']];
   const bookOf = t => BOOK.find(b => b[0].test(t)) || [null, '#4A5A73', '📘'];
-  const bookCard = l => { const [, c, i] = bookOf(l.title); return `<a class="lb-book" href="/library/${esc(l.slug)}" data-nav data-lt="${esc(l.title)}" style="--bk:${c}"><span class="lb-thumb" aria-hidden="true"></span><span class="lb-book-sp" aria-hidden="true"></span><span class="lb-book-i" aria-hidden="true">${TOPIC_IC[(l.topics || [])[0]] ? `<svg viewBox="0 0 24 24">${TOPIC_IC[l.topics[0]]}</svg>` : i}</span>
+  const bookCard = l => { const [, c, i] = bookOf(l.title); return `<a class="lb-book has-th" href="/library/${esc(l.slug)}" data-nav data-lt="${esc(l.title)}" style="--bk:${c}"><span class="lb-thumb has-th lb-thumb-art" aria-hidden="true"><svg viewBox="0 0 120 100">${TOPIC_ART[(l.topics || []).find(k => TOPIC_ART[k])] || TOPIC_ART.contract}</svg></span><span class="lb-book-sp" aria-hidden="true"></span><span class="lb-book-i" aria-hidden="true">${TOPIC_IC[(l.topics || [])[0]] ? `<svg viewBox="0 0 24 24">${TOPIC_IC[l.topics[0]]}</svg>` : i}</span>
       <span class="lb-book-t">${esc(l.title.replace(/\s*\(.*$/, '').replace(/^พระราชบัญญัติ/, 'พ.ร.บ. ').replace(/^พระราชกำหนด/, 'พ.ร.ก. ').replace(/\s+/g, ' '))}</span><span class="lb-book-m"><span class="m-type">${esc(l.docTypeLabel)}</span>${l.sections != null ? `<span class="m-sec">${toTh(l.sections)} มาตรา</span>` : ''}</span>${status(l.status, l.statusLabel)}</a>`; };
   // 🖼 ภาพประกอบจากฉากคู่มือที่อ้างกฎหมายฉบับนั้น (โหลดทีหลัง ไม่บล็อกหน้า)
   let scenesP = null;
@@ -260,7 +260,7 @@
     await Promise.all([...new Set(Object.values(m).filter(x => !VCScenes.names.includes(x.scene)).map(x => x.slug))].map(sl => loadJs('/guide-cards/' + encodeURIComponent(sl) + '.card.js')));
     if (tok !== viewToken) return;
     as.forEach((a, i) => { const x = m[a.dataset.lt]; if (!x) return; const svg = VCScenes.svg(x.scene, 'lt' + i); if (!svg) return;
-      const slot = a.querySelector('.lb-thumb') || a.querySelector('.lb-brow-i'); if (!slot) return; slot.innerHTML = svg; slot.classList.add('has-th'); a.classList.add('has-th');
+      const slot = a.querySelector('.lb-thumb') || a.querySelector('.lb-brow-i'); if (!slot) return; slot.innerHTML = svg; slot.classList.remove('lb-thumb-art'); slot.classList.add('has-th'); a.classList.add('has-th');
           if (slot.classList.contains('lb-thumb')) { const amb = VCScenes.svg(x.scene, 'la' + i); if (amb) a.insertAdjacentHTML('afterbegin', `<span class="lb-amb" aria-hidden="true">${amb}</span>`); } });
   }
   // 🎨 ภาพประกอบประจำหมวด (วาดเอง · viewBox 120×100) ใช้ในการ์ดเด่น/กลาง/กว้าง

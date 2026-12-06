@@ -408,3 +408,6 @@ html body .lb-tx > a.lb-tc.lb-b-cmp.has-art .lb-topic3-b { padding-right: 58px; 
 html body .lb-lx .lb-brow-i.has-th { box-shadow: 0 0 0 2px rgba(255, 255, 255, .75), 0 6px 14px -8px rgba(0, 0, 0, .6) !important; transform: rotate(-2deg); transition: transform .3s; }
 html.gd-dark body .lb-lx .lb-brow-i.has-th { box-shadow: 0 0 0 2px rgba(255, 255, 255, .14), 0 6px 14px -8px rgba(0, 0, 0, .8) !important; }
 html body .lb-lx a:hover .lb-brow-i.has-th { transform: rotate(0) scale(1.06); }
+/* v37 ภาพสำรองเมื่อยังไม่มีฉากคู่มือ: ภาพวาดประจำหมวดบนกรอบพื้นสีหนังสือ */
+.lb-thumb.lb-thumb-art svg { padding: 8px 10px 2px; box-sizing: border-box; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--bk, #4A6FA5) 30%, #fff), color-mix(in srgb, var(--bk, #4A6FA5) 12%, #F6F1E8)); aspect-ratio: 6 / 5; }
+html.gd-dark .lb-thumb.lb-thumb-art svg { background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--bk, #4A6FA5) 55%, #1B2A44), color-mix(in srgb, var(--bk, #4A6FA5) 18%, #0F1A2C)); }
