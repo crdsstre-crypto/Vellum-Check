@@ -1383,6 +1383,85 @@ def _wall3(theme):
         g += '<rect width="360" height="146" fill="#ffb060" opacity=".1"/>'
     return g
 
+# ---- ฉากสถานที่ (v5): ฉากหลังเล่าว่าอยู่ที่ไหน ไม่ใช่แค่ผนัง+ของแต่งชิ้นเดียว ----
+def _pl_office(v):
+    if v == 0:   # ออฟฟิศพาร์ทิชัน + หน้าต่างมู่ลี่
+        g = '<rect x="20" y="26" width="320" height="56" fill="#dfeef8"/>' + ''.join(f'<path d="M20 {y}h320" stroke="#c8d8e4" stroke-width="2"/>' for y in range(30, 82, 6)) + ''.join(f'<rect x="{20+i*80}" y="26" width="3" height="56" fill="#f2f2ee"/>' for i in range(5))
+        for i in range(6):
+            x = 8 + i * 60
+            g += f'<rect x="{x}" y="104" width="54" height="42" rx="2" fill="#a8b8c8"/><rect x="{x+16}" y="92" width="22" height="13" rx="1" fill="#2a3040"/><rect x="{x+18}" y="94" width="18" height="9" fill="#6aa6d6"/>'
+        return g
+    g = ''.join(f'<rect x="{10+i*58}" y="22" width="54" height="124" fill="#d8ecf6" opacity=".8"/><rect x="{10+i*58}" y="80" width="54" height="12" fill="#fff" opacity=".6"/>' for i in range(6))
+    g += ''.join(f'<path d="M{10+i*58} 22v124" stroke="#a8b4c0" stroke-width="2"/>' for i in range(7)) + '<path d="M10 22h348" stroke="#a8b4c0" stroke-width="3"/>'
+    return g + plant(40, 146, 1.1) + plant(320, 146, .9) + '<rect x="120" y="96" width="120" height="6" fill="#8a6a4a" opacity=".5"/>'
+def _pl_gov(v):
+    if v == 0:   # เคาน์เตอร์บริการหลายช่อง + ป้ายคิว
+        g = '<rect x="0" y="108" width="360" height="38" fill="#c8b090"/><rect x="0" y="104" width="360" height="6" fill="#e8dcc8"/>'
+        for i in range(5):
+            x = 14 + i * 70
+            g += f'<rect x="{x}" y="50" width="58" height="54" fill="#e6f0f6" stroke="#8a9aaa" stroke-width="2"/><circle cx="{x+29}" cy="44" r="7" fill="#2e4a7a"/><text x="{x+29}" y="47" font-size="8" text-anchor="middle" fill="#fff" font-weight="700">{i+1}</text>'
+        return g + '<rect x="146" y="14" width="68" height="20" rx="3" fill="#1e2430"/><text x="180" y="29" font-size="12" text-anchor="middle" fill="#ff8a3a" font-family="monospace" font-weight="900">A 12</text>'
+    g = ''.join(f'<rect x="{18+i*84}" y="24" width="16" height="122" fill="#f2ece2"/><rect x="{14+i*84}" y="20" width="24" height="8" fill="#e0d6c6"/><rect x="{14+i*84}" y="138" width="24" height="8" fill="#e0d6c6"/>' for i in range(5))
+    return g + '<rect x="0" y="16" width="360" height="6" fill="#d8ccb8"/>' + _thaiframe(180) + _flag(110)
+def _pl_court(v):
+    if v == 0:   # บัลลังก์ศาล + ตราครุฑ (วงกลม)
+        return ('<rect x="0" y="0" width="360" height="146" fill="#a07048" opacity=".35"/><rect x="40" y="88" width="280" height="58" fill="#6a4426"/><rect x="40" y="82" width="280" height="8" fill="#8a5a32"/>'
+                + ''.join(f'<rect x="{56+i*70}" y="96" width="50" height="42" rx="2" fill="#7a5030"/>' for i in range(4))
+                + '<circle cx="180" cy="48" r="20" fill="#e0b84a"/><circle cx="180" cy="48" r="14" fill="#c8982a"/><path d="M168 52q12-16 24 0" fill="#e0b84a"/>' + _flag(120) + _flag(232))
+    return ('<rect x="0" y="0" width="360" height="146" fill="#8a5a32" opacity=".3"/>' + ''.join(f'<rect x="{6+i*44}" y="16" width="38" height="96" rx="2" fill="#a87a50" opacity=".55"/>' for i in range(8))
+            + ''.join(f'<rect x="{10+i*90}" y="120" width="80" height="8" rx="2" fill="#6a4426"/><rect x="{10+i*90}" y="128" width="80" height="18" fill="#7a5232"/>' for i in range(4)))
+def _pl_shop(v):
+    cs = ('#e85a5a', '#f2c832', '#3d7ea6', '#5aa06a', '#e07f1f', '#a87ad8', '#5ac0c8')
+    if v == 0:   # ชั้นสินค้าเต็มผนัง
+        g = '<rect x="6" y="30" width="348" height="116" fill="#c89a6a" opacity=".55"/>'
+        for r in range(3):
+            y = 36 + r * 36
+            g += f'<rect x="6" y="{y+28}" width="348" height="4" fill="#9a6a3a"/>' + ''.join(f'<rect x="{10+j*13}" y="{y+8+(j%3)*3}" width="10" height="{20-(j%3)*3}" rx="1" fill="{cs[(j+r)%7]}"/>' for j in range(26))
+        return g
+    return (''.join(f'<path d="M{60+i*120} 0v26" stroke="#5a5f6a"/><path d="M{50+i*120} 26h20l-4 10h-12z" fill="#2a2e38"/><circle cx="{60+i*120}" cy="38" r="3" fill="#ffe08a"/>' for i in range(3))
+            + '<rect x="110" y="34" width="140" height="56" rx="3" fill="#2e3a34"/>' + ''.join(f'<path d="M122 {48+i*10}h{60+(i%2)*30}M{220} {48+i*10}h18" stroke="#f6f2e6" stroke-width="1.6"/>' for i in range(4))
+            + '<rect x="0" y="112" width="360" height="34" fill="#a87a50" opacity=".6"/><rect x="0" y="108" width="360" height="5" fill="#e8dcc8"/>')
+def _pl_home(v):
+    if v == 0:   # โซฟา + โคมไฟ + หน้าต่างผ้าม่าน
+        return ('<rect x="230" y="30" width="90" height="70" fill="#cfe8f8"/><path d="M275 30v70M230 65h90" stroke="#f6f6f2" stroke-width="3"/><path d="M222 26q14 40 4 80h-8zM328 26q-14 40-4 80h8z" fill="#e8a0a0"/>'
+                + '<rect x="40" y="104" width="130" height="42" rx="8" fill="#7a9ac8"/><rect x="34" y="96" width="142" height="18" rx="8" fill="#8aaad8"/><rect x="46" y="88" width="36" height="20" rx="4" fill="#f2c832"/>'
+                + '<path d="M200 146v-70" stroke="#5a5f6a" stroke-width="2"/><path d="M190 76h20l-4-16h-12z" fill="#f6e0b0"/>')
+    return ('<rect x="30" y="60" width="300" height="86" fill="#a07a50" opacity=".65"/><rect x="30" y="56" width="300" height="6" fill="#c8a070"/><rect x="130" y="70" width="100" height="56" rx="2" fill="#1e2430"/><rect x="134" y="74" width="92" height="48" fill="#3a5a7a"/>'
+            + ''.join(f'<rect x="{40+i*14}" y="{100-(i%3)*4}" width="10" height="{24+(i%3)*4}" fill="{("#e85a5a", "#3d7ea6", "#f2c832", "#5aa06a")[i%4]}"/>' for i in range(5)) + plant(300, 126, .8))
+def _pl_kitchen(v):
+    return ('<rect x="0" y="104" width="360" height="42" fill="#d8dcd6"/><rect x="0" y="100" width="360" height="5" fill="#a8b0b8"/><path d="M150 0h60l20 40h-100z" fill="#c8ccd2"/><rect x="130" y="40" width="100" height="6" fill="#a8b0b8"/>'
+            + ''.join(f'<rect x="{20+i*70}" y="112" width="56" height="30" rx="2" fill="#eceee8" stroke="#c8ccc6"/><circle cx="{48+i*70}" cy="127" r="2" fill="#8a94a0"/>' for i in range(5)) + _utensils(60))
+def _pl_warehouse(v):
+    g = ''
+    for i in range(4):
+        x = 4 + i * 90
+        g += f'<path d="M{x} 30v116M{x+84} 30v116" stroke="#3d6a9a" stroke-width="4"/>' + ''.join(f'<rect x="{x}" y="{y}" width="84" height="4" fill="#e07f1f"/>' for y in (60, 96, 132))
+        for y in (36, 72, 108):
+            g += ''.join(box(x + 14 + j * 28, y + 24, 22, 18 + (j % 2) * 4) for j in range(3))
+    return g
+def _pl_condo(v):
+    g = '<rect x="0" y="0" width="360" height="146" fill="#efe6dc" opacity=".5"/>'
+    for i in range(4):
+        x = 20 + i * 90
+        g += f'<rect x="{x}" y="50" width="44" height="96" fill="#a8784a"/><circle cx="{x+36}" cy="100" r="2" fill="#e0c080"/><rect x="{x+10}" y="38" width="24" height="9" rx="2" fill="#5a6470"/><text x="{x+22}" y="45" font-size="6" text-anchor="middle" fill="#fff">{301+i}</text>'
+    return g + ''.join(f'<circle cx="{65+i*90}" cy="12" r="5" fill="#fff6d8"/>' for i in range(4))
+def _pl_outdoor(v):
+    if v == 0:   # ตึกแถวไทย
+        cs = (('#f2d8b0', '#e07f1f'), ('#d8e6ee', '#3d7ea6'), ('#f6d0d0', '#c0392b'), ('#e0ecd0', '#2e8a6a'), ('#efe0f2', '#7a5ab0'))
+        g = '<rect width="360" height="146" fill="#cfe8f8" opacity=".8"/>'
+        for i, (b, a) in enumerate(cs):
+            x = i * 72
+            g += f'<rect x="{x}" y="34" width="72" height="112" fill="{b}" stroke="#fff" stroke-width="2"/>' + ''.join(f'<rect x="{x+10+j*20}" y="{44+r*26}" width="12" height="16" fill="#9ab8d0"/>' for j in range(3) for r in range(2))
+            g += f'<path d="M{x} 96h72l-6 12h-60z" fill="{a}"/><rect x="{x+8}" y="108" width="56" height="38" fill="#7a8a9a"/>' + ''.join(f'<path d="M{x+8} {110+k*5}h56" stroke="#9aa8b4" stroke-width=".8"/>' for k in range(7))
+        return g
+    g = '<rect width="360" height="146" fill="#dff0fb" opacity=".8"/>' + _clouds()
+    for i in range(5):
+        x = 6 + i * 72
+        c = ('#e85a5a', '#3d7ea6', '#f2c832', '#2e8a6a', '#e07f1f')[i]
+        g += f'<path d="M{x} 86l30-20l30 20z" fill="{c}"/><path d="M{x+4} 86v60M{x+56} 86v60" stroke="#5a5f6a" stroke-width="2"/><rect x="{x+4}" y="112" width="52" height="8" fill="#c89a6a"/>' + ''.join(f'<circle cx="{x+12+k*9}" cy="108" r="3.6" fill="{("#f29a2a", "#5aa06a", "#e85a5a")[k%3]}"/>' for k in range(5))
+    return g
+_PL = {'office': _pl_office, 'gov': _pl_gov, 'court': _pl_court, 'shop': _pl_shop, 'home': _pl_home, 'kitchen': _pl_kitchen, 'warehouse': _pl_warehouse, 'condo': _pl_condo, 'outdoor': _pl_outdoor}
+
 def BG(theme, lay='L'):
     M = 118 if lay == 'L' else 134          # ช่องว่างใต้บับเบิล ระหว่างน้องม้วน/คนกับของหลัก (ไม่ทับของหลัก)
     P = 268 if lay == 'L' else 96           # ข้างคน (ของเล็กวางพื้น)
@@ -1456,6 +1535,10 @@ def BG(theme, lay='L'):
     wl = _wall3(th)
     if WALLMAT == 'window':
         t = ''
+    elif th in _PL and not __import__('os').environ.get('NOPL') and _spick(3, 'pl') != 0:   # v5: 2 ใน 3 ฉากเป็นฉากสถานที่
+        t = '<g opacity=".95">' + _PL[th](_spick(2, 'pv')) + '</g>'
+        if th == 'outdoor':
+            wl = ''
     return wl + fl + '<rect y="146" width="360" height="2.4" fill="#fff" opacity=".45"/><g opacity=".85">' + t + '</g>'
 RECIPES[:0] = [
  ('condo-shop-zone-renovate', 'znfront', (40, 296), lambda: BG('outdoor', 'R') + big(scaffold(190, 146, 56, 72) + hardhat(228), 196, 1.1) + sign2(124, 'กระทบส่วนกลาง', 'ต้องได้มติ ½', '#c0392b')),
