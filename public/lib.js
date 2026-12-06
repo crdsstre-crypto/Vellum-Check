@@ -262,6 +262,7 @@
         </div>
         <div class="lb-hero3-m" aria-hidden="true">${window.VCMascot ? VCMascot.svg('point+smile+mag+bob', 170) : ''}<span class="lb-bub">พิมพ์มาได้เลย<br>เดี๋ยวช่วยหาให้!</span></div>
       </section>
+      <div class="lb-kpi" data-kpi aria-label="ภาพรวมคลังกฎหมาย"><div class="lb-kpi-i"><b data-k1>–</b><small>ฉบับในคลัง</small></div><div class="lb-kpi-i"><b data-k2>–</b><small>หมวดกฎหมาย</small></div><div class="lb-kpi-i is-ok"><b data-k3>–</b><small>ยืนยันที่มาแล้ว</small></div></div>
       ${tipCard()}
       <div class="lb-trust lb-feat" data-trust>
         <div class="lb-f lb-f-gold"><span class="lb-f-art" aria-hidden="true"><i class="lb-f-halo"></i><svg viewBox="0 0 72 72" class="lb-f-svg"><defs><linearGradient id="fgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A8"/><stop offset=".45" stop-color="#F5BE4C"/><stop offset="1" stop-color="#C98410"/></linearGradient><linearGradient id="fgD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#F4E6D1"/></linearGradient></defs><ellipse cx="38" cy="64" rx="20" ry="3.4" fill="rgba(150,90,20,.18)"/><g transform="rotate(-10 18 34)"><rect x="6" y="18" width="22" height="30" rx="3.5" fill="url(#fgD)" stroke="#E9CFA6"/><path d="M10.5 25h13M10.5 29.5h13M10.5 34h9" stroke="#D4B88E" stroke-width="1.6" stroke-linecap="round"/></g><path d="M38 12v44" stroke="url(#fgG)" stroke-width="4" stroke-linecap="round"/><path d="M22 20h32" stroke="url(#fgG)" stroke-width="3.6" stroke-linecap="round"/><circle cx="38" cy="12" r="4" fill="url(#fgG)"/><path d="M24 21 17.5 36M24 21l6.5 15M52 21l-6.5 15M52 21l6.5 15" stroke="#C98410" stroke-width="1.3"/><path d="M15.5 36h17a8.5 5.5 0 0 1-17 0zM43.5 36h17a8.5 5.5 0 0 1-17 0z" fill="url(#fgG)"/><path d="M27 58h22a3 3 0 0 0-3-4H30a3 3 0 0 0-3 4z" fill="url(#fgG)"/><path d="M36.3 14v40" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="lb-f-t"><b data-n>—</b><em>ฉบับในคลัง</em><small>ตัวบทจากกฤษฎีกา</small></span></div>
@@ -279,12 +280,13 @@
           <span class="lb-rs-ic" aria-hidden="true">${ic('<path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/>')}</span>
           <span class="lb-rs-t"><small>บันทึกของฉัน</small><span class="lb-rs-n">${[[nSaved, 'บันทึก'], [nHl, 'ไฮไลต์'], [nNote, 'โน้ต']].map(([n, t]) => `<span${n ? '' : ' class="z"'}><b>${toTh(n)}</b>${t}</span>`).join('')}</span></span><i aria-hidden="true">${ic('<path d="m10 7 5 5-5 5"/>')}</i></a>` : ''}
       </div>` : ''}
-      <section class="lb-sec"><h2>📖 ชั้นหนังสือ: กฎหมายที่ใช้บ่อย</h2><div class="lb-cards lb-shelf" data-popular>${'<span class="sk" style="height:108px"></span>'.repeat(4)}</div></section>
+      <section class="lb-sec lb-sec-x"><h2>ชั้นหนังสือ: กฎหมายที่ใช้บ่อย</h2><div class="lb-cards lb-shelf" data-popular>${'<span class="sk" style="height:108px"></span>'.repeat(4)}</div></section>
       <section class="lb-sec lb-sec-x" id="lb-topics"><h2>เลือกตามหมวด <small data-tn></small></h2><div class="lb-topics2 lb-tx" data-topics></div></section>
       <section class="lb-sec lb-sec-x"><h2>ประเภทกฎหมาย</h2><div class="lb-quick lb-seg" data-types role="tablist" aria-label="ประเภทกฎหมาย"></div></section>
       <section class="lb-sec lb-sec-x"><h2>เพิ่มเข้าคลังล่าสุด <a class="lb-more" href="/library?browse=1" data-nav>ดูทั้งหมด ›</a></h2><ul class="lb-list lb-lx" data-latest>${skRows(5)}</ul></section>`;
     if (last) { $main.querySelector('[data-lt]').textContent = last.title; const ln = $main.querySelector('[data-ln]'); if (ln) ln.textContent = last.number; }
     bindSearch();
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }); $main.querySelectorAll('.lb-sec, .lb-kpi, .lb-mine').forEach(el => { el.classList.add('lb-rv'); io.observe(el); }); }
     // การ์ด "เรียนรู้" — แสดงเมื่อมีคู่มือที่เผยแพร่แล้ว (แอดมินเห็นฉบับร่างด้วย)
     fetch('/api/guides', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(g => {
       const box = $main.querySelector('[data-learn]');
@@ -297,6 +299,8 @@
       if (tok !== viewToken) return;
       const q = sel => $main.querySelector(sel);
       q('[data-n]').textContent = toTh(d.total.laws);
+      { const cnt = (el, to) => { if (!el) return; const t0 = performance.now(), run = t => { const k = Math.min(1, (t - t0) / 800); el.textContent = toTh(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(run); }; matchMedia('(prefers-reduced-motion: reduce)').matches ? el.textContent = toTh(to) : requestAnimationFrame(run); };
+        cnt(q('[data-k1]'), +d.total.laws || 0); cnt(q('[data-k2]'), d.topics.length); cnt(q('[data-k3]'), +d.total.verified || 0); }
       const TYPE_IC = { act: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>', code: '<path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>', royal_ordinance: '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/>', constitution: '<path d="M12 3l8 4v2H4V7zM6 10v7M10 10v7M14 10v7M18 10v7M4 20h16"/>' };
       const allN = d.docTypes.reduce((a, t) => a + (t.n || 0), 0);
       q('[data-types]').innerHTML = `<a class="lb-chip on" href="/library?browse=1" data-nav role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>ทั้งหมด<span class="n">${toTh(allN)}</span></a>`

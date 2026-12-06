@@ -176,3 +176,62 @@ html:not(.gd-dark) body .lb-tx > a.lb-tc.lb-b-feat { background: radial-gradient
 html:not(.gd-dark) body .lb-tx > a.lb-tc.lb-topic3:not(.lb-b-feat) { background: radial-gradient(120% 90% at 100% 100%, color-mix(in srgb, var(--tc) 9%, transparent), transparent 55%), #fff !important; }
 @media (min-width: 900px) { html.lb-lib body .lb-tx > a.lb-tc.lb-b-feat, html body .lb-tx > a.lb-tc.lb-b-feat { justify-content: flex-end !important; padding: 24px !important; } }
 @media (prefers-reduced-motion: reduce) { .lb-tc-bar i { animation: none; width: var(--w); } }
+
+/* ===== v12 ทั้งหน้า: Hero · KPI · ชั้นหนังสือ · จังหวะ/ปรากฏตอนเลื่อน ===== */
+/* 1) Hero: พื้นกรมลึก เส้นวงโค้งบาง แสงส้มนุ่ม · ช่องค้นหาเด่น */
+html body .lb-hero3 { position: relative; overflow: hidden; isolation: isolate; border: 1px solid rgba(255, 152, 40, .18) !important; border-radius: 22px !important;
+  background: radial-gradient(60% 90% at 100% 0%, rgba(255, 152, 40, .16), transparent 60%), repeating-radial-gradient(circle at 100% 0%, transparent 0 26px, rgba(255, 179, 92, .045) 26px 27px), linear-gradient(165deg, #1A2D4A, #101C31 80%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 18px 40px -24px rgba(0, 0, 0, .8) !important; }
+html body .lb-hero3 h1 { letter-spacing: -.01em; }
+html body .lb-hero3 .lb-search, html body .lb-hero3 form { position: relative; }
+html body .lb-hero3 input[type="search"] { border: 1px solid rgba(255, 255, 255, .12) !important; background: rgba(8, 15, 29, .55) !important; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .3) !important; transition: border-color .2s, box-shadow .2s !important; }
+html body .lb-hero3 input[type="search"]:focus { border-color: rgba(255, 152, 40, .6) !important; box-shadow: 0 0 0 4px rgba(255, 152, 40, .14) !important; outline: none; }
+html:not(.gd-dark) body .lb-hero3 { border-color: rgba(232, 128, 15, .2) !important; background: radial-gradient(60% 90% at 100% 0%, rgba(255, 152, 40, .14), transparent 60%), repeating-radial-gradient(circle at 100% 0%, transparent 0 26px, rgba(232, 128, 15, .05) 26px 27px), linear-gradient(165deg, #FFFFFF, #FFF8EE 80%) !important; box-shadow: 0 14px 30px -20px rgba(120, 70, 20, .35) !important; }
+html:not(.gd-dark) body .lb-hero3 input[type="search"] { background: #fff !important; border-color: rgba(23, 42, 69, .12) !important; box-shadow: none !important; }
+
+/* 3) แถบตัวเลขสรุป (แทนการ์ดสถิติเดิม · คำอธิบายสถานะยังอยู่) */
+.lb-kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 14px 0 6px; border: 1px solid var(--lv-b); border-radius: 16px; background: var(--lv-card); overflow: hidden; }
+.lb-kpi-i { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; min-width: 0; }
+.lb-kpi-i + .lb-kpi-i { border-left: 1px solid var(--lv-b); }
+.lb-kpi-i b { font-size: 22px; font-weight: 800; line-height: 1.15; color: var(--lv-t); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.lb-kpi-i:first-child b { color: var(--lv-or); }
+.lb-kpi-i.is-ok b { color: #34C38F; }
+.lb-kpi-i small { font-size: 11.5px; line-height: 1.35; color: var(--lv-m); }
+html body .lb-trust.lb-feat > .lb-f { display: none !important; }
+html body .lb-trust.lb-feat { padding: 0 !important; margin: 0 0 8px !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+html body .lb-trust .lb-legend { margin: 0 !important; padding: 2px 2px 0 !important; border: 0 !important; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+@media (min-width: 720px) { .lb-kpi-i { padding: 16px 20px; } .lb-kpi-i b { font-size: 28px; } .lb-kpi-i small { font-size: 12.5px; } }
+
+/* 2) ชั้นหนังสือ: ปกหนังสือมีสันสีหมวด เส้นทอง วางบนแผ่นชั้นไม้ */
+html body .lb-shelf { position: relative; gap: 12px !important; padding: 4px 2px 18px !important; }
+html body .lb-shelf::after { content: ''; position: sticky; left: 0; display: none; }
+html body .lb-sec:has(> .lb-shelf) { position: relative; }
+html body .lb-sec:has(> .lb-shelf)::after { content: ''; display: block; height: 10px; margin-top: -14px; border-radius: 3px; background: linear-gradient(180deg, #6B4A2E, #4A321E); box-shadow: 0 8px 14px -6px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 220, 170, .25); }
+html.lb-lib body .lb-shelf > a.lb-book, html body .lb-shelf > a.lb-book { position: relative; flex: none; width: 148px !important; min-height: 196px !important; padding: 14px 12px 12px 22px !important; display: flex !important; flex-direction: column; gap: 6px;
+  border: 0 !important; border-radius: 4px 12px 12px 4px !important; overflow: hidden;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .28) 0, rgba(255, 255, 255, .06) 6%, transparent 14%), linear-gradient(160deg, color-mix(in srgb, var(--bk) 42%, #15243B), color-mix(in srgb, var(--bk) 18%, #0F1B2E)) !important;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .06), 0 10px 18px -10px rgba(0, 0, 0, .8) !important; transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s !important; }
+html body .lb-shelf > a.lb-book::before { content: ''; position: absolute; left: 22px; right: 12px; top: 8px; height: 1px; background: linear-gradient(90deg, rgba(232, 194, 122, .7), rgba(232, 194, 122, .1)); box-shadow: 0 3px 0 rgba(232, 194, 122, .25); }
+html body .lb-shelf > a.lb-book::after { content: ''; position: absolute; left: 22px; right: 12px; bottom: 8px; height: 1px; background: linear-gradient(90deg, rgba(232, 194, 122, .5), transparent); }
+html body .lb-shelf > a.lb-book:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: inset -1px 0 0 rgba(255, 255, 255, .08), 0 18px 26px -12px rgba(0, 0, 0, .9) !important; }
+html body .lb-shelf > a.lb-book:active { transform: translateY(-2px) scale(.98); }
+html body .lb-shelf .lb-book-sp { position: absolute !important; left: 0; top: 0; bottom: 0; width: 12px !important; height: auto !important; border-radius: 0 !important; background: linear-gradient(90deg, color-mix(in srgb, var(--bk) 75%, #000), var(--bk)) !important; box-shadow: inset -2px 0 2px rgba(0, 0, 0, .3); }
+html.lb-lib body .lb-shelf .lb-book-i, html body .lb-shelf .lb-book-i { width: 34px !important; height: 34px !important; margin-top: 6px; border-radius: 10px !important; display: grid; place-items: center; font-size: 17px; background: rgba(255, 255, 255, .1) !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14) !important; }
+html.lb-lib body .lb-shelf .lb-book-t, html body .lb-shelf .lb-book-t { font-size: 14px !important; font-weight: 700 !important; line-height: 1.38 !important; color: #F5F1E6 !important; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+html body .lb-shelf .lb-book-m { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px; }
+html.lb-lib body .lb-shelf .lb-book-m > span, html body .lb-shelf .lb-book-m > span { padding: 0 !important; border: 0 !important; background: none !important; font-size: 11px !important; color: rgba(245, 241, 230, .65) !important; }
+html body .lb-shelf .lb-book-m > span + span::before { content: '· '; }
+html body .lb-shelf > a.lb-book .lb-st { align-self: flex-start; font-size: 10.5px !important; }
+html:not(.gd-dark) body .lb-sec:has(> .lb-shelf)::after { background: linear-gradient(180deg, #B98B5E, #8C6440); box-shadow: 0 8px 14px -8px rgba(80, 50, 20, .5), inset 0 1px 0 rgba(255, 240, 210, .5); }
+
+/* 4) จังหวะ: ระยะห่างระหว่างส่วนเท่ากัน · ค่อยๆ ปรากฏตอนเลื่อนถึง */
+html body #main > .lb-sec, html body .lb-main > .lb-sec, html body .lb-sec.lb-sec-x { margin-top: 28px !important; }
+html body .lb-sec > h2 { margin-bottom: 12px; }
+.lb-rv { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s cubic-bezier(.2, .8, .2, 1); }
+.lb-rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .lb-rv { opacity: 1; transform: none; transition: none; } html body .lb-shelf > a.lb-book { transition: none !important; } }
+html.lb-lib body .lb-lx .lb-row-m > .lb-brow-g, html body .lb-lx .lb-row-m > .lb-brow-g { padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+html.lb-lib body .lb-lx .lb-row-m > .lb-brow-g::after, html body .lb-lx .lb-row-m > .lb-brow-g::after { content: none !important; }
+html body .lb-sec:has(> .lb-shelf) { margin-bottom: 8px; }
+html.lb-lib body .lb-lx .lb-row-m > span.lb-brow-g::before, html body .lb-lx .lb-row-m > span.lb-brow-g::before { content: none !important; }
+html body .lb-lx .lb-row-m > .lb-brow-g { flex-basis: 100%; }
