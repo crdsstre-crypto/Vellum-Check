@@ -87,8 +87,8 @@
       "panel": {
         "scene": "zqflood",
         "mood": "bow+wink+cal+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "หายเพราะสุดวิสัย **คืนค่าส่ง**"
       },
       "items": [

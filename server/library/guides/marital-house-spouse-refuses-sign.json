@@ -120,8 +120,8 @@
       "panel": {
         "scene": "n22will",
         "mood": "stop+joy+scale+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ยกสินสมรส **เกินส่วนตัวไม่ได้**"
       },
       "items": [
