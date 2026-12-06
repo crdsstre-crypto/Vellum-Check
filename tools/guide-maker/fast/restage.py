@@ -4762,6 +4762,37 @@ RECIPES[:0] = [
  ('company-auditor-choice', 'adreport', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + magnifier2(122, 116) + doc2(156, 80, 'รายงานสอบบัญชี', '#2e8a6a'), 132, 1.05) + sign2(226, 'ผู้สอบบัญชีต้องบอก', 'งบตรงความจริงไหม', '#2e8a6a')),
 ]
 
+# ชุด v86 (เรื่อง 177–180)
+def torn_will(x, y=116):
+    return (f'<g transform="rotate(-8 {x-10} {y-18})"><path d="M{x-24} {y-34}h18l-4 10l5 8l-4 16h-15z" fill="#fffaf0" stroke="#c8bfae"/></g><g transform="rotate(9 {x+10} {y-18})"><path d="M{x-2} {y-34}h22v34h-20l4-16l-5-8z" fill="#fffaf0" stroke="#c8bfae"/></g>'
+            f'<text x="{x-14}" y="{y-24}" font-size="4.6" fill="#7a5ab0" font-weight="700">พินัย</text><text x="{x+4}" y="{y-24}" font-size="4.6" fill="#7a5ab0" font-weight="700">กรรม</text>')
+RECIPES[:0] = [
+ ('company-merger-creditors', 'mgnotice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + mergefiles(132, 116), 132, 1.2) + sign2(226, 'สองบริษัทควบรวม', 'หนี้ค้างร้านไม่หาย', '#3d7ea6')),
+ ('company-merger-creditors', 'mgobject', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '60', 'วัน', 146, '#e07f1f'), 240, 1.05) + sign2(124, 'เจ้าหนี้คัดค้านได้', 'ภายใน 60 วัน', '#e07f1f')),
+ ('company-merger-creditors', 'mgnewco', (-20, 380), lambda: BG('outdoor', 'L') + big(mergeshops(124), 124, 1.05) + sign2(226, 'บริษัทใหม่', 'รับหนี้เดิมทั้งหมด', '#2e8a6a')),
+ ('bank-insider-loan-limits', 'bkfamily', (-20, 380), lambda: BG('office', 'L') + big(bigstop(124, 146, 'ห้ามกู้'), 124, 0.95) + sign2(226, 'ผู้บริหารและญาติ', 'ธนาคารห้ามให้กู้', '#c0392b')),
+ ('bank-insider-loan-limits', 'bkshare', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + sharecerts(232, 116) + label(260, 104, '≤5%', bg='#3d7ea6', fg='#fff', fs=7), 240, 1.05) + sign2(124, 'ผู้ถือหุ้นใหญ่', 'กู้ไม่เกิน 5%', '#3d7ea6')),
+ ('bank-insider-loan-limits', 'bkhonest', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(132, 80, 'แจ้งความเกี่ยวข้อง', '#2e8a6a'), 132, 1.1) + sign2(226, 'แจ้งความเกี่ยวข้อง', 'ตามจริง', '#2e8a6a')),
+ ('shareholder-register-check', 'srwhat', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + bigregister(122, 116) + magnifier2(158, 116), 132, 1.05) + sign2(226, 'ลงเงินแล้ว', 'เช็กชื่อในทะเบียน', '#3d7ea6')),
+ ('shareholder-register-check', 'srinspect', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + bigregister(240, 116) + label(240, 92, 'ฟรี', bg='#2e8a6a', fg='#fff', fs=7), 240, 1.1) + sign2(124, 'ขอดูทะเบียนผู้ถือหุ้น', 'ฟรี', '#2e8a6a')),
+ ('shareholder-register-check', 'srcopy', (-20, 380), lambda: BG('gov', 'L') + big(copier2(126), 126, 1.05) + sign2(226, 'ขอสำเนา', 'ไม่เกินหน้าละ 5 บาท', '#e07f1f')),
+ ('shareholder-proxy-voting', 'pvproxy', (-20, 380), lambda: BG('home', 'L') + big(luggage_trolley(110) + doc2(150, 92, 'ใบมอบฉันทะ', '#3d7ea6'), 128, 1.0) + sign2(226, 'ติดเดินทาง', 'มอบฉันทะให้โหวตแทน', '#3d7ea6')),
+ ('shareholder-proxy-voting', 'pvcount', (-20, 380), lambda: BG('condo', 'R') + big(votebooth(240), 240, 0.95) + sign2(124, 'ลงคะแนนลับ', 'นับตามจำนวนหุ้น', '#7a5ab0')),
+ ('shareholder-proxy-voting', 'pvconflict', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + ballotbox(124, 116) + label(154, 104, 'ได้ประโยชน์เอง', bg='#c0392b', fg='#fff', fs=5), 132, 1.1) + sign2(226, 'ได้ประโยชน์เอง', 'ห้ามโหวตเรื่องนั้น', '#c0392b')),
+ ('destroy-will-loan-paper', 'ddwill', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + torn_will(124, 120), 124, 1.2) + sign2(226, 'ฉีกพินัยกรรม', 'ผิดอาญา', '#c0392b')),
+ ('destroy-will-loan-paper', 'ddloan', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + torndoc(230, 120) + receiptlong(258, 120), 240, 1.1) + sign2(124, 'สัญญากู้หาย', 'หนี้ไม่หาย', '#e07f1f')),
+ ('destroy-will-loan-paper', 'ddsafe', (-20, 380), lambda: BG('home', 'L') + big(safe(116) + doc2(156, 96, 'สำเนา', '#3d7ea6'), 128, 1.0) + sign2(226, 'ต้นฉบับเก็บในตู้', 'ให้ดูแค่สำเนา', '#2e8a6a')),
+ ('execution-fees-who-pays', 'exyard', (-20, 380), lambda: BG('outdoor', 'L') + big(usedcar(124, 146, '#c0392b') + label(124, 92, 'ยึด', bg='#c0392b', fg='#fff', fs=7), 124, 1.0) + sign2(226, 'ค่าบังคับคดี', 'ลูกหนี้รับผิด', '#3d7ea6')),
+ ('execution-fees-who-pays', 'exdelay', (-20, 380), lambda: BG('office', 'R') + big(tagbox(240), 240, 1.2) + sign2(124, 'ยึดเกินจำเป็น', 'คนก่อรับผิด', '#c0392b')),
+ ('execution-fees-who-pays', 'exowe', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + receiptlong(122, 116) + label(152, 104, 'ค้าง', bg='#c0392b', fg='#fff', fs=7), 132, 1.15) + sign2(226, 'ค้างค่าธรรมเนียม', 'ถูกบังคับได้', '#e07f1f')),
+]
+
+RECIPES[:0] = [
+ ('company-capital-reduction', 'crnotice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + downchart(132, 116), 132, 1.25) + sign2(226, 'บริษัทจะลดทุน', 'หนี้ร้านเป็นยังไง', '#e07f1f')),
+ ('company-capital-reduction', 'crobject', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '30', 'วัน', 146, '#c0392b'), 240, 1.05) + sign2(124, 'เจ้าหนี้คัดค้าน', 'ภายใน 30 วัน', '#c0392b')),
+ ('company-capital-reduction', 'crlate', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + sharecerts(122, 116) + label(154, 104, '2 ปี', bg='#7a5ab0', fg='#fff', fs=7), 132, 1.15) + sign2(226, 'ไม่รู้เรื่องลดทุน', 'ตามผู้ถือหุ้นได้ 2 ปี', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

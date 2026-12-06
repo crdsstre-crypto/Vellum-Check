@@ -98,8 +98,8 @@
       "panel": {
         "scene": "mgnewco",
         "mood": "thumb+wink+clip+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "บริษัทใหม่ **รับหนี้เดิมทั้งหมด**"
       },
       "items": [

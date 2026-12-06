@@ -115,8 +115,8 @@
       "panel": {
         "scene": "bkhonest",
         "mood": "cover+wink+cal+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "แจ้งความเกี่ยวข้อง **ตามจริง**"
       },
       "items": [

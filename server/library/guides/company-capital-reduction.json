@@ -103,8 +103,8 @@
       "panel": {
         "scene": "crlate",
         "mood": "bow+relief+cal+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่รู้เรื่อง **ตามผู้ถือหุ้นได้ 2 ปี**"
       },
       "items": [

@@ -98,8 +98,8 @@
       "panel": {
         "scene": "pvconflict",
         "mood": "open+relief+mag+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ได้ประโยชน์เอง **ห้ามโหวตเรื่องนั้น**"
       },
       "items": [
