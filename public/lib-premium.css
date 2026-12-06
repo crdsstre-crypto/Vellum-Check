@@ -795,3 +795,26 @@ html.lb-lib body .lb-gpop .lb-gpop-f, html.lb-lib body .lb-gpop .lb-gpop-b > p {
   html.lb-lib body .lb-s30 ol.lb-s30-top .bar i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #F2B36A, #D4772E) !important; }
   html.lb-lib body .lb-s30 ol.lb-s30-top .n { font-size: 11.5px !important; font-weight: 700; color: var(--s-mu) !important; white-space: nowrap; }
 }
+/* v70 มาตราที่ควรอ่านก่อน: อันดับ ๑ เป็นแถวเด่น · ๒-๓ เหรียญเงิน/ทองแดง · ป้ายจำนวน · ลูกศร */
+@media (max-width: 760px) {
+  html.lb-lib body .lb-s30 ol.lb-s30-top { gap: 6px !important; border: 0 !important; background: none !important; overflow: visible; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top li { border: 0 !important; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top a { position: relative; grid-template-columns: 24px auto minmax(0, 1fr) auto 10px !important; gap: 8px !important; padding: 9px 10px 9px 9px !important; border-radius: 13px;
+    border: 1px solid var(--s-ln); background: var(--s-chip); transition: border-color .15s, background .15s; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top a::after { content: "›"; font-size: 17px; line-height: 1; color: var(--s-mu); }
+  html.lb-lib body .lb-s30 ol.lb-s30-top a:active { border-color: rgba(232, 121, 26, .5); }
+  html.lb-lib body .lb-s30 ol.lb-s30-top .r { width: 24px !important; height: 24px !important; font-size: 11px !important; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top li:nth-child(1) .r { color: #5A3A00 !important; background: radial-gradient(circle at 35% 30%, #FFF3B0, #F5C24A 55%, #C9901A) !important; box-shadow: 0 2px 6px -2px rgba(160, 110, 10, .6), inset 0 0 0 1px rgba(255, 255, 255, .4) !important; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top li:nth-child(2) .r { color: #3A4250 !important; background: radial-gradient(circle at 35% 30%, #FFFFFF, #D3DAE4 55%, #9AA5B4) !important; box-shadow: 0 2px 6px -2px rgba(80, 90, 110, .5), inset 0 0 0 1px rgba(255, 255, 255, .5) !important; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top li:nth-child(3) .r { color: #4A2410 !important; background: radial-gradient(circle at 35% 30%, #FFE0C4, #D9925A 55%, #A55A26) !important; box-shadow: 0 2px 6px -2px rgba(140, 70, 20, .55), inset 0 0 0 1px rgba(255, 255, 255, .35) !important; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top .n { padding: 2px 7px; border-radius: 999px; font-size: 11px !important; background: rgba(127, 139, 166, .12); }
+  html.lb-lib body .lb-s30 ol.lb-s30-top .bar { height: 6px !important; }
+  /* อันดับ ๑ เด่น */
+  html.lb-lib body .lb-s30 ol.lb-s30-top li:first-child a { padding: 11px 10px 11px 9px !important; border-color: rgba(232, 121, 26, .45);
+    background: radial-gradient(120% 140% at 0% 0%, rgba(255, 196, 120, .30), transparent 60%), var(--s-chip); box-shadow: 0 8px 18px -14px rgba(180, 90, 20, .7); }
+  html.gd-dark.lb-lib body .lb-s30 ol.lb-s30-top li:first-child a { background: radial-gradient(120% 140% at 0% 0%, rgba(242, 160, 74, .22), transparent 60%), rgba(255, 255, 255, .04); }
+  html.lb-lib body .lb-s30 ol.lb-s30-top li:first-child .k { font-size: 15px !important; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top li:first-child .n { color: #fff !important; background: linear-gradient(135deg, #E08A3C, #B65A17); }
+  html.lb-lib body .lb-s30 ol.lb-s30-top li:first-child a::before { content: "อ่านก่อน"; position: absolute; top: -8px; right: 12px; padding: 1px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #fff; background: #D4772E; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top li:first-child { margin-top: 6px !important; }
+}
