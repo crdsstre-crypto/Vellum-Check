@@ -87,8 +87,8 @@
       "panel": {
         "scene": "n49secret",
         "mood": "up+firm+mag+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "แอบทำ **ฟ้องเพิกถอนใน 1 ปี**"
       },
       "items": [

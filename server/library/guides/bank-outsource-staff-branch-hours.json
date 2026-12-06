@@ -115,8 +115,8 @@
       "panel": {
         "scene": "w40notice",
         "mood": "open+hmm+sign+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เวลาเปิด-ปิด → **ต้องติดประกาศ**"
       },
       "items": [

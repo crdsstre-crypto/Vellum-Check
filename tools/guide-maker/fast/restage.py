@@ -5337,6 +5337,35 @@ RECIPES[:0] = [
  ('buy-house-owned-by-minor-court-permission', 'n53buyer', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'คำสั่งศาล', '#2e8a6a') + magnifier2(214, 118, 'ขอดู'), 194, 0.9) + sign2(284, 'ซื้อบ้านของเด็ก', 'ขอดูคำสั่งศาล', '#2e8a6a')),
 ]
 
+# ชุด v106 (เรื่อง 106–113)
+RECIPES[:0] = [
+ ('sale-redemption-built-house-redeemed', 'n52redeem', (-20, 380), lambda: BG('outdoor', 'L') + big(bungalow(124) + label(124, 60, 'สร้างบนที่ขายฝาก', bg='#7a5ab0', fg='#fff', fs=5.6), 124, 0.95) + sign2(226, 'ที่ดินมีเงื่อนไข', 'ใช้หลักลาภมิควรได้', '#7a5ab0')),
+ ('boss-asks-false-testimony-confess', 'bfconfess', (-20, 380), lambda: BG('court', 'R') + big(witnessbox(242) + label(242, 96, 'บอกความจริง', bg='#2e8a6a', fg='#fff', fs=6), 242, 1.1) + sign2(124, 'แจ้งความจริง', 'ก่อนศาลพิพากษา', '#2e8a6a')),
+ ('labour-case-missed-hearing-7days', 'lhmiss', (-20, 380), lambda: BG('gov', 'R') + big(emptychairs(212, 3) + label(240, 92, 'ไม่มา ไม่แจ้ง', bg='#c0392b', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'ไม่มาไม่แจ้ง', 'คดีถูกจำหน่าย', '#c0392b')),
+ ('divorce-pending-who-stays-house', 'n51sold', (-20, 380), lambda: BG('home', 'R') + big(bungalow(242) + label(242, 60, 'แอบขายหนี', bg='#c0392b', fg='#fff', fs=6), 242, 0.95) + sign2(124, 'ขายบ้านหนี', 'ถือเสมือนยังอยู่', '#c0392b')),
+ ('divorce-pending-who-stays-house', 'n51split', (-20, 380), lambda: BG('condo', 'L') + big(splithouse(194, 146, 'ครึ่งหนึ่ง', 'ครึ่งหนึ่ง'), 194, 0.85) + sign2(284, 'หย่าแล้ว', 'แบ่งสินสมรสเท่ากัน', '#7a5ab0')),
+ ('minister-order-end-strike', 'msreplace', (-20, 380), lambda: BG('warehouse', 'R') + big(bigstop(244, 146, 'ห้ามขัดขวาง'), 244, 0.85) + sign2(124, 'นายจ้างส่งคนแทน', 'ห้ามขัดขวาง', '#c0392b')),
+ ('co-owners-shared-servitude-path', 'n50brother', (-20, 380), lambda: BG('outdoor', 'L') + big(oldpath(116, 146, 'ใช้ร่วมกัน'), 124, 1.05) + sign2(226, 'คนหนึ่งใช้ทาง', 'ถือว่าทุกคนใช้', '#3d7ea6')),
+ ('co-owners-shared-servitude-path', 'n50tenyears', (-20, 380), lambda: BG('outdoor', 'R') + big(daydial(240, '10', 'ปี', 146, '#2e8a6a'), 240, 1.05) + sign2(124, 'ใช้เป็นทาง 10 ปี', 'ได้ภาระจำยอม', '#2e8a6a')),
+ ('sell-marital-house-spouse-refuses', 'n49refuse', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + pinkbook(110, 118) + doc2(142, 88, 'ขอศาลอนุญาต', '#3d7ea6'), 124, 1.1) + sign2(226, 'คู่สมรสไม่ยอมเซ็น', 'ขอศาลอนุญาตแทน', '#3d7ea6')),
+ ('sell-marital-house-spouse-refuses', 'n49unable', (-20, 380), lambda: BG('gov', 'R') + big(hospitalbed(240) + label(240, 90, 'ศาลสั่งแทน', bg='#3d7ea6', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'ให้ความยินยอมไม่ได้', 'ศาลสั่งแทน', '#3d7ea6')),
+ ('sell-marital-house-spouse-refuses', 'n49secret', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'เพิกถอน', '#c0392b') + hourglass(214, 118), 194, 0.9) + sign2(284, 'แอบขาย', 'ฟ้องเพิกถอนใน 1 ปี', '#c0392b')),
+ ('employee-council-name-misuse', 'ecflyer', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ใบปลิวสภาฯ', '#7a5ab0') + label(146, 100, 'ต้องจดทะเบียน', bg='#7a5ab0', fg='#fff', fs=5.4), 124, 1.05) + sign2(226, 'ใช้ชื่อสภาลูกจ้าง', 'ต้องจดตามกฎหมาย', '#7a5ab0')),
+ ('employee-council-name-misuse', 'ecstate', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 64) + handshake2(240, 118) + label(240, 86, 'สหพันธ์', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'สหพันธ์รัฐวิสาหกิจ', 'เข้าร่วมได้', '#2e8a6a')),
+ ('neighbor-overhang-airspace-ac', 'n48remove', (-20, 380), lambda: BG('condo', 'R') + big(fence(204, 278, 146, '#d8c8a8') + ac_unit(232, 92) + label(244, 80, 'ยื่นเข้ามา', bg='#e07f1f', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'สอดเข้ามาโดยมิชอบ', 'ขัดขวางได้', '#e07f1f')),
+ ('lay-judge-employee-workday', 'ljcourtday', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + gavel(232, 118) + label(256, 96, '= วันทำงาน', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'วันไปศาล', 'นับเป็นวันทำงาน', '#2e8a6a')),
+ ('used-house-hidden-defect-one-year', 'n47leak', (-20, 380), lambda: BG('home', 'L') + big(leakstain(124, 70) + pail(124) + label(150, 116, 'ซ่อนอยู่', bg='#e07f1f', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ชำรุดซ่อนอยู่', 'ผู้ขายรับผิด', '#e07f1f')),
+ ('used-house-hidden-defect-one-year', 'n47year', (-20, 380), lambda: BG('kitchen', 'L') + big(daydial(194, '1', 'ปี', 146, '#c0392b'), 194, 0.9) + sign2(284, 'พบชำรุด', 'ฟ้องภายใน 1 ปี', '#c0392b')),
+ ('inherit-land-register-heir-30-days', 'n46single', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ประกาศมรดก', '#3d7ea6') + label(146, 100, '30 วัน', bg='#3d7ea6', fg='#fff', fs=6.5), 124, 1.05) + sign2(226, 'ยื่นหลักฐานมรดก', 'ประกาศ 30 วัน', '#3d7ea6')),
+ ('inherit-land-register-heir-30-days', 'n46deed', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + pinkbook(232, 118) + label(256, 96, 'อยู่กับพี่', bg='#e07f1f', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'โฉนดอยู่กับพี่', 'เรียกคืนได้', '#e07f1f')),
+ ('bank-outsource-staff-branch-hours', 'w40hours', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + digiclock(124, 98, '08:30') + label(124, 90, 'ธปท. กำหนด', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'วันเวลาเปิดสาขา', 'ธปท. กำหนด', '#3d7ea6')),
+ ('bank-outsource-staff-branch-hours', 'w40notice', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + doc2(124, 86, 'เปิด 08:30–15:30', '#2e8a6a'), 124, 1.1) + sign2(226, 'เวลาเปิด-ปิด', 'ต้องติดประกาศ', '#2e8a6a')),
+ ('insurer-director-qualification-banned', 'w39double', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + nameplate(108, 118, 'บริษัท A') + nameplate(142, 118, 'บริษัท B') + label(124, 90, 'ห้ามนั่งสองที่', bg='#c0392b', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'กรรมการสองบริษัท', 'ห้าม', '#c0392b')),
+ ('insurer-director-qualification-banned', 'w39politic', (-20, 380), lambda: BG('court', 'L') + big(podiummic(120) + label(124, 70, 'ตำแหน่งการเมือง', bg='#c0392b', fg='#fff', fs=5.6), 124, 1.0) + sign2(226, 'ตำแหน่งการเมือง', 'ต้องห้าม', '#c0392b')),
+ ('dangerous-old-building-next-door', 'n45lean', (-20, 380), lambda: BG('warehouse', 'L') + big(wornhouse(80) + label(124, 58, 'อาคารอันตราย', bg='#e07f1f', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'อาคารอันตราย', 'เขตสั่งแก้ได้', '#e07f1f')),
+ ('dangerous-old-building-next-door', 'n45ignore', (-20, 380), lambda: BG('shop', 'R') + big(scaffold(204, 146, 74, 80) + label(241, 56, 'สั่งรื้อ', bg='#c0392b', fg='#fff', fs=6.5), 241, 1.0) + sign2(124, 'ไม่แก้ไข', 'เขตสั่งรื้อได้', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
