@@ -1929,6 +1929,7 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
       const r = body.getBoundingClientRect(), total = r.height - innerHeight * 0.6;
       const p = Math.max(0, Math.min(1, total > 0 ? -r.top / total : 1));
       fill.style.width = (p * 100).toFixed(1) + '%';
+      document.documentElement.style.setProperty('--gd-p', p.toFixed(3));
       walker.style.left = `calc(${(p * 100).toFixed(1)}% - ${(p * 34).toFixed(1)}px)`;
       bar.classList.add('walk'); clearTimeout(idle); idle = setTimeout(() => bar.classList.remove('walk'), 220);
       const need = minSec * 1000 - (Date.now() - t0) - hiddenMs;   // ต้องอยู่หน้านี้นานพอ — เลื่อนพรวดลงล่างสุดไม่นับว่าอ่านจบ
@@ -2411,6 +2412,18 @@ html.gd-dark .gd-subnav { background: #0E1828 !important; }
 html.gd-dark .gd-subnav a[aria-current="page"] { background: #F2A04A; color: #1b1006 !important; }
 @media (max-width: 520px) { .gd-subnav a { padding: 5px 11px 5px 8px !important; font-size: 13.5px; } .gd-nv-tag { font-size: 11.5px; padding: 1px 8px; } }
 @media (prefers-reduced-motion: reduce) { .gd-ctamid { transition: none; } }
+
+/* มือถือ: แถบอ่านคืบหน้าไม่ลอยทับเนื้อหา — ตอนแถบล่างโผล่ใช้เส้นบนขอบแถบล่าง ตอนแถบล่างหลบเหลือเส้นบางชิดขอบจอ ไม่มีน้องม้วนเดิน */
+@media (max-width: 1023px) {
+  .gd-prog { height: 3px; padding-bottom: 0; background: transparent; transition: opacity .2s; }
+  .gd-prog i { height: 3px; }
+  .gd-prog-m { display: none; }
+  .gd-prog-say { right: 50%; transform: translate(50%, 6px); bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .gd-prog.done .gd-prog-say { transform: translate(50%, 0); }
+  body.gd-has-dock:not(.gd-tuck) .gd-prog i { opacity: 0; }
+  body.gd-has-dock:not(.gd-tuck) .gd-prog-say { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .gd-dock::before { content: ''; position: absolute; left: 16px; right: 16px; top: -1px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #f6b26b, #d9731a); transform-origin: left center; transform: scaleX(var(--gd-p, 0)); pointer-events: none; }
+}
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
   })();
