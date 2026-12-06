@@ -77,8 +77,8 @@
       "panel": {
         "scene": "b47interest",
         "mood": "cross+firm+clip+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "จ่ายไม่พอ **ตัดดอกก่อนต้น**"
       },
       "items": [

@@ -4284,6 +4284,43 @@ RECIPES[:0] = [
  ('shop-space-sublet', 'sbagreement', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'หนังสือยินยอม', '#2e8a6a') + handshake2(160, 116), 132, 1.05) + sign2(226, 'ขอหนังสือยินยอม', 'จากเจ้าของตึก', '#2e8a6a')),
 ]
 
+# ชุด v73 (เรื่อง 216–222 เงินและหนี้ b47–b53)
+def debtstack(x, y=116):
+    return ''.join(f'<g filter="{SH}"><rect x="{x-26+i*18}" y="{y-24-i*4}" width="16" height="{24+i*4}" rx="1.4" fill="{c}"/></g><text x="{x-18+i*18}" y="{y-6}" font-size="5" text-anchor="middle" fill="#fff" font-weight="700">ก้อน{i+1}</text>' for i, c in enumerate(('#3d7ea6', '#e07f1f', '#7a5ab0')))
+def househalf(x, y=146):
+    return framehouse(x, y, 84) + f'<path d="M{x} {y-74}v74" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="4 3"/><rect x="{x-34}" y="{y-14}" width="24" height="10" rx="2" fill="#3d7ea6"/><text x="{x-22}" y="{y-7}" font-size="5" text-anchor="middle" fill="#fff">ของเรา</text><rect x="{x+10}" y="{y-14}" width="24" height="10" rx="2" fill="#e07f1f"/><text x="{x+22}" y="{y-7}" font-size="5" text-anchor="middle" fill="#fff">ของคู่</text>'
+def rings(x, y=116, broken=False):
+    g = f'<circle cx="{x-6}" cy="{y-12}" r="8" fill="none" stroke="#e0b84a" stroke-width="3"/><circle cx="{x+6}" cy="{y-12}" r="8" fill="none" stroke="#c8ccd2" stroke-width="3"/><path d="M{x-8} {y-22}l2-4l3 3z" fill="#bfe0ee"/>'
+    if broken:
+        g += f'<path d="M{x+12} {y-24}l-4 6l4 2l-4 6" stroke="#c0392b" stroke-width="1.6" fill="none"/>'
+    return g
+def cards_chips(x, y=116):
+    return (''.join(f'<ellipse cx="{x-16+i*3}" cy="{y-3-i*3}" rx="9" ry="3" fill="{("#c0392b", "#2e8a6a", "#3d7ea6", "#e0b84a", "#c0392b")[i]}" stroke="#fff" stroke-width=".6"/>' for i in range(5))
+            + f'<g transform="rotate(-12 {x+12} {y-14})"><rect x="{x+2}" y="{y-28}" width="18" height="24" rx="2" fill="#fff" stroke="#8a94a0"/><text x="{x+11}" y="{y-12}" font-size="10" text-anchor="middle" fill="#c0392b">♥</text></g><g transform="rotate(10 {x+22} {y-14})"><rect x="{x+14}" y="{y-28}" width="18" height="24" rx="2" fill="#fff" stroke="#8a94a0"/><text x="{x+23}" y="{y-12}" font-size="10" text-anchor="middle" fill="#2a2a32">♠</text></g>')
+RECIPES[:0] = [
+ ('multiple-debts-payment-which-first', 'b47pick', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + debtstack(132, 116), 132, 1.2) + sign2(226, 'จ่ายไม่พอทุกก้อน', 'ระบุได้ว่าก้อนไหน', '#3d7ea6')),
+ ('multiple-debts-payment-which-first', 'b47default', (-20, 380), lambda: BG('office', 'R') + big(teaktable(248, 146, 60) + weekendcal(248, 116), 248, 1.0) + sign2(124, 'ไม่ระบุ', 'ตัดก้อนถึงกำหนดก่อน', '#e07f1f')),
+ ('multiple-debts-payment-which-first', 'b47interest', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + coinstacks(120, 116) + label(154, 104, 'ดอกก่อน', bg='#7a5ab0', fg='#fff', fs=6), 132, 1.15) + sign2(226, 'จ่ายไม่พอ', 'ตัดดอกก่อนต้น', '#7a5ab0')),
+ ('will-community-property-over-share', 'b50whole', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 66) + doc2(124, 86, 'พินัยกรรม', '#c0392b'), 124, 1.0) + sign2(226, 'ยกสินสมรสทั้งหมด', 'เกินส่วนตัวไม่ได้', '#c0392b')),
+ ('will-community-property-over-share', 'b50split', (-20, 380), lambda: BG('outdoor', 'R') + big(teaktable(244, 146, 62) + doc2(234, 86, 'สินสมรส ½', '#3d7ea6') + doc2(258, 86, 'มรดก', '#e07f1f'), 244, 0.95) + sign2(124, 'แบ่งสินสมรสก่อน', 'ค่อยแบ่งมรดก', '#3d7ea6')),
+ ('will-community-property-over-share', 'b50own', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ทรัพย์ส่วนตัว', '#2e8a6a') + keyonring(158, 116), 132, 1.1) + sign2(226, 'ยกได้', 'เฉพาะของตัวเอง', '#2e8a6a')),
+ ('spouse-property-contract-revoke', 'b48gift', (-20, 380), lambda: BG('home', 'L') + big(teaktable(110, 146, 60) + rings(100, 116) + doc2(124, 86, 'ยกให้', '#e07f1f'), 110, 1.15) + sign2(226, 'ยกให้กันระหว่างสมรส', 'บอกล้างได้', '#e07f1f')),
+ ('spouse-property-contract-revoke', 'b48third', (-20, 380), lambda: BG('outdoor', 'R') + big(teaktable(244, 146, 62) + doc2(234, 86, 'โฉนด', '#2e8a6a') + shield(262, 104, '#2e8a6a'), 244, 1.0) + sign2(124, 'คนซื้อต่อสุจริต', 'ไม่ถูกกระทบ', '#2e8a6a')),
+ ('spouse-property-contract-revoke', 'b48prenup', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'สัญญาก่อนสมรส', '#3d7ea6') + stamp(158, 116, '#3d7ea6'), 132, 1.1) + sign2(226, 'สัญญาก่อนแต่ง', 'ต้องจดกับทะเบียนสมรส', '#3d7ea6')),
+ ('adultery-divorce-compensation-paramour', 'b52affair', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + rings(124, 116, True) + moneybag(158, 116, 'ทดแทน'), 132, 1.15) + sign2(226, 'หย่าเพราะมีชู้', 'เรียกได้ทั้งสองคน', '#c0392b')),
+ ('adultery-divorce-compensation-paramour', 'b52abandon', (-20, 380), lambda: BG('home', 'R') + big(lockeddoor(232), 232, 0.95) + sign2(124, 'จงใจให้ทนไม่ได้', 'เรียกค่าทดแทนได้', '#e07f1f')),
+ ('adultery-divorce-compensation-paramour', 'b52installment', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + weekendcal(122, 116) + coins(158, 116), 132, 1.1) + sign2(226, 'ศาลกำหนด', 'จ่ายครั้งเดียว/เป็นงวด', '#7a5ab0')),
+ ('spouse-gambling-community-property-court', 'b51gamble', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + cards_chips(128, 116), 132, 1.25) + sign2(226, 'ผลาญสินสมรส', 'ขอจัดการแต่ผู้เดียว', '#c0392b')),
+ ('spouse-gambling-community-property-court', 'b51debt', (-20, 380), lambda: BG('court', 'R') + big(scale_debt(236, 146, 'หนี้ > ½'), 236, 1.0) + sign2(124, 'หนี้เกินครึ่ง', 'ขอแยกสินสมรส', '#e07f1f')),
+ ('spouse-gambling-community-property-court', 'b51shop', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + keyonring(120, 116) + nameplate(156, 116, 'ดูแลร้าน'), 132, 1.15) + sign2(226, 'ขอดูแลเฉพาะร้าน', 'ถ้าดีกว่า', '#2e8a6a')),
+ ('spouse-loan-prescription-after-divorce', 'b49decade', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + rings(120, 116, True) + hourglass(158, 116), 132, 1.15) + sign2(226, 'หนี้ระหว่างคู่สมรส', 'อายุความยืด 1 ปี', '#3d7ea6')),
+ ('spouse-loan-prescription-after-divorce', 'b49chat', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + bigphone2(240, 116, 'ยืม 5,000 นะ'), 240, 1.15) + sign2(124, 'เกิน 2,000', 'ต้องมีหลักฐาน', '#e07f1f')),
+ ('spouse-loan-prescription-after-divorce', 'b49ten', (-20, 380), lambda: BG('gov', 'L') + big(daydial(128, '10', 'ปี', 146, '#2e8a6a'), 128, 1.3) + sign2(226, 'เงินกู้ทั่วไป', 'อายุความ 10 ปี', '#2e8a6a')),
+ ('child-money-guardian-account-at-adult', 'b53missing', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + piggy(132, 116), 132, 1.3) + sign2(226, 'เงินของลูก', 'เหลือต้องเก็บไว้ให้', '#3d7ea6')),
+ ('child-money-guardian-account-at-adult', 'b53account', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + bigregister(230, 116) + keyonring(260, 116), 240, 1.1) + sign2(124, 'บรรลุนิติภาวะ', 'ส่งมอบพร้อมบัญชี', '#2e8a6a')),
+ ('child-money-guardian-account-at-adult', 'b53deadline', (-20, 380), lambda: BG('court', 'L') + big(daydial(118, '1', 'ปี', 146, '#c0392b'), 118, 1.1) + sign2(226, 'ฟ้องผู้แทน', 'ภายใน 1 ปีหลังบรรลุ', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
