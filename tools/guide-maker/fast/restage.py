@@ -6179,6 +6179,36 @@ RECIPES[:0] = [
  ('neighbor-tree-branches-fruit', 'n13border', (-20, 380), lambda: BG('condo', 'L') + big(tree(194, 146, '#4a9a5a') + label(194, 120, 'ต้นไม้ร่วม', bg='#2e8a6a', fg='#fff', fs=6), 194, 1.0) + sign2(284, 'ต้นไม้บนแนวเขต', 'เป็นของร่วมกัน', '#2e8a6a')),
 ]
 
+# ชุด v132 (เรื่อง 37–40)
+RECIPES[:0] = [
+ ('fake-insurance-officer-show-id', 'f39transfer', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + bankbook(108, 86) + label(142, 96, 'บัญชีตรวจสอบ = ไม่มี', bg='#c0392b', fg='#fff', fs=5.4), 124, 1.15) + sign2(226, 'บัญชีตรวจสอบเงิน', 'ไม่มีจริง', '#c0392b')),
+ ('fake-insurance-officer-show-id', 'f39teach', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + nameplate(110, 118, 'บัตร จนท.') + bigphone2(146, 118, 'โทรกลับเอง'), 124, 1.05) + sign2(226, 'ขอดูบัตรก่อน', 'แล้วโทรกลับเอง', '#2e8a6a')),
+ ('charity-artist-oldfilm', 'tqfair', (-20, 380), lambda: BG('outdoor', 'L') + big(boothtent(124) + label(124, 70, 'ไม่เก็บเงิน', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'งานการกุศลไม่เก็บเงิน', 'นักดนตรีไม่ได้ค่าจ้าง', '#2e8a6a')),
+ ('charity-artist-oldfilm', 'tqatelier', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 64) + doc2(226, 86, 'ต้นฉบับ', '#3d7ea6') + doc2(256, 86, 'งานใหม่', '#2e8a6a'), 240, 1.05) + sign2(124, 'ไม่ลอกสาระสำคัญ', 'ไม่ละเมิด', '#2e8a6a')),
+ ('charity-artist-oldfilm', 'tqcinema', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(146, 146, 64) + photoframe_bw(132, 84) + label(146, 120, 'หมดอายุ ฉายได้', bg='#2e8a6a', fg='#fff', fs=5.6), 146, 1.15)),
+ ('public-art-photo-backdrop', 'xvcafe', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(146, 146, 64) + bigphone2(146, 118, 'ถ่ายติดงานศิลป์'), 146, 1.0)),
+ ('landlocked-road-pipe-access', 'n12split', (-20, 380), lambda: BG('outdoor', 'R') + big(threeplots(242) + label(242, 70, 'ขอทางฟรี', bg='#2e8a6a', fg='#fff', fs=6.5), 242, 1.0) + sign2(124, 'แบ่งที่ดินกันเอง', 'ขอทางผ่านฟรี', '#2e8a6a')),
+ ('landlocked-road-pipe-access', 'n12pipe', (-20, 380), lambda: BG('home', 'L') + big(teaktable(194, 146, 64) + wrench(182, 96) + coinstacks(212, 118), 194, 0.9) + sign2(284, 'วางท่อผ่านได้', 'เมื่อจ่ายค่าทดแทน', '#3d7ea6')),
+ ('insurer-quit-business-policy-transfer', 'o38notice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + govenvelope(114, 118) + label(142, 92, 'แจ้งผู้เอาประกัน', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'ผู้เอาประกัน', 'ต้องได้รับแจ้ง', '#3d7ea6')),
+ ('insurer-quit-business-policy-transfer', 'o38reserve', (-20, 380), lambda: BG('warehouse', 'L') + big(safe(124) + label(124, 92, 'แผนโอนเงินสำรอง', bg='#7a5ab0', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'เงินสำรอง', 'ต้องมีแผนโอน', '#7a5ab0')),
+ ('fake-insurer-page-verify-registrar', 'f38publish', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + newspaper(124, 118, 'งบดุล') + label(124, 84, 'ประกาศ + ปิดประกาศ', bg='#3d7ea6', fg='#fff', fs=5.4), 124, 1.15) + sign2(226, 'งบดุลบริษัท', 'ประกาศ + ปิดที่สำนักงาน', '#3d7ea6')),
+ ('fake-insurer-page-verify-registrar', 'f38registry', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + filetower(124, 118) + label(124, 76, 'ขอตรวจได้', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'ผู้เกี่ยวข้อง', 'ขอตรวจทะเบียนได้', '#2e8a6a')),
+ ('tenant-renovation-fixtures', 'n11shelf', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + wrench(112, 96) + label(140, 92, 'ถอดได้ไม่พัง', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ถอดออกได้ไม่เสียหาย', 'ไม่ใช่ส่วนควบ', '#2e8a6a')),
+ ('scam-call-revoke-citizenship-deport', 'f37entry', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(124, 146, 60) + passportdesk(116, 118) + label(140, 90, 'คนไทยเข้าได้', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.2) + sign2(226, 'คนไทย', 'ห้ามกันเข้าประเทศไม่ได้', '#2e8a6a')),
+ ('scam-call-revoke-citizenship-deport', 'f37teach', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'ขู่ถอนสัญชาติ'), 124, 1.05) + sign2(226, 'โทรขู่ถอนสัญชาติ', 'วางสายทันที', '#c0392b')),
+ ('performer-rights-live', 'zncafe', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + nophone(124, 118, 'ห้ามไลฟ์'), 124, 1.05) + sign2(226, 'ไลฟ์หรืออัดการแสดง', 'ต้องได้รับอนุญาต', '#c0392b')),
+ ('performer-rights-live', 'znbar', (-20, 380), lambda: BG('condo', 'R') + big(podiummic(236) + label(240, 70, 'จ่ายนักแสดง', bg='#e07f1f', fg='#fff', fs=6), 240, 1.0) + sign2(124, 'เปิดต่อสาธารณชน', 'ต้องจ่ายนักแสดง', '#e07f1f')),
+ ('performer-rights-live', 'znstudio', (-20, 380), lambda: BG('gov', 'L') + big(daydial(146, '50', 'ปี', 146, '#7a5ab0'), 146, 1.05)),
+ ('insurer-financial-report-check-stable', 'o37branch', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + globe2(116, 118) + label(140, 90, 'ดูบริษัทแม่', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'สาขาต่างชาติ', 'ดูบริษัทแม่', '#3d7ea6')),
+ ('insurer-financial-report-check-stable', 'o37fix', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + torndoc(104, 84) + label(140, 96, 'ถือว่าไม่ส่ง', bg='#c0392b', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'ไม่แก้รายงาน', 'ถือว่าไม่ได้ส่ง', '#c0392b')),
+ ('watermark-removal-takedown', 'qjstudio', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + photoframe_bw(112, 84) + label(140, 100, 'ลบชื่อ = ละเมิด', bg='#c0392b', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'ลบชื่อเจ้าของรูป', 'ละเมิดได้', '#c0392b')),
+ ('watermark-removal-takedown', 'qjnight', (-20, 380), lambda: BG('warehouse', 'R') + big(teaktable(240, 146, 60) + lockedfile(240, 118) + label(240, 82, 'แคร็กกันก๊อป', bg='#c0392b', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'แคร็กไฟล์กันก๊อป', 'ผิดได้', '#c0392b')),
+ ('watermark-removal-takedown', 'qjcourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(146, 146, 64) + gavel(136, 118) + bigphone2(166, 118, 'ลบแล้ว'), 146, 1.0)),
+ ('spouse-sold-house-revoke', 'n6sold', (-20, 380), lambda: BG('outdoor', 'L') + big(bungalow(124) + label(124, 60, 'ไม่ได้ยินยอม', bg='#c0392b', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'คู่สมรสขายเอง', 'ฟ้องเพิกถอนได้', '#c0392b')),
+ ('spouse-sold-house-revoke', 'n6buyer', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + pinkbook(232, 118) + shield(258, 114, '#2e8a6a'), 240, 1.15) + sign2(124, 'คนซื้อสุจริต', 'เพิกถอนไม่ได้', '#2e8a6a')),
+ ('spouse-sold-house-revoke', 'n6clock', (-20, 380), lambda: BG('kitchen', 'L') + big(daydial(194, '1', 'ปี', 146, '#e07f1f'), 194, 0.9) + sign2(284, 'รู้แล้วฟ้อง', 'ภายใน 1 ปี', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

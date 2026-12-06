@@ -87,8 +87,8 @@
       "panel": {
         "scene": "znstudio",
         "mood": "cheer+shock+paper+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "สิทธินักแสดง **50 ปี** โอนได้"
       },
       "items": [

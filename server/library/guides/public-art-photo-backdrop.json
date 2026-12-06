@@ -82,8 +82,8 @@
       "panel": {
         "scene": "xvcafe",
         "mood": "thumb+sleepy+cup+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ศิลปะ**ติดมาในภาพ** ไม่ละเมิด"
       },
       "items": [

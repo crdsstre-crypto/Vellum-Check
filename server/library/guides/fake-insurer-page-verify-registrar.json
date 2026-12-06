@@ -115,8 +115,8 @@
       "panel": {
         "scene": "f38registry",
         "mood": "cheer+wink+clip+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ผู้เกี่ยวข้อง → **ขอตรวจได้**"
       },
       "items": [
