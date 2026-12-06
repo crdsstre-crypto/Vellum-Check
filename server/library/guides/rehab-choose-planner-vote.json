@@ -125,8 +125,8 @@
       "panel": {
         "scene": "cpvtally",
         "mood": "cheer+relief+umbrella+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ลูกหนี้เสนอด้วย → ต้อง **2 ใน 3**"
       },
       "items": [

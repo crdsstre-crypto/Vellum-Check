@@ -130,8 +130,8 @@
       "panel": {
         "scene": "clwrevoke",
         "mood": "up+relief+cal+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "จ่ายใน **3 เดือน** = **ถูกถอนคืน**"
       },
       "items": [

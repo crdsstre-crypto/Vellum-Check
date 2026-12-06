@@ -3173,6 +3173,42 @@ RECIPES[:0] = [
  ('sme-plan-binding-missing-debt', 'smbadmin', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + nameplate(132, 116, 'ผู้บริหารแผน') + keyonring(160, 116), 132, 1.15) + sign2(226, 'อำนาจจัดการ', 'อยู่ที่ผู้บริหารแผน', '#2e8a6a')),
 ]
 
+# ชุด v47 (เรื่อง 391–397)
+def handcuffs(x, y=116):
+    return f'<circle cx="{x-9}" cy="{y-8}" r="7" fill="none" stroke="#8a94a0" stroke-width="3"/><circle cx="{x+9}" cy="{y-8}" r="7" fill="none" stroke="#8a94a0" stroke-width="3"/><path d="M{x-2} {y-9}h4" stroke="#5a5f6a" stroke-width="2.4"/>'
+def threeshops(x, y=146):
+    cs = ('#e85a5a', '#3d7ea6', '#2e8a6a')
+    g = ''
+    for i, c in enumerate(cs):
+        cx = x - 46 + i * 46
+        g += shadow(cx, y, 20, .1) + f'<rect x="{cx-20}" y="{y-50}" width="40" height="50" fill="#f6efe2"/><path d="M{cx-23} {y-50}h46l-3 10h-40z" fill="{c}"/><rect x="{cx-8}" y="{y-28}" width="16" height="28" fill="#8a6a4a"/><rect x="{cx-17}" y="{y-36}" width="8" height="8" fill="#cfe4f2"/>'
+    return g
+def podiummic(x, y=146):
+    return podium2(x, y) + mic(x + 30, y)
+RECIPES[:0] = [
+ ('rehab-interim-manager-deal', 'imxhandover', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + keyonring(206, 116) + nameplate(240, 116, 'ผู้บริหารเดิม'), 218, 1.15) + sign2(124, 'ศาลสั่งฟื้นฟูแล้ว', 'ผู้บริหารเดิมหมดอำนาจ', '#c0392b')),
+ ('rehab-interim-manager-deal', 'imxorder', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'คำสั่งศาล', '#3d7ea6') + box(156, 116, 22, 18), 132, 1.12) + sign2(226, 'ก่อนส่งของ', 'ขอดูคำสั่งศาล', '#3d7ea6')),
+ ('rehab-interim-manager-deal', 'imxswitch', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + nameplate(118, 116, 'ผู้ทำแผน') + keyonring(154, 116), 132, 1.15) + sign2(226, 'ตั้งผู้ทำแผนแล้ว', 'อำนาจย้ายไป', '#2e8a6a')),
+ ('rehab-planner-claws-back', 'clwletter', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + openedenv(120, 116) + label(154, 106, '14 วัน', bg='#c0392b', fg='#fff', fs=6), 132, 1.15) + sign2(226, 'ไม่ตอบใน 14 วัน', '= หนี้เด็ดขาด', '#c0392b')),
+ ('rehab-planner-claws-back', 'clwpaid', (-20, 380), lambda: BG('court', 'R') + big(daydial(236, '14', 'วัน', 146, '#e07f1f'), 236, 0.95) + sign2(124, 'ถูกยืนยันหนี้', 'ค้านศาลใน 14 วัน', '#e07f1f')),
+ ('rehab-planner-claws-back', 'clwrevoke', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + cashdrawer_open(124, 116) + label(156, 106, '3 เดือน', bg='#7a5ab0', fg='#fff', fs=6), 132, 1.15) + sign2(226, 'ลูกค้าจ่ายใน 3 เดือน', 'อาจถูกขอคืน', '#7a5ab0')),
+ ('rehab-choose-planner-vote', 'cpvnotice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'แจ้งความประสงค์', '#3d7ea6') + deskclock(156, 116), 132, 1.12) + sign2(226, 'จะเสนอผู้ทำแผน', 'แจ้งก่อนวันประชุม', '#3d7ea6')),
+ ('rehab-choose-planner-vote', 'cpvproxy', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(218, 146, 70) + ballotbox(206, 116) + stamp(240, 116, '#c0392b'), 218, 1.15) + sign2(124, 'ค้านเสียงเจ้าหนี้อื่น', 'คำสั่งเป็นที่สุด', '#e07f1f')),
+ ('rehab-choose-planner-vote', 'cpvtally', (-20, 380), lambda: BG('gov', 'L') + big(emptychairs(96, 3), 126, 1.0) + sign2(226, 'ลูกหนี้เสนอด้วย', 'ต้องได้ 2 ใน 3', '#7a5ab0')),
+ ('rehab-cancel-effect', 'reend', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + torndoc(132, 116), 132, 1.2) + sign2(226, 'หนี้ที่ไม่ได้ยื่น', 'ลูกหนี้หลุดพ้น', '#c0392b')),
+ ('rehab-cancel-effect', 'reannounce', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + receiptlong(206, 116) + shield(240, 112, '#2e8a6a'), 218, 1.12) + sign2(124, 'สิ่งที่ทำไปแล้ว', 'ไม่ถูกกระทบ', '#2e8a6a')),
+ ('rehab-cancel-effect', 'refail', (-20, 380), lambda: BG('outdoor', 'L') + big(auctionsign(126), 126, 1.05) + sign2(226, 'ถูกพิทักษ์เด็ดขาด', 'ยื่นขอรับชำระใหม่', '#e07f1f')),
+ ('rehab-petition-hearing-objection', 'rphnews', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + newspaper(132, 116, 'นัดไต่สวน'), 132, 1.15) + sign2(226, 'ประกาศนัดไต่สวน', 'เริ่มนับถอยหลัง', '#3d7ea6')),
+ ('rehab-petition-hearing-objection', 'rphobject', (-20, 380), lambda: BG('court', 'R') + big(daydial(226, '3', 'วัน', 146, '#c0392b'), 226, 1.15) + sign2(124, 'ยื่นคัดค้าน', 'ก่อนนัดแรก ≥ 3 วัน', '#c0392b')),
+ ('rehab-petition-hearing-objection', 'rphcourt', (-20, 380), lambda: BG('court', 'L') + big(emptychairs(96, 3), 126, 1.0) + sign2(226, 'ไม่มาศาล', '= ไม่ติดใจค้าน', '#5a5f6a')),
+ ('creditor-files-rehab', 'crftally', (-20, 380), lambda: BG('outdoor', 'R') + big(threeshops(218), 218, 0.95) + sign2(124, '3 ร้านรวมกัน', 'หนี้ ≥ 10 ล้าน', '#3d7ea6')),
+ ('creditor-files-rehab', 'crfdeposit', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + cashstack(122, 116, '50,000') + coins(154, 116), 132, 1.15) + sign2(226, 'ค่าคำร้อง 1,000', '+ ประกัน 50,000', '#e07f1f')),
+ ('creditor-files-rehab', 'crfwithdraw', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'ขอถอนคำร้อง', '#7a5ab0') + gavel(154, 116), 132, 1.1) + sign2(226, 'จะถอนคำร้อง', 'ศาลต้องอนุญาต', '#7a5ab0')),
+ ('rehab-debtor-statement-summons', 'dssmeet', (-20, 380), lambda: BG('gov', 'L') + big(podiummic(118), 126, 1.05) + sign2(226, 'เจ้าหนี้ถามได้', 'ลูกหนี้ต้องตอบ', '#3d7ea6')),
+ ('rehab-debtor-statement-summons', 'dssstate', (-20, 380), lambda: BG('warehouse', 'R') + big(teaktable(218, 146, 70) + bigregister(206, 116) + box(240, 116, 22, 18), 218, 1.15) + sign2(124, 'ทรัพย์ของคนอื่น', 'ต้องลงในคำชี้แจง', '#e07f1f')),
+ ('rehab-debtor-statement-summons', 'dsssummon', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + govenvelope(120, 116) + handcuffs(154, 116), 132, 1.2) + sign2(226, 'ขัดขืนหมายเรียก', 'ออกหมายจับได้', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
