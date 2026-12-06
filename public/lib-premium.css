@@ -718,3 +718,26 @@ html.gd-dark body .lb-s-g sup .lb-fn { color: #A9B4C8 !important; border-color: 
 }
 @keyframes gpIn { from { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { html.lb-lib body .lb-text .lb-s > .lb-gpop { animation: none; } }
+/* ===== v68 ป๊อปอัป "มาตรา … ใช้กับเรื่องเหล่านี้": หัวโทนฟ้า รายการเป็นการ์ดย่อย ===== */
+html.lb-lib body .lb-gpop { --gp-bg: #fff; --gp-ln: #DCE7FA; --gp-tx: #18233A; --gp-mu: #6B7486; --gp-it: #F7FAFF; overflow: hidden; padding: 0 !important; border-radius: 16px !important;
+  border: 1px solid var(--gp-ln) !important; background: var(--gp-bg) !important; box-shadow: 0 16px 34px -20px rgba(30, 60, 130, .45) !important; }
+html.gd-dark.lb-lib body .lb-gpop { --gp-bg: #131E33; --gp-ln: rgba(120, 165, 255, .22); --gp-tx: #F1F4FA; --gp-mu: #8E9AB5; --gp-it: rgba(255, 255, 255, .035); box-shadow: 0 18px 36px -18px rgba(0, 0, 0, .8) !important; }
+html.lb-lib body .lb-gpop .lb-gpop-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 !important; padding: 11px 12px 11px 14px !important; border-bottom: 1px solid var(--gp-ln);
+  background: linear-gradient(135deg, rgba(79, 142, 247, .14), rgba(79, 142, 247, .03)) !important; }
+html.lb-lib body .lb-gpop .lb-gpop-h b { font-size: 14px !important; font-weight: 800; color: #2F6FD8 !important; }
+html.gd-dark.lb-lib body .lb-gpop .lb-gpop-h b { color: #9CC2FF !important; }
+html.lb-lib body .lb-gpop .lb-gpop-h .lb-bk { width: 22px; height: 22px; padding: 4px; box-sizing: content-box; border-radius: 9px; background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px var(--gp-ln); }
+html.gd-dark.lb-lib body .lb-gpop .lb-gpop-h .lb-bk { background: rgba(255, 255, 255, .06); }
+html.lb-lib body .lb-gpop .lb-gpop-h button { flex: none; width: 30px; height: 30px; border-radius: 10px !important; border: 1px solid var(--gp-ln) !important; background: var(--gp-bg) !important; color: var(--gp-mu) !important; font-size: 16px; line-height: 1; }
+html.lb-lib body .lb-gpop .lb-gpop-b { padding: 10px !important; }
+html.lb-lib body .lb-gpop ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+html.lb-lib body .lb-gpop li { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html.lb-lib body .lb-gpop li a { position: relative; display: flex !important; flex-direction: column; gap: 3px; padding: 10px 34px 10px 14px !important; border-radius: 12px; text-decoration: none;
+  border: 1px solid var(--gp-ln); background: var(--gp-it); transition: border-color .15s, background .15s, transform .15s; }
+html.lb-lib body .lb-gpop li a::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #6FA4FF, #2F6FD8); }
+html.lb-lib body .lb-gpop li a::after { content: "›"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 20px; line-height: 1; color: #7FA6E8; transition: transform .15s; }
+html.lb-lib body .lb-gpop li a:hover, html.lb-lib body .lb-gpop li a:active { border-color: rgba(79, 142, 247, .55); background: rgba(79, 142, 247, .08); }
+html.lb-lib body .lb-gpop li a:hover::after { transform: translate(3px, -50%); }
+html.lb-lib body .lb-gpop li a small { display: -webkit-box !important; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-size: 11.5px !important; font-weight: 600; line-height: 1.5; color: var(--gp-mu) !important; }
+html.lb-lib body .lb-gpop li a span { display: block; font-size: 14px !important; font-weight: 800; line-height: 1.5; color: var(--gp-tx) !important; }
+html.lb-lib body .lb-gpop .lb-gpop-f, html.lb-lib body .lb-gpop .lb-gpop-b > p { margin: 8px 2px 0 !important; font-size: 12px; color: var(--gp-mu); }
