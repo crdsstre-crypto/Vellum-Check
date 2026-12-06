@@ -87,8 +87,8 @@
       "panel": {
         "scene": "qystore",
         "mood": "up+sad+paper+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "พนักงานผิด **เจ้าของโดนด้วย**"
       },
       "items": [
