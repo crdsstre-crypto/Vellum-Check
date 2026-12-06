@@ -88,8 +88,8 @@
       "panel": {
         "scene": "kwdemolish",
         "mood": "bow+firm+sign+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ห่างอาคารอื่นไม่ถึง **2 เมตร** รื้อต้องขอก่อน"
       },
       "items": [

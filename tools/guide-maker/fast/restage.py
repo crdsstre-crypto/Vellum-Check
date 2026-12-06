@@ -6354,6 +6354,35 @@ RECIPES[:0] = [
  ('online-company-meeting', 'omkitchen', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 118, '● REC บันทึก'), 240, 1.05) + sign2(124, 'ลืมบันทึกการประชุม', 'เสี่ยง!', '#e07f1f')),
 ]
 
+# ชุด v138 (เรื่อง 20–22)
+RECIPES[:0] = [
+ ('fake-panic-post-online-mob', 'f21disperse', (-20, 380), lambda: BG('outdoor', 'L') + big(shopcrowd(124, 146, 5) + label(124, 64, 'สั่งเลิกไม่เลิก', bg='#c0392b', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'สั่งให้เลิกแล้วไม่เลิก', 'คุก ≤ 3 ปี', '#c0392b')),
+ ('engagement-gift-dowry-broken', 'o21cancel', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + jewelbox(230, 118) + label(256, 92, 'ไม่ต้องคืน', bg='#7a5ab0', fg='#fff', fs=6), 240, 1.2) + sign2(124, 'ฝ่ายชายผิดสัญญา', 'ไม่ต้องคืนของหมั้น', '#7a5ab0')),
+ ('engagement-gift-dowry-broken', 'o21deadline', (-20, 380), lambda: BG('court', 'L') + big(daydial(124, '6', 'เดือน', 146, '#e07f1f'), 124, 1.1) + sign2(226, 'ฟ้องเรื่องหมั้น', 'อายุความ 6 เดือน', '#e07f1f')),
+ ('condo-foreign-buyer', 'fqairport', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(124, 146, 60) + globe2(112, 118) + cashstack(146, 118, '$') + label(124, 84, 'เงินจากต่างประเทศ', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'นำเงินจากต่างประเทศ', 'ซื้อคอนโดได้', '#3d7ea6')),
+ ('condo-foreign-buyer', 'fqquota', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + piechart(212, 70) + label(258, 66, '≤ 49%', bg='#e07f1f', fg='#fff', fs=7), 240, 1.05) + sign2(124, 'ต่างชาติรวมกัน', 'ไม่เกิน 49%', '#e07f1f')),
+ ('condo-foreign-buyer', 'fqsell', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 64) + doc2(108, 86, 'แจ้ง 60 วัน', '#3d7ea6') + doc2(140, 86, 'ขายใน 1 ปี', '#e07f1f'), 124, 1.05) + sign2(226, 'ถือเกินสิทธิ', 'แจ้ง 60 วัน ขายใน 1 ปี', '#e07f1f')),
+ ('official-leaks-data-opens-parcel', 'f20parcel', (-20, 380), lambda: BG('warehouse', 'L') + big(sealedcrates(90) + label(124, 104, 'ห้ามแกะพัสดุ', bg='#c0392b', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'จนท.แกะพัสดุคนอื่น', 'คุก ≤ 5 ปี', '#c0392b')),
+ ('official-leaks-data-opens-parcel', 'f20forge', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'รับรองเท็จ', '#c0392b') + stamp(146, 116, '#c0392b'), 124, 1.05) + sign2(226, 'จนท.รับรองเท็จ', 'คุก ≤ 7 ปี', '#c0392b')),
+ ('land-tax-vacant-refund', 'lvlot', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot2(124, 100, 'ทิ้งว่าง 3 ปี'), 124, 1.0) + sign2(226, 'ทิ้งที่ว่าง 3 ปี', 'ภาษีเริ่มเพิ่ม', '#e07f1f')),
+ ('land-tax-vacant-refund', 'lvrefund', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + cashstack(116, 118, 'คืน') + label(142, 90, 'ภายใน 3 ปี', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'จ่ายภาษีเกิน', 'ขอคืนภายใน 3 ปี', '#2e8a6a')),
+ ('fake-registered-mark', 'rxlabel', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + warnbottle(116, 118) + label(142, 90, '® ปลอม', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.2) + sign2(226, 'ยังไม่จดทะเบียน', 'ห้ามอ้างว่าจดแล้ว', '#c0392b')),
+ ('fake-registered-mark', 'rxspa', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + warnbottle(230, 118) + magnifier2(258, 118, 'รู้ว่าเท็จ'), 240, 1.15) + sign2(124, 'รู้ว่าเท็จแล้วยังขาย', 'ก็ผิด', '#c0392b')),
+ ('fake-registered-mark', 'rxnight', (-20, 380), lambda: BG('court', 'L') + big(teaktable(146, 146, 64) + handcuffs(136, 118) + label(146, 86, 'ซ้ำใน 5 ปี × 2', bg='#c0392b', fg='#fff', fs=6), 146, 1.1)),
+ ('class-action-contract-appeal', 'o20class', (-20, 380), lambda: BG('court', 'R') + big(shopcrowd(244, 146, 4) + label(244, 70, 'คดีกลุ่ม', bg='#3d7ea6', fg='#fff', fs=6.5), 244, 0.95) + sign2(124, 'คดีแบบกลุ่ม', 'ไม่ใช่ศาลแขวง', '#3d7ea6')),
+ ('class-action-contract-appeal', 'o20reject', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ไม่รับอุทธรณ์', '#c0392b') + label(146, 100, 'อุทธรณ์คำสั่ง', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'ศาลไม่รับอุทธรณ์', 'อุทธรณ์คำสั่งนั้นได้', '#3d7ea6')),
+ ('class-action-contract-appeal', 'o20oral', (-20, 380), lambda: BG('home', 'L') + big(podiummic(120) + label(124, 70, 'ขอแถลงด้วยวาจา', bg='#7a5ab0', fg='#fff', fs=5.6), 124, 1.0) + sign2(226, 'อยากแถลงด้วยวาจา', 'ขอไว้ท้ายอุทธรณ์', '#7a5ab0')),
+ ('dominant-market-abuse', 'xmflour', (-20, 380), lambda: BG('warehouse', 'L') + big(ricesacks(124) + label(124, 84, 'เจ้าใหญ่ ห้ามโก่งราคา', bg='#c0392b', fg='#fff', fs=5.6), 124, 1.1) + sign2(226, 'ผู้ครองตลาด', 'ห้ามตั้งราคาไม่เป็นธรรม', '#c0392b')),
+ ('dominant-market-abuse', 'xmice', (-20, 380), lambda: BG('shop', 'R') + big(tarptruck(244) + label(240, 90, 'หยุดส่งไม่มีเหตุ', bg='#c0392b', fg='#fff', fs=6), 242, 0.95) + sign2(124, 'หยุดส่งของ', 'ไม่มีเหตุผลไม่ได้', '#c0392b')),
+ ('contract-dispute-court-arbitration', 'o19first', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + gavel(232, 118) + label(256, 92, 'ศาลชั้นต้น', bg='#3d7ea6', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ฟ้องครั้งแรก', 'ที่ศาลชั้นต้น', '#3d7ea6')),
+ ('contract-dispute-court-arbitration', 'o19arb', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + balance2(124, 118) + label(124, 80, 'กฎหมายเฉพาะ', bg='#7a5ab0', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'อนุญาโตตุลาการ', 'ใช้กฎหมายเฉพาะ', '#7a5ab0')),
+ ('contract-dispute-court-arbitration', 'o19absent', (-20, 380), lambda: BG('court', 'L') + big(emptychairs(96, 3) + label(124, 92, 'ขาดนัดทั้งคู่', bg='#5a5f6a', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'ขาดนัดทั้งสองฝ่าย', 'คดีถูกจำหน่าย', '#5a5f6a')),
+ ('call-center-gang-member-recruit', 'f19boss', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + handcuffs(116, 118) + label(142, 92, 'อยู่ด้วย = ผิด', bg='#c0392b', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'อยู่ร่วมตอนทำผิด', 'โทษเท่าคนทำ', '#c0392b')),
+ ('building-permit-timeline', 'kwcounter', (-20, 380), lambda: BG('gov', 'L') + big(daydial(124, '45', 'วัน', 146, '#3d7ea6'), 124, 1.1) + sign2(226, 'ขออนุญาตก่อสร้าง', 'ต้องตอบใน 45 วัน', '#3d7ea6')),
+ ('building-permit-timeline', 'kwengineer', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'แบบบ้าน', '#3d7ea6') + certstamp(258, 118), 240, 1.1) + sign2(124, 'ผู้ออกแบบ', 'ต้องมีใบอนุญาตวิชาชีพ', '#3d7ea6')),
+ ('building-permit-timeline', 'kwdemolish', (-20, 380), lambda: BG('outdoor', 'L') + big(scaffold(87, 146, 74, 80) + label(124, 56, 'ห่าง < 2 ม. ขอก่อนรื้อ', bg='#e07f1f', fg='#fff', fs=5.6), 124, 1.0) + sign2(226, 'ห่างอาคารอื่น < 2 ม.', 'รื้อต้องขออนุญาต', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

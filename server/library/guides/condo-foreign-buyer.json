@@ -98,8 +98,8 @@
       "panel": {
         "scene": "fqsell",
         "mood": "cheer+firm+cal+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "แจ้งใน **60 วัน** ขายให้เสร็จใน **1 ปี**"
       },
       "items": [

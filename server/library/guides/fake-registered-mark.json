@@ -77,8 +77,8 @@
       "panel": {
         "scene": "rxnight",
         "mood": "cover+relief+cal+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ทำผิดซ้ำใน **5 ปี** โทษทวีคูณ"
       },
       "items": [
