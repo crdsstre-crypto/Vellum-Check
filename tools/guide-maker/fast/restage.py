@@ -1283,12 +1283,50 @@ def _fullzone():
         for rr in RECIPES:
             _FULLZ.setdefault((rr[0], rr[1]), rr[2][0] <= -20 and rr[2][1] >= 380)
     return _FULLZ.get(tuple(CUR), False)
+WALLMAT = None
 def _wall3(theme):
+    global WALLMAT
+    WALLMAT = None
     if theme in ('outdoor', 'warehouse'):
         return ''
     up, lo = WALL3[_spick(len(WALL3), 'w3')]
     dark = up.startswith(('#2', '#3'))
     split = (104, 112, 120)[_pick(3, 'sp')]
+    m = _spick(7, 'wm') if theme not in ('court',) else 0
+    if theme == 'kitchen' and m == 4:
+        m = 3
+    if m == 2:   # ผนังไม้ระแนง
+        c = [('#e2c49c', '#c8a070'), ('#c8986a', '#a87848'), ('#efe0c8', '#d8c0a0'), ('#b8c8b0', '#98a890')][_pick(4, 'wd')]
+        WALLMAT = 'wood'
+        return (f'<rect width="360" height="146" fill="{c[0]}"/>' + ''.join(f'<path d="M{x} 0v146" stroke="{c[1]}" stroke-width="1.2"/>' for x in range(0, 360, 20))
+                + ''.join(f'<path d="M{x+6} {20+(x*7)%90}v6" stroke="{c[1]}" stroke-width=".8"/>' for x in range(0, 360, 20)) + '<rect y="138" width="360" height="8" fill="#000" opacity=".06"/>')
+    if m == 3:   # อิฐ
+        c = [('#e8c4a8', '#f6e6d8'), ('#efe6dc', '#ffffff'), ('#d8a888', '#f0d4c0'), ('#e0d0c4', '#f6eee6')][_pick(4, 'bk')]
+        WALLMAT = 'brick'
+        g = f'<rect width="360" height="146" fill="{c[0]}"/>'
+        for r in range(0, 16):
+            y = r * 9.4
+            g += f'<path d="M0 {y:.1f}h360" stroke="{c[1]}" stroke-width="1.4"/>' + ''.join(f'<path d="M{x + (r % 2) * 14} {y:.1f}v9.4" stroke="{c[1]}" stroke-width="1.4"/>' for x in range(0, 360, 28))
+        return g
+    if m == 4:   # กระเบื้องซับเวย์
+        c = [('#f4f6f2', '#d8dcd6'), ('#dcefe8', '#b8d8cc'), ('#e2ecf6', '#bccde0'), ('#f6eadc', '#dccab4')][_pick(4, 'sw')]
+        WALLMAT = 'tile'
+        g = f'<rect width="360" height="146" fill="{c[0]}"/>'
+        for r in range(0, 17):
+            y = r * 9
+            g += f'<path d="M0 {y}h360" stroke="{c[1]}" stroke-width=".9"/>' + ''.join(f'<path d="M{x + (r % 2) * 9} {y}v9" stroke="{c[1]}" stroke-width=".9"/>' for x in range(0, 360, 18))
+        return g + f'<rect y="{split}" width="360" height="{146 - split}" fill="{lo}" opacity=".35"/>'
+    if m == 5:   # หน้าต่างบานยาวเห็นวิว
+        WALLMAT = 'window'
+        sky = [('#cfe8f8', '#f6fbff'), ('#ffd8b0', '#fff2e0'), ('#2a3a6a', '#5a6aa0')][_pick(3, 'sk')]
+        g = f'<rect width="360" height="146" fill="{up}" opacity=".9"/><defs><linearGradient id="skw{K}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{sky[0]}"/><stop offset="1" stop-color="{sky[1]}"/></linearGradient></defs>'
+        g += '<rect x="14" y="22" width="332" height="84" fill="url(#skw' + K + ')"/>'
+        bl = '#9ab0c8' if sky[0] != '#2a3a6a' else '#1e2a4a'
+        g += ''.join(f'<rect x="{14+i*24}" y="{106-h}" width="20" height="{h}" fill="{bl}" opacity=".7"/>' for i, h in enumerate((30, 46, 22, 54, 34, 40, 26, 50, 30, 44, 24, 38, 48, 28)))
+        if sky[0] == '#2a3a6a':
+            g += ''.join(f'<rect x="{18+i*24+(i%3)*4}" y="{80-(i%4)*8}" width="3" height="3" fill="#ffe08a"/>' for i in range(13))
+        g += ''.join(f'<rect x="{14+i*83}" y="22" width="4" height="84" fill="#f6f6f2"/>' for i in range(5)) + '<rect x="10" y="18" width="340" height="6" fill="#f6f6f2"/><rect x="10" y="104" width="340" height="7" fill="#e8e4dc"/>'
+        return g + f'<rect y="{max(split, 116)}" width="360" height="{146 - max(split, 116)}" fill="{lo}" opacity=".5"/>'
     g = (f'<rect width="360" height="146" fill="{up}" opacity="{".75" if dark else ".9"}"/><rect y="{split}" width="360" height="{146 - split}" fill="{lo}" opacity=".55"/>'
          f'<rect y="{split - 2}" width="360" height="3" fill="#fff" opacity="{".35" if dark else ".7"}"/>')
     v = _pick(4, 'lt')
@@ -1361,14 +1399,19 @@ def BG(theme, lay='L'):
     if __import__('os').environ.get('BGOLD') or __import__('os').environ.get('BGV2') or not _fullzone():   # โซนไม่เต็ม = ทับของเดิม ใช้ v2
         return '<g opacity=".8">' + t + '</g>'
     th = 'menu' if theme.startswith('menu:') else theme
-    if th in X:   # v3: ตัดลายผนัง (รก) ออก เหลือของตกแต่งชิ้นเดียว
-        t = X[th][_spick(len(X[th]), 'v2')]
+    if th in X:   # v3: ตัดลายผนัง (รก) ออก เหลือของตกแต่งชิ้นเดียว · v4: ไม่เอาชั้นหนังสือ (บังของ)
+        _bk = _bookshelf2(M)
+        opts = [o for o in X[th] if _bk not in o] or X[th]
+        t = opts[_spick(len(opts), 'v2')]
     if th not in ('outdoor', 'warehouse'):
         import re as _re
         t = _re.sub(r'<rect x="0" y="0" width="360" height="146" fill="#[0-9a-f]+" opacity="\.1[0-9]?"/>', '', t)
         t = _re.sub(r'<rect x="0" y="112" width="360" height="34" fill="[^"]+" opacity="[^"]+"/><rect x="0" y="110" width="360" height="2.4" fill="#fff" opacity=".55"/>', '', t)
     fl = _fl(_FL.get(th, ['tiles'])[_spick(len(_FL.get(th, ['tiles'])), 'fk')]) if _fullzone() else ''
-    return _wall3(th) + fl + '<rect y="146" width="360" height="2.4" fill="#fff" opacity=".45"/><g opacity=".85">' + t + '</g>'
+    wl = _wall3(th)
+    if WALLMAT == 'window':
+        t = ''
+    return wl + fl + '<rect y="146" width="360" height="2.4" fill="#fff" opacity=".45"/><g opacity=".85">' + t + '</g>'
 RECIPES[:0] = [
  ('condo-shop-zone-renovate', 'znfront', (40, 296), lambda: BG('outdoor', 'R') + big(scaffold(190, 146, 56, 72) + hardhat(228), 196, 1.1) + sign2(124, 'กระทบส่วนกลาง', 'ต้องได้มติ ½', '#c0392b')),
  ('lr-union-records-audit', 'rcstore', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + ledger(134, 98) + cup(176, 116), 152, 1.22) + sign2(226, 'สมาชิก', 'ขอดูบัญชีได้', '#2e8a6a')),
@@ -3038,7 +3081,7 @@ def lathe(x, y=146):
             f'<rect x="{x+20}" y="{y-40}" width="14" height="22" rx="2" fill="#2e6a8e"/><circle cx="{x+27}" cy="{y-46}" r="3" fill="#e0b040"/><path d="M{x+27} {y-49}v-8" stroke="#5a5f6a" stroke-width="1.4"/>')
 def toolbox2(x, y=146):
     return shadow(x, y, 20, .12) + f'<g filter="{SH}"><rect x="{x-20}" y="{y-20}" width="40" height="20" rx="2" fill="#c0392b"/></g><path d="M{x-10} {y-20}v-6h20v6" fill="none" stroke="#5a5f6a" stroke-width="2"/><rect x="{x-20}" y="{y-12}" width="40" height="2" fill="#8a2a1e"/><path d="M{x+14} {y-22}l12-16" stroke="#8a94a0" stroke-width="3" stroke-linecap="round"/><circle cx="{x+27}" cy="{y-40}" r="4" fill="none" stroke="#8a94a0" stroke-width="2.4"/>'
-def globe(x, y=116):
+def globe2(x, y=116):
     return (f'<path d="M{x} {y}v-4M{x-10} {y}h20" stroke="#7a4a2a" stroke-width="2.4"/><path d="M{x+14} {y-20}a16 16 0 0 1-26 14" fill="none" stroke="#b8902a" stroke-width="1.6"/>'
             f'<circle cx="{x}" cy="{y-20}" r="13" fill="#6aa6d6"/><path d="M{x-8} {y-28}q6 2 4 8q-4 2-2 8M{x+4} {y-30}q6 4 2 10q4 4 0 8" fill="#7ab86a"/>')
 RECIPES[:0] = [
@@ -3047,7 +3090,7 @@ RECIPES[:0] = [
  ('movable-seller-privilege', 'mvplost', (-20, 380), lambda: BG('outdoor', 'L') + big(pickup(124) + box(124, 116, 30, 22), 124, 1.0) + sign2(226, 'ขายส่งมอบคนนอกแล้ว', '= หมดบุริมสิทธิ', '#c0392b')),
  ('bankrupt-unclaimed-fees', 'bkuunpaid', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + coinstacks(206, 116) + hourglass(242, 116), 218, 1.15) + sign2(124, 'เงินปันผลไม่มีคนรับ', 'เก็บ 5 ปี 2 เดือน', '#e07f1f')),
  ('bankrupt-unclaimed-fees', 'bkunotice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + envelopes3(132), 132, 1.15) + sign2(226, 'หนังสือแจ้งไม่ถึงบางคน', 'การประชุมไม่เสีย', '#3d7ea6')),
- ('bankrupt-unclaimed-fees', 'bkuabroad', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + globe(132, 116), 132, 1.2) + sign2(226, 'ล้มละลายในไทย', 'มีผลแค่ทรัพย์ในไทย', '#7a5ab0')),
+ ('bankrupt-unclaimed-fees', 'bkuabroad', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + globe2(132, 116), 132, 1.2) + sign2(226, 'ล้มละลายในไทย', 'มีผลแค่ทรัพย์ในไทย', '#7a5ab0')),
  ('bankrupt-buyer-credit-crime', 'bkcrcredit', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(218, 146, 70) + receiptlong(208, 116) + label(240, 108, '≥ 2,000', bg='#c0392b', fg='#fff', fs=6), 218, 1.15) + sign2(124, 'ซื้อเชื่อไม่บอกว่าล้มละลาย', '= มีความผิด', '#c0392b')),
  ('bankrupt-buyer-credit-crime', 'bkcrname', (-20, 380), lambda: BG('outdoor', 'L') + big(shopclosed(124, 146, 84), 124, 1.0) + sign2(226, 'ใช้ชื่อคนอื่นบังหน้า', '= มีความผิด', '#c0392b')),
  ('bankrupt-buyer-credit-crime', 'bkcrreport', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'สำนวนสอบสวน', '#3d7ea6') + nameplate(154, 116, 'เจ้าพนักงาน'), 132, 1.1) + sign2(226, 'เจ้าพนักงานพิทักษ์ทรัพย์', 'มีอำนาจสอบสวน', '#3d7ea6')),
