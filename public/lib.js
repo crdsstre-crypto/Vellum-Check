@@ -651,7 +651,7 @@
 
   function fnButton(n, text) {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'lb-fn'; b.textContent = toTh(n); b.dataset.fn = text; b.setAttribute('aria-label', 'เชิงอรรถ ' + n); b.setAttribute('aria-expanded', 'false');
+    b.type = 'button'; b.className = 'lb-fn'; b.innerHTML = `<span class="fn-l">เชิงอรรถ</span><span class="fn-n">${toTh(n)}</span>`; b.dataset.fn = text; b.setAttribute('aria-label', 'เชิงอรรถ ' + n); b.setAttribute('aria-expanded', 'false');
     return b;
   }
   // ข้อความมาตรา: แทนเครื่องหมายเชิงอรรถ [๑๒] ด้วยปุ่มเล็ก กดแล้วแสดงเชิงอรรถจากต้นฉบับ

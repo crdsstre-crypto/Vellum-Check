@@ -948,3 +948,22 @@ html.lb-lib:not(.gd-dark) body .lb-head.l-ลักษณะ .lb-hk { color: #A0
 html.gd-dark.lb-lib body .lb-head.l-บรรพ .lb-hk, html.gd-dark.lb-lib body .lb-head.l-ภาค .lb-hk { color: #FFD7A8 !important; background: rgba(242, 160, 74, .16) !important; border: 1px solid rgba(242, 160, 74, .42) !important; }
 html.gd-dark.lb-lib body .lb-head.l-ลักษณะ .lb-hk { color: #E9C49A !important; background: rgba(242, 160, 74, .07) !important; border: 1px solid rgba(242, 160, 74, .24) !important; }
 html.gd-dark.lb-lib body .lb-head.l-ส่วนที่ .lb-hk, html.gd-dark.lb-lib body .lb-head.l-ส่วน .lb-hk { color: #B9CDF0 !important; background: rgba(124, 155, 203, .12) !important; border: 1px solid rgba(124, 155, 203, .32) !important; }
+/* v82 หัวมาตรา: ป้ายเชิงอรรถ (ไอคอนโน้ตวาดเอง ไม่ตัดคำ) + ป้ายคู่มือ (มีคำว่าคู่มือ) */
+html body .lb-s-g { flex-wrap: wrap !important; row-gap: 6px !important; }
+html body .lb-s-g sup { overflow: visible !important; white-space: nowrap; top: 0 !important; }
+html body .lb-s-g sup .lb-fn { position: static !important; display: inline-flex !important; align-items: center; gap: 5px !important; height: 28px !important; padding: 0 11px 0 7px !important; border-radius: 999px !important;
+  border: 1px solid rgba(201, 154, 58, .4) !important; border-style: solid !important; background: rgba(242, 200, 100, .12) !important; color: #9A6C10 !important; font-family: var(--ui, 'Noto Sans Thai', sans-serif) !important;
+  font-size: 12px !important; font-weight: 800 !important; white-space: nowrap; overflow: visible !important; text-indent: 0 !important; letter-spacing: 0; }
+html body .lb-s-g sup .lb-fn::before { content: "" !important; width: 17px; height: 17px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3h10l4 4v14H5z' fill='%23FFF6D8' stroke='%23C99A3A' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M15 3v4h4' fill='%23F2DFA6' stroke='%23C99A3A' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M8 11h8M8 14.5h8M8 18h5' stroke='%23D4A84A' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='17.5' cy='4.5' r='3' fill='%23E05A4A' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .2)); }
+html body .lb-s-g sup .lb-fn::after { content: none !important; }
+html body .lb-s-g sup .lb-fn { font-size: 0 !important; }
+html body .lb-s-g sup .lb-fn::before { margin-right: 1px; }
+html body .lb-s-g sup .lb-fn { --fnl: "เชิงอรรถ"; }
+html.gd-dark body .lb-s-g sup .lb-fn { color: #F2C873 !important; background: rgba(242, 200, 100, .1) !important; border-color: rgba(242, 200, 100, .35) !important; }
+html body .lb-s-g .lb-gchip { height: 28px; padding: 0 11px 0 8px !important; gap: 5px !important; font-size: 12px !important;
+  background: linear-gradient(135deg, rgba(79, 142, 247, .16), rgba(79, 142, 247, .05)) !important; }
+html body .lb-s-g .lb-gchip::after { content: "คู่มือ"; font-weight: 700; font-size: 11px; opacity: .85; }
+html body .lb-s-g .lb-gchip .lb-bk { width: 16px; height: 16px; }
+html body .lb-s-g sup .lb-fn .fn-l, html body .lb-s-g sup .lb-fn .fn-n { font-size: 12px; } html body .lb-s-g sup .lb-fn .fn-l { font-weight: 700; opacity: .9; } html body .lb-s-g sup .lb-fn .fn-n { font-weight: 800; }
+.lb-fn .fn-l { display: none; } html body .lb-s-g sup .lb-fn .fn-l { display: inline; }
+@media (max-width: 760px) { html.lb-lib body .lb-text .lb-s-g { position: relative; padding-right: 40px !important; } html.lb-lib body .lb-text .lb-s-g::after { position: absolute; right: 0; top: 0; } html.lb-lib body .lb-text .lb-s-n { padding-right: 11px !important; gap: 6px !important; } }
