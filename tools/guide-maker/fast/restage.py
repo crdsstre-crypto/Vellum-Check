@@ -3108,6 +3108,35 @@ RECIPES[:0] = [
  ('landlord-hotel-carrier-privilege', 'lhpcarrier', (-20, 380), lambda: BG('outdoor', 'L') + big(van(124), 124, 1.0) + sign2(226, 'ผู้ขนส่ง', 'บุริมสิทธิของบนรถ', '#2e8a6a')),
 ]
 
+# ชุด v45 (เรื่อง 405–411)
+def batonpass(x, y=146):
+    return nameplate(x - 20, y - 30, 'ผู้บริหารแผน') + f'<path d="M{x-2} {y-44}h16m-5-4l5 4l-5 4" stroke="#2e8a6a" stroke-width="2" fill="none" stroke-linecap="round"/>'
+def fourcards(x, y=116):
+    return ''.join(f'<g filter="{SH}"><rect x="{x-34+i*17}" y="{y-24}" width="15" height="22" rx="2" fill="{c}"/></g><text x="{x-26.5+i*17}" y="{y-9}" font-size="8" text-anchor="middle" fill="#fff" font-weight="900">{i+1}</text>' for i, c in enumerate(('#3d7ea6', '#2e8a6a', '#e07f1f', '#7a5ab0')))
+RECIPES[:0] = [
+ ('rehab-who-in-charge', 'rwcapprove', (-20, 380), lambda: BG('office', 'R') + big(teaktable(224, 146, 70) + doc2(212, 84, 'แผนฟื้นฟู', '#2e8a6a') + nameplate(244, 116, 'ผู้บริหารแผน'), 224, 1.0) + sign2(124, 'ศาลเห็นชอบแผน', 'ผู้บริหารแผนรับไม้', '#2e8a6a')),
+ ('rehab-who-in-charge', 'rwcinterim', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + keyonring(120, 116) + nameplate(152, 116, 'รักษาการ'), 132, 1.15) + sign2(226, 'ยังไม่มีผู้บริหาร', 'เจ้าพนักงานรักษาการ', '#3d7ea6')),
+ ('rehab-who-in-charge', 'rwcreturn', (-20, 380), lambda: BG('outdoor', 'L') + big(shopclosed(124, 146, 84), 124, 1.0) + sign2(226, 'ศาลยกเลิกแผน', 'กลับกรรมการเดิม', '#e07f1f')),
+ ('bankrupt-final-close', 'bkcpay', (-20, 380), lambda: BG('office', 'L') + big(daydial(128, '14', 'วัน', 146, '#3d7ea6'), 128, 1.35) + sign2(226, 'ส่งบัญชีเงินค้าง', 'ภายใน 14 วัน', '#3d7ea6')),
+ ('bankrupt-final-close', 'bkcobject', (-20, 380), lambda: BG('court', 'R') + big(teaktable(218, 146, 70) + archivebox(206, 116) + gavel(240, 116), 218, 1.12) + sign2(124, 'จะปิดคดี', 'เจ้าหนี้ค้านได้', '#e07f1f')),
+ ('bankrupt-final-close', 'bkcreopen', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot(124, 100, 'เจอทรัพย์ใหม่'), 124, 1.0) + sign2(226, 'พบทรัพย์ทีหลัง', 'เปิดแบ่งต่อได้', '#2e8a6a')),
+ ('bankrupt-trustee-complaint', 'bktcommittee', (-20, 380), lambda: BG('gov', 'L') + big(roundtable2(118) + emptychairs(146, 1), 126, 1.05) + sign2(226, 'จะยอมความ', 'กรรมการเจ้าหนี้ต้องเห็นชอบ', '#7a5ab0')),
+ ('bankrupt-trustee-complaint', 'bktobject', (-20, 380), lambda: BG('office', 'R') + big(daydial(226, '14', 'วัน', 146, '#c0392b'), 226, 1.1) + sign2(124, 'ไม่พอใจเจ้าพนักงาน', 'ร้องศาลใน 14 วัน', '#c0392b')),
+ ('bankrupt-trustee-complaint', 'bktsue', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'คำฟ้อง', '#3d7ea6') + hourglass(156, 116), 132, 1.12) + sign2(226, 'ฟ้องเจ้าพนักงาน', 'ภายใน 6 เดือน', '#3d7ea6')),
+ ('sme-plan-administrator', 'smaclock', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + doc2(206, 80, 'รายงานแผน', '#3d7ea6') + deskclock(240, 116), 218, 1.1) + sign2(124, 'ผู้บริหารแผนรายงาน', 'ทุก 3 เดือน', '#3d7ea6')),
+ ('sme-plan-administrator', 'smaremove', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + gavel(124, 116) + doc2(152, 80, 'คำร้อง', '#c0392b'), 132, 1.1) + sign2(226, 'ไม่ทำตามแผน', 'ร้องศาลได้', '#c0392b')),
+ ('sme-plan-administrator', 'smavote', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(132, 146, 66) + ballotbox(132, 116) + label(158, 104, '2/3', bg='#7a5ab0', fg='#fff', fs=7), 132, 1.15) + sign2(226, 'มีคนค้านแผน', 'ต้องได้ 2 ใน 3', '#7a5ab0')),
+ ('sme-rehab-crimes', 'smchide', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + bigregister(122, 116) + label(154, 106, 'แต่งยอด', bg='#c0392b', fg='#fff', fs=5.6), 132, 1.15) + sign2(226, 'แต่งยอดหนี้', 'จำคุก ≤ 5 ปี', '#c0392b')),
+ ('sme-rehab-crimes', 'smcadmin', (-20, 380), lambda: BG('home', 'R') + big(safe_alarm(218), 218, 1.05) + sign2(124, 'ผู้บริหารแผนทุจริต', 'จำคุก ≤ 5 ปี', '#c0392b')),
+ ('sme-rehab-crimes', 'smcreport', (-20, 380), lambda: BG('outdoor', 'L') + big(policebox(124), 124, 1.0) + sign2(226, 'เจ้าหนี้แจ้งความได้', 'นับเป็นผู้เสียหาย', '#3d7ea6')),
+ ('sme-rehab-end-cancel', 'smeresult', (-20, 380), lambda: BG('gov', 'L') + big(daydial(128, '14', 'วัน', 146, '#e07f1f'), 128, 1.35) + sign2(226, 'แผนไม่สำเร็จ', 'รายงานศาลใน 14 วัน', '#e07f1f')),
+ ('sme-rehab-end-cancel', 'smecancel', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(218, 146, 70) + doc2(206, 80, 'หนี้ตามแผน', '#2e8a6a') + shield(240, 112, '#2e8a6a'), 218, 1.1) + sign2(124, 'ศาลยกเลิกคำสั่ง', 'หนี้ตามแผนไม่เปลี่ยน', '#2e8a6a')),
+ ('sme-rehab-end-cancel', 'smewithdraw', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + receiptlong(122, 116) + stamp(154, 116, '#2e8a6a'), 132, 1.15) + sign2(226, 'สิ่งที่ทำไปแล้ว', 'ไม่ถูกกระทบ', '#7a5ab0')),
+ ('bankrupt-annul', 'bkagrounds', (-20, 380), lambda: BG('court', 'R') + big(teaktable(218, 146, 70) + fourcards(218, 116), 218, 1.2) + sign2(124, 'ยกเลิกล้มละลาย', 'ได้ 4 เหตุ', '#3d7ea6')),
+ ('bankrupt-annul', 'bkadebt', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'หนี้ค้างร้าน', '#c0392b') + label(154, 106, 'ยังอยู่', bg='#c0392b', fg='#fff', fs=6), 132, 1.12) + sign2(226, 'ยกเลิกเพราะเหตุ (1)(2)', 'หนี้ไม่หลุด', '#c0392b')),
+ ('bankrupt-annul', 'bkaprep', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + newspaper(132, 116, 'ราชกิจจาฯ'), 132, 1.15) + sign2(226, 'ศาลยกเลิกแล้ว', 'ประกาศราชกิจจาฯ + นสพ.', '#5a5f6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
