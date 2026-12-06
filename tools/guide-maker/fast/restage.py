@@ -6576,6 +6576,52 @@ RECIPES[:0] = [
  ('sue-father-acknowledge-child-support', 'b54support', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + babybottle(112, 118) + coinstacks(144, 118) + label(124, 84, 'ค่าเลี้ยงดู', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.2) + sign2(226, 'เป็นลูกตั้งแต่เกิด', 'พ่อต้องเลี้ยงดู', '#2e8a6a')),
 ]
 
+
+# ชุด o1 (ฉากรุ่นเก่า 7 ธ.ค. — ของลอย)
+RECIPES[:0] = [
+ ('account-used-to-order-app-mistake-cancel', 'f53child', (-20, 380), lambda: BG('home', 'R') + big(teaktable(196, 146, 60) + bigphone2(196, 118, 'สั่งซื้อแล้ว'), 196, 1.08) + sign2(124, 'ลูกรู้รหัสแล้วสั่ง', 'ถือว่าเราสั่ง', '#c0392b')),
+ ('account-used-to-order-app-mistake-cancel', 'f53auto', (-20, 380), lambda: BG('home', 'R') + big(teaktable(268, 146, 60) + appphone(268, 118), 268, 1.1)),
+ ('accused-theft-at-work-presumed-innocent', 'w32confess', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + doc2(184, 86, 'คำสารภาพ', '#c0392b'), 196, 1.08) + sign2(124, 'บังคับให้การ', 'ทำไม่ได้', '#c0392b')),
+ ('ad-penalty-media-staff', 'qyagency', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 60) + megaphone(140, 118) + cashstack(166, 118, '½'), 152, 1.15) + sign2(226, 'เอเจนซีผิดด้วย', 'รับโทษครึ่งหนึ่ง', '#c0392b')),
+ ('adopt-child-age-consent-register', 'o55register', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(268, 146, 60) + doc2(256, 86, 'จดทะเบียนบุตรบุญธรรม', '#2e8a6a') + certstamp(282, 118), 268, 1.1)),
+ ('adverse-possession-10-years', 'n23register', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(268, 146, 60) + doc2(256, 86, 'โฉนด', '#2e8a6a') + certstamp(282, 118), 268, 1.1)),
+ ('agent-conflict-kickback', 'zvdesk', (-20, 380), lambda: BG('office', 'L') + big(teaktable(78, 146, 60) + handshake2(78, 118), 78, 1.0)),
+ ('agent-duties-money', 'fzmarket', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(152, 146, 60) + doc2(140, 86, 'คำสั่งตัวการ', '#3d7ea6') + cashstack(166, 118, '฿'), 152, 1.15) + sign2(226, 'ตัวแทน', 'ต้องทำตามคำสั่ง', '#3d7ea6')),
+ ('agent-duties-money', 'fzspill', (-20, 380), lambda: BG('shop', 'L') + big(brokenvase(78), 78, 1.0)),
+ ('agent-self-deal-follow-orders-account', 'o35order', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + doc2(184, 86, 'คำสั่ง', '#3d7ea6') + cashstack(210, 118, 'เสียหาย'), 196, 1.08) + sign2(124, 'ไม่ทำตามสั่ง', 'ตัวแทนรับผิด', '#c0392b')),
+ ('agent-self-deal-follow-orders-account', 'o35account', (-20, 380), lambda: BG('office', 'R') + big(teaktable(268, 146, 60) + receiptlong(256, 118) + cashstack(282, 118, 'คืน'), 268, 1.1)),
+ ('annual-leave-carryover-pay', 'w1exit', (-20, 380), lambda: BG('office', 'R') + big(teaktable(268, 146, 60) + holidaycal(256, 118) + cashstack(282, 118, '฿'), 268, 1.1)),
+ ('apartment-fire-system-order-fine', 'n28alarm', (-20, 380), lambda: BG('condo', 'R') + big(daydial(196, '1', 'วัน', 146, '#c0392b'), 196, 1.08) + sign2(124, 'ไม่ทำตามคำสั่ง', 'ปรับรายวัน', '#c0392b')),
+ ('apartment-fire-system-order-fine', 'n28zone', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 60) + doc2(140, 86, 'เวนคืน', '#c0392b') + cashstack(166, 118, 'ทดแทน'), 152, 1.15) + sign2(226, 'เวนคืน', 'จ่ายค่าทดแทนก่อน', '#2e8a6a')),
+ ('apply-title-deed-individual-court-notice', 'n20survey', (-20, 380), lambda: BG('outdoor', 'L') + big(surveytripod(152), 152, 1.15) + sign2(226, 'แบบ/รังวัด', 'ตามกฎกระทรวง', '#3d7ea6')),
+ ('arbitration-institution-fees-old-clause', 'arprep', (-20, 380), lambda: BG('office', 'L') + big(teaktable(78, 146, 60) + feetable(78, 118), 78, 1.0)),
+ ('arbitrator-appointment', 'aocourt', (-20, 380), lambda: BG('court', 'R') + big(daydial(196, '30', 'วัน', 146, '#e07f1f'), 196, 1.08) + sign2(124, 'ศาลสั่งแล้ว', 'เริ่มใน 30 วัน', '#e07f1f')),
+ ('auction-bid', 'auhall', (-20, 380), lambda: BG('court', 'L') + big(auctionsign(152), 152, 1.15) + sign2(226, 'ยังไม่เคาะไม้', 'ถอนได้', '#2e8a6a')),
+ ('auction-bid', 'aushill', (-20, 380), lambda: BG('court', 'R') + big(teaktable(196, 146, 60) + gavel(184, 118) + cashstack(210, 118, 'ปั่น'), 196, 1.08) + sign2(124, 'ผู้ขายปั่นราคา', 'ห้าม', '#c0392b')),
+ ('auction-bid', 'aucash', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + gavel(66, 118) + cashstack(92, 118, 'ขาด'), 78, 1.0)),
+ ('auction-bid', 'aucar', (-20, 380), lambda: BG('outdoor', 'L') + big(usedcar(152), 152, 1.15) + sign2(226, 'ตรวจของก่อน', 'ยกป้าย', '#3d7ea6')),
+ ('auction-house-land-tax-arrears', 'ahfile', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(78, 146, 60) + doc2(66, 86, 'หลักฐานกันเงิน', '#3d7ea6') + cashstack(92, 118, '฿'), 78, 1.0)),
+ ('bank-employee-leak-customer-secret', 'w30friend', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + lockedfile(196, 118), 196, 1.08) + sign2(124, 'เปิดเผยความลับ', 'คุก ≤ 1 ปี', '#c0392b')),
+ ('bank-outsource-staff-branch-hours', 'w40outsrc', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + nameplate(196, 118, 'พนักงานนอก'), 196, 1.08) + sign2(124, 'ธนาคาร', 'ใช้คนนอกได้ตามเกณฑ์', '#3d7ea6')),
+ ('big-project-near-home-community-hearing', 'n31petition', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 60) + doc2(140, 86, 'รายชื่อชุมชน', '#2e8a6a'), 152, 1.15) + sign2(226, 'ชุมชน', 'เข้าชื่อเสนอแนะได้', '#2e8a6a')),
+ ('bigamy-second-marriage-void-rights', 'o50heir', (-20, 380), lambda: BG('home', 'R') + big(teaktable(268, 146, 60) + torn_will(268, 118), 268, 1.1)),
+ ('birthday-cake-late-cancel', 'bcorder', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(78, 146, 60) + bigphone2(78, 118, 'ส่ง 10 โมง'), 78, 1.0)),
+ ('borrow-gold-goods', 'ygshop', (-20, 380), lambda: BG('gold', 'L') + big(teaktable(152, 146, 60) + goldchain(152, 118), 152, 1.15) + sign2(226, 'ยืมแล้วใช้หมด', 'คืนชนิดเดียวกัน', '#e07f1f')),
+ ('borrow-gold-goods', 'ygscale', (-20, 380), lambda: BG('gold', 'R') + big(teaktable(196, 146, 60) + goldtray(196, 118), 196, 1.08) + sign2(124, 'ไม่กำหนดวันคืน', 'บอกกล่าวให้คืนได้', '#3d7ea6')),
+ ('borrow-gold-goods', 'ygswap', (-20, 380), lambda: BG('gold', 'L') + big(teaktable(78, 146, 60) + goldchain(66, 118) + cashstack(92, 118, 'ราคาตลาด'), 78, 1.0)),
+ ('borrow-relative-house-free', 'bhreturn', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + bigkey(78, 118, 'สัญญาระงับ'), 78, 1.0)),
+ ('boss-asks-false-testimony-confess', 'bfnotes', (-20, 380), lambda: BG('office', 'L') + big(teaktable(78, 146, 60) + doc2(66, 86, 'คำให้การ', '#5a5f6a'), 78, 1.0)),
+ ('bought-car-flooded-before-delivery', 'bfnext', (-20, 380), lambda: BG('office', 'L') + big(teaktable(78, 146, 60) + doc2(66, 86, 'ใครรับภัย', '#3d7ea6'), 78, 1.0)),
+ ('bought-house-kitchen-encroaches', 'bkbuy', (-20, 380), lambda: BG('outdoor', 'L') + big(surveytripod(78), 78, 1.0)),
+ ('bought-stolen', 'sbseller', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + gavel(66, 118) + doc2(78, 86, 'เรียกผู้ขาย', '#3d7ea6'), 78, 1.0)),
+ ('bought-used-car-seized-seller-liable', 'o39court', (-20, 380), lambda: BG('court', 'R') + big(teaktable(268, 146, 60) + gavel(256, 118) + doc2(268, 86, 'เรียกผู้ขาย', '#3d7ea6'), 268, 1.1)),
+ ('breach-damages', 'bdvenue', (-20, 380), lambda: BG('outdoor', 'L') + big(flowerarch(152), 152, 1.15) + sign2(226, 'ถึงวันงาน', 'ช่างภาพไม่มา', '#c0392b')),
+ ('breach-damages', 'bdledger', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + receiptlong(184, 118) + cashstack(210, 118, '+พิเศษ'), 196, 1.08) + sign2(124, 'เสียหายปกติ', '+ ที่คาดเห็นได้', '#e07f1f')),
+ ('breach-damages', 'bdlate', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(78, 146, 60) + deskclock(78, 118), 78, 1.0)),
+ ('breach-damages', 'bdmitigate', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 60) + bigphone2(152, 118, 'หาช่างใหม่'), 152, 1.15) + sign2(226, 'รีบหาทางแก้', 'ค่าเสียหายไม่ลด', '#2e8a6a')),
+]
+
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
