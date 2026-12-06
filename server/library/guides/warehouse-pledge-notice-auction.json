@@ -142,8 +142,8 @@
       "panel": {
         "scene": "wpoffice",
         "mood": "both+relief+calendar+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไล่เบี้ย **ภายใน 1 ปี**"
       },
       "items": [

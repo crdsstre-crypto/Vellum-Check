@@ -120,8 +120,8 @@
       "panel": {
         "scene": "cccert",
         "mood": "fold+relief+stamp+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "มีหนังสือรับรอง **บังคับได้**"
       },
       "items": [

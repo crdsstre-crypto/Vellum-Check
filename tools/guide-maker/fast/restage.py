@@ -2914,6 +2914,42 @@ RECIPES[:0] = [
  ('land-tax-letter-delivery-extension', 'tloffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'ขอขยายเวลา', '#7a5ab0') + hourglass(156, 116), 132, 1.12) + sign2(226, 'ขอขยายเวลา', 'ก่อนครบกำหนด', '#7a5ab0')),
 ]
 
+# ชุด v41 (เรื่อง 433–439)
+def acboxes(x, y=146):
+    return box(x - 18, y, 34, 26) + box(x + 18, y, 34, 26) + box(x, y - 26, 34, 24) + ac_unit(x, y - 66)
+def fruitcrates(x, y=146):
+    return crate(x - 36, y - 26, 34, 26) + crate(x + 2, y - 26, 34, 26) + ''.join(f'<circle cx="{x-30+i*7}" cy="{y-28}" r="3.4" fill="{("#f29a2a", "#e8c040", "#e85a3a")[i%3]}"/>' for i in range(10))
+def potteryset(x, y=116):
+    return ''.join(f'<path d="M{x-24+i*16} {y}q-6-8 0-14q-2-4 2-6h4q4 2 2 6q6 6 0 14z" fill="{c}" stroke="#7a4a2a" stroke-width=".6"/>' for i, c in enumerate(('#c8744a', '#d89a5a', '#a85a3a', '#e0b07a')))
+def billset(x, y=116):
+    return ''.join(f'<g transform="translate({(i-1)*14} {abs(i-1)*2}) rotate({(i-1)*7} {x} {y})"><rect x="{x-16}" y="{y-26}" width="32" height="22" rx="1.4" fill="#fffaf0" stroke="#c8bfae"/><text x="{x}" y="{y-12}" font-size="6" text-anchor="middle" fill="#3d7ea6" font-weight="700">ฉบับ {i+1}</text></g>' for i in range(3))
+def portcontainers(x, y=146):
+    cs = ('#3d7ea6', '#c0392b', '#2e8a6a', '#e07f1f')
+    return ''.join(f'<rect x="{x-46+(i%2)*46}" y="{y-24-(i//2)*24}" width="44" height="22" rx="1" fill="{cs[i]}"/>' + ''.join(f'<path d="M{x-42+(i%2)*46+j*6} {y-22-(i//2)*24}v18" stroke="#fff" stroke-opacity=".3"/>' for j in range(7)) for i in range(4))
+RECIPES[:0] = [
+ ('community-mediation-center-shop', 'ccair', (-20, 380), lambda: BG('shop', 'L') + big(acboxes(126), 126, 1.0) + sign2(226, 'คดีแพ่ง', 'ไม่เกิน 5 แสน', '#3d7ea6')),
+ ('community-mediation-center-shop', 'cccounter', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(218, 146, 70) + ribbonenv(218, 116), 218, 1.15) + sign2(124, 'ให้ซองผู้ไกล่เกลี่ย', 'มีโทษ', '#c0392b')),
+ ('community-mediation-center-shop', 'cccert', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'หนังสือรับรอง', '#2e8a6a') + stamp(154, 116, '#2e8a6a'), 132, 1.12) + sign2(226, 'มีหนังสือรับรอง', 'บังคับได้', '#2e8a6a')),
+ ('land-tax-appeal-board-court', 'tabuild', (-20, 380), lambda: BG('outdoor', 'L') + big(govbuilding(124, 146, 100), 124, 0.95) + sign2(226, 'ส่งเอกสาร', 'ภายใน 15 วัน', '#3d7ea6')),
+ ('land-tax-appeal-board-court', 'tacommittee', (-20, 380), lambda: BG('court', 'R') + big(daydial(218, '30', 'วัน', 146, '#c0392b'), 218, 1.35) + sign2(124, 'ไม่พอใจผล', 'ฟ้องศาลใน 30 วัน', '#c0392b')),
+ ('land-tax-appeal-board-court', 'taoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'แบบแจ้งข้อมูล', '#c0392b') + stamp(154, 116, '#c0392b'), 132, 1.12) + sign2(226, 'แจ้งข้อมูลเท็จ', 'จำคุกได้', '#c0392b')),
+ ('hotel-inspection-admin-fine', 'hihomestay', (-20, 380), lambda: BG('home', 'L') + big(bunkbed(128), 128, 1.05) + sign2(226, 'เจ้าหน้าที่เข้าตรวจ', 'ช่วงกลางวัน', '#e07f1f')),
+ ('hotel-inspection-admin-fine', 'hilobby', (-20, 380), lambda: BG('condo', 'R') + keyrack(204, 64) + big(teaktable(218, 146, 70) + bell(218, 116), 218, 1.15) + sign2(124, 'ปฏิเสธแขกไม่มีเหตุ', 'ปรับได้', '#c0392b')),
+ ('hotel-inspection-admin-fine', 'hioffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + govenvelope(124, 116) + label(152, 108, 'สั่งแก้', bg='#3d7ea6', fg='#fff', fs=6.4), 132, 1.15) + sign2(226, 'นายทะเบียน', 'สั่งให้แก้ไขได้', '#3d7ea6')),
+ ('arbitration-award-refuse-enforce', 'aefruit', (-20, 380), lambda: BG('shop', 'L') + big(fruitcrates(126), 126, 1.15) + sign2(226, 'ไม่ได้รับแจ้งตั้งอนุญาโต', 'ศาลปฏิเสธได้', '#e07f1f')),
+ ('arbitration-award-refuse-enforce', 'aecourt', (-20, 380), lambda: BG('outdoor', 'R') + big(courtfront(218, 146, 96), 218, 0.95) + sign2(124, 'ชี้ขาดนอกขอบเขต', 'บังคับไม่ได้', '#c0392b')),
+ ('arbitration-award-refuse-enforce', 'aeoffice', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + gavel(124, 116) + doc2(152, 80, 'คำชี้ขาด', '#7a5ab0'), 132, 1.1) + sign2(226, 'ขัดความสงบเรียบร้อย', 'ศาลปฏิเสธเอง', '#7a5ab0')),
+ ('warehouse-pledge-notice-auction', 'wpsugar', (-20, 380), lambda: BG('shop', 'L') + big(ricesacks(126), 126, 1.15) + sign2(226, 'รับประทวนเป็นประกัน', 'ต้องแจ้งนายคลัง', '#3d7ea6')),
+ ('warehouse-pledge-notice-auction', 'wpauction', (-20, 380), lambda: BG('outdoor', 'R') + big(auctionsign(218), 218, 1.05) + sign2(124, 'ขายแล้วเงินไม่พอ', 'จดยอดไว้ในประทวน', '#e07f1f')),
+ ('warehouse-pledge-notice-auction', 'wpoffice', (-20, 380), lambda: BG('office', 'L') + big(daydial(128, '1', 'ปี', 146, '#7a5ab0'), 128, 1.35) + sign2(226, 'ไล่เบี้ยคนสลักหลัง', 'ภายใน 1 ปี', '#7a5ab0')),
+ ('warehouse-receipt-split-lost', 'wrrice', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'ใบรับของคลัง', '#2e8a6a') + label(154, 108, 'สลักหลัง', bg='#2e8a6a', fg='#fff', fs=5.6), 132, 1.12) + sign2(226, 'โอนสินค้าในคลัง', 'สลักหลังใบรับ', '#2e8a6a')),
+ ('warehouse-receipt-split-lost', 'wrlost', (-20, 380), lambda: BG('home', 'R') + big(teaktable(218, 146, 70) + torndoc(206, 116) + moneybag(240, 116, 'ประกัน'), 218, 1.12) + sign2(124, 'ใบรับหาย', 'วางประกันขอใหม่', '#c0392b')),
+ ('warehouse-receipt-split-lost', 'wroffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + lawbooks(122, 116) + chequebook(154, 116), 132, 1.15) + sign2(226, 'เรื่องไม่มีบัญญัติ', 'ใช้หลักตั๋วเงิน', '#3d7ea6')),
+ ('bill-of-exchange-set-copies', 'bspottery', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + potteryset(132, 116), 132, 1.15) + sign2(226, 'ตั๋วหลายฉบับ', 'ต้องมีเลขลำดับ', '#3d7ea6')),
+ ('bill-of-exchange-set-copies', 'bsport', (-20, 380), lambda: BG('outdoor', 'R') + big(portcontainers(218), 218, 1.0) + sign2(124, 'สลักหลังซ้ำหลายฉบับ', 'รับผิดทุกฉบับ', '#c0392b')),
+ ('bill-of-exchange-set-copies', 'bspaid', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + billset(132, 116), 132, 1.15) + sign2(226, 'จ่ายฉบับเดียว', 'จบทั้งสำรับ', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

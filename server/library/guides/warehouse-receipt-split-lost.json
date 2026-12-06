@@ -129,8 +129,8 @@
       "panel": {
         "scene": "wroffice",
         "mood": "ok+relief+stamp+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ใช้หลัก **ตั๋วเงิน**ได้"
       },
       "items": [
