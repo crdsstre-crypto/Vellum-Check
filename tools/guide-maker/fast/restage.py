@@ -3739,6 +3739,37 @@ RECIPES[:0] = [
  ('judgment-typo-final-date', 'jtoffice', (-20, 380), lambda: BG('home', 'L') + big(daydial(128, '1', 'เดือน', 146, '#7a5ab0'), 128, 1.3) + sign2(226, 'ไม่อุทธรณ์', 'ถึงที่สุดเมื่อพ้นกำหนด', '#7a5ab0')),
 ]
 
+# ชุด v59 (เรื่อง 307–313)
+def toolwall(x, y=146):
+    g = shadow(x, y, 36, .12) + f'<rect x="{x-38}" y="{y-90}" width="76" height="60" rx="2" fill="#c8a070"/>' + ''.join(f'<circle cx="{x-32+i*8}" cy="{y-86+j*8}" r=".8" fill="#8a6a4a"/>' for i in range(9) for j in range(7))
+    g += f'<path d="M{x-28} {y-78}v26M{x-34} {y-78}h12" stroke="#5a5f6a" stroke-width="3"/><path d="M{x-10} {y-80}l6 28" stroke="#c0392b" stroke-width="3"/><circle cx="{x+12}" cy="{y-70}" r="7" fill="none" stroke="#8a94a0" stroke-width="3"/><path d="M{x+12} {y-63}v12" stroke="#8a94a0" stroke-width="3"/><path d="M{x+26} {y-80}h8v24h-8z" fill="#e0b040"/>'
+    return g + teaktable(x, y, 80)
+def globeparcel(x, y=116):
+    return globe2(x - 14, y) + box(x + 18, y, 22, 18) + f'<rect x="{x+10}" y="{y-14}" width="16" height="6" fill="#fff"/><text x="{x+18}" y="{y-9.6}" font-size="3.4" text-anchor="middle" fill="#3d7ea6">TH</text>'
+RECIPES[:0] = [
+ ('court-papers-to-shop', 'cptyre', (-20, 380), lambda: BG('warehouse', 'L') + big(tires(104) + postbox(152), 128, 1.1) + sign2(226, 'ไปรษณีย์ลงทะเบียน', 'ก็มีผล', '#3d7ea6')),
+ ('court-papers-to-shop', 'cpcounter', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(244, 146, 60) + govenvelope(234, 116) + nameplate(262, 116, 'อายุ 20+'), 244, 0.9) + sign2(124, 'ลูกจ้างอายุเกิน 20', 'รับหมายแทนได้', '#2e8a6a')),
+ ('court-papers-to-shop', 'cpshutter', (-20, 380), lambda: BG('outdoor', 'L') + big(shutter(84, 64, 84, 82, 'ปิดหมายแล้ว'), 126, 1.0) + sign2(226, 'ปิดหมายไว้', 'มีผลเมื่อพ้น 15 วัน', '#e07f1f')),
+ ('shops-joint-suit-lawyer', 'jsmarket', (-20, 380), lambda: BG('outdoor', 'L') + big(threeshops(126), 126, 0.95) + sign2(226, 'ถูกโกงเหมือนกัน', 'เป็นโจทก์ร่วมได้', '#2e8a6a')),
+ ('shops-joint-suit-lawyer', 'jscourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + doc2(224, 84, 'ใบแต่งทนาย', '#3d7ea6') + nameplate(256, 116, 'คดีนี้'), 236, 1.0) + sign2(124, 'ใบแต่งทนาย', 'ใช้เฉพาะคดีนั้น', '#3d7ea6')),
+ ('shops-joint-suit-lawyer', 'jsoffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + handshake2(122, 116) + doc2(158, 80, 'มอบอำนาจ', '#c0392b'), 132, 1.1) + sign2(226, 'ทนายจะยอมความ', 'ต้องมีอำนาจชัดแจ้ง', '#c0392b')),
+ ('class-action-lawyer-fee-appeal', 'cfparcel', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(132, 146, 66) + piechart(132, 72, 30, 30), 132, 1.0) + sign2(226, 'รางวัลทนาย', 'ไม่เกิน 30%', '#e07f1f')),
+ ('class-action-lawyer-fee-appeal', 'cffeedesk', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(236, 146, 66) + receiptlong(224, 116) + label(256, 106, 'ฟรี', bg='#2e8a6a', fg='#fff', fs=7), 236, 1.0) + sign2(124, 'ขอรับ ≤ 2 หมื่น', 'ไม่เสียค่าธรรมเนียม', '#2e8a6a')),
+ ('class-action-lawyer-fee-appeal', 'cfappeal', (-20, 380), lambda: BG('outdoor', 'L') + big(courtfront(126, 146, 96), 126, 0.95) + sign2(226, 'คดีกลุ่มอุทธรณ์ได้', 'ไม่จำกัดทุนทรัพย์', '#7a5ab0')),
+ ('shop-court-evidence-list', 'evsign', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + magnifier2(122, 116) + nameplate(158, 116, 'คนอ้าง'), 132, 1.1) + sign2(226, 'ใครกล่าวอ้าง', 'คนนั้นพิสูจน์', '#3d7ea6')),
+ ('shop-court-evidence-list', 'evcourt', (-20, 380), lambda: BG('court', 'R') + big(daydial(240, '7', 'วัน', 146, '#e07f1f'), 240, 1.1) + sign2(124, 'บัญชีระบุพยาน', 'ก่อนวันสืบ 7 วัน', '#e07f1f')),
+ ('shop-court-evidence-list', 'evoffice', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'บัญชีพยาน'), 126, 1.05) + sign2(226, 'ไม่อยู่ในบัญชี', 'ปกติศาลไม่รับ', '#c0392b')),
+ ('class-action-trial-limitation', 'ctphone', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + archivebox(122, 116) + bigphone2(156, 116, 'นัดพร้อม'), 132, 1.05) + sign2(226, 'วันนัดพร้อม', 'นำต้นฉบับเอกสารมา', '#3d7ea6')),
+ ('class-action-trial-limitation', 'ctcourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + lawbooks(224, 116) + nameplate(256, 116, 'พยาน'), 236, 1.0) + sign2(124, 'จำเลยขาดนัด', 'ยังต้องสืบพยาน', '#e07f1f')),
+ ('class-action-trial-limitation', 'ctdesk', (-20, 380), lambda: BG('gov', 'L') + big(daydial(128, '60', 'วัน', 146, '#7a5ab0'), 128, 1.3) + sign2(226, 'คดีกลุ่มล้ม', 'ฟ้องเองใน 60 วัน', '#7a5ab0')),
+ ('shop-which-court-to-sue', 'wcwarehouse', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot2(124, 100, 'ที่ดินร้าน'), 124, 1.0) + sign2(226, 'คดีที่ดิน', 'ฟ้องศาลที่ทรัพย์อยู่', '#2e8a6a')),
+ ('shop-which-court-to-sue', 'wcglobe', (-20, 380), lambda: BG('office', 'R') + big(teaktable(236, 146, 66) + globeparcel(236, 116), 236, 1.0) + sign2(124, 'ลูกหนี้อยู่ต่างประเทศ', 'มีทรัพย์ในไทย ฟ้องได้', '#3d7ea6')),
+ ('shop-which-court-to-sue', 'wccourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + mergefiles(132, 116), 132, 1.2) + sign2(226, 'คดีเกี่ยวเนื่อง', 'ยื่นศาลเดิม', '#7a5ab0')),
+ ('shop-withdraw-amend-suit', 'wdtools', (-20, 380), lambda: BG('shop', 'L') + big(toolwall(126), 126, 1.0) + sign2(226, 'ไม่ขอส่งหมายใน 7 วัน', '= ทิ้งฟ้อง', '#c0392b')),
+ ('shop-withdraw-amend-suit', 'wdcourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + doc2(224, 84, 'ขอถอนฟ้อง', '#e07f1f') + gavel(256, 116), 236, 1.0) + sign2(124, 'มีคำให้การแล้ว', 'ถอนต้องขอศาล', '#e07f1f')),
+ ('shop-withdraw-amend-suit', 'wdoffice', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'แก้คำฟ้อง', '#3d7ea6') + weekendcal(158, 116), 132, 1.05) + sign2(226, 'แก้คำฟ้อง', 'ก่อนวันสืบ 7 วัน', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

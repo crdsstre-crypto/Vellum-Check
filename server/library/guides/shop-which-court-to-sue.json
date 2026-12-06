@@ -115,8 +115,8 @@
       "panel": {
         "scene": "wccourt",
         "mood": "fold+relief+folder+duck",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "คดีเกี่ยวเนื่อง **ยื่นศาลเดิม**"
       },
       "items": [
