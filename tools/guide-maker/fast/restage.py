@@ -4733,6 +4733,35 @@ RECIPES[:0] = [
  ('warehouse-receipt-pledge', 'wrsale', (-20, 380), lambda: BG('outdoor', 'L') + big(auctionsign(124), 124, 1.05) + sign2(226, 'ไม่ใช้หนี้', 'ขายได้หลังคัดค้าน 8 วัน', '#c0392b')),
 ]
 
+# ชุด v85 (เรื่อง 181–184)
+def ratecompare(x, y=116):
+    return (f'<g filter="{SH}"><rect x="{x-30}" y="{y-30}" width="28" height="30" rx="2" fill="#fff"/><rect x="{x+2}" y="{y-30}" width="28" height="30" rx="2" fill="#fff"/></g>'
+            f'<text x="{x-16}" y="{y-18}" font-size="5" text-anchor="middle" fill="#3d7ea6" font-weight="700">ดอก 3%</text><text x="{x-16}" y="{y-8}" font-size="5" text-anchor="middle" fill="#c0392b" font-weight="700">รวม 9%</text>'
+            f'<text x="{x+16}" y="{y-18}" font-size="5" text-anchor="middle" fill="#3d7ea6" font-weight="700">ดอก 5%</text><text x="{x+16}" y="{y-8}" font-size="5" text-anchor="middle" fill="#2e8a6a" font-weight="700">รวม 6%</text>')
+RECIPES[:0] = [
+ ('oral-will-emergency-witnesses', 'owhospital', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + stethoscope(114, 120) + nameplate(140, 120, 'พยาน 2 คน'), 124, 1.1) + sign2(226, 'ใกล้ตาย', 'สั่งเสียต่อหน้าพยาน 2 คน', '#7a5ab0')),
+ ('oral-will-emergency-witnesses', 'owdistrict', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + govenvelope(230, 120) + nameplate(258, 120, 'อำเภอ'), 240, 1.1) + sign2(124, 'พยาน', 'รีบไปอำเภอทันที', '#e07f1f')),
+ ('oral-will-emergency-witnesses', 'owrecover', (-20, 380), lambda: BG('home', 'L') + big(daydial(124, '1', 'เดือน', 146, '#2e8a6a'), 124, 1.1) + sign2(226, 'หายป่วยแล้ว', 'ทำใหม่ใน 1 เดือน', '#2e8a6a')),
+ ('buy-mortgaged-shophouse', 'bmrisk', (-20, 380), lambda: BG('outdoor', 'L') + big(shopclosed(122, 146, 84) + label(122, 60, 'ติดจำนอง', bg='#c0392b', fg='#fff', fs=6), 122, 1.0) + sign2(226, 'ซื้อตึกแล้ว', 'จำนองยังติดตาม', '#c0392b')),
+ ('buy-mortgaged-shophouse', 'bmnotice', (-20, 380), lambda: BG('office', 'R') + big(daydial(240, '60', 'วัน', 146, '#e07f1f'), 240, 1.05) + sign2(124, 'ได้หนังสือบอกกล่าว', 'ไถ่ถอนใน 60 วัน', '#e07f1f')),
+ ('buy-mortgaged-shophouse', 'bmreject', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ข้อเสนอไถ่ถอน', '#3d7ea6') + gavel(158, 116), 132, 1.05) + sign2(226, 'เจ้าหนี้ไม่รับข้อเสนอ', 'ต้องฟ้องใน 1 เดือน', '#3d7ea6')),
+ ('estate-executor-inventory-one-month', 'eicourt', (-20, 380), lambda: BG('court', 'L') + big(daydial(124, '1', 'เดือน', 146, '#3d7ea6'), 124, 1.1) + sign2(226, 'ทำบัญชีทรัพย์', 'นับจากวันฟังคำสั่งศาล', '#3d7ea6')),
+ ('estate-executor-inventory-one-month', 'eiwitness', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + bigregister(230, 120) + nameplate(258, 120, 'พยาน 2'), 240, 1.05) + sign2(124, 'บัญชีทรัพย์', 'มีพยานทายาท 2 คน', '#e07f1f')),
+ ('estate-executor-inventory-one-month', 'eiremove', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + gavel(116, 120) + nameplate(140, 120, 'ถอน'), 124, 1.15) + sign2(226, 'ไม่ทำบัญชี', 'ขอศาลถอนได้', '#c0392b')),
+ ('ward-will-guardian-accounts-first', 'wgnephew', (-20, 380), lambda: BG('home', 'L') + big(bigstop(124, 146, 'ยังไม่ได้'), 124, 0.95) + sign2(226, 'ยกให้ผู้ปกครอง', 'ยังทำไม่ได้', '#c0392b')),
+ ('ward-will-guardian-accounts-first', 'wgaccount', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + bigregister(230, 120) + stamp(258, 120, '#2e8a6a'), 240, 1.05) + sign2(124, 'ผู้ปกครอง', 'แถลงบัญชีให้เสร็จก่อน', '#e07f1f')),
+ ('ward-will-guardian-accounts-first', 'wgwill', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + doc2(124, 90, 'พินัยกรรม', '#7a5ab0'), 124, 1.1) + sign2(226, 'แถลงเสร็จแล้ว', 'ค่อยทำพินัยกรรม', '#2e8a6a')),
+ ('loan-annual-cost-rate-ask', 'lacounter', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + calc(120, 104) + doc2(156, 80, 'ค่าบริการรายปี', '#3d7ea6'), 132, 1.05) + sign2(226, 'ขอวิธีคำนวณ', 'ค่าบริการรายปี', '#3d7ea6')),
+ ('loan-annual-cost-rate-ask', 'lacompare', (-20, 380), lambda: BG('office', 'R') + big(teaktable(244, 146, 62) + ratecompare(244, 116), 244, 1.3) + sign2(124, 'ดอกต่ำ', 'ไม่ได้แปลว่าถูก', '#e07f1f')),
+ ('loan-annual-cost-rate-ask', 'lasign', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'สรุปค่าใช้จ่าย', '#2e8a6a') + signtablet(160, 116), 132, 1.0) + sign2(226, 'ขอเป็นหนังสือ', 'ก่อนเซ็นสัญญา', '#2e8a6a')),
+ ('mortgage-release-register', 'mrpaid', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + receiptlong(122, 116) + label(150, 104, 'ผ่อนครบ', bg='#2e8a6a', fg='#fff', fs=6), 132, 1.15) + sign2(226, 'ผ่อนหมดแล้ว', 'ยังต้องไปจดไถ่ถอน', '#e07f1f')),
+ ('mortgage-release-register', 'mrprescribe', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 62) + hourglass(230, 116) + label(258, 104, 'ยังได้', bg='#c0392b', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'หนี้ขาดอายุความ', 'จำนองยังบังคับได้', '#c0392b')),
+ ('mortgage-release-register', 'mrregister', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'จดไถ่ถอน', '#3d7ea6') + stamp(158, 116, '#3d7ea6'), 132, 1.05) + sign2(226, 'จ่ายหรือแก้จำนอง', 'ต้องจดทะเบียน', '#3d7ea6')),
+ ('company-auditor-choice', 'adwho', (-20, 380), lambda: BG('office', 'L') + big(bigstop(124, 146, 'คนในห้าม'), 124, 0.95) + sign2(226, 'พนักงานบัญชีร้าน', 'สอบบัญชีเองไม่ได้', '#c0392b')),
+ ('company-auditor-choice', 'adelect', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 62) + ballotbox(230, 116) + cashstack(258, 116, 'ค่าสอบ'), 240, 1.05) + sign2(124, 'ที่ประชุมเลือก', 'และกำหนดค่าจ้าง', '#3d7ea6')),
+ ('company-auditor-choice', 'adreport', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + magnifier2(122, 116) + doc2(156, 80, 'รายงานสอบบัญชี', '#2e8a6a'), 132, 1.05) + sign2(226, 'ผู้สอบบัญชีต้องบอก', 'งบตรงความจริงไหม', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

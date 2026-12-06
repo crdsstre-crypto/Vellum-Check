@@ -98,8 +98,8 @@
       "panel": {
         "scene": "mrregister",
         "mood": "thumb+smile+cal+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "จ่ายหรือแก้จำนอง **ต้องจดทะเบียน**"
       },
       "items": [

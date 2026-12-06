@@ -93,8 +93,8 @@
       "panel": {
         "scene": "bmreject",
         "mood": "bow+laugh+clip+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่รับข้อเสนอ **ต้องฟ้องใน 1 เดือน**"
       },
       "items": [
