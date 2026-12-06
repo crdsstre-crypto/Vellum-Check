@@ -5805,6 +5805,33 @@ RECIPES[:0] = [
  ('false-ad-supplement-cream-page', 'f33repeat', (-20, 380), lambda: BG('home', 'L') + big(teaktable(194, 146, 64) + handcuffs(184, 118) + label(212, 100, '× 2', bg='#c0392b', fg='#fff', fs=7), 194, 0.95) + sign2(284, 'ทำผิดซ้ำ', 'โทษหนักขึ้นเท่าตัว', '#c0392b')),
 ]
 
+# ชุด v120 (เรื่อง 65–67)
+RECIPES[:0] = [
+ ('tm-own-name-transfer', 'onfront', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + nameplate(124, 118, 'ร้านสมชาย') + label(124, 88, 'ชื่อตัวเอง', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.25) + sign2(226, 'ใช้ชื่อสกุลตัวเอง', 'โดยสุจริตได้', '#2e8a6a')),
+ ('tm-own-name-transfer', 'onhandover', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'โอนคำขอ', '#3d7ea6') + govenvelope(258, 118), 240, 1.1) + sign2(124, 'โอนคำขอจดทะเบียน', 'แจ้งนายทะเบียนด้วย', '#3d7ea6')),
+ ('tm-own-name-transfer', 'oncertificate', (-20, 380), lambda: BG('office', 'L') + big(daydial(124, '60', 'วัน', 146, '#e07f1f'), 124, 1.1) + sign2(226, 'ค่าธรรมเนียมจด', 'ชำระใน 60 วัน', '#e07f1f')),
+ ('rent-car-pawn-embezzle', 'f32car', (-20, 380), lambda: BG('outdoor', 'L') + big(usedcar(114, 146, '#e07f1f') + label(114, 88, 'รถเช่า → จำนำ', bg='#c0392b', fg='#fff', fs=6), 114, 0.9) + sign2(226, 'เอารถเช่าไปจำนำ', 'เป็นยักยอก', '#c0392b')),
+ ('rent-car-pawn-embezzle', 'f32fakeid', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + bigcard(240, 118, '#3d7ea6') + label(240, 80, 'บัตรปลอม', bg='#c0392b', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ใช้บัตรปลอมเช่า', 'อาจเป็นฉ้อโกง', '#c0392b')),
+ ('rent-car-pawn-embezzle', 'f32pawn', (-20, 380), lambda: BG('shop', 'L') + big(pawncounter(194) + label(194, 92, 'รับจำนำ', bg='#c0392b', fg='#fff', fs=6), 194, 0.85) + sign2(284, 'คนรับจำนำ', 'อาจผิดรับของโจร', '#c0392b')),
+ ('insurance-nondisclosure-claim-deny', 'o32hide', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'ใบสมัครประกัน', '#c0392b') + medcert(144, 118), 124, 1.1) + sign2(226, 'ปกปิดข้อสำคัญ', 'บริษัทบอกล้างได้', '#c0392b')),
+ ('closed-finance-mortgage-no-setoff', 'n40setoff', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ซื้อหนี้ทีหลัง', '#c0392b') + label(146, 100, 'หักไม่ได้', bg='#c0392b', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'ซื้อหนี้หลังเกิดเหตุ', 'หักกลบไม่ได้', '#c0392b')),
+ ('closed-finance-mortgage-no-setoff', 'n40protect', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'ผู้ชำระบัญชี', '#3d7ea6') + magnifier2(146, 118, 'ตรวจ'), 124, 1.05) + sign2(226, 'ทุกช่องทาง', 'ตรวจกับผู้ชำระบัญชี', '#3d7ea6')),
+ ('unpaid-trial-admin-job-scam', 'taad', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'ทดลองงานฟรี 7 วัน'), 124, 1.05) + sign2(226, 'หลอกให้ทำงานฟรี', 'อาจผิดอาญา', '#c0392b')),
+ ('unpaid-trial-admin-job-scam', 'tagroup', (-20, 380), lambda: BG('outdoor', 'R') + big(shopcrowd(244, 146, 4) + label(244, 70, 'รวมผู้เสียหาย', bg='#3d7ea6', fg='#fff', fs=6), 244, 0.95) + sign2(124, 'รวมผู้เสียหาย', 'แจ้งความพร้อมกัน', '#3d7ea6')),
+ ('insurer-foreclosed-house-sell-5y', 'n39extend', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'ขอขยายเวลา', '#3d7ea6') + hourglass(146, 118), 124, 1.1) + sign2(226, 'ขยายเวลาถือทรัพย์', 'นายทะเบียนอนุญาต', '#3d7ea6')),
+ ('insurer-foreclosed-house-sell-5y', 'n39npa', (-20, 380), lambda: BG('condo', 'L') + big(bungalow(124) + label(124, 60, 'บ้าน NPA', bg='#2e8a6a', fg='#fff', fs=6.5), 124, 0.95) + sign2(226, 'ซื้อบ้าน NPA', 'ตรวจเอกสารก่อน', '#2e8a6a')),
+ ('hire-purchase-return-default-two', 'o31paper', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 64) + handshake2(124, 118) + label(124, 86, 'ปากเปล่า = โมฆะ', bg='#c0392b', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'เช่าซื้อปากเปล่า', 'เป็นโมฆะ', '#c0392b')),
+ ('hire-purchase-return-default-two', 'o31seize', (-20, 380), lambda: BG('outdoor', 'L') + big(usedcar(194, 146, '#c0392b') + label(194, 88, 'ขาด 2 งวดติด', bg='#c0392b', fg='#fff', fs=6), 194, 0.75) + sign2(284, 'ขาดผ่อน 2 งวดติด', 'ถูกบอกเลิกได้', '#c0392b')),
+ ('hacked-account-borrow-friends', 'f31hack', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'เพื่อนขอยืมเงิน'), 124, 1.05) + sign2(226, 'แอบอ้างเป็นเพื่อน', 'โทษหนักขึ้น', '#c0392b')),
+ ('hacked-account-borrow-friends', 'f31elder', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + photoframe_bw(232, 84) + label(258, 100, 'เด็ก/ผู้ป่วย', bg='#c0392b', fg='#fff', fs=5.6), 240, 1.1) + sign2(124, 'หลอกเด็กหรือผู้ป่วย', 'โทษหนักขึ้น', '#c0392b')),
+ ('competition-inspection-visit', 'civisit', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 60) + nameplate(112, 118, 'เจ้าหน้าที่') + magnifier2(146, 118, 'ดูบัตร'), 124, 1.2) + sign2(226, 'ขอดูบัตรก่อน', 'แล้วให้ความร่วมมือ', '#3d7ea6')),
+ ('competition-inspection-visit', 'cisecret', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + lockedfile(240, 118) + label(240, 82, 'ห้ามเปิดเผย', bg='#c0392b', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ข้อมูลลับรั่ว', 'คนเปิดเผยมีโทษ', '#c0392b')),
+ ('competition-inspection-visit', 'cisettle', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + nameplate(110, 118, 'กรรมการ') + handcuffs(146, 118), 124, 1.2) + sign2(226, 'กรรมการสั่งหรือละเลย', 'รับโทษด้วย', '#c0392b')),
+ ('cat-boarding-implied-fee', 'cbcat', (-20, 380), lambda: BG('condo', 'L') + big(cat(124, 146, '#e8a05a', 1.3) + label(124, 92, 'รับฝากแมว', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'รับฝากเป็นอาชีพ', 'มีค่าฝาก', '#2e8a6a')),
+ ('cat-boarding-implied-fee', 'cbcollar', (-20, 380), lambda: BG('home', 'R') + big(cat(240, 146, '#8a8f9a', 1.3) + label(240, 92, 'ต้องระวังมาก', bg='#e07f1f', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'รับเงินค่าฝากแล้ว', 'ต้องระวังมาก', '#e07f1f')),
+ ('pharmacist-tiktok-customer-meds', 'ptreport', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 118, 'แคปคลิปไว้'), 240, 1.05) + sign2(124, 'เก็บหลักฐาน', 'ก่อนขอให้ลบ', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

@@ -77,8 +77,8 @@
       "panel": {
         "scene": "o31seize",
         "mood": "palm+relief+money+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขาดผ่อน 2 งวดติด **ถูกบอกเลิกได้**"
       },
       "items": [

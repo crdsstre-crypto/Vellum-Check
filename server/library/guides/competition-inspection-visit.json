@@ -114,8 +114,8 @@
       "panel": {
         "scene": "cisettle",
         "mood": "open+hmm+sign+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "กรรมการสั่งหรือละเลย **รับโทษด้วย**"
       },
       "items": [
