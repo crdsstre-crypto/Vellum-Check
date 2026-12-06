@@ -132,8 +132,8 @@
       "panel": {
         "scene": "pbcafe",
         "mood": "rub+joy+cup+stomp",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "คืนเอกสาร = **จำนำจบ**"
       },
       "items": [

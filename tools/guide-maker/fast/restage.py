@@ -4185,6 +4185,39 @@ RECIPES[:0] = [
  ('bill-intervention', 'ivmarket', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + moneybag(122, 116, 'เต็ม') + stamp(156, 116, '#3d7ea6'), 132, 1.2) + sign2(226, 'จ่ายเต็มจำนวน', 'ได้สิทธิผู้ทรง', '#3d7ea6')),
 ]
 
+# ชุด v70 (เรื่อง 230–236)
+def treeroots(x, y=146):
+    return (tree(x, y, '#5aa06a') + f'<path d="M{x} {y}q10 6 30 4t26 2M{x} {y}q-8 8-24 6" stroke="#7a5030" stroke-width="3" fill="none"/>' + crack(x + 34, y - 4)
+            + f'<path d="M{x+20} {y-2}l6-4l6 4l6-4" stroke="#8a8f9a" fill="none"/>')
+def boat(x, y=146):
+    return (f'<rect x="{x-50}" y="{y-14}" width="100" height="14" fill="#6aa6d6"/>' + ''.join(f'<path d="M{x-48+i*20} {y-8}q5-3 10 0" stroke="#fff" fill="none"/>' for i in range(5))
+            + f'<path d="M{x-36} {y-26}h72l-10 14h-52z" fill="#c0392b"/><rect x="{x-14}" y="{y-42}" width="28" height="16" fill="#f6f2e6"/><rect x="{x-10}" y="{y-38}" width="8" height="6" fill="#9ab8d0"/><rect x="{x+2}" y="{y-38}" width="8" height="6" fill="#9ab8d0"/>')
+def okcheque(x, y=116):
+    return bigcheque2(x, y) + f'<g transform="rotate(-12 {x+10} {y-14})"><rect x="{x-6}" y="{y-20}" width="32" height="11" rx="2" fill="none" stroke="#2e8a6a" stroke-width="1.6"/><text x="{x+10}" y="{y-11.6}" font-size="6" text-anchor="middle" fill="#2e8a6a" font-weight="900">ใช้ได้</text></g>'
+RECIPES[:0] = [
+ ('bank-certified-cheque', 'ccyard', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(132, 146, 66) + okcheque(132, 116), 132, 1.2) + sign2(226, 'ธนาคารรับรองเช็ค', '= ลูกหนี้ชั้นต้น', '#2e8a6a')),
+ ('bank-certified-cheque', 'ccbank', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 62) + okcheque(232, 116) + label(262, 92, '?', bg='#e07f1f', fg='#fff', fs=9), 240, 1.05) + sign2(124, 'ใครเป็นคนขอรับรอง', 'สำคัญมาก', '#e07f1f')),
+ ('bank-certified-cheque', 'ccnight', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + bigcheque2(124, 116) + shield(160, 104, '#3d7ea6'), 132, 1.1) + sign2(226, 'ธนาคารจ่ายโดยสุจริต', 'ไม่ต้องรับผิด', '#3d7ea6')),
+ ('neighbor-tree-roots', 'trroots', (-20, 380), lambda: BG('outdoor', 'L') + big(treeroots(104), 112, 1.0) + sign2(226, 'รากรุกเข้ามา', 'ตัดได้เลย', '#2e8a6a')),
+ ('neighbor-tree-roots', 'trbranch', (-20, 380), lambda: BG('outdoor', 'R') + big(tree(244, 146, '#5aa06a'), 244, 1.0) + sign2(124, 'กิ่งยื่นมา', 'บอกก่อนค่อยตัด', '#e07f1f')),
+ ('neighbor-tree-roots', 'trletter', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ขอให้ตัดกิ่ง', '#3d7ea6') + weekendcal(158, 116), 132, 1.05) + sign2(226, 'ส่งหนังสือ', 'ขอให้ตัด + กำหนดวัน', '#3d7ea6')),
+ ('shop-asset-mortgage', 'mkoffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'โฉนด', '#2e8a6a') + nameplate(156, 116, 'เจ้าของ'), 132, 1.1) + sign2(226, 'จำนองได้', 'ต้องเป็นเจ้าของ', '#2e8a6a')),
+ ('shop-asset-mortgage', 'mkbank', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 62) + doc2(230, 84, 'สัญญาจำนอง', '#3d7ea6') + coins(260, 116), 240, 1.0) + sign2(124, 'ระบุทรัพย์', 'กับจำนวนเงินบาท', '#3d7ea6')),
+ ('shop-asset-mortgage', 'mkdock', (-20, 380), lambda: BG('outdoor', 'L') + big(boat(122), 122, 1.1) + sign2(226, 'ไม่จ่ายหนี้', 'ทรัพย์ไม่หลุดเอง', '#e07f1f')),
+ ('subcontract-quality', 'scfactory', (-20, 380), lambda: BG('office', 'L') + big(conveyor(126), 126, 1.15) + sign2(226, 'ส่งงานต่อได้', 'แต่ยังรับผิดเอง', '#e07f1f')),
+ ('subcontract-quality', 'scwrong', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 62) + box(230, 116, 24, 20) + crack(256, 104), 240, 1.1) + sign2(124, 'งานผิด', 'ลูกค้าไม่ต้องไปคุยโรงงาน', '#c0392b')),
+ ('subcontract-quality', 'screscue', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'proof', '#2e8a6a') + stamp(156, 116, '#2e8a6a'), 132, 1.1) + sign2(226, 'ก่อนผลิตทุกครั้ง', 'ขอ proof ให้ดู', '#2e8a6a')),
+ ('pledge-rights-and-bills', 'pbshop', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(128, 146, 66) + sharecerts(118, 116) + openedenv(152, 116), 128, 0.95) + sign2(226, 'สิทธิมีตราสาร', 'ส่งมอบ + แจ้ง', '#3d7ea6')),
+ ('pledge-rights-and-bills', 'pbbank', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 62) + billdraft(240, 116, 'ถึงกำหนดแล้ว'), 240, 1.05) + sign2(124, 'ตั๋วถึงกำหนด', 'เก็บเงินได้เลย', '#2e8a6a')),
+ ('pledge-rights-and-bills', 'pbcafe', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + handshake2(122, 116) + archivebox(160, 116), 132, 1.1) + sign2(226, 'คืนเอกสาร', '= จำนำจบ', '#7a5ab0')),
+ ('bill-partial-payment-extension', 'bhhotel', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(132, 146, 66) + moneybag(122, 116, 'ได้แล้ว') + billdraft(162, 116, 'เวนตั๋ว'), 132, 1.0) + sign2(226, 'ได้เงินแล้ว', 'ค่อยเวนตั๋ว', '#2e8a6a')),
+ ('bill-partial-payment-extension', 'bhoffice', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + hourglass(230, 116) + label(258, 104, 'ผ่อน', bg='#c0392b', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'ยอมผ่อนเวลา', 'เสียสิทธิไล่เบี้ย', '#c0392b')),
+ ('bill-partial-payment-extension', 'bhflood', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(132, 146, 66) + bigphone2(132, 116, 'แจ้งเหตุด่วน!'), 132, 1.2) + sign2(226, 'เหตุสุดวิสัย', 'ต้องแจ้งทันที', '#e07f1f')),
+ ('mortgage-for-partner-debt', 'mpcafe', (-20, 380), lambda: BG('shop', 'L') + big(landplot2(124, 100, 'ที่ดินเรา'), 124, 1.0) + sign2(226, 'จำนองค้ำหนี้คนอื่น', 'ทรัพย์เราเสี่ยง', '#c0392b')),
+ ('mortgage-for-partner-debt', 'mpbank', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 62) + coinstacks(230, 116) + label(258, 104, 'เรียกคืน', bg='#2e8a6a', fg='#fff', fs=5.4), 240, 1.1) + sign2(124, 'จ่ายแทนแล้ว', 'เรียกคืนได้', '#2e8a6a')),
+ ('mortgage-for-partner-debt', 'mphouse', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + fourcards(132, 116), 132, 1.15) + sign2(226, 'หลายคนจำนอง', 'ระบุลำดับให้ชัด', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
