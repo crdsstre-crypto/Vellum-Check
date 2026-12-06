@@ -130,8 +130,8 @@
       "panel": {
         "scene": "taauction",
         "mood": "up+joy+coin+duck",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "จ่ายครบก่อนขาย **ถอนการยึด**"
       },
       "items": [

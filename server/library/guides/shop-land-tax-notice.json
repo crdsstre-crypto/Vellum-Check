@@ -120,8 +120,8 @@
       "panel": {
         "scene": "ltupstairs",
         "mood": "cheer+relief+receipt+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เปลี่ยนการใช้ **แจ้งใน 60 วัน**"
       },
       "items": [

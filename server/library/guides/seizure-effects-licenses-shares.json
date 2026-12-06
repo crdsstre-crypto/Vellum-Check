@@ -115,8 +115,8 @@
       "panel": {
         "scene": "selicense",
         "mood": "wave+firm+coin+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ใบอนุญาตที่มีราคา **ยึดได้**"
       },
       "items": [

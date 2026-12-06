@@ -3915,6 +3915,42 @@ RECIPES[:0] = [
  ('shop-build-supervisor-permit', 'bsoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + torndoc(122, 116) + doc2(158, 80, 'ใบแทน', '#2e8a6a'), 132, 1.1) + sign2(226, 'ใบอนุญาตหาย', 'ขอใบแทนใน 15 วัน', '#2e8a6a')),
 ]
 
+# ชุด v64 (เรื่อง 272–278)
+def pharmshelf(x, y=146):
+    cs = ('#e85a5a', '#3d7ea6', '#2e8a6a', '#f2c832', '#fff')
+    g = shadow(x, y, 38, .12) + f'<rect x="{x-40}" y="{y-90}" width="80" height="90" fill="#f6f6f2" stroke="#c8ccd2"/><rect x="{x-40}" y="{y-100}" width="80" height="12" rx="2" fill="#2e8a6a"/><path d="M{x-6} {y-94}h12M{x} {y-100}v12" stroke="#fff" stroke-width="3"/>'
+    for r in range(3):
+        g += f'<rect x="{x-38}" y="{y-60+r*27}" width="76" height="2" fill="#c8ccd2"/>' + ''.join(f'<rect x="{x-34+j*12}" y="{y-80+r*27+(j%2)*4}" width="9" height="{18-(j%2)*4}" rx="1.4" fill="{cs[(j+r)%5]}" stroke="#d0d4ce" stroke-width=".4"/>' for j in range(6))
+    return g
+def curtains_shop(x, y=146):
+    return (shadow(x, y, 36, .12) + f'<path d="M{x-40} {y-96}h80" stroke="#8a6a4a" stroke-width="3"/>'
+            + ''.join(f'<path d="M{x-38+i*19} {y-94}q4 40-2 94h16q-6-54-2-94z" fill="{c}"/>' for i, c in enumerate(('#c0392b', '#e8b860', '#3d7ea6', '#7aa86a'))))
+def bigbag(x, y=116):
+    return f'<path d="M{x-16} {y}l3-26h26l3 26z" fill="#a0522d"/><path d="M{x-8} {y-26}q8-14 16 0" stroke="#7a3a1a" stroke-width="2.6" fill="none"/><rect x="{x-4}" y="{y-18}" width="8" height="5" rx="1" fill="#e0b84a"/>'
+RECIPES[:0] = [
+ ('seizure-effects-licenses-shares', 'sepharmacy', (-20, 380), lambda: BG('shop', 'L') + big(pharmshelf(126), 126, 1.0) + sign2(226, 'ยึดแล้วโอนต่อ', 'ใช้ยันเจ้าหนี้ไม่ได้', '#c0392b')),
+ ('seizure-effects-licenses-shares', 'seoffice', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + sharecerts(232, 116) + stamp(260, 116, '#c0392b'), 240, 1.0) + sign2(124, 'หุ้นบริษัทครอบครัว', 'ก็ยึดได้', '#e07f1f')),
+ ('seizure-effects-licenses-shares', 'selicense', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ใบอนุญาต', '#3d7ea6') + coins(158, 116), 132, 1.1) + sign2(226, 'ใบอนุญาตที่มีราคา', 'ยึดได้', '#3d7ea6')),
+ ('nominee-asset-freeze-order', 'nmyard', (-20, 380), lambda: BG('outdoor', 'L') + big(usedcar(124, 146, '#7a5ab0'), 124, 1.0) + sign2(226, 'ถือชื่อแทนลูกหนี้', 'เจ้าหนี้ยืนยันให้ยึดได้', '#c0392b')),
+ ('nominee-asset-freeze-order', 'nmregistry', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(236, 146, 66) + cashstack(224, 116, 'ประกัน') + shield(256, 112, '#2e8a6a'), 236, 1.0) + sign2(124, 'วางประกันแทน', 'ถอนคำสั่งได้', '#2e8a6a')),
+ ('nominee-asset-freeze-order', 'nmwarehouse', (-20, 380), lambda: BG('office', 'L') + big(scale_debt(126, 146, 'พอดีหนี้'), 126, 1.2) + sign2(226, 'ยึดได้', 'แค่พอชำระหนี้', '#7a5ab0')),
+ ('shop-land-tax-notice', 'ltnoodle', (-20, 380), lambda: BG('noodle', 'L') + big(daydial(128, '1', 'ม.ค.', 146, '#3d7ea6'), 128, 1.3) + sign2(226, 'เจ้าของวันที่ 1 ม.ค.', 'เป็นคนเสียภาษี', '#3d7ea6')),
+ ('shop-land-tax-notice', 'ltoffice', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(236, 146, 66) + bigregister(226, 116) + label(256, 106, 'ผิด', bg='#c0392b', fg='#fff', fs=7), 236, 1.05) + sign2(124, 'บัญชีรายการผิด', 'ขอแก้ได้', '#e07f1f')),
+ ('shop-land-tax-notice', 'ltupstairs', (-20, 380), lambda: BG('home', 'L') + big(stairs_up(124), 124, 1.0) + sign2(226, 'เปลี่ยนการใช้ตึก', 'แจ้งใน 60 วัน', '#7a5ab0')),
+ ('shop-snatch-robbery', 'srmarket', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(132, 146, 66) + bigbag(132, 116) + f'<path d="M150 70q14 6 18 20" stroke="#c0392b" stroke-width="2.4" fill="none"/><path d="M164 88l4 4l2-6" stroke="#c0392b" stroke-width="2.4" fill="none"/>', 132, 1.15) + sign2(226, 'กระชากซึ่งหน้า', '= วิ่งราวทรัพย์', '#e07f1f')),
+ ('shop-snatch-robbery', 'srcounter', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(236, 146, 66) + cashdrawer_open(236, 116), 236, 1.1) + sign2(124, 'ขู่ใช้กำลัง', '= ชิงทรัพย์', '#c0392b')),
+ ('shop-snatch-robbery', 'srstation', (-20, 380), lambda: BG('outdoor', 'L') + big(policebox(124), 124, 1.0) + sign2(226, 'ภาพกล้อง + พยาน', 'เก็บภายในวันนั้น', '#3d7ea6')),
+ ('land-tax-arrears-seizure', 'tacurtain', (-20, 380), lambda: BG('shop', 'L') + big(curtains_shop(126), 126, 1.0) + sign2(226, 'ค้างภาษีที่ดิน', 'โอนตึกไม่ได้', '#c0392b')),
+ ('land-tax-arrears-seizure', 'tamunicipal', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '90', 'วัน', 146, '#c0392b'), 240, 1.1) + sign2(124, 'เตือนแล้ว 90 วัน', 'ยึดทรัพย์ได้', '#c0392b')),
+ ('land-tax-arrears-seizure', 'taauction', (-20, 380), lambda: BG('outdoor', 'L') + big(auctionsign(126), 126, 1.05) + sign2(226, 'จ่ายครบก่อนขาย', 'ถอนการยึด', '#2e8a6a')),
+ ('enforcement-officer-visit', 'eoshop', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + govenvelope(122, 116) + idcard(156, 110), 132, 1.15) + sign2(226, 'เจ้าพนักงานต้อง', 'แสดงหมายบังคับคดี', '#3d7ea6')),
+ ('enforcement-officer-visit', 'eobackroom', (-20, 380), lambda: BG('home', 'R') + big(lockeddoor(228), 228, 0.95) + sign2(124, 'ที่ของคนอื่น', 'ต้องมีหมายค้น', '#c0392b')),
+ ('enforcement-officer-visit', 'eostock', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + receiptlong(122, 116) + box(156, 116, 22, 18), 132, 1.2) + sign2(226, 'ของคนอื่นในร้าน', 'เตรียมหลักฐานกรรมสิทธิ์', '#2e8a6a')),
+ ('garnish-customer-payments', 'gamall', (-20, 380), lambda: BG('shop', 'L') + big(groceryshelf(126), 126, 1.0) + sign2(226, 'มีข้อโต้แย้ง', 'ก็อายัดได้', '#e07f1f')),
+ ('garnish-customer-payments', 'garegister', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(236, 146, 66) + doc2(224, 84, 'อายัดสิทธิ', '#c0392b') + lockedfile(256, 116), 236, 1.0) + sign2(124, 'อายัดแล้ว', 'โอนสิทธิหนีไม่ได้', '#c0392b')),
+ ('garnish-customer-payments', 'gacourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + gavel(122, 116) + moneybag(158, 116, 'ค้าง'), 132, 1.15) + sign2(226, 'ไม่จ่ายตามอายัด', 'ร้องศาลได้', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
