@@ -1462,6 +1462,77 @@ def _pl_outdoor(v):
     return g
 _PL = {'office': _pl_office, 'gov': _pl_gov, 'court': _pl_court, 'shop': _pl_shop, 'home': _pl_home, 'kitchen': _pl_kitchen, 'warehouse': _pl_warehouse, 'condo': _pl_condo, 'outdoor': _pl_outdoor}
 
+# ---- ฉากสถานที่เพิ่ม (v6): ธีมละ +2 แบบ ----
+def _x_office_open():
+    g = '<rect x="10" y="20" width="150" height="80" rx="3" fill="#fff" stroke="#c8ccd2" stroke-width="3"/>' + ''.join(f'<path d="M24 {36+i*14}h{60+(i%2)*50}" stroke="{("#3d7ea6", "#c0392b", "#2e8a6a", "#e07f1f", "#7a5ab0")[i]}" stroke-width="2.4"/>' for i in range(5))
+    g += '<rect x="200" y="16" width="150" height="90" fill="#d8ecf6"/><path d="M275 16v90M200 61h150" stroke="#f2f2ee" stroke-width="4"/><rect x="196" y="12" width="158" height="98" fill="none" stroke="#a8b4c0" stroke-width="3"/>'
+    return g + '<rect x="0" y="118" width="360" height="28" fill="#c8b8a0" opacity=".5"/>' + plant(184, 146, 1.0)
+def _x_office_lounge():
+    return ('<rect x="0" y="0" width="360" height="146" fill="#2e3a4a" opacity=".12"/>' + ''.join(f'<circle cx="{40+i*70}" cy="20" r="10" fill="#fff6d8"/><path d="M{40+i*70} 0v10" stroke="#5a5f6a"/>' for i in range(5))
+            + '<rect x="20" y="96" width="120" height="50" rx="10" fill="#e07f1f"/><rect x="14" y="86" width="132" height="20" rx="10" fill="#f29a3a"/><rect x="220" y="40" width="110" height="64" rx="3" fill="#1e2430"/><rect x="226" y="46" width="98" height="52" fill="#3a6a9a"/>' + plant(180, 146, 1.2))
+def _x_gov_wait():
+    g = '<rect x="20" y="30" width="110" height="70" rx="2" fill="#c8a070"/>' + ''.join(f'<rect x="{28+(i%3)*34}" y="{38+(i//3)*30}" width="28" height="24" fill="{("#fff", "#fff6c8", "#e8f4ff")[i%3]}"/>' for i in range(6))
+    g += '<rect x="160" y="112" width="190" height="8" rx="2" fill="#3d7ea6"/>' + ''.join(f'<rect x="{164+i*36}" y="94" width="30" height="20" rx="4" fill="#5a8ac8"/><path d="M{170+i*36} 120v26M{188+i*36} 120v26" stroke="#5a5f6a" stroke-width="2"/>' for i in range(5))
+    return g + '<rect x="200" y="20" width="110" height="40" rx="3" fill="#1e2430"/><text x="255" y="46" font-size="14" text-anchor="middle" fill="#7ae0a0" font-family="monospace" font-weight="900">B 07</text>'
+def _x_gov_hall():
+    return ('<path d="M0 0h360v40H0z" fill="#e8dcc8"/>' + ''.join(f'<rect x="{10+i*72}" y="40" width="52" height="106" fill="#efe6d8"/><path d="M{10+i*72} 40h52v14h-52z" fill="#d8ccb8"/><rect x="{20+i*72}" y="70" width="32" height="40" fill="#c8dcec"/>' for i in range(5))
+            + _flag(100) + _flag(270))
+def _x_court_hall():
+    return ('<rect width="360" height="146" fill="#e8dcc8" opacity=".6"/>' + ''.join(f'<rect x="{20+i*90}" y="40" width="50" height="106" fill="#7a5030"/><rect x="{26+i*90}" y="46" width="38" height="44" fill="#8a603c"/><circle cx="{62+i*90}" cy="100" r="2" fill="#e0c080"/><rect x="{24+i*90}" y="26" width="42" height="10" rx="2" fill="#2e4a7a"/><text x="{45+i*90}" y="34" font-size="6" text-anchor="middle" fill="#fff">ห้อง {i+1}</text>' for i in range(4))
+            + '<rect x="0" y="136" width="360" height="10" fill="#b8a080"/>')
+def _x_court_steps():
+    return ('<rect width="360" height="146" fill="#dff0fb" opacity=".8"/>' + ''.join(f'<rect x="{60+i*44}" y="30" width="18" height="90" fill="#f6f2ea"/>' for i in range(6))
+            + '<path d="M40 30L180 4L320 30z" fill="#e8e2d6"/><rect x="40" y="28" width="280" height="6" fill="#d8ccb8"/>' + ''.join(f'<rect x="{20-i*6}" y="{120+i*8}" width="{320+i*12}" height="8" fill="{("#e8e2d6", "#ddd6c8", "#d0c8b8")[i]}"/>' for i in range(3)))
+def _x_shop_window():
+    g = '<rect x="0" y="16" width="360" height="100" fill="#cfe8f8"/>'
+    g += ''.join(f'<rect x="{i*60}" y="{40+(i%3)*10}" width="56" height="{76-(i%3)*10}" fill="{("#f2d8b0", "#d8e6ee", "#f6d0d0", "#e0ecd0", "#efe0f2", "#f2e6c8")[i]}"/>' for i in range(6))
+    g += ''.join(f'<rect x="{i*90}" y="16" width="5" height="100" fill="#5a5f6a"/>' for i in range(5)) + '<rect x="0" y="12" width="360" height="6" fill="#5a5f6a"/><rect x="0" y="114" width="360" height="6" fill="#5a5f6a"/>'
+    return g + '<path d="M0 0h360v14H0z" fill="#e85a5a"/>' + ''.join(f'<path d="M{i*30} 14l15 10l15-10" fill="#e85a5a"/>' for i in range(12))
+def _x_shop_market():
+    g = '<rect width="360" height="146" fill="#2a2e38" opacity=".18"/>' + ''.join(f'<path d="M{i*24} {10+(i%2)*6}q12 8 24 0" stroke="#5a5f6a" fill="none"/><circle cx="{i*24+12}" cy="{16+(i%2)*3}" r="3" fill="{("#ffe08a", "#f2a0c8", "#8ad0f0")[i%3]}"/>' for i in range(15))
+    for i in range(4):
+        x = 10 + i * 88
+        g += f'<rect x="{x}" y="60" width="78" height="86" fill="#c89a6a" opacity=".7"/><rect x="{x}" y="50" width="78" height="12" fill="{("#e85a5a", "#3d7ea6", "#2e8a6a", "#e07f1f")[i]}"/>' + ''.join(f'<circle cx="{x+10+k*12}" cy="96" r="5" fill="{("#f29a2a", "#e8c040", "#e85a3a", "#7ac08a")[k%4]}"/>' for k in range(6))
+    return g
+def _x_home_dining():
+    return (''.join(f'<path d="M{110+i*70} 0v30" stroke="#5a5f6a"/><path d="M{98+i*70} 30h24l-4 12h-16z" fill="#e8a040"/>' for i in range(3))
+            + '<rect x="70" y="96" width="220" height="8" rx="2" fill="#a07048"/><path d="M80 104v42M280 104v42" stroke="#7a5030" stroke-width="5"/>' + ''.join(f'<rect x="{90+i*60}" y="80" width="26" height="40" rx="3" fill="#c89a6a"/>' for i in range(4))
+            + '<rect x="10" y="30" width="50" height="70" fill="#cfe8f8"/><path d="M35 30v70" stroke="#fff" stroke-width="3"/>')
+def _x_home_bedroom():
+    return ('<rect x="80" y="70" width="200" height="76" rx="6" fill="#f6f0e6"/><rect x="80" y="50" width="200" height="30" rx="6" fill="#a87a50"/><rect x="100" y="76" width="60" height="18" rx="6" fill="#fff"/><rect x="200" y="76" width="60" height="18" rx="6" fill="#fff"/><rect x="80" y="100" width="200" height="46" fill="#8ab0d8"/>'
+            + '<rect x="20" y="96" width="44" height="50" fill="#c89a6a"/><path d="M42 96v-24" stroke="#5a5f6a" stroke-width="2"/><path d="M32 72h20l-4-14h-12z" fill="#f6e0b0"/><rect x="300" y="24" width="50" height="60" fill="#cfe8f8"/>')
+def _x_outdoor_park():
+    g = '<rect width="360" height="146" fill="#cfeef8" opacity=".8"/>' + _clouds() + _hills()
+    g += ''.join(tree(30 + i * 100, 146, '#5aa06a') for i in range(4))
+    return g + ''.join(f'<rect x="{70+i*100}" y="120" width="40" height="5" fill="#a07048"/><path d="M{74+i*100} 125v12M{106+i*100} 125v12" stroke="#5a5f6a" stroke-width="2"/>' for i in range(3))
+def _x_outdoor_canal():
+    g = '<rect width="360" height="146" fill="#ffe8c8" opacity=".8"/>' + ''.join(f'<rect x="{i*60}" y="{40+(i%2)*14}" width="54" height="{70-(i%2)*14}" fill="{("#c8a070", "#d8b890", "#b88a5a")[i%3]}"/><path d="M{i*60-4} {40+(i%2)*14}l31-16l31 16z" fill="#8a5a32"/>' for i in range(6))
+    return g + '<rect x="0" y="110" width="360" height="36" fill="#6aa6d6"/>' + ''.join(f'<path d="M{i*40} {120+(i%2)*8}q10-4 20 0" stroke="#fff" stroke-opacity=".6" fill="none"/>' for i in range(9)) + '<path d="M120 124h60l-8 8h-44z" fill="#a0683a"/>'
+def _x_condo_lobby():
+    return ('<rect width="360" height="146" fill="#f2ece2" opacity=".6"/><rect x="20" y="40" width="110" height="70" fill="#c8ccd2"/>' + ''.join(f'<rect x="{24+(i%5)*21}" y="{44+(i//5)*21}" width="18" height="18" fill="#e8eaee" stroke="#a8b0ba"/>' for i in range(15))
+            + '<rect x="200" y="96" width="150" height="50" fill="#a07048"/><rect x="196" y="90" width="158" height="8" fill="#c8a070"/><rect x="240" y="20" width="70" height="20" rx="3" fill="#3a3f4a"/><text x="275" y="34" font-size="9" text-anchor="middle" fill="#ffe08a">LOBBY</text>' + plant(170, 146, 1.1))
+def _x_condo_pool():
+    return ('<rect width="360" height="146" fill="#dff0fb" opacity=".8"/>' + _clouds() + ''.join(f'<rect x="{20+i*80}" y="{20+(i%2)*10}" width="60" height="{100-(i%2)*10}" fill="#e8eef4"/>' + ''.join(f'<rect x="{26+i*80+k*18}" y="{30+(i%2)*10+r*16}" width="12" height="10" fill="#9ab8d0"/>' for k in range(3) for r in range(5)) for i in range(4))
+            + '<rect x="0" y="118" width="360" height="28" fill="#5ac0d8"/>' + ''.join(f'<path d="M{i*36} 126q9-4 18 0" stroke="#fff" fill="none"/>' for i in range(10)))
+def _x_wh_dock():
+    return (''.join(f'<rect x="{10+i*118}" y="30" width="100" height="100" fill="#a8b0ba"/>' + ''.join(f'<path d="M{10+i*118} {34+k*8}h100" stroke="#8a94a0"/>' for k in range(12)) for i in range(3))
+            + '<rect x="0" y="130" width="360" height="16" fill="#e0b040"/>' + ''.join(f'<path d="M{i*24} 130l12 16" stroke="#2a2e38" stroke-width="6"/>' for i in range(16)))
+def _x_wh_crates():
+    g = ''
+    for i in range(6):
+        x = 6 + i * 60
+        h = 2 + (i % 3)
+        g += ''.join(box(x + 26, 146 - k * 26, 46, 24) for k in range(h))
+    return g
+def _x_kitchen_shelf():
+    return ('<rect x="0" y="40" width="360" height="5" fill="#a07048"/><rect x="0" y="76" width="360" height="5" fill="#a07048"/>'
+            + ''.join(f'<rect x="{14+i*30}" y="{22+(i%2)*2}" width="20" height="{18-(i%2)*2}" rx="3" fill="{("#e85a5a", "#f2c832", "#5aa06a", "#3d7ea6", "#e07f1f")[i%5]}"/>' for i in range(12))
+            + ''.join(f'<ellipse cx="{30+i*50}" cy="70" rx="16" ry="6" fill="#8a94a0"/><rect x="{14+i*50}" y="60" width="32" height="10" fill="#a8b0ba"/>' for i in range(7))
+            + '<rect x="0" y="104" width="360" height="42" fill="#d8dcd6"/><rect x="0" y="100" width="360" height="5" fill="#a8b0ba"/>')
+_PLX = {'office': [_x_office_open, _x_office_lounge], 'gov': [_x_gov_wait, _x_gov_hall], 'court': [_x_court_hall, _x_court_steps],
+        'shop': [_x_shop_window, _x_shop_market], 'home': [_x_home_dining, _x_home_bedroom], 'outdoor': [_x_outdoor_park, _x_outdoor_canal],
+        'condo': [_x_condo_lobby, _x_condo_pool], 'warehouse': [_x_wh_dock, _x_wh_crates], 'kitchen': [_x_kitchen_shelf]}
+
 def BG(theme, lay='L'):
     M = 118 if lay == 'L' else 134          # ช่องว่างใต้บับเบิล ระหว่างน้องม้วน/คนกับของหลัก (ไม่ทับของหลัก)
     P = 268 if lay == 'L' else 96           # ข้างคน (ของเล็กวางพื้น)
@@ -1535,8 +1606,9 @@ def BG(theme, lay='L'):
     wl = _wall3(th)
     if WALLMAT == 'window':
         t = ''
-    elif th in _PL and not __import__('os').environ.get('NOPL') and _spick(3, 'pl') != 0:   # v5: 2 ใน 3 ฉากเป็นฉากสถานที่
-        t = '<g opacity=".95">' + _PL[th](_spick(2, 'pv')) + '</g>'
+    elif th in _PL and not __import__('os').environ.get('NOPL') and _spick(4, 'pl') != 0:   # v6: 3 ใน 4 ฉากเป็นฉากสถานที่ (4 แบบ/ธีม)
+        opts = [lambda: _PL[th](0), lambda: _PL[th](1)] + _PLX.get(th, [])
+        t = '<g opacity=".95">' + opts[_spick(len(opts), 'pv')]() + '</g>'
         if th == 'outdoor':
             wl = ''
     return wl + fl + '<rect y="146" width="360" height="2.4" fill="#fff" opacity=".45"/><g opacity=".85">' + t + '</g>'
