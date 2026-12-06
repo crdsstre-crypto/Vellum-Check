@@ -77,8 +77,8 @@
       "panel": {
         "scene": "pdgallery",
         "mood": "point+relief+sign+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ภาพถ่าย **50 ปี** ศิลปประยุกต์ **25 ปี**"
       },
       "items": [

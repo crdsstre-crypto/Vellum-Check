@@ -120,8 +120,8 @@
       "panel": {
         "scene": "o18pay",
         "mood": "fist+relief+handshake+tiptoe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขอชำระแล้วไม่รับ → **หลุดพ้น**"
       },
       "items": [

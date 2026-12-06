@@ -6383,6 +6383,37 @@ RECIPES[:0] = [
  ('building-permit-timeline', 'kwdemolish', (-20, 380), lambda: BG('outdoor', 'L') + big(scaffold(87, 146, 74, 80) + label(124, 56, 'ห่าง < 2 ม. ขอก่อนรื้อ', bg='#e07f1f', fg='#fff', fs=5.6), 124, 1.0) + sign2(226, 'ห่างอาคารอื่น < 2 ม.', 'รื้อต้องขออนุญาต', '#e07f1f')),
 ]
 
+# ชุด v139 (เรื่อง 17–19)
+RECIPES[:0] = [
+ ('overseas-job-lure-detain-ransom', 'f18detain', (-20, 380), lambda: BG('court', 'L') + big(door204(124, 146, 'ห้องกัก', False) + padlock(134, 116) + label(124, 60, '≤ 7 ปี', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.0) + sign2(226, 'กักขังคล้ายทาส', 'คุก ≤ 7 ปี', '#c0392b')),
+ ('mortgage-for-others-debt-release', 'o18extend', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + pinkbook(230, 118) + hourglass(258, 118) + label(240, 84, 'หลุดพ้น', bg='#2e8a6a', fg='#fff', fs=6.5), 240, 1.15) + sign2(124, 'เจ้าหนี้ผ่อนเวลาไม่ถาม', 'ผู้จำนองหลุดพ้น', '#2e8a6a')),
+ ('mortgage-for-others-debt-release', 'o18pay', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + cashstack(116, 118, '฿') + label(142, 90, 'ไม่ยอมรับ', bg='#c0392b', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ขอชำระแล้วไม่รับ', 'ผู้จำนองหลุดพ้น', '#2e8a6a')),
+ ('group-certification-mark', 'gmweave', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + certstamp(116, 118) + label(142, 90, 'แบรนด์กลุ่ม', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'แบรนด์ของกลุ่ม', '= เครื่องหมายร่วม', '#2e8a6a')),
+ ('group-certification-mark', 'gmoffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(146, 146, 64) + doc2(134, 86, 'ไม่รับจด', '#c0392b') + certstamp(168, 118), 146, 1.1)),
+ ('dorm-license-residents', 'dlsign', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + gradcap(112, 118) + label(140, 90, '≤ ปริญญาตรี', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.2) + sign2(226, 'ผู้พักในหอพัก', 'ไม่เกินปริญญาตรี', '#3d7ea6')),
+ ('dorm-license-residents', 'dllicense', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + certstamp(240, 118) + label(240, 80, 'อายุ 5 ปี', bg='#3d7ea6', fg='#fff', fs=6.5), 240, 1.1) + sign2(124, 'ใบอนุญาตหอพัก', 'อายุ 5 ปี', '#3d7ea6')),
+ ('dorm-license-residents', 'dlhandover', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 64) + swaparrows(124, 118) + label(124, 84, 'รับหน้าที่ต่อ', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'เจ้าของหอใหม่', 'รับหน้าที่ต่อผู้พัก', '#2e8a6a')),
+ ('village-developer-trouble', 'dtpaid', (-20, 380), lambda: BG('outdoor', 'L') + big(bungalow(124) + label(124, 60, 'จ่ายครบ ปลอดภัย', bg='#2e8a6a', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'จ่ายครบแล้ว', 'พ้นการยึดทั้งปวง', '#2e8a6a')),
+ ('village-developer-trouble', 'dtcourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + cashstack(232, 118, 'ค่างวด') + gavel(258, 118), 240, 1.15) + sign2(124, 'จ่ายค่างวดให้', 'เจ้าพนักงานบังคับคดี', '#3d7ea6')),
+ ('village-developer-trouble', 'dthandover', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + certstamp(112, 118) + swaparrows(146, 118), 124, 1.15) + sign2(226, 'โอนใบอนุญาตจัดสรร', 'สิทธิหน้าที่ตามไปด้วย', '#3d7ea6')),
+ ('rescind-contract-deadline-impossible', 'o17notice', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ให้เวลา 15 วัน', '#e07f1f') + hourglass(146, 118), 124, 1.1) + sign2(226, 'อีกฝ่ายทำช้า', 'ให้เวลาก่อนเลิกสัญญา', '#e07f1f')),
+ ('promise-not-to-do-third-party-chooses', 'o17vet', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 64) + doc2(108, 86, 'แบบ A', '#3d7ea6') + doc2(140, 86, 'แบบ B', '#e07f1f') + label(124, 124, 'ลูกหนี้เลือก', bg='#2e8a6a', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'คนกลางไม่เลือก', 'ลูกหนี้เลือกเอง', '#2e8a6a')),
+ ('promise-not-to-do-third-party-chooses', 'o17coin', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + coinstacks(116, 118) + label(142, 90, 'สกุลเลิกใช้', bg='#5a5f6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ระบุสกุลที่เลิกใช้', 'ถือว่าไม่ได้ระบุ', '#5a5f6a')),
+ ('online-fake-passport-visa-service', 'f17borrow', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(124, 146, 60) + passportdesk(116, 118) + label(140, 90, 'เล่มคนอื่น', bg='#c0392b', fg='#fff', fs=6), 124, 1.2) + sign2(226, 'ใช้พาสปอร์ตคนอื่น', 'คุก ≤ 10 ปี', '#c0392b')),
+ ('online-fake-passport-visa-service', 'f17visa', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + stamp(116, 116, '#c0392b') + label(142, 92, 'วีซ่าปลอม', bg='#c0392b', fg='#fff', fs=6), 124, 1.25) + sign2(226, 'ตราวีซ่าปลอม', 'คุก 1–10 ปี', '#c0392b')),
+ ('false-police-report-online', 'f17fake', (-20, 380), lambda: BG('home', 'L') + big(policebox(124) + label(124, 120, 'แจ้งเท็จ', bg='#c0392b', fg='#fff', fs=6.5), 124, 0.85) + sign2(226, 'แจ้งความเท็จ', 'มีความผิด', '#c0392b')),
+ ('false-police-report-online', 'f17officer', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + nameplate(184, 118, 'เจ้าพนักงาน') + label(212, 98, 'โกหก = ผิด', bg='#c0392b', fg='#fff', fs=5.6), 194, 1.0) + sign2(284, 'โกหกเจ้าพนักงาน', 'ก็ผิด', '#c0392b')),
+ ('employee-invention', 'eilab', (-20, 380), lambda: BG('warehouse', 'L') + big(labbench(124) + label(124, 76, 'ของนายจ้าง', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'งานประดิษฐ์ตามจ้าง', 'เป็นของนายจ้าง', '#3d7ea6')),
+ ('employee-invention', 'eipayroll', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + coinstacks(232, 118) + label(256, 92, 'บำเหน็จพิเศษ', bg='#2e8a6a', fg='#fff', fs=5.6), 240, 1.15) + sign2(124, 'สัญญาตัดบำเหน็จพิเศษ', 'ทำไม่ได้', '#c0392b')),
+ ('employee-invention', 'eiterrace', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(146, 146, 64) + ideabulb(136, 118, 'สิทธิบัตร') + stamp(166, 116, '#3d7ea6') + label(146, 84, 'โอน = จดทะเบียน', bg='#3d7ea6', fg='#fff', fs=5.6), 146, 1.1)),
+ ('public-domain-merch', 'pdkitchen', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + ideabulb(124, 118, 'ไอเดีย') + label(124, 80, 'ไม่คุ้มครอง', bg='#5a5f6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ลิขสิทธิ์', 'ไม่คุ้มครองไอเดีย', '#5a5f6a')),
+ ('public-domain-merch', 'pdgallery', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(146, 146, 64) + photoframe_bw(132, 84) + label(146, 120, 'ภาพถ่าย 50 · ประยุกต์ 25', bg='#7a5ab0', fg='#fff', fs=5.4), 146, 1.1)),
+ ('mutual-contract-withhold-impossible', 'o16withhold', (-20, 380), lambda: BG('shop', 'L') + big(sealedcrates(90) + label(124, 104, 'ยังไม่ส่ง = ยังไม่จ่าย', bg='#e07f1f', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'อีกฝ่ายยังไม่ส่งของ', 'ยังไม่ต้องจ่าย', '#e07f1f')),
+ ('leak-secret-patient-parcel', 'f16parcel', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + govenvelope(116, 118) + label(142, 92, 'ห้ามแอบเปิด', bg='#c0392b', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'แอบเปิดจดหมาย', 'มีความผิด', '#c0392b')),
+ ('leak-secret-patient-parcel', 'f16nurse', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + medcert(230, 118) + lockedfile(258, 118), 240, 1.15) + sign2(124, 'วิชาชีพเปิดความลับ', 'มีความผิด', '#c0392b')),
+ ('leak-secret-patient-parcel', 'f16recipe', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + lockedfile(194, 118) + label(194, 82, 'สูตรลับร้าน', bg='#c0392b', fg='#fff', fs=6), 194, 0.9) + sign2(284, 'ใช้ความลับทางการค้า', 'มีความผิด', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

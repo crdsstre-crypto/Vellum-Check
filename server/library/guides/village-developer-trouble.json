@@ -104,8 +104,8 @@
       "panel": {
         "scene": "dthandover",
         "mood": "palm+firm+sign+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "โอนใบอนุญาต **สิทธิหน้าที่ตามไปด้วย**"
       },
       "items": [
