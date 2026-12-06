@@ -4850,6 +4850,37 @@ RECIPES[:0] = [
  ('company-new-shares-offer', 'nsinkind', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + box(120, 116, 24, 20) + sharecerts(156, 116), 132, 1.1) + sign2(226, 'แลกหุ้นด้วยของ', 'ต้องมีมติพิเศษ', '#e07f1f')),
 ]
 
+# ชุด v89 (เรื่อง 167–170)
+def bigshop_small(x, y=146):
+    return (shadow(x, y, 44, .12) + f'<rect x="{x-46}" y="{y-80}" width="56" height="80" fill="#e8eef4"/><rect x="{x-46}" y="{y-90}" width="56" height="12" fill="#c0392b"/><text x="{x-18}" y="{y-81}" font-size="6" text-anchor="middle" fill="#fff" font-weight="900">MEGA</text>'
+            + ''.join(f'<rect x="{x-40+(k%3)*16}" y="{y-70+(k//3)*16}" width="12" height="12" fill="#9ab8d0"/>' for k in range(9))
+            + f'<rect x="{x+14}" y="{y-34}" width="32" height="34" fill="#f6efe2"/><path d="M{x+12} {y-34}h36l-3 7h-30z" fill="#2e8a6a"/><text x="{x+30}" y="{y-12}" font-size="5" text-anchor="middle" fill="#5a3a12" font-weight="700">ร้านเล็ก</text>')
+def ideabulb(x, y=116, t='สิ่งประดิษฐ์'):
+    return f'<circle cx="{x}" cy="{y-24}" r="14" fill="#ffd84a" stroke="#e0a020" stroke-width="2"/><rect x="{x-6}" y="{y-11}" width="12" height="8" rx="1" fill="#9aa0aa"/><path d="M{x-5} {y-24}q5-8 10 0" stroke="#e0a020" fill="none" stroke-width="1.6"/><path d="M{x-20} {y-40}l-6-6M{x+20} {y-40}l6-6M{x} {y-44}v-8" stroke="#e0a020" stroke-width="2" stroke-linecap="round"/>'
+RECIPES[:0] = [
+ ('life-insurer-collapse-fund-pays', 'b35revoke', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + doc2(232, 84, 'กรมธรรม์', '#2e8a6a') + shield(258, 104, '#2e8a6a'), 240, 1.1) + sign2(124, 'บริษัทประกันล้ม', 'กองทุนคุ้มครอง', '#2e8a6a')),
+ ('life-insurer-collapse-fund-pays', 'b35money', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + reservejar(118, 120), 124, 1.15) + sign2(226, 'กองทุน', 'กู้มาจ่ายแทนได้', '#3d7ea6')),
+ ('life-insurer-collapse-fund-pays', 'b35scam', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 120, 'โอนค่าเร่งจ่าย!'), 124, 1.15) + sign2(226, 'ขอค่าเร่งจ่าย', '= สัญญาณหลอก', '#c0392b')),
+ ('partner-join-leave-debts', 'pjleave', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + receiptlong(122, 116) + label(154, 104, 'หนี้เก่า', bg='#c0392b', fg='#fff', fs=6), 132, 1.15) + sign2(226, 'ออกจากหุ้นแล้ว', 'หนี้เก่ายังตาม', '#c0392b')),
+ ('partner-join-leave-debts', 'pjjoin', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + handshake2(230, 116) + receiptlong(258, 116), 240, 1.1) + sign2(124, 'เข้าหุ้นใหม่', 'รับหนี้เก่าด้วย', '#e07f1f')),
+ ('partner-join-leave-debts', 'pjname', (-20, 380), lambda: BG('outdoor', 'L') + big(shopsign2(112, 146, 'ห้างสมชาย'), 112, 0.95) + sign2(226, 'ให้ใช้ชื่อตัวเอง', 'รับผิดเสมือนหุ้นส่วน', '#7a5ab0')),
+ ('coop-sme-monopoly-state-support', 'b34mono', (-20, 380), lambda: BG('outdoor', 'R') + big(bigshop_small(244), 244, 0.85) + sign2(124, 'ผูกขาดไม่เป็นธรรม', 'รัฐพึงขจัด', '#c0392b')),
+ ('coop-sme-monopoly-state-support', 'b34compete', (-20, 380), lambda: BG('gov', 'L') + big(bigstop(124, 146, 'ห้ามแข่ง'), 124, 0.95) + sign2(226, 'รัฐ', 'ห้ามทำกิจการแข่งเอกชน', '#e07f1f')),
+ ('coop-sme-monopoly-state-support', 'b34support', (-20, 380), lambda: BG('outdoor', 'L') + big(threeshops(148), 148, 0.8) + sign2(226, 'สหกรณ์ / SME', 'รัฐพึงส่งเสริม', '#2e8a6a')),
+ ('elderly-poor-mother-state-help-health', 'b32health', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + firstaid(240, 116), 240, 1.15) + sign2(124, 'ผู้ยากไร้', 'รักษาฟรีตามกฎหมาย', '#2e8a6a')),
+ ('elderly-poor-mother-state-help-health', 'b32mother', (-20, 380), lambda: BG('home', 'L') + big(teaktable(122, 146, 60) + babybottle(112, 122) + shield(136, 112, '#e85a8a'), 122, 1.0) + sign2(226, 'แม่ก่อนและหลังคลอด', 'ได้รับความคุ้มครอง', '#e85a8a')),
+ ('elderly-poor-mother-state-help-health', 'b32elder', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + moneybag(124, 120, '60+'), 124, 1.15) + sign2(226, 'อายุ 60+ รายได้ไม่พอ', 'รัฐช่วยเหลือ', '#3d7ea6')),
+ ('rice-rent-crop-lien-improve', 'b33lien', (-20, 380), lambda: BG('home', 'R') + big(ricesacks(240), 240, 1.15) + sign2(124, 'สิทธิในข้าว', 'เท่าค่าเช่าที่ค้าง', '#e07f1f')),
+ ('rice-rent-crop-lien-improve', 'b33improve', (-20, 380), lambda: BG('gov', 'L') + big(roundtable2(118) + nameplate(118, 116, 'คชก.ตำบล'), 122, 1.1) + sign2(226, 'จะขึ้นค่าเช่านา', 'คชก.ตำบลชี้ขาด', '#3d7ea6')),
+ ('rice-rent-crop-lien-improve', 'b33crop', (-20, 380), lambda: BG('home', 'L') + big(ricefield2(124), 124, 1.3) + sign2(226, 'อยากเปลี่ยนพืช', 'ร้อง คชก.ตำบล', '#2e8a6a')),
+ ('company-meeting-challenge', 'cmnotice', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + openedenv(122, 116) + label(154, 104, 'ไม่มีแจ้ง', bg='#c0392b', fg='#fff', fs=5.6), 132, 1.15) + sign2(226, 'ไม่มีใครบอก', 'ว่ามีประชุม', '#c0392b')),
+ ('company-meeting-challenge', 'cmrevoke', (-20, 380), lambda: BG('court', 'R') + big(daydial(240, '1', 'เดือน', 146, '#e07f1f'), 240, 1.05) + sign2(124, 'ขอเพิกถอนมติ', 'ภายใน 1 เดือน', '#e07f1f')),
+ ('company-meeting-challenge', 'cmcall', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(132, 146, 66) + sharecerts(122, 116) + label(156, 104, '⅕', bg='#7a5ab0', fg='#fff', fs=8), 132, 1.15) + sign2(226, 'ถือหุ้นรวม ⅕', 'เรียกประชุมเองได้', '#7a5ab0')),
+ ('patent-first-to-file', 'pfrace', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + ideabulb(132, 116), 132, 1.15) + sign2(226, 'คู่แข่งยื่นก่อน', 'สองสัปดาห์', '#c0392b')),
+ ('patent-first-to-file', 'pfcoinventor', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + doc2(232, 84, 'คำขอสิทธิบัตร', '#2e8a6a') + stamp(258, 116, '#2e8a6a'), 240, 1.05) + sign2(124, 'ผู้ร่วมคิดไม่เซ็น', 'ยื่นในนามเราได้', '#2e8a6a')),
+ ('patent-first-to-file', 'pfwho', (-20, 380), lambda: BG('gov', 'L') + big(checkboard(126, 146, 'คุณสมบัติผู้ยื่น'), 126, 1.05) + sign2(226, 'ยื่นได้', 'ถ้ามีคุณสมบัติตาม กม.', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

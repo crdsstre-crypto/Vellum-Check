@@ -93,8 +93,8 @@
       "panel": {
         "scene": "pjname",
         "mood": "wave+relief+cup+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ให้ใช้ชื่อ **รับผิดเสมือนหุ้นส่วน**"
       },
       "items": [

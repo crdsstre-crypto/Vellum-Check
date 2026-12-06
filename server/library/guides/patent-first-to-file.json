@@ -93,8 +93,8 @@
       "panel": {
         "scene": "pfwho",
         "mood": "bow+star+shield+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ยื่นได้ถ้า **มีคุณสมบัติตามกฎหมาย**"
       },
       "items": [
