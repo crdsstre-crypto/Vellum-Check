@@ -1604,6 +1604,50 @@ _PLY = {'office': [_y_bank, _y_library, _y_cowork], 'shop': [_y_cafe, _y_mall, _
         'gov': [_y_gov_front, _y_gov_counter2], 'court': [_y_court_lib, _y_gov_front], 'outdoor': [_y_rain, _y_nightmarket, _y_beach, _y_rooftop],
         'condo': [_y_rooftop, _y_balcony], 'warehouse': [_y_cold], 'kitchen': [_y_prokitchen, _y_cafe]}
 
+# ---- ฉากสถานที่ v8: เพิ่ม 10 สถานที่ใหม่ + หมุนไม่ซ้ำในรอบเดียว (PVROT) ----
+def _z_temple():
+    return ('<rect width="360" height="146" fill="#f6e2b8" opacity=".55"/><rect y="118" width="360" height="28" fill="#e8d8b8"/>'
+            '<path d="M120 60l60-44 60 44z" fill="#c0392b"/><path d="M134 60l46-30 46 30z" fill="#e8833a"/><path d="M180 6v12" stroke="#e8b83a" stroke-width="3"/>'
+            '<rect x="128" y="60" width="104" height="58" fill="#f6efe2"/>' + ''.join(f'<rect x="{136+i*24}" y="66" width="6" height="52" fill="#e8b83a"/>' for i in range(5))
+            + '<rect x="166" y="84" width="28" height="34" fill="#8a3a1e"/>' + ''.join(f'<path d="M{20+i*300} 118v-50" stroke="#8a5a32" stroke-width="5"/><circle cx="{20+i*300}" cy="58" r="20" fill="#5aa06a"/>' for i in range(2)))
+def _z_hospital():
+    return ('<rect width="360" height="146" fill="#e8f4f2"/><rect y="104" width="360" height="42" fill="#cfe6e2"/><rect y="100" width="360" height="5" fill="#5ab8a8"/>'
+            + ''.join(f'<rect x="{20+i*90}" y="30" width="54" height="70" rx="2" fill="#f6fbfa" stroke="#9ac8c0" stroke-width="2"/><rect x="{40+i*90}" y="20" width="14" height="6" rx="1" fill="#5ab8a8"/>' for i in range(4))
+            + '<rect x="160" y="6" width="40" height="16" rx="3" fill="#2e8a6a"/><path d="M176 10h8v3h3v8h-3v3h-8v-3h-3v-8h3z" fill="#fff" transform="translate(0 -1) scale(1 .7) translate(0 4)"/>' + ''.join(f'<rect x="{30+i*80}" y="88" width="30" height="8" rx="2" fill="#5a8ac8"/>' for i in range(4)))
+def _z_classroom():
+    return ('<rect width="360" height="146" fill="#fbf2dc"/><rect x="60" y="22" width="240" height="70" rx="3" fill="#2e5a44"/><rect x="56" y="18" width="248" height="78" rx="4" fill="none" stroke="#a87a4a" stroke-width="5"/>'
+            '<path d="M80 44h70M80 58h110M200 40l20 20M220 40l-20 20" stroke="#f6f2e6" stroke-width="2"/><path d="M240 70q10-14 22 0" stroke="#f2c832" stroke-width="2" fill="none"/>'
+            + ''.join(f'<rect x="{10+i*70}" y="104" width="40" height="5" fill="#c8945a"/><path d="M{14+i*70} 109v20M{46+i*70} 109v20" stroke="#8a5a32" stroke-width="2"/>' for i in range(6)))
+def _z_station():
+    return ('<rect width="360" height="146" fill="#cfe2f2" opacity=".8"/><rect y="0" width="360" height="14" fill="#5a6a8a"/>' + ''.join(f'<path d="M{i*60} 14v86" stroke="#5a6a8a" stroke-width="4"/>' for i in range(7))
+            + '<rect x="20" y="48" width="320" height="44" rx="10" fill="#f6f6f2"/><rect x="20" y="78" width="320" height="6" fill="#2e8ad8"/>' + ''.join(f'<rect x="{36+i*50}" y="56" width="34" height="16" rx="2" fill="#9ac8e8"/>' for i in range(6))
+            + '<rect y="100" width="360" height="8" fill="#f2c832"/><rect x="150" y="20" width="60" height="14" rx="2" fill="#1e2a3a"/><text x="180" y="30.5" font-size="8" text-anchor="middle" fill="#ffcf5a" font-family="sans-serif" font-weight="800">BTS</text>')
+def _z_gas():
+    return ('<rect width="360" height="146" fill="#bfe6fb" opacity=".7"/><rect x="40" y="18" width="280" height="16" fill="#c0392b"/><rect x="40" y="34" width="280" height="6" fill="#f2f2ec"/>'
+            + ''.join(f'<rect x="{80+i*140}" y="40" width="8" height="106" fill="#d8dce2"/>' for i in range(2)) + ''.join(f'<rect x="{110+i*120}" y="76" width="30" height="70" rx="3" fill="#f6f6f2" stroke="#c0392b" stroke-width="2"/><rect x="{116+i*120}" y="84" width="18" height="12" fill="#1e2a3a"/>' for i in range(2))
+            + '<rect x="0" y="120" width="360" height="26" fill="#a8b0ba" opacity=".5"/>')
+def _z_parking():
+    return ('<rect width="360" height="146" fill="#8a929e" opacity=".55"/><rect y="0" width="360" height="22" fill="#5a626e"/>' + ''.join(f'<rect x="{30+i*110}" y="22" width="16" height="124" fill="#a8b0ba"/><rect x="{30+i*110}" y="60" width="16" height="10" fill="#f2c832"/>' for i in range(4))
+            + ''.join(f'<circle cx="{80+i*110}" cy="12" r="5" fill="#ffe08a"/>' for i in range(3)) + '<rect y="126" width="360" height="20" fill="#5a626e" opacity=".5"/>' + ''.join(f'<path d="M{10+i*60} 136h30" stroke="#f6f6f2" stroke-width="3"/>' for i in range(6)))
+def _z_village():
+    return ('<rect width="360" height="90" fill="#cfeaf8"/><path d="M0 90q90-30 180-6t180-10v26H0z" fill="#8ac07a"/><rect y="96" width="360" height="50" fill="#a8d080"/>'
+            + ''.join(f'<path d="M{(i*23)%360} {104+(i*7)%36}l-3-7M{(i*23)%360} {104+(i*7)%36}v-9M{(i*23)%360} {104+(i*7)%36}l3-7" stroke="#5a9a4a" stroke-width="1.6"/>' for i in range(40))
+            + '<path d="M250 64l30-22 30 22z" fill="#8a5a32"/><rect x="256" y="64" width="48" height="30" fill="#c8945a"/><path d="M256 94v18M304 94v18" stroke="#8a5a32" stroke-width="3"/><circle cx="60" cy="26" r="14" fill="#ffe08a"/>')
+def _z_minimart():
+    return ('<rect width="360" height="146" fill="#f6fbff"/><rect y="0" width="360" height="16" fill="#2e8a6a"/><rect y="16" width="360" height="5" fill="#e8833a"/>'
+            + ''.join(f'<rect x="{14+i*86}" y="32" width="72" height="80" rx="2" fill="#e8eef4"/>' + ''.join(f'<rect x="{18+i*86+k*14}" y="{38+r*20}" width="10" height="14" rx="1" fill="{("#e85a5a","#3d7ea6","#f2c832","#2e8a6a","#a87ad8")[(i+k+r)%5]}"/>' for k in range(5) for r in range(4)) for i in range(4)))
+def _z_laundry():
+    return ('<rect width="360" height="146" fill="#e2eef8"/><rect y="104" width="360" height="42" fill="#c8d8e8"/>' + ''.join(f'<rect x="{16+i*58}" y="52" width="48" height="52" rx="4" fill="#f6f8fa" stroke="#9aaac0" stroke-width="2"/><circle cx="{40+i*58}" cy="80" r="15" fill="#5a8ac8" opacity=".55"/><circle cx="{40+i*58}" cy="80" r="15" fill="none" stroke="#8a9aa8" stroke-width="3"/><rect x="{22+i*58}" y="56" width="20" height="5" rx="1" fill="#5ab8a8"/>' for i in range(6))
+            + '<rect x="130" y="14" width="100" height="22" rx="4" fill="#3d7ea6"/><text x="180" y="29" font-size="10" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="800">WASH</text>')
+def _z_meeting():
+    return ('<rect width="360" height="146" fill="#f2ece2"/><rect x="110" y="16" width="140" height="70" rx="2" fill="#f8f8f6" stroke="#8a8f9a" stroke-width="3"/><rect x="124" y="30" width="50" height="34" fill="#9ac8e8"/>'
+            '<path d="M186 34h50M186 46h40M186 58h46" stroke="#5a6a8a" stroke-width="3"/><path d="M180 86v8" stroke="#8a8f9a" stroke-width="3"/>'
+            + ''.join(f'<rect x="{12+i*60}" y="96" width="34" height="22" rx="6" fill="{("#3d7ea6","#e07f1f","#2e8a6a","#7a5ab0","#c0392b","#5a6a8a")[i]}" opacity=".75"/>' for i in range(6)))
+_PLZ = {'gov': [_z_temple, _z_hospital], 'office': [_z_hospital, _z_classroom, _z_meeting], 'home': [_z_classroom, _z_village, _z_laundry],
+        'outdoor': [_z_temple, _z_station, _z_gas, _z_village], 'warehouse': [_z_station, _z_parking], 'shop': [_z_gas, _z_minimart], 'kitchen': [_z_minimart],
+        'condo': [_z_parking, _z_laundry], 'court': [_z_meeting]}
+_PVROT = {}
+
 def BG(theme, lay='L'):
     M = 118 if lay == 'L' else 134          # ช่องว่างใต้บับเบิล ระหว่างน้องม้วน/คนกับของหลัก (ไม่ทับของหลัก)
     P = 268 if lay == 'L' else 96           # ข้างคน (ของเล็กวางพื้น)
@@ -1677,9 +1721,15 @@ def BG(theme, lay='L'):
     wl = _wall3(th)
     if WALLMAT == 'window':
         t = ''
-    elif th in _PL and not __import__('os').environ.get('NOPL') and _spick(6, 'pl') != 0:   # v7: 5 ใน 6 ฉากเป็นฉากสถานที่ (6–8 แบบ/ธีม)
+    elif th in _PL and not __import__('os').environ.get('NOPL') and (__import__('os').environ.get('PVROT') or _spick(6, 'pl') != 0):   # v7: 5 ใน 6 ฉากเป็นฉากสถานที่ (6–8 แบบ/ธีม)
         opts = [lambda: _PL[th](0), lambda: _PL[th](1)] + _PLX.get(th, []) + _PLY.get(th, [])
-        t = '<g opacity=".95">' + opts[_spick(len(opts), 'pv')]() + '</g>'
+        if __import__('os').environ.get('PVROT'):   # v8: หมุนครบทุกแบบในธีมก่อนซ้ำ (ภายในรอบเดียว)
+            opts = opts + _PLZ.get(th, [])
+            r0 = _PVROT.setdefault(th, [_spick(len(opts), 'pv'), 0])
+            pi = (r0[0] + r0[1]) % len(opts); r0[1] += 1
+            t = '<g opacity=".95">' + opts[pi]() + '</g>'
+        else:
+            t = '<g opacity=".95">' + opts[_spick(len(opts), 'pv')]() + '</g>'
         if th == 'outdoor':
             wl = ''
     return wl + fl + '<rect y="146" width="360" height="2.4" fill="#fff" opacity=".45"/><g opacity=".85">' + t + '</g>'
@@ -5727,6 +5777,32 @@ RECIPES[:0] = [
  ('copyright-officer-raid', 'crseize', (-20, 380), lambda: BG('court', 'R') + big(archivebox(230) + archivebox(256) + label(243, 112, 'เฉพาะที่เกี่ยว', bg='#e07f1f', fg='#fff', fs=5.6), 243, 1.2) + sign2(124, 'ยึดได้แค่', 'ของที่เกี่ยวกับความผิด', '#e07f1f')),
  ('copyright-officer-raid', 'crcinema', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'ห้ามอัดในโรง'), 124, 1.05) + sign2(226, 'อัดหนังในโรง', 'คุกสูงสุด 4 ปี', '#c0392b')),
  ('agent-self-deal-follow-orders-account', 'o35self', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'ขายของตัวเอง', '#7a5ab0') + label(146, 100, 'ต้องยินยอม', bg='#7a5ab0', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'ตัวแทนขายของตัวเองให้', 'ต้องได้รับยินยอม', '#7a5ab0')),
+]
+
+# ชุด v119 (เรื่อง 68–69)
+RECIPES[:0] = [
+ ('patent-compulsory-license', 'clopen', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + ideabulb(112, 118, 'สิทธิบัตร') + doc2(142, 88, 'คำยินยอม', '#2e8a6a'), 124, 1.1) + sign2(226, 'บันทึกยินยอมแล้ว', 'ใครขอก็ต้องให้', '#2e8a6a')),
+ ('patent-compulsory-license', 'clidle', (-20, 380), lambda: BG('warehouse', 'R') + big(lockedforklift(244) + label(244, 70, 'ไม่ใช้ 3–4 ปี', bg='#e07f1f', fg='#fff', fs=6), 244, 1.0) + sign2(124, 'ไม่ใช้สิทธิ 3–4 ปี', 'ขอใช้สิทธิได้', '#e07f1f')),
+ ('patent-compulsory-license', 'clfee', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + coinstacks(116, 118) + label(144, 92, 'ค่าตอบแทน', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ใช้สิทธิแล้ว', 'เจ้าของยังได้ค่าตอบแทน', '#3d7ea6')),
+ ('partnership-friends-shop-liability', 'o34labor', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + hardhat(112, 118) + coinstacks(144, 118) + label(124, 84, 'หุ้นแรงงาน', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ลงหุ้นด้วยแรงงาน', 'ก็ได้', '#2e8a6a')),
+ ('partnership-friends-shop-liability', 'o34leave', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'หนี้เก่า', '#c0392b') + coinstacks(214, 118), 194, 0.9) + sign2(284, 'ออกจากหุ้นแล้ว', 'หนี้เก่ายังต้องรับผิด', '#c0392b')),
+ ('loan-app-threat-contacts-shame', 'f34contacts', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'ส่งหาทุกรายชื่อ'), 124, 1.05) + sign2(226, 'ขู่ประจานให้จ่าย', 'ผิดฐานข่มขืนใจ', '#c0392b')),
+ ('loan-app-threat-contacts-shame', 'f34threat', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + megaphone(240, 118) + label(240, 84, 'ข่มขู่', bg='#c0392b', fg='#fff', fs=6.5), 240, 1.15) + sign2(124, 'ขู่ให้กลัว', 'ก็มีความผิด', '#c0392b')),
+ ('labor-inspector-weekly-ot', 'w8clinic', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + medcert(112, 118) + stethoscope(144, 118), 124, 1.15) + sign2(226, 'ลาทำหมัน', 'ตามที่แพทย์กำหนด', '#2e8a6a')),
+ ('labor-inspector-weekly-ot', 'w8week', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + bigcal(215, 74, 'วันลา', ('3',)), 240, 1.05) + sign2(124, 'วันลา', 'นับเป็นวันทำงาน', '#3d7ea6')),
+ ('auction-house-land-tax-arrears', 'ahled', (-20, 380), lambda: BG('outdoor', 'L') + big(bungalow(124) + label(124, 60, 'แจ้งท้องถิ่นก่อน', bg='#3d7ea6', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'ก่อนขายทอดตลาด', 'แจ้งท้องถิ่น', '#3d7ea6')),
+ ('auction-house-land-tax-arrears', 'ahcheck', (-20, 380), lambda: BG('court', 'R') + big(auctionsign(232) + label(242, 70, 'ถามยอดภาษี', bg='#e07f1f', fg='#fff', fs=6), 240, 0.95) + sign2(124, 'ถามยอดภาษีค้าง', 'ก่อนยกป้าย', '#e07f1f')),
+ ('work-tenure-piecerate', 'w7renew', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 64) + doc2(108, 86, 'ช่วง 1', '#3d7ea6') + doc2(140, 86, 'ช่วง 2', '#3d7ea6') + label(124, 124, 'นับรวม', bg='#2e8a6a', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'จ้างเป็นช่วงๆ', 'นับอายุงานรวม', '#3d7ea6')),
+ ('work-tenure-piecerate', 'w7piece', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + beadtray(240, 118) + label(240, 86, 'ค่าเฉลี่ย', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.2) + sign2(124, 'จ้างรายชิ้น', 'ใช้ค่าเฉลี่ยงวดก่อน', '#2e8a6a')),
+ ('tm-registrar-revoke', 'rvrenew', (-20, 380), lambda: BG('office', 'L') + big(daydial(124, '60', 'วัน', 146, '#e07f1f'), 124, 1.1) + sign2(226, 'นายทะเบียนสั่งแก้', 'มีเวลา 60 วัน', '#e07f1f')),
+ ('tm-registrar-revoke', 'rvmoved', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + govenvelope(232, 118) + label(256, 92, '15 วัน', bg='#e07f1f', fg='#fff', fs=6.5), 240, 1.15) + sign2(124, 'แจ้งชี้แจง', 'ภายใน 15 วัน', '#e07f1f')),
+ ('tm-registrar-revoke', 'rvappeal', (-20, 380), lambda: BG('court', 'L') + big(tmboard(124, 146, 'ตราเรา', False) + label(124, 52, 'อุทธรณ์ 60 วัน', bg='#7a5ab0', fg='#fff', fs=6), 124, 0.9) + sign2(226, 'อุทธรณ์ต่อคณะกรรมการ', 'ภายใน 60 วัน', '#7a5ab0')),
+ ('hire-service-civil-rules-skill-absence', 'o33substitute', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 64) + swaparrows(124, 118) + label(124, 84, 'ต้องขอก่อน', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ส่งคนอื่นมาทำแทน', 'ต้องขออนุญาตก่อน', '#3d7ea6')),
+ ('hire-service-civil-rules-skill-absence', 'o33skill', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + wrench(232, 96) + label(256, 96, 'ฝีมือไม่ถึง', bg='#c0392b', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'อ้างฝีมือแต่ไม่มี', 'เลิกจ้างได้', '#c0392b')),
+ ('hire-service-civil-rules-skill-absence', 'o33renew', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(194, 146, 64) + doc2(194, 92, 'สัญญาใหม่', '#2e8a6a'), 194, 0.9) + sign2(284, 'ทำต่อแล้วเงียบ', 'เป็นสัญญาใหม่', '#2e8a6a')),
+ ('false-ad-supplement-cream-page', 'f33cure', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + warnbottle(116, 118) + label(142, 90, 'หายขาด 100%?', bg='#c0392b', fg='#fff', fs=5.6), 124, 1.2) + sign2(226, 'อ้างผลเกินจริง', 'ผิดกฎหมาย', '#c0392b')),
+ ('false-ad-supplement-cream-page', 'f33label', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + warnbottle(232, 118) + label(256, 92, 'ฉลากเท็จ', bg='#c0392b', fg='#fff', fs=6), 240, 1.2) + sign2(124, 'ฉลากเท็จ', 'มีโทษจำคุก', '#c0392b')),
+ ('false-ad-supplement-cream-page', 'f33repeat', (-20, 380), lambda: BG('home', 'L') + big(teaktable(194, 146, 64) + handcuffs(184, 118) + label(212, 100, '× 2', bg='#c0392b', fg='#fff', fs=7), 194, 0.95) + sign2(284, 'ทำผิดซ้ำ', 'โทษหนักขึ้นเท่าตัว', '#c0392b')),
 ]
 
 def esc(s):

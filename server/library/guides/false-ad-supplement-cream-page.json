@@ -82,8 +82,8 @@
       "panel": {
         "scene": "f33repeat",
         "mood": "thumb+think+shield+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ทำผิดซ้ำ **โทษหนักขึ้นเท่าตัว**"
       },
       "items": [
