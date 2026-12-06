@@ -4378,3 +4378,20 @@ html.gd-dark .gd-sheet.sf .gd-sheet-h { background: #131E33; }
 .gd-sheet.sf .sf-sum button .sf-ti { display: none; }
 .gd-sheet.sf .sf-sum:has(button) { border-style: solid; border-color: rgba(232, 121, 26, .3); background: rgba(232, 121, 26, .06); }
 .gd-sheet.sf .sf-row, .gd-sheet.sf .sf-col, .gd-sheet.sf .sf-row.wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+/* ===== v259 ตัวกรอง: เปลี่ยนเป็นชิปไหลตามความยาว (ไม่บีบคำ) + เรียงตามแบบปุ่มสลับ ===== */
+.gd-sheet.sf .sf-col, .gd-sheet.sf .sf-row.wrap { display: flex !important; flex-wrap: wrap; gap: 8px !important; }
+.gd-sheet.sf .sf-col .sf-opt, .gd-sheet.sf .sf-row.wrap .sf-opt { flex: 0 1 auto; min-height: 40px; padding: 8px 12px !important; border-radius: 999px !important; gap: 7px; }
+.gd-sheet.sf .sf-opt::before { display: none !important; }
+.gd-sheet.sf .sf-opt span { flex: 0 1 auto; white-space: nowrap; display: inline-flex !important; align-items: center; gap: 6px; font-weight: 600; }
+.gd-sheet.sf .sf-ti { width: auto !important; margin: 0 !important; color: inherit; }
+.gd-sheet.sf .sf-opt em { margin-left: 2px; }
+.gd-sheet.sf .sf-opt:has(input:checked) { background: linear-gradient(135deg, #FFB25E, #E8791A) !important; border-color: transparent !important; box-shadow: 0 8px 18px -10px rgba(232, 121, 26, .9) !important; }
+.gd-sheet.sf .sf-opt:has(input:checked) span, html.gd-dark .gd-sheet.sf .sf-opt:has(input:checked) span { color: #2A1606 !important; font-weight: 800; }
+.gd-sheet.sf .sf-opt:has(input:checked) em { background: rgba(255, 255, 255, .4) !important; color: #2A1606 !important; }
+.gd-sheet.sf .sf-opt.zero { opacity: .4; }
+/* เรียงตาม = ปุ่มสลับสองฝั่ง */
+.gd-sheet.sf .sf-row:not(.wrap) { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0 !important; padding: 4px; border-radius: 14px; background: var(--f-op); border: 1px solid var(--f-ln); }
+.gd-sheet.sf .sf-row:not(.wrap) .sf-opt { justify-content: center; min-height: 40px; padding: 8px !important; border: 0 !important; border-radius: 11px !important; background: transparent !important; box-shadow: none !important; }
+.gd-sheet.sf .sf-row:not(.wrap) .sf-opt span { flex: none; justify-content: center; }
+.gd-sheet.sf .sf-row:not(.wrap) .sf-opt:has(input:checked) { background: linear-gradient(135deg, #FFB25E, #E8791A) !important; }
+@media (hover: hover) { .gd-sheet.sf .sf-opt:not(.zero):not(:has(input:checked)):hover { border-color: rgba(232, 121, 26, .5) !important; transform: none; } }
