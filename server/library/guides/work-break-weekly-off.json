@@ -88,8 +88,8 @@
       "panel": {
         "scene": "w9hotel",
         "mood": "cross+firm+sign+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "สะสมได้ แต่ต้อง**ภายใน 4 สัปดาห์**"
       },
       "items": [

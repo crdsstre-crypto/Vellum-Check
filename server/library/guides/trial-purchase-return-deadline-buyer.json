@@ -77,8 +77,8 @@
       "panel": {
         "scene": "o36notime",
         "mood": "palm+relief+clip+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่มีกำหนด **ผู้ขายกำหนดได้**"
       },
       "items": [

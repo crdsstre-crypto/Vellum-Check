@@ -5701,6 +5701,34 @@ RECIPES[:0] = [
  ('consumer-lawsuit-filing', 'clevidence', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'สืบพยานไว้ก่อน', '#7a5ab0') + hourglass(146, 118), 124, 1.05) + sign2(226, 'กลัวหลักฐานหาย', 'ขอสืบไว้ก่อน', '#7a5ab0')),
 ]
 
+# ชุด v118 (เรื่อง 70–72)
+RECIPES[:0] = [
+ ('concert-ticket-resale-fake-qr-scam', 'f37ghost', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'บัตรคอนเสิร์ต QR'), 124, 1.05) + sign2(226, 'ขายบัตรที่ไม่มีจริง', 'เป็นฉ้อโกง', '#c0392b')),
+ ('annual-leave-carryover-pay', 'w1beach', (-20, 380), lambda: BG('home', 'L') + big(suitcases(138) + label(124, 92, 'พักร้อน ≥ 6 วัน', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'ทำงานครบ 1 ปี', 'พักร้อน ≥ 6 วัน', '#2e8a6a')),
+ ('annual-leave-carryover-pay', 'w1desk', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + coinstacks(232, 118) + label(256, 94, 'จ่ายค่าวันหยุด', bg='#e07f1f', fg='#fff', fs=5.6), 240, 1.15) + sign2(124, 'ไม่ให้หยุด', 'ต้องจ่ายค่าทำงานวันหยุด', '#e07f1f')),
+ ('wage-payment-form-place', 'w0coupon', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + cashstack(116, 118, '฿') + label(142, 90, 'เงินบาทเท่านั้น', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'ค่าจ้าง', 'ต้องจ่ายเป็นเงินบาท', '#3d7ea6')),
+ ('wage-payment-form-place', 'w0bank', (-20, 380), lambda: BG('outdoor', 'R') + big(atm(242) + label(242, 70, 'ยินยอมแล้ว', bg='#3d7ea6', fg='#fff', fs=6), 242, 1.0) + sign2(124, 'จ่ายที่อื่น', 'ต้องได้รับความยินยอม', '#3d7ea6')),
+ ('wage-payment-form-place', 'w0timeline', (-20, 380), lambda: BG('kitchen', 'L') + big(daydial(194, '3', 'วัน', 146, '#c0392b'), 194, 0.9) + sign2(284, 'ถูกเลิกจ้าง', 'ต้องได้เงินใน 3 วัน', '#c0392b')),
+ ('trial-purchase-return-deadline-buyer', 'o36try', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'ขายเผื่อชอบ', '#3d7ea6') + hourglass(146, 118), 124, 1.1) + sign2(226, 'ลองก่อนซื้อ', 'คือขายเผื่อชอบ', '#3d7ea6')),
+ ('trial-purchase-return-deadline-buyer', 'o36notime', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(194, 146, 64) + bigcal(169, 74, 'ผู้ขายกำหนด', ('15',)), 194, 0.85) + sign2(284, 'ไม่มีกำหนดลองใช้', 'ผู้ขายกำหนดได้', '#3d7ea6')),
+ ('task-job-like-review-deposit-scam', 'f36task', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'กดไลก์ได้เงิน'), 124, 1.05) + sign2(226, 'ให้โอนก่อนจึงถอนได้', 'คือหลอก', '#c0392b')),
+ ('task-job-like-review-deposit-scam', 'f36public', (-20, 380), lambda: BG('warehouse', 'R') + big(shopcrowd(244, 146, 4) + label(244, 70, 'หลอกประชาชน', bg='#c0392b', fg='#fff', fs=6), 244, 0.95) + sign2(124, 'หลอกต่อประชาชน', 'โทษหนักขึ้น', '#c0392b')),
+ ('old-possessor-title-no-sk1', 'opproof', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'หลักฐานก่อน 2497', '#7a5ab0') + photoframe_bw(258, 84), 240, 1.05) + sign2(124, 'ต้องพิสูจน์', 'อยู่มาก่อนปี 2497', '#7a5ab0')),
+ ('e-service-business-license', 'esstart', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'พ.ร.ฎ. บริการออนไลน์', '#3d7ea6') + magnifier2(146, 118, 'เช็ก'), 124, 1.05) + sign2(226, 'เช็ก พ.ร.ฎ.', 'ก่อนเปิดบริการ', '#3d7ea6')),
+ ('e-service-business-license', 'esrules', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '90', 'วัน', 146, '#e07f1f'), 240, 1.05) + sign2(124, 'ไม่แก้ใน 90 วัน', 'ถูกถอนชื่อ', '#e07f1f')),
+ ('e-service-business-license', 'espenalty', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + handcuffs(116, 118) + label(142, 92, '≤ 3 ปี', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'ไม่มีใบอนุญาต', 'จำคุกถึง 3 ปี', '#c0392b')),
+ ('work-break-weekly-off', 'w9calendar', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + bigcal(215, 74, 'วันหยุด', ('7', '14')), 240, 1.05) + sign2(124, 'วันหยุดห่างกัน', 'ไม่เกิน 6 วัน', '#3d7ea6')),
+ ('work-break-weekly-off', 'w9hotel', (-20, 380), lambda: BG('shop', 'L') + big(daydial(194, '4', 'สัปดาห์', 146, '#2e8a6a'), 194, 0.9) + sign2(284, 'สะสมวันหยุดได้', 'แต่ใน 4 สัปดาห์', '#2e8a6a')),
+ ('title-resurvey-area-differs', 'tsfamily', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot2(124, 100, 'ตามที่ทำประโยชน์'), 124, 1.0) + sign2(226, 'ออกโฉนด', 'ตามเนื้อที่ทำประโยชน์', '#2e8a6a')),
+ ('romance-scam-fake-profile-money', 'f35sick', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'ป่วย ขอยืมเงิน'), 124, 1.05) + sign2(226, 'แต่งเรื่องเท็จให้โอน', 'เป็นฉ้อโกง', '#c0392b')),
+ ('romance-scam-fake-profile-money', 'f35fake', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + photoframe_bw(232, 84) + label(258, 100, 'โปรไฟล์ปลอม', bg='#c0392b', fg='#fff', fs=5.6), 240, 1.1) + sign2(124, 'แสดงตนเป็นคนอื่น', 'โทษหนักขึ้น', '#c0392b')),
+ ('romance-scam-fake-profile-money', 'f35elder', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(194, 146, 64) + photoframe_bw(182, 86) + label(214, 100, 'ผู้สูงวัย', bg='#c0392b', fg='#fff', fs=6), 194, 0.9) + sign2(284, 'หลอกคนจิตใจอ่อนแอ', 'โทษหนักขึ้น', '#c0392b')),
+ ('copyright-officer-raid', 'crshop', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'บัตรเจ้าหน้าที่', '#3d7ea6') + magnifier2(146, 118, 'ดูบัตร'), 124, 1.05) + sign2(226, 'ดูบัตรเจ้าหน้าที่ก่อน', 'แล้วให้ความร่วมมือ', '#3d7ea6')),
+ ('copyright-officer-raid', 'crseize', (-20, 380), lambda: BG('court', 'R') + big(archivebox(230) + archivebox(256) + label(243, 112, 'เฉพาะที่เกี่ยว', bg='#e07f1f', fg='#fff', fs=5.6), 243, 1.2) + sign2(124, 'ยึดได้แค่', 'ของที่เกี่ยวกับความผิด', '#e07f1f')),
+ ('copyright-officer-raid', 'crcinema', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'ห้ามอัดในโรง'), 124, 1.05) + sign2(226, 'อัดหนังในโรง', 'คุกสูงสุด 4 ปี', '#c0392b')),
+ ('agent-self-deal-follow-orders-account', 'o35self', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'ขายของตัวเอง', '#7a5ab0') + label(146, 100, 'ต้องยินยอม', bg='#7a5ab0', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'ตัวแทนขายของตัวเองให้', 'ต้องได้รับยินยอม', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

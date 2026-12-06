@@ -109,8 +109,8 @@
       "panel": {
         "scene": "crcinema",
         "mood": "cross+wink+sign+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "อัดหนังในโรง **คุกสูงสุด 4 ปี**"
       },
       "items": [
