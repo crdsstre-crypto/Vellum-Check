@@ -293,6 +293,8 @@
             ${G.note ? `<p class="gd-sec-d">${esc(G.note)}</p>` : ''}
             <div class="gd-grid${LS.get('gdLayout') === 'plain' ? '' : ' gd-ed'}" data-ed style="--lead:'${G.name === 'ที่ตรงกับปัญหาของคุณ' ? 'ตรงกับปัญหาที่สุด' : 'เรื่องใหม่ล่าสุดในหมวด'}'">${G.items.map(lcard).join('')}</div>${moreBtn(G)}</section>`;
 
+  if (!window.__vxSlash) { window.__vxSlash = 1; document.addEventListener('keydown', e => { if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable) return;
+    const i = document.querySelector('.gd-side.vx .gd-search input'); if (!i || !i.offsetParent) return; e.preventDefault(); i.focus(); }); }
   async function viewList() {
     document.querySelector('.gd-toc')?.remove(); document.querySelector('.gd-rail')?.remove(); document.body.classList.remove('gd-has-toc', 'gd-has-rail'); progOff?.(); spotOff?.(); dockOff?.();
     document.title = 'เรียนรู้กฎหมายแบบภาษาง่าย · Vellum';
@@ -306,14 +308,14 @@
       const nSaved = savedList().length, nQs = qsList().length;
       const catBtn = (name, icon, count, on) => { const dn = name ? doneBy[name] || 0 : Object.values(doneBy).reduce((x, y) => x + y, 0); const pc = count ? Math.min(100, dn / count * 100) : 0;
         return `<button type="button" class="gd-side-c${on ? ' on' : ''}" aria-pressed="${on}" data-cat="${esc(name)}"><span class="ic" aria-hidden="true">${icon ? esc(icon) : '📚'}</span><span class="nm">${name ? esc(name) : 'ทั้งหมด'}${dn ? `<small>อ่านจบ ${toTh(dn)}</small>` : ''}</span><b>${toTh(count.toLocaleString('en-US'))}</b>${dn ? `<i class="pg" style="width:${pc.toFixed(1)}%"></i>` : ''}</button>`; };
-      const side = all.length ? `<aside class="gd-side" aria-label="ค้นหาและเลือกหมวด">
-          <div class="gd-side-hero">${mascot('wave', 44)}<p><b>อยากรู้เรื่องอะไร?</b><small>พิมพ์ด้วยคำของคุณเองได้เลย</small></p></div>
-          <label class="gd-search"><span class="gd-sr">ค้นหาคู่มือ</span><input type="search" placeholder="เช่น ไล่ออก เงินประกัน" autocomplete="off" maxlength="80"></label>
-          <div class="gd-side-hot">${HOT.slice(0, 6).map(t => `<button type="button" data-hot="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-          <p class="gd-side-h">หมวด</p>
+      const side = all.length ? `<aside class="gd-side vx" aria-label="ค้นหาและเลือกหมวด">
+          <div class="gd-side-hero"><span class="vx-mark" aria-hidden="true">V</span><p><em>Vellum · คลังคู่มือ</em><b>อยากรู้เรื่องอะไร?</b><small>พิมพ์ด้วยคำของคุณเองได้เลย</small></p></div>
+          <label class="gd-search"><span class="gd-sr">ค้นหาคู่มือ</span><input type="search" placeholder="เช่น ไล่ออก เงินประกัน" autocomplete="off" maxlength="80"><kbd class="vx-kbd" aria-hidden="true" title="กด / เพื่อค้นหา">/</kbd></label>
+          <p class="vx-lb">ค้นบ่อย</p><div class="gd-side-hot">${HOT.slice(0, 6).map(t => `<button type="button" data-hot="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+          <p class="gd-side-h"><span>หมวดหมู่</span><i>${toTh(all.length + 1)}</i></p>
           ${catBtn('', '', sum, true)}
           ${all.map(c => catBtn(c.name, c.icon, c.count, false)).join('')}
-          <a class="gd-side-mine" href="/guide?mine=saved"><span aria-hidden="true">🗂️</span><span>ของฉัน<small>${nSaved || nQs ? `⭐ ${toTh(nSaved)} เรื่อง · 📌 ${toTh(nQs)} ข้อ` : 'ยังไม่ได้บันทึกอะไร'}</small></span><em aria-hidden="true">›</em></a>
+          <p class="vx-lb vx-lb2">ส่วนตัว</p><a class="gd-side-mine" href="/guide?mine=saved"><span aria-hidden="true">🗂️</span><span>ของฉัน<small>${nSaved || nQs ? `⭐ ${toTh(nSaved)} เรื่อง · 📌 ${toTh(nQs)} ข้อ` : 'ยังไม่ได้บันทึกอะไร'}</small></span><em aria-hidden="true">›</em></a>
         </aside>` : '';
       $main.innerHTML = `<h1 class="gd-lh">รู้ก่อนเซ็น<em>เรื่องที่คุณเจอ</em></h1>
         <p class="gd-lsub">อ่านง่าย ภาษาง่าย พร้อมตัวบทจริงทุกข้อ</p>
