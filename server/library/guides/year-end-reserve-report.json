@@ -119,8 +119,8 @@
       "panel": {
         "scene": "yrjar",
         "mood": "ok+shock+folder+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ปันผลทุกครั้ง **กันสำรอง 1/20**"
       },
       "items": [

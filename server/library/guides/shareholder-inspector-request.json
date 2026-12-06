@@ -125,8 +125,8 @@
       "panel": {
         "scene": "sihall",
         "mood": "cover+star+clip+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่เห็นด้วย **ฟ้องใน 6 เดือน**"
       },
       "items": [

@@ -140,8 +140,8 @@
       "panel": {
         "scene": "lqwarehouse",
         "mood": "tap+proud+cup+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "หลายคน **ต้องเซ็นร่วมกัน**"
       },
       "items": [

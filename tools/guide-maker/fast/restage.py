@@ -4121,6 +4121,36 @@ RECIPES[:0] = [
  ('tm-generic-notice-check', 'tgoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'แบบคำขอ', '#c0392b') + handcuffs(158, 116), 132, 1.1) + sign2(226, 'กรอกข้อมูลเท็จ', 'มีโทษอาญา', '#c0392b')),
 ]
 
+# ชุด v68 (เรื่อง 244–250)
+def reservejar(x, y=116):
+    return (f'<g filter="{SH}"><path d="M{x-14} {y}v-26q0-6 6-8h16q6 2 6 8v26z" fill="#dff0fb" fill-opacity=".8" stroke="#8aa0b8"/></g><rect x="{x-10}" y="{y-38}" width="20" height="6" rx="2" fill="#c8a070"/>'
+            + ''.join(f'<ellipse cx="{x}" cy="{y-3-i*3}" rx="9" ry="2" fill="#e0b84a" stroke="#b8902a" stroke-width=".6"/>' for i in range(5)) + f'<rect x="{x+14}" y="{y-26}" width="24" height="10" rx="2" fill="#2e8a6a"/><text x="{x+26}" y="{y-19}" font-size="5" text-anchor="middle" fill="#fff" font-weight="700">สำรอง</text>')
+def clockwait(x, y=146, t='รอ 1 ชม.'):
+    return shadow(x, y, 10, .14) + f'<rect x="{x-2}" y="{y-40}" width="4" height="40" fill="#8a8f9a"/><g filter="{SH}"><circle cx="{x}" cy="{y-58}" r="20" fill="#fff"/></g><circle cx="{x}" cy="{y-58}" r="20" fill="none" stroke="#3a3f4a" stroke-width="2.4"/><path d="M{x} {y-58}v-13M{x} {y-58}l9 4" stroke="#2a2a32" stroke-width="2" stroke-linecap="round"/><rect x="{x-20}" y="{y-34}" width="40" height="10" rx="2" fill="#e07f1f"/><text x="{x}" y="{y-27}" font-size="5.4" text-anchor="middle" fill="#fff" font-weight="700">{t}</text>'
+RECIPES[:0] = [
+ ('shareholder-inspector-request', 'sishop', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + calc(120, 104) + magnifier2(156, 116), 132, 1.15) + sign2(226, 'ไม่มีผู้สอบบัญชี', 'ขอศาลตั้งได้', '#3d7ea6')),
+ ('shareholder-inspector-request', 'siministry', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(242, 146, 62) + sharecerts(232, 116) + label(260, 104, '⅕', bg='#7a5ab0', fg='#fff', fs=8), 242, 1.05) + sign2(124, 'ถือหุ้นรวม ⅕', 'ขอให้ตั้งผู้ตรวจได้', '#7a5ab0')),
+ ('shareholder-inspector-request', 'sihall', (-20, 380), lambda: BG('court', 'L') + big(daydial(128, '6', 'เดือน', 146, '#c0392b'), 128, 1.3) + sign2(226, 'ไม่เห็นด้วยมติ', 'ฟ้องใน 6 เดือน', '#c0392b')),
+ ('year-end-reserve-report', 'yrflower', (-20, 380), lambda: BG('shop', 'L') + big(flowerbuckets(126), 126, 1.1) + sign2(226, 'บัญชีรับ–จ่าย', 'ลงทุกรายการ', '#2e8a6a')),
+ ('year-end-reserve-report', 'yrregistry', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '1', 'เดือน', 146, '#3d7ea6'), 240, 1.1) + sign2(124, 'ส่งงบนายทะเบียน', 'ภายใน 1 เดือน', '#3d7ea6')),
+ ('year-end-reserve-report', 'yrjar', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + reservejar(124, 116), 132, 1.2) + sign2(226, 'ปันผลทุกครั้ง', 'กันสำรอง 1/20', '#e07f1f')),
+ ('partner-contribution-labor', 'pcmarket', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(132, 146, 66) + cashstack(112, 116, 'เงิน') + box(136, 116, 18, 14) + hardhat(160, 116), 132, 1.1) + sign2(226, 'ลงหุ้นได้', 'เงิน ของ หรือแรง', '#2e8a6a')),
+ ('partner-contribution-labor', 'pcgarage', (-20, 380), lambda: BG('outdoor', 'R') + big(usedcar(230, 146, '#5a8ac8'), 230, 1.0) + sign2(124, 'ไม่เอารถมาตามตกลง', 'เตือนแล้วเอาออกได้', '#e07f1f')),
+ ('partner-contribution-labor', 'pcnight', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + ballotbox(132, 116), 132, 1.2) + sign2(226, 'ลงหุ้นมากน้อย', 'โหวตคนละเสียง', '#7a5ab0')),
+ ('unpaid-shares-call', 'uscall', (-20, 380), lambda: BG('office', 'L') + big(daydial(128, '21', 'วัน', 146, '#e07f1f'), 128, 1.3) + sign2(226, 'เรียกค่าหุ้น', 'แจ้งก่อน 21 วัน', '#e07f1f')),
+ ('unpaid-shares-call', 'usboard', (-20, 380), lambda: BG('outdoor', 'R') + big(auctionsign(230), 230, 1.0) + sign2(124, 'ริบหุ้นแล้ว', 'ขายทอดตลาด', '#c0392b')),
+ ('unpaid-shares-call', 'uscounter', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + sharecerts(124, 116) + nameplate(158, 116, 'กรรมการ'), 132, 1.15) + sign2(226, 'ใบหุ้น', 'กรรมการต้องลงชื่อ', '#3d7ea6')),
+ ('liquidator-appointment', 'lqshop', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + archivebox(120, 116) + nameplate(156, 116, 'ผู้ชำระบัญชี'), 132, 1.15) + sign2(226, 'เลิกบริษัท', 'กรรมการชำระบัญชี', '#5a5f6a')),
+ ('liquidator-appointment', 'lqregistry', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '14', 'วัน', 146, '#c0392b'), 240, 1.1) + sign2(124, 'จดทะเบียนเลิก', 'ภายใน 14 วัน', '#c0392b')),
+ ('liquidator-appointment', 'lqwarehouse', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'เซ็นร่วม', '#7a5ab0') + handshake2(158, 116), 132, 1.1) + sign2(226, 'ผู้ชำระบัญชีหลายคน', 'ต้องเซ็นร่วมกัน', '#7a5ab0')),
+ ('agm-running-rules', 'agshop', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + downchart(132, 116), 132, 1.25) + sign2(226, 'ขาดทุนครึ่งทุน', 'เรียกประชุมทันที', '#c0392b')),
+ ('agm-running-rules', 'aghall', (-20, 380), lambda: BG('condo', 'R') + big(clockwait(248), 248, 0.9) + sign2(124, 'คนไม่ครบ/ประธานไม่มา', 'รอ 1 ชม. ก่อน', '#e07f1f')),
+ ('agm-running-rules', 'agvote', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + ballotbox(122, 116) + label(156, 104, 'ค้างหุ้น', bg='#c0392b', fg='#fff', fs=5.6), 132, 1.15) + sign2(226, 'ค้างค่าหุ้น', 'โหวตไม่ได้', '#c0392b')),
+ ('board-meeting-rules', 'bmroom', (-20, 380), lambda: BG('office', 'L') + big(roundtable2(118) + emptychairs(146, 1), 126, 1.05) + sign2(226, 'ไม่ครบองค์ประชุม', 'มติไม่ผ่าน', '#c0392b')),
+ ('board-meeting-rules', 'bmregistry', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '14', 'วัน', 146, '#3d7ea6'), 240, 1.1) + sign2(124, 'เปลี่ยนกรรมการ', 'จดใน 14 วัน', '#3d7ea6')),
+ ('board-meeting-rules', 'bmbranch', (-20, 380), lambda: BG('outdoor', 'L') + big(twoshops(124), 126, 0.95) + sign2(226, 'มอบอำนาจผู้จัดการ', 'ต้องทำตามคำสั่ง', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
