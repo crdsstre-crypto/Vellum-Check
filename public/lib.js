@@ -245,7 +245,7 @@
     [/วิธีพิจารณา|ศาล|ไกล่เกลี่ย|อนุญาโต/, '#5B4BA8', '🏛️'], [/ล้มละลาย|สถาบันการเงิน|ดอกเบี้ย|ทวงถาม|หลักประกัน|ประกันวินาศภัย|ประกันชีวิต/, '#7A3E9D', '💳'], [/ผู้บริโภค|อาหาร|เครื่องสำอาง|ขายตรง/, '#D9731A', '🛒'], [/ลิขสิทธิ์|เครื่องหมายการค้า|สิทธิบัตร/, '#1F8A8A', '©️'], [/รัษฎากร|ภาษี|บัญชี/, '#3C6E47', '🧾']];
   const bookOf = t => BOOK.find(b => b[0].test(t)) || [null, '#4A5A73', '📘'];
   const bookCard = l => { const [, c, i] = bookOf(l.title); return `<a class="lb-book" href="/library/${esc(l.slug)}" data-nav style="--bk:${c}"><span class="lb-book-sp" aria-hidden="true"></span><span class="lb-book-i" aria-hidden="true">${i}</span>
-      <span class="lb-book-t">${esc(l.title.replace(/\s*\(.*$/, ''))}</span><span class="lb-book-m"><span class="m-type">${esc(l.docTypeLabel)}</span>${l.sections != null ? `<span class="m-sec">${toTh(l.sections)} มาตรา</span>` : ''}</span>${status(l.status, l.statusLabel)}</a>`; };
+      <span class="lb-book-t">${esc(l.title.replace(/\s*\(.*$/, '').replace(/^พระราชบัญญัติ/, 'พ.ร.บ. ').replace(/^พระราชกำหนด/, 'พ.ร.ก. ').replace(/\s+/g, ' '))}</span><span class="lb-book-m"><span class="m-type">${esc(l.docTypeLabel)}</span>${l.sections != null ? `<span class="m-sec">${toTh(l.sections)} มาตรา</span>` : ''}</span>${status(l.status, l.statusLabel)}</a>`; };
   async function viewHome(tok) {
     document.title = 'คลังกฎหมาย · Vellum Legal Library';
     const last = store.d.last, nSaved = Object.keys(store.d.laws).length + Object.values(store.d.secs).filter(x => x.saved).length,

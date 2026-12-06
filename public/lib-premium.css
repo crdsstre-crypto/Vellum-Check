@@ -235,3 +235,22 @@ html.lb-lib body .lb-lx .lb-row-m > .lb-brow-g::after, html body .lb-lx .lb-row-
 html body .lb-sec:has(> .lb-shelf) { margin-bottom: 8px; }
 html.lb-lib body .lb-lx .lb-row-m > span.lb-brow-g::before, html body .lb-lx .lb-row-m > span.lb-brow-g::before { content: none !important; }
 html body .lb-lx .lb-row-m > .lb-brow-g { flex-basis: 100%; }
+/* v15 ชั้นหนังสือ: ปกสีหม่นเข้าชุด กรอบทองปั๊ม ชื่อย่อ พ.ร.บ. · เล่มแรกไม่ชิดขอบ · แผ่นชั้นเลื่อนไปกับหนังสือ เงาตกบนชั้น */
+html body .lb-sec:has(> .lb-shelf)::after { content: none !important; }
+html body .lb-shelf.lb-cards { gap: 14px !important; margin: 0 -16px !important; padding: 6px 16px 22px !important; scroll-padding: 0 16px; scroll-snap-type: x mandatory;
+  background: linear-gradient(180deg, #6B4A2E, #3F2A18) bottom left / 100% 12px no-repeat, radial-gradient(60% 14px at 50% calc(100% - 12px), rgba(0, 0, 0, .5), transparent) bottom / 100% 26px no-repeat !important;
+  background-attachment: local !important; }
+html.lb-lib body .lb-shelf > a.lb-book, html body .lb-shelf > a.lb-book { scroll-snap-align: start; width: 138px !important; min-height: 188px !important; padding: 16px 12px 12px 22px !important; border-radius: 3px 10px 10px 3px !important;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .3) 0, rgba(255, 255, 255, .07) 7%, transparent 15%), linear-gradient(165deg, color-mix(in srgb, var(--bk) 26%, #1A2A44), color-mix(in srgb, var(--bk) 10%, #0E1A2C)) !important;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .06), inset 0 1px 0 rgba(255, 255, 255, .05), 0 12px 14px -10px rgba(0, 0, 0, .85) !important; }
+html body .lb-shelf > a.lb-book::before { left: 20px; right: 8px; top: 8px; bottom: 8px; height: auto; background: none; box-shadow: none; border: 1px solid rgba(232, 194, 122, .28); border-radius: 2px 6px 6px 2px; }
+html body .lb-shelf > a.lb-book::after { left: 26px; right: 14px; top: 14px; bottom: 14px; height: auto; background: none; border: 1px solid rgba(232, 194, 122, .1); border-radius: 1px 4px 4px 1px; }
+html body .lb-shelf .lb-book-sp { width: 10px !important; background: linear-gradient(90deg, color-mix(in srgb, var(--bk) 45%, #0B1424), color-mix(in srgb, var(--bk) 60%, #1A2A44)) !important; }
+html.lb-lib body .lb-shelf .lb-book-i, html body .lb-shelf .lb-book-i { width: 30px !important; height: 30px !important; margin-top: 2px; font-size: 15px; background: rgba(232, 194, 122, .1) !important; box-shadow: inset 0 0 0 1px rgba(232, 194, 122, .3) !important; }
+html.lb-lib body .lb-shelf .lb-book-t, html body .lb-shelf .lb-book-t { position: relative; z-index: 1; font-size: 13.5px !important; line-height: 1.42 !important; color: #F3EBD8 !important; -webkit-line-clamp: 4; }
+html.lb-lib body .lb-shelf .lb-book-m > span, html body .lb-shelf .lb-book-m > span { color: rgba(243, 235, 216, .55) !important; }
+html body .lb-shelf .lb-book-m .m-type { display: none; }
+html body .lb-shelf > a.lb-book .lb-st { position: relative; z-index: 1; font-size: 10px !important; }
+html body .lb-shelf > a.lb-book:hover { transform: translateY(-8px) !important; }
+html:not(.gd-dark) body .lb-shelf.lb-cards { background: linear-gradient(180deg, #B98B5E, #8A6340) bottom left / 100% 12px no-repeat, radial-gradient(60% 14px at 50% calc(100% - 12px), rgba(80, 50, 20, .3), transparent) bottom / 100% 26px no-repeat !important; background-attachment: local !important; }
+html body .lb-shelf.lb-cards { padding-bottom: 12px !important; }
