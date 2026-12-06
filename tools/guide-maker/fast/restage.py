@@ -1533,6 +1533,77 @@ _PLX = {'office': [_x_office_open, _x_office_lounge], 'gov': [_x_gov_wait, _x_go
         'shop': [_x_shop_window, _x_shop_market], 'home': [_x_home_dining, _x_home_bedroom], 'outdoor': [_x_outdoor_park, _x_outdoor_canal],
         'condo': [_x_condo_lobby, _x_condo_pool], 'warehouse': [_x_wh_dock, _x_wh_crates], 'kitchen': [_x_kitchen_shelf]}
 
+# ---- ฉากสถานที่ v7: เพิ่มอีกธีมละ 2–3 แบบ + บรรยากาศ (ฝน/พลบค่ำ/กลางคืน) ----
+def _y_bank():
+    g = '<rect x="0" y="100" width="360" height="46" fill="#2e4a7a" opacity=".85"/><rect x="0" y="96" width="360" height="6" fill="#e0b84a"/>'
+    g += ''.join(f'<rect x="{20+i*85}" y="40" width="64" height="56" fill="#dfeef8" stroke="#2e4a7a" stroke-width="2"/><rect x="{30+i*85}" y="30" width="44" height="10" rx="2" fill="#2e4a7a"/><text x="{52+i*85}" y="38" font-size="6" text-anchor="middle" fill="#fff">ช่อง {i+1}</text>' for i in range(4))
+    return g + '<rect x="130" y="6" width="100" height="18" rx="3" fill="#e0b84a"/><text x="180" y="19" font-size="9" text-anchor="middle" fill="#2e4a7a" font-weight="900">ธนาคาร</text>'
+def _y_library():
+    cs = ('#e85a5a', '#f2c832', '#5aa06a', '#3d7ea6', '#e07f1f', '#a87ad8', '#5ac0c8')
+    g = ''
+    for i in range(3):
+        x = 10 + i * 120
+        g += f'<rect x="{x}" y="20" width="100" height="110" fill="#e8d8c0"/>' + ''.join(f'<rect x="{x+4+(k%12)*8}" y="{26+(k//12)*27+(k%3)*2}" width="6" height="{22-(k%3)*2}" fill="{cs[k%7]}" opacity=".75"/>' for k in range(48)) + ''.join(f'<rect x="{x}" y="{48+r*27}" width="100" height="3" fill="#a87a50"/>' for r in range(4))
+    return g
+def _y_cowork():
+    return ('<rect x="0" y="0" width="360" height="110" fill="#e6f2ea"/>' + ''.join(f'<rect x="{14+i*86}" y="14" width="74" height="70" fill="#cfe8f8"/><path d="M{51+i*86} 14v70" stroke="#fff" stroke-width="2"/>' for i in range(4))
+            + ''.join(f'<path d="M{50+i*86} 0v18" stroke="#5a5f6a"/><path d="M{40+i*86} 18h20l-4 10h-12z" fill="#f2c832"/>' for i in range(4)) + plant(26, 146, 1.3) + plant(334, 146, 1.1) + '<path d="M0 6q20 10 40 0t40 0" stroke="#5aa06a" stroke-width="3" fill="none"/>')
+def _y_cafe():
+    return ('<rect x="0" y="0" width="360" height="146" fill="#4a3a2e" opacity=".22"/><rect x="40" y="20" width="130" height="66" rx="3" fill="#2e3a34"/>' + ''.join(f'<path d="M52 {34+i*12}h{70-(i%2)*20}M140 {34+i*12}h18" stroke="#f6f2e6" stroke-width="1.6"/>' for i in range(4))
+            + '<rect x="200" y="96" width="160" height="50" fill="#8a5a32"/><rect x="196" y="90" width="168" height="8" fill="#c8a070"/>' + ''.join(f'<path d="M{220+i*44} 0v30" stroke="#5a5f6a"/><circle cx="{220+i*44}" cy="34" r="6" fill="#ffe08a"/>' for i in range(3))
+            + ''.join(f'<rect x="{214+i*24}" y="{74-(i%2)*4}" width="10" height="{16+(i%2)*4}" rx="2" fill="{("#e8dcc8", "#c8a070", "#f6f2e6")[i%3]}"/>' for i in range(6)))
+def _y_mall():
+    g = '<rect width="360" height="146" fill="#f2f2ee"/><path d="M0 0h360v14H0z" fill="#d8dcd6"/>' + ''.join(f'<circle cx="{30+i*60}" cy="8" r="4" fill="#fff6d8"/>' for i in range(6))
+    for i in range(4):
+        x = 6 + i * 90
+        c = ('#e85a8a', '#3d7ea6', '#2e8a6a', '#e07f1f')[i]
+        g += f'<rect x="{x}" y="30" width="80" height="116" fill="#fff"/><rect x="{x}" y="30" width="80" height="14" fill="{c}"/><rect x="{x+6}" y="52" width="68" height="70" fill="#dff0fb" opacity=".8"/>' + ''.join(f'<rect x="{x+14+k*18}" y="{96-(k%2)*10}" width="12" height="{26+(k%2)*10}" fill="{c}" opacity=".5"/>' for k in range(3))
+    return g
+def _y_balcony():
+    return ('<rect width="360" height="146" fill="#ffd8b0" opacity=".7"/>' + ''.join(f'<rect x="{i*44}" y="{36+(i*17)%30}" width="38" height="{110-(i*17)%30}" fill="#c8a8b8" opacity=".6"/>' for i in range(9))
+            + '<circle cx="300" cy="40" r="18" fill="#ffb060"/><rect x="0" y="104" width="360" height="5" fill="#5a5f6a"/>' + ''.join(f'<path d="M{i*20} 108v38" stroke="#5a5f6a" stroke-width="2"/>' for i in range(19)) + plant(30, 104, 1.0) + plant(330, 104, .9))
+def _y_terrace():
+    return ('<rect width="360" height="146" fill="#dff0fb" opacity=".8"/>' + _clouds() + '<path d="M0 50h360" stroke="#a0683a" stroke-width="5"/>' + ''.join(f'<path d="M{i*40} 50v96" stroke="#a0683a" stroke-width="4"/>' for i in range(10))
+            + ''.join(f'<path d="M{i*40+10} 50q10 16 20 0" stroke="#5aa06a" stroke-width="3" fill="none"/><circle cx="{i*40+20}" cy="60" r="3" fill="#e85a8a"/>' for i in range(9)))
+def _y_gov_front():
+    return ('<rect width="360" height="146" fill="#dff0fb" opacity=".8"/>' + _clouds() + '<rect x="40" y="40" width="280" height="106" fill="#f6f2ea"/><path d="M30 40l150-30l150 30z" fill="#c0392b"/><path d="M60 40l120-22l120 22z" fill="#e0b84a"/>'
+            + ''.join(f'<rect x="{60+i*42}" y="60" width="22" height="86" fill="#e8e2d6"/>' for i in range(6)) + _flag(20) + _flag(332))
+def _y_gov_counter2():
+    return ('<rect x="0" y="0" width="360" height="30" fill="#c8a070"/>' + ''.join(f'<path d="M{i*24} 30l12-14l12 14z" fill="#e0b84a"/>' for i in range(15))
+            + '<rect x="0" y="100" width="360" height="46" fill="#c8b090"/><rect x="0" y="96" width="360" height="5" fill="#e8dcc8"/>' + ''.join(f'<rect x="{30+i*110}" y="52" width="80" height="44" fill="#e6f0f6" stroke="#8a9aaa" stroke-width="2"/><rect x="{44+i*110}" y="104" width="52" height="8" rx="2" fill="#fff"/>' for i in range(3)))
+def _y_court_lib():
+    cs = ('#7a1e2e', '#2e4a7a', '#3a5a3a', '#6a4426')
+    g = '<rect width="360" height="146" fill="#6a4426" opacity=".25"/>'
+    for i in range(4):
+        x = 6 + i * 90
+        g += f'<rect x="{x}" y="14" width="80" height="120" fill="#8a5a32" opacity=".7"/>' + ''.join(f'<rect x="{x+4+(k%9)*8}" y="{20+(k//9)*30}" width="7" height="24" fill="{cs[k%4]}"/><rect x="{x+4+(k%9)*8}" y="{28+(k//9)*30}" width="7" height="2" fill="#e0b84a"/>' for k in range(36))
+    return g
+def _y_rain():
+    g = '<rect width="360" height="146" fill="#8a9aaa" opacity=".6"/>' + ''.join(f'<rect x="{i*60}" y="{30+(i%2)*14}" width="54" height="{116-(i%2)*14}" fill="#a8b4c0"/>' + ''.join(f'<rect x="{i*60+8+k*16}" y="{44+(i%2)*14+r*18}" width="10" height="10" fill="#ffe08a" opacity=".7"/>' for k in range(3) for r in range(3)) for i in range(6))
+    return g + ''.join(f'<path d="M{(i*37)%360} {(i*23)%140}l-4 10" stroke="#fff" stroke-opacity=".6"/>' for i in range(60))
+def _y_nightmarket():
+    g = '<rect width="360" height="146" fill="#1e2440"/>' + ''.join(f'<circle cx="{(i*53)%360}" cy="{(i*17)%40+4}" r="1" fill="#fff"/>' for i in range(20))
+    g += ''.join(f'<path d="M{i*30} {20+(i%2)*6}q15 8 30 0" stroke="#5a5f6a" fill="none"/><ellipse cx="{i*30+15}" cy="{30+(i%2)*3}" rx="5" ry="6" fill="#e85a3a"/>' for i in range(12))
+    for i in range(4):
+        x = 8 + i * 88
+        g += f'<rect x="{x}" y="70" width="78" height="76" fill="#3a3040"/><rect x="{x}" y="60" width="78" height="12" fill="{("#e85a5a", "#f2c832", "#5aa06a", "#e07f1f")[i]}"/><rect x="{x+6}" y="80" width="66" height="20" fill="#ffe08a" opacity=".6"/>'
+    return g
+def _y_beach():
+    return ('<rect width="360" height="100" fill="#bfe6fb"/><rect y="70" width="360" height="40" fill="#5ac0d8"/>' + ''.join(f'<path d="M{i*40} {84+(i%2)*6}q10-4 20 0" stroke="#fff" fill="none"/>' for i in range(9))
+            + '<rect y="108" width="360" height="38" fill="#f2dca8"/><circle cx="300" cy="30" r="16" fill="#ffe08a"/><path d="M40 108q4-40 10-60" stroke="#8a5a32" stroke-width="4" fill="none"/><path d="M50 48q-20 0-30 10M50 48q20-4 30 6M50 48q-6-14-20-16M50 48q10-14 24-12" stroke="#5aa06a" stroke-width="5" fill="none"/>')
+def _y_rooftop():
+    return ('<rect width="360" height="146" fill="#2a3a6a"/>' + ''.join(f'<rect x="{i*40}" y="{60+(i*13)%40}" width="34" height="{86-(i*13)%40}" fill="#1e2a4a"/>' + ''.join(f'<rect x="{i*40+6+k*10}" y="{70+(i*13)%40+r*12}" width="5" height="5" fill="#ffe08a" opacity=".8"/>' for k in range(3) for r in range(3)) for i in range(9))
+            + '<circle cx="60" cy="30" r="12" fill="#f6f2d8"/>' + '<path d="M0 110q90-12 180 0t180 0" stroke="#ffe08a" stroke-opacity=".7" fill="none"/>' + ''.join(f'<circle cx="{i*30+15}" cy="{108-(i%3)}" r="2.6" fill="#ffe08a"/>' for i in range(12)))
+def _y_cold():
+    return ('<rect width="360" height="146" fill="#cfe8f8" opacity=".8"/>' + ''.join(f'<rect x="{10+i*88}" y="20" width="78" height="126" fill="#e8f4fb" stroke="#8aaac8" stroke-width="2"/><rect x="{70+i*88}" y="70" width="6" height="22" rx="2" fill="#8aaac8"/>' for i in range(4))
+            + ''.join(f'<path d="M{(i*41)%360} {(i*29)%100+10}l2 2l-2 2l-2-2z" fill="#fff"/>' for i in range(20)))
+def _y_prokitchen():
+    return ('<rect width="360" height="146" fill="#d8dcd6" opacity=".6"/><rect x="0" y="96" width="360" height="50" fill="#c8ccd2"/><rect x="0" y="92" width="360" height="5" fill="#e8eaee"/>'
+            + ''.join(f'<circle cx="{40+i*56}" cy="88" r="10" fill="#3a3f4a"/><ellipse cx="{40+i*56}" cy="80" rx="14" ry="4" fill="#8a94a0"/>' for i in range(6)) + '<path d="M60 0h240l-20 40H80z" fill="#a8b0ba"/>' + ''.join(f'<path d="M{20+i*40} 50v30" stroke="#5a5f6a"/><path d="M{14+i*40} 80h12" stroke="#5a5f6a" stroke-width="3"/>' for i in range(9)))
+_PLY = {'office': [_y_bank, _y_library, _y_cowork], 'shop': [_y_cafe, _y_mall, _y_nightmarket], 'home': [_y_balcony, _y_terrace],
+        'gov': [_y_gov_front, _y_gov_counter2], 'court': [_y_court_lib, _y_gov_front], 'outdoor': [_y_rain, _y_nightmarket, _y_beach, _y_rooftop],
+        'condo': [_y_rooftop, _y_balcony], 'warehouse': [_y_cold], 'kitchen': [_y_prokitchen, _y_cafe]}
+
 def BG(theme, lay='L'):
     M = 118 if lay == 'L' else 134          # ช่องว่างใต้บับเบิล ระหว่างน้องม้วน/คนกับของหลัก (ไม่ทับของหลัก)
     P = 268 if lay == 'L' else 96           # ข้างคน (ของเล็กวางพื้น)
@@ -1606,8 +1677,8 @@ def BG(theme, lay='L'):
     wl = _wall3(th)
     if WALLMAT == 'window':
         t = ''
-    elif th in _PL and not __import__('os').environ.get('NOPL') and _spick(4, 'pl') != 0:   # v6: 3 ใน 4 ฉากเป็นฉากสถานที่ (4 แบบ/ธีม)
-        opts = [lambda: _PL[th](0), lambda: _PL[th](1)] + _PLX.get(th, [])
+    elif th in _PL and not __import__('os').environ.get('NOPL') and _spick(6, 'pl') != 0:   # v7: 5 ใน 6 ฉากเป็นฉากสถานที่ (6–8 แบบ/ธีม)
+        opts = [lambda: _PL[th](0), lambda: _PL[th](1)] + _PLX.get(th, []) + _PLY.get(th, [])
         t = '<g opacity=".95">' + opts[_spick(len(opts), 'pv')]() + '</g>'
         if th == 'outdoor':
             wl = ''
@@ -4324,7 +4395,7 @@ RECIPES[:0] = [
 # ชุด v74 (เรื่อง 212–215)
 def usdinvoice(x, y=116):
     return doc2(x, y - 36, 'INVOICE $', '#2e8a6a') + f'<circle cx="{x+14}" cy="{y-10}" r="8" fill="#e0b84a"/><text x="{x+14}" y="{y-7}" font-size="9" text-anchor="middle" fill="#7a5a12" font-weight="900">฿</text>'
-def lanterns(x, y=116):
+def lanterns2(x, y=116):
     return f'<path d="M{x-40} {y-60}q40 14 80 0" stroke="#5a5f6a" fill="none"/>' + ''.join(f'<path d="M{x-30+i*20} {y-56+(i%2)*4}v6" stroke="#5a5f6a"/><ellipse cx="{x-30+i*20}" cy="{y-42+(i%2)*4}" rx="7" ry="9" fill="#c0392b"/><rect x="{x-34+i*20}" y="{y-52+(i%2)*4}" width="8" height="2.4" fill="#e0b84a"/><rect x="{x-34+i*20}" y="{y-34+(i%2)*4}" width="8" height="2.4" fill="#e0b84a"/>' for i in range(4))
 def scratchedcar(x, y=146):
     return usedcar(x, y, '#e8eef4') + f'<path d="M{x-22} {y-26}l14 4l10-3l12 5" stroke="#c0392b" stroke-width="1.8" fill="none"/>'
