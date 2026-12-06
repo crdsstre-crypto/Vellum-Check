@@ -4998,6 +4998,41 @@ RECIPES[:0] = [
  ('shop-default-retrial', 'drrelief', (-20, 380), lambda: BG('court', 'L') + big(bigstop(124, 146, 'งดบังคับ'), 124, 0.95) + sign2(226, 'ศาลสั่ง', 'งดบังคับคดีไว้ก่อน', '#2e8a6a')),
 ]
 
+# ชุด v94 (เรื่อง 152–154)
+def openlock(x, y=146, t='3 ปี'):
+    return (shadow(x, y, 22, .14) + f'<rect x="{x-3}" y="{y-40}" width="6" height="40" fill="#8a8f9a"/><rect x="{x-16}" y="{y-3}" width="32" height="3" rx="1.5" fill="#5a5f6a"/>'
+            f'<path d="M{x-10} {y-62}v-12q0-12 12-12t12 12v4" stroke="#8a94a0" stroke-width="5" fill="none" stroke-linecap="round"/>'
+            f'<g filter="{SH}"><rect x="{x-18}" y="{y-64}" width="36" height="28" rx="4" fill="#e8b83a"/></g><circle cx="{x}" cy="{y-53}" r="3.4" fill="#5a3a12"/><rect x="{x-1.4}" y="{y-52}" width="2.8" height="8" fill="#5a3a12"/>'
+            + label(x, y-24, t, bg='#2e8a6a', fg='#fff', fs=6.5))
+def garagehold(x, y=146):
+    return carlift(x, y) + usedcar(x, y-34, '#5a8ac8').replace('<ellipse', '<ellipse opacity="0"', 1) + label(x, y-92, 'ยึดไว้ก่อน', bg='#e07f1f', fg='#fff', fs=6)
+def bigkey(x, y=116, t='คืนแล้ว'):
+    return (f'<circle cx="{x-10}" cy="{y-14}" r="9" fill="none" stroke="#c8a040" stroke-width="4"/><path d="M{x-1} {y-14}h24v6m-6-6v5" stroke="#c8a040" stroke-width="4" fill="none" stroke-linecap="round"/>'
+            + label(x+6, y-32, t, bg='#5a5f6a', fg='#fff', fs=6))
+RECIPES[:0] = [
+ ('bankrupt-auto-discharge-3-years-pause', 'b19auto', (-20, 380), lambda: BG('condo', 'R') + big(openlock(242), 242, 1.05) + sign2(124, 'บุคคลธรรมดา', 'ปลดเองเมื่อครบ 3 ปี', '#2e8a6a')),
+ ('bankrupt-auto-discharge-3-years-pause', 'b19pause', (-20, 380), lambda: BG('gov', 'L') + big(clockwait(124, 146, 'หยุดนับ'), 124, 1.05) + sign2(226, 'ไม่ร่วมมือ', 'หยุดนับได้ ≤ 2 ปี', '#e07f1f')),
+ ('bankrupt-auto-discharge-3-years-pause', 'b19salary', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + wok(112, 118) + coinstacks(146, 118), 124, 1.15) + sign2(226, 'เงินเดือน', 'ต้องเหลือพอกินพอใช้', '#3d7ea6')),
+ ('bankrupt-debtor-duties-travel-penalty', 'b18travel', (-20, 380), lambda: BG('outdoor', 'R') + big(suitcases(250) + label(236, 92, 'ขออนุญาต', bg='#7a5ab0', fg='#fff', fs=6), 242, 1.05) + sign2(124, 'ไปต่างประเทศ', 'ต้องขออนุญาตก่อน', '#7a5ab0')),
+ ('bankrupt-debtor-duties-travel-penalty', 'b18report', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(116, 86, 'รายงานทรัพย์', '#3d7ea6') + stamp(146, 116, '#3d7ea6'), 124, 1.05) + sign2(226, 'ได้ทรัพย์ใหม่', 'ต้องรายงานเป็นหนังสือ', '#3d7ea6')),
+ ('bankrupt-debtor-duties-travel-penalty', 'b18creditor', (-20, 380), lambda: BG('court', 'L') + big(batonpass(124), 124, 1.15) + sign2(226, 'โจทก์ไม่ช่วย', 'ตั้งเจ้าหนี้อื่นแทน', '#e07f1f')),
+ ('debtor-composition-vote', 'cpoffer', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + piechart(96, 70) + label(144, 66, '30%', bg='#e07f1f', fg='#fff', fs=7), 124, 1.05) + sign2(226, 'ขอจ่าย 30%', 'มีใครค้ำบ้าง?', '#e07f1f')),
+ ('debtor-composition-vote', 'cpvote', (-20, 380), lambda: BG('gov', 'R') + big(votebooth(232) + ballotbox(268, 146) + label(250, 52, '¾ ของยอดหนี้', bg='#3d7ea6', fg='#fff', fs=6), 246, 0.95) + sign2(124, 'ต้องได้เสียง', '3 ใน 4 ของยอดหนี้', '#3d7ea6')),
+ ('debtor-composition-vote', 'cpdefault', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + torndoc(110, 84) + gavel(146, 118), 124, 1.15) + sign2(226, 'ผิดนัดประนอมหนี้', 'ขอให้ล้มละลายได้', '#c0392b')),
+ ('debt-time-limit-child-spouse-tax', 'b17spouse', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + rings(232, 118) + doc2(258, 88, 'ใบหย่า', '#7a5ab0'), 240, 1.15) + sign2(124, 'หนี้สามีภรรยา', 'ยืดถึง 1 ปีหลังหย่า', '#7a5ab0')),
+ ('debt-time-limit-child-spouse-tax', 'b17minor', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(118, 146, 56) + babybottle(102, 118) + hourglass(126, 118), 112, 1.2) + sign2(226, 'ผู้เยาว์ไม่มีผู้แทน', 'ยืดถึง 1 ปีหลังมี', '#3d7ea6')),
+ ('debt-time-limit-child-spouse-tax', 'b17tax', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + taxform(118, 118, 'ค่าภาษี') + label(146, 84, '10 ปี', bg='#c0392b', fg='#fff', fs=7), 124, 1.1) + sign2(226, 'ค่าภาษีอากร', 'อายุความ 10 ปี', '#c0392b')),
+ ('retention-right-garage-hold', 'b17garage', (-20, 380), lambda: BG('warehouse', 'L') + big(garagehold(124), 124, 0.95) + sign2(226, 'ค้างค่าซ่อม', 'อู่ยึดรถไว้ได้', '#e07f1f')),
+ ('retention-right-garage-hold', 'b17watch', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + tomorrowcal(240, 118), 240, 1.15) + sign2(124, 'หนี้ยังไม่ถึงกำหนด', 'ยึดหน่วงไม่ได้', '#c0392b')),
+ ('retention-right-garage-hold', 'b17rent', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(194, 146, 58) + bigkey(190, 118), 194, 1.1) + sign2(284, 'คืนของไปแล้ว', 'สิทธิยึดหน่วงจบ', '#5a5f6a')),
+ ('supplier-rehab-plan', 'rhstay', (-20, 380), lambda: BG('office', 'L') + big(shieldbox(118), 124, 1.05) + sign2(226, 'ฟ้องตอนนี้', 'ศาลให้งดไว้ก่อน', '#2e8a6a')),
+ ('supplier-rehab-plan', 'rhclaim', (-20, 380), lambda: BG('kitchen', 'R') + big(daydial(240, '1', 'เดือน', 146, '#3d7ea6'), 240, 1.05) + sign2(124, 'ยื่นขอรับชำระหนี้', 'ภายใน 1 เดือน', '#3d7ea6')),
+ ('supplier-rehab-plan', 'rhplan', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'สัญญาค้ำ', '#c0392b') + stamp(146, 116, '#c0392b'), 124, 1.05) + sign2(226, 'แผนผ่านแล้ว', 'คนค้ำยังต้องรับผิด', '#c0392b')),
+ ('union-dismissal-complaint-lrc-reinstate', 'w51move', (-20, 380), lambda: BG('outdoor', 'L') + big(protestsign(124, 146, 'ร้อง ครส.') + label(124, 90, '60 วัน', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.1) + sign2(226, 'ถูกเลิกจ้างเพราะสหภาพ', 'ร้องภายใน 60 วัน', '#c0392b')),
+ ('union-dismissal-complaint-lrc-reinstate', 'w51back', (-20, 380), lambda: BG('warehouse', 'R') + big(teaktable(240, 146, 60) + hardhat(232, 118) + label(254, 96, 'กลับมาทำงาน', bg='#2e8a6a', fg='#fff', fs=5.6), 240, 1.15) + sign2(124, 'ครส. สั่ง', 'รับกลับเข้าทำงาน', '#2e8a6a')),
+ ('union-dismissal-complaint-lrc-reinstate', 'w51criminal', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 58) + handcuffs(186, 118) + label(214, 92, '① ครส.', bg='#7a5ab0', fg='#fff', fs=6.5), 194, 1.1) + sign2(284, 'จะฟ้องอาญา', 'ต้องร้อง ครส. ก่อน', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

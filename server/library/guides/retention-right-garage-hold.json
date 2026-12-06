@@ -87,8 +87,8 @@
       "panel": {
         "scene": "b17rent",
         "mood": "cross+firm+clip+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "คืนของแล้ว **สิทธิยึดหน่วงจบ**"
       },
       "items": [
