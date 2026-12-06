@@ -115,8 +115,8 @@
       "panel": {
         "scene": "mgsplit",
         "mood": "cheer+relief+none+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "**ไม่เกี่ยวกัน → ขอแยก**"
       },
       "items": [

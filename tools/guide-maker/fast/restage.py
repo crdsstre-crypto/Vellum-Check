@@ -3562,6 +3562,40 @@ RECIPES[:0] = [
  ('court-fee-basics', 'fbexempt', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ขอยกเว้น', '#2e8a6a') + piggy(156, 116), 132, 1.1) + sign2(226, 'ขอยกเว้นค่าธรรมเนียม', 'ยังไม่ต้องจ่าย', '#2e8a6a')),
 ]
 
+# ชุด v54 (เรื่อง 342–348)
+def transdoc(x, y=116):
+    return (f'<g filter="{SH}"><rect x="{x-30}" y="{y-34}" width="26" height="34" rx="1.4" fill="#fff"/><rect x="{x+4}" y="{y-34}" width="26" height="34" rx="1.4" fill="#fffaf0"/></g>'
+            f'<text x="{x-17}" y="{y-24}" font-size="6" text-anchor="middle" fill="#3d7ea6" font-weight="900">EN</text><text x="{x+17}" y="{y-24}" font-size="6" text-anchor="middle" fill="#c0392b" font-weight="900">ไทย</text>'
+            + ''.join(f'<path d="M{x-26} {y-18+i*5}h18M{x+8} {y-18+i*5}h18" stroke="#c8ccd2" stroke-width="1.2"/>' for i in range(3)) + f'<path d="M{x-6} {y-30}h10m-3-3l3 3l-3 3" stroke="#2e8a6a" stroke-width="1.6" fill="none"/>')
+def mergefiles(x, y=116, split=False):
+    a = f'<g filter="{SH}"><rect x="{x-34}" y="{y-26}" width="22" height="26" rx="1.4" fill="#3d7ea6"/><rect x="{x+12}" y="{y-26}" width="22" height="26" rx="1.4" fill="#e07f1f"/></g>'
+    if split:
+        return a + f'<path d="M{x-8} {y-14}h-6m3-3l-3 3l3 3M{x+8} {y-14}h6m-3-3l3 3l-3 3" stroke="#c0392b" stroke-width="1.8" fill="none"/>'
+    return a + f'<path d="M{x-10} {y-14}h6m-3-3l3 3l-3 3M{x+10} {y-14}h-6m3-3l-3 3l3 3" stroke="#2e8a6a" stroke-width="1.8" fill="none"/>'
+RECIPES[:0] = [
+ ('lawyer-withdraws-shop', 'lwquit', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + nameplate(120, 116, 'ทนายความ') + openedenv(154, 116), 132, 1.15) + sign2(226, 'ทนายถอนตัวได้', 'ต้องแจ้งร้านก่อน', '#e07f1f')),
+ ('lawyer-withdraws-shop', 'lwnotice', (-20, 380), lambda: BG('court', 'R') + big(daydial(236, '+', 'เลื่อนนัด', 146, '#3d7ea6'), 236, 0.95) + sign2(124, 'ศาลเลื่อนให้', 'แต่งทนายใหม่', '#3d7ea6')),
+ ('lawyer-withdraws-shop', 'lwnew', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + archivebox(118, 116) + weekendcal(154, 116), 132, 1.1) + sign2(226, 'ส่งต่อทนายใหม่', 'สำนวน วันนัด กำหนดเวลา', '#2e8a6a')),
+ ('foreign-document-translate', 'fdinvoice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + transdoc(132, 116), 132, 1.2) + sign2(226, 'เอกสารต่างประเทศ', 'แปล + รับรอง', '#3d7ea6')),
+ ('foreign-document-translate', 'fdtrans', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(236, 146, 66) + doc2(226, 84, 'แก้ไข', '#c0392b') + stamp(256, 116, '#c0392b'), 236, 0.95) + sign2(124, 'ห้ามขูดลบ', 'ขีดฆ่า + ลงชื่อ', '#c0392b')),
+ ('foreign-document-translate', 'fdpoa', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + magnifier2(124, 116) + nameplate(158, 116, 'พยาน'), 132, 1.12) + sign2(226, 'สงสัยเอกสาร', 'ขอพยานรับรอง', '#7a5ab0')),
+ ('witness-no-show', 'wnempty', (-20, 380), lambda: BG('court', 'L') + big(emptychairs(96, 3), 126, 1.0) + sign2(226, 'พยานไม่มา', 'ศาลตัดสินต่อได้', '#c0392b')),
+ ('witness-no-show', 'wnwarrant', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(236, 146, 66) + govenvelope(224, 116) + handcuffs(256, 116), 236, 1.0) + sign2(124, 'จงใจไม่มา', 'ออกหมายจับได้', '#c0392b')),
+ ('witness-no-show', 'wnprep', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + bigphone2(124, 116, 'พรุ่งนี้ศาลนะ') + govenvelope(156, 116), 132, 1.05) + sign2(226, 'โทรเตือนพยาน', 'มีหมาย + คนสำรอง', '#2e8a6a')),
+ ('court-waits-criminal-case', 'wcshop', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + cashdrawer_open(132, 116), 132, 1.15) + sign2(226, 'ผลคดีอาญาอาจเปลี่ยน', 'ขอรอได้', '#e07f1f')),
+ ('court-waits-criminal-case', 'wcpetition', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + hourglass(224, 116) + doc2(254, 84, 'คดีอาญา', '#c0392b'), 236, 0.95) + sign2(124, 'ศาลแพ่งรอ', 'จนคดีอื่นตัดสิน', '#7a5ab0')),
+ ('court-waits-criminal-case', 'wcresume', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ขอพิจารณาต่อ', '#2e8a6a') + gavel(156, 116), 132, 1.1) + sign2(226, 'คดีอาญาจบแล้ว', 'ขอเริ่มต่อได้', '#2e8a6a')),
+ ('fact-admission-notice', 'faletter', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + envelopes3(132), 132, 1.15) + sign2(226, 'ส่งหนังสือรับรองข้อเท็จจริง', 'ก่อนสืบ ≥ 7 วัน', '#3d7ea6')),
+ ('fact-admission-notice', 'facourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + doc2(226, 84, 'ข้อเท็จจริง', '#2e8a6a') + stamp(256, 116, '#2e8a6a'), 236, 0.95) + sign2(124, 'อีกฝ่ายไม่ตอบ', '= ถือว่ายอมรับ', '#2e8a6a')),
+ ('fact-admission-notice', 'faprep', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + doc2(118, 80, 'สำเนา', '#7a5ab0') + archivebox(156, 116), 132, 1.1) + sign2(226, 'ส่งสำเนา', 'มีต้นฉบับให้ดู', '#7a5ab0')),
+ ('trade-secret-testimony', 'tsrecipe', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(132, 146, 66) + recipebook(122, 116) + lockedfile(156, 116), 132, 1.15) + sign2(226, 'สูตรที่กฎหมายคุ้มครอง', 'ปฏิเสธให้การได้', '#2e8a6a')),
+ ('trade-secret-testimony', 'tscheck', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + gavel(224, 116) + lockedfile(254, 116), 236, 1.0) + sign2(124, 'เหตุฟังไม่ขึ้น', 'ศาลบังคับให้เบิกความ', '#c0392b')),
+ ('trade-secret-testimony', 'tslawyer', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + nameplate(120, 116, 'ทนายความ') + shield(154, 112, '#3d7ea6'), 132, 1.15) + sign2(226, 'ความลับลูกความ', 'ทนายปฏิเสธได้', '#3d7ea6')),
+ ('related-cases-merge', 'mgtwo', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + mergefiles(132, 116), 132, 1.2) + sign2(226, 'คดีเกี่ยวเนื่องกัน', 'ขอรวมพิจารณาได้', '#2e8a6a')),
+ ('related-cases-merge', 'mgpetition', (-20, 380), lambda: BG('office', 'R') + big(teaktable(236, 146, 66) + doc2(226, 84, 'ขอรวมคดี', '#3d7ea6') + deskclock(256, 116), 236, 0.95) + sign2(124, 'ยื่นคำร้อง', 'ก่อนศาลพิพากษา', '#3d7ea6')),
+ ('related-cases-merge', 'mgsplit', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + mergefiles(132, 116, True), 132, 1.2) + sign2(226, 'เรื่องไม่เกี่ยวกัน', 'ขอแยกพิจารณา', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
