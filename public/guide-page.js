@@ -426,7 +426,7 @@
         const ago = n => { const x = new Date(d); x.setDate(x.getDate() - n); return iso(x); };
         const DATES = [['', 'ทุกช่วงเวลา'], [ago(30), '30 วันล่าสุด'], [ago(90), '3 เดือนล่าสุด'], [`${d.getFullYear()}-01-01`, `ปีนี้ (${toTh(d.getFullYear() + 543)})`]];
         const curDate = DATES.find(x => x[0] === sSince) ? sSince : '';
-        const radio = (name, val, label, cur, n) => `<label class="sf-opt"><input type="radio" name="${name}" value="${esc(val)}"${val === cur ? ' checked' : ''}><span>${label}</span>${n != null ? `<em>${toTh(n)}</em>` : ''}</label>`;
+        const radio = (name, val, label, cur, n) => `<label class="sf-opt${n === 0 && val !== cur ? ' zero' : ''}"><input type="radio" name="${name}" value="${esc(val)}"${val === cur ? ' checked' : ''}><span>${label}</span>${n != null ? `<em>${toTh(n)}</em>` : ''}</label>`;
         lastFocus = btn; removeSheet(); lastFocus = btn;
         const bg = document.createElement('div'); bg.className = 'gd-sheet-bg sf-bg';
         bg.innerHTML = `<div class="gd-sheet sf" role="dialog" aria-modal="true" aria-labelledby="sf-t"><div class="gd-grab" aria-hidden="true"></div>
