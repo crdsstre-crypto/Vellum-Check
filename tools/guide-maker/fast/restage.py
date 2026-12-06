@@ -4511,6 +4511,39 @@ RECIPES[:0] = [
  ('deposit-friend-return-money-use', 'b28cash', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(182, 146, 44) + moneyjar(182, 122, 'ฝาก'), 182, 1.05) + sign2(226, 'ฝากเงินใช้ได้', 'แต่ต้องคืนครบ', '#3d7ea6')),
 ]
 
+# ชุด v80 (เรื่อง 194–196)
+def threeplots(x, y=146):
+    g = ''
+    for i, c in enumerate(('#8cc86a', '#9ad078', '#7ab85a')):
+        cx = x - 34 + i * 34
+        g += f'<path d="M{cx-15} {y}l4-16h22l4 16z" fill="{c}" stroke="#5a8a4a"/><text x="{cx}" y="{y-5}" font-size="6" text-anchor="middle" fill="#2a4a1a" font-weight="900">{i+1}</text>'
+    return g + woodsign(x, y - 16, 'จำนองรวม')
+def apron_tag(x, y=116):
+    return f'<path d="M{x-12} {y-30}h24v8l4 22h-32l4-22z" fill="#e8833a"/><path d="M{x-6} {y-30}q6-10 12 0" stroke="#5a5f6a" fill="none" stroke-width="1.6"/><rect x="{x-8}" y="{y-18}" width="16" height="7" rx="1" fill="#fff"/><text x="{x}" y="{y-13}" font-size="3.8" text-anchor="middle" fill="#e07f1f" font-weight="700">ฝึกงาน</text>'
+RECIPES[:0] = [
+ ('multi-land-mortgage-buyer-redeem', 'b27plots', (-20, 380), lambda: BG('outdoor', 'L') + big(threeplots(124), 124, 1.15) + sign2(226, 'หลายแปลงค้ำหนี้ก้อนเดียว', 'ยึดได้เท่าที่จำเป็น', '#3d7ea6')),
+ ('multi-land-mortgage-buyer-redeem', 'b27buy', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '60', 'วัน', 146, '#e07f1f'), 240, 1.05) + sign2(124, 'ธนาคารต้องแจ้ง', 'ล่วงหน้า 60 วัน', '#e07f1f')),
+ ('multi-land-mortgage-buyer-redeem', 'b27redeem', (-20, 380), lambda: BG('office', 'L') + big(teaktable(160, 146, 40) + openedenv(154, 124) + keyonring(170, 124), 160, 1.0) + sign2(226, 'ได้รับหนังสือแล้ว', 'ไถ่ถอนใน 60 วัน', '#2e8a6a')),
+ ('intern-at-shop', 'iscounterwork', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 66) + apron_tag(112, 120) + cashdrawer_open(144, 120), 124, 0.95) + sign2(226, 'ใช้งานเหมือนพนักงาน', '= ลูกจ้าง', '#e07f1f')),
+ ('intern-at-shop', 'isteenshift', (-20, 380), lambda: BG('shop', 'R') + big(bigstop(240, 146, '< 15 ปี'), 240, 0.9) + sign2(124, 'อายุต่ำกว่า 15', 'ห้ามจ้าง', '#c0392b')),
+ ('intern-at-shop', 'isagreement', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ข้อตกลงฝึกงาน', '#3d7ea6') + recipebook(158, 116), 132, 1.05) + sign2(226, 'ทำข้อตกลงฝึกงาน', 'สอนก่อนใช้งาน', '#3d7ea6')),
+ ('heir-wants-share-now', 'hwdebt', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + receiptlong(116, 120) + label(140, 104, 'หนี้ค้าง', bg='#c0392b', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'หนี้มรดกยังค้าง', 'ยังแบ่งไม่ได้', '#c0392b')),
+ ('heir-wants-share-now', 'hwbooks', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + hourglass(230, 120) + coinstacks(258, 120), 240, 1.05) + sign2(124, 'ผู้จัดการมรดก', 'เก็บหนี้ให้เร็วที่สุด', '#e07f1f')),
+ ('heir-wants-share-now', 'hwtrack', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + bigregister(114, 120) + magnifier2(142, 120), 124, 1.05) + sign2(226, 'ทายาทขอดู', 'บัญชีทรัพย์และหนี้', '#3d7ea6')),
+ ('signed-debt-under-threat', 'sdroom', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + doc2(124, 90, 'รับสภาพหนี้', '#c0392b') + label(124, 76, 'ถูกขู่', bg='#c0392b', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'ถูกขู่จนเซ็น', '= โมฆียะ', '#c0392b')),
+ ('signed-debt-under-threat', 'sdletter', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + doc2(232, 86, 'บอกล้าง', '#3d7ea6') + openedenv(260, 120), 240, 1.0) + sign2(124, 'บอกล้าง', 'ทำเป็นหนังสือ', '#3d7ea6')),
+ ('signed-debt-under-threat', 'sdsafe', (-20, 380), lambda: BG('home', 'L') + big(lockeddoor(122), 122, 0.95) + sign2(226, 'อยู่ในห้องปิด', 'อย่าเซ็นอะไร', '#e07f1f')),
+ ('brand-fridge-loan', 'bfdelivery', (-20, 380), lambda: BG('shop', 'L') + big(fridge(124), 124, 1.0) + sign2(226, 'ใช้ฟรีแล้วคืน', '= ยืมใช้คงรูป', '#3d7ea6')),
+ ('brand-fridge-loan', 'bfbrokenfridge', (-20, 380), lambda: BG('shop', 'R') + big(fridge(236, 146, False) + crack(236, 90), 236, 1.0) + sign2(124, 'ใช้ผิดเงื่อนไข', 'รับผิดเต็ม', '#c0392b')),
+ ('brand-fridge-loan', 'bfrecall', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + camera(120, 116) + signtablet(160, 116), 132, 1.05) + sign2(226, 'ตอนคืนตู้', 'เซ็นรับ + ถ่ายรูป', '#2e8a6a')),
+ ('loan-paid-in-goods-compound-interest', 'b26goods', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 60) + box(116, 120, 22, 18) + label(140, 104, 'ราคาตลาด', bg='#3d7ea6', fg='#fff', fs=5.4), 124, 1.15) + sign2(226, 'ได้ของแทนเงิน', 'คิดตามราคาตลาด', '#3d7ea6')),
+ ('loan-paid-in-goods-compound-interest', 'b26compound', (-20, 380), lambda: BG('office', 'R') + big(bigstop(240, 146, 'ห้ามทบ'), 240, 0.9) + sign2(124, 'ดอกค้างไม่ถึงปี', 'ทบต้นไม่ได้', '#c0392b')),
+ ('loan-paid-in-goods-compound-interest', 'b26fees', (-20, 380), lambda: BG('home', 'L') + big(teaktable(182, 146, 44) + receiptlong(182, 122), 182, 1.05) + sign2(226, 'ค่าทำสัญญา', 'ผู้ยืมจ่าย', '#7a5ab0')),
+ ('equipment-lease-breakdown', 'elbrokenmachine', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + espresso(132, 116) + crack(146, 96), 132, 1.15) + sign2(226, 'เสียระหว่างเช่า', 'ผู้ให้เช่าซ่อม', '#e07f1f')),
+ ('equipment-lease-breakdown', 'elcarelog', (-20, 380), lambda: BG('kitchen', 'R') + big(toolbox2(240), 240, 1.4) + sign2(124, 'ซ่อมเล็กน้อย', 'หน้าที่ร้าน', '#3d7ea6')),
+ ('equipment-lease-breakdown', 'elreturncheck', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'คืนเครื่อง'), 126, 1.05) + sign2(226, 'ตอนคืนเครื่อง', 'ถ่ายรูป + เซ็นรับ', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

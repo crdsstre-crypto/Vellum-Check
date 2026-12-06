@@ -125,8 +125,8 @@
       "panel": {
         "scene": "bfrecall",
         "mood": "open+think+cup+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "**เซ็นรับคืน** **ถ่ายรูปตู้**"
       },
       "items": [
