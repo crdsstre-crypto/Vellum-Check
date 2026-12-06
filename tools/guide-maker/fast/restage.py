@@ -6668,6 +6668,63 @@ RECIPES[:0] = [
 ]
 
 
+
+# ชุด o3 (ฉากรุ่นเก่า 7 ธ.ค.)
+RECIPES[:0] = [
+ ('community-check-local-project-corruption', 'n38road', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(196, 146, 60) + doc2(184, 86, 'งบโครงการ', '#3d7ea6'), 196, 1.08) + sign2(124, 'งานท้องถิ่น', 'ชุมชนตรวจได้', '#2e8a6a')),
+ ('community-forest-resource-share', 'n33water', (-20, 380), lambda: BG('outdoor', 'R') + big(pond(196), 196, 1.08) + sign2(124, 'ใช้ทรัพยากร', 'ชุมชนร่วมดูแล', '#2e8a6a')),
+ ('company-debt-director', 'lcshares', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + sharecerts(184, 118) + cashstack(210, 118, 'ค้าง'), 196, 1.08) + sign2(124, 'ค่าหุ้นยังค้าง', 'ถูกเรียกเก็บได้', '#c0392b')),
+ ('company-debt-director', 'lcboard', (-20, 380), lambda: BG('office', 'L') + big(teaktable(78, 146, 60) + nameplate(78, 118, 'กรรมการ'), 78, 1.0)),
+ ('company-merger-employee-transfer', 'w11sign', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 60) + doc2(140, 86, 'ยินยอมย้าย', '#2e8a6a') + certstamp(166, 118), 152, 1.15) + sign2(226, 'ย้ายบริษัทใหม่', 'ต้องยินยอม', '#2e8a6a')),
+ ('company-merger-employee-transfer', 'w11years', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + filetower(196, 118), 196, 1.08) + sign2(124, 'สิทธิเดิม', 'ตามไปทั้งหมด', '#2e8a6a')),
+ ('company-shares-dividends', 'sxoffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 60) + sharecerts(140, 118) + certstamp(166, 118), 152, 1.15) + sign2(226, 'โอนหุ้นระบุชื่อ', 'ทำหนังสือ มีพยาน', '#3d7ea6')),
+ ('company-shares-dividends', 'sxmeeting', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + coinstacks(196, 118), 196, 1.08) + sign2(124, 'ปันผลจ่าย', 'จากกำไรเท่านั้น', '#2e8a6a')),
+ ('company-shares-dividends', 'sxledger', (-20, 380), lambda: BG('office', 'R') + big(teaktable(268, 146, 60) + cashstack(256, 118, 'คืน') + downchart(282, 118), 268, 1.1)),
+ ('competition-order-inspect', 'iqcourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(196, 146, 60) + gavel(184, 118) + doc2(196, 86, 'ฟ้องใน 60 วัน', '#e07f1f'), 196, 1.08) + sign2(124, 'ฟ้องได้ 60 วัน', 'แต่ทำตามไปก่อน', '#e07f1f')),
+ ('competition-order-inspect', 'iqwarehouse', (-20, 380), lambda: BG('warehouse', 'L') + big(sealedcrates(78), 78, 1.0)),
+ ('concert-ticket-resale-fake-qr-scam', 'f37safe', (-20, 380), lambda: BG('home', 'R') + big(teaktable(268, 146, 60) + bigphone2(268, 118, 'รีเซลทางการ'), 268, 1.1)),
+ ('conditional-land-house-built', 'clclaim', (-20, 380), lambda: BG('home', 'R') + big(teaktable(196, 146, 60) + cashstack(196, 118, 'ค่าบ้าน'), 196, 1.08) + sign2(124, 'ค่าบ้าน', 'เรียกคืนได้', '#2e8a6a')),
+ ('conditional-land-house-built', 'clagree', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + doc2(66, 86, 'ข้อตกลงปลูกบ้าน', '#2e8a6a'), 78, 1.0)),
+ ('conditional-promise', 'jxgrad', (-20, 380), lambda: BG('home', 'L') + big(teaktable(152, 146, 60) + gradcap(140, 118) + giftbox(166, 118), 152, 1.15) + sign2(226, 'สอบได้', 'ถึงจะได้ของ', '#2e8a6a')),
+ ('conditional-promise', 'jxcal', (-20, 380), lambda: BG('office', 'L') + big(teaktable(78, 146, 60) + tomorrowcal(78, 118), 78, 1.0)),
+ ('condo-balcony-laundry-rules', 'cbdryer', (-20, 380), lambda: BG('condo', 'L') + big(dryingrack(78), 78, 1.0)),
+ ('condo-committee-call-meeting', 'n33call', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(268, 146, 60) + doc2(256, 86, 'เรียกประชุม 20%', '#3d7ea6'), 268, 1.1)),
+ ('condo-common-fees', 'yqlobby', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(152, 146, 60) + receiptlong(140, 118) + bigkey(166, 118, 'ยังไม่โอน'), 152, 1.15) + sign2(226, 'ห้องยังไม่โอน', 'โครงการจ่ายเอง', '#3d7ea6')),
+ ('condo-common-fees', 'yqland', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(268, 146, 60) + doc2(256, 86, 'ปลอดหนี้', '#2e8a6a') + certstamp(282, 118), 268, 1.1)),
+ ('condo-damage-rebuild', 'rbfire', (-20, 380), lambda: BG('condo', 'L') + big(sootwall(152, 146, 70), 152, 1.15) + sign2(226, 'เสียหายเกินครึ่ง', 'ต้องใช้มติทั้งตึก', '#c0392b')),
+ ('condo-damage-rebuild', 'rbexpro', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(268, 146, 60) + cashstack(256, 118, 'ชดใช้') + coinstacks(282, 118), 268, 1.1)),
+ ('condo-meeting-votes', 'mvbalcony', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(268, 146, 60) + ballotbox(268, 118), 268, 1.1)),
+ ('condo-neighbor-noise-night', 'cnnext', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(78, 146, 60) + bigphone2(78, 118, 'แจ้งนิติบุคคล'), 78, 1.0)),
+ ('condo-pet-ban-rules-change-vote', 'n41vote', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(268, 146, 60) + ballotbox(268, 118), 268, 1.1)),
+ ('condo-registered-land-locked', 'crappeal', (-20, 380), lambda: BG('gov', 'L') + big(daydial(78, '30', 'วัน', 146, '#c0392b'), 78, 1.0)),
+ ('condo-unit-renovation', 'rnbrochure', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(268, 146, 60) + brochure(256, 118, 'ตรงทะเบียน') + certstamp(282, 118), 268, 1.1)),
+ ('condo-upstairs-leak-who-pays', 'cuplumb', (-20, 380), lambda: BG('condo', 'L') + big(toolbox2(78), 78, 1.0)),
+ ('consignment-sale', 'cgshop', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(152, 146, 60) + giftbox(140, 118) + cashstack(166, 118, '฿'), 152, 1.15) + sign2(226, 'ร้านขายในนามตัวเอง', 'แทนเรา', '#3d7ea6')),
+ ('consignment-sale', 'cgcash', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(196, 146, 60) + cashdrawer_open(196, 118), 196, 1.08) + sign2(124, 'ขายได้แล้ว', 'ส่งเงินให้เราจนสิ้น', '#2e8a6a')),
+ ('consignment-sale', 'cgprice', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(78, 146, 60) + cashstack(66, 118, 'ส่วนเกิน') + giftbox(92, 118), 78, 1.0)),
+ ('consignment-sale', 'cglost', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(152, 146, 60) + metalbox(152, 118), 152, 1.15) + sign2(226, 'ของที่ฝากไว้', 'ใช้หลักฝากทรัพย์', '#3d7ea6')),
+ ('consumer-case-recall', 'xqcourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(152, 146, 60) + gavel(140, 118) + doc2(152, 86, 'ข้อเท็จจริงเดิม', '#3d7ea6'), 152, 1.15) + sign2(226, 'ข้อเท็จจริงเดิม', 'ไม่ต้องสืบใหม่', '#3d7ea6')),
+ ('consumer-complaint-shop', 'kjhall', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + gavel(66, 118) + doc2(78, 86, 'มูลนิธิได้รับรอง', '#2e8a6a'), 78, 1.0)),
+ ('consumer-contract-fair-demand-state', 'o34info', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(196, 146, 60) + doc2(184, 86, 'ข้อมูลจริง', '#2e8a6a'), 196, 1.08) + sign2(124, 'ข้อมูลจริง', 'รัฐต้องคุ้มครอง', '#2e8a6a')),
+ ('consumer-group-court-interim-protection', 'o32org', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(196, 146, 60) + handshake2(196, 118), 196, 1.08) + sign2(124, 'ผู้บริโภค', 'รวมตัวตั้งองค์กรได้', '#2e8a6a')),
+ ('contract-case-cross-examine-first', 'cccourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(152, 146, 60) + bigphone2(152, 118, 'แชตเดิม'), 152, 1.15) + sign2(226, 'มีแชต', 'ถามค้านตอนนั้นเลย', '#3d7ea6')),
+ ('contract-case-cross-examine-first', 'ccwin', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + gavel(66, 118) + doc2(78, 86, 'หักล้าง', '#3d7ea6'), 78, 1.0)),
+ ('contract-dispute-mediation-consumer-appeal', 'o25mediate', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + handshake2(196, 118), 196, 1.08) + sign2(124, 'ผู้ไกล่เกลี่ย', 'ไม่ใช่ผู้ตัดสิน', '#3d7ea6')),
+ ('contract-farming-deal', 'kffarm', (-20, 380), lambda: BG('outdoor', 'R') + big(vegcrates(196), 196, 1.08) + sign2(124, 'ข้อเอาเปรียบ', 'ไม่มีผล', '#c0392b')),
+ ('contract-farming-unfair-name-shame', 'o27form', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(196, 146, 60) + doc2(184, 86, 'แบบสัญญารัฐ', '#2e8a6a'), 196, 1.08) + sign2(124, 'มีรูปแบบสัญญา', 'ที่รัฐส่งเสริม', '#2e8a6a')),
+ ('contract-incomplete-terms', 'o8gap', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + doc2(184, 86, 'ส่วนที่ตกลงแล้ว', '#2e8a6a'), 196, 1.08) + sign2(124, 'ข้อเล็กหลุด', 'ส่วนที่ตกลงยังใช้ได้', '#2e8a6a')),
+ ('controlled-bank-executive-pay-cut', 'w37board', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + nameplate(196, 118, 'กรรมการ ธปท.'), 196, 1.08) + sign2(124, 'คำสั่งควบคุม', 'ธปท.ตั้งกรรมการ', '#3d7ea6')),
+ ('controlled-contract-receipt', 'fkhome', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(78, 146, 60) + doc2(66, 86, 'ใบรับประกัน', '#3d7ea6'), 78, 1.0)),
+ ('copied-photo-music', 'cynight', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(196, 146, 60) + handcuffs(196, 118), 196, 1.08) + sign2(124, 'รู้แล้วยังขาย', 'ก็ผิด', '#c0392b')),
+ ('copyright-civil-remedy', 'jxstorage', (-20, 380), lambda: BG('warehouse', 'L') + big(sealedcrates(78), 78, 1.0)),
+ ('court-file-lost-certified-copy', 'cfretry', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + gavel(66, 118) + doc2(78, 86, 'พิจารณาใหม่', '#3d7ea6'), 78, 1.0)),
+ ('court-hearing-report-deal-recorded', 'hrdeal', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + gavel(66, 118) + doc2(78, 86, 'ยอมความ', '#2e8a6a'), 78, 1.0)),
+ ('court-order-perform-third-party', 'o26late', (-20, 380), lambda: BG('home', 'R') + big(teaktable(268, 146, 60) + deskclock(268, 118), 268, 1.1)),
+ ('crypto-forex-investment-group-scam', 'f38check', (-20, 380), lambda: BG('home', 'R') + big(teaktable(268, 146, 60) + bigphone2(268, 118, 'กำไรการันตี!'), 268, 1.1)),
+ ('customer-sues-shop', 'kdstall', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(152, 146, 60) + brochure(152, 118, 'โฆษณา'), 152, 1.15) + sign2(226, 'คำโฆษณา', 'เป็นส่วนหนึ่งของสัญญา', '#3d7ea6')),
+]
+
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
