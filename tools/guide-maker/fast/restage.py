@@ -3209,6 +3209,47 @@ RECIPES[:0] = [
  ('rehab-debtor-statement-summons', 'dsssummon', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + govenvelope(120, 116) + handcuffs(154, 116), 132, 1.2) + sign2(226, 'ขัดขืนหมายเรียก', 'ออกหมายจับได้', '#c0392b')),
 ]
 
+# ชุด v48 (เรื่อง 384–390)
+def checkboard(x, y=146, t='แผนฟื้นฟู'):
+    g = shadow(x, y, 26, .12) + f'<path d="M{x-18} {y}l6-30M{x+18} {y}l-6-30" stroke="#7a5a3a" stroke-width="3"/><g filter="{SH}"><rect x="{x-30}" y="{y-94}" width="60" height="66" rx="3" fill="#fffaf0"/></g><rect x="{x-30}" y="{y-94}" width="60" height="12" rx="3" fill="#3d7ea6"/><text x="{x}" y="{y-85.4}" font-size="6.4" text-anchor="middle" fill="#fff" font-weight="700">{t}</text>'
+    for i in range(4):
+        g += f'<rect x="{x-24}" y="{y-76+i*11}" width="7" height="7" rx="1" fill="#fff" stroke="#8a8f9a"/><path d="M{x-23} {y-72+i*11}l2 2l4-5" stroke="#2e8a6a" stroke-width="1.6" fill="none"/><rect x="{x-13}" y="{y-74+i*11}" width="{30-(i%2)*8}" height="3" rx="1" fill="#c8ccd2"/>'
+    return g
+def downchart(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-24}" y="{y-34}" width="48" height="34" rx="2" fill="#fff"/></g>' + ''.join(f'<rect x="{x-18+i*10}" y="{y-28+i*5}" width="7" height="{24-i*5}" fill="#6aa6d6"/>' for i in range(4)) + f'<path d="M{x-18} {y-30}l30 18" stroke="#c0392b" stroke-width="2"/><path d="M{x+12} {y-12}l-6 0M{x+12} {y-12}l-1-6" stroke="#c0392b" stroke-width="2"/>'
+def fxboard(x, y=146):
+    g = shadow(x, y, 28, .12) + f'<path d="M{x} {y}v-30" stroke="#5a5f6a" stroke-width="3"/><g filter="{SH}"><rect x="{x-32}" y="{y-96}" width="64" height="66" rx="3" fill="#1e2a3a"/></g>'
+    for i, (c, v) in enumerate((('USD', '35.80'), ('EUR', '38.20'), ('JPY', '0.24'), ('CNY', '4.95'))):
+        g += f'<text x="{x-24}" y="{y-80+i*14}" font-size="6.4" fill="#ffe08a" font-weight="700">{c}</text><text x="{x+24}" y="{y-80+i*14}" font-size="6.4" text-anchor="end" fill="#7ae0a0" font-family="monospace">{v}</text>'
+    return g
+def swaparrows(x, y=116):
+    return coins(x - 16, y) + coins(x + 16, y) + f'<path d="M{x-12} {y-30}q12-10 24 0m-4-4l4 4l-5 2" stroke="#2e8a6a" stroke-width="2" fill="none"/><path d="M{x+12} {y-22}q-12 10-24 0m4 4l-4-4l5-2" stroke="#e07f1f" stroke-width="2" fill="none"/>'
+def lockedforklift(x, y=146):
+    return forklift(x) + f'<path d="M{x-30} {y-30}h60" stroke="#8a8f9a" stroke-width="2" stroke-dasharray="3 2"/><rect x="{x-6}" y="{y-36}" width="12" height="10" rx="1.4" fill="#e0b040"/><path d="M{x-4} {y-36}v-4a4 4 0 0 1 8 0v4" stroke="#8a8f9a" stroke-width="1.8" fill="none"/>'
+RECIPES[:0] = [
+ ('rehab-plan-vote', 'rvread', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126), 126, 1.05) + sign2(226, 'แผนฟื้นฟู', 'ต้องมีรายการขั้นต่ำ', '#3d7ea6')),
+ ('rehab-plan-vote', 'rvvote', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(228, 146, 70) + ballotbox(216, 116) + label(248, 106, 'หนี้ 2/3', bg='#7a5ab0', fg='#fff', fs=5.6), 228, 1.0) + sign2(124, 'แต่ละกลุ่ม', 'ข้างมาก + หนี้ 2/3', '#7a5ab0')),
+ ('rehab-plan-vote', 'rvfollow', (-20, 380), lambda: BG('home', 'L') + big(daydial(128, '3', 'เดือน', 146, '#2e8a6a'), 128, 1.35) + sign2(226, 'ผู้บริหารแผน', 'รายงานทุก 3 เดือน', '#2e8a6a')),
+ ('rehab-stay-relief', 'rsstuck', (-20, 380), lambda: BG('warehouse', 'L') + big(lockedforklift(126), 126, 1.1) + sign2(226, 'ทรัพย์ไม่จำเป็นต่อแผน', 'ขอศาลผ่อนได้', '#e07f1f')),
+ ('rehab-stay-relief', 'rsprotect', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + downchart(218, 116), 218, 1.2) + sign2(124, 'หลักประกันราคาตก', 'ขอชดเชยได้', '#c0392b')),
+ ('rehab-stay-relief', 'rslimit', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + hourglass(124, 116) + label(154, 106, '+1 ปี', bg='#3d7ea6', fg='#fff', fs=6.4), 132, 1.15) + sign2(226, 'อายุความครบระหว่างฟื้นฟู', 'ยืดออก 1 ปี', '#3d7ea6')),
+ ('rehab-setoff-fx', 'sfboth', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + swaparrows(132, 116), 132, 1.35) + sign2(226, 'ค้างกันอยู่ก่อน', 'หักกลบได้', '#2e8a6a')),
+ ('rehab-setoff-fx', 'sflate', (-20, 380), lambda: BG('home', 'R') + big(bigstop(238, 146, 'ห้ามหัก'), 238, 0.95) + sign2(124, 'ได้สิทธิหลังศาลสั่ง', 'หักกลบไม่ได้', '#c0392b')),
+ ('rehab-setoff-fx', 'sffx', (-20, 380), lambda: BG('outdoor', 'L') + big(fxboard(126), 126, 1.05) + sign2(226, 'หนี้เงินตราต่างประเทศ', 'คิดเรทวันศาลสั่ง', '#3d7ea6')),
+ ('rehab-plan-amend', 'pacheck', (-20, 380), lambda: BG('office', 'L') + big(daydial(128, '3', 'เดือน', 146, '#3d7ea6'), 128, 1.35) + sign2(226, 'แผนต้องส่ง', 'ภายใน 3 เดือน', '#3d7ea6')),
+ ('rehab-plan-amend', 'paask', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(218, 146, 70) + doc2(206, 80, 'ขอแก้ไขแผน', '#e07f1f') + label(240, 106, '≥ 3 วัน', bg='#e07f1f', fg='#fff', fs=6), 218, 1.1) + sign2(124, 'ยื่นขอแก้แผน', 'ก่อนประชุม ≥ 3 วัน', '#e07f1f')),
+ ('rehab-plan-amend', 'pavote', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(132, 146, 66) + twoforms(132, 116), 132, 1.15) + sign2(226, 'โหวตเรื่องแก้ก่อน', 'แล้วค่อยรับแผน', '#7a5ab0')),
+ ('rehab-missed-claim', 'rmforgot', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + torndoc(132, 116), 132, 1.2) + sign2(226, 'ไม่ยื่นขอรับชำระ', '= หมดสิทธิ', '#c0392b')),
+ ('rehab-missed-claim', 'rmsupply', (-20, 380), lambda: BG('outdoor', 'R') + big(van(218), 218, 1.0) + sign2(124, 'ส่งของหลังศาลสั่ง', 'ไม่ต้องยื่นขอรับชำระ', '#2e8a6a')),
+ ('rehab-missed-claim', 'rmprep', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + newspaper(120, 116, 'ประกาศ') + receiptlong(156, 116), 132, 1.12) + sign2(226, 'ดูประกาศ', 'แยกบิลก่อน–หลัง', '#3d7ea6')),
+ ('rehab-claim-objection', 'rocount', (-20, 380), lambda: BG('gov', 'L') + big(daydial(128, '14', 'วัน', 146, '#e07f1f'), 128, 1.35) + sign2(226, 'โต้แย้งหนี้คนอื่น', 'ภายใน 14 วัน', '#e07f1f')),
+ ('rehab-claim-objection', 'roresult', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + magnifier(218, 116), 218, 1.15) + sign2(124, 'มีคนโต้แย้ง', 'สอบสวนแล้วสั่ง', '#3d7ea6')),
+ ('rehab-claim-objection', 'rosecured', (-20, 380), lambda: BG('home', 'L') + big(safe(126), 126, 1.05) + sign2(226, 'เจ้าหนี้มีประกัน', 'ไม่ยื่นก็ได้', '#2e8a6a')),
+ ('rehab-planner-removal', 'prstall', (-20, 380), lambda: BG('outdoor', 'L') + big(shopclosed(124, 146, 84), 124, 1.0) + sign2(226, 'ไม่ทำตามแผน', 'ขอศาลปลดได้', '#c0392b')),
+ ('rehab-planner-removal', 'prend', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + nameplate(218, 116, 'ตำแหน่งว่าง'), 218, 1.15) + sign2(124, 'ตาย ลาออก ศาลปลด', 'พ้นตำแหน่ง', '#5a5f6a')),
+ ('rehab-planner-removal', 'prnew', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + gavel(124, 116) + nameplate(156, 116, 'ศาลตั้ง'), 132, 1.15) + sign2(226, 'เลือกใหม่ 2 ครั้งไม่ได้', 'ศาลตั้งให้', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
