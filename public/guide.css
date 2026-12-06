@@ -3856,3 +3856,21 @@ html.gd-dark body .gd-flags .gd-flag small { color: #F2B0A6; background: rgba(24
 /* v224 แผ่นตัวบทโหมดมืด: กล่องอธิบายไฮไลต์อ่านออก */
 html.gd-dark body .gd-hlq, .gd-sheet.sx.dark .gd-hlq { background: rgba(120, 150, 235, .10) !important; border-color: rgba(140, 170, 245, .28) !important; color: #C9D4E8 !important; }
 html.gd-dark body .gd-hlq .gd-hl, .gd-sheet.sx.dark .gd-hlq .gd-hl { color: #FFE4BF !important; background: rgba(245, 154, 50, .18) !important; }
+/* ===== v225 แผ่นตัวบท: แบ่งส่วนให้ชัด (เส้นคั่น/กล่อง) ===== */
+.gd-sheet.sx { --sx-ln: #E3E8EE; --sx-ln2: #CBD3DD; --sx-bx: #F7F9FB; }
+.gd-sheet.sx.dark, html.gd-dark .gd-sheet.sx { --sx-ln: rgba(148, 170, 200, .16); --sx-ln2: rgba(148, 170, 200, .32); --sx-bx: rgba(255, 255, 255, .035); }
+.gd-sheet.sx .sx-blocks { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--sx-ln2); }
+.gd-sheet.sx .sx-doc { margin-top: 18px !important; padding-top: 16px !important; border-top: 2px solid var(--sx-ln2) !important; }
+.gd-sheet.sx .sx-dh { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--sx-ln); }
+.gd-sheet.sx .sx-dc { border: 1px solid var(--sx-ln2) !important; box-shadow: inset 3px 0 0 #E8791A; }
+.gd-sheet.sx .sx-dbtns { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--sx-ln2); }
+.gd-sheet.sx .sx-dtrust { gap: 0 !important; margin-top: 14px !important; padding: 0 !important; border: 1px solid var(--sx-ln2) !important; border-radius: 12px; overflow: hidden; background: var(--sx-bx); }
+.gd-sheet.sx .sx-dtrust > span { padding: 10px 12px; border-bottom: 1px solid var(--sx-ln); }
+.gd-sheet.sx .sx-dtrust > span:nth-child(odd) { border-right: 1px solid var(--sx-ln); }
+.gd-sheet.sx .sx-dtrust > span:nth-last-child(-n+2) { border-bottom: 0; }
+.gd-sheet.sx .sx-dtrust i { font-weight: 700; letter-spacing: .02em; margin-bottom: 3px !important; }
+.gd-sheet.sx .sx-dnote { margin-top: 12px !important; padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--sx-ln2); }
+.gd-sheet.sx .sx-ai { margin-top: 16px !important; padding: 12px 0 2px; border-top: 1px solid var(--sx-ln2); }
+.gd-sheet.sx .gd-sbtns { border-top: 1px solid var(--sx-ln2); }
+.gd-sheet.sx .gd-sbtns .p { background: linear-gradient(135deg, #FFB25E, #E8791A) !important; border-color: transparent !important; color: #2A1606 !important; font-weight: 800; }
+.gd-sheet.sx .gd-sbtns .sx-pdfb { font-weight: 700; border: 1px solid var(--sx-ln2) !important; }
