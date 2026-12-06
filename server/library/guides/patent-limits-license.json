@@ -77,8 +77,8 @@
       "panel": {
         "scene": "uhfactory",
         "mood": "palm+laugh+gear+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่ผลิต ไม่ขาย = **ขอใช้สิทธิ**ได้"
       },
       "items": [

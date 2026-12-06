@@ -77,8 +77,8 @@
       "panel": {
         "scene": "xqoffice",
         "mood": "scratch+wink+folder+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ยักย้ายทรัพย์ **ผู้ถือหุ้นรับผิด**ได้"
       },
       "items": [
