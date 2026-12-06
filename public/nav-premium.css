@@ -116,3 +116,5 @@ html body nav.np-tabs:not(.in-top) .gd-theme { box-shadow: -18px 0 14px 4px var(
 html body .lb-topnav > nav.np-tabs.in-top > a[aria-current="page"], html.gd-dark body .lb-topnav > nav.np-tabs.in-top > a[aria-current="page"], html body nav.np-tabs > a[aria-current="page"], html.gd-dark body nav.np-tabs > a[aria-current="page"] {
   background: linear-gradient(135deg, #FFB35C, #F08A24) !important; color: #2A1606 !important; -webkit-text-fill-color: #2A1606 !important; opacity: 1 !important; }
 html body nav.np-tabs > a[aria-current="page"] * { color: #2A1606 !important; }
+/* v10 แท็บมือถือคลัง: ป้าย "ใหม่" บนเรียนรู้ ให้คนใหม่เห็น */
+html body nav.lb-subnav.np-tabs > a .lb-new { display: inline-grid !important; place-items: center; margin-left: 2px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; line-height: 1.5; color: #2A1606; background: linear-gradient(135deg, #FFC27A, #F29A3E); }

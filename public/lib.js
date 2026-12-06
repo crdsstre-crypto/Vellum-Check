@@ -209,7 +209,7 @@
     document.querySelectorAll('.lb-topnav a, .lb-subnav a').forEach(a => a.removeAttribute('aria-current'));
     const sel = { home: '.lb-topnav a[href="/library"]', browse: '.lb-topnav a[href="/library?browse=1"]', saved: '.lb-topnav a[href="/library?saved=1"]', admin: '.lb-admin-link' }[which];
     if (sel) document.querySelector(sel)?.setAttribute('aria-current', 'page');
-    const h = { home: '/library', browse: '/library?browse=1', saved: '/library?saved=1', admin: '/library/admin' }[which] || '/library?browse=1';
+    const h = { home: '/library', browse: '/library?browse=1', saved: '/library?saved=1', admin: '/library/admin' }[which] || '/library';
     if (h) document.querySelector(`.lb-subnav a[href="${h}"]`)?.setAttribute('aria-current', 'page');
   }
 
