@@ -4352,6 +4352,37 @@ RECIPES[:0] = [
  ('loan-contract-inflated-amount-interest', 'b46proof', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(110, 146, 60) + receiptlong(104, 116) + stamp(126, 116, '#2e8a6a'), 110, 1.15) + sign2(226, 'ใช้หนี้แล้ว', 'ขอใบรับลงชื่อ', '#2e8a6a')),
 ]
 
+# ชุด v75 (เรื่อง 209–212)
+def jointbook(x, y=116, empty=True):
+    g = (f'<g filter="{SH}"><rect x="{x-20}" y="{y-28}" width="40" height="28" rx="2" fill="#2e6a8e"/></g><rect x="{x-16}" y="{y-24}" width="32" height="20" rx="1" fill="#eaf4fb"/>'
+         f'<text x="{x}" y="{y-16}" font-size="4.6" text-anchor="middle" fill="#2e6a8e" font-weight="700">บัญชีร่วม</text><text x="{x}" y="{y-8}" font-size="6.4" text-anchor="middle" fill="{"#c0392b" if empty else "#2e8a6a"}" font-weight="900">{"0.00" if empty else "½ : ½"}</text>')
+    return g
+def wrench_box(x, y=116):
+    return box(x - 8, y, 30, 22) + f'<path d="M{x+14} {y-30}l14 14" stroke="#8a94a0" stroke-width="4" stroke-linecap="round"/><circle cx="{x+12}" cy="{y-32}" r="5" fill="none" stroke="#8a94a0" stroke-width="3"/>'
+RECIPES[:0] = [
+ ('joint-bank-account-withdraw-death', 'b43drain', (-20, 380), lambda: BG('home', 'L') + big(teaktable(110, 146, 60) + jointbook(110, 116), 110, 1.2) + sign2(226, 'บัญชีร่วม', 'สันนิษฐานส่วนเท่ากัน', '#3d7ea6')),
+ ('joint-bank-account-withdraw-death', 'b43unequal', (-20, 380), lambda: BG('office', 'R') + big(teaktable(246, 146, 60) + coinstacks(236, 116) + receiptlong(262, 116), 246, 1.05) + sign2(124, 'ใส่เงินไม่เท่ากัน', 'พิสูจน์ได้', '#e07f1f')),
+ ('joint-bank-account-withdraw-death', 'b43death', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(110, 146, 60) + jointbook(110, 116, False), 110, 1.2) + sign2(226, 'ส่วนของผู้ตาย', 'เป็นมรดก', '#5a5f6a')),
+ ('funeral-costs-reclaim-from-estate', 'b42who', (-20, 380), lambda: BG('home', 'L') + big(teaktable(110, 146, 60) + candles(110, 116), 110, 1.25) + sign2(226, 'คนได้มรดกมากสุด', 'ต้องจัดงานศพ', '#5a5f6a')),
+ ('funeral-costs-reclaim-from-estate', 'b42advance', (-20, 380), lambda: BG('office', 'R') + big(teaktable(246, 146, 60) + receiptlong(236, 116) + label(262, 104, 'คืนก่อน', bg='#2e8a6a', fg='#fff', fs=5.6), 246, 1.1) + sign2(124, 'ออกค่าทำศพไปก่อน', 'ได้คืนก่อนหนี้อื่น', '#2e8a6a')),
+ ('funeral-costs-reclaim-from-estate', 'b42debt', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(110, 146, 60) + doc2(110, 86, 'จำนอง', '#c0392b') + label(110, 76, 'อันดับ 1', bg='#c0392b', fg='#fff', fs=5.4), 110, 1.1) + sign2(226, 'หนี้จำนอง', 'ได้ก่อนค่าทำศพ', '#c0392b')),
+ ('pay-debt-with-goods', 'gdhandover', (-20, 380), lambda: BG('home', 'L') + big(teaktable(122, 146, 66) + wrench_box(118, 122), 122, 1.0) + sign2(226, 'ยอมรับของแทนเงิน', '= หนี้เดิมจบ', '#2e8a6a')),
+ ('pay-debt-with-goods', 'gdbroken', (-20, 380), lambda: BG('warehouse', 'R') + big(teaktable(240, 146, 62) + crackedtv(240, 116), 240, 1.15) + sign2(124, 'ของชำรุด', 'รับผิดแบบผู้ขาย', '#e07f1f')),
+ ('pay-debt-with-goods', 'gdcheque', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + bigcheque2(132, 116, 'ขึ้นเงินแล้ว'), 132, 1.15) + sign2(226, 'จ่ายเป็นเช็ค', 'ขึ้นเงินได้หนี้ถึงจบ', '#3d7ea6')),
+ ('renounce-inheritance-avoid-debt-rules', 'b41debt', (-20, 380), lambda: BG('home', 'L') + big(teaktable(110, 146, 60) + doc2(110, 90, 'สละมรดก', '#7a5ab0'), 110, 1.0) + sign2(226, 'สละมรดก', 'ทำเป็นหนังสือ', '#7a5ab0')),
+ ('renounce-inheritance-avoid-debt-rules', 'b41partial', (-20, 380), lambda: BG('gov', 'R') + big(bigstop(244, 146, 'ถอนไม่ได้'), 244, 0.9) + sign2(124, 'สละบางส่วนไม่ได้', 'และถอนคืนไม่ได้', '#c0392b')),
+ ('renounce-inheritance-avoid-debt-rules', 'b41creditor', (-20, 380), lambda: BG('court', 'L') + big(teaktable(110, 146, 60) + gavel(104, 116) + torndoc(128, 116), 110, 1.15) + sign2(226, 'สละหนีเจ้าหนี้', 'อาจถูกเพิกถอน', '#e07f1f')),
+ ('heirs-split-estate-sibling-keeps-house', 'b40share', (-20, 380), lambda: BG('home', 'L') + big(teaktable(110, 146, 60) + fourcards(110, 116), 110, 1.1) + sign2(226, 'ทายาทด้วยกัน', 'สันนิษฐานส่วนเท่ากัน', '#3d7ea6')),
+ ('heirs-split-estate-sibling-keeps-house', 'b40keep', (-20, 380), lambda: BG('outdoor', 'R') + big(teaktable(246, 146, 60) + fourcards(246, 116), 246, 1.0) + sign2(124, 'แยกส่วน', 'หรือขายแบ่งเงิน', '#e07f1f')),
+ ('heirs-split-estate-sibling-keeps-house', 'b40deadline', (-20, 380), lambda: BG('court', 'L') + big(daydial(150, '1', 'ปี', 146, '#c0392b'), 150, 1.0) + sign2(226, 'คดีมรดก', 'ฟ้องภายใน 1 ปี', '#c0392b')),
+ ('equipment-sold-twice', 'stpaid', (-20, 380), lambda: BG('shop', 'L') + big(lathe2(126), 126, 1.15) + sign2(226, 'จ่ายแล้ว', 'แต่ยังไม่ได้ครอง', '#e07f1f')),
+ ('equipment-sold-twice', 'stloaded', (-20, 380), lambda: BG('outdoor', 'R') + big(pickup(232) + label(232, 80, 'ครองก่อน', bg='#2e8a6a', fg='#fff', fs=6), 232, 1.0) + sign2(124, 'ใครครองก่อนสุจริต', 'ได้ของไป', '#2e8a6a')),
+ ('equipment-sold-twice', 'strefund', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + moneybag(122, 116, 'คืน') + label(156, 104, '+ ดอก', bg='#2e8a6a', fg='#fff', fs=6), 132, 1.15) + sign2(226, 'เงินคืน + ดอกเบี้ย', '+ ค่าเสียหาย', '#3d7ea6')),
+ ('order-by-unauthorized-staff', 'soyard', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(132, 146, 66) + receiptlong(116, 116) + receiptlong(140, 116) + stamp(162, 116, '#2e8a6a'), 132, 1.1) + sign2(226, 'จ่ายทุกบิล', '= ยอมให้เขาสั่ง', '#2e8a6a')),
+ ('order-by-unauthorized-staff', 'sodenied', (-20, 380), lambda: BG('office', 'R') + big(bigstop(244, 146, 'ไม่รับรอง'), 244, 0.9) + sign2(124, 'บริษัทไม่รับรอง', 'ตัวแทนรับผิดเอง', '#c0392b')),
+ ('order-by-unauthorized-staff', 'sopo', (-20, 380), lambda: BG('shop', 'L') + big(checkboard(126, 146, 'ผู้มีอำนาจสั่ง'), 126, 1.05) + sign2(226, 'ขอรายชื่อ', 'ผู้มีอำนาจสั่งซื้อ', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

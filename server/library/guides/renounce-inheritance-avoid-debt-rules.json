@@ -77,8 +77,8 @@
       "panel": {
         "scene": "b41creditor",
         "mood": "cross+firm+shield+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "สละหนีเจ้าหนี้ **อาจถูกเพิกถอน**"
       },
       "items": [

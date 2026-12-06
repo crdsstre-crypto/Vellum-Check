@@ -125,8 +125,8 @@
       "panel": {
         "scene": "gdcheque",
         "mood": "cross+star+pen+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "**เช็คขึ้นเงินได้** หนี้ถึงจบ"
       },
       "items": [

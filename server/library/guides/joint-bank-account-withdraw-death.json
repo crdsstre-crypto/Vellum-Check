@@ -82,8 +82,8 @@
       "panel": {
         "scene": "b43death",
         "mood": "cross+firm+shield+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ส่วนของผู้ตาย **เป็นมรดก**"
       },
       "items": [
