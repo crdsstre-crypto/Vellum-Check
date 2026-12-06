@@ -82,8 +82,8 @@
       "panel": {
         "scene": "o52mistake",
         "mood": "thumb+firm+clip+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "สำคัญผิดตัว **ภายใน 90 วัน**"
       },
       "items": [

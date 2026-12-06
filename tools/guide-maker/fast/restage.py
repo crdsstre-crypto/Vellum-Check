@@ -5454,6 +5454,37 @@ RECIPES[:0] = [
  ('sso-order-appeal-labour-court', 'w22stay', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + sso_card(116, 118) + label(142, 92, 'ยังไม่ทุเลา', bg='#7a5ab0', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ยื่นอุทธรณ์', 'ไม่ทุเลาคำสั่งเอง', '#7a5ab0')),
 ]
 
+# ชุด v110 (เรื่อง 87–89)
+def slopewater(x, y=146):
+    return (f'<path d="M{x-50} {y}v-46l100 40v6z" fill="#7ab86a"/><path d="M{x-50} {y-46}l100 40" stroke="#5a9a4a" stroke-width="2"/>'
+            f'<path d="M{x-40} {y-38}q20 10 40 14t44 16" stroke="#5aa8d8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M{x+26} {y-12}l10 4l-4-9" stroke="#3a88c8" stroke-width="2.4" fill="none"/>')
+RECIPES[:0] = [
+ ('notice-by-line-chat-legal-effect', 'f54lease', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'แจ้งเลิกเช่าทางไลน์'), 124, 1.05) + sign2(226, 'บอกกล่าวทางไลน์', 'ใช้ได้', '#2e8a6a')),
+ ('notice-by-line-chat-legal-effect', 'f54debt', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'แคปแชต', '#3d7ea6') + receiptprinter(258, 118), 240, 1.1) + sign2(124, 'ข้อความเรียกดูได้', 'ถือว่าเป็นหนังสือ', '#3d7ea6')),
+ ('neighbor-landfill-flood-drain', 'nlslope', (-20, 380), lambda: BG('outdoor', 'L') + big(slopewater(124) + label(104, 84, 'ไหลตามธรรมชาติ', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.1) + sign2(226, 'น้ำไหลตามธรรมชาติ', 'ที่ต่ำต้องรับน้ำ', '#3d7ea6')),
+ ('neighbor-landfill-flood-drain', 'nldrain', (-20, 380), lambda: BG('outdoor', 'R') + big(water(206, 278, 132) + drain(242, 146) + label(242, 110, 'ขอทางระบาย', bg='#e07f1f', fg='#fff', fs=6), 242, 1.15) + sign2(124, 'น้ำท่วมเสียหาย', 'ขอทำทางระบายได้', '#e07f1f')),
+ ('father-register-child-mother-refuses', 'o54notice', (-20, 380), lambda: BG('home', 'L') + big(daydial(124, '60', 'วัน', 146, '#7a5ab0'), 124, 1.1) + sign2(226, 'แม่ไม่ตอบใน 60 วัน', 'ถือว่าไม่ยินยอม', '#7a5ab0')),
+ ('father-register-child-mother-refuses', 'o54final', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'จดทะเบียนรับบุตร', '#2e8a6a') + stamp(214, 116, '#2e8a6a'), 194, 0.9) + sign2(284, 'จดทะเบียนแล้ว', 'ถอนไม่ได้', '#2e8a6a')),
+ ('alluvial-land-bad-faith-build', 'n28bank', (-20, 380), lambda: BG('home', 'L') + big(landplot2(124, 100, 'ที่งอกริมน้ำ') + water(74, 174, 140), 124, 1.0) + sign2(226, 'ที่งอกริมตลิ่ง', 'เป็นของเจ้าของที่ติดตลิ่ง', '#2e8a6a')),
+ ('alluvial-land-bad-faith-build', 'n28island', (-20, 380), lambda: BG('gov', 'R') + big(boat(240) + label(240, 92, 'เกาะ = ของแผ่นดิน', bg='#3d7ea6', fg='#fff', fs=5.6), 240, 1.05) + sign2(124, 'เกาะกลางแม่น้ำ', 'เป็นของแผ่นดิน', '#3d7ea6')),
+ ('alluvial-land-bad-faith-build', 'n28shed', (-20, 380), lambda: BG('court', 'L') + big(tinshed(160, 146, 68) + label(194, 94, 'ต้องรื้อคืน', bg='#c0392b', fg='#fff', fs=6), 194, 0.85) + sign2(284, 'สร้างโดยไม่สุจริต', 'ต้องรื้อคืน', '#c0392b')),
+ ('union-member-retaliation-crime', 'w21threat', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 60) + megaphone(124, 118) + label(124, 84, 'ห้ามขู่', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'ขู่ให้เข้า/ออกสหภาพ', 'มีความผิด', '#c0392b')),
+ ('union-member-retaliation-crime', 'w21merge', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 64) + handshake2(124, 118) + label(124, 86, 'ควบรวม', bg='#3d7ea6', fg='#fff', fs=6.5), 124, 1.05) + sign2(226, 'นายจ้างเดียวกัน', 'ควบรวมสหภาพได้', '#3d7ea6')),
+ ('neighbor-septic-pit-boundary', 'nsmeasure', (-20, 380), lambda: BG('home', 'L') + big(pit(110, 146, 50) + fence(140, 176, 146, '#9a6a3a') + label(124, 112, 'ห่าง ≥ 2 เมตร', bg='#e07f1f', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'หลุมโสโครก', 'ห่างแนวเขต 2 เมตร', '#e07f1f')),
+ ('neighbor-septic-pit-boundary', 'nsseep', (-20, 380), lambda: BG('condo', 'R') + big(fence(204, 280, 146, '#9a6a3a') + drips(236, 120, 3) + label(242, 104, 'ต้องกันซึม', bg='#c0392b', fg='#fff', fs=6), 242, 1.15) + sign2(124, 'ขุดใกล้แนวเขต', 'ต้องกันน้ำซึม', '#c0392b')),
+ ('farm-tenant-dies-sold-sublease', 'n27sold', (-20, 380), lambda: BG('outdoor', 'L') + big(ricefield2(124) + label(124, 92, 'ผู้เช่าทำต่อได้', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'ขายนาแล้ว', 'ผู้เช่ายังเช่าต่อได้', '#2e8a6a')),
+ ('farm-tenant-dies-sold-sublease', 'n27sub', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'สัญญาเช่านา', '#2e8a6a') + label(214, 104, 'ครบฤดู', bg='#2e8a6a', fg='#fff', fs=6), 194, 0.9) + sign2(284, 'เช่าช่วงครบฤดู', 'ขอเป็นผู้เช่าได้', '#2e8a6a')),
+ ('deny-paternity-husband-one-year', 'o53apart', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + rings(112, 118) + babybottle(142, 118), 124, 1.2) + sign2(226, 'เกิดระหว่างสมรส', 'ถือว่าเป็นลูกสามี', '#7a5ab0')),
+ ('deny-paternity-husband-one-year', 'o53registered', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + doc2(232, 86, 'สูติบัตร', '#3d7ea6') + label(256, 100, 'แจ้งเกิดเอง', bg='#c0392b', fg='#fff', fs=5.6), 240, 1.05) + sign2(124, 'แจ้งเกิดเองว่าเป็นลูก', 'ฟ้องปฏิเสธไม่ได้', '#c0392b')),
+ ('deny-paternity-husband-one-year', 'o53deadline', (-20, 380), lambda: BG('kitchen', 'L') + big(daydial(194, '1', 'ปี', 146, '#e07f1f'), 194, 0.9) + sign2(284, 'ฟ้องไม่รับเป็นลูก', 'ใน 1 ปีนับแต่รู้', '#e07f1f')),
+ ('account-used-to-order-app-mistake-cancel', 'f53typo', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'สั่งผิด กดยกเลิก'), 124, 1.05) + sign2(226, 'กรอกผิด', 'แจ้งทันที ถอนได้', '#2e8a6a')),
+ ('selling-obscene-clips-group-online', 'f52sell', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + lockedfile(112, 118) + handcuffs(146, 118) + label(124, 84, 'ห้ามขาย', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'ขายสิ่งลามก', 'จำคุก ≤ 3 ปี', '#c0392b')),
+ ('selling-obscene-clips-group-online', 'f52link', (-20, 380), lambda: BG('warehouse', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 118, 'แชร์แหล่งซื้อ'), 240, 1.05) + sign2(124, 'บอกแหล่งซื้อ', 'ก็มีความผิด', '#c0392b')),
+ ('marriage-fraud-duress-annulment', 'o52fraud', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + rings(112, 118) + torndoc(132, 84), 124, 1.15) + sign2(226, 'ถูกหลอกถึงขนาด', 'สมรสเป็นโมฆียะ', '#7a5ab0')),
+ ('marriage-fraud-duress-annulment', 'o52duress', (-20, 380), lambda: BG('court', 'R') + big(daydial(240, '1', 'ปี', 146, '#c0392b'), 240, 1.05) + sign2(124, 'ถูกข่มขู่', 'เพิกถอนใน 1 ปีหลังพ้นภัย', '#c0392b')),
+ ('marriage-fraud-duress-annulment', 'o52mistake', (-20, 380), lambda: BG('office', 'L') + big(teaktable(194, 146, 64) + rings(184, 118) + label(212, 100, '90 วัน', bg='#e07f1f', fg='#fff', fs=6.5), 194, 0.95) + sign2(284, 'สำคัญผิดตัวคู่สมรส', 'เพิกถอนใน 90 วัน', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
