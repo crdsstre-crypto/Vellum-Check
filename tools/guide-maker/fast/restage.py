@@ -3364,6 +3364,44 @@ RECIPES[:0] = [
  ('bankrupt-claim-objection', 'boprep', (-20, 380), lambda: BG('home', 'L') + big(daydial(128, '14', 'วัน', 146, '#e07f1f'), 128, 1.3) + sign2(226, 'รวมหลักฐาน', 'คัดค้านใน 14 วัน', '#e07f1f')),
 ]
 
+# ชุด v51 (เรื่อง 363–369)
+def bigcheque2(x, y=116, note='', crossed=False):
+    g = (f'<g filter="{SH}"><rect x="{x-30}" y="{y-24}" width="60" height="24" rx="2" fill="#eaf6ee"/></g><rect x="{x-30}" y="{y-24}" width="60" height="5" rx="2" fill="#2e8a6a"/>'
+         f'<text x="{x-26}" y="{y-13}" font-size="4.4" fill="#2e6a4a" font-weight="700">เช็ค</text><path d="M{x-26} {y-8}h30M{x+8} {y-8}h16" stroke="#9ab8a6" stroke-width="1"/><path d="M{x+6} {y-14}q4-4 8 0t8 0" stroke="#3d7ea6" fill="none" stroke-width=".9"/>')
+    if crossed:
+        g += f'<path d="M{x-14} {y-24}l-8 24M{x-6} {y-24}l-8 24" stroke="#c0392b" stroke-width="1.3"/>'
+    if note:
+        g += f'<rect x="{x-2}" y="{y-36}" width="34" height="10" rx="2" fill="#c0392b"/><text x="{x+15}" y="{y-29}" font-size="5" text-anchor="middle" fill="#fff" font-weight="700">{note}</text>'
+    return g
+def handshake2(x, y=116):
+    return (f'<path d="M{x-30} {y-10}h14l10-8h8" stroke="#3d7ea6" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M{x+30} {y-10}h-14l-10-8h-6" stroke="#e07f1f" stroke-width="9" stroke-linecap="round" fill="none"/>'
+            f'<ellipse cx="{x}" cy="{y-18}" rx="10" ry="6" fill="#f2c8a0"/><path d="M{x-6} {y-21}v6M{x-2} {y-22}v7M{x+2} {y-22}v7M{x+6} {y-21}v6" stroke="#d8a878" stroke-width=".9"/>')
+def tombstone_frame(x, y=116):
+    return f'<path d="M{x} {y}v-4M{x-10} {y}h20" stroke="#5a4a3a" stroke-width="2.4"/><g filter="{SH}"><rect x="{x-14}" y="{y-38}" width="28" height="34" rx="2" fill="#2a2a32"/></g><rect x="{x-10}" y="{y-34}" width="20" height="26" fill="#d8d8d8"/><circle cx="{x}" cy="{y-25}" r="5" fill="#9a9a9a"/><path d="M{x-7} {y-10}q7-10 14 0" fill="#9a9a9a"/><path d="M{x-14} {y-38}l6 6M{x+14} {y-38}l-6 6" stroke="#2a2a32" stroke-width="3"/>'
+RECIPES[:0] = [
+ ('cheque-expired-debt-remains', 'cedrawer', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + bigcheque2(124, 116, 'ขาดอายุ') + receiptlong(160, 116), 132, 1.15) + sign2(226, 'เช็คหมดสิทธิ', '≠ หนี้ค่าของหาย', '#e07f1f')),
+ ('cheque-expired-debt-remains', 'cepause', (-20, 380), lambda: BG('office', 'R') + big(teaktable(236, 146, 66) + hourglass(224, 116) + nameplate(254, 116, 'คนนั้น'), 236, 0.95) + sign2(124, 'อายุความสะดุดกับใคร', 'มีผลแค่คนนั้น', '#7a5ab0')),
+ ('cheque-expired-debt-remains', 'ceprep', (-20, 380), lambda: BG('home', 'L') + big(checkboard(126, 146, 'กันเช็คหมดอายุ'), 126, 1.05) + sign2(226, 'ขึ้นเงินเร็ว', 'เก็บใบส่งของไว้', '#2e8a6a')),
+ ('limited-partner-rival-shop', 'lrrival', (-20, 380), lambda: BG('outdoor', 'L') + big(twoshops(124), 126, 0.95) + sign2(226, 'หุ้นส่วนจำกัดความรับผิด', 'เปิดร้านแข่งได้', '#e07f1f')),
+ ('limited-partner-rival-shop', 'lrsell', (-20, 380), lambda: BG('office', 'R') + big(teaktable(226, 146, 70) + sharecerts(214, 116) + coins(248, 116), 226, 1.05) + sign2(124, 'โอนหุ้นของตัวเอง', 'ไม่ต้องขอใคร', '#3d7ea6')),
+ ('limited-partner-rival-shop', 'lrdeal', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + handshake2(124, 116) + doc2(160, 80, 'ข้อจำกัด', '#2e8a6a'), 132, 1.1) + sign2(226, 'ตกลงข้อห้าม', 'เขียนไว้ก่อน', '#2e8a6a')),
+ ('lost-cheque-notify', 'lcstolen', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + openedenv(120, 116) + bigphone2(154, 116, 'เช็คหาย!'), 132, 1.15) + sign2(226, 'เช็คหาย/ถูกขโมย', 'แจ้งเป็นหนังสือทันที', '#c0392b')),
+ ('lost-cheque-notify', 'lcreissue', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(236, 146, 66) + bigcheque2(236, 116, 'ใบใหม่'), 236, 0.95) + sign2(124, 'หายก่อนถึงกำหนด', 'ขอใบใหม่ได้', '#2e8a6a')),
+ ('lost-cheque-notify', 'lcsafe', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + camera(118, 116) + bigcheque2(152, 116, '', True), 132, 1.15) + sign2(226, 'ถ่ายรูป + ขีดคร่อม', 'แล้วรีบฝาก', '#3d7ea6')),
+ ('bearer-share-certificate', 'bsissue', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ข้อบังคับบริษัท', '#3d7ea6') + cashstack(156, 116, 'เต็ม'), 132, 1.1) + sign2(226, 'ออกหุ้นผู้ถือ', 'ข้อบังคับให้ + จ่ายเต็ม', '#3d7ea6')),
+ ('bearer-share-certificate', 'bshandover', (-20, 380), lambda: BG('home', 'R') + big(teaktable(226, 146, 70) + handshake2(214, 116) + sharecerts(246, 116), 226, 1.05) + sign2(124, 'ส่งมอบใบหุ้น', '= โอนแล้ว', '#2e8a6a')),
+ ('bearer-share-certificate', 'bsdirector', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + nameplate(120, 116, 'กรรมการ') + sharecerts(154, 116), 132, 1.15) + sign2(226, 'หุ้นคุณสมบัติกรรมการ', 'ต้องระบุชื่อ', '#7a5ab0')),
+ ('limited-capital-cut-creditor', 'lkcut', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + downchart(132, 116), 132, 1.2) + sign2(226, 'ลดทุนยังไม่จด', 'ยันร้านไม่ได้', '#c0392b')),
+ ('limited-capital-cut-creditor', 'lkdate', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(226, 146, 70) + doc2(216, 84, 'จดลดทุน', '#3d7ea6') + stamp(248, 116, '#3d7ea6'), 226, 1.05) + sign2(124, 'มีผลแค่', 'หนี้หลังวันจด', '#3d7ea6')),
+ ('limited-capital-cut-creditor', 'lkprep', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + receiptlong(120, 116) + receiptlong(150, 116), 132, 1.15) + sign2(226, 'แยกบิล', 'ก่อน–หลังวันจด', '#e07f1f')),
+ ('limited-partner-bankrupt', 'lbshares', (-20, 380), lambda: BG('warehouse', 'L') + big(stockpile(126), 126, 1.1) + sign2(226, 'หุ้นของคนล้มละลาย', 'ขายเข้ากองทรัพย์', '#e07f1f')),
+ ('limited-partner-bankrupt', 'lbofficer', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(236, 146, 66) + govenvelope(224, 116) + nameplate(254, 116, 'จพท.'), 236, 0.95) + sign2(124, 'ติดต่อ', 'เจ้าพนักงานพิทักษ์ทรัพย์', '#3d7ea6')),
+ ('limited-partner-bankrupt', 'lbliquidate', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + calc(120, 104) + archivebox(156, 116), 132, 1.15) + sign2(226, 'หุ้นส่วนจำกัดฯ', 'เป็นผู้ชำระบัญชีได้', '#2e8a6a')),
+ ('limited-partner-dies', 'ldshop', (-20, 380), lambda: BG('outdoor', 'L') + big(stall(124, 146, '#2e8a6a'), 124, 1.0) + sign2(226, 'หุ้นส่วนจำกัดฯ ตาย', 'ห้างไม่ต้องเลิก', '#2e8a6a')),
+ ('limited-partner-dies', 'ldheir', (-20, 380), lambda: BG('home', 'R') + big(teaktable(226, 146, 70) + tombstone_frame(212, 116) + sharecerts(246, 116), 226, 1.05) + sign2(124, 'ทายาท', 'เป็นหุ้นส่วนแทน', '#5a5f6a')),
+ ('limited-partner-dies', 'ldplan', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'สัญญาห้าง'), 126, 1.05) + sign2(226, 'เรื่องหุ้นส่วนตาย', 'เขียนสัญญาไว้ก่อน', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

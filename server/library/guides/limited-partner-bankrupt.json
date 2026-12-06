@@ -119,8 +119,8 @@
       "panel": {
         "scene": "lbliquidate",
         "mood": "chin+sleepy+pen+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "จำกัดความรับผิด **เป็นผู้ชำระบัญชีได้**"
       },
       "items": [
