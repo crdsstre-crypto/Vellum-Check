@@ -4151,6 +4151,40 @@ RECIPES[:0] = [
  ('board-meeting-rules', 'bmbranch', (-20, 380), lambda: BG('outdoor', 'L') + big(twoshops(124), 126, 0.95) + sign2(226, 'มอบอำนาจผู้จัดการ', 'ต้องทำตามคำสั่ง', '#2e8a6a')),
 ]
 
+# ชุด v69 (เรื่อง 237–243)
+def billdraft(x, y=116, t='ตั๋วแลกเงิน', note=''):
+    g = (f'<g filter="{SH}"><rect x="{x-32}" y="{y-28}" width="64" height="28" rx="2" fill="#fff8e6"/></g><rect x="{x-32}" y="{y-28}" width="64" height="7" rx="2" fill="#b8902a"/>'
+         f'<text x="{x}" y="{y-22.6}" font-size="4.8" text-anchor="middle" fill="#fff" font-weight="700">{t}</text>' + ''.join(f'<path d="M{x-28} {y-16+i*4}h{36+(i%2)*14}" stroke="#d8c8a0" stroke-width="1"/>' for i in range(3))
+         + f'<path d="M{x+8} {y-6}q4-4 8 0t8 0" stroke="#3d7ea6" fill="none" stroke-width=".9"/>')
+    if note:
+        g += f'<rect x="{x-2}" y="{y-40}" width="36" height="10" rx="2" fill="#c0392b"/><text x="{x+16}" y="{y-33}" font-size="5" text-anchor="middle" fill="#fff" font-weight="700">{note}</text>'
+    return g
+def halfstamp(x, y=116):
+    return billdraft(x, y, 'รับรองครึ่งเดียว') + f'<path d="M{x-32} {y-14}h64" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="3 2"/><rect x="{x-10}" y="{y-26}" width="20" height="10" fill="none" stroke="#c0392b" stroke-width="1.4" transform="rotate(-10 {x} {y-21})"/>'
+RECIPES[:0] = [
+ ('company-statutory-meeting', 'smcafe', (-20, 380), lambda: BG('shop', 'L') + big(checkboard(126, 146, 'จองหุ้นครบ'), 126, 1.05) + sign2(226, 'ก่อนประชุมตั้งบริษัท', 'จองหุ้นให้ครบ', '#3d7ea6')),
+ ('company-statutory-meeting', 'smmeeting', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 62) + ballotbox(230, 116) + label(258, 104, '>½', bg='#2e8a6a', fg='#fff', fs=7), 240, 1.05) + sign2(124, 'มติ', 'เกินกึ่งทั้งคนและหุ้น', '#2e8a6a')),
+ ('company-statutory-meeting', 'smregistry', (-20, 380), lambda: BG('gov', 'L') + big(daydial(128, '3', 'เดือน', 146, '#c0392b'), 128, 1.3) + sign2(226, 'จดทะเบียนบริษัท', 'ให้ทัน 3 เดือน', '#c0392b')),
+ ('bill-holder-defenses', 'encontractor', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(132, 146, 66) + billdraft(132, 116, 'ตั๋วที่รับโอนมา') + shield(160, 104, '#2e8a6a'), 132, 1.1) + sign2(226, 'ปัญหาคนออกตั๋ว', 'ไม่ใช่ปัญหาผู้ทรง', '#2e8a6a')),
+ ('bill-holder-defenses', 'enstore', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 62) + magnifier2(240, 116), 240, 1.05) + sign2(124, 'ก่อนรับตั๋ว', 'อ่านข้อกำหนดพิเศษ', '#e07f1f')),
+ ('bill-holder-defenses', 'enbank', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + billdraft(122, 116, 'ตั๋วเลยกำหนด') + hourglass(160, 116), 132, 1.1) + sign2(226, 'รับตั๋วช้า', 'สิทธิแคบลง', '#c0392b')),
+ ('endorser-recovery-amount', 'rcparts', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + coinstacks(120, 116) + label(154, 104, '+ ดอก', bg='#2e8a6a', fg='#fff', fs=6), 132, 1.15) + sign2(226, 'จ่ายแทนแล้ว', 'เรียกคืนพร้อมดอก', '#2e8a6a')),
+ ('endorser-recovery-amount', 'rcwarehouse', (-20, 380), lambda: BG('warehouse', 'R') + big(teaktable(240, 146, 62) + billdraft(240, 116, 'ตั๋วคืนมา'), 240, 1.05) + sign2(124, 'จ่ายแล้ว', 'เอาตั๋วกลับมา', '#3d7ea6')),
+ ('endorser-recovery-amount', 'rcrain', (-20, 380), lambda: BG('outdoor', 'L') + big(bigstop(112, 146, 'เลย'), 112, 1.0) + sign2(226, 'พลาดเวลาคัดค้าน', 'ไล่เบี้ยไม่ได้', '#c0392b')),
+ ('draw-bill-of-exchange', 'bxfactory', (-20, 380), lambda: BG('warehouse', 'L') + big(checkboard(126, 146, 'ตั๋ว 8 รายการ'), 126, 1.05) + sign2(226, 'เขียนให้ครบ', '8 รายการก่อนเซ็น', '#3d7ea6')),
+ ('draw-bill-of-exchange', 'bxoffice', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + billdraft(240, 116, 'ขาดบางข้อ'), 240, 1.05) + sign2(124, 'ขาดบางข้อ', 'กฎหมายเติมให้', '#2e8a6a')),
+ ('draw-bill-of-exchange', 'bxwarehouse', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + billdraft(132, 116, 'ข้อเกินกฎหมาย', 'ไม่มีผล'), 132, 1.15) + sign2(226, 'เขียนเกินกฎหมาย', 'ข้อนั้นไม่มีผล', '#7a5ab0')),
+ ('qualified-acceptance', 'acgarage', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + billdraft(132, 116, 'ยื่นให้รับรอง'), 132, 1.15) + sign2(226, 'ยื่นให้รับรอง', 'ไม่ต้องทิ้งตั๋วไว้', '#3d7ea6')),
+ ('qualified-acceptance', 'acshop', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 62) + halfstamp(240, 116), 240, 1.05) + sign2(124, 'รับรองครึ่งๆ', 'ปฏิเสธได้', '#e07f1f')),
+ ('qualified-acceptance', 'acnight', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + weekendcal(122, 116) + moneybag(160, 116, 'จ่ายก่อน'), 132, 1.1) + sign2(226, 'จ่ายก่อนกำหนด', 'ผู้จ่ายเสี่ยงเอง', '#c0392b')),
+ ('company-founding-memorandum', 'cfkitchen', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(132, 146, 66) + handshake2(132, 116), 132, 1.2) + sign2(226, 'ตั้งบริษัท', '2 คนก็เริ่มได้', '#2e8a6a')),
+ ('company-founding-memorandum', 'cfoffice', (-20, 380), lambda: BG('office', 'R') + big(checkboard(236, 146, 'บริคณห์สนธิ'), 236, 1.0) + sign2(124, 'หนังสือบริคณห์สนธิ', '6 รายการต้องครบ', '#3d7ea6')),
+ ('company-founding-memorandum', 'cfstreet', (-20, 380), lambda: BG('outdoor', 'L') + big(shopsign2(112, 146, 'ร้านสมใจ'), 112, 0.95) + sign2(226, 'ชื่อซ้ำ/คล้าย', 'อาจถูกสั่งเปลี่ยน', '#e07f1f')),
+ ('bill-intervention', 'ivbakery', (-20, 380), lambda: BG('bakery', 'L') + big(teaktable(132, 146, 66) + croissants(122, 116) + handshake2(160, 116), 132, 1.1) + sign2(226, 'เข้าช่วยแก้หน้าได้', 'ยกเว้นผู้รับรอง', '#2e8a6a')),
+ ('bill-intervention', 'ivoffice', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + billdraft(240, 116, 'แก้หน้า: ร้าน A'), 240, 1.05) + sign2(124, 'ระบุให้ชัด', 'ว่าแก้หน้าใคร', '#e07f1f')),
+ ('bill-intervention', 'ivmarket', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + moneybag(122, 116, 'เต็ม') + stamp(156, 116, '#3d7ea6'), 132, 1.2) + sign2(226, 'จ่ายเต็มจำนวน', 'ได้สิทธิผู้ทรง', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

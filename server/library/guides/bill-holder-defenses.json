@@ -120,8 +120,8 @@
       "panel": {
         "scene": "enbank",
         "mood": "pray+star+clip+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "รับตั๋วช้า **สิทธิแคบลง**"
       },
       "items": [
