@@ -4594,3 +4594,5 @@ html.gd-dark body .gd-mine-h .gd-mine-m, html.gd-dark body .gd-mine-h > span:fir
 html.gd-dark body .gd-ms-b .gd-ms-ach { width: fit-content !important; max-width: 100%; }
 html.gd-dark body .gd-main .gd-mtabs button[aria-selected="true"], html.gd-dark body .gd-main .gd-mtabs button[aria-selected="true"]:hover { background: linear-gradient(135deg, #C9782E, #A35618) !important; color: #fff !important; }
 html.gd-dark body .gd-main .gd-mtabs button[aria-selected="true"] * { color: #fff !important; }
+/* v270 เอาภาพฉากย่อที่ลอยตอนสลับธีมออก (ภาพใหญ่ยังอยู่) */
+.ts-mini, .ls-card { display: none !important; }

@@ -494,3 +494,5 @@ html body .lb-row-m .lb-brow-g:not([hidden]) { display: inline-flex !important; 
 html body .lb-row-m .lb-brow-g svg { width: 14px !important; height: 14px !important; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 760px) { html body .lb-row-m { flex-wrap: wrap !important; row-gap: 5px !important; overflow: visible !important; } }
 html body .lb-row-m .lb-brow-g[hidden], html body .lb-row-m .lb-brow-g:empty, html body .lb-brow-g:empty { display: none !important; }
+/* v49 เอาภาพฉากย่อที่ลอยตอนสลับธีมออก */
+.ls-card, .ts-mini { display: none !important; }
