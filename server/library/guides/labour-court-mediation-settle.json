@@ -82,8 +82,8 @@
       "panel": {
         "scene": "w33trial",
         "mood": "thumb+relief+cal+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ตกลงไม่ได้ **ศาลนัดสืบพยานทันที**"
       },
       "items": [

@@ -77,8 +77,8 @@
       "panel": {
         "scene": "w32union",
         "mood": "thumb+relief+shield+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "สหภาพหรือเจ้าหน้าที่ **ฟ้องแทนได้**"
       },
       "items": [

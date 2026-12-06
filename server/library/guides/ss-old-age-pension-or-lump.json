@@ -82,8 +82,8 @@
       "panel": {
         "scene": "w31lump",
         "mood": "thumb+relief+money+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ส่งไม่ครบ **ได้บำเหน็จก้อนเดียว**"
       },
       "items": [

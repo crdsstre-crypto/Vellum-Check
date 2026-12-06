@@ -5176,6 +5176,35 @@ RECIPES[:0] = [
  ('ss-quit-freelance-section-39-40', 'w35back', (-20, 380), lambda: BG('office', 'L') + big(teaktable(194, 146, 64) + sso_card(184, 118) + label(212, 100, 'ม.33', bg='#e07f1f', fg='#fff', fs=7), 194, 0.95) + sign2(284, 'กลับเป็นลูกจ้าง', 'เข้ามาตรา 33', '#e07f1f')),
 ]
 
+# ชุด v100 (เรื่อง 132–135)
+def oldpath(x, y=146, t='ทางเลิกใช้แล้ว'):
+    g = f'<path d="M{x-46} {y}l18-26h56l18 26z" fill="#c8b48a"/><path d="M{x-30} {y-4}l10-16M{x+30} {y-4}l-10-16" stroke="#a8946a" stroke-width="1.4"/>'
+    g += ''.join(f'<path d="M{x+dx} {y-dy}l-3-7M{x+dx} {y-dy}l0-9M{x+dx} {y-dy}l3-7" stroke="#5a9a4a" stroke-width="1.8" stroke-linecap="round"/>' for dx, dy in ((-24, 4), (-8, 14), (6, 6), (20, 16), (30, 3)))
+    return g + f'<path d="M{x+44} {y}v-40" stroke="#8a5a32" stroke-width="3"/>' + label(x+44, y-46, t, bg='#5a5f6a', fg='#fff', fs=5.6)
+RECIPES[:0] = [
+ ('labour-case-appeal-law-only-15days', 'w34law', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + lawbooks(124, 118) + label(124, 82, 'เฉพาะข้อกฎหมาย', bg='#7a5ab0', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'อุทธรณ์ได้', 'เฉพาะข้อกฎหมาย', '#7a5ab0')),
+ ('labour-case-appeal-law-only-15days', 'w34deadline', (-20, 380), lambda: BG('court', 'R') + big(daydial(240, '15', 'วัน', 146, '#e07f1f'), 240, 1.05) + sign2(124, 'อุทธรณ์', 'ภายใน 15 วัน', '#e07f1f')),
+ ('labour-case-appeal-law-only-15days', 'w34court', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'ข้อเท็จจริงเดิม', '#3d7ea6') + lockedfile(214, 118), 194, 0.9) + sign2(284, 'ศาลอุทธรณ์', 'ถือข้อเท็จจริงเดิม', '#3d7ea6')),
+ ('labour-court-mediation-settle', 'w33first', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 64) + handshake2(124, 118) + label(124, 86, 'ไกล่เกลี่ย', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'นัดวันแรก', 'ศาลไกล่เกลี่ยก่อน', '#2e8a6a')),
+ ('labour-court-mediation-settle', 'w33private', (-20, 380), lambda: BG('condo', 'R') + big(closeddoor(242, 146, 'คุยลับ'), 242, 0.95) + sign2(124, 'ไม่อยากเล่าต่อหน้า', 'ขอคุยลับได้', '#7a5ab0')),
+ ('labour-court-mediation-settle', 'w33trial', (-20, 380), lambda: BG('office', 'L') + big(teaktable(194, 146, 64) + tomorrowcal(194, 118), 194, 0.9) + sign2(284, 'ตกลงไม่ได้', 'นัดสืบพยานทันที', '#e07f1f')),
+ ('missing-person-property', 'uxhome', (-20, 380), lambda: BG('home', 'L') + big(bungalow(124) + label(124, 60, 'ผู้จัดการทรัพย์', bg='#3d7ea6', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'หายครบ 1 ปี', 'ขอตั้งผู้จัดการทรัพย์', '#3d7ea6')),
+ ('missing-person-property', 'uxcourt', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '5', 'ปี', 146, '#7a5ab0'), 240, 1.05) + sign2(124, 'หายไป 5 ปี', 'ขอให้เป็นคนสาบสูญ', '#7a5ab0')),
+ ('missing-person-property', 'uxdoor', (-20, 380), lambda: BG('outdoor', 'L') + big(suitcases(198) + label(184, 92, 'กลับมาแล้ว', bg='#2e8a6a', fg='#fff', fs=6), 184, 0.85)),
+ ('superficies-term-end', 'vtcafe', (-20, 380), lambda: BG('outdoor', 'L') + big(cafefront(82, 146, 84) + label(124, 64, 'ร้านของเรา', bg='#2e8a6a', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'ร้านเป็นของเรา', 'แม้ที่ดินเป็นของคนอื่น', '#2e8a6a')),
+ ('superficies-term-end', 'vtletter', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'แจ้งเลิกสิทธิ', '#e07f1f') + label(258, 100, '1 ปี', bg='#e07f1f', fg='#fff', fs=7), 240, 1.1) + sign2(124, 'มีค่าเช่า', 'ต้องบอกล่วงหน้า 1 ปี', '#e07f1f')),
+ ('superficies-term-end', 'vtsold', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(194, 146, 64) + cashstack(184, 118, '฿') + label(214, 100, 'ไม่ขาย', bg='#7a5ab0', fg='#fff', fs=6), 194, 0.95) + sign2(284, 'เจ้าของที่ขอซื้อ', 'ผู้ทรงสิทธิไม่ขายได้', '#7a5ab0')),
+ ('sue-employer-labour-court-free-oral', 'w32free', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + piggy(116, 118) + label(144, 90, '0 บาท', bg='#2e8a6a', fg='#fff', fs=7), 124, 1.15) + sign2(226, 'ฟ้องศาลแรงงาน', 'ไม่เสียค่าธรรมเนียม', '#2e8a6a')),
+ ('sue-employer-labour-court-free-oral', 'w32oral', (-20, 380), lambda: BG('warehouse', 'R') + big(podiummic(236), 240, 1.0) + sign2(124, 'เขียนไม่คล่อง', 'แถลงด้วยวาจาได้', '#3d7ea6')),
+ ('sue-employer-labour-court-free-oral', 'w32union', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(194, 146, 64) + megaphone(190, 118) + label(214, 100, 'ฟ้องแทน', bg='#e07f1f', fg='#fff', fs=6), 194, 0.9) + sign2(284, 'สหภาพหรือเจ้าหน้าที่', 'ฟ้องแทนได้', '#e07f1f')),
+ ('servitude-changes', 'jwplots', (-20, 380), lambda: BG('outdoor', 'L') + big(threeplots(124) + label(124, 70, 'ทางผ่านยังอยู่', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'แบ่งแปลงแล้ว', 'ภาระจำยอมยังอยู่ทุกส่วน', '#3d7ea6')),
+ ('servitude-changes', 'jwgate', (-20, 380), lambda: BG('condo', 'R') + big(irongate(220) + label(240, 66, 'ห้ามขยายทาง', bg='#c0392b', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'ความต้องการเปลี่ยน', 'เพิ่มภาระไม่ได้', '#c0392b')),
+ ('servitude-changes', 'jwroad', (-20, 380), lambda: BG('home', 'L') + big(oldpath(184), 194, 0.95) + sign2(284, 'หมดประโยชน์แล้ว', 'ภาระจำยอมสิ้นไป', '#5a5f6a')),
+ ('ss-old-age-pension-or-lump', 'w31years', (-20, 380), lambda: BG('gov', 'L') + big(daydial(124, '180', 'เดือน', 146, '#2e8a6a'), 124, 1.1) + sign2(226, 'ส่งครบ 180 เดือน', 'ได้บำนาญ', '#2e8a6a')),
+ ('ss-old-age-pension-or-lump', 'w31still', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + hardhat(232, 118) + label(256, 96, 'ยังทำงาน', bg='#e07f1f', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ยังทำงานอยู่', 'ได้เมื่อออกจากงาน', '#e07f1f')),
+ ('ss-old-age-pension-or-lump', 'w31lump', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + coinstacks(184, 118) + label(214, 100, 'ก้อนเดียว', bg='#3d7ea6', fg='#fff', fs=6), 194, 0.95) + sign2(284, 'ส่งไม่ครบ 180', 'ได้บำเหน็จก้อนเดียว', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

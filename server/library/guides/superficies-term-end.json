@@ -88,8 +88,8 @@
       "panel": {
         "scene": "vtsold",
         "mood": "open+laugh+money+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เจ้าของที่ขอซื้อราคาตลาด **ผู้ทรงสิทธิไม่ขายไม่ได้**"
       },
       "items": [
