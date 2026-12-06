@@ -4401,3 +4401,14 @@ html body .gd-sheet.sf .sf-opt:has(input:checked) em { background: rgba(255, 255
 html body .gd-sheet.sf .sf-go, html.gd-dark body .gd-sheet.sf .sf-go { color: #fff !important; text-shadow: 0 1px 2px rgba(120, 50, 0, .35); }
 html body .gd-sheet.sf .sf-sum button { color: #fff !important; text-shadow: 0 1px 2px rgba(120, 50, 0, .3); }
 html body .gd-sheet.sf .sf-sum button i { background: rgba(255, 255, 255, .25) !important; }
+/* v261 ตัวกรอง: ส้มนุ่มลง ไม่แสบตา (ส้มอิฐเข้ม + ตัวขาว, ไม่มีแสงเรือง) */
+html body .gd-sheet.sf .sf-opt:has(input:checked), html body .gd-sheet.sf .sf-row:not(.wrap) .sf-opt:has(input:checked) { background: linear-gradient(135deg, #D4772E, #B65A17) !important; box-shadow: 0 4px 10px -6px rgba(120, 50, 0, .5) !important; }
+html.gd-dark body .gd-sheet.sf .sf-opt:has(input:checked), html.gd-dark body .gd-sheet.sf .sf-row:not(.wrap) .sf-opt:has(input:checked) { background: linear-gradient(135deg, #B9682A, #9A4F17) !important; }
+html body .gd-sheet.sf .sf-opt:has(input:checked) span, html body .gd-sheet.sf .sf-go, html body .gd-sheet.sf .sf-sum button { text-shadow: none !important; }
+html body .gd-sheet.sf .sf-sum button { background: #C66A22 !important; box-shadow: none !important; }
+html.gd-dark body .gd-sheet.sf .sf-sum button { background: #A9581C !important; }
+html body .gd-sheet.sf .sf-go { background: linear-gradient(135deg, #D4772E, #B65A17) !important; box-shadow: 0 8px 18px -12px rgba(120, 50, 0, .6) !important; }
+html.gd-dark body .gd-sheet.sf .sf-go { background: linear-gradient(135deg, #C06E2E, #9E5219) !important; }
+html body .gd-sheet.sf .sf-hi { background: linear-gradient(145deg, #D4772E, #B65A17) !important; box-shadow: none !important; }
+html body .gd-sheet.sf .sf-sum:has(button) { background: rgba(198, 106, 34, .06) !important; border-color: rgba(198, 106, 34, .25) !important; }
+html body .gd-sheet.sf fieldset.sf-on legend::before { box-shadow: none !important; }
