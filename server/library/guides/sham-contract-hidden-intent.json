@@ -77,8 +77,8 @@
       "panel": {
         "scene": "o12hidden",
         "mood": "point+firm+clip+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "อำพราง **ใช้กฎหมายของสัญญาจริง**"
       },
       "items": [

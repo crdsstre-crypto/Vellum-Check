@@ -93,8 +93,8 @@
       "panel": {
         "scene": "mddawn",
         "mood": "scratch+hmm+cup+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขอศาลบังคับ **ภายใน 3 ปี**"
       },
       "items": [

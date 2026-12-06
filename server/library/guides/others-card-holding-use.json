@@ -87,8 +87,8 @@
       "panel": {
         "scene": "f11atm",
         "mood": "up+firm+shield+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "บัตรหาย **อายัดทันที**"
       },
       "items": [
