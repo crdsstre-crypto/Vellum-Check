@@ -5119,6 +5119,39 @@ RECIPES[:0] = [
  ('work-hours-8-break-1hour-lunch', 'w43swap', (-20, 380), lambda: BG('office', 'L') + big(daydial(194, '9', 'ชม./วัน', 146, '#e07f1f'), 194, 1.0) + sign2(284, 'ย้ายเวลาได้', 'ไม่เกินวันละ 9 ชม.', '#e07f1f')),
 ]
 
+# ชุด v98 (เรื่อง 139–143)
+def ricesacks(x, y=146):
+    g = shadow(x, y, 34, .14)
+    for dx, c in ((-18, '#f6efdc'), (16, '#efe4c8')):
+        g += f'<g filter="{SH}"><path d="M{x+dx-15} {y}v-34q0-6 4-8h22q4 2 4 8v34z" fill="{c}"/></g><path d="M{x+dx-9} {y-42}q9 -6 18 0" stroke="#c8a86a" stroke-width="2" fill="none"/><rect x="{x+dx-11}" y="{y-26}" width="22" height="12" rx="1.5" fill="#2e8a6a"/><text x="{x+dx}" y="{y-17.6}" font-size="5.4" text-anchor="middle" fill="#fff" font-weight="800">ข้าว 5 กก.</text>'
+    return g + f'<path d="M{x-3} {y-52}q4 -8 10 0" stroke="#e07f1f" stroke-width="2" fill="none"/><path d="M{x+7} {y-52}l-1 -5M{x+7} {y-52}l-5 -1" stroke="#e07f1f" stroke-width="2" stroke-linecap="round"/>'
+def bigcard(x, y=116, c='#c0392b'):
+    return (f'<g transform="rotate(-8 {x} {y-14})"><g filter="{SH}"><rect x="{x-24}" y="{y-30}" width="48" height="30" rx="3.5" fill="{c}"/></g><rect x="{x-18}" y="{y-22}" width="11" height="8" rx="1.5" fill="#e8c04a"/>'
+            f'<text x="{x+2}" y="{y-6}" font-size="5.4" fill="#fff" font-family="monospace">**** 4417</text></g>')
+RECIPES[:0] = [
+ ('borrow-goods-repay-kind', 'b3rice', (-20, 380), lambda: BG('kitchen', 'L') + big(ricesacks(124) + label(124, 84, 'คืนชนิดเดียวกัน', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'ยืมของหมดเปลือง', 'คืนชนิดเดียวกัน', '#2e8a6a')),
+ ('borrow-goods-repay-kind', 'b3store', (-20, 380), lambda: BG('shop', 'R') + big(groceryshelf(242) + label(242, 40, 'ราคาตลาด', bg='#e07f1f', fg='#fff', fs=6), 242, 0.9) + sign2(124, 'รับของแทนเงิน', 'คิดตามราคาตลาด', '#e07f1f')),
+ ('borrow-goods-repay-kind', 'b3note', (-20, 380), lambda: BG('home', 'L') + big(teaktable(194, 146, 58) + doc2(182, 86, 'สัญญากู้', '#3d7ea6') + label(214, 92, '> 2,000', bg='#3d7ea6', fg='#fff', fs=6), 194, 1.05) + sign2(284, 'กู้เกิน 2,000 บาท', 'ต้องมีหนังสือ', '#3d7ea6')),
+ ('borrowed-item-damage', 'b1deal', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(194, 146, 70) + handshake2(194, 118), 194, 0.8) + sign2(284, 'ทำบันทึกชดใช้', 'จบในครั้งเดียว', '#2e8a6a')),
+ ('deposit-item-lost', 'b2ride', (-20, 380), lambda: BG('outdoor', 'R') + big(motorbike(240) + label(240, 74, 'ของฝาก เอาไปขี่', bg='#c0392b', fg='#fff', fs=5.6), 240, 1.05) + sign2(124, 'เอาของฝากไปใช้', 'รับผิดแม้เหตุสุดวิสัย', '#c0392b')),
+ ('deposit-item-lost', 'b2return', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(194, 146, 58) + jewelbox(186, 118) + label(210, 92, 'คืนทายาท', bg='#7a5ab0', fg='#fff', fs=6), 194, 1.2) + sign2(284, 'ผู้ฝากตาย', 'คืนให้ทายาท', '#7a5ab0')),
+ ('force-majeure-closure-ss-unemployment', 'w40slow', (-20, 380), lambda: BG('warehouse', 'L') + big(lockedforklift(124) + label(124, 66, 'จ่าย ≥ 75%', bg='#e07f1f', fg='#fff', fs=6.5), 124, 1.0) + sign2(226, 'หยุดเพราะเหตุธุรกิจ', 'จ่ายอย่างน้อย 75%', '#e07f1f')),
+ ('force-majeure-closure-ss-unemployment', 'w40laidoff', (-20, 380), lambda: BG('office', 'L') + big(teaktable(194, 146, 58) + bigcal(169, 74, 'ว่างงาน', ('8',)), 194, 1.05) + sign2(284, 'ว่างงาน', 'ได้เงินตั้งแต่วันที่ 8', '#3d7ea6')),
+ ('pregnant-fired-equal-pay-women', 'w42fired', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + torndoc(102, 84) + babybottle(146, 118) + label(124, 76, 'ห้ามเลิกจ้าง', bg='#c0392b', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'ตั้งครรภ์', 'นายจ้างห้ามเลิกจ้าง', '#c0392b')),
+ ('pregnant-fired-equal-pay-women', 'w42pay', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + balance2(240, 118), 240, 1.15) + sign2(124, 'งานเท่ากัน', 'ค่าจ้างเท่ากัน', '#2e8a6a')),
+ ('pregnant-fired-equal-pay-women', 'w42hire', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(194, 146, 58) + doc2(182, 86, 'รับสมัครงาน', '#3d7ea6') + label(214, 92, 'ชาย = หญิง', bg='#3d7ea6', fg='#fff', fs=6), 194, 1.05) + sign2(284, 'รับคนเข้าทำงาน', 'ชายหญิงเท่าเทียม', '#3d7ea6')),
+ ('refuse-overtime-consent-holiday-work', 'w39daily', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + digiclock(124, 96, '18:00') + label(124, 88, 'OT ถามก่อน', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.1) + sign2(226, 'ทำ OT', 'ต้องยินยอมเป็นคราวๆ', '#3d7ea6')),
+ ('refuse-overtime-consent-holiday-work', 'w39holiday', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(194, 146, 70) + holidaycal(194, 118), 194, 0.8) + sign2(284, 'วันหยุดห้ามทำงาน', 'เว้นกิจการที่กำหนด', '#e07f1f')),
+ ('retaliation-witness-complaint-fired', 'w41witness', (-20, 380), lambda: BG('court', 'L') + big(witnessbox(124) + shield(152, 104, '#7a5ab0'), 128, 1.1) + sign2(226, 'ไปเป็นพยาน', 'นายจ้างห้ามกลั่นแกล้ง', '#7a5ab0')),
+ ('retaliation-witness-complaint-fired', 'w41deadline', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '60', 'วัน', 146, '#c0392b'), 240, 1.05) + sign2(124, 'ร้อง กรส.', 'ภายใน 60 วัน', '#c0392b')),
+ ('retaliation-witness-complaint-fired', 'w41result', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 58) + hardhat(182, 118) + coinstacks(212, 118), 194, 1.15) + sign2(284, 'ผลคำสั่ง', 'รับกลับ หรือจ่ายค่าเสียหาย', '#2e8a6a')),
+ ('spouse-joint-debt', 'b4home', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + gradcap(110, 118) + stethoscope(144, 118), 124, 1.2) + sign2(226, 'ค่าเรียนลูก ค่ารักษา', '= หนี้ร่วม', '#7a5ab0')),
+ ('spouse-joint-debt', 'b4card', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + bigcard(240, 118) + label(240, 80, 'รูดคนเดียว', bg='#e07f1f', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'ใช้คนเดียว', 'อาจไม่ใช่หนี้ร่วม', '#e07f1f')),
+ ('spouse-joint-debt', 'b4shop', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 58) + bowls(184, 116, 2) + label(194, 84, 'ร้านของเราสองคน', bg='#3d7ea6', fg='#fff', fs=5.6), 194, 1.15) + sign2(284, 'ทำมาหากินด้วยกัน', 'เป็นหนี้ร่วม', '#3d7ea6')),
+ ('ss-medical-hospital-emergency-other', 'w38cover', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(194, 146, 64) + stethoscope(184, 118) + firstaid(210, 118), 194, 0.9) + sign2(284, 'สิทธิรวมถึง', 'ส่งเสริมสุขภาพ ป้องกันโรค', '#2e8a6a')),
+ ('bankruptcy-daily-life-discharge', 'b0salary', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + cashstack(110, 118, '฿') + govenvelope(144, 118) + label(124, 82, 'เงินเลี้ยงชีพ', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ขอเงินเลี้ยงชีพ', 'ที่เหลือส่งคืน', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

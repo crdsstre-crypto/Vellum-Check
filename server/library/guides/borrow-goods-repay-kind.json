@@ -82,8 +82,8 @@
       "panel": {
         "scene": "b3note",
         "mood": "cross+firm+pen+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "กู้เกิน **2,000 บาท** ต้องมีหนังสือ"
       },
       "items": [

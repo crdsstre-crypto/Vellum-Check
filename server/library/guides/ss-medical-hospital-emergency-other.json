@@ -77,8 +77,8 @@
       "panel": {
         "scene": "w38cover",
         "mood": "thumb+relief+shield+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "รวม **ส่งเสริมสุขภาพและป้องกันโรค**"
       },
       "items": [

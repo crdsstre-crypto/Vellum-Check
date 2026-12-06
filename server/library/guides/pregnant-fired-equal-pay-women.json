@@ -77,8 +77,8 @@
       "panel": {
         "scene": "w42hire",
         "mood": "thumb+firm+shield+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "**ชายหญิงต้องเท่าเทียม**"
       },
       "items": [

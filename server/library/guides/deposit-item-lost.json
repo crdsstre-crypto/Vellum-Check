@@ -82,8 +82,8 @@
       "panel": {
         "scene": "b2return",
         "mood": "thumb+relief+shield+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ผู้ฝากตาย **คืนให้ทายาท**"
       },
       "items": [
