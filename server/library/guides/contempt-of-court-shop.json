@@ -120,8 +120,8 @@
       "panel": {
         "scene": "ccmmanner",
         "mood": "cheer+star+clip+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "**ปิดเสียงมือถือ** ก่อนเข้าห้อง"
       },
       "items": [

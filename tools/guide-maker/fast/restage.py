@@ -3596,6 +3596,40 @@ RECIPES[:0] = [
  ('related-cases-merge', 'mgsplit', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + mergefiles(132, 116, True), 132, 1.2) + sign2(226, 'เรื่องไม่เกี่ยวกัน', 'ขอแยกพิจารณา', '#e07f1f')),
 ]
 
+# ชุด v55 (เรื่อง 335–341)
+def medcert(x, y=116):
+    return doc2(x, y - 36, 'ใบรับรองแพทย์', '#2e8a6a') + f'<rect x="{x+6}" y="{y-14}" width="12" height="12" rx="2" fill="#fff" stroke="#c0392b"/><path d="M{x+12} {y-12}v8M{x+8} {y-8}h8" stroke="#c0392b" stroke-width="2"/>'
+def stethoscope(x, y=116):
+    return f'<path d="M{x-10} {y-26}v10a10 10 0 0 0 20 0v-10" stroke="#3a3f4a" stroke-width="2" fill="none"/><path d="M{x} {y-6}q0 6 8 6h6" stroke="#3a3f4a" stroke-width="2" fill="none"/><circle cx="{x+16}" cy="{y}" r="4" fill="#8a94a0" stroke="#3a3f4a"/><circle cx="{x-10}" cy="{y-27}" r="1.6" fill="#3a3f4a"/><circle cx="{x+10}" cy="{y-27}" r="1.6" fill="#3a3f4a"/>'
+def nophone(x, y=116, t='ห้ามไลฟ์'):
+    return (bigphone2(x, y, '● LIVE') + f'<circle cx="{x}" cy="{y-25}" r="22" fill="none" stroke="#c0392b" stroke-width="3.4"/><path d="M{x-15} {y-40}l30 30" stroke="#c0392b" stroke-width="3.4"/>'
+            f'<rect x="{x-20}" y="{y+2}" width="40" height="10" rx="2" fill="#c0392b"/><text x="{x}" y="{y+9}" font-size="5.6" text-anchor="middle" fill="#fff" font-weight="700">{t}</text>')
+def silentphone(x, y=116):
+    return bigphone2(x, y, '🔕 ปิดเสียง') + f'<path d="M{x+18} {y-40}q6 6 0 12M{x+22} {y-44}q10 10 0 20" stroke="#c0392b" stroke-width="1.6" fill="none"/><path d="M{x+15} {y-46}l14 26" stroke="#c0392b" stroke-width="2"/>'
+RECIPES[:0] = [
+ ('staff-proxy-court-date', 'pdcounter', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ใบมอบฉันทะ', '#3d7ea6') + idcard(156, 110), 132, 1.1) + sign2(226, 'ส่งลูกน้องไปแทน', 'ได้บางเรื่อง', '#3d7ea6')),
+ ('staff-proxy-court-date', 'pdletter', (-20, 380), lambda: BG('office', 'R') + big(teaktable(236, 146, 66) + handshake2(226, 116) + nameplate(258, 116, 'ทนาย'), 236, 0.95) + sign2(124, 'จะยอมความ', 'ไปเองหรือให้ทนาย', '#e07f1f')),
+ ('staff-proxy-court-date', 'pdcheck', (-20, 380), lambda: BG('home', 'L') + big(checkboard(126, 146, 'ไปศาลแทน'), 126, 1.05) + sign2(226, 'ใบมอบฉันทะ + บัตร', '+ เลขคดี', '#2e8a6a')),
+ ('witness-summons-shop', 'wsrefuse', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + govenvelope(132, 116), 132, 1.2) + sign2(226, 'พยานไม่ยอมมาเอง', 'ขอศาลออกหมายเรียก', '#3d7ea6')),
+ ('witness-summons-shop', 'wsrequest', (-20, 380), lambda: BG('gov', 'R') + big(daydial(236, '3', 'วัน', 146, '#e07f1f'), 236, 0.95) + sign2(124, 'หมายต้องถึงพยาน', 'ล่วงหน้า 3 วัน', '#e07f1f')),
+ ('witness-summons-shop', 'wsprep', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ที่อยู่พยาน', '#7a5ab0') + bigphone2(156, 116, 'จะถามเรื่อง...'), 132, 1.05) + sign2(226, 'เตรียมที่อยู่', 'และเรื่องที่จะถาม', '#7a5ab0')),
+ ('law-question-first', 'lqold', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + hourglass(122, 116) + doc2(154, 80, 'หนี้เก่า', '#5a5f6a'), 132, 1.1) + sign2(226, 'ชี้ข้อกฎหมายแล้วจบ', 'ขอชี้ก่อนได้', '#2e8a6a')),
+ ('law-question-first', 'lqpetition', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + gavel(224, 116) + lawbooks(254, 116), 236, 0.95) + sign2(124, 'ศาลชี้ข้อกฎหมาย', 'อาจพิพากษาเลย', '#3d7ea6')),
+ ('law-question-first', 'lqprep', (-20, 380), lambda: BG('outdoor', 'L') + big(courtfront(126, 146, 96), 126, 0.95) + sign2(226, 'ไม่พอใจผล', 'อุทธรณ์ได้ตาม กม.', '#7a5ab0')),
+ ('adjournment-illness-proof', 'sakitchen', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(132, 146, 66) + medcert(124, 116) + stethoscope(160, 116), 132, 1.1) + sign2(226, 'ป่วยจริง', 'ใบแพทย์วันนั้น', '#2e8a6a')),
+ ('adjournment-illness-proof', 'sadoctor', (-20, 380), lambda: BG('home', 'R') + big(teaktable(236, 146, 66) + stethoscope(226, 116) + govenvelope(256, 116), 236, 1.0) + sign2(124, 'ศาลสงสัย', 'ส่งแพทย์มาตรวจได้', '#3d7ea6')),
+ ('adjournment-illness-proof', 'saprep', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + medcert(120, 116) + nameplate(156, 116, 'พยานสำรอง'), 132, 1.1) + sign2(226, 'เผื่อป่วย', 'พยานสำรอง + ใบแพทย์', '#e07f1f')),
+ ('court-costs-who-pays', 'fesettle', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + handshake2(124, 116) + coins(158, 116), 132, 1.15) + sign2(226, 'ยอมความไม่ตกลงค่าใช้จ่าย', 'ต่างคนต่างจ่าย', '#3d7ea6')),
+ ('court-costs-who-pays', 'fedelay', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(236, 146, 66) + hourglass(224, 116) + moneybag(256, 116, 'จ่ายเอง'), 236, 0.95) + sign2(124, 'ถ่วงคดี', 'จ่ายเองแม้ชนะ', '#c0392b')),
+ ('court-costs-who-pays', 'feplan', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + receiptlong(124, 116) + magnifier2(156, 116), 132, 1.1) + sign2(226, 'บัญชีค่าใช้จ่าย', 'ขอสำเนาดูได้', '#2e8a6a')),
+ ('contempt-of-court-shop', 'ccmlive', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + nophone(132, 116), 132, 1.0) + sign2(226, 'ศาลสั่งห้าม', 'ห้ามไลฟ์ในห้องพิจารณา', '#c0392b')),
+ ('contempt-of-court-shop', 'ccmhide', (-20, 380), lambda: BG('home', 'R') + big(lockeddoor(228), 228, 0.95) + sign2(124, 'หลบไม่รับหมาย', '= ละเมิดอำนาจศาล', '#c0392b')),
+ ('contempt-of-court-shop', 'ccmmanner', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + silentphone(132, 116), 132, 1.0) + sign2(226, 'ก่อนเข้าห้องพิจารณา', 'ปิดเสียงมือถือ', '#3d7ea6')),
+ ('minor-customer-lawsuit', 'mnsale', (-20, 380), lambda: BG('shop', 'L') + big(showcase_phones(80, 100), 128, 1.0) + sign2(226, 'ผู้เยาว์ซื้อไม่มียินยอม', '= โมฆียะ', '#e07f1f')),
+ ('minor-customer-lawsuit', 'mnguard', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + familytree(236, 82), 236, 0.95) + sign2(124, 'ผู้แทนบกพร่อง', 'ศาลสั่งแก้', '#7a5ab0')),
+ ('minor-customer-lawsuit', 'mnprep', (-20, 380), lambda: BG('home', 'L') + big(daydial(128, '+', 'เลื่อนนัด', 146, '#3d7ea6'), 128, 1.3) + sign2(226, 'ผู้แทนตาย', 'ศาลเลื่อนให้หาคนใหม่', '#5a5f6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
