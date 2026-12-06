@@ -3909,3 +3909,12 @@ html.gd-dark body .gd-tip, html body .gd-sheet.sx.dark ~ .gd-tip { color: #E7ECF
 html.gd-dark body .gd-tip-h b { color: #fff; } html.gd-dark body .gd-tip-r small, html.gd-dark body .gd-tip-f small { color: #8C9AAF !important; }
 html.gd-dark body .gd-tip-x { background: rgba(255, 255, 255, .07) !important; color: #E7ECF3 !important; }
 html.gd-dark body .gd-tip-law { color: #14202E !important; }
+/* ===== v229 หน้าอ่านคู่มือ (คอม/โน๊ตบุ๊ค): จัดสารบัญ+เนื้อหาเป็นคอลัมน์กลางจอ ความกว้างอ่านสบาย ===== */
+@media (min-width: 1100px) {
+  html body { --rd-tw: 236px; --rd-mw: 880px; --rd-l: max(16px, calc((100vw - var(--rd-tw) - 12px - var(--rd-mw)) / 2)); }
+  html body.gd-has-toc .gd-toc { left: var(--rd-l) !important; width: var(--rd-tw) !important; }
+  html body.gd-has-toc .gd-main { margin-left: calc(var(--rd-l) + var(--rd-tw) + 12px) !important; margin-right: auto !important; width: auto; max-width: var(--rd-mw) !important; }
+  html body.gd-has-toc .gd-main .gd-h2 { margin-top: 36px; }
+  html body.gd-has-toc .gd-main .gd-a { max-width: none; }
+}
+@media (min-width: 1500px) { html body { --rd-tw: 252px; --rd-mw: 940px; } }
