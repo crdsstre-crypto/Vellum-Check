@@ -4251,6 +4251,39 @@ RECIPES[:0] = [
  ('shop-relocation-staff', 'rlplan', (-20, 380), lambda: BG('office', 'L') + big(roundtable2(118) + emptychairs(146, 1), 126, 1.05) + sign2(226, 'ก่อนประกาศ', 'ถามพนักงานก่อน', '#7a5ab0')),
 ]
 
+# ชุด v72 (เรื่อง 216–222 ค้าขาย)
+def suitcases(x, y=146):
+    return (shadow(x, y, 30, .14) + f'<rect x="{x-30}" y="{y-40}" width="30" height="40" rx="4" fill="#c0392b"/><path d="M{x-21} {y-40}v-6h12v6" stroke="#5a5f6a" stroke-width="2" fill="none"/><path d="M{x-24} {y-30}v24M{x-6} {y-30}v24" stroke="#8a2a1e"/>'
+            f'<rect x="{x+4}" y="{y-30}" width="26" height="30" rx="4" fill="#3d7ea6"/><path d="M{x+11} {y-30}v-6h12v6" stroke="#5a5f6a" stroke-width="2" fill="none"/><rect x="{x+8}" y="{y-20}" width="18" height="8" rx="1" fill="#fff"/><text x="{x+17}" y="{y-14}" font-size="4.4" text-anchor="middle" fill="#c0392b" font-weight="700">ค้าง</text>')
+def quotepaper2(x, y=116, note='หมดอายุ'):
+    return doc2(x, y - 36, 'ใบเสนอราคา', '#3d7ea6') + f'<g transform="rotate(-14 {x} {y-14})"><rect x="{x-18}" y="{y-20}" width="36" height="11" rx="2" fill="none" stroke="#c0392b" stroke-width="1.6"/><text x="{x}" y="{y-11.6}" font-size="5.6" text-anchor="middle" fill="#c0392b" font-weight="900">{note}</text></g>'
+def splitfront(x, y=146):
+    return (shadow(x, y, 46, .12) + f'<rect x="{x-46}" y="{y-70}" width="92" height="70" fill="#f6efe2"/><path d="M{x-50} {y-70}h100l-4 12h-92z" fill="#e85a5a"/><path d="M{x} {y-58}v58" stroke="#8a6a4a" stroke-width="2" stroke-dasharray="4 3"/>'
+            f'<rect x="{x-40}" y="{y-44}" width="32" height="30" fill="#cfe4f2"/><rect x="{x+8}" y="{y-44}" width="32" height="30" fill="#f2e0c8"/><text x="{x-24}" y="{y-6}" font-size="5.6" text-anchor="middle" fill="#5a3a12" font-weight="700">ร้านเรา</text><text x="{x+24}" y="{y-6}" font-size="5.6" text-anchor="middle" fill="#5a3a12" font-weight="700">เพื่อน</text>')
+RECIPES[:0] = [
+ ('staff-security-deposit', 'sbhire', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + cashdrawer_open(132, 116), 132, 1.2) + sign2(226, 'ห้ามเก็บเงินประกัน', 'เว้นงานดูแลเงิน', '#c0392b')),
+ ('staff-security-deposit', 'sbpayslip', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + receiptlong(230, 116) + label(258, 104, '≤10%', bg='#3d7ea6', fg='#fff', fs=6.4), 240, 1.1) + sign2(124, 'หักเงินประกัน', 'ไม่เกิน 10%/เดือน', '#3d7ea6')),
+ ('staff-security-deposit', 'sbreturn', (-20, 380), lambda: BG('home', 'L') + big(daydial(128, '7', 'วัน', 146, '#2e8a6a'), 128, 1.3) + sign2(226, 'พนักงานลาออก', 'คืนเงินใน 7 วัน', '#2e8a6a')),
+ ('carpenter-paid-vanished', 'cpwait', (-20, 380), lambda: BG('home', 'L') + big(toolwall(126), 126, 1.0) + sign2(226, 'ช่างไม่เริ่มงาน', 'เลิกได้ไม่ต้องรอ', '#e07f1f')),
+ ('carpenter-paid-vanished', 'cpghost', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + coinstacks(230, 116) + label(258, 104, '+ ดอก', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'เลิกสัญญาแล้ว', 'ขอเงินคืน + ดอกเบี้ย', '#2e8a6a')),
+ ('carpenter-paid-vanished', 'cpletter', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'มัดจำ ≤ 30%', '#3d7ea6') + weekendcal(158, 116), 132, 1.05) + sign2(226, 'มัดจำไม่เกิน 30%', 'แบ่งงวดตามงาน', '#3d7ea6')),
+ ('guesthouse-guest-unpaid', 'ghcheckout', (-20, 380), lambda: BG('condo', 'L') + big(suitcases(126), 126, 1.2) + sign2(226, 'แขกค้างค่าห้อง', 'ยึดหน่วงกระเป๋าได้', '#e07f1f')),
+ ('guesthouse-guest-unpaid', 'ghstorage', (-20, 380), lambda: BG('office', 'R') + big(daydial(240, '6', 'สัปดาห์', 146, '#7a5ab0'), 240, 1.1) + sign2(124, 'เก็บ 6 สัปดาห์ + ประกาศ', 'จึงขายได้', '#7a5ab0')),
+ ('guesthouse-guest-unpaid', 'ghlog', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + camera(122, 116) + nameplate(158, 116, 'พยาน'), 132, 1.15) + sign2(226, 'ตอนเก็บของ', 'ถ่ายรูป + มีพยาน', '#3d7ea6')),
+ ('customer-claims-paid', 'rpice', (-20, 380), lambda: BG('shop', 'L') + big(icecart(124), 124, 1.15) + sign2(226, 'จ่ายเงินแล้ว', 'มีสิทธิได้ใบเสร็จ', '#3d7ea6')),
+ ('customer-claims-paid', 'rpdispute', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + receiptlong(228, 116) + receiptlong(254, 116), 240, 1.1) + sign2(124, 'ใบเสร็จงวดใหม่', '= งวดเก่าจ่ายแล้ว', '#e07f1f')),
+ ('customer-claims-paid', 'rpsystem', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 66) + calc(112, 104) + label(144, 108, 'ค้าง 2,000', bg='#c0392b', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'ทุกใบเสร็จ', 'เขียนยอดค้างไว้', '#2e8a6a')),
+ ('landlord-locks-shop', 'lkrent', (-20, 380), lambda: BG('shop', 'L') + big(daydial(128, '15', 'วัน', 146, '#e07f1f'), 128, 1.3) + sign2(226, 'ก่อนเลิกเช่า', 'ต้องเตือน 15 วัน', '#e07f1f')),
+ ('landlord-locks-shop', 'lklocked', (-20, 380), lambda: BG('outdoor', 'R') + big(glassdoor_chain(232), 232, 1.0) + sign2(124, 'มีบุริมสิทธิ', '≠ ล็อกร้านยึดเอง', '#c0392b')),
+ ('landlord-locks-shop', 'lkplan', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'แผนผ่อนค่าเช่า', '#2e8a6a') + weekendcal(158, 116), 132, 1.05) + sign2(226, 'เสนอแผนจ่าย', 'เป็นหนังสือ', '#2e8a6a')),
+ ('quote-validity-expired', 'qeshop', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + quotepaper2(132, 116, 'ยืน 30 วัน'), 132, 1.15) + sign2(226, 'ยืนราคาไว้', 'ถอนไม่ได้ในเวลานั้น', '#3d7ea6')),
+ ('quote-validity-expired', 'qelate', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + quotepaper2(240, 116), 240, 1.1) + sign2(124, 'ตอบตกลงช้า', '= คำเสนอใหม่', '#e07f1f')),
+ ('quote-validity-expired', 'qenew', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'หมดอายุ 31 ธ.ค.', '#2e8a6a') + stamp(158, 116, '#2e8a6a'), 132, 1.1) + sign2(226, 'ในใบเสนอราคา', 'ระบุวันหมดอายุชัด', '#2e8a6a')),
+ ('shop-space-sublet', 'sbfront', (-20, 380), lambda: BG('outdoor', 'L') + big(splitfront(124), 124, 1.0) + sign2(226, 'แบ่งบางส่วนให้เช่า', '= เช่าช่วง', '#e07f1f')),
+ ('shop-space-sublet', 'sblandlord', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + doc2(230, 84, 'บอกเลิกเช่า', '#c0392b') + keyonring(260, 116), 240, 1.0) + sign2(124, 'ฝ่าฝืนสัญญา', 'เจ้าของบอกเลิกได้', '#c0392b')),
+ ('shop-space-sublet', 'sbagreement', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'หนังสือยินยอม', '#2e8a6a') + handshake2(160, 116), 132, 1.05) + sign2(226, 'ขอหนังสือยินยอม', 'จากเจ้าของตึก', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

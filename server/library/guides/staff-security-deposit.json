@@ -119,8 +119,8 @@
       "panel": {
         "scene": "sbreturn",
         "mood": "cross+laugh+pen+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ลาออก **คืนภายใน 7 วัน**"
       },
       "items": [
