@@ -393,7 +393,7 @@
         const catAll = f.cats.reduce((n, c) => n + c.count, 0);
         const terms = (r.groups || []).map(g => g.label).concat((r.groups || []).flatMap(g => g.alts.filter(a => a !== g.label).slice(0, 2))).filter((x, i, a) => a.indexOf(x) === i).slice(0, 6);
         $res.innerHTML = `<div class="sr-head" role="status" aria-live="polite">
-            <div class="sr-top"><h2 class="sr-h">ผลการค้นหา</h2><span class="sr-n">${sType === 'qa' ? `<b>${toTh((r.qa || []).length)}</b> สถานการณ์` : sType === 'law' ? `<b>${toTh((r.secs || []).length)}</b> มาตรา` : `พบ <b>${toTh(r.total.toLocaleString('en-US'))}</b> เรื่อง`}</span></div>
+            <span class="sr-mz" aria-hidden="true">${mascot('curious+mag', 92)}</span><div class="sr-top"><h2 class="sr-h">ผลการค้นหา</h2><span class="sr-n">${sType === 'qa' ? `<b>${toTh((r.qa || []).length)}</b> สถานการณ์` : sType === 'law' ? `<b>${toTh((r.secs || []).length)}</b> มาตรา` : `พบ <b>${toTh(r.total.toLocaleString('en-US'))}</b> เรื่อง`}</span></div>
             <p class="sr-for">สำหรับ <q>${esc(q)}</q>${(r.fixes || []).length ? ` · ค้นด้วย <b>${r.fixes.map(([, b]) => esc(b)).join(', ')}</b>` : ''}${r.loose ? ' <span class="sr-loose">ตรงในเนื้อหาเท่านั้น</span>' : ''}</p>
             ${terms.length > 1 ? `<div class="sr-rel" aria-label="คำที่เกี่ยวข้อง">${terms.map(t => `<button type="button" data-sq="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}</div>
           <div class="sr-bar">

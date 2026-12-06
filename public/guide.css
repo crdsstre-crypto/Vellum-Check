@@ -4137,3 +4137,34 @@ html.gd-dark .sr-st.done { color: #6FD3A8; } html.gd-dark .sr-st.sv { color: #F2
   html body .gd-res .sr-main:focus-visible { outline: 3px solid rgba(232, 121, 26, .6); outline-offset: -3px; border-radius: 20px; }
   html body .gd-res .sr-cat { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
 }
+/* ===== v241 ผลค้นหา: มาสคอตในหัว + ผลลัพธ์อันดับหนึ่งเด่น + ข้อความย่อแบบคำพูด ===== */
+.sr-mz { display: none; }
+@media (min-width: 1024px) {
+  html body .gd-res .sr-head { padding-right: 140px !important; min-height: 128px; }
+  html body .gd-res .sr-head::after { right: 10px; top: 50%; width: 118px; height: 118px; margin-top: -59px; border: 0; background: radial-gradient(circle, rgba(242, 154, 62, .22), transparent 68%); }
+  html body .gd-res .sr-mz { display: block; position: absolute; right: 26px; top: 50%; transform: translateY(-50%); z-index: 1; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .35)); }
+  html body .gd-res .sr-mz svg { display: block; width: 84px; height: auto; }
+  html body .gd-res .sr-top { flex-wrap: wrap; }
+  /* อันดับหนึ่ง */
+  html body .gd-res .sr-list > .sr-card:first-child { border-color: rgba(232, 121, 26, .45) !important; box-shadow: 0 0 0 4px rgba(232, 121, 26, .08), 0 22px 44px -26px rgba(232, 121, 26, .5) !important;
+    background: radial-gradient(90% 120% at 0% 0%, rgba(255, 178, 94, .12), transparent 55%), var(--sx-c) !important; }
+  html body .gd-res .sr-list > .sr-card:first-child::before { opacity: 1; top: 0; bottom: 0; }
+  html body .gd-res .sr-list > .sr-card:first-child .sr-main::before { content: "★ ผลลัพธ์ที่ตรงที่สุด"; grid-column: 1 / -1; justify-self: start; margin-bottom: 8px; padding: 3px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .02em;
+    color: #2A1606; background: linear-gradient(135deg, #FFC27A, #E8791A); box-shadow: 0 6px 14px -6px rgba(232, 121, 26, .7); }
+  html body .gd-res .sr-list > .sr-card:first-child .sr-main.has-th { grid-template-columns: 120px minmax(0, 1fr) !important; }
+  html body .gd-res .sr-list > .sr-card:first-child .sr-main.has-th > .sr-thumb { width: 120px !important; height: 120px !important; grid-row: 2 / span 4; }
+  html body .gd-res .sr-list > .sr-card:first-child .sr-thumb .sr-timg { transform: scale(.882) !important; }
+  html body .gd-res .sr-list > .sr-card:first-child h3 { font-size: 19.5px !important; }
+  html body .gd-res .sr-list > .sr-card:first-child .sr-snip { -webkit-line-clamp: 3; }
+  /* ข้อความย่อ: แบบอ้างคำ มีเส้นซ้าย */
+  html body .gd-res .sr-snip { position: relative; padding: 2px 0 2px 12px !important; border-left: 2px solid rgba(232, 121, 26, .35); }
+  /* ภาพย่อ: กรอบเงาแบบการ์ดรูป */
+  html body .gd-res .sr-thumb { box-shadow: 0 0 0 1px var(--sx-ln), 0 0 0 4px rgba(255, 255, 255, .04), 0 12px 22px -12px rgba(20, 30, 60, .55) !important; }
+  /* การ์ดค่อยๆ ปรากฏ */
+  @media (prefers-reduced-motion: no-preference) {
+    html body .gd-res .sr-list > .sr-card { animation: srIn .45s cubic-bezier(.2, .8, .2, 1) both; }
+    html body .gd-res .sr-list > .sr-card:nth-child(2) { animation-delay: .05s; } html body .gd-res .sr-list > .sr-card:nth-child(3) { animation-delay: .1s; }
+    html body .gd-res .sr-list > .sr-card:nth-child(4) { animation-delay: .15s; } html body .gd-res .sr-list > .sr-card:nth-child(n+5) { animation-delay: .2s; }
+  }
+}
+@keyframes srIn { from { opacity: 0; transform: translateY(10px); } }
