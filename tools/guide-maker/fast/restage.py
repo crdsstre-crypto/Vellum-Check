@@ -3295,6 +3295,37 @@ RECIPES[:0] = [
  ('rehab-planner-removal', 'prnew', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + gavel(124, 116) + nameplate(156, 116, 'ศาลตั้ง'), 132, 1.15) + sign2(226, 'เลือกใหม่ 2 ครั้งไม่ได้', 'ศาลตั้งให้', '#7a5ab0')),
 ]
 
+# ชุด v49 (เรื่อง 377–383)
+def scale_debt(x, y=146, t='≥ 2 ล้าน'):
+    return (shadow(x, y, 22, .14) + f'<rect x="{x-20}" y="{y-10}" width="40" height="10" rx="2" fill="#5a6470"/><path d="M{x} {y-10}v-40" stroke="#5a6470" stroke-width="3"/><path d="M{x-30} {y-50}h60" stroke="#5a6470" stroke-width="2.6"/>'
+            f'<path d="M{x-30} {y-50}l-8 14h16zM{x+30} {y-50}l-8 14h16z" fill="none" stroke="#8a94a0"/><path d="M{x-40} {y-36}q10 6 20 0z" fill="#c0392b"/><path d="M{x+20} {y-36}q10 6 20 0z" fill="#e0b84a"/>'
+            + box(x - 30, y - 38, 14, 10) + box(x - 30, y - 48, 12, 9) + f'<text x="{x}" y="{y-14}" font-size="5.4" text-anchor="middle" fill="#fff" font-weight="700">{t}</text>')
+def stockpile(x, y=146):
+    return box(x - 24, y, 30, 24) + box(x + 8, y, 30, 24) + box(x - 8, y - 24, 30, 22) + f'<rect x="{x-22}" y="{y-58}" width="44" height="10" rx="2" fill="#c0392b"/><text x="{x}" y="{y-51}" font-size="5.6" text-anchor="middle" fill="#fff" font-weight="700">กองทรัพย์สิน</text>'
+RECIPES[:0] = [
+ ('sme-rehab-eligibility', 'seamount', (-20, 380), lambda: BG('shop', 'L') + big(scale_debt(126), 126, 1.15) + sign2(226, 'บุคคลธรรมดา', 'หนี้ ≥ 2 ล้าน', '#3d7ea6')),
+ ('sme-rehab-eligibility', 'sestatus', (-20, 380), lambda: BG('home', 'R') + big(daydial(222, '30', 'วัน', 146, '#e07f1f'), 222, 1.15) + sign2(124, 'ทวงแล้ว 30 วัน', 'ยังไม่จ่าย', '#e07f1f')),
+ ('sme-rehab-eligibility', 'seblock', (-20, 380), lambda: BG('outdoor', 'L') + big(auctionsign(126), 126, 1.05) + sign2(226, 'ถูกพิทักษ์เด็ดขาดแล้ว', '= ยื่นช้าไป', '#c0392b')),
+ ('trustee-rejects-contract', 'rcletter', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + torndoc(132, 116), 132, 1.2) + sign2(226, 'สัญญาภาระเกินประโยชน์', 'เจ้าพนักงานไม่รับได้', '#e07f1f')),
+ ('trustee-rejects-contract', 'rcclaim', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(218, 146, 70) + doc2(206, 80, 'ขอรับชำระหนี้', '#2e8a6a') + coins(240, 116), 218, 1.1) + sign2(124, 'ร้านเสียหาย', 'ขอรับชำระได้', '#2e8a6a')),
+ ('trustee-rejects-contract', 'rcprep', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + openedenv(120, 116) + archivebox(156, 116), 132, 1.12) + sign2(226, 'จดวันที่ได้รับแจ้ง', 'รวมหลักฐานไว้', '#3d7ea6')),
+ ('buy-from-bankrupt-estate', 'beoffer', (-20, 380), lambda: BG('warehouse', 'L') + big(stockpile(126), 126, 1.1) + sign2(226, 'ซื้อไม่ผ่านประมูล', 'กรรมการต้องเห็นชอบ', '#3d7ea6')),
+ ('buy-from-bankrupt-estate', 'betax', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + doc2(218, 80, 'ภาษีค้างปีก่อน', '#c0392b') + stamp(244, 116, '#2e8a6a'), 218, 1.1) + sign2(124, 'ผู้ซื้อทรัพย์', 'ไม่รับภาษีปีก่อน', '#2e8a6a')),
+ ('buy-from-bankrupt-estate', 'besummon', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + govenvelope(132, 116), 132, 1.2) + sign2(226, 'มีของลูกหนี้อยู่', 'ต้องไปตามหมาย', '#c0392b')),
+ ('bankrupt-dividend-timing', 'bdwait', (-20, 380), lambda: BG('home', 'L') + big(daydial(128, '6', 'เดือน', 146, '#2e8a6a'), 128, 1.3) + sign2(226, 'แบ่งเงิน', 'ทุกไม่เกิน 6 เดือน', '#2e8a6a')),
+ ('bankrupt-dividend-timing', 'bdhold', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(218, 146, 70) + moneyjar(218, 116, 'กันไว้'), 218, 1.15) + sign2(124, 'มีข้อโต้แย้ง', 'กันส่วนไว้ก่อน', '#e07f1f')),
+ ('bankrupt-dividend-timing', 'bdtrack', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'ติดตามคดี'), 126, 1.05) + sign2(226, 'จดวันพิพากษา', 'ตามทุก 6 เดือน', '#3d7ea6')),
+ ('guarantor-claim-bankrupt', 'gcworry', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'สัญญาค้ำประกัน', '#7a5ab0') + piggy(156, 116), 132, 1.12) + sign2(226, 'ผู้ค้ำประกัน', 'ยื่นไว้ก่อนได้', '#7a5ab0')),
+ ('guarantor-claim-bankrupt', 'gcfull', (-20, 380), lambda: BG('gov', 'R') + big(bigstop(238, 146, 'ซ้ำ'), 238, 0.95) + sign2(124, 'เจ้าหนี้ยื่นเต็มแล้ว', 'ผู้ค้ำยื่นไม่ได้', '#c0392b')),
+ ('guarantor-claim-bankrupt', 'gcprep', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + bigphone2(124, 116, 'ยื่นหรือยัง?') + hourglass(156, 116), 132, 1.2) + sign2(226, 'ถามเจ้าหนี้', 'แล้วยื่นให้ทัน', '#3d7ea6')),
+ ('bankrupt-dividend-objection', 'bodcheck', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + magnifier2(132, 116), 132, 1.15) + sign2(226, 'ไม่คัดค้านบัญชี', '= เป็นที่สุด', '#e07f1f')),
+ ('bankrupt-dividend-objection', 'bodobject', (-20, 380), lambda: BG('court', 'R') + big(daydial(226, '7', 'วัน', 146, '#c0392b'), 226, 1.1) + sign2(124, 'ไม่พอใจคำสั่ง', 'ร้องศาลใน 7 วัน', '#c0392b')),
+ ('bankrupt-dividend-objection', 'bodprep', (-20, 380), lambda: BG('gov', 'L') + big(daydial(110, '7', 'วัน', 146, '#3d7ea6') + daydial(150, '7', 'วัน', 146, '#c0392b'), 130, 1.05) + sign2(226, 'ค้าน 7 วัน', 'ร้องศาลอีก 7 วัน', '#7a5ab0')),
+ ('sme-rehab-petition', 'spcontent', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'แผน SME'), 126, 1.05) + sign2(226, 'ยื่นคำร้อง', 'แนบแผนมาเลย', '#3d7ea6')),
+ ('sme-rehab-petition', 'spfee', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(228, 146, 70) + cashstack(216, 116, '10,000') + coins(250, 116), 228, 1.0) + sign2(124, 'ค่าคำร้อง 1,000', '+ ประกัน 10,000', '#e07f1f')),
+ ('sme-rehab-petition', 'sphearing', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + balance2(132, 116), 132, 1.15) + sign2(226, 'ศาลดู', 'สุจริต + แผนเข้าเกณฑ์', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
