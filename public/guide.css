@@ -4235,3 +4235,17 @@ html.gd-dark .sr-st.done { color: #6FD3A8; } html.gd-dark .sr-st.sv { color: #F2
   html.gd-dark .sr-top-btn { background: #15223A; color: #F2A04A; border-color: rgba(242, 154, 62, .4); }
 }
 .sr-top-btn { display: none; } @media (min-width: 1024px) { .sr-top-btn { display: grid; } }
+/* v245 ท้ายผลค้นหา: การ์ดปิดท้ายที่ชวนไปต่อ */
+.sr-end { display: flex; align-items: center; gap: 16px; margin: 8px 0 4px; padding: 18px 20px; border-radius: 20px; text-align: left;
+  border: 1px dashed rgba(232, 121, 26, .4); background: radial-gradient(100% 140% at 0% 50%, rgba(255, 178, 94, .14), transparent 60%), #FFFCF7; color: #18233A; }
+.sr-end-m { flex: none; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .18)); } .sr-end-m svg { display: block; width: 60px; height: auto; }
+.sr-end-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sr-end-t b { font-size: 15.5px; font-weight: 800; } .sr-end-t small { font-size: 13px; color: #6B7486; line-height: 1.55; }
+.sr-end-a { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.sr-end-a .sr-chip { font: inherit; font-size: 12.5px; font-weight: 600; padding: 4px 12px; border-radius: 999px; cursor: pointer; border: 1px solid #EEDFC8; background: #fff; color: #8a5a1e; }
+.sr-end-a .sr-chip:hover { border-color: #E8791A; }
+.sr-end-cta { margin-left: auto; padding: 7px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; text-decoration: none; color: #2A1606; background: linear-gradient(135deg, #FFB25E, #E8791A); box-shadow: 0 8px 18px -10px rgba(232, 121, 26, .8); white-space: nowrap; }
+html.gd-dark .sr-end { color: #F1F4FA; border-color: rgba(242, 154, 62, .35); background: radial-gradient(100% 140% at 0% 50%, rgba(242, 154, 62, .14), transparent 60%), #131E33; }
+html.gd-dark .sr-end-t small { color: #8E9AB5; }
+html.gd-dark .sr-end-a .sr-chip { background: rgba(255, 255, 255, .05); border-color: rgba(160, 175, 220, .2); color: #C7D0E2; }
+@media (max-width: 640px) { .sr-end { flex-direction: column; text-align: center; } .sr-end-a { justify-content: center; } .sr-end-cta { margin: 4px auto 0; } }

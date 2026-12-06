@@ -415,7 +415,8 @@
       const sMore = r => {
         const box = $res.querySelector('.sr-morebox'); if (!box) return;
         const shown = $res.querySelectorAll('.sr-list .sr-card').length, left = r.total - shown;
-        box.innerHTML = left > 0 ? `<button type="button" class="gd-more sr-more" data-snext="${shown}"><span>ดูเพิ่มอีก ${toTh(Math.min(20, left))} เรื่อง ↓</span><small>เหลืออีก ${toTh(left)} เรื่อง</small></button>` : (shown > 6 ? '<p class="sr-end">แสดงครบทุกเรื่องที่เกี่ยวข้องแล้ว</p>' : '');
+        box.innerHTML = left > 0 ? `<button type="button" class="gd-more sr-more" data-snext="${shown}"><span>ดูเพิ่มอีก ${toTh(Math.min(20, left))} เรื่อง ↓</span><small>เหลืออีก ${toTh(left)} เรื่อง</small></button>` : (shown > 6 ? `<div class="sr-end"><span class="sr-end-m" aria-hidden="true">${mascot('happy+star', 64)}</span><div class="sr-end-t"><b>อ่านครบทุกเรื่องที่เกี่ยวข้องแล้ว ${toTh(shown)} เรื่อง</b><small>ยังไม่เจอเรื่องของคุณ? ลองคำอื่น หรือให้ Vellum ช่วยตรวจสัญญาของคุณโดยตรง</small>
+            <span class="sr-end-a">${HOT.filter(t => t !== q).slice(0, 4).map(t => `<button type="button" class="sr-chip" data-sq="${esc(t)}">${esc(t)}</button>`).join('')}<a class="sr-end-cta" href="/">ตรวจสัญญาของฉัน →</a></span></div></div>` : '');
         sIO?.disconnect(); const b = box.querySelector('.sr-more');
         if (b && 'IntersectionObserver' in window) { sIO = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { sIO.disconnect(); b.click(); } }, { rootMargin: '400px' }); sIO.observe(b); }
       };
