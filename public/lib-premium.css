@@ -490,6 +490,7 @@ html body .lb-shelf > a.lb-book .lb-book-m { row-gap: 6px !important; padding-to
 html body .lb-shelf > a.lb-book > .lb-st { margin-top: 10px !important; align-self: flex-start; }
 /* v46 หน้าชั้นหนังสือ: ป้าย "คู่มือภาษาง่าย" ไอคอนใหญ่เกิน ทำให้แถวสูง */
 html body .lb-row-m { align-items: center !important; }
-html body .lb-row-m .lb-brow-g { display: inline-flex !important; align-items: center; gap: 5px; white-space: nowrap; line-height: 1.3; }
+html body .lb-row-m .lb-brow-g:not([hidden]) { display: inline-flex !important; align-items: center; gap: 5px; white-space: nowrap; line-height: 1.3; }
 html body .lb-row-m .lb-brow-g svg { width: 14px !important; height: 14px !important; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 760px) { html body .lb-row-m { flex-wrap: wrap !important; row-gap: 5px !important; overflow: visible !important; } }
+html body .lb-row-m .lb-brow-g[hidden], .lb-brow-g:empty { display: none !important; }
