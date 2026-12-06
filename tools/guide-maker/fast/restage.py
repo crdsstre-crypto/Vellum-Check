@@ -5613,6 +5613,36 @@ RECIPES[:0] = [
  ('design-patent-filing', 'dscopy', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 64) + doc2(108, 86, 'แบบเรา', '#2e8a6a') + doc2(140, 86, 'ของก๊อป', '#c0392b'), 124, 1.05) + sign2(226, 'รู้แล้วยังก๊อป', 'เรียกค่าเสียหายได้', '#c0392b')),
 ]
 
+# ชุด v115 (เรื่อง 76–78)
+RECIPES[:0] = [
+ ('sell-car-under-hire-purchase-down', 'o43down', (-20, 380), lambda: BG('outdoor', 'L') + big(usedcar(114, 146, '#3d7ea6') + label(114, 88, 'รถของไฟแนนซ์', bg='#3d7ea6', fg='#fff', fs=6), 114, 0.9) + sign2(226, 'ยังผ่อนอยู่', 'รถเป็นของไฟแนนซ์', '#3d7ea6')),
+ ('sell-car-under-hire-purchase-down', 'o43default', (-20, 380), lambda: BG('warehouse', 'R') + big(usedcar(244, 146, '#c0392b') + label(244, 88, 'ค้าง 2 งวด', bg='#c0392b', fg='#fff', fs=6), 244, 0.9) + sign2(124, 'ค้างผ่อน 2 งวด', 'ยึดรถได้', '#c0392b')),
+ ('sell-car-under-hire-purchase-down', 'o43embezzle', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + bigkey(190, 118, 'แอบขายต่อ'), 194, 0.9) + sign2(284, 'แอบขายรถต่อ', 'อาจเป็นยักยอก', '#c0392b')),
+ ('rented-house-sold-new-owner', 'rhsign', (-20, 380), lambda: BG('home', 'L') + big(bungalow(124) + label(124, 60, 'ขายแล้ว เช่าต่อ', bg='#2e8a6a', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'ขายบ้านเช่า', 'สัญญาเช่ายังอยู่', '#2e8a6a')),
+ ('rented-house-sold-new-owner', 'rhdeposit', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + cashstack(232, 118, 'มัดจำ') + label(256, 92, 'เจ้าของใหม่รับ', bg='#3d7ea6', fg='#fff', fs=5.6), 240, 1.15) + sign2(124, 'เจ้าของใหม่', 'รับหน้าที่คืนเงินประกัน', '#3d7ea6')),
+ ('recovery-scam-fake-lawyer-get-money-back', 'f43page', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'รับตามเงินคืน'), 124, 1.05) + sign2(226, 'ตามเงินคืนปลอม', 'ฉ้อโกงซ้ำ', '#c0392b')),
+ ('recovery-scam-fake-lawyer-get-money-back', 'f43lawyer', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + nameplate(232, 118, 'ทนาย?') + label(258, 96, 'ปลอม', bg='#c0392b', fg='#fff', fs=6.5), 240, 1.2) + sign2(124, 'อ้างเป็นทนาย', 'โทษหนักขึ้น', '#c0392b')),
+ ('recovery-scam-fake-lawyer-get-money-back', 'f43free', (-20, 380), lambda: BG('gov', 'L') + big(policebox(194) + label(194, 120, 'แจ้งความฟรี', bg='#2e8a6a', fg='#fff', fs=6), 194, 0.8) + sign2(284, 'แจ้งความ', 'ไม่ต้องจ่ายใคร', '#2e8a6a')),
+ ('patent-annual-fee', 'afledger', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + ideabulb(116, 118, 'สิทธิบัตร') + label(146, 92, 'ปีที่ 5', bg='#3d7ea6', fg='#fff', fs=6.5), 124, 1.1) + sign2(226, 'เริ่มจ่ายปีที่ห้า', 'ภายใน 60 วัน', '#3d7ea6')),
+ ('patent-annual-fee', 'afprepay', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + cashstack(232, 118, '฿') + label(256, 92, 'ขอคืนไม่ได้', bg='#e07f1f', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'จ่ายล่วงหน้าแล้ว', 'ขอเงินคืนไม่ได้', '#e07f1f')),
+ ('patent-annual-fee', 'afinherit', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'ข้อมูลเท็จ', '#c0392b') + handcuffs(146, 118), 124, 1.1) + sign2(226, 'ให้ข้อมูลเท็จตอนขอ', 'มีโทษอาญา', '#c0392b')),
+ ('company-merger-employee-transfer', 'w11refuse', (-20, 380), lambda: BG('office', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'ไม่ยินยอมโอน', '#3d7ea6') + hardhat(214, 118), 194, 0.9) + sign2(284, 'ไม่ยินยอมโอนย้าย', 'ยังอยู่กับนายจ้างเดิม', '#3d7ea6')),
+ ('void-house-sale-return-fruits', 'rfcourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + pinkbook(114, 118) + gavel(146, 118) + label(124, 84, 'คืนบ้าน', bg='#7a5ab0', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'สัญญาเป็นโมฆะ', 'คืนตามลาภมิควรได้', '#7a5ab0')),
+ ('void-house-sale-return-fruits', 'rfrent', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + cashstack(232, 118, '฿') + label(256, 92, 'ค่าเช่าเก็บได้', bg='#2e8a6a', fg='#fff', fs=5.6), 240, 1.15) + sign2(124, 'ผู้ครอบครองสุจริต', 'ได้ดอกผล', '#2e8a6a')),
+ ('used-car-online-deposit-scam', 'f42block', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'โอนมัดจำรถก่อน'), 124, 1.05) + sign2(226, 'รถไม่มีจริง', 'เป็นฉ้อโกง', '#c0392b')),
+ ('used-car-online-deposit-scam', 'f42photo', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + photoframe_bw(232, 84) + label(258, 100, 'รูปรถคนอื่น', bg='#c0392b', fg='#fff', fs=5.6), 240, 1.1) + sign2(124, 'แอบอ้างรถคนอื่น', 'โทษหนักขึ้น', '#c0392b')),
+ ('used-car-online-deposit-scam', 'f42check', (-20, 380), lambda: BG('warehouse', 'L') + big(usedcar(194, 146, '#2e8a6a') + label(194, 88, 'ดูรถ + เล่ม', bg='#2e8a6a', fg='#fff', fs=6), 194, 0.75) + sign2(284, 'ดูรถและเล่มทะเบียน', 'ก่อนโอนเงิน', '#2e8a6a')),
+ ('moving-truck-items-broken-carrier', 'o42gold', (-20, 380), lambda: BG('outdoor', 'R') + big(tarptruck(244) + label(240, 90, 'ไม่บอกว่ามีค่า', bg='#e07f1f', fg='#fff', fs=5.6), 242, 0.95) + sign2(124, 'ไม่บอกว่าของมีค่า', 'ขนส่งไม่ต้องรับผิด', '#e07f1f')),
+ ('consumer-preaction-protection', 'cpnotice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + govenvelope(114, 118) + label(142, 92, 'มีผลทันที', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'คำสั่งศาลแจ้งแล้ว', 'มีผลทันที', '#3d7ea6')),
+ ('consumer-preaction-protection', 'cpcancel', (-20, 380), lambda: BG('shop', 'R') + big(daydial(240, '15', 'วัน', 146, '#e07f1f'), 240, 1.05) + sign2(124, 'ไม่ฟ้องใน 15 วัน', 'คำสั่งยกเลิก', '#e07f1f')),
+ ('consumer-preaction-protection', 'cpenforce', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + govenvelope(112, 118) + gavel(146, 118) + label(124, 84, 'หมายบังคับคดี', bg='#c0392b', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'แพ้คดีแล้ว', 'อาจโดนบังคับคดีทันที', '#c0392b')),
+ ('business-leave-maternity-pay', 'w6leave', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ใบลากิจ', '#3d7ea6') + label(146, 100, '3 วัน/ปี', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'ลากิจ', 'ได้ค่าจ้าง 3 วันต่อปี', '#3d7ea6')),
+ ('business-leave-maternity-pay', 'w6trip', (-20, 380), lambda: BG('condo', 'L') + big(suitcases(208) + label(194, 92, 'ไปทำงานวันหยุด', bg='#2e8a6a', fg='#fff', fs=5.6), 194, 0.85) + sign2(284, 'เดินทางไปทำงาน', 'ได้ค่าจ้าง', '#2e8a6a')),
+ ('sms-phishing-link-card-data-stolen', 'f41parcel', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'SMS: พัสดุค้าง'), 124, 1.05) + sign2(226, 'SMS หลอกเอาเงิน', 'เป็นฉ้อโกง', '#c0392b')),
+ ('sms-phishing-link-card-data-stolen', 'f41bank', (-20, 380), lambda: BG('gov', 'R') + big(atm(242) + label(242, 70, 'SMS ธนาคารปลอม', bg='#c0392b', fg='#fff', fs=5.6), 242, 1.0) + sign2(124, 'ปลอมเป็นธนาคาร', 'โทษหนักขึ้น', '#c0392b')),
+ ('sms-phishing-link-card-data-stolen', 'f41steps', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + bigcard(194, 118), 194, 0.9) + sign2(284, 'อายัดบัตรทันที', 'และปฏิเสธรายการ', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

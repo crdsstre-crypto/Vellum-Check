@@ -99,8 +99,8 @@
       "panel": {
         "scene": "afinherit",
         "mood": "palm+think+money+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ให้ข้อมูลเท็จตอนขอ **มีโทษอาญา**"
       },
       "items": [

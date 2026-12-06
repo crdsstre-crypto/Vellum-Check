@@ -77,8 +77,8 @@
       "panel": {
         "scene": "o43embezzle",
         "mood": "palm+firm+shield+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขายรถต่อ **อาจเป็นยักยอก**"
       },
       "items": [

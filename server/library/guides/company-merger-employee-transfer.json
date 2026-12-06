@@ -77,8 +77,8 @@
       "panel": {
         "scene": "w11refuse",
         "mood": "cross+firm+shield+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่ยินยอม **ยังอยู่กับนายจ้างเดิม**"
       },
       "items": [
