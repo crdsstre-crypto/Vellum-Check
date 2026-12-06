@@ -4881,6 +4881,35 @@ RECIPES[:0] = [
  ('patent-first-to-file', 'pfwho', (-20, 380), lambda: BG('gov', 'L') + big(checkboard(126, 146, 'คุณสมบัติผู้ยื่น'), 126, 1.05) + sign2(226, 'ยื่นได้', 'ถ้ามีคุณสมบัติตาม กม.', '#3d7ea6')),
 ]
 
+# ชุด v90 (เรื่อง 163–166)
+def vatbadge(x, y=116, t='VAT 0'):
+    return f'<circle cx="{x}" cy="{y-18}" r="16" fill="#2e8a6a"/><circle cx="{x}" cy="{y-18}" r="12" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 2"/><text x="{x}" y="{y-15}" font-size="7" text-anchor="middle" fill="#fff" font-weight="900">{t}</text>'
+def vegbasket(x, y=116):
+    return f'<path d="M{x-16} {y-14}h32l-4 14h-24z" fill="#c8a070"/><path d="M{x-16} {y-14}q16-8 32 0" stroke="#8a5a32" fill="none" stroke-width="2"/>' + ''.join(f'<circle cx="{x-10+i*7}" cy="{y-18}" r="4" fill="{("#5aa06a", "#e85a3a", "#f29a2a", "#7ab86a")[i]}"/>' for i in range(4))
+RECIPES[:0] = [
+ ('vat-exempt-school-hospital-rent', 'b28rate', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 62) + doc2(232, 84, 'พระราชกฤษฎีกา', '#3d7ea6') + vatbadge(260, 116, '7%'), 240, 1.05) + sign2(124, 'อัตรา VAT', 'ลดได้ด้วยพระราชกฤษฎีกา', '#3d7ea6')),
+ ('vat-exempt-school-hospital-rent', 'b28school', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + firstaid(112, 120) + vatbadge(140, 120, 'ยกเว้น'), 124, 1.1) + sign2(226, 'การศึกษา / รักษาพยาบาล', 'ยกเว้น VAT', '#2e8a6a')),
+ ('vat-exempt-school-hospital-rent', 'b28rent', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + vegbasket(112, 120) + keyonring(140, 120), 124, 1.15) + sign2(226, 'ค่าเช่าบ้าน ผักสด', 'ยกเว้น VAT', '#2e8a6a')),
+ ('bankruptcy-payback-clawback', 'pcwindow', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + moneybag(132, 116, 'ได้คืน'), 132, 1.15) + sign2(226, 'ได้เงินคืนแล้ว', 'แต่เขาล้มละลาย', '#e07f1f')),
+ ('bankruptcy-payback-clawback', 'pcfraud', (-20, 380), lambda: BG('court', 'R') + big(daydial(240, '10', 'ปี', 146, '#c0392b'), 240, 1.05) + sign2(124, 'ถ้าฉ้อฉล', 'ย้อนได้ถึง 10 ปี', '#c0392b')),
+ ('bankruptcy-payback-clawback', 'pcdefend', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + receiptlong(122, 116) + shield(158, 104, '#2e8a6a'), 132, 1.1) + sign2(226, 'สุจริต มีค่าตอบแทน', 'ได้รับคุ้มครอง', '#2e8a6a')),
+ ('company-rehab-small-creditor-rights', 'b30what', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 62) + gavel(228, 116) + doc2(258, 84, 'แผน', '#2e8a6a'), 240, 1.05) + sign2(124, 'ฟื้นฟูกิจการ', 'ศาลสั่ง + มีแผน', '#3d7ea6')),
+ ('company-rehab-small-creditor-rights', 'b30who', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(124, 90, 'ขอรับชำระหนี้', '#e07f1f'), 124, 1.1) + sign2(226, 'เจ้าหนี้รายเล็ก', 'ยื่นขอรับชำระได้', '#e07f1f')),
+ ('company-rehab-small-creditor-rights', 'b30equal', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + balance2(124, 120), 124, 1.15) + sign2(226, 'เจ้าหนี้กลุ่มเดียวกัน', 'ได้เท่าเทียม', '#2e8a6a')),
+ ('bank-under-control-deposit-interest', 'b31notice', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + newspaper(240, 116, 'ธปท. สั่งควบคุม'), 240, 1.1) + sign2(124, 'คำสั่งควบคุมธนาคาร', 'ต้องประกาศ', '#3d7ea6')),
+ ('bank-under-control-deposit-interest', 'b31rate', (-20, 380), lambda: BG('office', 'L') + big(daydial(124, '7', 'วัน', 146, '#e07f1f'), 124, 1.1) + sign2(226, 'จะลดดอกเบี้ยฝาก', 'ประกาศก่อน 7 วัน', '#e07f1f')),
+ ('bank-under-control-deposit-interest', 'b31cd', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + bankbook(124, 116), 124, 1.15) + sign2(226, 'บัตรเงินฝาก', 'ต้องมีรายการครบ', '#2e8a6a')),
+ ('bank-fees-interest-bot-rules', 'b29tie', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 62) + doc2(232, 84, 'ประกาศ ธปท.', '#2e4a7a') + shield(258, 104, '#2e8a6a'), 240, 1.05) + sign2(124, 'ธปท.', 'ออกกติกาคุ้มครอง', '#3d7ea6')),
+ ('bank-fees-interest-bot-rules', 'b29fee', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + feetable(132, 116), 132, 1.15) + sign2(226, 'ค่าบริการธนาคาร', 'ธปท. กำหนดได้', '#3d7ea6')),
+ ('bank-fees-interest-bot-rules', 'b29fine', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + moneybag(122, 116, '5 แสน') + label(156, 104, '+ รายวัน', bg='#c0392b', fg='#fff', fs=5.6), 132, 1.1) + sign2(226, 'ธนาคารฝ่าฝืน', 'ปรับ ≤ 5 แสน + รายวัน', '#c0392b')),
+ ('bankruptcy-secured-creditor', 'sccheck', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'จำนอง', '#3d7ea6') + label(156, 104, 'ยื่นไหม?', bg='#e07f1f', fg='#fff', fs=5.6), 132, 1.1) + sign2(226, 'มีจำนองอยู่', 'ไม่ยื่นก็บังคับได้', '#3d7ea6')),
+ ('bankruptcy-secured-creditor', 'scshort', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 62) + fourcards(240, 116), 240, 1.1) + sign2(124, 'ขอส่วนที่ขาด', 'เลือก 1 ใน 4 ทาง', '#7a5ab0')),
+ ('bankruptcy-secured-creditor', 'scvalue', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + calc(120, 104) + label(156, 104, 'ตีราคา', bg='#e07f1f', fg='#fff', fs=6), 132, 1.15) + sign2(226, 'ตีราคาหลักประกันเอง', 'อาจถูกไถ่ตามราคา', '#e07f1f')),
+ ('bankruptcy-trustee-demand', 'tdletter', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + openedenv(122, 116) + label(154, 104, '14 วัน', bg='#c0392b', fg='#fff', fs=6), 132, 1.15) + sign2(226, 'ไม่ตอบใน 14 วัน', '= ถือว่าเป็นหนี้', '#c0392b')),
+ ('bankruptcy-trustee-demand', 'tdsetoff', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 62) + swaparrows(240, 116), 240, 1.25) + sign2(124, 'เขาค้างร้านด้วย', 'หักกลบได้', '#2e8a6a')),
+ ('bankruptcy-trustee-demand', 'tdcourtrain', (-20, 380), lambda: BG('court', 'L') + big(daydial(124, '14', 'วัน', 146, '#e07f1f'), 124, 1.1) + sign2(226, 'คัดค้านต่อศาล', 'ภายใน 14 วัน', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

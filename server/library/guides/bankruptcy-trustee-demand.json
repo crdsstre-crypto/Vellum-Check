@@ -93,8 +93,8 @@
       "panel": {
         "scene": "tdcourtrain",
         "mood": "wave+laugh+umbrella+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "คัดค้านต่อศาล **ใน 14 วัน**"
       },
       "items": [
