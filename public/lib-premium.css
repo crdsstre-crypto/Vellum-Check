@@ -696,3 +696,25 @@ html.lb-lib body .lb-sum30 ul.lb-sum30-q a > i svg { width: 30px; height: 30px; 
   html.lb-lib body .lb-text .lb-s.act { border-color: rgba(232, 121, 26, .5) !important; }
   html.lb-lib body .lb-text .lb-s.act .lb-s-g::after { color: #E8791A; border-color: rgba(232, 121, 26, .5); }
 }
+/* v67 ปุ่มคู่มือบนหัวมาตรา: ไอคอนหนังสือวาดเอง + ป๊อปอัปอยู่ใต้หัวมาตรา (มือถือ) + เชิงอรรถเป็นป้าย */
+.lb-bk { width: 15px; height: 15px; flex: none; display: block; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); }
+html body .lb-s-g .lb-gchip { display: inline-flex !important; align-items: center; gap: 5px !important; padding: 3px 10px 3px 7px !important; border-radius: 999px !important; font-weight: 800 !important;
+  border: 1px solid rgba(79, 142, 247, .35) !important; background: rgba(79, 142, 247, .1) !important; color: #2F6FD8 !important; }
+html.gd-dark body .lb-s-g .lb-gchip { color: #9CC2FF !important; background: rgba(79, 142, 247, .14) !important; border-color: rgba(120, 165, 255, .35) !important; }
+html body .lb-s-g .lb-gchip:hover { background: rgba(79, 142, 247, .18) !important; }
+.lb-gpop-h b { display: inline-flex; align-items: center; gap: 7px; } .lb-gpop-h .lb-bk { width: 18px; height: 18px; }
+html body .lb-s-g sup { display: inline-flex; gap: 4px; vertical-align: middle; line-height: 1; margin: 0 !important; }
+html body .lb-s-g sup .lb-fn { display: inline-flex !important; align-items: center; gap: 3px; height: 24px; padding: 0 9px !important; border-radius: 999px !important; font-size: 11.5px !important; font-weight: 700; line-height: 1;
+  border: 1px dashed rgba(138, 122, 98, .45) !important; background: transparent !important; color: #8A7A62 !important; vertical-align: middle; }
+html body .lb-s-g sup .lb-fn::before { content: "เชิงอรรถ"; font-weight: 600; }
+html.gd-dark body .lb-s-g sup .lb-fn { color: #A9B4C8 !important; border-color: rgba(160, 175, 220, .35) !important; }
+@media (max-width: 760px) {
+  html.lb-lib body .lb-text .lb-s > .lb-gpop { position: static !important; margin: 0 0 10px !important; left: auto; right: auto; top: auto; width: auto;
+    border-radius: 14px !important; box-shadow: 0 10px 24px -16px rgba(0, 0, 0, .5) !important; animation: gpIn .22s ease-out; }
+  html.lb-lib body .lb-text .lb-s > .lb-gpop .lb-gpop-h { padding: 10px 12px !important; }
+  html.lb-lib body .lb-text .lb-s > .lb-gpop .lb-gpop-h b { font-size: 14px !important; }
+  html.lb-lib body .lb-text .lb-s > .lb-gpop li a { padding: 9px 12px !important; }
+  html.lb-lib body .lb-text .lb-s > .lb-gpop li a span { font-size: 14px !important; }
+}
+@keyframes gpIn { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { html.lb-lib body .lb-text .lb-s > .lb-gpop { animation: none; } }

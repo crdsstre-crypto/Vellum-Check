@@ -925,7 +925,7 @@
     const n = cur?.gsecs?.[sk(sEl.dataset.key)]; if (!n) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'lb-gchip'; b.dataset.gsec = sk(sEl.dataset.key);
     b.title = `มีคู่มือภาษาง่าย ${n} เรื่องอธิบายมาตรานี้`; b.setAttribute('aria-label', b.title);
-    b.innerHTML = `<span aria-hidden="true">📘</span>${toTh(n)}`;
+    b.innerHTML = `<svg class="lb-bk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v16H7.5A2.5 2.5 0 0 0 5 20.5z" fill="#4F8EF7"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5A1 1 0 0 1 5 20.5z" fill="#EAF2FF"/><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H9v16H7.5A2.5 2.5 0 0 0 5 20.5z" fill="#2F6FD8"/><path d="M12 2h4v7l-2-1.4L12 9z" fill="#F2A04A"/><path d="M11 12.5h5" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/></svg><span>${toTh(n)}</span>`;
     b.addEventListener('click', e => { e.stopPropagation(); gPop(b); });
     sEl.querySelector('.lb-s-g')?.appendChild(b);
   }
@@ -933,8 +933,8 @@
     document.querySelector('.lb-gpop')?.remove();
     const pop = document.createElement('div'); pop.className = 'lb-gpop'; pop.setAttribute('role', 'dialog');
     const num = btn.closest('.lb-s')?.dataset.num || ('มาตรา ' + btn.dataset.gsec);
-    pop.innerHTML = `<div class="lb-gpop-h"><b>📘 ${esc(num)} ใช้กับเรื่องเหล่านี้</b><button type="button" aria-label="ปิด">×</button></div><div class="lb-gpop-b"><span class="sk" style="height:14px;width:80%"></span><span class="sk" style="height:14px;width:60%;margin-top:8px"></span></div>`;
-    btn.closest('.lb-s').appendChild(pop);
+    pop.innerHTML = `<div class="lb-gpop-h"><b><svg class="lb-bk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v16H7.5A2.5 2.5 0 0 0 5 20.5z" fill="#4F8EF7"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5A1 1 0 0 1 5 20.5z" fill="#EAF2FF"/><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H9v16H7.5A2.5 2.5 0 0 0 5 20.5z" fill="#2F6FD8"/><path d="M12 2h4v7l-2-1.4L12 9z" fill="#F2A04A"/><path d="M11 12.5h5" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/></svg><span>${esc(num)} ใช้กับเรื่องเหล่านี้</span></b><button type="button" aria-label="ปิด">×</button></div><div class="lb-gpop-b"><span class="sk" style="height:14px;width:80%"></span><span class="sk" style="height:14px;width:60%;margin-top:8px"></span></div>`;
+    const g0 = btn.closest('.lb-s-g'); if (g0) g0.after(pop); else btn.closest('.lb-s').appendChild(pop); // แสดงใต้หัวมาตรา ตรงกับปุ่มที่กด
     const close = () => { pop.remove(); document.removeEventListener('click', out, true); };
     const out = e => { if (!pop.contains(e.target) && e.target !== btn) close(); };
     setTimeout(() => document.addEventListener('click', out, true));
