@@ -130,8 +130,8 @@
       "panel": {
         "scene": "rgbackroom",
         "mood": "hip+firm+key+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เปลี่ยนอะไร **รีบจดทะเบียน**"
       },
       "items": [

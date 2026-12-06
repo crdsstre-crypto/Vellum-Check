@@ -4015,6 +4015,40 @@ RECIPES[:0] = [
  ('paid-storage-fees-lien', 'psvault', (-20, 380), lambda: BG('home', 'L') + big(safe(126), 126, 1.1) + sign2(226, 'กำหนดวันคืนแล้ว', 'คืนก่อนไม่ได้', '#7a5ab0')),
 ]
 
+# ชุด v67 (เรื่อง 251–257)
+def signtablet(x, y=116):
+    return (f'<g filter="{SH}"><rect x="{x-24}" y="{y-34}" width="48" height="34" rx="4" fill="#2a2e38"/></g><rect x="{x-20}" y="{y-30}" width="40" height="26" rx="1.4" fill="#f6f8fa"/>'
+            f'<path d="M{x-14} {y-12}q5-10 9-2t8-4t9 2" stroke="#3d7ea6" stroke-width="1.6" fill="none"/><path d="M{x-16} {y-8}h32" stroke="#c8ccd2"/><path d="M{x+18} {y-30}l10-14" stroke="#5a5f6a" stroke-width="2.4" stroke-linecap="round"/>')
+def warnbottle(x, y=116):
+    return (f'<g filter="{SH}"><rect x="{x-10}" y="{y-32}" width="20" height="32" rx="3" fill="#e8eef4"/></g><rect x="{x-5}" y="{y-38}" width="10" height="7" fill="#3a3f4a"/>'
+            f'<path d="M{x} {y-26}l7 12h-14z" fill="#f2c832" stroke="#c0392b"/><text x="{x}" y="{y-16}" font-size="7" text-anchor="middle" fill="#c0392b" font-weight="900">!</text>'
+            f'<rect x="{x+14}" y="{y-14}" width="26" height="10" rx="2" fill="#c0392b"/><text x="{x+27}" y="{y-7}" font-size="4.6" text-anchor="middle" fill="#fff" font-weight="700">คำเตือน</text>')
+def adphone(x, y=116):
+    return bigphone2(x, y, '#โฆษณา') + f'<rect x="{x-12}" y="{y-24}" width="24" height="10" rx="2" fill="#f2c832"/><text x="{x}" y="{y-17}" font-size="4.6" text-anchor="middle" fill="#5a3a12" font-weight="700">AD</text>'
+RECIPES[:0] = [
+ ('sales-agent-scope', 'sapottery', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + potteryset(132, 116), 132, 1.2) + sign2(226, 'มอบเฉพาะการ', 'ทำเท่าที่จำเป็น', '#3d7ea6')),
+ ('sales-agent-scope', 'sabranch', (-20, 380), lambda: BG('office', 'R') + big(teaktable(238, 146, 62) + nameplate(228, 116, 'ตัวแทน') + keyonring(256, 116), 238, 1.1) + sign2(124, 'ตัวแทน', 'ต้องทำเอง', '#e07f1f')),
+ ('sales-agent-scope', 'saimport', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(132, 146, 66) + globeparcel(132, 116), 132, 1.15) + sign2(226, 'ตัวการต่างชาติ', 'ตัวแทนรับผิดเอง', '#c0392b')),
+ ('ad-warning-sponsored-label', 'awshop', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + warnbottle(118, 116), 132, 1.15) + sign2(226, 'สินค้าเสี่ยง', 'ต้องมีคำเตือน', '#c0392b')),
+ ('ad-warning-sponsored-label', 'awinfluencer', (-20, 380), lambda: BG('home', 'R') + big(ringlight(236), 236, 1.0) + sign2(124, 'จ้างรีวิว', 'อาจต้องบอกว่าโฆษณา', '#e07f1f')),
+ ('ad-warning-sponsored-label', 'awoffice', (-20, 380), lambda: BG('gov', 'L') + big(daydial(128, '10', 'วัน', 146, '#7a5ab0'), 128, 1.3) + sign2(226, 'ไม่เห็นด้วยคำสั่ง', 'อุทธรณ์ใน 10 วัน', '#7a5ab0')),
+ ('company-register-effect', 'rgshop', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'หนังสือรับรอง', '#3d7ea6') + magnifier2(158, 116), 132, 1.1) + sign2(226, 'ก่อนให้เครดิต', 'ขอดูทะเบียนบริษัท', '#3d7ea6')),
+ ('company-register-effect', 'rgregistry', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(236, 146, 66) + newspaper(236, 116, 'ราชกิจจาฯ'), 236, 1.1) + sign2(124, 'ประกาศแล้ว', 'อ้างว่าไม่รู้ไม่ได้', '#e07f1f')),
+ ('company-register-effect', 'rgbackroom', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'เรื่องต้องจด'), 126, 1.05) + sign2(226, 'เปลี่ยนกรรมการ/ที่อยู่', 'รีบจดทะเบียน', '#2e8a6a')),
+ ('tm-license-registration', 'tlteashop', (-20, 380), lambda: BG('shop', 'L') + big(tmboard(112, 146, 'แบรนด์ชา', False), 112, 1.05) + sign2(226, 'จดสัญญาอนุญาต', 'ดูว่าทำให้สับสนไหม', '#3d7ea6')),
+ ('tm-license-registration', 'tlbranch', (-20, 380), lambda: BG('outdoor', 'R') + big(twoshops(222), 222, 0.95) + sign2(124, 'ผู้รับอนุญาตใช้', '= เจ้าของใช้', '#2e8a6a')),
+ ('tm-license-registration', 'tlboard', (-20, 380), lambda: BG('gov', 'L') + big(podiummic(118), 126, 1.05) + sign2(226, 'จะเพิกถอน', 'ให้อีกฝ่ายชี้แจงก่อน', '#7a5ab0')),
+ ('e-signature-basics', 'essign', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + bigphone2(132, 116, 'ตกลงครับ - สมชาย'), 132, 1.2) + sign2(226, 'พิมพ์ชื่อในแชต', 'อาจเป็นลายเซ็น', '#3d7ea6')),
+ ('e-signature-basics', 'establet', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(236, 146, 66) + signtablet(236, 116), 236, 1.1) + sign2(124, 'รู้ว่าใคร', 'และรู้ว่ายอมรับ', '#e07f1f')),
+ ('e-signature-basics', 'esdispute', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + idcard(120, 110) + camera(156, 116), 132, 1.15) + sign2(226, 'เก็บหลักฐาน', 'ตัวตน + เจตนา', '#2e8a6a')),
+ ('liquidation-finish-steps', 'lfoffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + calc(120, 104) + label(156, 106, 'จ่ายก่อน', bg='#2e8a6a', fg='#fff', fs=5.6), 132, 1.15) + sign2(226, 'ค่าชำระบัญชี', 'จ่ายก่อนหนี้อื่น', '#2e8a6a')),
+ ('liquidation-finish-steps', 'lfregistry', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '3', 'เดือน', 146, '#3d7ea6'), 240, 1.1) + sign2(124, 'รายงานผู้ชำระบัญชี', 'ทุก 3 เดือน', '#3d7ea6')),
+ ('liquidation-finish-steps', 'lfend', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + archivebox(122, 116) + stamp(156, 116, '#2e8a6a'), 132, 1.15) + sign2(226, 'จดทะเบียนเสร็จ', '= จบการชำระบัญชี', '#7a5ab0')),
+ ('tm-generic-notice-check', 'tgstall', (-20, 380), lambda: BG('outdoor', 'L') + big(tmboard(112, 146, 'ชื่อสามัญ'), 112, 1.05) + sign2(226, 'ดังเกินไป', 'อาจเสียความเป็นแบรนด์', '#e07f1f')),
+ ('tm-generic-notice-check', 'tgpost', (-20, 380), lambda: BG('outdoor', 'R') + big(postbox(228), 228, 1.15) + sign2(124, 'ย้ายร้าน', 'อัปเดตที่อยู่ด้วย', '#3d7ea6')),
+ ('tm-generic-notice-check', 'tgoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'แบบคำขอ', '#c0392b') + handcuffs(158, 116), 132, 1.1) + sign2(226, 'กรอกข้อมูลเท็จ', 'มีโทษอาญา', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
