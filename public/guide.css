@@ -3829,54 +3829,27 @@ html.gd-dark body .gd-flags .gd-flag small { color: #F2B0A6; background: rgba(24
   html body .gd-ed > .gd-lc:nth-child(12n+1) h3 { font-size: 22px !important; }
   html body .gd-ed > .gd-lc:nth-child(12n+1) .gd-lc-img { min-height: 240px !important; }
 }
-/* ===== v219 สารบัญ "ในเรื่องนี้" (คอม) สไตล์เส้นเวลาแบบนิตยสาร: วงแหวนความคืบหน้า + รางที่เติมสีตามที่อ่าน ===== */
+/* ===== v222 สารบัญ "ในเรื่องนี้" (คอม): ปุ่มแคปซูล ===== */
 @media (min-width: 1100px) {
-  html body .gd-toc { --p: 0; padding: 6px 4px 6px 10px !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; overflow: auto; scrollbar-width: none; }
-  html body .gd-toc-h { gap: 12px !important; padding: 0 0 14px !important; margin-bottom: 10px; border-bottom: 1px solid rgba(138, 122, 92, .18); }
-  html body .gd-toc-m { position: relative; width: 48px; height: 48px; flex: none; display: grid !important; place-items: center; border-radius: 50%;
-    background: conic-gradient(#E8791A calc(var(--p) * 1%), rgba(232, 121, 26, .14) 0); transition: background .3s; }
-  html body .gd-toc-m::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #FBF8F2; }
-  html body .gd-toc-m svg { position: relative; width: 32px; height: 32px; }
-  html body .gd-toc.fin .gd-toc-m { background: conic-gradient(#23946B 100%, transparent 0); }
-  html body .gd-toc-h b { font-size: 11.5px !important; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #B45A0C !important; }
-  html body .gd-toc-h small { font-size: 15px !important; font-weight: 700; color: #14202E !important; margin-top: 2px; white-space: normal !important; }
-  html body .gd-toc-p { min-width: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; font-size: 13px !important; font-weight: 800; color: #B45A0C !important; font-variant-numeric: tabular-nums; align-self: flex-start; margin-top: 4px; }
-  html body .gd-toc.fin .gd-toc-p { color: #17734f !important; background: none !important; }
-  html body .gd-toc-bar { display: none !important; }
-  html body .gd-toc ol { position: relative; display: grid; gap: 2px; padding-left: 2px !important; }
-  html body .gd-toc ol::before { left: 9px !important; top: 14px !important; bottom: 14px !important; width: 2px !important; background: rgba(138, 122, 92, .2) !important; border-radius: 2px; }
-  html body .gd-toc ol::after { content: ""; position: absolute; left: 9px; top: 14px; width: 2px; height: calc((100% - 28px) * var(--p) / 100); border-radius: 2px; background: linear-gradient(180deg, #FFB25E, #E8791A); box-shadow: 0 0 8px rgba(232, 121, 26, .5); transition: height .25s; }
-  html body .gd-toc.fin ol::after { background: #23946B; box-shadow: none; }
-  html body .gd-toc a { align-items: flex-start !important; gap: 14px !important; padding: 7px 6px 7px 3px !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; transform: none !important; color: #7A6F5E !important; font-size: 14px; font-weight: 500 !important; line-height: 1.45 !important; }
-  html body .gd-toc a:hover { color: #14202E !important; }
-  html body .gd-toc a .n { width: 12px !important; height: 12px !important; margin: 5px 0 0 !important; font-size: 0 !important; border-radius: 50% !important; background: #FBF8F2 !important; box-shadow: 0 0 0 2px rgba(138, 122, 92, .35) !important; transition: transform .2s, background .2s, box-shadow .2s; }
-  html body .gd-toc a .n::after { content: none !important; }
-  html body .gd-toc a.done { color: #A39785 !important; }
-  html body .gd-toc a.done .n { background: #E8791A !important; box-shadow: 0 0 0 2px #E8791A !important; }
-  html body .gd-toc a.on { color: #14202E !important; font-weight: 800 !important; }
-  html body .gd-toc a.on .n { transform: scale(1.25); background: #fff !important; box-shadow: 0 0 0 3px #E8791A, 0 0 0 7px rgba(232, 121, 26, .18) !important; }
-  html body .gd-toc a.on .t { background: linear-gradient(transparent 62%, rgba(255, 178, 94, .45) 0); }
-  html body .gd-toc a.flag { color: #B4414B !important; margin-top: 6px; }
-  html body .gd-toc a.flag .n { border-radius: 3px !important; transform: rotate(45deg); background: #FDE4E6 !important; box-shadow: 0 0 0 2px #E07A84 !important; }
-  html body .gd-toc a.flag.on .n, html body .gd-toc a.flag.done .n { background: #D9473B !important; box-shadow: 0 0 0 2px #D9473B, 0 0 0 6px rgba(217, 71, 59, .18) !important; transform: rotate(45deg) scale(1.15); }
-  html body .gd-toc-top { margin: 12px 0 0 !important; padding: 0 0 0 30px !important; width: auto !important; border: 0 !important; background: none !important; text-align: left; font-size: 12.5px !important; font-weight: 700; color: #8a7a5c !important; }
-  html body .gd-toc-top:hover { color: #E8791A !important; }
-  /* โหมดมืด */
-  html.gd-dark body .gd-toc-h { border-bottom-color: rgba(148, 170, 200, .14); }
-  html.gd-dark body .gd-toc-m { background: conic-gradient(#F2A04A calc(var(--p) * 1%), rgba(242, 160, 74, .16) 0); }
-  html.gd-dark body .gd-toc-m::before, html.gd-dark body .gd-toc a .n { background: #0F1A2C !important; }
-  html.gd-dark body .gd-toc.fin .gd-toc-m { background: conic-gradient(#42B58A 100%, transparent 0); }
-  html.gd-dark body .gd-toc-h b, html.gd-dark body .gd-toc-p { color: #F2A04A !important; }
-  html.gd-dark body .gd-toc-h small { color: #F1F5F9 !important; }
-  html.gd-dark body .gd-toc ol::before { background: rgba(148, 170, 200, .18) !important; }
-  html.gd-dark body .gd-toc a { color: #8F9DB2 !important; }
-  html.gd-dark body .gd-toc a:hover, html.gd-dark body .gd-toc a.on { color: #fff !important; }
-  html.gd-dark body .gd-toc a.done { color: #6F7D92 !important; }
-  html.gd-dark body .gd-toc a .n { box-shadow: 0 0 0 2px rgba(148, 170, 200, .35) !important; }
-  html.gd-dark body .gd-toc a.done .n { background: #F2A04A !important; box-shadow: 0 0 0 2px #F2A04A !important; }
-  html.gd-dark body .gd-toc a.on .n { background: #0F1A2C !important; box-shadow: 0 0 0 3px #F2A04A, 0 0 12px 4px rgba(242, 160, 74, .35) !important; }
-  html.gd-dark body .gd-toc a.on .t { background: linear-gradient(transparent 62%, rgba(242, 160, 74, .3) 0); }
-  html.gd-dark body .gd-toc a.flag { color: #FF9AA3 !important; }
-  html.gd-dark body .gd-toc a.flag .n { background: #3A1D24 !important; box-shadow: 0 0 0 2px #C9535E !important; }
-  html.gd-dark body .gd-toc-top { color: #8C9AAF !important; } html.gd-dark body .gd-toc-top:hover { color: #F2A04A !important; }
+  /* B: ปุ่มแคปซูล */
+  html body .gd-toc { background: #fff !important; border: 1px solid #F0E6D6 !important; border-radius: 24px !important; padding: 14px 10px 10px !important; box-shadow: 0 16px 36px -20px rgba(120, 70, 20, .35) !important; }
+  html body .gd-toc-m { width: 40px; height: 40px; display: grid !important; place-items: center; border-radius: 50%; background: #FFF1E0; }
+  html body .gd-toc-p { background: #FFF1E0 !important; color: #C2610F !important; }
+  html body .gd-toc-bar { height: 5px !important; background: #F6EEE2 !important; }
+  html body .gd-toc ol::before { display: none; } html body .gd-toc ol { display: grid; gap: 7px; }
+  html body .gd-toc a { align-items: center !important; padding: 7px 12px 7px 7px !important; border-radius: 999px !important; border: 1px solid #EEE4D4 !important; background: #FFFCF7 !important; color: #6B604F !important; font-size: 13.5px; transition: transform .2s, box-shadow .2s; }
+  html body .gd-toc a:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(120, 70, 20, .4); }
+  html body .gd-toc a .n { width: 26px !important; height: 26px !important; margin: 0 !important; background: #F3EBDD !important; color: #8a7a5c !important; box-shadow: none !important; font-size: 12px !important; }
+  html body .gd-toc a.done { background: #FFF4E6 !important; border-color: #FFDDB5 !important; color: #9A6A3A !important; } html body .gd-toc a.done .n { background: #E8791A !important; color: #fff !important; font-size: 0 !important; }
+  html body .gd-toc a.on { background: linear-gradient(135deg, #FFB25E, #E8791A) !important; border-color: transparent !important; color: #fff !important; font-weight: 800 !important; box-shadow: 0 10px 20px -10px rgba(232, 121, 26, .8); }
+  html body .gd-toc a.on .n { background: #fff !important; color: #E8791A !important; }
+  html body .gd-toc a.flag { border-style: dashed !important; border-color: #F2B8BE !important; background: #FFF6F7 !important; color: #B4414B !important; } html body .gd-toc a.flag .n { background: #FDE1E4 !important; color: #C23845 !important; }
+  html body .gd-toc-top { border: 0 !important; color: #C2610F !important; font-weight: 700; }
+  html.gd-dark body .gd-toc { background: #15223A !important; border-color: rgba(148, 170, 200, .14) !important; box-shadow: 0 16px 36px -18px rgba(0, 0, 0, .7) !important; }
+  html.gd-dark body .gd-toc-m, html.gd-dark body .gd-toc-p { background: rgba(242, 160, 74, .15) !important; color: #F2A04A !important; } html.gd-dark body .gd-toc-bar { background: rgba(255, 255, 255, .07) !important; }
+  html.gd-dark body .gd-toc a { background: rgba(255, 255, 255, .03) !important; border-color: rgba(148, 170, 200, .16) !important; color: #B4C0D0 !important; }
+  html.gd-dark body .gd-toc a .n { background: rgba(255, 255, 255, .07) !important; color: #9FB0C8 !important; }
+  html.gd-dark body .gd-toc a.done { background: rgba(242, 160, 74, .08) !important; border-color: rgba(242, 160, 74, .25) !important; color: #C9A27A !important; } html.gd-dark body .gd-toc a.done .n { background: #F2A04A !important; color: #1b1006 !important; }
+  html.gd-dark body .gd-toc a.on { background: linear-gradient(135deg, #FFC27A, #E8791A) !important; color: #1b1006 !important; } html.gd-dark body .gd-toc a.on .n { background: #1b1006 !important; color: #FFC27A !important; }
+  html.gd-dark body .gd-toc a.flag { background: rgba(255, 110, 120, .06) !important; border-color: rgba(255, 110, 120, .35) !important; color: #FF9AA3 !important; } html.gd-dark body .gd-toc a.flag .n { background: rgba(255, 110, 120, .15) !important; color: #FF9AA3 !important; }
 }
