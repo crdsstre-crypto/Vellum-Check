@@ -120,8 +120,8 @@
       "panel": {
         "scene": "psfix",
         "mood": "up+star+cup+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "**ขอบเขตงาน+ซอร์สโค้ด** ในสัญญา"
       },
       "items": [

@@ -4218,6 +4218,39 @@ RECIPES[:0] = [
  ('mortgage-for-partner-debt', 'mphouse', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + fourcards(132, 116), 132, 1.15) + sign2(226, 'หลายคนจำนอง', 'ระบุลำดับให้ชัด', '#7a5ab0')),
 ]
 
+# ชุด v71 (เรื่อง 223–229)
+def posmachine(x, y=116, bug=True):
+    g = (f'<g filter="{SH}"><rect x="{x-22}" y="{y-38}" width="44" height="30" rx="3" fill="#2a2e38"/></g><rect x="{x-19}" y="{y-35}" width="38" height="24" rx="1" fill="#eaf4fb"/>'
+         f'<path d="M{x-6} {y-8}h12l4 8h-20z" fill="#5a5f6a"/>' + ''.join(f'<rect x="{x-15+i*8}" y="{y-31}" width="6" height="5" rx="1" fill="{("#7ac08a", "#f2c832", "#6aa6d6", "#e85a5a")[i]}"/>' for i in range(4)))
+    if bug:
+        g += f'<ellipse cx="{x+4}" cy="{y-18}" rx="5" ry="4" fill="#c0392b"/><path d="M{x-2} {y-21}l-3-2M{x-2} {y-15}l-3 2M{x+10} {y-21}l3-2M{x+10} {y-15}l3 2" stroke="#c0392b"/>'
+    return g
+def gasgrill(x, y=146):
+    return gastank(x - 26, y) + f'<path d="M{x-14} {y-24}q14-6 22 6" stroke="#5a5f6a" stroke-width="2" fill="none"/><path d="M{x+2} {y-40}q-6-10 2-18q4 8 10 2q2 10-4 16z" fill="#f29a2a"/>'
+RECIPES[:0] = [
+ ('custom-pos-system', 'pssbug', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + posmachine(132, 116), 132, 1.2) + sign2(226, 'บั๊กภายใน 1 ปี', 'ผู้รับจ้างต้องแก้', '#c0392b')),
+ ('custom-pos-system', 'pscode', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + doc2(230, 84, '</> ซอร์สโค้ด', '#3d7ea6') + keyonring(260, 116), 240, 1.0) + sign2(124, 'จ้างทำระบบ', 'ลิขสิทธิ์เป็นของผู้ว่าจ้าง', '#3d7ea6')),
+ ('custom-pos-system', 'psfix', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'ขอบเขตงาน'), 126, 1.05) + sign2(226, 'เขียนในสัญญา', 'ขอบเขตงาน + ซอร์สโค้ด', '#2e8a6a')),
+ ('shop-dog-bites', 'cdcafe', (-20, 380), lambda: BG('shop', 'L') + big(dog(112, 146, '#c89a6a', 1.7), 112, 1.0) + sign2(226, 'สัตว์ทำเสียหาย', 'เจ้าของรับผิด', '#c0392b')),
+ ('shop-dog-bites', 'cdbite', (-20, 380), lambda: BG('outdoor', 'R') + big(dog(236, 146, '#c89a6a', 1.6) + label(240, 92, 'ถูกแกล้ง', bg='#e07f1f', fg='#fff', fs=6), 240, 1.0) + sign2(124, 'คนยั่วสัตว์ก่อน', 'ไล่เบี้ยได้', '#e07f1f')),
+ ('shop-dog-bites', 'cdcare', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + firstaid(132, 116), 132, 1.2) + sign2(226, 'ดูแลคนเจ็บก่อน', 'ค่อยคุยเรื่องเงิน', '#2e8a6a')),
+ ('seller-holds-until-paid', 'hgwalkin', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + box(120, 116, 24, 20) + cashstack(156, 116, 'จ่ายก่อน'), 132, 1.15) + sign2(226, 'ไม่ให้เครดิต', 'จ่ายก่อนค่อยส่ง', '#3d7ea6')),
+ ('seller-holds-until-paid', 'hgrumor', (-20, 380), lambda: BG('outdoor', 'R') + big(auctionsign(232), 232, 1.0) + sign2(124, 'ผู้ซื้อล้มละลาย', 'ยึดของไว้ได้', '#e07f1f')),
+ ('seller-holds-until-paid', 'hgletter', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ขอหลักประกัน', '#2e8a6a') + shield(158, 104, '#2e8a6a'), 132, 1.1) + sign2(226, 'ก่อนส่งของ', 'ขอหลักประกัน', '#2e8a6a')),
+ ('brand-collab-profit', 'clbooth', (-20, 380), lambda: BG('outdoor', 'L') + big(stall(124, 146, '#a87ad8'), 124, 1.0) + sign2(226, 'ไม่ตกลงสัดส่วน', 'แบ่งตามเงินที่ลง', '#7a5ab0')),
+ ('brand-collab-profit', 'clrestock', (-20, 380), lambda: BG('warehouse', 'R') + big(bigstop(244, 146, 'ทักท้วง'), 244, 0.9) + sign2(124, 'อีกฝ่ายทักท้วง', 'ทำสัญญาไม่ได้', '#c0392b')),
+ ('brand-collab-profit', 'clsheet', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + handshake2(122, 116) + doc2(160, 80, '1 หน้า', '#2e8a6a'), 132, 1.1) + sign2(226, 'ก่อนเริ่มคอลแลบ', 'ทำข้อตกลงหน้าเดียว', '#2e8a6a')),
+ ('shared-order-split', 'gbmill', (-20, 380), lambda: BG('shop', 'L') + big(ricesacks(126), 126, 1.25) + sign2(226, 'ใครเซ็นสั่ง', 'ถูกทวงเต็มได้', '#e07f1f')),
+ ('shared-order-split', 'gbunpaid', (-20, 380), lambda: BG('outdoor', 'R') + big(threeshops(230), 230, 0.9) + sign2(124, 'จ่ายแทนแล้ว', 'ไล่เบี้ยได้', '#2e8a6a')),
+ ('shared-order-split', 'gbsheet', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + receiptlong(116, 116) + receiptlong(140, 116) + receiptlong(164, 116), 132, 1.05) + sign2(226, 'แยกบิลรายร้าน', 'ปลอดภัยสุด', '#3d7ea6')),
+ ('gas-fire-neighbor', 'gfgrill', (-20, 380), lambda: BG('home', 'L') + big(gasgrill(130), 130, 1.4) + sign2(226, 'ครอบครองของอันตราย', '= ต้องรับผิด', '#c0392b')),
+ ('gas-fire-neighbor', 'gfneighbor', (-20, 380), lambda: BG('outdoor', 'R') + big(sootwall(232, 146, 70), 232, 1.0) + sign2(124, 'ร้านข้างๆ เสียหาย', 'ต้องมีหลักฐาน', '#e07f1f')),
+ ('gas-fire-neighbor', 'gfsafety', (-20, 380), lambda: BG('kitchen', 'L') + big(checkboard(126, 146, 'ตรวจถังแก๊ส'), 126, 1.05) + sign2(226, 'เปลี่ยนถังทุกครั้ง', 'ตรวจรั่วก่อน', '#2e8a6a')),
+ ('shop-relocation-staff', 'rlnotice', (-20, 380), lambda: BG('shop', 'L') + big(daydial(128, '30', 'วัน', 146, '#3d7ea6'), 128, 1.3) + sign2(226, 'จะย้ายร้าน', 'ปิดประกาศ ≥ 30 วัน', '#3d7ea6')),
+ ('shop-relocation-staff', 'rlfamily', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 62) + moneybag(240, 116, 'ชดเชย'), 240, 1.15) + sign2(124, 'ไม่ไปเพราะเดือดร้อน', 'ได้ค่าชดเชย', '#2e8a6a')),
+ ('shop-relocation-staff', 'rlplan', (-20, 380), lambda: BG('office', 'L') + big(roundtable2(118) + emptychairs(146, 1), 126, 1.05) + sign2(226, 'ก่อนประกาศ', 'ถามพนักงานก่อน', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
