@@ -87,8 +87,8 @@
       "panel": {
         "scene": "w36ban",
         "mood": "thumb+firm+shield+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ทำตามข้อตกลงอยู่ **ห้ามหยุดงาน**"
       },
       "items": [

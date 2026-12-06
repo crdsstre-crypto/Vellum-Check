@@ -5152,6 +5152,30 @@ RECIPES[:0] = [
  ('bankruptcy-daily-life-discharge', 'b0salary', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + cashstack(110, 118, '฿') + govenvelope(144, 118) + label(124, 82, 'เงินเลี้ยงชีพ', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ขอเงินเลี้ยงชีพ', 'ที่เหลือส่งคืน', '#3d7ea6')),
 ]
 
+# ชุด v99 (เรื่อง 136–139)
+RECIPES[:0] = [
+ ('bankruptcy-daily-life-discharge', 'b0travel', (-20, 380), lambda: BG('outdoor', 'R') + big(teaktable(240, 146, 60) + passportdesk(230, 118) + planewin(240, 82, 30, 18) + label(240, 76, 'ขออนุญาตก่อน', bg='#7a5ab0', fg='#fff', fs=5.6), 240, 1.15) + sign2(124, 'ไปต่างประเทศ', 'ต้องขออนุญาต', '#7a5ab0')),
+ ('bankruptcy-daily-life-discharge', 'b0discharge', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + coinstacks(186, 118) + label(212, 100, '50%', bg='#2e8a6a', fg='#fff', fs=7), 194, 0.95) + sign2(284, 'จ่ายเจ้าหนี้ 50%', 'ขอปลดล้มละลายได้', '#2e8a6a')),
+ ('loan-shark-debt-buyer', 'b9note', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + doc2(108, 86, 'กู้ 50,000', '#c0392b') + magnifier2(146, 118, 'จริง 20,000'), 124, 1.05) + sign2(226, 'เขียนยอดกู้เกินจริง', 'ก็ผิดกฎหมาย', '#c0392b')),
+ ('loan-shark-debt-buyer', 'b9buyer', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + doc2(228, 86, 'รับซื้อหนี้', '#c0392b') + handcuffs(258, 118), 240, 1.1) + sign2(124, 'รับซื้อหนี้มาทวง', 'โทษเท่ากัน', '#c0392b')),
+ ('loan-shark-debt-buyer', 'b9court', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + gavel(184, 118) + label(212, 100, 'รอลงอาญา+', bg='#7a5ab0', fg='#fff', fs=5.6), 194, 0.95) + sign2(284, 'รอลงอาญา', 'ยังมีมาตรการเพิ่ม', '#7a5ab0')),
+ ('training-leave-bond-stay-penalty', 'w37leave', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(108, 86, 'ใบลาอบรม', '#3d7ea6') + gradcap(146, 118), 124, 1.1) + sign2(226, 'ลาไปอบรม', 'ตามกฎกระทรวง', '#3d7ea6')),
+ ('training-leave-bond-stay-penalty', 'w37bond', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + receiptlong(232, 118) + label(256, 90, 'ปรับ 500,000 ↓', bg='#e07f1f', fg='#fff', fs=5.6), 240, 1.15) + sign2(124, 'ค่าปรับสูงเกินส่วน', 'ศาลลดได้', '#e07f1f')),
+ ('training-leave-bond-stay-penalty', 'w37paid', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + cashstack(186, 118, '฿') + stamp(212, 116, '#5a5f6a'), 194, 0.95) + sign2(284, 'จ่ายไปแล้ว', 'ขอลดคืนไม่ได้', '#5a5f6a')),
+ ('bankruptcy-judgment-effect', 'b8meeting', (-20, 380), lambda: BG('condo', 'L') + big(emptychairs(96, 3) + label(124, 92, 'ไม่มีใครมา', bg='#5a5f6a', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'ไม่มีใครมาประชุม', 'ก็พิพากษาได้', '#5a5f6a')),
+ ('bankruptcy-judgment-effect', 'b8enforce', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + doc2(228, 86, 'ข้อประนอม', '#3d7ea6') + gavel(258, 118), 240, 1.1) + sign2(124, 'ผิดข้อประนอม', 'ขอศาลบังคับได้', '#3d7ea6')),
+ ('bankruptcy-judgment-effect', 'b8airport', (-20, 380), lambda: BG('outdoor', 'L') + big(suitcases(214) + label(198, 92, 'หนีคดี', bg='#c0392b', fg='#fff', fs=6), 198, 0.95) + sign2(284, 'หนีคดี', 'ขังได้ ≤ 6 เดือน', '#c0392b')),
+ ('strike-when-legal-demand-mediation', 'w36demand', (-20, 380), lambda: BG('warehouse', 'L') + big(protestsign(124, 146, 'ข้อเรียกร้อง') + doc2(150, 104, 'หนังสือ', '#3d7ea6'), 128, 1.1) + sign2(226, 'เริ่มที่', 'ข้อเรียกร้องเป็นหนังสือ', '#3d7ea6')),
+ ('strike-when-legal-demand-mediation', 'w36mediate', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '5', 'วัน', 146, '#2e8a6a'), 240, 1.05) + sign2(124, 'ไกล่เกลี่ย', 'ภายใน 5 วัน', '#2e8a6a')),
+ ('strike-when-legal-demand-mediation', 'w36ban', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'ข้อตกลง', '#2e8a6a') + label(214, 104, 'ห้ามหยุดงาน', bg='#c0392b', fg='#fff', fs=5.6), 194, 0.9) + sign2(284, 'ทำตามข้อตกลงอยู่', 'ห้ามนัดหยุดงาน', '#c0392b')),
+ ('bankruptcy-composition', 'b7file', (-20, 380), lambda: BG('home', 'L') + big(daydial(124, '7', 'วัน', 146, '#e07f1f'), 124, 1.1) + sign2(226, 'ยื่นขอประนอมหนี้', 'ภายใน 7 วัน', '#e07f1f')),
+ ('bankruptcy-composition', 'b7court', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + certstamp(238, 118), 240, 1.1) + sign2(124, 'ต้องให้', 'ศาลเห็นชอบก่อน', '#2e8a6a')),
+ ('bankruptcy-composition', 'b7default', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(194, 146, 64) + torndoc(176, 90) + gavel(214, 118), 194, 0.9) + sign2(284, 'ผิดนัดข้อประนอม', 'ศาลยกเลิกได้', '#c0392b')),
+ ('ss-quit-freelance-section-39-40', 'w35m39', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + sso_card(116, 118) + label(144, 92, '6 เดือน', bg='#3d7ea6', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'ต่อมาตรา 39', 'ภายใน 6 เดือน', '#3d7ea6')),
+ ('ss-quit-freelance-section-39-40', 'w35m40', (-20, 380), lambda: BG('outdoor', 'R') + big(teaktable(240, 146, 60) + appphone(240, 118), 240, 1.1) + sign2(124, 'ไม่ใช่ลูกจ้าง', 'สมัครมาตรา 40', '#2e8a6a')),
+ ('ss-quit-freelance-section-39-40', 'w35back', (-20, 380), lambda: BG('office', 'L') + big(teaktable(194, 146, 64) + sso_card(184, 118) + label(212, 100, 'ม.33', bg='#e07f1f', fg='#fff', fs=7), 194, 0.95) + sign2(284, 'กลับเป็นลูกจ้าง', 'เข้ามาตรา 33', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

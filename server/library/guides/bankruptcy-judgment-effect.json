@@ -93,8 +93,8 @@
       "panel": {
         "scene": "b8airport",
         "mood": "open+firm+sign+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "หนีคดี **ศาลจับขังได้ไม่เกิน 6 เดือน**"
       },
       "items": [
