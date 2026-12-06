@@ -315,6 +315,12 @@
       q('[data-topics]').innerHTML = tps.length ? tps.map((t, i) => { const [c, , ex] = TOPIC_LOOK[t.key] || ['#4A5A73', '📘', ''];
         const k = i === 0 ? 'feat' : i <= 2 ? 'med' : i === 3 || (lastWide && i === tps.length - 1) ? 'wide' : 'cmp';
         return `<a class="lb-topic3 lb-tc lb-b-${k}" href="/library?topic=${esc(t.key)}" data-nav style="--tc:${c};--i:${i}"><span class="lb-tc-wm" aria-hidden="true">${tIc(t.key)}</span><span class="lb-tc-ic">${tIc(t.key)}</span><span class="lb-topic3-b"><b>${esc(t.label)}</b>${ex ? `<small>${esc(ex)}</small>` : ''}<span class="lb-tc-meta"><span class="lb-topic3-n">${toTh(t.n)} ฉบับ</span>${k === 'feat' ? `<em class="lb-tc-pct">${toTh(Math.round(t.n * 100 / tTot))}% ของคลัง</em>` : ''}</span><span class="lb-tc-bar" aria-hidden="true"><i style="--w:${Math.max(6, Math.round(t.n * 100 / tMax))}%"></i></span></span>${k === 'feat' ? '<span class="lb-tc-go">สำรวจหมวดนี้ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></span>' : '<i class="lb-tc-chev" aria-hidden="true"></i>'}</a>`; }).join('') : '<p class="lb-empty">ยังไม่มีหมวดหมู่</p>';
+      { const box = q('[data-topics]'), more = tps.length - 4; let open = false; try { open = localStorage.getItem('lbTopicsOpen') === '1'; } catch {}
+        if (more > 1) { box.classList.toggle('lb-tx-cut', !open);
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'lb-tx-more';
+          const paint = () => { const o = !box.classList.contains('lb-tx-cut'); b.setAttribute('aria-expanded', String(o)); b.innerHTML = (o ? 'ย่อหมวดหมู่' : `ดูอีก ${toTh(more)} หมวด`) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'; };
+          b.onclick = () => { const o = box.classList.toggle('lb-tx-cut'); try { localStorage.setItem('lbTopicsOpen', o ? '' : '1'); } catch {} paint(); if (o) box.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+          paint(); box.after(b); } }
       q('[data-popular]').innerHTML = d.popular.length ? d.popular.slice(0, 8).map(bookCard).join('') : '<p class="lb-empty">คลังยังว่าง</p>';
       setTimeout(() => markCounts($main), 0);
       q('[data-latest]').innerHTML = d.latest.length ? d.latest.map(lawRow).join('') : '<li class="lb-empty">คลังยังว่าง แอดมินนำเข้าข้อมูลได้ที่หน้า "จัดการข้อมูล"</li>';
