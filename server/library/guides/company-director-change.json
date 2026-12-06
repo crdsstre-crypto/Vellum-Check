@@ -93,8 +93,8 @@
       "panel": {
         "scene": "dcbankrupt",
         "mood": "thumb+star+clip+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ล้มละลาย **พ้นตำแหน่งกรรมการ**"
       },
       "items": [

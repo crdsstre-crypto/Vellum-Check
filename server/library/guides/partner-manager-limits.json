@@ -93,8 +93,8 @@
       "panel": {
         "scene": "pmmeddle",
         "mood": "cover+relief+cup+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่ใช่ผู้จัดการ **ใช้หลักงานนอกสั่ง**"
       },
       "items": [

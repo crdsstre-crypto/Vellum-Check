@@ -4823,6 +4823,33 @@ RECIPES[:0] = [
  ('registrar-order-fix-insurer-remove-director', 'b39meaning', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'กรมธรรม์', '#2e8a6a') + shield(158, 104, '#2e8a6a'), 132, 1.1) + sign2(226, 'เป้าหมาย', 'ปกป้องผู้เอาประกัน', '#2e8a6a')),
 ]
 
+# ชุด v88 (เรื่อง 170–173)
+def minutesbook(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-22}" y="{y-30}" width="44" height="30" rx="2" fill="#7a1e2e"/></g><rect x="{x-18}" y="{y-26}" width="36" height="22" fill="#fffaf0"/>' + ''.join(f'<path d="M{x-14} {y-20+i*5}h28" stroke="#c8bfae"/>' for i in range(4)) + f'<text x="{x}" y="{y-32}" font-size="5" text-anchor="middle" fill="#7a1e2e" font-weight="700">สมุดรายงานการประชุม</text>'
+RECIPES[:0] = [
+ ('partner-manager-limits', 'pmobject', (-20, 380), lambda: BG('shop', 'L') + big(bigstop(124, 146, 'ทักท้วง'), 124, 0.95) + sign2(226, 'ผู้จัดการอีกคนทักท้วง', 'ห้ามทำต่อ', '#c0392b')),
+ ('partner-manager-limits', 'pminvite', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + handshake2(230, 116) + label(258, 104, 'ทุกคนยอม', bg='#2e8a6a', fg='#fff', fs=5.4), 240, 1.1) + sign2(124, 'รับหุ้นส่วนใหม่', 'ทุกคนต้องยอม', '#2e8a6a')),
+ ('partner-manager-limits', 'pmmeddle', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'งานนอกสั่ง', '#7a5ab0') + nameplate(158, 116, 'ไม่ใช่ผจก.'), 132, 1.05) + sign2(226, 'ไม่ใช่ผู้จัดการ', 'ใช้หลักงานนอกสั่ง', '#7a5ab0')),
+ ('unclaimed-life-insurance-money-fund', 'b38found', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + doc2(240, 86, 'กรมธรรม์พ่อ', '#2e8a6a'), 240, 1.1) + sign2(124, 'เจอกรมธรรม์', 'รีบเคลมทันที', '#2e8a6a')),
+ ('unclaimed-life-insurance-money-fund', 'b38fund', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + reservejar(118, 120), 124, 1.15) + sign2(226, 'เลยอายุความ', 'เงินเข้ากองทุน', '#e07f1f')),
+ ('unclaimed-life-insurance-money-fund', 'b38scam', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 120, 'จ่ายค่าตามเงินก่อน!'), 124, 1.1) + sign2(226, 'ตามเงินเอง', 'ไม่ต้องจ่ายใคร', '#c0392b')),
+ ('company-director-change', 'dcpower', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + ballotbox(122, 116) + nameplate(158, 116, 'กรรมการ'), 132, 1.1) + sign2(226, 'ตั้ง/ถอดกรรมการ', 'ที่ประชุมผู้ถือหุ้น', '#3d7ea6')),
+ ('company-director-change', 'dcrotate', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 62) + nameplate(222, 116, 'ก') + nameplate(240, 116, 'ข') + nameplate(258, 116, 'ค'), 240, 1.1) + sign2(124, 'ออกตามวาระ', 'ปีละ 1 ใน 3', '#e07f1f')),
+ ('company-director-change', 'dcbankrupt', (-20, 380), lambda: BG('gov', 'L') + big(auctionsign(124), 124, 1.05) + sign2(226, 'กรรมการล้มละลาย', 'พ้นตำแหน่ง', '#c0392b')),
+ ('insurer-security-deposit-reserve-protect', 'b37seize', (-20, 380), lambda: BG('office', 'R') + big(safe(240), 240, 1.05) + sign2(124, 'หลักทรัพย์ที่วางไว้', 'ยึดไม่ได้', '#2e8a6a')),
+ ('insurer-security-deposit-reserve-protect', 'b37reserve', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + reservejar(118, 120), 124, 1.15) + sign2(226, 'เบี้ยประกัน', 'กันเป็นเงินสำรอง', '#3d7ea6')),
+ ('insurer-security-deposit-reserve-protect', 'b37priority', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + fourcards(124, 120), 124, 1.05) + sign2(226, 'ผู้ถือกรมธรรม์', 'ได้ชำระก่อน', '#2e8a6a')),
+ ('company-books-minutes', 'bkyearly', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'งบดุล ?', '#c0392b') + hourglass(158, 116), 132, 1.05) + sign2(226, 'สามปีแล้ว', 'ไม่เคยเห็นงบดุล', '#c0392b')),
+ ('company-books-minutes', 'bkcopy', (-20, 380), lambda: BG('office', 'R') + big(daydial(240, '3', 'วัน', 146, '#3d7ea6'), 240, 1.05) + sign2(124, 'ส่งสำเนางบ', 'ก่อนประชุม 3 วัน', '#3d7ea6')),
+ ('company-books-minutes', 'bkminutes', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + minutesbook(132, 116), 132, 1.15) + sign2(226, 'มติทุกเรื่อง', 'จดลงสมุดรายงาน', '#7a5ab0')),
+ ('farmer-cost-land-reform-state', 'b36cost', (-20, 380), lambda: BG('home', 'R') + big(ricefield2(244, 146), 244, 1.35) + sign2(124, 'ต้นทุนเกษตรกรสูง', 'รัฐพึงช่วยลด', '#2e8a6a')),
+ ('farmer-cost-land-reform-state', 'b36debt', (-20, 380), lambda: BG('shop', 'L') + big(fertbags(120), 120, 1.25) + sign2(226, 'กู้ร้านปุ๋ย', 'ระวังดอกสูง', '#e07f1f')),
+ ('farmer-cost-land-reform-state', 'b36land', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot2(124, 100, 'ปฏิรูปที่ดิน'), 124, 1.0) + sign2(226, 'ไม่มีที่ดินทำกิน', 'ปฏิรูปที่ดิน', '#3d7ea6')),
+ ('company-new-shares-offer', 'nsvote', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(132, 146, 66) + ballotbox(122, 116) + label(154, 104, '¾', bg='#7a5ab0', fg='#fff', fs=9), 132, 1.15) + sign2(226, 'เพิ่มทุน', 'ต้องได้ 3 ใน 4', '#7a5ab0')),
+ ('company-new-shares-offer', 'nsoffer', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + sharecerts(230, 116) + label(258, 104, 'คนเดิมก่อน', bg='#2e8a6a', fg='#fff', fs=5.4), 240, 1.1) + sign2(124, 'หุ้นใหม่', 'เสนอคนเดิมก่อน', '#2e8a6a')),
+ ('company-new-shares-offer', 'nsinkind', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + box(120, 116, 24, 20) + sharecerts(156, 116), 132, 1.1) + sign2(226, 'แลกหุ้นด้วยของ', 'ต้องมีมติพิเศษ', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

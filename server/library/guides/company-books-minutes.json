@@ -98,8 +98,8 @@
       "panel": {
         "scene": "bkminutes",
         "mood": "point+relief+shield+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "มติทุกเรื่อง **ต้องจดลงสมุด**"
       },
       "items": [
