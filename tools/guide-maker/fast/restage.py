@@ -4383,6 +4383,41 @@ RECIPES[:0] = [
  ('order-by-unauthorized-staff', 'sopo', (-20, 380), lambda: BG('shop', 'L') + big(checkboard(126, 146, 'ผู้มีอำนาจสั่ง'), 126, 1.05) + sign2(226, 'ขอรายชื่อ', 'ผู้มีอำนาจสั่งซื้อ', '#3d7ea6')),
 ]
 
+# ชุด v76 (เรื่อง 205–208)
+def gownrack(x, y=146, stain=False):
+    g = shadow(x, y, 36, .12) + f'<path d="M{x-38} {y}v-92M{x+38} {y}v-92M{x-42} {y-92}h84" stroke="#8a94a0" stroke-width="2.6"/>'
+    for i, c in enumerate(('#e85a8a', '#7a5ab0', '#3d7ea6')):
+        cx = x - 24 + i * 24
+        g += f'<path d="M{cx} {y-92}v4" stroke="#5a5f6a"/><path d="M{cx-8} {y-86}h16l4 12l6 50h-36l6-50z" fill="{c}"/><path d="M{cx-4} {y-86}q4 6 8 0" stroke="#fff" fill="none" stroke-opacity=".6"/>'
+    if stain:
+        g += f'<ellipse cx="{x}" cy="{y-48}" rx="7" ry="5" fill="#8a5a32" opacity=".7"/>'
+    return g
+def trialbox(x, y=116):
+    return box(x, y, 34, 24) + f'<rect x="{x-14}" y="{y-34}" width="28" height="10" rx="2" fill="#2e8a6a"/><text x="{x}" y="{y-27}" font-size="5.4" text-anchor="middle" fill="#fff" font-weight="700">ลองก่อน</text>'
+RECIPES[:0] = [
+ ('staff-advance-quit', 'saloan', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ยืม 5,000', '#3d7ea6') + stamp(158, 116, '#3d7ea6'), 132, 1.1) + sign2(226, 'ยืมเกิน 2,000', 'ต้องมีหนังสือ', '#3d7ea6')),
+ ('staff-advance-quit', 'saresign', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + receiptlong(230, 116) + label(258, 104, 'มีเพดาน', bg='#e07f1f', fg='#fff', fs=5.6), 240, 1.1) + sign2(124, 'หักเงินเดือนงวดสุดท้าย', 'มีเพดาน', '#e07f1f')),
+ ('staff-advance-quit', 'saplan', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + cashstack(120, 116, 'เงินเดือน') + doc2(158, 80, 'ทวงหนี้', '#c0392b'), 132, 1.1) + sign2(226, 'จ่ายเงินเดือนครบ', 'แล้วทวงแยก', '#2e8a6a')),
+ ('costume-rental-not-returned', 'crcounter', (-20, 380), lambda: BG('shop', 'L') + big(gownrack(124), 124, 1.0) + sign2(226, 'ก่อนส่งชุด', 'บันทึกสภาพ', '#3d7ea6')),
+ ('costume-rental-not-returned', 'crstain', (-20, 380), lambda: BG('home', 'R') + big(gownrack(236, 146, True), 236, 0.95) + sign2(124, 'ใช้ตามปกติ', 'ไม่ต้องจ่าย', '#2e8a6a')),
+ ('costume-rental-not-returned', 'crdeposit', (-20, 380), lambda: BG('office', 'L') + big(teaktable(128, 146, 66) + calc(116, 108) + moneyjar(150, 120, 'มัดจำ'), 128, 1.0) + sign2(226, 'หักตามจริง', 'คืนส่วนที่เหลือ', '#e07f1f')),
+ ('oral-will-emergency-witness-inherit', 'b38bed', (-20, 380), lambda: BG('home', 'L') + big(teaktable(110, 146, 60) + stethoscope(104, 116) + doc2(128, 90, 'สั่งเสีย', '#7a5ab0'), 110, 1.1) + sign2(226, 'อันตรายใกล้ตาย', 'ทำด้วยวาจาได้', '#7a5ab0')),
+ ('oral-will-emergency-witness-inherit', 'b38recover', (-20, 380), lambda: BG('office', 'R') + big(daydial(246, '1', 'เดือน', 146, '#e07f1f'), 246, 1.0) + sign2(124, 'หายป่วยเกิน 1 เดือน', 'พินัยกรรมสิ้นผล', '#e07f1f')),
+ ('oral-will-emergency-witness-inherit', 'b38witness', (-20, 380), lambda: BG('court', 'L') + big(teaktable(166, 146, 56) + nameplate(166, 116, 'พยาน'), 166, 1.0) + sign2(226, 'พยาน', 'รับทรัพย์ไม่ได้', '#c0392b')),
+ ('unregistered-partner-inheritance-share', 'b39unreg', (-20, 380), lambda: BG('home', 'L') + big(teaktable(112, 146, 60) + rings(104, 118, True) + label(128, 104, 'ไม่จด', bg='#c0392b', fg='#fff', fs=6), 112, 1.15) + sign2(226, 'ไม่จดทะเบียน', 'ไม่ใช่คู่สมรส', '#c0392b')),
+ ('unregistered-partner-inheritance-share', 'b39kids', (-20, 380), lambda: BG('office', 'R') + big(teaktable(214, 146, 60) + familytree(214, 86), 214, 0.95) + sign2(124, 'มีลูก', 'ได้เท่าลูก 1 คน', '#3d7ea6')),
+ ('unregistered-partner-inheritance-share', 'b39nokids', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(110, 146, 60) + piechart(96, 88, 28, 24), 110, 1.1) + sign2(226, 'ไม่มีลูกแต่มีพ่อแม่', 'ได้ครึ่งหนึ่ง', '#7a5ab0')),
+ ('quasi-incompetent-gambling-parent-curator', 'b37cause', (-20, 380), lambda: BG('home', 'L') + big(teaktable(110, 146, 60) + cards_chips(106, 116), 110, 1.2) + sign2(226, 'สุรุ่ยสุร่ายเป็นอาจิณ', 'ขอศาลได้', '#c0392b')),
+ ('quasi-incompetent-gambling-parent-curator', 'b37who', (-20, 380), lambda: BG('court', 'R') + big(teaktable(214, 146, 60) + familytree(214, 86), 214, 0.95) + sign2(124, 'ลูก คู่สมรส อัยการ', 'ยื่นคำร้องได้', '#3d7ea6')),
+ ('quasi-incompetent-gambling-parent-curator', 'b37consent', (-20, 380), lambda: BG('office', 'L') + big(teaktable(110, 146, 60) + doc2(104, 90, 'ยินยอม', '#2e8a6a') + stamp(128, 116, '#2e8a6a'), 110, 1.1) + sign2(226, 'กู้ ค้ำ ลงทุน', 'ผู้พิทักษ์ต้องยินยอม', '#2e8a6a')),
+ ('retention-of-title-sale', 'tkshowroom', (-20, 380), lambda: BG('shop', 'L') + big(scooter_r(124), 124, 1.15) + sign2(226, 'จ่ายครบก่อน', 'ถึงเป็นของผู้ซื้อ', '#3d7ea6')),
+ ('retention-of-title-sale', 'tkresold', (-20, 380), lambda: BG('outdoor', 'R') + big(motorbike(236) + label(236, 90, 'ขายต่อ', bg='#e07f1f', fg='#fff', fs=6), 236, 1.1) + sign2(124, 'คนซื้อต่อสุจริต', 'อาจไม่ต้องคืน', '#e07f1f')),
+ ('retention-of-title-sale', 'tkletter', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'เลขเครื่อง #A123', '#2e8a6a') + magnifier2(160, 116), 132, 1.05) + sign2(226, 'ในสัญญา', 'ใส่เลขเครื่อง', '#2e8a6a')),
+ ('try-before-buy-sale', 'tstrial', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + trialbox(132, 116), 132, 1.2) + sign2(226, 'ลองก่อนซื้อ', '= ขายเผื่อชอบ', '#2e8a6a')),
+ ('try-before-buy-sale', 'tsreturn', (-20, 380), lambda: BG('home', 'R') + big(daydial(244, '7', 'วัน', 146, '#e07f1f'), 244, 1.0) + sign2(124, 'เงียบเกินกำหนด', '= ซื้อแล้ว', '#e07f1f')),
+ ('try-before-buy-sale', 'tsform', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ใบรับลอง', '#3d7ea6') + weekendcal(160, 116), 132, 1.05) + sign2(226, 'ใบรับลอง', 'มีวันครบกำหนด', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

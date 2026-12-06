@@ -115,8 +115,8 @@
       "panel": {
         "scene": "tkletter",
         "mood": "open+cry+sign+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "**เลขเครื่อง**ต้องอยู่ในสัญญา"
       },
       "items": [

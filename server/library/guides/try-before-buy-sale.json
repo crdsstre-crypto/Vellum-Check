@@ -130,8 +130,8 @@
       "panel": {
         "scene": "tsform",
         "mood": "cheer+star+coin+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "**ใบรับลอง** มีวันครบกำหนด"
       },
       "items": [

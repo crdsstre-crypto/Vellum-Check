@@ -82,8 +82,8 @@
       "panel": {
         "scene": "b37consent",
         "mood": "cross+relief+shield+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "กู้ ค้ำ ลงทุน **ต้องผู้พิทักษ์ยินยอม**"
       },
       "items": [
