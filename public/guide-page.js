@@ -431,7 +431,7 @@
         const bg = document.createElement('div'); bg.className = 'gd-sheet-bg sf-bg';
         bg.innerHTML = `<div class="gd-sheet sf" role="dialog" aria-modal="true" aria-labelledby="sf-t"><div class="gd-grab" aria-hidden="true"></div>
           <div class="gd-sheet-h"><span class="sf-hi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><h2 id="sf-t">ตัวกรองผลการค้นหา</h2><button class="gd-x" type="button" aria-label="ปิด">✕</button></div>
-          <form class="sf-form">
+          <form class="sf-form"><div class="sf-sum" aria-live="polite"></div>
             <fieldset><legend>เรียงตาม</legend><div class="sf-row">${radio('sort', '', 'ความเกี่ยวข้อง', sSort)}${radio('sort', 'latest', 'อัปเดตล่าสุด', sSort)}</div></fieldset>
             <fieldset><legend>ประเภทเนื้อหา</legend><div class="sf-col">${TYPES.map(([k2, l]) => radio('type', k2, `<i class="sf-ti" aria-hidden="true">${{ '': '✦', problem: '⚖️', know: '💡', doc: '📄', law: '📜', qa: '💬' }[k2] || ''}</i>${l}`, sType, k2 === '' ? (T.problem || 0) + (T.know || 0) : T[k2] || 0)).join('')}</div></fieldset>
             <fieldset><legend>หมวดหมู่</legend><div class="sf-col">${radio('cat', '', 'ทุกหมวด', cat)}${f.cats.map(c => radio('cat', c.name, `${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}`, cat, c.count)).join('')}</div></fieldset>
@@ -440,7 +440,9 @@
           </form></div>`;
         const form = bg.querySelector('form');
         form.addEventListener('submit', e => { e.preventDefault(); const v = new FormData(form); sSort = v.get('sort') || ''; sType = v.get('type') || ''; sSince = v.get('since') || ''; cat = v.get('cat') || ''; chips.forEach(x => { const on = x.dataset.cat === cat; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); closeSheet(); sReload(); });
-        const sfSync = () => { let n = 0; form.querySelectorAll('fieldset').forEach(fs => { const on = !!fs.querySelector('input:checked:not([value=""])'); fs.classList.toggle('sf-on', on); if (on) n++; }); const g = form.querySelector('.sf-go'); g.dataset.n = n ? toTh(n) : ''; form.querySelector('.sf-reset').disabled = !n; };
+        const sfSync = () => { let n = 0; form.querySelectorAll('fieldset').forEach(fs => { const on = !!fs.querySelector('input:checked:not([value=""])'); fs.classList.toggle('sf-on', on); if (on) n++; }); const g = form.querySelector('.sf-go'); g.dataset.n = n ? toTh(n) : ''; form.querySelector('.sf-reset').disabled = !n;
+          const on = [...form.querySelectorAll('input:checked:not([value=""])')]; form.querySelector('.sf-sum').innerHTML = on.length ? `<b>กำลังกรอง</b>${on.map(x => `<button type="button" data-sfx="${esc(x.name)}">${esc([...x.closest('label').querySelector('span').childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim())}<i aria-hidden="true">✕</i></button>`).join('')}` : '<b>ยังไม่ได้ตั้งตัวกรอง</b><small>แสดงทุกเรื่องที่ตรงกับคำค้น</small>'; };
+        form.addEventListener('click', e => { const x = e.target.closest('[data-sfx]'); if (!x) return; const d = form.querySelector(`input[name="${x.dataset.sfx}"][value=""]`); if (d) d.checked = true; sfSync(); });
         form.addEventListener('change', sfSync);
         bg.querySelector('.sf-reset').addEventListener('click', () => { form.querySelectorAll('input[value=""]').forEach(x => { x.checked = true; }); sfSync(); });
         bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.gd-x')) closeSheet(); });

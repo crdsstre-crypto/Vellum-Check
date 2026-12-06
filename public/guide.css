@@ -4366,3 +4366,15 @@ html.gd-dark .gd-sheet.sf .sf-opt::before { border-color: rgba(160, 175, 220, .3
 @media (prefers-reduced-motion: no-preference) { .gd-sheet.sf .sf-opt:has(input:checked)::before { animation: sfPop .25s ease-out; } }
 @keyframes sfPop { 50% { transform: scale(1.25); } }
 .gd-sheet.sf .sf-opt span:has(> .sf-ti) { display: flex; align-items: flex-start; gap: 6px; } .gd-sheet.sf .sf-ti { flex: none; margin: 0; width: 18px; }
+/* v257 ตัวกรอง: แถบสรุปสิ่งที่กรองอยู่ + หัวติดบน */
+.gd-sheet.sf .gd-sheet-h { position: sticky; top: -1px; z-index: 3; margin: 0 -18px 0 !important; padding: 6px 18px 12px !important; background: var(--f-bg); }
+html.gd-dark .gd-sheet.sf .gd-sheet-h { background: #131E33; }
+.gd-sheet.sf .sf-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 16px; padding: 10px 12px; border-radius: 14px; background: var(--f-op); border: 1px dashed var(--f-ln); min-height: 44px; }
+.gd-sheet.sf .sf-sum b { font-size: 12px; font-weight: 800; color: var(--f-mu); margin-right: 2px; }
+.gd-sheet.sf .sf-sum small { font-size: 12px; color: var(--f-mu); }
+.gd-sheet.sf .sf-sum button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 11px; border-radius: 999px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  border: 0; color: #2A1606; background: linear-gradient(135deg, #FFC27A, #F29A3E); box-shadow: 0 4px 10px -6px rgba(232, 121, 26, .8); }
+.gd-sheet.sf .sf-sum button i { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; font-style: normal; font-size: 9px; background: rgba(42, 22, 6, .15); }
+.gd-sheet.sf .sf-sum button .sf-ti { display: none; }
+.gd-sheet.sf .sf-sum:has(button) { border-style: solid; border-color: rgba(232, 121, 26, .3); background: rgba(232, 121, 26, .06); }
+.gd-sheet.sf .sf-row, .gd-sheet.sf .sf-col, .gd-sheet.sf .sf-row.wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
