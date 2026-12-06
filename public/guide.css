@@ -4547,3 +4547,50 @@ html.gd-dark body .gd-sheet.rk .rk-ach em { color: #8E9AB5 !important; }
 html.gd-dark body .gd-sheet.rk .rk-ach li.is-ok em { background: #1E8E64 !important; color: #fff !important; box-shadow: none !important; }
 html.gd-dark body .gd-sheet.rk .rk-note { color: #6F7C98 !important; }
 html.gd-dark body .gd-sheet.rk .rk-hero { margin-left: 0 !important; margin-right: 0 !important; }
+/* ===== v268 หน้าของฉัน (ธีมมืด): ตัวเลข/ระดับ/แท็บ/ชั้นหนังสือว่าง ===== */
+/* ตัวเลข 3 ช่อง: ไอคอนโทนเดียวกัน แต่ละช่องมีสีประจำ */
+html.gd-dark body .gd-ms-k { position: relative; overflow: hidden; border-radius: 18px !important; border: 1px solid rgba(160, 175, 220, .13) !important; background: linear-gradient(160deg, #182640, #121C30) !important; box-shadow: 0 12px 26px -20px rgba(0, 0, 0, .8) !important; }
+html.gd-dark body .gd-ms-k::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--k); opacity: .8; }
+html.gd-dark body .gd-ms-k.is-done { --k: linear-gradient(90deg, #3CC08E, transparent); --kc: #5FD3A3; }
+html.gd-dark body .gd-ms-k.is-cat { --k: linear-gradient(90deg, #8E94FF, transparent); --kc: #A9AEFF; }
+html.gd-dark body .gd-ms-k.is-qs { --k: linear-gradient(90deg, #F2A04A, transparent); --kc: #FFB35C; }
+html.gd-dark body .gd-ms-k b { color: var(--kc) !important; }
+html.gd-dark body .gd-ms-k small { color: #8E9AB5 !important; }
+html.gd-dark body .gd-ms-k .gd-ms-i { background: rgba(255, 255, 255, .06) !important; color: var(--kc) !important; box-shadow: inset 0 0 0 1px rgba(160, 175, 220, .16) !important; border: 0 !important; }
+html.gd-dark body .gd-ms-k .gd-ms-i svg { stroke: currentColor !important; }
+/* ปุ่มระดับ: ตัดเส้นโค้งส้มซ้าย + ก้อนแสงขาว ใช้แสงทองนุ่ม + ลายจุด */
+html.gd-dark body .gd-ms-b { position: relative; overflow: hidden; border-radius: 20px !important; border: 1px solid rgba(242, 160, 74, .28) !important; box-shadow: 0 16px 32px -22px rgba(0, 0, 0, .85) !important;
+  background: radial-gradient(70% 120% at 0% 50%, rgba(242, 160, 74, .16), transparent 60%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23C8D2FF' fill-opacity='.09'/%3E%3C/svg%3E"), linear-gradient(160deg, #1B2943, #131D33) !important; }
+html.gd-dark body .gd-ms-b::before { display: none !important; }
+html.gd-dark body .gd-ms-b::after { background: none !important; box-shadow: none !important; opacity: 0 !important; }
+html.gd-dark body .gd-ms-b .gd-ms-lv { color: #F2A04A !important; } html.gd-dark body .gd-ms-b b { color: #fff !important; }
+html.gd-dark body .gd-ms-b .gd-ms-bt > small { color: #9AA6BF !important; } html.gd-dark body .gd-ms-b .gd-ms-bt > small b { color: #FFC27A !important; }
+html.gd-dark body .gd-ms-b .gd-ms-bar { background: rgba(255, 255, 255, .08) !important; }
+html.gd-dark body .gd-ms-b .gd-ms-bar i { background: linear-gradient(90deg, #FFC27A, #E8791A) !important; box-shadow: 0 0 8px rgba(242, 160, 74, .5); }
+html.gd-dark body .gd-ms-b .gd-ms-ach { display: inline-flex !important; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; background: rgba(242, 160, 74, .12); color: #FFC27A !important; border: 1px solid rgba(242, 160, 74, .28); }
+html.gd-dark body .gd-ms-b .gd-ms-go, html.gd-dark body .gd-ms-b > :last-child:not(.gd-ms-bt):not(.gd-ms-medal) { background: rgba(242, 160, 74, .14) !important; color: #FFB35C !important; box-shadow: none !important; }
+/* ชิปหมวด */
+html.gd-dark body .gd-ms-c span { border: 1px solid rgba(160, 175, 220, .16) !important; background: rgba(255, 255, 255, .04) !important; color: #C7D0E2 !important; }
+html.gd-dark body .gd-ms-c span b { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 4px; padding: 0 5px; border-radius: 999px; font-size: 11px; background: rgba(242, 160, 74, .18); color: #FFC27A !important; }
+/* แท็บ */
+html.gd-dark body .gd-mtabs { background: rgba(255, 255, 255, .03) !important; border: 1px solid rgba(160, 175, 220, .12) !important; border-radius: 18px !important; padding: 5px !important; scrollbar-width: none; }
+html.gd-dark body .gd-mtabs::-webkit-scrollbar { display: none; }
+html.gd-dark body .gd-mtabs button { color: #9AA6BF !important; background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 13px !important; }
+html.gd-dark body .gd-mtabs button b { background: rgba(255, 255, 255, .07) !important; color: #8E9AB5 !important; }
+html.gd-dark body .gd-mtabs button[aria-selected="true"] { background: linear-gradient(135deg, #C9782E, #A35618) !important; color: #fff !important; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .6) !important; }
+html.gd-dark body .gd-mtabs button[aria-selected="true"] b { background: rgba(255, 255, 255, .22) !important; color: #fff !important; }
+html.gd-dark body .gd-mtabs button[aria-selected="true"]::after { display: none !important; }
+/* ค้นหา/เรียง */
+html.gd-dark body .gd-mtools input, html.gd-dark body .gd-mtools select { background: rgba(255, 255, 255, .04) !important; border: 1px solid rgba(160, 175, 220, .16) !important; color: #EEF2F9 !important; border-radius: 14px !important; }
+html.gd-dark body .gd-mtools input:focus, html.gd-dark body .gd-mtools select:focus { border-color: rgba(242, 154, 62, .6) !important; box-shadow: 0 0 0 4px rgba(242, 154, 62, .12) !important; outline: 0; }
+/* ชั้นหนังสือว่าง */
+html.gd-dark body .gd-mempty { position: relative; overflow: hidden; border: 1px dashed rgba(242, 160, 74, .3) !important; border-radius: 24px !important;
+  background: radial-gradient(70% 50% at 50% 22%, rgba(242, 160, 74, .12), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23C8D2FF' fill-opacity='.08'/%3E%3C/svg%3E"), linear-gradient(180deg, #17233B, #111A2D) !important; }
+html.gd-dark body .gd-mempty h2 { color: #fff !important; } html.gd-dark body .gd-mempty p { color: #B4C0D0 !important; } html.gd-dark body .gd-mempty small { color: #7F8BA6 !important; }
+html.gd-dark body .gd-mempty .gd-me-cta { background: linear-gradient(135deg, #D4772E, #B65A17) !important; color: #fff !important; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .7) !important; }
+html.gd-dark body .gd-mine-lib { padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(160, 175, 220, .12); background: rgba(255, 255, 255, .03); color: #9AA6BF !important; }
+html.gd-dark body .gd-mine-lib a { color: #FFB35C !important; }
+html.gd-dark body .gd-mine-h .gd-mine-m, html.gd-dark body .gd-mine-h > span:first-child { box-shadow: 0 0 0 1px rgba(242, 160, 74, .25), 0 10px 20px -12px rgba(0, 0, 0, .7) !important; }
+html.gd-dark body .gd-ms-b .gd-ms-ach { width: fit-content !important; max-width: 100%; }
+html.gd-dark body .gd-main .gd-mtabs button[aria-selected="true"], html.gd-dark body .gd-main .gd-mtabs button[aria-selected="true"]:hover { background: linear-gradient(135deg, #C9782E, #A35618) !important; color: #fff !important; }
+html.gd-dark body .gd-main .gd-mtabs button[aria-selected="true"] * { color: #fff !important; }
