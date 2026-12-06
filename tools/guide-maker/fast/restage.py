@@ -4706,6 +4706,33 @@ RECIPES[:0] = [
  ('spouse-share-before-estate', 'sstable', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + doc2(112, 90, 'สินส่วนตัว', '#2e8a6a') + doc2(138, 90, 'สินสมรส', '#e07f1f'), 124, 1.0) + sign2(226, 'แยกให้ชัด', 'สินส่วนตัว–สินสมรส', '#3d7ea6')),
 ]
 
+# ชุด v84 (เรื่อง 184–188)
+def almsbowl(x, y=116):
+    return f'<ellipse cx="{x}" cy="{y-2}" rx="12" ry="3" fill="#5a3a22"/><path d="M{x-12} {y-4}a12 12 0 0 0 24 0z" fill="#3a2a1a"/><ellipse cx="{x}" cy="{y-4}" rx="12" ry="3" fill="#6a4a2a"/><path d="M{x+14} {y-20}q12 4 10 18" stroke="#e8833a" stroke-width="6" fill="none"/>'
+RECIPES[:0] = [
+ ('bill-protest-recourse', 'bpprotest', (-20, 380), lambda: BG('office', 'L') + big(daydial(124, '3', 'วัน', 146, '#c0392b'), 124, 1.15) + sign2(226, 'ตั๋วถูกปฏิเสธ', 'ทำคำคัดค้านใน 3 วัน', '#c0392b')),
+ ('bill-protest-recourse', 'bpnotify', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 62) + envelopes3(240), 240, 1.1) + sign2(124, 'แจ้งผู้สลักหลัง', 'ภายใน 4 วัน', '#e07f1f')),
+ ('bill-protest-recourse', 'bpclaim', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + billdraft(132, 116, 'ไล่เบี้ยทุกคน'), 132, 1.15) + sign2(226, 'ไล่เบี้ยได้', 'ทุกคนในตั๋ว', '#2e8a6a')),
+ ('bill-of-exchange-accept', 'baaccept', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + billdraft(132, 116, 'สั่งบริษัท B จ่าย'), 132, 1.2) + sign2(226, 'ตั๋วสั่งคนอื่นจ่าย', 'ยื่นให้รับรองก่อน', '#3d7ea6')),
+ ('bill-of-exchange-accept', 'basign', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 62) + signtablet(240, 116), 240, 1.15) + sign2(124, 'ลงชื่อด้านหน้า', '= รับรองแล้ว', '#2e8a6a')),
+ ('bill-of-exchange-accept', 'bapay', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + weekendcal(122, 116) + moneybag(160, 116, 'ใช้เงิน'), 132, 1.05) + sign2(226, 'ถึงกำหนด', 'ยื่นให้ใช้เงินวันนั้น', '#e07f1f')),
+ ('second-mortgage-priority', 'smqueue', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(118, 80, 'จำนอง 1', '#3d7ea6') + doc2(146, 80, 'จำนอง 2', '#e07f1f'), 132, 1.05) + sign2(226, 'จำนองลำดับสอง', 'ได้ทีหลังลำดับแรก', '#e07f1f')),
+ ('second-mortgage-priority', 'sminstall', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + weekendcal(230, 116) + coins(260, 116), 240, 1.05) + sign2(124, 'ผ่อนล้างจำนอง', 'เป็นงวดได้', '#2e8a6a')),
+ ('second-mortgage-priority', 'smmulti', (-20, 380), lambda: BG('outdoor', 'L') + big(threeplots(124), 124, 1.15) + sign2(226, 'บังคับจำนอง', 'เท่าที่จำเป็น', '#3d7ea6')),
+ ('monk-property-temple-or-heirs', 'mpsplit', (-20, 380), lambda: BG('outdoor', 'L') + big(temple(122), 122, 0.9) + sign2(226, 'ทรัพย์ได้มาหลังบวช', 'ตกเป็นของวัด', '#e07f1f')),
+ ('monk-property-temple-or-heirs', 'mpheir', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + almsbowl(230, 120) + doc2(258, 88, 'พินัยกรรม', '#7a5ab0'), 240, 1.05) + sign2(124, 'พระทำพินัยกรรม', 'ยกให้ญาติได้', '#7a5ab0')),
+ ('monk-property-temple-or-heirs', 'mpbook', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(112, 90, 'ก่อนบวช', '#3d7ea6') + doc2(138, 90, 'หลังบวช', '#e07f1f'), 124, 1.0) + sign2(226, 'แยกให้ชัด', 'ก่อนบวช–หลังบวช', '#2e8a6a')),
+ ('will-heir-also-gets-rest', 'whbank', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + bankbook(124, 116), 124, 1.15) + sign2(226, 'ทรัพย์ที่ไม่ได้เขียน', 'ไปตามกฎหมาย', '#3d7ea6')),
+ ('will-heir-also-gets-rest', 'whshare', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + fourcards(240, 120), 240, 1.05) + sign2(124, 'ลูกคนโต', 'ยังได้ส่วนที่เหลือด้วย', '#2e8a6a')),
+ ('will-heir-also-gets-rest', 'whclear', (-20, 380), lambda: BG('gov', 'L') + big(checkboard(126, 146, 'ทรัพย์ทุกชิ้น'), 126, 1.05) + sign2(226, 'พินัยกรรม', 'เขียนให้ครบทุกทรัพย์', '#7a5ab0')),
+ ('disinherit-heir-by-will-or-letter', 'ditwo', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + doc2(124, 90, 'ตัดมรดก: ลูกคนรอง', '#c0392b'), 124, 1.05) + sign2(226, 'ตัดมรดกได้', 'ต้องชัดแจ้ง', '#c0392b')),
+ ('disinherit-heir-by-will-or-letter', 'dialloc', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + doc2(240, 86, 'ยกให้คนอื่นหมด', '#e07f1f'), 240, 1.05) + sign2(124, 'ยกทรัพย์หมดให้คนอื่น', '= เท่ากับตัด', '#e07f1f')),
+ ('disinherit-heir-by-will-or-letter', 'diundo', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + handshake2(124, 120), 124, 1.2) + sign2(226, 'คืนดีกันแล้ว', 'ถอนการตัดได้', '#2e8a6a')),
+ ('warehouse-receipt-pledge', 'wrpapers', (-20, 380), lambda: BG('shop', 'L') + big(ricesacks(126), 126, 1.3) + sign2(226, 'ฝากข้าวไว้คลัง', 'ขอเอกสารคลังได้', '#3d7ea6')),
+ ('warehouse-receipt-pledge', 'wrpledge', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + ladingdoc(240, 116, 'ประทวนสินค้า'), 240, 1.05) + sign2(124, 'สลักประทวน', 'จดยอดหนี้ให้ครบ', '#e07f1f')),
+ ('warehouse-receipt-pledge', 'wrsale', (-20, 380), lambda: BG('outdoor', 'L') + big(auctionsign(124), 124, 1.05) + sign2(226, 'ไม่ใช้หนี้', 'ขายได้หลังคัดค้าน 8 วัน', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
