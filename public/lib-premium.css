@@ -330,3 +330,12 @@ html body .lb-lx > li.lb-brow > a:hover .lb-brow-go { background: none !importan
 html body .lb-lx > li.lb-brow + li.lb-brow { border-top-color: rgba(148, 163, 184, .1) !important; }
 html body .lb-lx > li.lb-brow > a:hover, html body .lb-lx > li.lb-brow > a:focus-visible { background: rgba(255, 152, 40, .04) !important; }
 html:not(.gd-dark) body .lb-lx > li.lb-brow > a:hover { background: #FFFBF5 !important; }
+/* v31 ล่าสุด: บอกวันที่เพิ่ม (ข้อมูลจริง) · ป้าย "ใหม่" ภายใน 7 วัน · เส้นสีประจำเล่มบางๆ ด้านซ้าย */
+html body .lb-lx > li.lb-brow > a { position: relative; }
+html body .lb-lx > li.lb-brow > a::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: var(--bk); opacity: .55; transition: opacity .2s, top .2s, bottom .2s; }
+html body .lb-lx > li.lb-brow > a:hover::before { opacity: 1; top: 8px; bottom: 8px; }
+html.lb-lib body .lb-lx .lb-row-m > span.m-add { flex-basis: 100%; order: 9; margin-top: 2px; font-size: 11.5px !important; color: rgba(148, 163, 184, .8) !important; }
+html.lb-lib body .lb-lx .lb-row-m > span.m-add::before { content: none !important; }
+html.lb-lib body .lb-lx .lb-row-m > span.m-add.is-new { color: #5FD3A5 !important; font-weight: 700; }
+html:not(.gd-dark).lb-lib body .lb-lx .lb-row-m > span.m-add.is-new { color: #1E8A61 !important; }
+html.lb-lib body .lb-lx .lb-row-m > span.lb-brow-g { order: 8; }
