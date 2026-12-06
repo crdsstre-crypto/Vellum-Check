@@ -1076,3 +1076,11 @@ html.lb-lib body .lb-aa .lb-sw[aria-pressed="true"] i { transform: translateX(22
 html.lb-lib body .lb-aa .lb-aa-reset { display: flex !important; align-items: center; justify-content: center; gap: 7px; width: calc(100% - 32px); margin: 4px 16px 16px !important; height: 42px; border-radius: 13px !important;
   border: 1px solid var(--a-ln) !important; background: var(--a-seg) !important; color: var(--a-mu) !important; font-size: 13px !important; font-weight: 700; }
 html.lb-lib body .lb-aa .lb-aa-reset svg { width: 16px; height: 16px; }
+
+/* v91 ไอคอน Aa ในแผงเป็นสติกเกอร์เดียวกับปุ่มแถบเครื่องมือ */
+html.lb-lib body .lb-aa .lb-aa-hi, html.lb-lib body .lb-aa .lb-aa-gh > .ai.c1 { font-size: 0 !important; color: transparent !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='4' y='6' width='32' height='28' rx='8' fill='%23FFF3DC' stroke='%23fff' stroke-width='3' paint-order='stroke' stroke-linejoin='round'/%3E%3Crect x='4' y='6' width='32' height='28' rx='8' fill='none' stroke='%23E8A04A' stroke-width='1.6'/%3E%3Cpath d='M9 28l6.5-17h2l6.5 17M11.6 22h9.8' fill='none' stroke='%23C2610F' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='24.5' r='3.6' fill='none' stroke='%232F6FD8' stroke-width='2.4'/%3E%3Cpath d='M32.1 20.5v8' stroke='%232F6FD8' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat !important; box-shadow: none !important; border-radius: 0 !important; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .28)); transform: rotate(5deg); }
+html.lb-lib body .lb-aa .lb-aa-gh > .ai.c1 svg { display: none; }
+html.lb-lib body .lb-aa .lb-aa-hi { width: 40px !important; height: 40px !important; }
+html.lb-lib body .lb-aa .lb-aa-gh > .ai.c1 { width: 28px; height: 28px; }
+html.lb-lib body .lb-aa .lb-aa-st { background: #FFF3DC !important; border: 1.6px solid #E8A04A !important; color: #C2610F !important; box-shadow: 0 0 0 2.5px #fff, 0 3px 6px -2px rgba(0, 0, 0, .3) !important; font-size: 15px !important; }
+html.lb-lib body .lb-aa .lb-aa-st[data-step="-1"] { transform: rotate(-4deg); } html.lb-lib body .lb-aa .lb-aa-st[data-step="1"] { transform: rotate(4deg); }
