@@ -1543,7 +1543,7 @@ def _y_library():
     g = ''
     for i in range(3):
         x = 10 + i * 120
-        g += f'<rect x="{x}" y="20" width="100" height="110" fill="#e8d8c0"/>' + ''.join(f'<rect x="{x+4+(k%12)*8}" y="{26+(k//12)*27+(k%3)*2}" width="6" height="{22-(k%3)*2}" fill="{cs[k%7]}" opacity=".75"/>' for k in range(48)) + ''.join(f'<rect x="{x}" y="{48+r*27}" width="100" height="3" fill="#a87a50"/>' for r in range(4))
+        g += f'<rect x="{x}" y="20" width="100" height="110" fill="#e8d8c0"/>' + ''.join(f'<rect x="{x+4+(k%12)*8}" y="{26+(k//12)*27+(k%3)*2}" width="6" height="{22-(k%3)*2}" fill="{cs[k%7]}" opacity=".35"/>' for k in range(48)) + ''.join(f'<rect x="{x}" y="{48+r*27}" width="100" height="3" fill="#a87a50"/>' for r in range(4))
     return g
 def _y_cowork():
     return ('<rect x="0" y="0" width="360" height="110" fill="#e6f2ea"/>' + ''.join(f'<rect x="{14+i*86}" y="14" width="74" height="70" fill="#cfe8f8"/><path d="M{51+i*86} 14v70" stroke="#fff" stroke-width="2"/>' for i in range(4))
@@ -4613,6 +4613,35 @@ RECIPES[:0] = [
  ('equipment-lease-breakdown', 'elbrokenmachine', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + espresso(132, 116) + crack(146, 96), 132, 1.15) + sign2(226, 'เสียระหว่างเช่า', 'ผู้ให้เช่าซ่อม', '#e07f1f')),
  ('equipment-lease-breakdown', 'elcarelog', (-20, 380), lambda: BG('kitchen', 'R') + big(toolbox2(240), 240, 1.4) + sign2(124, 'ซ่อมเล็กน้อย', 'หน้าที่ร้าน', '#3d7ea6')),
  ('equipment-lease-breakdown', 'elreturncheck', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'คืนเครื่อง'), 126, 1.05) + sign2(226, 'ตอนคืนเครื่อง', 'ถ่ายรูป + เซ็นรับ', '#2e8a6a')),
+]
+
+# ชุด v81 (เรื่อง 192–194)
+def livephone(x, y=116):
+    return bigphone2(x, y, '') + f'<rect x="{x-11}" y="{y-44}" width="14" height="6" rx="1" fill="#e85a5a"/><text x="{x-4}" y="{y-39.4}" font-size="3.8" text-anchor="middle" fill="#fff" font-weight="700">LIVE</text><text x="{x}" y="{y-24}" font-size="5.6" text-anchor="middle" fill="#2e6a8e" font-weight="900">฿1,500</text><path d="M{x-6} {y-18}h12" stroke="#c8ccd2"/>'
+def twopeople_doc(x, y=116):
+    return doc2(x, y - 36, 'กู้ร่วม 100,000', '#3d7ea6') + f'<path d="M{x-14} {y-8}q4-4 8 0M{x+6} {y-8}q4-4 8 0" stroke="#3d7ea6" fill="none" stroke-width="1.2"/>'
+RECIPES[:0] = [
+ ('two-friends-borrowed-one-vanished', 'tfpen', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + twopeople_doc(124, 120), 124, 1.1) + sign2(226, 'กู้ร่วมกัน', 'รับผิดเต็มทุกคน', '#3d7ea6')),
+ ('two-friends-borrowed-one-vanished', 'tfhalf', (-20, 380), lambda: BG('office', 'R') + big(bigstop(240, 146, 'ไม่จำกัด'), 240, 0.9) + sign2(124, 'เขาแบ่งครึ่งกันเอง', 'ไม่จำกัดเรา', '#e07f1f')),
+ ('two-friends-borrowed-one-vanished', 'tfnext', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + doc2(124, 90, 'ร่วมกันรับผิด', '#2e8a6a'), 124, 1.05) + sign2(226, 'ในสัญญา', 'เขียนร่วมกันรับผิด', '#2e8a6a')),
+ ('guarantor-demand-debtor-first', 'b25letter', (-20, 380), lambda: BG('home', 'L') + big(daydial(124, '60', 'วัน', 146, '#e07f1f'), 124, 1.1) + sign2(226, 'ต้องแจ้งคนค้ำ', 'ภายใน 60 วัน', '#e07f1f')),
+ ('guarantor-demand-debtor-first', 'b25debtor', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + nameplate(240, 120, 'ทวงลูกหนี้ก่อน'), 240, 1.1) + sign2(124, 'คนค้ำขอให้', 'ไปทวงลูกหนี้ก่อน', '#3d7ea6')),
+ ('guarantor-demand-debtor-first', 'b25gold', (-20, 380), lambda: BG('gold', 'L') + big(teaktable(110, 146, 56) + goldtray(110, 120), 110, 1.15) + sign2(226, 'มีของจำนำไว้', 'เอาจากของนั้นก่อน', '#b8902a')),
+ ('set-off-mutual-debts', 'b24friends', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + swaparrows(124, 120), 124, 1.25) + sign2(226, 'ถึงกำหนดทั้งคู่', 'หักกลบกันได้', '#2e8a6a')),
+ ('set-off-mutual-debts', 'b24old', (-20, 380), lambda: BG('office', 'R') + big(bigstop(240, 146, 'ยังเถียง'), 240, 0.9) + sign2(124, 'หนี้ยังโต้แย้งอยู่', 'หักไม่ได้', '#c0392b')),
+ ('set-off-mutual-debts', 'b24salary', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(160, 146, 44) + crackedphones(160, 122), 160, 1.0) + sign2(226, 'หนี้จากการทำผิด', 'หักกลบไม่ได้', '#7a5ab0')),
+ ('latest-receipt-earlier-months-paid', 'lrreceipt', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + receiptlong(114, 120) + label(140, 104, 'ล่าสุด', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ใบเสร็จงวดล่าสุด', 'ช่วยพิสูจน์งวดก่อน', '#2e8a6a')),
+ ('latest-receipt-earlier-months-paid', 'lrproof', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + doc2(240, 86, 'หนังสือใช้คืน', '#3d7ea6'), 240, 1.05) + sign2(124, 'ใช้เงินคืน', 'ต้องมีหลักฐานหนังสือ', '#3d7ea6')),
+ ('latest-receipt-earlier-months-paid', 'lrreply', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + openedenv(114, 120) + receiptlong(140, 120), 124, 1.1) + sign2(226, 'ตอบเจ้าหนี้', 'เป็นหนังสือ + สำเนา', '#7a5ab0')),
+ ('supplier-fire-cant-deliver', 'sffactoryfire', (-20, 380), lambda: BG('warehouse', 'L') + big(burnt(124, 146, 70, 60), 124, 1.05) + sign2(226, 'หาที่อื่นผลิตได้', 'ยังต้องส่งของ', '#e07f1f')),
+ ('supplier-fire-cant-deliver', 'sfrefunddesk', (-20, 380), lambda: BG('office', 'R') + big(gastank(240), 240, 1.3) + sign2(124, 'ซัพประมาทจนไฟไหม้', 'ต้องชดใช้', '#c0392b')),
+ ('supplier-fire-cant-deliver', 'sfbackupplan', (-20, 380), lambda: BG('shop', 'L') + big(checkboard(126, 146, 'แผนสำรอง'), 126, 1.05) + sign2(226, 'แจ้งลูกค้าเร็ว', 'เสนอทางเลือก', '#3d7ea6')),
+ ('deceased-bank-account-heirs', 'bacounter', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + tombstone_frame(120, 116) + bankbook(150, 116), 132, 1.1) + sign2(226, 'เงินฝากผู้ตาย', 'เป็นกองมรดก', '#5a5f6a')),
+ ('deceased-bank-account-heirs', 'bacourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 62) + gavel(230, 116) + nameplate(258, 116, 'ผู้จัดการมรดก'), 240, 1.05) + sign2(124, 'ร้องศาล', 'ตั้งผู้จัดการมรดก', '#3d7ea6')),
+ ('deceased-bank-account-heirs', 'baduty', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + fourcards(132, 116), 132, 1.15) + sign2(226, 'ผู้จัดการมรดก', 'ทำเพื่อแบ่งให้ทายาท', '#2e8a6a')),
+ ('live-auction-nonpayer', 'lalivestream', (-20, 380), lambda: BG('home', 'L') + big(ringlight(110) + livephone(150, 140), 128, 1.0) + sign2(226, 'ชนะประมูลไม่โอน', 'รับผิดส่วนที่ขาด', '#e07f1f')),
+ ('live-auction-nonpayer', 'lareauction', (-20, 380), lambda: BG('shop', 'R') + big(bigstop(240, 146, 'ห้ามปั่น'), 240, 0.9) + sign2(124, 'ร้านแอบสู้ราคาเอง', 'ต้องห้าม', '#c0392b')),
+ ('live-auction-nonpayer', 'larules', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'กติกาประมูล'), 126, 1.05) + sign2(226, 'ปักหมุดกติกา', 'ก่อนเริ่มสู้ราคา', '#2e8a6a')),
 ]
 
 def esc(s):

@@ -130,8 +130,8 @@
       "panel": {
         "scene": "sfbackupplan",
         "mood": "thumb+laugh+shield+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "**แจ้งเร็ว** **เสนอทางเลือก**"
       },
       "items": [

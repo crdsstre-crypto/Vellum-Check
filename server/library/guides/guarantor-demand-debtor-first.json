@@ -82,8 +82,8 @@
       "panel": {
         "scene": "b25gold",
         "mood": "up+think+coin+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "มีของจำนำไว้ **เอาจากของนั้นก่อน**"
       },
       "items": [
