@@ -4199,3 +4199,21 @@ html.gd-dark .sr-st.done { color: #6FD3A8; } html.gd-dark .sr-st.sv { color: #F2
   html body .gd-res .sr-lawi a { padding: 0 8px; font-size: 12px; font-weight: 700; color: var(--sx-mu); text-decoration: none; }
   html body .gd-res .sr-lawi a:hover { color: #E8791A; }
 }
+/* ===== v243 กล่องสถานการณ์: หัวสองบรรทัด, แหล่งคู่มือแสดงครั้งเดียว, ข้อเป็นเลขลำดับ ===== */
+@media (min-width: 1024px) {
+  html body .gd-res .sr-qab .sr-bh { align-items: center; }
+  html body .gd-res .sr-qab .sr-bht { display: flex; flex-direction: column; line-height: 1.3; font-size: 16px; }
+  html body .gd-res .sr-qab .sr-bht small { margin-top: 2px; font-size: 12px !important; font-weight: 500; }
+  html body .gd-res .sr-qsrc { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 9px 12px; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: 700; color: var(--sx-tx);
+    background: rgba(124, 131, 245, .08); border: 1px dashed rgba(124, 131, 245, .35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: border-color .2s, background .2s; }
+  html body .gd-res .sr-qsrc span { flex: none; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #8E94FF, #5F67E0); }
+  html body .gd-res .sr-qsrc:hover { border-style: solid; background: rgba(124, 131, 245, .14); }
+  html body .gd-res .sr-qa a { box-shadow: none !important; padding: 13px 40px 13px 50px !important; min-height: 0; display: flex !important; flex-direction: column; justify-content: center; }
+  html.gd-dark body .gd-res .sr-qa a { border-color: rgba(160, 175, 220, .13) !important; background: rgba(255, 255, 255, .035) !important; }
+  html.gd-dark body .gd-res .sr-qa a:hover { border-color: rgba(124, 131, 245, .55) !important; background: rgba(124, 131, 245, .1) !important; }
+  html body .gd-res .sr-qa a::before { content: none !important; }
+  html body .gd-res .sr-qa a > i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; display: grid; place-items: center; border-radius: 9px; font-style: normal; font-size: 12.5px; font-weight: 800; color: #fff;
+    background: linear-gradient(135deg, #8E94FF, #5F67E0); box-shadow: 0 4px 10px -4px rgba(95, 103, 224, .7); }
+  html body .gd-res .sr-qa.one a b { font-size: 14.5px; }
+  html body .gd-res .sr-qa mark.sr-hl { background: linear-gradient(transparent 58%, rgba(142, 148, 255, .45) 0) !important; }
+}
