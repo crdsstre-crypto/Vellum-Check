@@ -82,8 +82,8 @@
       "panel": {
         "scene": "o19reserve",
         "mood": "thumb+relief+pen+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "รับงาน **พร้อมสงวนสิทธิเบี้ยปรับ**"
       },
       "items": [

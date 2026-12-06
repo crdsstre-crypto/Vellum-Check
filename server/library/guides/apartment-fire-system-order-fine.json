@@ -120,8 +120,8 @@
       "panel": {
         "scene": "n28fee",
         "mood": "tap+laugh+lamp+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ค่าตรวจแบบ **หัก ≤ 10%**"
       },
       "items": [

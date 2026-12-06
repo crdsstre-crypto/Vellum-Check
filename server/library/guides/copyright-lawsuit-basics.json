@@ -77,8 +77,8 @@
       "panel": {
         "scene": "yhstudio",
         "mood": "cross+sleepy+cal+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "รู้แล้ว **ฟ้องใน 3 ปี**"
       },
       "items": [
