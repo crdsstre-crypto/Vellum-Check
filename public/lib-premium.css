@@ -244,3 +244,27 @@ html.lb-lib body .lb-trust.lb-feat::before, html.lb-lib body .lb-trust.lb-feat::
 html.lb-lib body .lb-trust .lb-legend { justify-content: flex-start; background: none !important; }
 html.gd-dark.lb-lib body .lb-trust .lb-legend, html.lb-lib body .lb-trust .lb-legend, html.lb-lib body .lb-legend { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 2px !important; flex-wrap: wrap !important; display: flex !important; grid-column: auto !important; }
 html.gd-dark.lb-lib body .lb-trust.lb-feat > .lb-legend.lb-legend, html.lb-lib body .lb-trust.lb-feat > .lb-legend.lb-legend { background: none !important; } html.lb-lib body .lb-trust.lb-feat > .lb-legend::before, html.lb-lib body .lb-trust.lb-feat > .lb-legend::after { content: none !important; display: none !important; }
+/* v22 กฎหมายที่ใช้บ่อย: อันดับ 1 กว้างกว่า · ไอคอนเส้นตามหมวด · เลขอันดับทองไล่สี · ปุ่มลูกศรมุมล่าง · เส้นสีบนการ์ด */
+html body .lb-shelf.lb-cards { display: flex !important; }
+html.lb-lib body .lb-shelf > a.lb-book, html body .lb-shelf > a.lb-book { flex: 0 0 206px; padding: 16px 14px 14px !important; gap: 12px; }
+html.lb-lib body .lb-shelf > a.lb-book:first-child, html body .lb-shelf > a.lb-book:first-child { flex-basis: 268px; border-color: rgba(255, 152, 40, .3) !important;
+  background: radial-gradient(90% 90% at 100% 0%, rgba(255, 152, 40, .16), transparent 60%), linear-gradient(165deg, #1B2F4D, #14243D 80%) !important; }
+html body .lb-shelf > a.lb-book:first-child .lb-book-t { font-size: 16px !important; }
+html body .lb-shelf > a.lb-book:first-child .lb-book-i { width: 44px !important; height: 44px !important; }
+html body .lb-shelf > a.lb-book::before { top: 10px; right: 14px; font-size: 34px; -webkit-text-stroke: 0; color: transparent; background: linear-gradient(180deg, rgba(232, 194, 122, .5), rgba(232, 194, 122, .08)); -webkit-background-clip: text; background-clip: text; }
+html body .lb-shelf > a.lb-book:first-child::before { font-size: 42px; background: linear-gradient(180deg, #FFC27A, rgba(255, 152, 40, .15)); -webkit-background-clip: text; background-clip: text; }
+html body .lb-shelf > a.lb-book { box-shadow: inset 0 2px 0 -0px color-mix(in srgb, var(--bk) 55%, transparent), inset 0 1px 0 rgba(255, 255, 255, .04), 0 8px 20px -14px rgba(0, 0, 0, .7) !important; }
+html.lb-lib body .lb-shelf .lb-book-i, html body .lb-shelf .lb-book-i { color: color-mix(in srgb, var(--bk) 55%, #EAF0F8); }
+html body .lb-shelf .lb-book-i svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html body .lb-shelf > a.lb-book:first-child .lb-book-i { color: #FFB35C; background: rgba(255, 152, 40, .14) !important; box-shadow: inset 0 0 0 1px rgba(255, 152, 40, .35) !important; }
+html body .lb-shelf > a.lb-book:first-child .lb-book-i svg { width: 23px; height: 23px; }
+html body .lb-shelf > a.lb-book::after { content: ''; position: absolute; right: 12px; bottom: 12px; width: 28px; height: 28px; border-radius: 9px;
+  background: rgba(148, 163, 184, .1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 15px no-repeat; transition: transform .2s, background-color .2s; }
+html body .lb-shelf > a.lb-book:hover::after, html body .lb-shelf > a.lb-book:first-child::after { background-color: rgba(255, 152, 40, .16); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF9828' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E"); }
+html body .lb-shelf > a.lb-book:hover::after { transform: translateX(2px); }
+html body .lb-shelf > a.lb-book .lb-st { margin-top: -6px; margin-right: 34px; }
+html:not(.gd-dark) body .lb-shelf > a.lb-book:first-child { background: radial-gradient(90% 90% at 100% 0%, rgba(255, 152, 40, .14), transparent 60%), linear-gradient(165deg, #FFFFFF, #FFF8EE 80%) !important; }
+html:not(.gd-dark) body .lb-shelf .lb-book-i { color: color-mix(in srgb, var(--bk) 80%, #172A45); }
+html:not(.gd-dark) body .lb-shelf > a.lb-book:first-child .lb-book-i { color: #E8800F; }
+@media (min-width: 900px) { html body .lb-shelf.lb-cards { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); } html.lb-lib body .lb-shelf > a.lb-book:first-child, html body .lb-shelf > a.lb-book:first-child { grid-column: span 2; grid-row: span 2; } html body .lb-shelf > a.lb-book:first-child .lb-book-t { font-size: 20px !important; -webkit-line-clamp: 3; } html body .lb-shelf > a.lb-book:first-child::before { font-size: 64px; } }
+@media (min-width: 900px) { html.lb-lib body .lb-shelf > a.lb-book:first-child, html body .lb-shelf > a.lb-book:first-child { grid-row: auto; } html body .lb-shelf > a.lb-book:first-child .lb-book-t { font-size: 18px !important; -webkit-line-clamp: 2; } html body .lb-shelf > a.lb-book:first-child::before { font-size: 48px; } html body .lb-shelf > a.lb-book:nth-child(8) { display: none !important; } }
