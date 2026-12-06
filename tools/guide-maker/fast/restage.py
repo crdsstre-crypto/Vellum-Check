@@ -3697,6 +3697,48 @@ RECIPES[:0] = [
  ('court-deadline-extension', 'etlate', (-20, 380), lambda: BG('outdoor', 'L') + big(bigstop(126, 146, 'เลย'), 126, 1.1) + sign2(226, 'เลยกำหนดแล้ว', 'ต้องมีเหตุสุดวิสัย', '#c0392b')),
 ]
 
+# ชุด v58 (เรื่อง 314–320)
+def flowerbuckets(x, y=146):
+    g = ''
+    for i, c in enumerate(('#e85a8a', '#f2c832', '#e8833a', '#a87ad8')):
+        cx = x - 36 + i * 24
+        g += shadow(cx, y, 10, .1) + f'<path d="M{cx-9} {y}l-2-22h22l-2 22z" fill="#8aa0b0"/>' + ''.join(f'<path d="M{cx-4+k*4} {y-22}v-{14+k*3}" stroke="#5aa06a" stroke-width="1.4"/><circle cx="{cx-4+k*4}" cy="{y-36-k*3}" r="4.2" fill="{c}"/>' for k in range(3))
+    return g
+def bathtub(x, y=146):
+    return (shadow(x, y, 36, .14) + f'<path d="M{x-40} {y-34}h80v8q0 22-22 26h-36q-22-4-22-26z" fill="#f6f6f2" stroke="#c8ccd2"/><path d="M{x+30} {y-34}v-24h-10" stroke="#a8b0ba" stroke-width="3" fill="none"/>'
+            f'<path d="M{x-30} {y-30}l14 18M{x-16} {y-30}l-4 12" stroke="#7a5a3a" stroke-width="1.4"/><rect x="{x-36}" y="{y-4}" width="6" height="4" fill="#a8b0ba"/><rect x="{x+30}" y="{y-4}" width="6" height="4" fill="#a8b0ba"/>')
+def icecart(x, y=146):
+    return (shadow(x, y, 30, .14) + f'<rect x="{x-30}" y="{y-44}" width="60" height="34" rx="4" fill="#f6f6f2" stroke="#c8ccd2"/><rect x="{x-30}" y="{y-44}" width="60" height="9" rx="3" fill="#5ac0c8"/>'
+            f'<text x="{x}" y="{y-37.4}" font-size="5.6" text-anchor="middle" fill="#fff" font-weight="700">ไอศกรีม</text><circle cx="{x-18}" cy="{y-6}" r="6" fill="#3a3f4a"/><circle cx="{x+18}" cy="{y-6}" r="6" fill="#3a3f4a"/>'
+            + ''.join(f'<path d="M{x-14+k*14} {y-48}l-4-10h8z" fill="#e8c890"/><circle cx="{x-14+k*14}" cy="{y-60}" r="5" fill="{("#f6a8c8", "#fff0c0", "#8a5a3a")[k]}"/>' for k in range(3)))
+def fishrack(x, y=146):
+    return (shadow(x, y, 30, .12) + f'<rect x="{x-32}" y="{y-24}" width="64" height="24" rx="2" fill="#4a7ab0"/><rect x="{x-30}" y="{y-28}" width="60" height="6" fill="#dff0fb"/>'
+            + ''.join(f'<path d="M{x-26+k*13} {y-30}q6-6 12 0q-6 6-12 0z" fill="#a8b8c8"/><path d="M{x-26+k*13} {y-30}l-3-3v6z" fill="#a8b8c8"/>' for k in range(4))
+            + f'<path d="M{x+36} {y}l14-70" stroke="#7a5a3a" stroke-width="2"/><path d="M{x+50} {y-70}q10 20 4 40" stroke="#c8ccd2" fill="none"/>')
+RECIPES[:0] = [
+ ('trial-day-no-show', 'nstable', (-20, 380), lambda: BG('court', 'L') + big(emptychairs(96, 3), 126, 1.0) + sign2(226, 'โจทก์ไม่มาศาล', 'คดีถูกจำหน่าย', '#c0392b')),
+ ('trial-day-no-show', 'nscourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + gavel(224, 116) + hourglass(256, 116), 236, 1.0) + sign2(124, 'อีกฝ่ายขาดนัด', 'ยังไม่ชนะทันที', '#e07f1f')),
+ ('trial-day-no-show', 'nsoffice', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + openedenv(122, 116) + weekendcal(156, 116), 132, 1.1) + sign2(226, 'หมายนัดไม่ถึง', 'ศาลเลื่อนนัด', '#3d7ea6')),
+ ('shop-documents-in-court', 'dcflower', (-20, 380), lambda: BG('shop', 'L') + big(flowerbuckets(126), 126, 1.1) + sign2(226, 'ต้นฉบับหาย', 'ใช้สำเนาได้', '#2e8a6a')),
+ ('shop-documents-in-court', 'dccourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + doc2(224, 84, 'สัญญาเป็นหนังสือ', '#c0392b') + lockedfile(256, 116), 236, 1.0) + sign2(124, 'ห้ามสืบพยาน', 'แก้ข้อความเอกสาร', '#c0392b')),
+ ('shop-documents-in-court', 'dcoffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + camera(122, 116) + nameplate(156, 116, 'พยานรู้เห็น'), 132, 1.15) + sign2(226, 'พยานบุคคล', 'ต้องรู้เห็นเอง', '#7a5ab0')),
+ ('judgment-costs-who-pays', 'jcbuild', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'เหตุผลคำพิพากษา', '#3d7ea6') + lawbooks(156, 116), 132, 1.1) + sign2(226, 'คำพิพากษา', 'ต้องมีเหตุผล', '#3d7ea6')),
+ ('judgment-costs-who-pays', 'jcdesk', (-20, 380), lambda: BG('office', 'R') + big(teaktable(236, 146, 66) + piechart(236, 72, 40, 32), 236, 1.0) + sign2(124, 'ชนะไม่เต็มคำขอ', 'อาจจ่ายค่าศาลบางส่วน', '#e07f1f')),
+ ('judgment-costs-who-pays', 'jcoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + coinstacks(116, 116) + coinstacks(150, 116), 132, 1.15) + sign2(226, 'จำเลยหลายคน', 'แบ่งค่าศาลเท่ากัน', '#7a5ab0')),
+ ('shop-appeal-deadline-limit', 'adaircon', (-20, 380), lambda: BG('shop', 'L') + big(acboxes(126), 126, 1.0) + sign2(226, 'คดี ≤ 5 หมื่น', 'ห้ามอุทธรณ์ข้อเท็จจริง', '#c0392b')),
+ ('shop-appeal-deadline-limit', 'adcourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + cashstack(224, 116, 'วางเงิน') + deskclock(256, 116), 236, 1.0) + sign2(124, 'อุทธรณ์ใน 1 เดือน', 'พร้อมวางเงิน', '#3d7ea6')),
+ ('shop-appeal-deadline-limit', 'adoffice', (-20, 380), lambda: BG('outdoor', 'L') + big(auctionsign(126), 126, 1.05) + sign2(226, 'อุทธรณ์อยู่', 'ยังบังคับคดีได้', '#e07f1f')),
+ ('expert-site-preserve-evidence', 'esbath', (-20, 380), lambda: BG('home', 'L') + big(bathtub(126), 126, 1.15) + sign2(226, 'ช่างชำนาญ', 'เป็นพยานผู้เชี่ยวชาญได้', '#3d7ea6')),
+ ('expert-site-preserve-evidence', 'escondo', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(236, 146, 66) + hardhat(224, 116) + magnifier2(256, 116), 236, 1.0) + sign2(124, 'ขอศาล', 'ตรวจสถานที่ได้', '#2e8a6a')),
+ ('expert-site-preserve-evidence', 'esoffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + camera(122, 116) + redfolder(158, 116, 'สืบไว้ก่อน'), 132, 1.1) + sign2(226, 'กลัวหลักฐานหาย', 'ขอสืบไว้ก่อน', '#e07f1f')),
+ ('document-held-by-other-side', 'odice', (-20, 380), lambda: BG('outdoor', 'L') + big(icecart(124), 124, 1.15) + sign2(226, 'ถูกคัดค้าน', 'ต้องนำต้นฉบับมา', '#3d7ea6')),
+ ('document-held-by-other-side', 'odcourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + torndoc(226, 116) + gavel(256, 116), 236, 1.0) + sign2(124, 'ซ่อนหรือทำลายเอกสาร', '= ถือว่ายอมรับ', '#c0392b')),
+ ('document-held-by-other-side', 'odoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'เอกสารราชการ', '#2e8a6a') + stamp(156, 116, '#2e8a6a'), 132, 1.1) + sign2(226, 'เอกสารราชการ', 'สันนิษฐานว่าแท้', '#2e8a6a')),
+ ('judgment-typo-final-date', 'jtfishing', (-20, 380), lambda: BG('shop', 'L') + big(fishrack(122), 124, 1.15) + sign2(226, 'พิมพ์ผิดเล็กน้อย', 'ขอศาลแก้ได้', '#3d7ea6')),
+ ('judgment-typo-final-date', 'jtcourt', (-20, 380), lambda: BG('court', 'R') + big(bigstop(238, 146, 'ซ้ำ'), 238, 0.95) + sign2(124, 'ตัดสินแล้ว', 'ห้ามพิจารณาซ้ำ', '#c0392b')),
+ ('judgment-typo-final-date', 'jtoffice', (-20, 380), lambda: BG('home', 'L') + big(daydial(128, '1', 'เดือน', 146, '#7a5ab0'), 128, 1.3) + sign2(226, 'ไม่อุทธรณ์', 'ถึงที่สุดเมื่อพ้นกำหนด', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

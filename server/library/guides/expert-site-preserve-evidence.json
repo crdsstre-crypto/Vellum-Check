@@ -115,8 +115,8 @@
       "panel": {
         "scene": "esoffice",
         "mood": "pray+relief+camera+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "กลัวหลักฐานหาย **ขอสืบไว้ก่อน**"
       },
       "items": [
