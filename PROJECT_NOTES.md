@@ -1861,3 +1861,4 @@ vellum-check/                    ← root ของ repo บน GitHub
 - 7 ธ.ค. 2569: ฉากรุ่นเก่า รอบ o4: restage 53 ฉาก (บล็อก 'ชุด o4') · ข้ามฉากที่คนยืนกลาง (deed-as-collateral dkatm, elder-parent-support epcourt, ex-partner-money exchat)
 - 7 ธ.ค. 2569: ฉากรุ่นเก่า รอบ o5: restage 49 ฉาก (บล็อก 'ชุด o5') · ข้าม house-on-others-land (JS พัง) และฉากคนยืนกลาง
 - 7 ธ.ค. 2569: ฉากรุ่นเก่า รอบ o6: restage 47 ฉาก (บล็อก 'ชุด o6') · familytree() ลอยบนผนัง ใช้ doc2 แทน
+- 7 ธ.ค. 2569: ฉากรุ่นเก่า รอบ o7: restage 50 ฉาก (บล็อก 'ชุด o7') · ข้าม limited-partnership (JS พัง)
