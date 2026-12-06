@@ -548,3 +548,20 @@ html.lb-lib:not(.gd-dark) body .lb-hero3 { border-color: #F2D6B0 !important; box
     radial-gradient(circle, rgba(217, 130, 43, .18) 1px, transparent 1.5px) 0 0 / 22px 22px !important;
   -webkit-mask-image: radial-gradient(120% 120% at 100% 100%, #000 30%, transparent 75%) !important; mask-image: radial-gradient(120% 120% at 100% 100%, #000 30%, transparent 75%) !important; }
 }
+/* v56 คอม: ลวดลายแผงตัวเลข (เส้นโค้งมุมแต่ละช่อง + จุดห่างจาง) */
+@media (min-width: 960px) {
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-kpi { position: relative; isolation: isolate; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-kpi::before { content: "" !important; display: block !important; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+    background:
+      radial-gradient(90px 70px at calc(33.33% - 6px) 100%, transparent 62%, rgba(242, 160, 74, .14) 63%, transparent 66%, transparent 76%, rgba(242, 160, 74, .08) 77%, transparent 80%),
+      radial-gradient(90px 70px at calc(66.66% - 6px) 100%, transparent 62%, rgba(124, 140, 245, .16) 63%, transparent 66%, transparent 76%, rgba(124, 140, 245, .09) 77%, transparent 80%),
+      radial-gradient(90px 70px at calc(100% - 6px) 100%, transparent 62%, rgba(60, 192, 142, .16) 63%, transparent 66%, transparent 76%, rgba(60, 192, 142, .09) 77%, transparent 80%),
+      radial-gradient(circle, rgba(200, 210, 255, .10) 1px, transparent 1.5px) 0 0 / 20px 20px;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.25), #000 70%); mask-image: linear-gradient(180deg, rgba(0,0,0,.25), #000 70%); }
+  html.lb-lib:not(.gd-dark) .lb-main:has(> .lb-hero3) > .lb-kpi::before {
+    background:
+      radial-gradient(90px 70px at calc(33.33% - 6px) 100%, transparent 62%, rgba(232, 121, 26, .22) 63%, transparent 66%, transparent 76%, rgba(232, 121, 26, .12) 77%, transparent 80%),
+      radial-gradient(90px 70px at calc(66.66% - 6px) 100%, transparent 62%, rgba(80, 110, 230, .2) 63%, transparent 66%, transparent 76%, rgba(80, 110, 230, .11) 77%, transparent 80%),
+      radial-gradient(90px 70px at calc(100% - 6px) 100%, transparent 62%, rgba(30, 150, 100, .2) 63%, transparent 66%, transparent 76%, rgba(30, 150, 100, .11) 77%, transparent 80%),
+      radial-gradient(circle, rgba(217, 130, 43, .18) 1px, transparent 1.5px) 0 0 / 20px 20px; }
+}
