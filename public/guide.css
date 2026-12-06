@@ -3848,8 +3848,8 @@ html.gd-dark body .gd-flags .gd-flag small { color: #F2B0A6; background: rgba(24
   html.gd-dark body .gd-toc { background: #15223A !important; border-color: rgba(148, 170, 200, .14) !important; box-shadow: 0 16px 36px -18px rgba(0, 0, 0, .7) !important; }
   html.gd-dark body .gd-toc-m, html.gd-dark body .gd-toc-p { background: rgba(242, 160, 74, .15) !important; color: #F2A04A !important; } html.gd-dark body .gd-toc-bar { background: rgba(255, 255, 255, .07) !important; }
   html.gd-dark body .gd-toc a { background: rgba(255, 255, 255, .03) !important; border-color: rgba(148, 170, 200, .16) !important; color: #B4C0D0 !important; }
-  html.gd-dark body .gd-toc a .n { background: rgba(255, 255, 255, .07) !important; color: #9FB0C8 !important; }
+  html.gd-dark body .gd-toc a .n { background: #DDE2EA !important; color: #5B6472 !important; }
   html.gd-dark body .gd-toc a.done { background: rgba(242, 160, 74, .08) !important; border-color: rgba(242, 160, 74, .25) !important; color: #C9A27A !important; } html.gd-dark body .gd-toc a.done .n { background: #F2A04A !important; color: #1b1006 !important; }
-  html.gd-dark body .gd-toc a.on { background: linear-gradient(135deg, #FFC27A, #E8791A) !important; color: #1b1006 !important; } html.gd-dark body .gd-toc a.on .n { background: #1b1006 !important; color: #FFC27A !important; }
+  html.gd-dark body .gd-toc a.on { background: linear-gradient(135deg, #FFC27A, #E8791A) !important; color: #1b1006 !important; } html.gd-dark body .gd-toc a.on .n { background: #fff !important; color: #E8791A !important; box-shadow: 0 2px 6px rgba(120, 50, 0, .35) !important; }
   html.gd-dark body .gd-toc a.flag { background: rgba(255, 110, 120, .06) !important; border-color: rgba(255, 110, 120, .35) !important; color: #FF9AA3 !important; } html.gd-dark body .gd-toc a.flag .n { background: rgba(255, 110, 120, .15) !important; color: #FF9AA3 !important; }
 }
