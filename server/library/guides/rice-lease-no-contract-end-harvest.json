@@ -115,8 +115,8 @@
       "panel": {
         "scene": "o39quit",
         "mood": "scratch+star+sign+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เลิกเอง → **แจ้ง 3 เดือน**"
       },
       "items": [

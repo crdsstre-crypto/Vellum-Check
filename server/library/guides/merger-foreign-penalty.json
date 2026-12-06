@@ -97,8 +97,8 @@
       "panel": {
         "scene": "ujnight",
         "mood": "point+sad+paper+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "กรรมการที่สั่งการ **รับโทษด้วย**"
       },
       "items": [

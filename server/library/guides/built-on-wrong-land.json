@@ -77,8 +77,8 @@
       "panel": {
         "scene": "n16tree",
         "mood": "point+firm+cup+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "รู้แล้วยังสร้าง **ต้องรื้อเอง**"
       },
       "items": [

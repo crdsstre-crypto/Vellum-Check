@@ -6151,6 +6151,34 @@ RECIPES[:0] = [
  ('arbitration-institution-fees-old-clause', 'aroldclause', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + doc2(232, 86, 'สัญญาเก่า', '#2e8a6a') + stamp(258, 116, '#2e8a6a'), 240, 1.05) + sign2(124, 'สัญญาเก่า', 'ยังสมบูรณ์', '#2e8a6a')),
 ]
 
+# ชุด v131 (เรื่อง 40–43)
+RECIPES[:0] = [
+ ('warranty-card-written-thai', 'wcstore', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ใบรับประกัน', '#2e8a6a') + label(146, 100, 'ภาษาไทย', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'สัญญารับประกัน', 'ต้องเป็นหนังสือภาษาไทย', '#2e8a6a')),
+ ('warranty-card-written-thai', 'wcnorepair', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + receiptlong(232, 118) + label(256, 92, 'ปรับ 2 แสน', bg='#c0392b', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ไม่ให้ใบรับประกัน', 'ปรับ 2 แสน', '#c0392b')),
+ ('patent-marking-coowner', 'aqpack', (-20, 380), lambda: BG('warehouse', 'L') + big(sealedcrates(90) + label(124, 104, 'สบท. เลขที่ ...', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'เขียนว่ามีสิทธิบัตร', 'ต้องมีเลขสิทธิบัตร', '#3d7ea6')),
+ ('patent-marking-coowner', 'aqworkshop', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 64) + handshake2(240, 118) + label(240, 86, 'ขอเจ้าของร่วมทุกคน', bg='#e07f1f', fg='#fff', fs=5.4), 240, 1.05) + sign2(124, 'ขายสิทธิบัตรร่วม', 'ต้องขอทุกคน', '#e07f1f')),
+ ('patent-marking-coowner', 'aqcourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(146, 146, 64) + torndoc(126, 90) + ideabulb(166, 118, 'สิทธิบัตร') + label(146, 124, 'ออกมิชอบ = ไม่สมบูรณ์', bg='#c0392b', fg='#fff', fs=5.4), 146, 1.05)),
+ ('closed-insurer-policy-online', 'cisign', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + bankbook(226, 86) + label(258, 96, 'บัญชีส่วนตัว!', bg='#c0392b', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ให้โอนบัญชีส่วนตัว', 'อันตราย', '#c0392b')),
+ ('built-on-wrong-land', 'n16wrong', (-20, 380), lambda: BG('outdoor', 'L') + big(bungalow(124) + label(124, 60, 'สร้างผิดแปลง', bg='#e07f1f', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'สร้างผิดแปลงสุจริต', 'บ้านตกเป็นของเจ้าของที่', '#e07f1f')),
+ ('built-on-wrong-land', 'n16tree', (-20, 380), lambda: BG('home', 'L') + big(scaffold(157, 146, 74, 80) + label(194, 56, 'รู้แล้วยังสร้าง', bg='#c0392b', fg='#fff', fs=6), 194, 0.85) + sign2(284, 'รู้ว่าที่คนอื่น', 'ต้องรื้อเอง', '#c0392b')),
+ ('merger-foreign-penalty', 'ujboardroom', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 64) + handshake2(124, 118) + label(124, 86, 'แจ้งใน 7 วัน', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'รวมธุรกิจแล้ว', 'แจ้งใน 7 วัน/ขอก่อน', '#3d7ea6')),
+ ('merger-foreign-penalty', 'ujnight', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(146, 146, 64) + nameplate(132, 118, 'กรรมการ') + handcuffs(166, 118) + label(146, 86, 'สั่งการ = รับโทษ', bg='#c0392b', fg='#fff', fs=5.6), 146, 1.1)),
+ ('gift-on-death-contract', 'gdhouse', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ให้เมื่อตาย', '#7a5ab0') + label(146, 100, '= มรดก', bg='#7a5ab0', fg='#fff', fs=6.5), 124, 1.05) + sign2(226, 'ให้เมื่อตาย', 'ใช้กฎหมายมรดก', '#7a5ab0')),
+ ('gift-on-death-contract', 'gdland', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + pinkbook(232, 118) + stamp(258, 116, '#3d7ea6'), 240, 1.15) + sign2(124, 'ให้บ้าน', 'ต้องจดทะเบียน', '#3d7ea6')),
+ ('fake-card-courier-abroad', 'fcatm', (-20, 380), lambda: BG('outdoor', 'R') + big(teaktable(240, 146, 60) + bigcard(240, 118, '#5a5f6a') + label(240, 80, 'ถือไว้ก็ผิด', bg='#c0392b', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'รู้ว่าบัตรปลอม', 'ถือไว้ก็ผิด', '#c0392b')),
+ ('rice-rent-max-rate-raise-fifth', 'o40raise', (-20, 380), lambda: BG('outdoor', 'L') + big(ricefield2(124) + label(124, 92, 'ขึ้นไม่เกิน 1/5', bg='#e07f1f', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'ขึ้นค่าเช่านาปีถัดไป', 'ไม่เกิน 1/5', '#e07f1f')),
+ ('rice-rent-max-rate-raise-fifth', 'o40talk', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'สัญญาเช่านา', '#2e8a6a') + label(146, 100, 'ทำเป็นหนังสือ', bg='#2e8a6a', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'ทุกตัวเลข', 'ทำเป็นหนังสือ', '#2e8a6a')),
+ ('neighbor-digging-fence-repair', 'n14tank', (-20, 380), lambda: BG('home', 'L') + big(pit(110, 146, 50) + fence(140, 176, 146, '#9a6a3a') + label(124, 112, 'ห่าง ≥ 2 เมตร', bg='#e07f1f', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'บ่อเกรอะ', 'ห่างแนวเขต 2 เมตร', '#e07f1f')),
+ ('neighbor-digging-fence-repair', 'n14fence', (-20, 380), lambda: BG('condo', 'R') + big(brokenfence(242), 242, 1.0) + sign2(124, 'ขุดถมเกินควร', 'ต้องป้องกันรั้วพัง', '#c0392b')),
+ ('fake-news-insurer-controlled-gazette', 'f40board', (-20, 380), lambda: BG('office', 'L') + big(shopcrowd(124, 146, 3) + label(124, 70, 'กรรมการควบคุม', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'บริษัทถูกควบคุม', 'รัฐมนตรีตั้งกรรมการ', '#3d7ea6')),
+ ('fake-news-insurer-controlled-gazette', 'f40steps', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + downchart(124, 118), 124, 1.1) + sign2(226, 'แก้ไขไม่ดีขึ้น', 'ถูกควบคุม', '#c0392b')),
+ ('competition-order-inspect', 'iqoffice', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'คำสั่ง + เหตุผล', '#3d7ea6') + label(146, 100, '7 วัน', bg='#3d7ea6', fg='#fff', fs=6.5), 124, 1.05) + sign2(226, 'คำสั่งต้องมีเหตุผล', 'แจ้งใน 7 วัน', '#3d7ea6')),
+ ('rice-lease-no-contract-end-harvest', 'o39harvest', (-20, 380), lambda: BG('gov', 'L') + big(ricefield2(124) + label(124, 92, 'อยู่จนเกี่ยว', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'หว่านข้าวแล้ว', 'อยู่ได้จนเก็บเกี่ยว', '#2e8a6a')),
+ ('rice-lease-no-contract-end-harvest', 'o39quit', (-20, 380), lambda: BG('home', 'L') + big(daydial(124, '3', 'เดือน', 146, '#e07f1f'), 124, 1.1) + sign2(226, 'เลิกเช่าเอง', 'แจ้งล่วงหน้า 3 เดือน', '#e07f1f')),
+ ('neighbor-tree-branches-fruit', 'n13branch', (-20, 380), lambda: BG('outdoor', 'L') + big(tree(110, 146, '#5aa06a') + fence(128, 176, 146, '#9a6a3a') + label(124, 120, 'บอกก่อนตัด', bg='#e07f1f', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'กิ่งยื่นเข้ามา', 'บอกก่อนแล้วตัดได้', '#e07f1f')),
+ ('neighbor-tree-branches-fruit', 'n13border', (-20, 380), lambda: BG('condo', 'L') + big(tree(194, 146, '#4a9a5a') + label(194, 120, 'ต้นไม้ร่วม', bg='#2e8a6a', fg='#fff', fs=6), 194, 1.0) + sign2(284, 'ต้นไม้บนแนวเขต', 'เป็นของร่วมกัน', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
