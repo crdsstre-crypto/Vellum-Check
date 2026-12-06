@@ -5090,6 +5090,35 @@ RECIPES[:0] = [
  ('tm-exam-order-steps', 'eqrevoke', (-20, 380), lambda: BG('court', 'L') + big(bigstop(124, 146, 'ถอนประกาศ'), 124, 0.95) + sign2(226, 'ถอนคำสั่งประกาศ', 'อุทธรณ์ได้', '#7a5ab0')),
 ]
 
+# ชุด v97 (เรื่อง 144–147)
+def splithouse(x, y=146, a='ของคู่สมรส', b='ของคนก่อหนี้'):
+    return (bungalow(x, y) + f'<path d="M{x} {y-80}v80" stroke="#c0392b" stroke-width="2.6" stroke-dasharray="5 3"/>'
+            + label(x-22, y-90, a, bg='#3d7ea6', fg='#fff', fs=5) + label(x+24, y-90, b, bg='#c0392b', fg='#fff', fs=5))
+def nightstop(x, y=146):
+    return busstop(x, y) + f'<circle cx="{x+24}" cy="{y-82}" r="9" fill="#fff6c8"/><circle cx="{x+28}" cy="{y-85}" r="8" fill="#fff" opacity="0"/>' + label(x, y-70, '02:00 น.', bg='#2a2a48', fg='#ffd84a', fs=6)
+RECIPES[:0] = [
+ ('women-night-shift-midnight-6am-safety', 'w46alone', (-20, 380), lambda: BG('outdoor', 'L') + big(nightstop(124), 124, 0.95) + sign2(226, 'กะดึกเสี่ยงอันตราย', 'ร้องตรวจแรงงานได้', '#7a5ab0')),
+ ('women-night-shift-midnight-6am-safety', 'w46order', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + doc2(232, 86, 'คำสั่งตรวจแรงงาน', '#3d7ea6') + stamp(258, 116, '#3d7ea6'), 240, 1.05) + sign2(124, 'มีคำสั่งแล้ว', 'นายจ้างต้องทำตาม', '#3d7ea6')),
+ ('women-night-shift-midnight-6am-safety', 'w46store', (-20, 380), lambda: BG('shop', 'L') + big(shieldbox(186) + label(194, 120, 'ประเมินความเสี่ยง', bg='#fff6dc', fg='#2e8a6a', fs=5), 194, 1.05) + sign2(284, 'ไม่ได้ห้ามทุกกรณี', 'ดูความเสี่ยงเป็นเรื่องๆ', '#2e8a6a')),
+ ('loan-no-due-date-default', 'b11ask', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'สัญญากู้', '#e07f1f') + label(110, 122, 'ไม่มีวันคืน', bg='#fff6dc', fg='#c0392b', fs=5) + coinstacks(146, 118), 124, 1.05) + sign2(226, 'ไม่กำหนดวันคืน', 'ทวงได้ทันที', '#e07f1f')),
+ ('loan-no-due-date-default', 'b11calendar', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + bigcal(215, 74, 'มี.ค.', ('15',)), 240, 1.05) + sign2(124, 'กำหนดวันแน่นอน', 'ไม่ต้องเตือนก่อน', '#3d7ea6')),
+ ('loan-no-due-date-default', 'b11flood', (-20, 380), lambda: BG('outdoor', 'L') + big(flooded_shop(156), 196, 0.9) + sign2(286, 'เหตุสุดวิสัย', 'ยังไม่ผิดนัด', '#2e8a6a')),
+ ('work-rules-grievance-complaint-process', 'w45rules', (-20, 380), lambda: BG('office', 'L') + big(shopcrowd(124, 146, 5) + label(124, 64, '≥ 10 คน', bg='#3d7ea6', fg='#fff', fs=6.5), 124, 0.95) + sign2(226, 'ลูกจ้าง 10 คนขึ้นไป', 'ต้องมีข้อบังคับ', '#3d7ea6')),
+ ('work-rules-grievance-complaint-process', 'w45complain', (-20, 380), lambda: BG('kitchen', 'R') + big(mailbox(244, 146, '#3d7ea6') + label(244, 66, 'กล่องร้องทุกข์', bg='#3d7ea6', fg='#fff', fs=5.6), 244, 1.05) + sign2(124, 'ต้องมี', 'ช่องทางร้องทุกข์', '#3d7ea6')),
+ ('work-rules-grievance-complaint-process', 'w45change', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(194, 146, 58) + megaphone(194, 118) + label(194, 82, 'ประกาศใหม่', bg='#e07f1f', fg='#fff', fs=6), 194, 1.1) + sign2(284, 'แก้ข้อบังคับ', 'ต้องประกาศใหม่', '#e07f1f')),
+ ('hide-assets-from-creditor', 'b6deed', (-20, 380), lambda: BG('outdoor', 'L') + big(bungalow(124) + label(124, 60, 'โอนหนีหนี้', bg='#c0392b', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'โอนหนีเจ้าหนี้', 'ผิดอาญา', '#c0392b')),
+ ('hide-assets-from-creditor', 'b6court', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 58) + doc2(182, 86, 'หนี้ปลอม', '#c0392b') + handcuffs(212, 118), 194, 1.05) + sign2(284, 'แกล้งเป็นหนี้ปลอม', 'ผิดอาญา', '#c0392b')),
+ ('teen-parttime-night-ot-pay-direct', 'w44night', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + digiclock(124, 96, '22:00') + label(124, 88, 'ต่ำกว่า 18 เลิก', bg='#7a5ab0', fg='#fff', fs=5.4), 124, 1.1) + sign2(226, 'ต่ำกว่า 18', 'ห้ามทำหลัง 4 ทุ่ม', '#7a5ab0')),
+ ('teen-parttime-night-ot-pay-direct', 'w44ot', (-20, 380), lambda: BG('shop', 'R') + big(bigstop(244, 146, 'ห้าม OT'), 244, 0.9) + sign2(124, 'ต่ำกว่า 18', 'ห้ามทำล่วงเวลา', '#c0392b')),
+ ('teen-parttime-night-ot-pay-direct', 'w44pay', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(194, 146, 58) + payslips(176, 118) + label(212, 88, 'ให้เด็กเอง', bg='#2e8a6a', fg='#fff', fs=6), 194, 1.1) + sign2(284, 'ค่าจ้าง', 'ต้องจ่ายให้เด็กเอง', '#2e8a6a')),
+ ('spouse-personal-debt-seizure', 'b5wallet', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + wallet(118, 118) + label(140, 90, 'ของตัวเองก่อน', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'หนี้ส่วนตัว', 'ใช้ของตัวเองก่อน', '#3d7ea6')),
+ ('spouse-personal-debt-seizure', 'b5split', (-20, 380), lambda: BG('gov', 'R') + big(splithouse(242), 242, 0.95) + sign2(124, 'ยึดได้เฉพาะ', 'ส่วนของคนก่อหนี้', '#e07f1f')),
+ ('spouse-personal-debt-seizure', 'b5court', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 58) + rings(184, 118) + coinstacks(212, 118), 194, 1.15) + sign2(284, 'หนี้ร่วม', 'ใช้ทรัพย์ทั้งสองฝ่าย', '#7a5ab0')),
+ ('work-hours-8-break-1hour-lunch', 'w43long', (-20, 380), lambda: BG('warehouse', 'L') + big(daydial(124, '8', 'ชม./วัน', 146, '#3d7ea6'), 124, 1.1) + sign2(226, 'เวลาทำงานปกติ', 'ไม่เกินวันละ 8 ชม.', '#3d7ea6')),
+ ('work-hours-8-break-1hour-lunch', 'w43break', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + bowls(232, 118, 2) + label(240, 90, 'พัก 1 ชม.', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.2) + sign2(124, 'พักกลางวัน', 'อย่างน้อย 1 ชั่วโมง', '#2e8a6a')),
+ ('work-hours-8-break-1hour-lunch', 'w43swap', (-20, 380), lambda: BG('office', 'L') + big(daydial(194, '9', 'ชม./วัน', 146, '#e07f1f'), 194, 1.0) + sign2(284, 'ย้ายเวลาได้', 'ไม่เกินวันละ 9 ชม.', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

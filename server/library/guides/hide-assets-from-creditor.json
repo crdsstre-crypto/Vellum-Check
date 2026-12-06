@@ -82,8 +82,8 @@
       "panel": {
         "scene": "b6court",
         "mood": "palm+firm+shield+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "แกล้งเป็นหนี้ปลอม **ผิด**"
       },
       "items": [

@@ -87,8 +87,8 @@
       "panel": {
         "scene": "b11flood",
         "mood": "open+relief+umbrella+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เหตุสุดวิสัย **ยังไม่ผิดนัด**"
       },
       "items": [

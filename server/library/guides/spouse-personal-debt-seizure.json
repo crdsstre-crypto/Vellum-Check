@@ -77,8 +77,8 @@
       "panel": {
         "scene": "b5court",
         "mood": "cross+firm+shield+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "หนี้ร่วม **ใช้ทรัพย์ทั้งสองฝ่าย**"
       },
       "items": [
