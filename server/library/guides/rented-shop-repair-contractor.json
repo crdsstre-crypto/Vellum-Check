@@ -120,8 +120,8 @@
       "panel": {
         "scene": "rrhandover",
         "mood": "thumb+calm+mag+tilt",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ตรวจรับ **พร้อมรูปถ่าย**"
       },
       "items": [

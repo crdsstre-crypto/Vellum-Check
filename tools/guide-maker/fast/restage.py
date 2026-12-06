@@ -3951,6 +3951,38 @@ RECIPES[:0] = [
  ('garnish-customer-payments', 'gacourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + gavel(122, 116) + moneybag(158, 116, 'ค้าง'), 132, 1.15) + sign2(226, 'ไม่จ่ายตามอายัด', 'ร้องศาลได้', '#7a5ab0')),
 ]
 
+# ชุด v65 (เรื่อง 265–271)
+def pawncounter(x, y=146):
+    return (shadow(x, y, 40, .14) + f'<rect x="{x-40}" y="{y-40}" width="80" height="40" fill="#8a5a32"/><rect x="{x-42}" y="{y-44}" width="84" height="5" fill="#a87048"/>'
+            + ''.join(f'<path d="M{x-40+i*10} {y-44}v-40" stroke="#c8ccd2" stroke-width="1.6"/>' for i in range(9)) + f'<path d="M{x-40} {y-84}h80" stroke="#c8ccd2" stroke-width="2"/>'
+            + f'<rect x="{x-30}" y="{y-60}" width="16" height="12" rx="2" fill="#3a3f4a"/><circle cx="{x}" cy="{y-54}" r="6" fill="none" stroke="#e0b84a" stroke-width="2"/><rect x="{x+12}" y="{y-62}" width="14" height="14" rx="2" fill="#e8eef4" stroke="#8a94a0"/>'
+            + f'<rect x="{x-20}" y="{y-28}" width="40" height="12" rx="2" fill="#e0b84a"/><text x="{x}" y="{y-19}" font-size="6" text-anchor="middle" fill="#5a3a12" font-weight="900">รับจำนำ</text>')
+def tagbox(x, y=146, t='ติดตรายึด'):
+    return box(x - 18, y, 32, 26) + box(x + 16, y, 32, 26) + box(x, y - 26, 30, 22) + f'<rect x="{x-14}" y="{y-38}" width="28" height="10" rx="1" fill="#c0392b"/><text x="{x}" y="{y-31}" font-size="4.8" text-anchor="middle" fill="#fff" font-weight="700">{t}</text>'
+RECIPES[:0] = [
+ ('secondhand-shop-stolen-goods', 'sgcounter', (-20, 380), lambda: BG('shop', 'L') + big(pawncounter(126), 126, 1.0) + sign2(226, 'รับซื้อ/จำนำของโจร', 'ผิดได้', '#c0392b')),
+ ('secondhand-shop-stolen-goods', 'sgintake', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(236, 146, 66) + magnifier2(226, 116) + idcard(258, 110), 236, 1.0) + sign2(124, 'ตรวจที่มา', 'ทุกชิ้น', '#e07f1f')),
+ ('secondhand-shop-stolen-goods', 'sgpolice', (-20, 380), lambda: BG('outdoor', 'L') + big(policebox(124), 124, 1.0) + sign2(226, 'ร่วมมือตำรวจ', 'เก็บสำเนาทุกอย่าง', '#3d7ea6')),
+ ('enforcement-pause-withdraw', 'egshop', (-20, 380), lambda: BG('shop', 'L') + big(tagbox(126), 126, 1.15) + sign2(226, 'ชนะคดีเงิน', 'ยึดหรืออายัดได้', '#3d7ea6')),
+ ('enforcement-pause-withdraw', 'egcourt', (-20, 380), lambda: BG('court', 'R') + big(bigstop(246, 146, 'งด'), 246, 0.9) + sign2(124, 'ศาลสั่งงด', 'เจ้าพนักงานต้องหยุด', '#e07f1f')),
+ ('enforcement-pause-withdraw', 'egoffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + hourglass(122, 116) + torndoc(156, 116), 132, 1.15) + sign2(226, 'เจ้าหนี้เพิกเฉย', 'การบังคับคดีถูกถอน', '#c0392b')),
+ ('insurance-fraud-pledge-damage', 'ifstock', (-20, 380), lambda: BG('kitchen', 'L') + big(brokencabinet(124) + brokenplates(96, 150), 120, 1.1) + sign2(226, 'แกล้งพังเพื่อเคลม', 'จำคุกถึง 5 ปี', '#c0392b')),
+ ('insurance-fraud-pledge-damage', 'ifpawn', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(236, 146, 66) + goldtray(236, 116) + crack(244, 104), 236, 1.05) + sign2(124, 'ทำลายของที่จำนำ', 'ผิดอาญา', '#c0392b')),
+ ('insurance-fraud-pledge-damage', 'ifoffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'กรมธรรม์', '#3d7ea6') + camera(156, 116), 132, 1.1) + sign2(226, 'ถูกชวนเคลมปลอม', 'ปฏิเสธ + เก็บหลักฐาน', '#2e8a6a')),
+ ('self-help-stray-animal', 'shgarden', (-20, 380), lambda: BG('outdoor', 'L') + big(vegbed(78, 44) + goat(134), 112, 1.45) + sign2(226, 'สัตว์กินผักเสียหาย', 'จับไว้เป็นประกันได้', '#2e8a6a')),
+ ('self-help-stray-animal', 'shparking', (-20, 380), lambda: BG('outdoor', 'R') + big(bigstop(238, 146, 'พอดี'), 238, 0.95) + sign2(124, 'ใช้กำลังป้องกัน', 'เท่าที่จำเป็น', '#e07f1f')),
+ ('self-help-stray-animal', 'shstaffroom', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + camera(122, 116) + bigphone2(156, 116, 'ถ่ายไว้แล้ว'), 132, 1.05) + sign2(226, 'ก่อนลงมือ', 'บันทึกหลักฐาน', '#3d7ea6')),
+ ('shop-land-intrusion-markers', 'lilot', (-20, 380), lambda: BG('outdoor', 'L') + big(stall(124, 146, '#c0392b'), 124, 1.0) + sign2(226, 'มาตั้งแผงในที่ร้าน', '= บุกรุก', '#c0392b')),
+ ('shop-land-intrusion-markers', 'limarker', (-20, 380), lambda: BG('outdoor', 'R') + big(redpole(218) + redpole(250) + f'<path d="M226 120h16m-4-4l4 4l-4 4" stroke="#c0392b" stroke-width="2.4" fill="none"/>', 234, 1.15) + sign2(124, 'ย้ายหมุดเขต', 'โทษหนักกว่า', '#c0392b')),
+ ('shop-land-intrusion-markers', 'lipolice', (-20, 380), lambda: BG('outdoor', 'L') + big(policebox(124), 124, 1.0) + sign2(226, 'เก็บหลักฐาน', 'แล้วแจ้งความ', '#3d7ea6')),
+ ('rented-shop-repair-contractor', 'rrbakery', (-20, 380), lambda: BG('bakery', 'L') + big(ladder(116, 146, 66) + toolbox2(152), 130, 1.05) + sign2(226, 'ซ่อมเร่งด่วน', 'ผู้เช่าต้องยอม', '#e07f1f')),
+ ('rented-shop-repair-contractor', 'rrworkshop', (-20, 380), lambda: BG('warehouse', 'R') + big(tilestack(230), 230, 1.05) + sign2(124, 'ช่างหาวัสดุเอง', 'รับผิดแบบผู้ขาย', '#3d7ea6')),
+ ('rented-shop-repair-contractor', 'rrhandover', (-20, 380), lambda: BG('shop', 'L') + big(checkboard(126, 146, 'ตรวจรับงาน'), 126, 1.05) + sign2(226, 'ตรวจรับงาน', 'พร้อมรูปถ่าย', '#2e8a6a')),
+ ('seize-brand-lease-rights', 'srwarehouse', (-20, 380), lambda: BG('shop', 'L') + big(tagbox(126), 126, 1.15) + sign2(226, 'ยึดของในร้าน', 'ติดตราให้เห็น', '#c0392b')),
+ ('seize-brand-lease-rights', 'srbrand', (-20, 380), lambda: BG('office', 'R') + big(tmboard(230, 146, 'แบรนด์ลูกหนี้', False), 230, 1.0) + sign2(124, 'เครื่องหมายการค้า', 'ก็ยึดได้', '#7a5ab0')),
+ ('seize-brand-lease-rights', 'srlease', (-20, 380), lambda: BG('outdoor', 'L') + big(shopclosed(124, 146, 84), 124, 1.0) + sign2(226, 'สิทธิเช่าทำเลดี', 'ก็มีราคา', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
