@@ -3770,6 +3770,40 @@ RECIPES[:0] = [
  ('shop-withdraw-amend-suit', 'wdoffice', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'แก้คำฟ้อง', '#3d7ea6') + weekendcal(158, 116), 132, 1.05) + sign2(226, 'แก้คำฟ้อง', 'ก่อนวันสืบ 7 วัน', '#3d7ea6')),
 ]
 
+# ชุด v60 (เรื่อง 300–306)
+def shopcrowd(x, y=146, n=5):
+    cs = ('#e85a5a', '#3d7ea6', '#f2c832', '#2e8a6a', '#a87ad8', '#e07f1f')
+    g = ''
+    for i in range(n):
+        cx = x - (n - 1) * 11 + i * 22
+        g += shadow(cx, y, 8, .1) + f'<path d="M{cx-8} {y}v-22q0-6 8-6t8 6v22z" fill="{cs[i%6]}"/><circle cx="{cx}" cy="{y-34}" r="6.4" fill="#f2c8a0"/><path d="M{cx-6} {y-36}q6-8 12 0" fill="#3a2a1a"/>'
+    return g
+def appphone(x, y=116):
+    return bigphone2(x, y, 'แพลตฟอร์ม') + f'<rect x="{x-9}" y="{y-24}" width="18" height="12" rx="2" fill="#e8833a"/><path d="M{x-4} {y-18}l3 3l6-6" stroke="#fff" stroke-width="1.4" fill="none"/>'
+RECIPES[:0] = [
+ ('shop-land-register-caveat', 'lccarwash', (-20, 380), lambda: BG('outdoor', 'L') + big(carwash(124), 124, 1.0) + sign2(226, 'เจ้าพนักงานที่ดิน', 'จดทะเบียนให้', '#3d7ea6')),
+ ('shop-land-register-caveat', 'lclandoff', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '30', 'วัน', 146, '#e07f1f'), 240, 1.1) + sign2(124, 'ขออายัดที่ดิน', 'ได้ 30 วัน', '#e07f1f')),
+ ('shop-land-register-caveat', 'lcredeem', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'หนังสือไถ่ถอน', '#2e8a6a') + keyonring(156, 116), 132, 1.1) + sign2(226, 'ได้หนังสือไถ่ถอน', 'ไปจดทะเบียน', '#2e8a6a')),
+ ('class-action-win-claim', 'cwsalon', (-20, 380), lambda: BG('cosmetic', 'L') + big(salonchair(124), 124, 1.05) + sign2(226, 'ทนายโจทก์', 'บังคับคดีแทนทุกร้าน', '#3d7ea6')),
+ ('class-action-win-claim', 'cwoffice', (-20, 380), lambda: BG('office', 'R') + big(teaktable(236, 146, 66) + doc2(224, 84, 'ขอรับเงิน', '#c0392b') + hourglass(256, 116), 236, 1.0) + sign2(124, 'ไม่ยื่นในกำหนด', 'ไม่ได้เฉลี่ย', '#c0392b')),
+ ('class-action-win-claim', 'cwhall', (-20, 380), lambda: BG('court', 'L') + big(daydial(128, '15', 'วัน', 146, '#7a5ab0'), 128, 1.3) + sign2(226, 'ไม่พอใจคำสั่ง', 'ร้องศาลใน 15 วัน', '#7a5ab0')),
+ ('class-action-member-optout', 'oobubbletea', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + bobacup(120, 116) + newspaper(156, 116, 'ประกาศ'), 132, 1.1) + sign2(226, 'ประกาศคดีกลุ่ม', 'บอกวันสุดท้ายที่ออกได้', '#3d7ea6')),
+ ('class-action-member-optout', 'oocourt', (-20, 380), lambda: BG('court', 'R') + big(bigstop(238, 146, 'ห้ามกลับ'), 238, 0.95) + sign2(124, 'ออกจากกลุ่มแล้ว', 'กลับเข้ามาไม่ได้', '#c0392b')),
+ ('class-action-member-optout', 'ooshop', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + magnifier2(122, 116) + doc2(158, 80, 'คัดค้าน', '#2e8a6a'), 132, 1.1) + sign2(226, 'อยู่ในกลุ่มต่อ', 'ตรวจและคัดค้านได้', '#2e8a6a')),
+ ('judgment-debtor-asset-hunt', 'ahcafe', (-20, 380), lambda: BG('shop', 'L') + big(roaster(124), 124, 1.05) + sign2(226, 'ศาลที่ตัดสิน', 'เป็นผู้บังคับคดี', '#3d7ea6')),
+ ('judgment-debtor-asset-hunt', 'ahcourt', (-20, 380), lambda: BG('court', 'R') + big(daydial(240, '15', 'วัน', 146, '#e07f1f'), 240, 1.1) + sign2(124, 'ครบเวลาจ่ายแล้ว', 'ขอบังคับใน 15 วัน', '#e07f1f')),
+ ('judgment-debtor-asset-hunt', 'ahoffice', (-20, 380), lambda: BG('gov', 'L') + big(podiummic(118), 126, 1.05) + sign2(226, 'หาทรัพย์ไม่เจอ', 'ขอเรียกลูกหนี้ไต่สวน', '#7a5ab0')),
+ ('class-action-settle-replace', 'csfood', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(132, 146, 66) + bowls(120, 112, 2) + piechart(160, 82, 22, 20), 132, 1.1) + sign2(226, 'เสียหายต่างกัน', 'แบ่งกลุ่มย่อยได้', '#e07f1f')),
+ ('class-action-settle-replace', 'cssubstitute', (-20, 380), lambda: BG('court', 'R') + big(emptychairs(214, 3), 236, 0.95) + sign2(124, 'โจทก์ไม่มาศาล', 'สมาชิกขอเข้าแทนได้', '#3d7ea6')),
+ ('class-action-settle-replace', 'csmeeting', (-20, 380), lambda: BG('gov', 'L') + big(daydial(128, '45', 'วัน', 146, '#c0392b'), 128, 1.3) + sign2(226, 'จะยอมความ', 'สมาชิกค้านได้ 45 วัน', '#c0392b')),
+ ('shop-land-split-survey', 'lsplot', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot2(124, 100, 'แบ่งล็อก'), 124, 1.0) + sign2(226, 'แบ่งแปลง', 'ยื่นคำขอพร้อมโฉนด', '#2e8a6a')),
+ ('shop-land-split-survey', 'lsfield', (-20, 380), lambda: BG('outdoor', 'R') + big(surveytripod(210) + redpole(250), 228, 1.05) + sign2(124, 'ประกาศรังวัด', 'ล่วงหน้า ≥ 15 วัน', '#e07f1f')),
+ ('shop-land-split-survey', 'lsoffice', (-20, 380), lambda: BG('outdoor', 'L') + big(shopcrowd(126, 146, 4), 126, 1.05) + sign2(226, 'เพื่อนบ้าน', 'มาระวังแนวเขต', '#3d7ea6')),
+ ('class-action-shops', 'canoodle', (-20, 380), lambda: BG('noodle', 'L') + big(teaktable(132, 146, 66) + appphone(132, 116), 132, 1.05) + sign2(226, 'เสียหายต่างกัน', 'ก็เป็นกลุ่มได้', '#e07f1f')),
+ ('class-action-shops', 'cacourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + cashstack(224, 116, 'ส่วนโจทก์') + gavel(256, 116), 236, 1.0) + sign2(124, 'ค่าขึ้นศาล', 'เฉพาะส่วนโจทก์', '#3d7ea6')),
+ ('class-action-shops', 'caoffice', (-20, 380), lambda: BG('outdoor', 'L') + big(shopcrowd(126), 126, 1.0) + sign2(226, 'ศาลอนุญาตแล้ว', 'วางค่าใช้จ่ายใน 7 วัน', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
