@@ -4110,3 +4110,30 @@ html.gd-dark body .gd-tip-law { color: #14202E !important; }
 @media (min-width: 1024px) {
   html body .gd-res mark.sr-hl { box-shadow: none !important; outline: 0 !important; border: 0 !important; }
 }
+/* ===== v240 ผลค้นหา: ใส่ใจผู้อ่าน (เหตุผลที่ขึ้น, สถานะอ่าน, ปุ่มตามความคืบหน้า) ===== */
+.sr-why, .sr-st { display: inline-flex; align-items: center; margin-left: 6px; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.6; white-space: nowrap; }
+.sr-why { color: #3F5E9A; background: rgba(63, 116, 214, .09); border: 1px solid rgba(63, 116, 214, .22); }
+.sr-why::before { content: "✓"; margin-right: 4px; font-weight: 900; }
+.sr-why.top { color: #9A4A06; background: rgba(232, 121, 26, .1); border-color: rgba(232, 121, 26, .32); }
+.sr-st.done { color: #17734f; background: rgba(35, 148, 107, .1); border: 1px solid rgba(35, 148, 107, .28); }
+.sr-st.sv { color: #9A6407; background: rgba(217, 154, 18, .1); border: 1px solid rgba(217, 154, 18, .3); }
+html.gd-dark .sr-why { color: #A9C2F5; background: rgba(120, 160, 255, .1); border-color: rgba(120, 160, 255, .25); }
+html.gd-dark .sr-why.top { color: #FFC88E; background: rgba(242, 154, 62, .12); border-color: rgba(242, 154, 62, .35); }
+html.gd-dark .sr-st.done { color: #6FD3A8; } html.gd-dark .sr-st.sv { color: #F2C14E; }
+.sr-thumb { position: relative; }
+.sr-tp { position: absolute; left: 8px; right: 8px; bottom: 7px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .7); box-shadow: 0 1px 3px rgba(0, 0, 0, .25); overflow: hidden; z-index: 2; }
+.sr-tp::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); border-radius: inherit; background: linear-gradient(90deg, #FFB25E, #E8791A); }
+.sr-tp.done::after { background: #23946B; }
+.sr-go em { font-style: normal; font-size: 11.5px; opacity: .8; }
+@media (min-width: 1024px) {
+  html body .gd-res .sr-go.cont { background: linear-gradient(135deg, #FFB25E, #E8791A) !important; color: #2A1606 !important; border-color: transparent !important; }
+  /* แถบหมวด: ซ่อนสกรอลบาร์ + ขอบจาง */
+  html body .gd-res .sr-cats { scrollbar-width: none !important; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); padding: 4px 48px 6px 2px !important; }
+  html body .gd-res .sr-cats::-webkit-scrollbar { display: none; }
+  /* ป้ายแอดมินย้ายไปมุมขวาบน ไม่กินแถวว่าง */
+  html body .gd-res .sr-card .sr-admin { position: absolute; top: 14px; right: 16px; padding: 0 !important; border: 0 !important; z-index: 3; }
+  html body .gd-res .sr-card:has(.sr-admin) .sr-cat { padding-right: 190px; }
+  /* ระยะหายใจ + โฟกัสคีย์บอร์ด */
+  html body .gd-res .sr-main:focus-visible { outline: 3px solid rgba(232, 121, 26, .6); outline-offset: -3px; border-radius: 20px; }
+  html body .gd-res .sr-cat { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
+}
