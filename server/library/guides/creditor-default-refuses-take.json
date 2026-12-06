@@ -82,8 +82,8 @@
       "panel": {
         "scene": "o30ready",
         "mood": "palm+relief+money+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ลูกหนี้ไม่พร้อม **เจ้าหนี้ยังไม่ผิดนัด**"
       },
       "items": [

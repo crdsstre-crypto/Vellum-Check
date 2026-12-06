@@ -82,8 +82,8 @@
       "panel": {
         "scene": "f29goodfaith",
         "mood": "thumb+think+shield+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "สุจริต **คืนเท่าที่ยังเหลือ**"
       },
       "items": [

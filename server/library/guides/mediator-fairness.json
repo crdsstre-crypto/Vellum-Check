@@ -114,8 +114,8 @@
       "panel": {
         "scene": "mfnew",
         "mood": "cover+firm+shield+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ตั้งคนใหม่ **ใช้เอกสารเดิมได้**"
       },
       "items": [

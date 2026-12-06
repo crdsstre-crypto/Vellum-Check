@@ -5832,6 +5832,33 @@ RECIPES[:0] = [
  ('pharmacist-tiktok-customer-meds', 'ptreport', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 118, 'แคปคลิปไว้'), 240, 1.05) + sign2(124, 'เก็บหลักฐาน', 'ก่อนขอให้ลบ', '#3d7ea6')),
 ]
 
+# ชุด v121 (เรื่อง 64–65)
+RECIPES[:0] = [
+ ('mediator-fairness', 'mfroom', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + balance2(124, 118) + label(124, 80, 'เป็นกลาง', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ผู้ไกล่เกลี่ย', 'ต้องเป็นกลางและอิสระ', '#3d7ea6')),
+ ('mediator-fairness', 'mfobject', (-20, 380), lambda: BG('gov', 'R') + big(emptychairs(222, 2) + label(240, 92, 'ไม่มา 2 ครั้ง', bg='#c0392b', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'ไม่มาเกินสองครั้ง', 'ถอดถอนได้', '#c0392b')),
+ ('mediator-fairness', 'mfnew', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'เอกสารเดิม', '#2e8a6a') + swaparrows(146, 118), 124, 1.1) + sign2(226, 'ตั้งผู้ไกล่เกลี่ยใหม่', 'ใช้เอกสารเดิมได้', '#2e8a6a')),
+ ('creditor-default-refuses-take', 'o30refuse', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + cashstack(116, 118, '฿') + label(142, 90, 'ไม่ยอมรับ', bg='#c0392b', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'เจ้าหนี้ไม่ยอมรับเงิน', 'เจ้าหนี้ผิดนัด', '#c0392b')),
+ ('creditor-default-refuses-take', 'o30pickup', (-20, 380), lambda: BG('warehouse', 'R') + big(sealedcrates(208) + label(242, 102, 'ของพร้อมแล้ว', bg='#2e8a6a', fg='#fff', fs=6), 242, 1.1) + sign2(124, 'แจ้งว่าของพร้อม', 'ก็พอแล้ว', '#2e8a6a')),
+ ('creditor-default-refuses-take', 'o30ready', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + hourglass(184, 118) + label(212, 100, 'ยังไม่พร้อม', bg='#5a5f6a', fg='#fff', fs=6), 194, 0.95) + sign2(284, 'ลูกหนี้ยังไม่พร้อม', 'เจ้าหนี้ยังไม่ผิดนัด', '#5a5f6a')),
+ ('community-check-local-project-corruption', 'n38graft', (-20, 380), lambda: BG('outdoor', 'L') + big(scaffold(87, 146, 74, 80) + label(124, 56, 'ทุจริต?', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.0) + sign2(226, 'ทุจริตโครงการ', 'ชุมชนช่วยต้าน', '#c0392b')),
+ ('community-check-local-project-corruption', 'n38plan', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + ballotbox(124, 118) + label(124, 86, 'ชุมชนร่วมตัดสิน', bg='#2e8a6a', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'โครงการกระทบชุมชน', 'ร่วมตัดสินใจ', '#2e8a6a')),
+ ('bought-car-flooded-before-delivery', 'bflot', (-20, 380), lambda: BG('condo', 'L') + big(usedcar(114, 146, '#3d7ea6') + water(64, 168, 128) + label(114, 86, 'ท่วมก่อนส่ง', bg='#e07f1f', fg='#fff', fs=6), 114, 0.9) + sign2(226, 'รถคันเฉพาะ', 'ภัยตกผู้ซื้อ', '#e07f1f')),
+ ('bought-car-flooded-before-delivery', 'bfwarn', (-20, 380), lambda: BG('outdoor', 'R') + big(flooded_shop(204) + label(244, 70, 'ผู้ขายประมาท', bg='#3d7ea6', fg='#fff', fs=6), 244, 0.95) + sign2(124, 'ผู้ขายประมาท', 'ผลอาจต่างไป', '#3d7ea6')),
+ ('wrong-transfer-refund-scam-trick', 'f29call', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'โอนผิด ช่วยโอนคืน'), 124, 1.05) + sign2(226, 'ขอให้โอนไปบัญชีอื่น', 'ระวังมิจฉาชีพ', '#c0392b')),
+ ('wrong-transfer-refund-scam-trick', 'f29keep', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + coinstacks(230, 118) + handcuffs(258, 118), 240, 1.15) + sign2(124, 'เก็บเงินที่โอนผิด', 'เป็นยักยอก', '#c0392b')),
+ ('wrong-transfer-refund-scam-trick', 'f29goodfaith', (-20, 380), lambda: BG('home', 'L') + big(teaktable(194, 146, 64) + coinstacks(184, 118) + label(212, 100, 'คืนเท่าที่เหลือ', bg='#2e8a6a', fg='#fff', fs=5.6), 194, 0.95) + sign2(284, 'รับไว้โดยสุจริต', 'คืนเท่าที่ยังเหลือ', '#2e8a6a')),
+ ('petty-patent-check', 'ppstall', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 60) + ideabulb(116, 118, 'อนุสิทธิบัตร') + label(146, 92, 'ยังไม่ตรวจ', bg='#e07f1f', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'อนุสิทธิบัตร', 'ยังไม่ได้ตรวจว่าใหม่', '#e07f1f')),
+ ('petty-patent-check', 'pplab', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'งานเก่า', '#5a5f6a') + magnifier2(258, 118, 'ไม่ใหม่'), 240, 1.05) + sign2(124, 'ไม่ใหม่จริง', 'เสี่ยงถูกเพิกถอน', '#c0392b')),
+ ('petty-patent-check', 'ppswitch', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 64) + swaparrows(124, 118) + label(124, 84, 'วันยื่นเดิม', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'เปลี่ยนประเภทคำขอ', 'ยังได้วันยื่นเดิม', '#2e8a6a')),
+ ('no-refund-paid-knowing-illegal', 'o29know', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + cashstack(116, 118, '฿') + label(142, 90, 'รู้แต่ยังจ่าย', bg='#5a5f6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'รู้ว่าไม่ต้องจ่ายแต่จ่าย', 'ขอคืนไม่ได้', '#5a5f6a')),
+ ('no-refund-paid-knowing-illegal', 'o29old', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + hourglass(230, 118) + receiptlong(256, 118) + label(240, 82, 'ขาดอายุความ', bg='#5a5f6a', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'จ่ายหนี้ขาดอายุความ', 'ขอคืนไม่ได้', '#5a5f6a')),
+ ('no-refund-paid-knowing-illegal', 'o29bribe', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(194, 146, 64) + cashstack(184, 118, '฿') + handcuffs(214, 118), 194, 0.9) + sign2(284, 'จ่ายเรื่องผิดกฎหมาย', 'ขอคืนไม่ได้', '#c0392b')),
+ ('neighbor-religious-ritual-home-noise', 'n37noise', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + megaphone(124, 118) + label(124, 84, 'ไม่รบกวน', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ทุกศาสนา', 'ไม่ขัดความสงบ', '#3d7ea6')),
+ ('neighbor-religious-ritual-home-noise', 'n37rules', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'กติกาเดียวกัน', '#3d7ea6') + balance2(146, 118), 124, 1.05) + sign2(226, 'กติกาเดียวกัน', 'ใช้กับทุกศาสนา', '#3d7ea6')),
+ ('group-fund-admin-misuse', 'gftable', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + receiptlong(228, 118) + doc2(258, 88, 'ตารางสลิป', '#3d7ea6'), 240, 1.1) + sign2(124, 'รวมสลิป', 'ทำเป็นตาราง', '#3d7ea6')),
+ ('cancel-notice-cannot-withdraw', 'cntalk', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 64) + handshake2(240, 118) + label(240, 86, 'ตกลงใหม่', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'อยากทำต่อ', 'ต้องตกลงใหม่', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
