@@ -704,9 +704,13 @@
     const b = e.target.closest('button.lb-fn'); if (!b) return;
     const host = b.closest('.lb-s')?.querySelector('.lb-s-b'); if (!host) return;
     const open = host.nextElementSibling?.classList.contains('lb-fnpop') ? host.nextElementSibling : null;
-    if (open && open.dataset.for === b.textContent) { open.remove(); b.setAttribute('aria-expanded', 'false'); return; }
+    const fid = (b.querySelector('.fn-n') || b).textContent;
+    if (open && open.dataset.for === fid) { open.remove(); b.setAttribute('aria-expanded', 'false'); return; }
     open?.remove();
-    const p = document.createElement('div'); p.className = 'lb-fnpop'; p.dataset.for = b.textContent; p.textContent = `เชิงอรรถ [${b.textContent}] ${b.dataset.fn}`;
+    const p = document.createElement('div'); p.className = 'lb-fnpop'; p.dataset.for = fid;
+    const amend = /แก้ไขเพิ่มเติมโดย|เพิ่มโดย|ยกเลิกโดย/.test(b.dataset.fn || '');
+    p.innerHTML = `<div class="fnp-h"><i aria-hidden="true"></i><b>เชิงอรรถ ${esc(fid)}</b>${amend ? '<span>ประวัติการแก้ไข</span>' : ''}<button type="button" class="fnp-x" aria-label="ปิดเชิงอรรถ">×</button></div><p>${esc(b.dataset.fn || '')}</p>`;
+    p.querySelector('.fnp-x').onclick = () => { p.remove(); b.setAttribute('aria-expanded', 'false'); };
     host.after(p); b.setAttribute('aria-expanded', 'true');
   });
 
