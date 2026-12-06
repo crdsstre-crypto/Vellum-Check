@@ -448,3 +448,28 @@ html.gd-dark .lb-thumb.lb-thumb-art svg { background: radial-gradient(circle at 
   html body .lb-sec { margin-top: 26px !important; }
   html body .lb-sec h2 { font-size: 19px !important; }
 }
+/* ===== v39 คอม/โน๊ตบุ๊ค: ส่วนบนเป็นแผงเดียว (ซ้าย=ค้นหา · ขวา=ภาพห้องสมุด+ตัวเลข) ===== */
+@media (min-width: 960px) {
+  html.lb-lib .lb-main:has(> .lb-hero3) { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 16px; align-content: start; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > * { grid-column: 1 / -1; min-width: 0; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-hero3 { grid-column: 1; grid-row: 1 / span 2; margin: 0 !important; display: flex !important; align-items: center; padding: 30px 32px !important; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-hero3 .lb-hero3-m { display: none !important; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-hero3 .lb-hero3-t { max-width: none; width: 100%; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-hero3 .lb-search.big { max-width: none; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .ls-hero { grid-column: 2; grid-row: 1; width: 100%; max-width: none; margin: 0 0 14px !important; align-self: start; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-kpi { grid-column: 2; grid-row: 2; margin: 0 !important; gap: 10px !important; align-self: stretch; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-kpi .lb-kpi-i { display: flex !important; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; padding: 12px 14px !important; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-kpi .lb-kpi-ic { margin: 0 0 4px !important; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-kpi .lb-kpi-i b { font-size: 26px !important; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-kpi .lb-kpi-i small { font-size: 12.5px; line-height: 1.3; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-kpi .lb-kpi-bar { width: 100%; margin-top: 6px !important; }
+  /* แถบเคล็ดลับ/สถานะ กว้างเท่าส่วนอื่น */
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-tip { max-width: none !important; margin: 16px 0 10px !important; }
+}
+@media (min-width: 1200px) { html.lb-lib .lb-main:has(> .lb-hero3) { max-width: 1160px; } }
+@media (min-width: 960px) and (max-width: 1199.98px) {
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-kpi { grid-template-columns: 1fr !important; grid-auto-rows: 1fr; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-kpi .lb-kpi-i { display: grid !important; grid-template-columns: auto auto 1fr; align-items: center; align-content: center; column-gap: 12px; padding: 10px 16px !important; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-kpi .lb-kpi-ic { margin: 0 !important; }
+  html.lb-lib .lb-main:has(> .lb-hero3) > .lb-kpi .lb-kpi-bar { grid-column: 1 / -1; }
+}
