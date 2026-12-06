@@ -1084,3 +1084,14 @@ html.lb-lib body .lb-aa .lb-aa-hi { width: 40px !important; height: 40px !import
 html.lb-lib body .lb-aa .lb-aa-gh > .ai.c1 { width: 28px; height: 28px; }
 html.lb-lib body .lb-aa .lb-aa-st { background: #FFF3DC !important; border: 1.6px solid #E8A04A !important; color: #C2610F !important; box-shadow: 0 0 0 2.5px #fff, 0 3px 6px -2px rgba(0, 0, 0, .3) !important; font-size: 15px !important; }
 html.lb-lib body .lb-aa .lb-aa-st[data-step="-1"] { transform: rotate(-4deg); } html.lb-lib body .lb-aa .lb-aa-st[data-step="1"] { transform: rotate(4deg); }
+html.lb-lib body .lb-aa { --aa-st: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='4' y='6' width='32' height='28' rx='8' fill='%23FFF3DC' stroke='%23fff' stroke-width='3' paint-order='stroke' stroke-linejoin='round'/%3E%3Crect x='4' y='6' width='32' height='28' rx='8' fill='none' stroke='%23E8A04A' stroke-width='1.6'/%3E%3Cpath d='M9 28l6.5-17h2l6.5 17M11.6 22h9.8' fill='none' stroke='%23C2610F' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='24.5' r='3.6' fill='none' stroke='%232F6FD8' stroke-width='2.4'/%3E%3Cpath d='M32.1 20.5v8' stroke='%232F6FD8' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+/* v92 เกลาให้เรียบ: สติกเกอร์หัววางบนแผ่นเรืองแสง ปุ่ม ก ไม่เอียง ตัวเล็ก/ใหญ่ชัด */
+html.lb-lib body .lb-aa .lb-aa-hi { width: 44px !important; height: 44px !important; transform: none; border-radius: 14px !important; background-color: transparent !important;
+  background-size: 34px 34px, cover !important; background-image: var(--aa-st), radial-gradient(circle at 50% 45%, rgba(242, 160, 74, .28), rgba(242, 160, 74, .08) 70%) !important; box-shadow: inset 0 0 0 1px rgba(232, 160, 74, .35) !important; filter: none; }
+html.lb-lib body .lb-aa .lb-aa-gh > .ai.c1 { transform: none; width: 26px; height: 26px; }
+html.lb-lib body .lb-aa .lb-aa-sl { gap: 12px !important; align-items: center; }
+html.lb-lib body .lb-aa .lb-aa-st { transform: none !important; width: 40px !important; height: 40px !important; border-radius: 50% !important; border: 1px solid rgba(232, 160, 74, .55) !important;
+  background: linear-gradient(180deg, #FFF8EC, #FCEBD2) !important; color: #B65A17 !important; box-shadow: 0 3px 8px -4px rgba(150, 80, 10, .55) !important; font-weight: 800 !important; line-height: 1; padding: 0 !important; }
+html.lb-lib body .lb-aa .lb-aa-st[data-step="-1"] { font-size: 13px !important; } html.lb-lib body .lb-aa .lb-aa-st[data-step="1"] { font-size: 19px !important; }
+html.gd-dark.lb-lib body .lb-aa .lb-aa-st { background: linear-gradient(180deg, rgba(242, 160, 74, .22), rgba(242, 160, 74, .1)) !important; color: #F5B36E !important; border-color: rgba(242, 160, 74, .4) !important; box-shadow: none !important; }
+html.lb-lib body .lb-aa .lb-aa-st:active { transform: scale(.92) !important; }
