@@ -82,8 +82,8 @@
       "panel": {
         "scene": "rqhall",
         "mood": "thumb+shock+paper+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ถูกคัดค้าน **ต้องหยุดไว้ก่อน**"
       },
       "items": [

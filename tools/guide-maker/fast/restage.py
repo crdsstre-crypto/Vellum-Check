@@ -6064,6 +6064,35 @@ RECIPES[:0] = [
  ('ad-penalty-media-staff', 'qystore', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(146, 146, 64) + nameplate(136, 118, 'พนักงาน') + handcuffs(166, 118) + label(146, 86, 'เจ้าของโดนด้วย', bg='#c0392b', fg='#fff', fs=6), 146, 1.1)),
 ]
 
+# ชุด v128 (เรื่อง 49–52)
+RECIPES[:0] = [
+ ('student-dorm-license-standards', 'n25standard', (-20, 380), lambda: BG('condo', 'L') + big(door204(124, 146, 'หอพัก', False) + padlock(134, 116) + label(124, 60, 'ระบบความปลอดภัย', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.0) + sign2(226, 'หอพักนักศึกษา', 'ต้องมีระบบความปลอดภัย', '#3d7ea6')),
+ ('student-dorm-license-standards', 'n25close', (-20, 380), lambda: BG('outdoor', 'L') + big(suitcases(138) + label(124, 92, 'ช่วงปิดภาค', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'ช่วงปิดภาค', 'รับคนนอกชั่วคราวได้', '#2e8a6a')),
+ ('loan-app-illegal-interest', 'laslip', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'กู้ 10,000', '#c0392b') + magnifier2(146, 118, 'จริง 5,000'), 124, 1.05) + sign2(226, 'เขียนยอดกู้เกินจริง', 'เสี่ยงผิดอาญา', '#c0392b')),
+ ('loan-app-illegal-interest', 'lashame', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 118, 'แคปข้อความขู่'), 240, 1.05) + sign2(124, 'อย่าโอนเพิ่ม', 'เก็บหลักฐานไว้', '#3d7ea6')),
+ ('guarantee-by-chat-signature', 'gcphone', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 118, 'ค้ำให้นะ (แชต)'), 240, 1.05) + sign2(124, 'ค้ำประกันทางแชต', 'อาจนับเป็นหนังสือ', '#e07f1f')),
+ ('consumer-delayed-harm', 'lkclinic', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + medcert(116, 118) + label(142, 90, '3 ปีหลังรู้', bg='#e07f1f', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'อาการโผล่ช้า', 'ฟ้องได้ 3 ปีหลังรู้', '#e07f1f')),
+ ('consumer-delayed-harm', 'lkcafe', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 64) + handshake2(240, 118) + label(240, 86, 'อายุความหยุด', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'กำลังเจรจากัน', 'อายุความหยุดนับ', '#2e8a6a')),
+ ('consumer-delayed-harm', 'lkcourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(146, 146, 64) + gavel(140, 118) + label(146, 86, 'สงวนสิทธิแก้ 10 ปี', bg='#7a5ab0', fg='#fff', fs=5.6), 146, 1.1)),
+ ('mediation-limitation-mediator', 'rqoffice', (-20, 380), lambda: BG('office', 'L') + big(daydial(124, '60', 'วัน', 146, '#3d7ea6'), 124, 1.1) + sign2(226, 'ไกล่เกลี่ยไม่สำเร็จ', 'อายุความขยายอีก 60 วัน', '#3d7ea6')),
+ ('mediation-limitation-mediator', 'rqcenter', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + nameplate(240, 118, 'ผู้ไกล่เกลี่ย') + label(240, 88, 'รู้จักต้องบอก', bg='#e07f1f', fg='#fff', fs=6), 240, 1.2) + sign2(124, 'รู้จักอีกฝ่าย', 'ต้องบอกก่อน', '#e07f1f')),
+ ('mediation-limitation-mediator', 'rqhall', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(146, 146, 64) + doc2(134, 86, 'ถูกคัดค้าน', '#c0392b') + hourglass(166, 118) + label(146, 124, 'หยุดไว้ก่อน', bg='#c0392b', fg='#fff', fs=5.6), 146, 1.1)),
+ ('inherited-house-siblings-split', 'n24equal', (-20, 380), lambda: BG('home', 'R') + big(splithouse(242, 146, 'ส่วนพี่', 'ส่วนน้อง'), 242, 0.95) + sign2(124, 'มรดกบ้าน', 'หลักคือแบ่งเท่ากัน', '#3d7ea6')),
+ ('inherited-house-siblings-split', 'n24share', (-20, 380), lambda: BG('gov', 'L') + big(daydial(124, '10', 'ปี', 146, '#7a5ab0'), 124, 1.1) + sign2(226, 'ตกลงห้ามแบ่ง', 'ได้ไม่เกิน 10 ปี', '#7a5ab0')),
+ ('inherited-house-siblings-split', 'n24lost', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + pinkbook(116, 118) + label(142, 90, '3 เดือน', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'ถูกรอนสิทธิ', 'ฟ้องใน 3 เดือน', '#c0392b')),
+ ('court-hearing-report-deal-recorded', 'hrread', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'รายงานกระบวนพิจารณา', '#3d7ea6') + label(258, 100, 'ฟังก่อนเซ็น', bg='#3d7ea6', fg='#fff', fs=5.6), 240, 1.05) + sign2(124, 'ฟังรายงาน', 'ก่อนลงชื่อ', '#3d7ea6')),
+ ('overseas-party-court-process', 'opcourt', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(124, 146, 60) + globe2(112, 118) + gavel(146, 118), 124, 1.15) + sign2(226, 'ฟ้องได้ที่', 'ศาลแพ่ง/ศาลใกล้บ้าน', '#3d7ea6')),
+ ('overseas-party-court-process', 'opmail', (-20, 380), lambda: BG('warehouse', 'R') + big(teaktable(240, 146, 60) + govenvelope(230, 118) + globe2(258, 118) + label(240, 82, 'ส่งต่างประเทศ', bg='#e07f1f', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ส่งหมายศาล', 'ไปต่างประเทศ', '#e07f1f')),
+ ('gift-house-no-sale-clause', 'n23term', (-20, 380), lambda: BG('kitchen', 'L') + big(daydial(124, '30', 'ปี', 146, '#7a5ab0'), 124, 1.1) + sign2(226, 'ห้ามโอนบ้านที่ยกให้', 'ได้สูงสุด 30 ปี', '#7a5ab0')),
+ ('gift-house-no-sale-clause', 'n23reg', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + pinkbook(114, 118) + stamp(146, 116, '#3d7ea6') + label(124, 84, 'ต้องจดทะเบียน', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'บ้านหรือที่ดิน', 'ต้องจดทะเบียน', '#3d7ea6')),
+ ('arbitration-process-rights', 'gqmeeting', (-20, 380), lambda: BG('shop', 'L') + big(daydial(124, '15', 'วัน', 146, '#e07f1f'), 124, 1.1) + sign2(226, 'รู้เหตุแล้ว', 'ยื่นค้านใน 15 วัน', '#e07f1f')),
+ ('arbitration-process-rights', 'gqroom', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + balance2(240, 118) + label(240, 80, 'เท่าเทียม', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ทั้งสองฝ่ายต้องเท่าเทียม', 'มีโอกาสนำสืบ', '#2e8a6a')),
+ ('arbitration-process-rights', 'gqcourt', (-20, 380), lambda: BG('home', 'L') + big(teaktable(146, 146, 64) + doc2(134, 86, 'อุทธรณ์บางกรณี', '#7a5ab0') + gavel(166, 118), 146, 1.1)),
+ ('trademark-cancel-board', 'nymarket', (-20, 380), lambda: BG('outdoor', 'L') + big(tmboard(124, 146, 'ตราซ้ำ', True) + label(124, 52, 'ขอเพิกถอน', bg='#c0392b', fg='#fff', fs=6), 124, 0.9) + sign2(226, 'จดไม่ควรจด', 'ขอเพิกถอนได้', '#c0392b')),
+ ('trademark-cancel-board', 'nyoffice', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + govenvelope(232, 118) + label(256, 92, '60 วัน', bg='#e07f1f', fg='#fff', fs=6.5), 240, 1.15) + sign2(124, 'ชี้แจงภายใน', '60 วัน', '#e07f1f')),
+ ('trademark-cancel-board', 'nycourt', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(146, 146, 64) + hourglass(140, 118) + label(146, 86, 'ไม่อุทธรณ์ 90 วัน = จบ', bg='#c0392b', fg='#fff', fs=5.4), 146, 1.1)),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
