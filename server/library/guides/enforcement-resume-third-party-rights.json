@@ -130,8 +130,8 @@
       "panel": {
         "scene": "grcourt",
         "mood": "pray+calm+hourglass+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "งดบังคับคดี **รอคำสั่งศาล**"
       },
       "items": [

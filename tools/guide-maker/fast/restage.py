@@ -3839,6 +3839,45 @@ RECIPES[:0] = [
  ('tm-transfer-similar-consent', 'ttassoc', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + certstamp(132, 116), 132, 1.15) + sign2(226, 'ตรารับรอง', 'ห้ามใช้กับของตัวเอง', '#7a5ab0')),
 ]
 
+# ชุด v62 (เรื่อง 286–292)
+def powerbanks(x, y=116, bad=True):
+    g = ''
+    for i in range(3):
+        cx = x - 18 + i * 18
+        g += f'<g filter="{SH}"><rect x="{cx-7}" y="{y-26}" width="14" height="26" rx="3" fill="{("#3a3f4a", "#e8eef4", "#3d7ea6")[i]}"/></g>' + ''.join(f'<rect x="{cx-4}" y="{y-20+k*5}" width="8" height="3" rx="1" fill="{"#e85a5a" if (bad and i == 1 and k == 0) else "#7ac08a"}"/>' for k in range(3))
+    if bad:
+        g += f'<path d="M{x+2} {y-38}l-6 8h6l-4 8" stroke="#e8a020" stroke-width="2" fill="none"/>'
+    return g
+def labbench(x, y=146):
+    return teaktable(x, y, 80) + f'<rect x="{x-30}" y="{y-56}" width="8" height="26" rx="2" fill="#dff0fb" stroke="#8a94a0"/><rect x="{x-20}" y="{y-52}" width="8" height="22" rx="2" fill="#c8f0d0" stroke="#8a94a0"/><rect x="{x-34}" y="{y-58}" width="26" height="3" fill="#8a94a0"/>' + powerbanks(x + 14, 116, True)
+def bungalow(x, y=146):
+    return (shadow(x, y, 40, .14) + f'<rect x="{x-36}" y="{y-14}" width="72" height="6" fill="#a07a4a"/><path d="M{x-30} {y}v-14M{x+30} {y}v-14" stroke="#7a5a3a" stroke-width="3"/>'
+            f'<rect x="{x-30}" y="{y-50}" width="60" height="36" fill="#d8b890"/><path d="M{x-40} {y-50}l40-26l40 26z" fill="#8a5a32"/><rect x="{x-8}" y="{y-36}" width="16" height="22" fill="#7a5030"/><rect x="{x-24}" y="{y-42}" width="12" height="10" fill="#cfe4f2"/><rect x="{x+12}" y="{y-42}" width="12" height="10" fill="#cfe4f2"/>'
+            f'<path d="M{x-46} {y-2}q12-4 24 0t24 0t24 0t24 0" stroke="#6aa6d6" stroke-width="2" fill="none"/>')
+RECIPES[:0] = [
+ ('supplier-creditor-committee', 'crmatyard', (-20, 380), lambda: BG('outdoor', 'L') + big(piechart(124, 66, 34, 28) + woodsign(124, 146, 'หนี้ 1/4'), 124, 1.0) + sign2(226, 'หนี้รวม ¼', 'ขอเรียกประชุมได้', '#3d7ea6')),
+ ('supplier-creditor-committee', 'ccroom', (-20, 380), lambda: BG('gov', 'R') + big(roundtable2(222) + nameplate(222, 116, 'ประธาน'), 228, 1.05) + sign2(124, 'เจ้าพนักงาน', 'เป็นประธานประชุม', '#2e8a6a')),
+ ('supplier-creditor-committee', 'ccoffice', (-20, 380), lambda: BG('office', 'L') + big(daydial(128, '7', 'วัน', 146, '#e07f1f'), 128, 1.3) + sign2(226, 'ให้กรรมการออก', 'แจ้งก่อน 7 วัน', '#e07f1f')),
+ ('commercial-building-double-penalty', 'bprooms', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'แบบแก้ไข', '#3d7ea6') + stamp(156, 116, '#3d7ea6'), 132, 1.1) + sign2(226, 'เทศบาล', 'สั่งแก้แบบได้', '#3d7ea6')),
+ ('commercial-building-double-penalty', 'bpsite', (-20, 380), lambda: BG('outdoor', 'R') + big(scaffold(216, 146, 70, 70), 218, 1.0) + sign2(124, 'ห้องเช่า–ร้านค้า', 'โทษ × 2', '#c0392b')),
+ ('commercial-building-double-penalty', 'bpoffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + camera(122, 116) + doc2(158, 80, 'สัญญาจ้างช่าง', '#2e8a6a'), 132, 1.1) + sign2(226, 'พิสูจน์ได้ว่า', 'คนอื่นทำ', '#2e8a6a')),
+ ('bankrupt-shop-mail-search-hearing', 'bmparts', (-20, 380), lambda: BG('warehouse', 'L') + big(postbox(124), 124, 1.15) + sign2(226, 'จดหมายไปเจ้าพนักงาน', 'นาน 6 เดือน', '#e07f1f')),
+ ('bankrupt-shop-mail-search-hearing', 'bmcourtroom', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + archivebox(224, 116) + nameplate(256, 116, 'จพท.'), 236, 1.0) + sign2(124, 'คดีที่ค้างอยู่', 'เจ้าพนักงานว่าแทน', '#3d7ea6')),
+ ('bankrupt-shop-mail-search-hearing', 'bmhearing', (-20, 380), lambda: BG('court', 'L') + big(podiummic(118), 126, 1.05) + sign2(226, 'ไต่สวนเปิดเผย', 'ตอบตามจริง', '#7a5ab0')),
+ ('product-safety-test-ban', 'stwarehouse', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(132, 146, 66) + powerbanks(132, 116), 132, 1.25) + sign2(226, 'อาจก่ออันตราย', 'ก็นับว่าไม่ปลอดภัย', '#c0392b')),
+ ('product-safety-test-ban', 'stlab', (-20, 380), lambda: BG('office', 'R') + big(labbench(236), 236, 0.95) + sign2(124, 'ระหว่างทดสอบ', 'ห้ามขายชั่วคราว', '#e07f1f')),
+ ('product-safety-test-ban', 'stoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + certstamp(124, 116) + powerbanks(160, 116, False), 132, 1.05) + sign2(226, 'ทดสอบแล้วไม่อันตราย', 'เพิกถอนคำสั่ง', '#2e8a6a')),
+ ('hotel-license-warning-suspend', 'rsriver', (-20, 380), lambda: BG('outdoor', 'L') + big(bungalow(124), 124, 1.05) + sign2(226, 'ยื่นทีเดียว', 'ได้หลายใบอนุญาต', '#3d7ea6')),
+ ('hotel-license-warning-suspend', 'rsnotice', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '15', 'วัน', 146, '#c0392b'), 240, 1.1) + sign2(124, 'พักใช้ใบอนุญาต', 'ครั้งละ ≤ 15 วัน', '#c0392b')),
+ ('hotel-license-warning-suspend', 'rsdesk', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(132, 146, 66) + bell(122, 116) + doc2(158, 80, 'อุทธรณ์', '#2e8a6a'), 132, 1.1) + sign2(226, 'อุทธรณ์แล้ว', 'เปิดต่อได้', '#2e8a6a')),
+ ('spa-land-tax-payment-refund', 'sxspa', (-20, 380), lambda: BG('cosmetic', 'L') + big(teaktable(132, 146, 66) + spatowels(132, 116), 132, 1.15) + sign2(226, 'ที่ดิน–อาคาร', 'ต่างคนต่างจ่าย', '#3d7ea6')),
+ ('spa-land-tax-payment-refund', 'sxpost', (-20, 380), lambda: BG('outdoor', 'R') + big(postbox(228), 228, 1.15) + sign2(124, 'จ่ายทางไปรษณีย์', 'นับวันประทับตรา', '#e07f1f')),
+ ('spa-land-tax-payment-refund', 'sxcounter', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + coins(122, 116) + label(154, 106, 'คืน ≤ 1 ปี', bg='#2e8a6a', fg='#fff', fs=5.6), 132, 1.15) + sign2(226, 'จ่ายภาษีเกิน', 'ขอคืนใน 1 ปี', '#2e8a6a')),
+ ('enforcement-resume-third-party-rights', 'grgarage', (-20, 380), lambda: BG('outdoor', 'L') + big(garage(124, 146, 90), 124, 1.0) + sign2(226, 'อู่ยึดหน่วงรถ', 'สิทธิไม่ถูกลบ', '#2e8a6a')),
+ ('enforcement-resume-third-party-rights', 'grlot', (-20, 380), lambda: BG('outdoor', 'R') + big(usedcar(226, 146, '#c0392b'), 226, 1.0) + sign2(124, 'เจ้าพนักงาน', 'ส่งเอกสารเองได้', '#3d7ea6')),
+ ('enforcement-resume-third-party-rights', 'grcourt', (-20, 380), lambda: BG('court', 'L') + big(bigstop(126, 146, 'งด'), 126, 1.1) + sign2(226, 'งดบังคับคดี', 'รอคำสั่งศาล', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

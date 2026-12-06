@@ -120,8 +120,8 @@
       "panel": {
         "scene": "stoffice",
         "mood": "up+relief+report+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่อันตราย **เพิกถอนคำสั่ง**"
       },
       "items": [
