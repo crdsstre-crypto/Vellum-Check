@@ -6122,6 +6122,35 @@ RECIPES[:0] = [
  ('product-safety-duty', 'wnstall', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(146, 146, 64) + receiptlong(136, 118) + doc2(162, 86, 'เอกสารที่มา', '#3d7ea6') + label(146, 124, 'ร้านขายต่อเก็บไว้', bg='#3d7ea6', fg='#fff', fs=5.4), 146, 1.1)),
 ]
 
+# ชุด v130 (เรื่อง 44–46)
+RECIPES[:0] = [
+ ('defamation-post-court-remedies', 'dmonline', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 118, 'ลบโพสต์ + ขอโทษ'), 240, 1.05) + sign2(124, 'โพสต์ออนไลน์', 'ขอศาลระบุวิธีชัด', '#3d7ea6')),
+ ('debtor-fault-impossible-rescind', 'dfproof', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'หลักฐานว่าทำแล้ว', '#e07f1f') + magnifier2(258, 118, 'พิสูจน์'), 240, 1.05) + sign2(124, 'อ้างว่าทำแล้ว', 'ลูกหนี้ต้องพิสูจน์', '#e07f1f')),
+ ('condo-transfer-registration-fees', 'n19office', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'หนังสือกรรมสิทธิ์ห้องชุด', '#3d7ea6') + stamp(258, 116, '#3d7ea6'), 240, 1.05) + sign2(124, 'จดทะเบียนห้องชุด', 'ที่สำนักงานที่ดิน', '#3d7ea6')),
+ ('condo-transfer-registration-fees', 'n19first', (-20, 380), lambda: BG('condo', 'L') + big(door204(124, 146, 'ห้องแรก', True) + label(124, 60, 'จดนิติฯ พร้อมกัน', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'โอนห้องแรก', 'จดนิติบุคคลพร้อมกัน', '#2e8a6a')),
+ ('condo-transfer-registration-fees', 'n19fee', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + receiptlong(116, 118) + label(144, 90, 'ตามกฎกระทรวง', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'ค่าธรรมเนียม', 'ตามกฎกระทรวง', '#3d7ea6')),
+ ('walkway-easement-co-owners-houseboat', 'n18verbal', (-20, 380), lambda: BG('outdoor', 'R') + big(oldpath(232, 146, 'ทางเดิน'), 240, 1.0) + sign2(124, 'ทรัพยสิทธิ', 'เกิดตามกฎหมายเท่านั้น', '#7a5ab0')),
+ ('walkway-easement-co-owners-houseboat', 'n18coowner', (-20, 380), lambda: BG('home', 'L') + big(threeplots(124) + label(124, 70, 'ได้ทุกคน', bg='#2e8a6a', fg='#fff', fs=6.5), 124, 1.0) + sign2(226, 'เจ้าของรวมคนหนึ่งได้', 'ทุกคนได้ด้วย', '#2e8a6a')),
+ ('walkway-easement-co-owners-houseboat', 'n18raft', (-20, 380), lambda: BG('outdoor', 'L') + big(boat(124) + label(124, 92, '≥ 5 ตัน จดทะเบียน', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'แพ/เรือ ≥ 5 ตัน', 'ต้องจดทะเบียน', '#3d7ea6')),
+ ('patent-filing-timing', 'kxexpo', (-20, 380), lambda: BG('shop', 'L') + big(boothtent(124) + label(124, 70, 'ยื่นใน 12 เดือน', bg='#e07f1f', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'โชว์ในงานที่รัฐจัด', 'ยื่นใน 12 เดือน', '#e07f1f')),
+ ('patent-filing-timing', 'kxlab', (-20, 380), lambda: BG('warehouse', 'L') + big(labbench(146) + label(146, 76, 'ห้ามเปิดเผยก่อน', bg='#c0392b', fg='#fff', fs=5.6), 146, 1.0)),
+ ('insurer-capital-rumor-check', 'crstop', (-20, 380), lambda: BG('kitchen', 'R') + big(bigstop(244, 146, 'ห้ามรับใหม่'), 244, 0.85) + sign2(124, 'ระหว่างแก้ไขฐานะ', 'ห้ามรับลูกค้าใหม่', '#c0392b')),
+ ('class-action-officer-help', 'cocall', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + filetower(240, 118) + label(240, 76, 'เตรียมหลักฐาน', bg='#3d7ea6', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'ถูกขอให้การ', 'เตรียมหลักฐานไว้', '#3d7ea6')),
+ ('servitude-path-rights', 'n17lane', (-20, 380), lambda: BG('home', 'L') + big(oldpath(116, 146, 'ใช้มานาน') + fence(64, 90, 146, '#9a6a3a'), 124, 1.15) + sign2(226, 'ใช้ทางมานาน', 'อาจได้ภาระจำยอม', '#3d7ea6')),
+ ('servitude-path-rights', 'n17truck', (-20, 380), lambda: BG('shop', 'R') + big(tarptruck(244) + label(240, 90, 'ห้ามเพิ่มภาระ', bg='#c0392b', fg='#fff', fs=6), 242, 0.95) + sign2(124, 'ใช้ทางผ่าน', 'ห้ามเพิ่มภาระ', '#c0392b')),
+ ('servitude-path-rights', 'n17years', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'ทางน้ำ ท่อ แสง', '#2e8a6a') + label(214, 104, 'ไม่ใช่แค่ทาง', bg='#2e8a6a', fg='#fff', fs=5.4), 194, 0.9) + sign2(284, 'ภาระจำยอม', 'ไม่ได้มีแค่ทางเดิน', '#2e8a6a')),
+ ('patent-infringement-remedy', 'uwmarket', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'คำสั่งหยุดผลิต', '#3d7ea6') + gavel(146, 118), 124, 1.1) + sign2(226, 'หลักฐานชัด', 'ขอศาลสั่งหยุดได้', '#3d7ea6')),
+ ('patent-infringement-remedy', 'uwoffice', (-20, 380), lambda: BG('court', 'R') + big(sealedcrates(208) + label(242, 102, 'ริบของก๊อป', bg='#c0392b', fg='#fff', fs=6), 242, 1.1) + sign2(124, 'ของก๊อป', 'ริบทั้งหมด', '#c0392b')),
+ ('patent-infringement-remedy', 'uwfactory', (-20, 380), lambda: BG('warehouse', 'L') + big(robotarm(140) + label(146, 104, 'ถือว่าใช้วิธีเรา', bg='#e07f1f', fg='#fff', fs=5.6), 146, 1.1)),
+ ('fake-uniform-robbery-heavier', 'fuhouse', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + nameplate(110, 118, 'ตร.ปลอม') + handcuffs(146, 118) + label(124, 86, '+ กึ่งหนึ่ง', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.2) + sign2(226, 'แต่งชุดตำรวจปล้น', 'โทษหนักขึ้นกึ่งหนึ่ง', '#c0392b')),
+ ('fake-uniform-robbery-heavier', 'fumoto', (-20, 380), lambda: BG('outdoor', 'R') + big(motorbike(240) + label(240, 74, 'ใช้รถหนี', bg='#c0392b', fg='#fff', fs=6.5), 240, 1.05) + sign2(124, 'ใช้รถหนี', 'โทษเพิ่มเช่นกัน', '#c0392b')),
+ ('dug-up-gold-stolen-items-police', 'n17gold', (-20, 380), lambda: BG('outdoor', 'R') + big(teaktable(240, 146, 60) + goldtray(240, 118) + label(240, 90, 'รางวัล 1/3', bg='#e0a020', fg='#fff', fs=6.5), 240, 1.15) + sign2(124, 'ของฝังไม่มีเจ้าของ', 'ได้รางวัล 1/3', '#e0a020')),
+ ('dug-up-gold-stolen-items-police', 'n17police', (-20, 380), lambda: BG('gov', 'L') + big(archivebox(112) + archivebox(138) + label(125, 112, 'ของกลาง 1 ปี', bg='#3d7ea6', fg='#fff', fs=6), 125, 1.25) + sign2(226, 'ของกลาง', 'เรียกคืนใน 1 ปี', '#3d7ea6')),
+ ('dug-up-gold-stolen-items-police', 'n17under', (-20, 380), lambda: BG('home', 'L') + big(pit(124, 146, 60) + label(124, 108, 'เหนือ + ใต้ดิน', bg='#7a5ab0', fg='#fff', fs=6), 124, 1.2) + sign2(226, 'กรรมสิทธิ์ที่ดิน', 'รวมเหนือและใต้ดิน', '#7a5ab0')),
+ ('arbitration-institution-fees-old-clause', 'arkitchen', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + receiptlong(116, 118) + label(144, 90, 'ค่าธรรมเนียมสถาบัน', bg='#3d7ea6', fg='#fff', fs=5.4), 124, 1.15) + sign2(226, 'สถาบันอนุญาโตฯ', 'กำหนดค่าธรรมเนียมได้', '#3d7ea6')),
+ ('arbitration-institution-fees-old-clause', 'aroldclause', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + doc2(232, 86, 'สัญญาเก่า', '#2e8a6a') + stamp(258, 116, '#2e8a6a'), 240, 1.05) + sign2(124, 'สัญญาเก่า', 'ยังสมบูรณ์', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

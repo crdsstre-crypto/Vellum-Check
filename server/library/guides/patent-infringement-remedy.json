@@ -82,8 +82,8 @@
       "panel": {
         "scene": "uwfactory",
         "mood": "scratch+wink+jar+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ของเหมือน **ถือว่าใช้วิธีเรา**"
       },
       "items": [

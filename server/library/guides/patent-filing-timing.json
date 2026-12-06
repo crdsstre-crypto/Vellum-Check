@@ -77,8 +77,8 @@
       "panel": {
         "scene": "kxlab",
         "mood": "up+cry+lock+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เปิดเผยก่อนประกาศ **มีโทษ**"
       },
       "items": [

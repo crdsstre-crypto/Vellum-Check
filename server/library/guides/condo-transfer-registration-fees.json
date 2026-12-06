@@ -115,8 +115,8 @@
       "panel": {
         "scene": "n19fee",
         "mood": "stop+proud+stamp+tilt",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ค่าธรรมเนียม → **ตามกฎกระทรวง**"
       },
       "items": [
