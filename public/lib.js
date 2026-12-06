@@ -884,7 +884,7 @@
     const n = cur?.gsecs?.[sk(sEl.dataset.key)]; if (!n) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'lb-gchip'; b.dataset.gsec = sk(sEl.dataset.key);
     b.title = `มีคู่มือภาษาง่าย ${n} เรื่องอธิบายมาตรานี้`; b.setAttribute('aria-label', b.title);
-    b.innerHTML = `<span aria-hidden="true">📘</span>คู่มือ ${toTh(n)}`;
+    b.innerHTML = `<span aria-hidden="true">📘</span>${toTh(n)}`;
     b.addEventListener('click', e => { e.stopPropagation(); gPop(b); });
     sEl.querySelector('.lb-s-g')?.appendChild(b);
   }

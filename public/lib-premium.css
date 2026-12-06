@@ -309,3 +309,9 @@ html body .lb-kpi-i small { font-size: 11.5px; }
 html:not(.gd-dark) body .lb-kpi-i { box-shadow: 0 6px 16px -12px rgba(23, 42, 69, .25); }
 @media (max-width: 359.98px) { html body .lb-kpi { gap: 6px; } html body .lb-kpi-i { padding: 10px 9px; } html body .lb-kpi-i b { font-size: 20px; } .lb-kpi-ic { width: 26px; height: 26px; } }
 @media (min-width: 720px) { html body .lb-kpi { gap: 12px; } html body .lb-kpi-i { padding: 16px 18px; flex-direction: column; } html body .lb-kpi-i b { font-size: 30px; } }
+/* v28 แก้บัค: ป้ายคู่มือในช่องเลขมาตราล้นทับตัวบท (โดยเฉพาะตอนขยายตัวอักษร) → ป้ายเล็กกะทัดรัด ไม่ตัดบรรทัด ขนาดคงที่ · ช่องเลขมาตราตัดลงบรรทัดใหม่แทนการล้น */
+html body .lb-s-g { flex-wrap: wrap; min-width: 0; row-gap: 4px; }
+html body .lb-s-g .lb-gchip { flex: none; white-space: nowrap; font-size: 11.5px !important; line-height: 1.5 !important; padding: 1px 8px 1px 6px !important; margin-top: 4px; gap: 3px; max-width: 100%; }
+html body .lb-s-g .lb-gchip span { font-size: 11px; }
+@media (min-width: 720px) { html body .lb-s-g { display: flex; flex-direction: column; align-items: flex-end; } }
+html body .lb-s-g { align-content: flex-start; align-items: center; } html body .lb-s-g .lb-gchip { margin-top: 2px; } html body .lb-s-g > .lb-gchip ~ .lb-gchip { display: none; }
