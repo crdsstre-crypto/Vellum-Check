@@ -104,8 +104,8 @@
       "panel": {
         "scene": "oecert",
         "mood": "open+relief+sign+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ใบรับรองนอก **ดูที่ความน่าเชื่อถือ**"
       },
       "items": [

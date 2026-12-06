@@ -99,8 +99,8 @@
       "panel": {
         "scene": "tpdocs",
         "mood": "cross+cry+mag+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่ส่งคำแปลตามสั่ง **เสี่ยงถูกละทิ้ง**"
       },
       "items": [

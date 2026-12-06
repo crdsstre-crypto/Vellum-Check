@@ -77,8 +77,8 @@
       "panel": {
         "scene": "o22form",
         "mood": "thumb+relief+cal+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ผิดแบบที่บังคับ **= โมฆะ**"
       },
       "items": [
