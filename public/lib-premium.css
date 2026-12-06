@@ -637,3 +637,22 @@ html body .lb-shelf > a.lb-book > .lb-amb { display: none !important; }
   html.lb-lib body .lb-sum30.basic ol.lb-sum30-tops li a::after { content: none !important; }
   html.lb-lib body .lb-sum30.basic ol.lb-sum30-tops li:not(.more)::after { content: "›"; flex: none; color: var(--s-mu); font-weight: 700; }
 }
+/* v63 ทางลัด 30 วินาที: ไอคอนเส้นสีประจำแต่ละปุ่ม แถบสีด้านบน ไม่ใช้อีโมจิ */
+@media (max-width: 760px) {
+  html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li { --qc: #E8791A; --qr: 232, 121, 26; }
+  html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li.q-warn { --qc: #D9473B; --qr: 217, 71, 59; }
+  html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li.q-glass { --qc: #7C83F5; --qr: 124, 131, 245; }
+  html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li.q-book { --qc: #2E8FC8; --qr: 46, 143, 200; }
+  html.lb-lib body .lb-sum30.basic ul.lb-sum30-q a { position: relative; overflow: hidden; gap: 7px !important; padding: 12px 6px 10px !important;
+    background: linear-gradient(180deg, rgba(var(--qr), .10), transparent 70%), var(--s-chip) !important; border-color: rgba(var(--qr), .25) !important; }
+  html.lb-lib body .lb-sum30.basic ul.lb-sum30-q a::before { content: ""; position: absolute; left: 22%; right: 22%; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--qc); opacity: .85; }
+  html.lb-lib body .lb-sum30.basic ul.lb-sum30-q a > i { width: 36px !important; height: 36px !important; border-radius: 12px !important; color: var(--qc); background: rgba(var(--qr), .13) !important; box-shadow: inset 0 0 0 1px rgba(var(--qr), .3); }
+  html.lb-lib body .lb-sum30.basic ul.lb-sum30-q a > i svg { width: 18px; height: 18px; }
+  html.lb-lib body .lb-sum30.basic ul.lb-sum30-q a b { font-size: 12.5px !important; }
+  html.gd-dark.lb-lib body .lb-sum30.basic ul.lb-sum30-q li.q-warn { --qc: #FF8A93; } html.gd-dark.lb-lib body .lb-sum30.basic ul.lb-sum30-q li.q-glass { --qc: #A9AEFF; } html.gd-dark.lb-lib body .lb-sum30.basic ul.lb-sum30-q li.q-book { --qc: #6FC0F0; } html.gd-dark.lb-lib body .lb-sum30.basic ul.lb-sum30-q li.q-play { --qc: #FFB35C; }
+  /* ปุ่มหลัก */
+  html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li:first-child a { background: linear-gradient(150deg, #E08A3C, #B65A17) !important; box-shadow: 0 10px 20px -12px rgba(150, 70, 10, .7) !important; }
+  html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li:first-child a::before { background: rgba(255, 255, 255, .6); }
+  html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li:first-child a > i { color: #fff; background: rgba(255, 255, 255, .2) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+  html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li:first-child a > i svg { margin-left: 2px; }
+}
