@@ -4446,6 +4446,38 @@ RECIPES[:0] = [
  ('used-equipment-as-is', 'ugreceipt', (-20, 380), lambda: BG('shop', 'L') + big(checkboard(126, 146, 'ประวัติซ่อม'), 126, 1.05) + sign2(226, 'ก่อนจ่ายเงิน', 'ถามประวัติซ่อม', '#2e8a6a')),
 ]
 
+# ชุด v78 (เรื่อง 199–201)
+def buffet(x, y=146):
+    return (teaktable(x, y, 84) + ''.join(f'<ellipse cx="{x-28+i*19}" cy="{y-32}" rx="9" ry="3" fill="#c8ccd2"/><path d="M{x-37+i*19} {y-33}a9 8 0 0 1 18 0z" fill="#d8dce2"/>' for i in range(4))
+            + f'<rect x="{x-20}" y="{y-60}" width="40" height="12" rx="2" fill="#e07f1f"/><text x="{x}" y="{y-51}" font-size="5.6" text-anchor="middle" fill="#fff" font-weight="700">จัดเลี้ยง</text>')
+def videophone(x, y=116):
+    return bigphone2(x, y, '') + f'<path d="M{x-4} {y-30}l10 6l-10 6z" fill="#e85a5a"/><rect x="{x-9}" y="{y-14}" width="18" height="3" rx="1" fill="#c8ccd2"/><rect x="{x-9}" y="{y-14}" width="8" height="3" rx="1" fill="#e85a5a"/>'
+def sso_card(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-20}" y="{y-26}" width="40" height="26" rx="3" fill="#2e6a8e"/></g><circle cx="{x-10}" cy="{y-14}" r="6" fill="#eaf4fb"/><path d="M{x-2} {y-18}h16M{x-2} {y-12}h12M{x-2} {y-6}h14" stroke="#eaf4fb" stroke-width="1.6"/><text x="{x}" y="{y-28}" font-size="5" text-anchor="middle" fill="#2e6a8e" font-weight="700">ประกันสังคม</text>'
+RECIPES[:0] = [
+ ('catering-event-cancel', 'ckkitchenprep', (-20, 380), lambda: BG('kitchen', 'L') + big(buffet(126), 126, 1.0) + sign2(226, 'ลูกค้าเลิกจัดเลี้ยงได้', 'แต่ต้องชดใช้', '#e07f1f')),
+ ('catering-event-cancel', 'ckpenaltydesk', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 62) + gavel(230, 116) + label(258, 104, 'ลด', bg='#2e8a6a', fg='#fff', fs=7), 240, 1.1) + sign2(124, 'ค่าปรับเกินส่วน', 'ศาลลดได้', '#2e8a6a')),
+ ('catering-event-cancel', 'ckquotesheet', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'ล็อกจำนวนแขก'), 126, 1.05) + sign2(226, 'มัดจำขั้นบันได', 'ล็อกจำนวนแขก', '#3d7ea6')),
+ ('support-change-amount-no-waive', 'b32amount', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 56) + calc(114, 108) + receiptlong(138, 122), 124, 1.05) + sign2(226, 'ศาลดูรายได้', 'และความจำเป็นจริง', '#3d7ea6')),
+ ('support-change-amount-no-waive', 'b32change', (-20, 380), lambda: BG('office', 'R') + big(teaktable(226, 146, 56) + downchart(226, 118), 226, 1.0) + sign2(124, 'รายได้เปลี่ยน', 'ขอเพิ่มหรือลดได้', '#e07f1f')),
+ ('support-change-amount-no-waive', 'b32waive', (-20, 380), lambda: BG('home', 'L') + big(bigstop(160, 146, 'สละไม่ได้'), 160, 0.95) + sign2(226, 'ค่าเลี้ยงดูลูก', 'สละสิทธิไม่ได้', '#c0392b')),
+ ('heir-pay-deceased-debts-limit', 'b31debt', (-20, 380), lambda: BG('home', 'L') + big(teaktable(160, 146, 50) + tombstone_frame(160, 120), 160, 1.0) + sign2(226, 'หนี้ผู้ตาย', 'ใช้จากมรดกเท่านั้น', '#5a5f6a')),
+ ('heir-pay-deceased-debts-limit', 'b31nothing', (-20, 380), lambda: BG('office', 'R') + big(teaktable(226, 146, 56) + piggy(226, 120, '#c8ccd2') + label(226, 98, 'มรดก 0', bg='#5a5f6a', fg='#fff', fs=5.6), 226, 1.0) + sign2(124, 'ไม่มีมรดก', 'ทายาทไม่ต้องจ่าย', '#2e8a6a')),
+ ('heir-pay-deceased-debts-limit', 'b31year', (-20, 380), lambda: BG('court', 'L') + big(daydial(160, '1', 'ปี', 146, '#c0392b'), 160, 1.0) + sign2(226, 'เจ้าหนี้ต้องฟ้อง', 'ภายใน 1 ปี', '#c0392b')),
+ ('first-employee-checklist', 'fhbakery', (-20, 380), lambda: BG('bakery', 'L') + big(teaktable(132, 146, 66) + croissants(118, 116) + sso_card(156, 116), 132, 1.1) + sign2(226, 'พนักงานคนเดียว', 'ก็ต้องเข้าประกันสังคม', '#3d7ea6')),
+ ('first-employee-checklist', 'fhcontribution', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '15', 'ทุกเดือน', 146, '#e07f1f'), 240, 1.05) + sign2(124, 'ส่งเงินสมทบ', 'ภายในวันที่ 15', '#e07f1f')),
+ ('first-employee-checklist', 'fhcalendar', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + weekendcal(120, 116) + receiptlong(158, 116), 132, 1.05) + sign2(226, 'ทำตามปฏิทิน', 'เก็บสลิปไว้', '#2e8a6a')),
+ ('deposit-money-friend-early-withdraw', 'mdchat', (-20, 380), lambda: BG('home', 'L') + big(teaktable(160, 146, 50) + moneyjar(160, 120, 'ฝาก'), 160, 1.0) + sign2(226, 'ฝากเงิน', 'คืนครบจำนวนก็พอ', '#3d7ea6')),
+ ('deposit-money-friend-early-withdraw', 'mdcal', (-20, 380), lambda: BG('office', 'R') + big(daydial(226, '1', 'ปี', 146, '#c0392b'), 226, 1.0) + sign2(124, 'ตกลงฝาก 1 ปี', 'ถอนก่อนไม่ได้', '#c0392b')),
+ ('deposit-money-friend-early-withdraw', 'mdsafe', (-20, 380), lambda: BG('home', 'L') + big(teaktable(160, 146, 50) + doc2(160, 90, 'คืน 31 ธ.ค.', '#2e8a6a'), 160, 1.0) + sign2(226, 'ฝากเงิน', 'เขียนวันคืนให้ชัด', '#2e8a6a')),
+ ('heir-hides-estate-disinherit', 'b30hide', (-20, 380), lambda: BG('home', 'L') + big(safe(160), 160, 0.95) + sign2(226, 'ซ่อนมรดก', 'เท่าส่วนตนไม่ได้เลย', '#c0392b')),
+ ('heir-hides-estate-disinherit', 'b30unworthy', (-20, 380), lambda: BG('court', 'R') + big(teaktable(226, 146, 56) + familytree(226, 86), 226, 0.95) + sign2(124, 'ถูกกำจัดเฉพาะตัว', 'หลานรับแทนได้', '#3d7ea6')),
+ ('heir-hides-estate-disinherit', 'b30cut', (-20, 380), lambda: BG('office', 'L') + big(teaktable(160, 146, 50) + doc2(160, 90, 'ตัดมรดก', '#7a5ab0'), 160, 1.0) + sign2(226, 'จะตัดมรดก', 'ต้องเป็นหนังสือ', '#7a5ab0')),
+ ('repost-customer-video', 'rvphonereview', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + videophone(132, 116), 132, 1.2) + sign2(226, 'คนถ่ายคลิป', '= เจ้าของลิขสิทธิ์', '#3d7ea6')),
+ ('repost-customer-video', 'rvadscreen', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + adphone(240, 116), 240, 1.15) + sign2(124, 'ยิงแอดโดยไม่ขอ', 'เสี่ยงละเมิด', '#c0392b')),
+ ('repost-customer-video', 'rvpermission', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + bigphone2(132, 116, 'ขอใช้คลิปได้ไหม?'), 132, 1.2) + sign2(226, 'ขออนุญาตเป็นข้อความ', 'บอกขอบเขตการใช้', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

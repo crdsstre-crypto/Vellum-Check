@@ -87,8 +87,8 @@
       "panel": {
         "scene": "b31year",
         "mood": "cross+firm+cal+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เจ้าหนี้ต้องฟ้อง **ภายใน 1 ปี**"
       },
       "items": [

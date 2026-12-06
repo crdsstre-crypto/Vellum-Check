@@ -77,8 +77,8 @@
       "panel": {
         "scene": "b32waive",
         "mood": "cross+firm+pen+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ค่าเลี้ยงดู **สละสิทธิไม่ได้**"
       },
       "items": [

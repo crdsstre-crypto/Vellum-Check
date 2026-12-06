@@ -130,8 +130,8 @@
       "panel": {
         "scene": "fhcalendar",
         "mood": "thumb+sad+sign+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "**ทำตามปฏิทิน** **เก็บสลิป**"
       },
       "items": [
