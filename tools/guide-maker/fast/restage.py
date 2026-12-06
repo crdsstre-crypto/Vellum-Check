@@ -5062,6 +5062,34 @@ RECIPES[:0] = [
  ('guarantor-paid-subrogation', 'b14insure', (-20, 380), lambda: BG('warehouse', 'L') + big(scratchedcar(196) + label(196, 86, 'จ่ายเต็มราคา', bg='#3d7ea6', fg='#fff', fs=6), 196, 0.8) + sign2(290, 'จ่ายเต็มราคาแล้ว', 'ได้สิทธิในทรัพย์', '#3d7ea6')),
 ]
 
+# ชุด v96 (เรื่อง 147–149)
+def brokenparcel(x, y=146):
+    return (shadow(x, y, 26, .14) + f'<g filter="{SH}"><path d="M{x-26} {y}v-30l6-6h40l6 6v30z" fill="#d8a868"/></g><path d="M{x-26} {y-30}h52" stroke="#b8884a" stroke-width="1.4"/>'
+            f'<path d="M{x-4} {y-36}l4 10-5 8 6 9-3 9" stroke="#5a3a12" stroke-width="1.6" fill="none"/>' + label(x+4, y-46, 'ระวังแตก', bg='#c0392b', fg='#fff', fs=5.4) + brokenplates(x+40, y+2))
+RECIPES[:0] = [
+ ('copyright-teaching-license', 'tlshelf', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + lawbooks(112, 118) + magnifier2(146, 118, 'ฉบับไทย?') + label(124, 80, 'พบ 0 เล่ม', bg='#c0392b', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'หาฉบับแปลไทย', 'ไม่มีเลย', '#c0392b')),
+ ('copyright-teaching-license', 'tlpermit', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'อนุญาตแปล', '#3d7ea6') + coinstacks(258, 118), 240, 1.05) + sign2(124, 'ค่าตอบแทน', 'อธิบดีกำหนด', '#3d7ea6')),
+ ('copyright-teaching-license', 'tlprice', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + lawbooks(124, 118) + label(124, 80, 'ฉบับแปลของเจ้าของ', bg='#7a5ab0', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'เจ้าของออกฉบับแปลเอง', 'สิทธิจบ', '#7a5ab0')),
+ ('lay-judge-labour-court-workday', 'w48workday', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + gavel(112, 118) + label(146, 90, '= วันทำงาน', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ไปนั่งศาล', 'นับเป็นวันทำงาน', '#2e8a6a')),
+ ('lay-judge-labour-court-workday', 'w48apply', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + birthdaycake(232, 118, '30') + doc2(260, 88, 'เสนอชื่อ', '#3d7ea6'), 240, 1.1) + sign2(124, 'อายุ 30 ขึ้นไป', 'ผ่านการเสนอชื่อ', '#3d7ea6')),
+ ('lay-judge-labour-court-workday', 'w48absent', (-20, 380), lambda: BG('condo', 'L') + big(emptychairs(166, 3) + label(194, 92, 'ขาด 3 ครั้ง', bg='#c0392b', fg='#fff', fs=6), 194, 1.0) + sign2(284, 'ขาด 3 ครั้งติด', 'พ้นตำแหน่ง', '#c0392b')),
+ ('creditor-claim-assets-damages', 'b13seize', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + bankbook(100, 86) + receiptlong(146, 118) + label(124, 76, 'เงินที่คนอื่นค้าง', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.1) + sign2(226, 'ยึดได้', 'รวมเงินที่คนอื่นค้าง', '#3d7ea6')),
+ ('creditor-claim-assets-damages', 'b13damage', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + brokenvase(236, 118) + label(240, 92, 'คาดเห็นได้?', bg='#e07f1f', fg='#fff', fs=6), 240, 1.2) + sign2(124, 'เสียหายพิเศษ', 'ต้องคาดเห็นได้', '#e07f1f')),
+ ('creditor-claim-assets-damages', 'b13courier', (-20, 380), lambda: BG('outdoor', 'L') + big(brokenparcel(184), 194, 1.0) + sign2(284, 'คนส่งของทำพัง', 'ลูกหนี้รับผิด', '#c0392b')),
+ ('patent-appeal-committee', 'pcreject', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(108, 86, 'ยกคำขอ', '#c0392b') + ideabulb(146, 118, 'สิทธิบัตร'), 124, 1.05) + sign2(226, 'คำขอถูกยก', 'อุทธรณ์ใน 60 วัน', '#c0392b')),
+ ('patent-appeal-committee', 'pcevidence', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'พยานเพิ่ม', '#3d7ea6') + magnifier2(258, 118, 'ผลทดสอบ'), 240, 1.05) + sign2(124, 'ยื่นพยานเพิ่ม', 'ได้ไหม?', '#3d7ea6')),
+ ('patent-appeal-committee', 'pccourt', (-20, 380), lambda: BG('court', 'L') + big(daydial(124, '60', 'วัน', 146, '#7a5ab0'), 124, 1.1) + sign2(226, 'ไม่เห็นด้วย', 'ฟ้องศาลใน 60 วัน', '#7a5ab0')),
+ ('unpaid-wages-two-year-limit', 'w47arrears', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + wagelist(118, 118) + label(146, 84, '2 ปี', bg='#e07f1f', fg='#fff', fs=7), 124, 1.15) + sign2(226, 'ค่าจ้างค้าง', 'อายุความ 2 ปี', '#e07f1f')),
+ ('unpaid-wages-two-year-limit', 'w47ack', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + doc2(232, 86, 'รับว่าค้างจริง', '#2e8a6a') + stamp(258, 116, '#2e8a6a'), 240, 1.05) + sign2(124, 'เขียนรับหนี้', 'อายุความนับใหม่', '#2e8a6a')),
+ ('unpaid-wages-two-year-limit', 'w47inspect', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(194, 146, 58) + govenvelope(186, 118) + label(214, 90, '60 วัน', bg='#3d7ea6', fg='#fff', fs=6.5), 194, 1.1) + sign2(284, 'ร้องตรวจแรงงาน', 'สั่งภายใน 60 วัน', '#3d7ea6')),
+ ('creditor-refuses-payment-deposit', 'b12refuse', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + cashstack(118, 118, '฿') + label(146, 88, 'ไม่รับ!', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.2) + sign2(226, 'ไม่รับเงินไม่มีเหตุ', 'เจ้าหนี้ผิดนัด', '#c0392b')),
+ ('creditor-refuses-payment-deposit', 'b12notice', (-20, 380), lambda: BG('warehouse', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 118, 'เงินพร้อมแล้ว'), 240, 1.1) + sign2(124, 'บอกว่าเงินพร้อม', 'ก็พอแล้ว', '#2e8a6a')),
+ ('creditor-refuses-payment-deposit', 'b12office', (-20, 380), lambda: BG('gov', 'L') + big(safe(194) + label(194, 94, 'วางทรัพย์', bg='#2e8a6a', fg='#fff', fs=6), 194, 1.1) + sign2(284, 'วางทรัพย์', 'หลุดพ้นจากหนี้', '#2e8a6a')),
+ ('tm-exam-order-steps', 'eqletter', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'สั่งให้แก้', '#e07f1f') + hourglass(146, 118), 124, 1.05) + sign2(226, 'นายทะเบียนสั่งแก้', 'มีเวลา 60 วัน', '#e07f1f')),
+ ('tm-exam-order-steps', 'eqqueue', (-20, 380), lambda: BG('outdoor', 'R') + big(tmboard(244, 146, 'ตราเรา', False) + label(244, 52, 'ไม่คล้าย', bg='#3d7ea6', fg='#fff', fs=6), 244, 0.95) + sign2(124, 'เห็นว่าไม่คล้าย', 'อุทธรณ์ใน 60 วัน', '#3d7ea6')),
+ ('tm-exam-order-steps', 'eqrevoke', (-20, 380), lambda: BG('court', 'L') + big(bigstop(124, 146, 'ถอนประกาศ'), 124, 0.95) + sign2(226, 'ถอนคำสั่งประกาศ', 'อุทธรณ์ได้', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

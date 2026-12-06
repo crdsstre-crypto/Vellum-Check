@@ -77,8 +77,8 @@
       "panel": {
         "scene": "b13courier",
         "mood": "thumb+firm+phone+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "คนที่ลูกหนี้ใช้ทำพัง **ลูกหนี้รับผิด**"
       },
       "items": [

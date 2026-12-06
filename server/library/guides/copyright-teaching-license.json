@@ -104,8 +104,8 @@
       "panel": {
         "scene": "tlprice",
         "mood": "scratch+shock+cup+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เจ้าของออกฉบับแปลเอง **สิทธิจบ**"
       },
       "items": [

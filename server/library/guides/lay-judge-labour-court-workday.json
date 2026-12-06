@@ -82,8 +82,8 @@
       "panel": {
         "scene": "w48absent",
         "mood": "thumb+firm+pen+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขาด 3 ครั้งติด **พ้นตำแหน่ง**"
       },
       "items": [

@@ -104,8 +104,8 @@
       "panel": {
         "scene": "pccourt",
         "mood": "cheer+sleepy+mag+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่เห็นด้วย **ไปศาลใน 60 วัน**"
       },
       "items": [
