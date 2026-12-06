@@ -82,8 +82,8 @@
       "panel": {
         "scene": "snbar",
         "mood": "cross+hmm+umbrella+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ตรวจ**รายชื่อเพลงในใบอนุญาต**"
       },
       "items": [

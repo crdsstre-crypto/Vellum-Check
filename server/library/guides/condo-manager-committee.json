@@ -104,8 +104,8 @@
       "panel": {
         "scene": "qmboard",
         "mood": "cheer+firm+cal+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "กรรมการ **3–9 คน** วาระละ **2 ปี**"
       },
       "items": [
