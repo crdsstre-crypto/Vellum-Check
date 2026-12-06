@@ -77,8 +77,8 @@
       "panel": {
         "scene": "w21chase",
         "mood": "thumb+firm+shield+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "รัฐไล่เบี้ย **บวกดอก 15%**"
       },
       "items": [

@@ -77,8 +77,8 @@
       "panel": {
         "scene": "w19clock",
         "mood": "thumb+firm+cal+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ประชุม **อย่างน้อยทุก 3 เดือน**"
       },
       "items": [

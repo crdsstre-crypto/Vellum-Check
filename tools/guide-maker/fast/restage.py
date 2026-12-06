@@ -5286,6 +5286,31 @@ RECIPES[:0] = [
  ('songkran-holiday-on-day-off', 'sgcheck', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'ประกาศวันหยุด'), 124, 1.05) + sign2(226, 'ถ่ายรูป', 'ประกาศวันหยุดเก็บไว้', '#2e8a6a')),
 ]
 
+# ชุด v104 (เรื่อง 120–124)
+RECIPES[:0] = [
+ ('pregnant-employee-work-limits', 'w23lift', (-20, 380), lambda: BG('warehouse', 'L') + big(cementbags(92) + label(124, 104, 'เกิน 15 กก. ห้าม', bg='#e07f1f', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ตั้งครรภ์ ห้ามยกของ', 'เกิน 15 กิโล', '#e07f1f')),
+ ('pregnant-employee-work-limits', 'w23night', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + digiclock(240, 98, '22:00') + label(240, 90, 'ห้าม OT', bg='#7a5ab0', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'ห้ามกะดึก', 'โอที และวันหยุด', '#7a5ab0')),
+ ('pregnant-employee-work-limits', 'w23doctor', (-20, 380), lambda: BG('home', 'L') + big(teaktable(194, 146, 64) + babybottle(184, 118) + label(212, 100, 'ห้ามเลิกจ้าง', bg='#c0392b', fg='#fff', fs=6), 194, 0.95) + sign2(284, 'ตั้งครรภ์', 'ห้ามเลิกจ้าง', '#c0392b')),
+ ('fake-medical-cert-sick-leave', 'fmclinic', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + medcert(112, 118) + stethoscope(144, 118), 124, 1.15) + sign2(226, 'ลาป่วย', 'เท่าที่ป่วยจริง', '#2e8a6a')),
+ ('fake-medical-cert-sick-leave', 'fmforged', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + medcert(230, 118) + handcuffs(258, 118) + label(230, 82, 'ใบปลอม', bg='#c0392b', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'ใช้ใบรับรองปลอม', 'ผิดอาญา', '#c0392b')),
+ ('labor-inspector-powers-visit', 'w22visit', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'บันทึกตรวจ', '#3d7ea6') + digiclock(144, 100, '10:00'), 124, 1.05) + sign2(226, 'พนักงานตรวจแรงงาน', 'เข้าตรวจในเวลาทำการ', '#3d7ea6')),
+ ('labor-inspector-powers-visit', 'w22call', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + govenvelope(230, 118) + doc2(258, 88, 'สั่งให้แก้', '#3d7ea6'), 240, 1.1) + sign2(124, 'เรียกชี้แจง', 'และสั่งให้แก้ได้', '#3d7ea6')),
+ ('labor-inspector-powers-visit', 'w22appeal', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'อุทธรณ์', '#7a5ab0') + coinstacks(214, 118), 194, 0.9) + sign2(284, 'อุทธรณ์ได้', 'แต่ต้องทำตามก่อน', '#7a5ab0')),
+ ('drunk-at-work-fired', 'ddtest', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + doc2(228, 86, 'ผลตรวจ', '#3d7ea6') + doc2(256, 86, 'ข้อบังคับ', '#7a5ab0'), 240, 1.05) + sign2(124, 'ขอดู', 'ผลตรวจและข้อบังคับ', '#3d7ea6')),
+ ('workplace-fight-fired', 'wfline', (-20, 380), lambda: BG('outdoor', 'L') + big(bigstop(124, 146, 'ห้ามต่อย'), 124, 0.95) + sign2(226, 'ต่อยกันในที่ทำงาน', 'มักถือว่าร้ายแรง', '#c0392b')),
+ ('workplace-fight-fired', 'wfinjury', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + firstaid(230, 118) + handcuffs(258, 118), 240, 1.15) + sign2(124, 'ต่อยจนบาดเจ็บ', 'ผิดอาญาด้วย', '#c0392b')),
+ ('employee-welfare-fund-claim', 'w21fund', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + piggy(114, 118) + coinstacks(146, 118) + label(124, 84, 'กองทุนสงเคราะห์', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'กองทุนสงเคราะห์', 'ช่วยลูกจ้าง', '#2e8a6a')),
+ ('employee-welfare-fund-claim', 'w21paid', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + doc2(228, 86, 'ระเบียบกองทุน', '#3d7ea6') + cashstack(258, 118, '฿'), 240, 1.05) + sign2(124, 'จ่ายตาม', 'ระเบียบของกองทุน', '#3d7ea6')),
+ ('employee-welfare-fund-claim', 'w21chase', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + coinstacks(184, 118) + label(212, 100, '+15%', bg='#c0392b', fg='#fff', fs=7), 194, 0.95) + sign2(284, 'รัฐไล่เบี้ยนายจ้าง', 'บวกดอก 15%', '#c0392b')),
+ ('work-rules-english-only', 'wehandbook', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 64) + doc2(108, 86, 'English', '#5a5f6a') + doc2(140, 86, 'ฉบับไทย', '#2e8a6a'), 124, 1.05) + sign2(226, '10 คนขึ้นไป', 'ต้องมีฉบับไทย', '#2e8a6a')),
+ ('work-rules-english-only', 'wewarning', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + doc2(232, 86, 'English only', '#5a5f6a') + label(256, 100, 'ขอฉบับไทย', bg='#e07f1f', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'ก่อนเซ็น', 'ขอฉบับภาษาไทย', '#e07f1f')),
+ ('labor-inspector-complaint-steps', 'w20form', (-20, 380), lambda: BG('home', 'L') + big(daydial(124, '60', 'วัน', 146, '#3d7ea6'), 124, 1.1) + sign2(226, 'เจ้าหน้าที่ต้องสั่ง', 'ภายใน 60 วัน', '#3d7ea6')),
+ ('labor-inspector-complaint-steps', 'w20order', (-20, 380), lambda: BG('outdoor', 'R') + big(daydial(240, '30', 'วัน', 146, '#e07f1f'), 240, 1.05) + sign2(124, 'คำสั่งให้จ่าย', 'ภายใน 30 วัน', '#e07f1f')),
+ ('welfare-committee-50staff', 'w19table', (-20, 380), lambda: BG('office', 'L') + big(shopcrowd(124, 146, 5) + label(124, 64, '≥ 50 คน', bg='#3d7ea6', fg='#fff', fs=6.5), 124, 0.95) + sign2(226, 'ลูกจ้าง 50 คน', 'ต้องมีกรรมการสวัสดิการ', '#3d7ea6')),
+ ('welfare-committee-50staff', 'w19canteen', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 64) + bowls(230, 116, 2) + label(240, 88, 'โรงอาหาร', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'กรรมการ', 'ตรวจดูสวัสดิการได้', '#2e8a6a')),
+ ('welfare-committee-50staff', 'w19clock', (-20, 380), lambda: BG('condo', 'L') + big(daydial(194, '3', 'เดือน', 146, '#7a5ab0'), 194, 0.95) + sign2(284, 'ประชุม', 'อย่างน้อยทุก 3 เดือน', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
