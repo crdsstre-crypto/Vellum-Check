@@ -4454,3 +4454,17 @@ html body .gd-sheet.sf fieldset.sf-on legend::before { box-shadow: none !importa
   html body .gd-res .sr-list > .sr-card:first-child .sr-main::before { content: "★ ตรงที่สุด"; grid-column: 1 / -1; justify-self: start; margin-bottom: 6px; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #D4772E, #B65A17); }
   html body .gd-res .sr-list > .sr-card:first-child .sr-main.has-th > .sr-thumb { grid-row: 2 / span 2 !important; }
 }
+/* v264 หัวผลค้นหา โหมดสว่างเท่านั้น: โทนครีมพีชอุ่น ตัวเข้ม */
+html:not(.gd-dark) body .gd-res .sr-head { color: #5B4A33 !important; border-color: #F1DFC4 !important;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(255, 178, 94, .28), transparent 55%), radial-gradient(90% 80% at 0% 100%, rgba(255, 214, 160, .35), transparent 60%), linear-gradient(160deg, #FFF8EE, #FFEFD9) !important;
+  box-shadow: 0 16px 32px -22px rgba(180, 100, 30, .45) !important; }
+html:not(.gd-dark) body .gd-res .sr-head::after { background: radial-gradient(circle, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 68%) !important; }
+html:not(.gd-dark) body .gd-res .sr-h { color: #2A1C0C !important; }
+html:not(.gd-dark) body .gd-res .sr-n { color: #8A4A12 !important; background: #fff !important; border-color: #F2C79A !important; }
+html:not(.gd-dark) body .gd-res .sr-n b { color: #C2610F !important; }
+html:not(.gd-dark) body .gd-res .sr-for { color: #8A7660 !important; }
+html:not(.gd-dark) body .gd-res .sr-for q { color: #2A1C0C !important; }
+html:not(.gd-dark) body .gd-res .sr-rel::before { color: #A08A70 !important; }
+html:not(.gd-dark) body .gd-res .sr-rel button { color: #6B4A22 !important; background: rgba(255, 255, 255, .75) !important; border-color: #EFD6B6 !important; }
+html:not(.gd-dark) body .gd-res .sr-rel button:hover, html:not(.gd-dark) body .gd-res .sr-rel button:active { border-color: #E8791A !important; color: #C2610F !important; background: #fff !important; }
+html:not(.gd-dark) body .gd-res .sr-mz { filter: drop-shadow(0 8px 10px rgba(150, 80, 20, .2)) !important; }
