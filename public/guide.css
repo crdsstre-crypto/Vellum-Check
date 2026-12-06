@@ -4395,3 +4395,9 @@ html.gd-dark .gd-sheet.sf .gd-sheet-h { background: #131E33; }
 .gd-sheet.sf .sf-row:not(.wrap) .sf-opt span { flex: none; justify-content: center; }
 .gd-sheet.sf .sf-row:not(.wrap) .sf-opt:has(input:checked) { background: linear-gradient(135deg, #FFB25E, #E8791A) !important; }
 @media (hover: hover) { .gd-sheet.sf .sf-opt:not(.zero):not(:has(input:checked)):hover { border-color: rgba(232, 121, 26, .5) !important; transform: none; } }
+/* v260 ตัวกรอง: ตัวหนังสือบนพื้นส้มเป็นสีขาว */
+html body .gd-sheet.sf .sf-opt:has(input:checked) span, html.gd-dark body .gd-sheet.sf .sf-opt:has(input:checked) span, html body .gd-sheet.sf .sf-opt:has(input:checked) .sf-ti { color: #fff !important; text-shadow: 0 1px 2px rgba(120, 50, 0, .35); }
+html body .gd-sheet.sf .sf-opt:has(input:checked) em { background: rgba(255, 255, 255, .25) !important; color: #fff !important; }
+html body .gd-sheet.sf .sf-go, html.gd-dark body .gd-sheet.sf .sf-go { color: #fff !important; text-shadow: 0 1px 2px rgba(120, 50, 0, .35); }
+html body .gd-sheet.sf .sf-sum button { color: #fff !important; text-shadow: 0 1px 2px rgba(120, 50, 0, .3); }
+html body .gd-sheet.sf .sf-sum button i { background: rgba(255, 255, 255, .25) !important; }
