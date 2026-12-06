@@ -1,132 +1,80 @@
-/* ===== คลังกฎหมาย Premium (หน้าแรกคลัง): หัวข้อส่วน · หมวดแบบเด่น+2คอลัมน์ · แถบประเภท · เพิ่มล่าสุดแบบเด่น+กระชับ ===== */
-:root { --lp-or: #F7922F; --lp-or2: #FFB35C; --lp-gold: #E8C27A; --lp-em: #249B70; }
-/* หัวข้อส่วน: แถบส้มบางซ้าย */
-html body .lb-sec-x > h2 { position: relative; display: flex; align-items: baseline; gap: 8px; padding-left: 12px; }
-html body .lb-sec-x > h2::before { content: ''; position: absolute; left: 0; top: .2em; bottom: .2em; width: 4px; border-radius: 4px; background: linear-gradient(180deg, var(--lp-or2), var(--lp-or)); }
-html body .lb-sec-x > h2 small { font-size: 12.5px; font-weight: 600; color: var(--ink-3, #7A8496); }
-html body .lb-sec-x > h2 .lb-more { margin-left: auto; }
+/* ===== คลังกฎหมาย v4 — ระบบการ์ดเดียว (Premium dark · ส้มเฉพาะจุด) =====
+   พื้น #080F1D · ส่วน #111C30 · การ์ด #15243B · ส้ม #FF9828 · ตัวอักษร #F5F7FC / #94A3B8 */
+:root { --lv-bg: #080F1D; --lv-bg2: #111C30; --lv-card: #15243B; --lv-card2: #1A2C47; --lv-or: #FF9828; --lv-t: #F5F7FC; --lv-m: #94A3B8; --lv-b: rgba(148, 163, 184, .14); --lv-b2: rgba(148, 163, 184, .24); }
 
-/* ปุ่มสำรวจหมวดหมู่ใน hero */
-.lb-explore { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; height: 38px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 800; color: #2A1503;
-  background: linear-gradient(180deg, #FFC27A, #F7922F); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 14px -6px rgba(247, 146, 47, .6); transition: transform .15s; -webkit-tap-highlight-color: transparent; }
+/* หัวข้อส่วน: ตัวหนาพอดี + ขีดส้มเล็ก */
+html body .lb-sec-x > h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 17px; font-weight: 800; letter-spacing: -.005em; }
+html body .lb-sec-x > h2::before { content: ''; flex: none; width: 3px; height: 16px; border-radius: 3px; background: var(--lv-or); }
+html body .lb-sec-x > h2 small { font-size: 12.5px; font-weight: 600; color: var(--lv-m); }
+html body .lb-sec-x > h2 .lb-more { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--lv-or); }
+
+/* ปุ่มสำรวจหมวดหมู่ใน hero: ขอบส้มบาง ไม่ทึบ */
+.lb-explore { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; height: 36px; padding: 0 14px; border: 1px solid rgba(255, 152, 40, .45); border-radius: 10px; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700;
+  color: var(--lv-or); background: rgba(255, 152, 40, .08); transition: background .2s, transform .15s; -webkit-tap-highlight-color: transparent; }
+.lb-explore:hover { background: rgba(255, 152, 40, .14); }
+.lb-explore:active { transform: scale(.96); }
 .lb-explore svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
-.lb-explore:active { transform: scale(.95); }
 
-/* ---------- หมวด ---------- */
+/* ---------- หมวด: การ์ดขนาดเท่ากันทุกใบ ---------- */
 html body .lb-tx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-html body .lb-tx > a.lb-tc { --tcl: color-mix(in srgb, var(--tc) 14%, #fff); position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; padding: 14px 14px 13px !important; border: 0 !important; border-radius: 18px; overflow: hidden; isolation: isolate;
-  background: linear-gradient(160deg, var(--tcl), #fff 70%) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 22%, transparent), 0 6px 16px -12px color-mix(in srgb, var(--tc) 60%, transparent) !important;
-  transition: transform .2s ease, box-shadow .25s ease; animation: lpIn .4s ease both; animation-delay: calc(var(--i, 0) * 40ms); -webkit-tap-highlight-color: transparent; }
-@keyframes lpIn { from { opacity: 0; transform: translateY(8px); } }
-html body .lb-tx > a.lb-tc::before { content: none !important; }
-html body .lb-tx > a.lb-tc::after { right: -28px !important; top: -28px !important; bottom: auto !important; width: 96px !important; height: 96px !important; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--tc) 20%, transparent), transparent) !important; }
-html body .lb-tx > a.lb-tc:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 45%, transparent), 0 14px 26px -14px color-mix(in srgb, var(--tc) 70%, transparent) !important; }
-html body .lb-tx > a.lb-tc:active { transform: scale(.97); transition-duration: .08s; }
-.lb-tc-ic { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; color: #fff;
-  background: linear-gradient(150deg, color-mix(in srgb, var(--tc) 70%, #fff), var(--tc)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 6px 12px -6px color-mix(in srgb, var(--tc) 80%, transparent); transition: transform .3s cubic-bezier(.3, 1.4, .4, 1); }
-.lb-tc-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-html body .lb-tx > a.lb-tc:hover .lb-tc-ic { transform: rotate(-6deg) scale(1.06); }
-html body .lb-tx .lb-topic3-b { gap: 4px; width: 100%; }
-html body .lb-tx .lb-topic3-b b { font-size: 14.5px !important; line-height: 1.38; color: #172A45 !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-html body .lb-tx .lb-topic3-b small { font-size: 12.5px; color: #5F6B7E !important; line-height: 1.45; }
-html body .lb-tx .lb-topic3-n { margin-top: 2px; font-size: 11.5px !important; padding: 2px 9px !important; border-radius: 999px; color: color-mix(in srgb, var(--tc) 80%, #000) !important; background: color-mix(in srgb, var(--tc) 12%, #fff) !important; border: 0 !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 25%, transparent); }
-.lb-tc-chev { position: absolute; right: 13px; top: 18px; width: 7px; height: 7px; border-right: 2px solid color-mix(in srgb, var(--tc) 55%, #fff); border-top: 2px solid color-mix(in srgb, var(--tc) 55%, #fff); transform: rotate(45deg); transition: transform .2s; }
-html body .lb-tx > a.lb-tc:hover .lb-tc-chev { transform: translateX(2px) rotate(45deg); }
-/* เด่น: เต็มแถว แนวนอน ไอคอนใหญ่ */
-html body .lb-tx > a.lb-tc.is-feat { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; padding: 16px !important; border-radius: 22px;
-  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--tc) 22%, transparent), transparent 60%), linear-gradient(160deg, var(--tcl), #fff 75%) !important; }
-html body .lb-tx > a.lb-tc.is-feat .lb-tc-ic { width: 60px; height: 60px; border-radius: 18px; }
-html body .lb-tx > a.lb-tc.is-feat .lb-tc-ic svg { width: 30px; height: 30px; }
-html body .lb-tx > a.lb-tc.is-feat .lb-topic3-b b { font-size: 17.5px !important; }
-.lb-tc-go { position: absolute; right: 14px; bottom: 12px; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; color: color-mix(in srgb, var(--tc) 85%, #000); }
-.lb-tc-go svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
-html body .lb-tx > a.lb-tc.is-feat:hover .lb-tc-go svg { transform: translateX(3px); }
-html body .lb-tx > a.lb-tc.is-feat .lb-topic3-b { padding-bottom: 18px; }
-/* กว้าง (ใบเศษท้าย): แนวนอน */
-html body .lb-tx > a.lb-tc.is-wide { grid-column: 1 / -1; flex-direction: row; align-items: center; }
-html body .lb-tx > a.lb-tc.is-wide .lb-tc-chev { top: 50%; margin-top: -4px; }
-html body .lb-tx > a.lb-tc.is-wide .lb-topic3-b { padding-right: 18px; }
+html.lb-lib body .lb-tx > a.lb-tc.lb-topic3, html body .lb-tx > a.lb-tc.lb-topic3 { position: relative; display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start; gap: 12px; min-width: 0; min-height: 132px;
+  padding: 14px !important; border: 1px solid var(--lv-b) !important; border-radius: 14px !important; overflow: hidden; color: var(--lv-t);
+  background: var(--lv-card) !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 6px 16px -12px rgba(0, 0, 0, .6) !important;
+  transition: transform .18s ease, border-color .2s ease, background .2s ease; animation: lvIn .35s ease both; animation-delay: calc(var(--i, 0) * 30ms); -webkit-tap-highlight-color: transparent; }
+@keyframes lvIn { from { opacity: 0; transform: translateY(6px); } }
+html.lb-lib body .lb-tx > a.lb-tc.lb-topic3::before, html body .lb-tx > a.lb-tc.lb-topic3::before, html.lb-lib body .lb-tx > a.lb-tc.lb-topic3::after, html body .lb-tx > a.lb-tc.lb-topic3::after { content: none !important; display: none !important; }
+html.lb-lib body .lb-tx > a.lb-tc.lb-topic3:hover, html body .lb-tx > a.lb-tc.lb-topic3:hover { transform: translateY(-2px); border-color: rgba(255, 152, 40, .4) !important; background: var(--lv-card2) !important; }
+html.lb-lib body .lb-tx > a.lb-tc.lb-topic3:active, html body .lb-tx > a.lb-tc.lb-topic3:active { transform: scale(.98); transition-duration: .08s; }
+html body .lb-tx > a.lb-tc:focus-visible { outline: 2px solid var(--lv-or); outline-offset: 2px; }
+.lb-tc-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; color: var(--lv-or); background: rgba(255, 152, 40, .1); box-shadow: inset 0 0 0 1px rgba(255, 152, 40, .22); transition: transform .25s ease, background .2s; }
+.lb-tc-ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html body .lb-tx > a.lb-tc:hover .lb-tc-ic { transform: scale(1.06); background: rgba(255, 152, 40, .16); }
+html body .lb-tx .lb-topic3-b { display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; padding-right: 0; }
+html.lb-lib body .lb-tx .lb-topic3-b b, html body .lb-tx .lb-topic3-b b { padding-right: 0; font-size: 14.5px !important; font-weight: 700 !important; line-height: 1.4; color: var(--lv-t) !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html body .lb-tx .lb-topic3-b small { display: none !important; }
+html body .lb-tx .lb-topic3-n { align-self: flex-start; margin: auto 0 0 !important; padding: 2px 8px !important; border-radius: 6px !important; font-size: 11.5px !important; font-weight: 600 !important; color: var(--lv-m) !important; background: rgba(148, 163, 184, .1) !important; border: 0 !important; box-shadow: none !important; font-variant-numeric: tabular-nums; }
+.lb-tc-chev { position: absolute; right: 14px; top: 26px; width: 7px; height: 7px; border-right: 1.8px solid var(--lv-m); border-top: 1.8px solid var(--lv-m); transform: rotate(45deg); opacity: .7; transition: transform .2s, border-color .2s, opacity .2s; }
+html body .lb-tx > a.lb-tc:hover .lb-tc-chev { transform: translateX(2px) rotate(45deg); border-color: var(--lv-or); opacity: 1; }
+.lb-tc-go { display: none; }
 
-/* ---------- ประเภท: แถบเลือกแบบแคปซูล เลื่อนแนวนอน ---------- */
-html body .lb-seg { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 10px; padding: 5px; border-radius: 999px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity;
-  background: rgba(23, 42, 69, .05); box-shadow: inset 0 0 0 1px rgba(23, 42, 69, .07); }
+/* ---------- ประเภทกฎหมาย: ชิปเลื่อนแนวนอน ---------- */
+html.lb-lib body .lb-seg.lb-quick, html body .lb-seg { display: flex; flex-wrap: nowrap; gap: 8px; margin: 0 !important; padding: 0 0 2px !important; overflow-x: auto; scrollbar-width: none; background: none !important; box-shadow: none !important; border-radius: 0; scroll-snap-type: x proximity; }
 html body .lb-seg::-webkit-scrollbar { display: none; }
-html body .lb-seg .lb-chip { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 0 !important; border-radius: 999px; font-size: 13.5px; font-weight: 700; white-space: nowrap;
-  color: #4A5568 !important; background: transparent !important; box-shadow: none !important; transition: background .25s, color .25s, box-shadow .25s, transform .15s; -webkit-tap-highlight-color: transparent; }
-html body .lb-seg .lb-chip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
-html body .lb-seg .lb-chip .n { font-size: 11.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: rgba(23, 42, 69, .07); color: inherit; }
-html body .lb-seg .lb-chip:hover { color: #172A45 !important; background: rgba(255, 255, 255, .7) !important; }
-html body .lb-seg .lb-chip:active { transform: scale(.95); }
-html body .lb-seg .lb-chip.on { color: #2A1503 !important; background: linear-gradient(180deg, #FFC27A, #F7922F) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 14px -6px rgba(247, 146, 47, .6) !important; }
-html body .lb-seg .lb-chip.on .n { background: rgba(42, 21, 3, .14); }
+html body .lb-seg .lb-chip { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid var(--lv-b) !important; border-radius: 9px; font-size: 13px; font-weight: 600; white-space: nowrap;
+  color: var(--lv-m) !important; background: var(--lv-card) !important; box-shadow: none !important; transition: border-color .2s, color .2s, background .2s, transform .15s; -webkit-tap-highlight-color: transparent; }
+html body .lb-seg .lb-chip svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+html body .lb-seg .lb-chip .n { font-size: 11px; font-weight: 700; padding: 0 6px; border-radius: 5px; background: rgba(148, 163, 184, .12); color: inherit; line-height: 18px; }
+html body .lb-seg .lb-chip:hover { color: var(--lv-t) !important; border-color: var(--lv-b2) !important; }
+html body .lb-seg .lb-chip:active { transform: scale(.96); }
+html body .lb-seg .lb-chip.on { color: var(--lv-or) !important; border-color: rgba(255, 152, 40, .55) !important; background: rgba(255, 152, 40, .1) !important; box-shadow: 0 0 0 3px rgba(255, 152, 40, .08) !important; }
+html body .lb-seg .lb-chip.on .n { background: rgba(255, 152, 40, .18); }
 
-/* ---------- เพิ่มเข้าคลังล่าสุด: ใบแรกเด่น ที่เหลือกระชับ ---------- */
-html body .lb-lx { display: grid; gap: 8px; }
-html body .lb-lx > li.lb-brow.is-feat > a { position: relative; flex-wrap: wrap; padding: 18px 16px 16px 18px !important; border-radius: 22px !important; overflow: hidden;
-  background: radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--bk) 30%, transparent), transparent 60%), linear-gradient(160deg, #1E3355, #142540) !important; color: #fff !important;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 16px 32px -18px rgba(12, 24, 48, .7) !important; }
-html body .lb-lx > li.lb-brow.is-feat > a::before { content: attr(data-new); }
-html body .lb-lx > li.lb-brow.is-feat::before { content: attr(data-new); position: relative; z-index: 3; display: inline-block; margin: 0 0 -14px 16px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #2A1503; background: linear-gradient(180deg, #FFC27A, #F7922F); box-shadow: 0 4px 10px -4px rgba(247, 146, 47, .7); }
-html body .lb-lx > li.lb-brow.is-feat > a::before { content: none; }
-html body .lb-lx > li.lb-brow.is-feat .lb-brow-sp { display: none; }
-html body .lb-lx > li.lb-brow.is-feat .lb-brow-i { width: 56px; height: 56px; font-size: 28px; border-radius: 16px; background: rgba(255, 255, 255, .1) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
-html body .lb-lx > li.lb-brow.is-feat .lb-row-t { font-size: 17px; line-height: 1.4; color: #fff !important; font-weight: 800; }
-html body .lb-lx > li.lb-brow.is-feat .lb-row-m > span { background: rgba(255, 255, 255, .08) !important; color: #C9D3E0 !important; border-color: rgba(255, 255, 255, .12) !important; }
-html body .lb-lx > li.lb-brow.is-feat .lb-brow-go { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px; font-style: normal; font-size: 13px; font-weight: 800; color: #2A1503; background: linear-gradient(180deg, #FFC27A, #F7922F); }
-html body .lb-lx > li.lb-brow.is-feat .lb-brow-go::before { content: 'เปิดอ่าน '; }
-html body .lb-lx > li.lb-brow:not(.is-feat) > a { padding: 11px 12px !important; border-radius: 16px !important; }
-html body .lb-lx > li.lb-brow:not(.is-feat) .lb-row-t { font-size: 14.5px; }
-html body .lb-lx > li.lb-brow:not(.is-feat) .m-year { display: none; }
-html body .lb-lx > li.lb-brow > a { transition: transform .2s ease, box-shadow .2s ease; }
-html body .lb-lx > li.lb-brow > a:hover { transform: translateY(-2px); }
-html body .lb-lx > li.lb-brow > a:active { transform: scale(.985); }
+/* ---------- เพิ่มเข้าคลังล่าสุด: รายการเดียวมีเส้นคั่น ภาพย่อขนาดเท่ากัน ---------- */
+html body .lb-lx { display: block; border: 1px solid var(--lv-b); border-radius: 14px; overflow: hidden; background: var(--lv-card); }
+html.lb-lib body .lb-lx > li.lb-brow, html body .lb-lx > li.lb-brow { margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html body .lb-lx > li.lb-brow + li.lb-brow { border-top: 1px solid var(--lv-b) !important; }
+html.lb-lib body .lb-lx > li.lb-brow > a, html body .lb-lx > li.lb-brow > a { display: flex !important; align-items: center; gap: 12px; padding: 12px 14px !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; transform: none !important; transition: background .15s; }
+html body .lb-lx > li.lb-brow > a:hover { background: rgba(255, 255, 255, .03) !important; }
+html body .lb-lx > li.lb-brow > a:active { background: rgba(255, 255, 255, .05) !important; }
+html body .lb-lx .lb-brow-sp { display: none !important; }
+html.lb-lib body .lb-lx .lb-brow-i, html body .lb-lx .lb-brow-i { flex: none; width: 40px !important; height: 40px !important; border-radius: 10px !important; display: grid; place-items: center; font-size: 19px !important; background: rgba(148, 163, 184, .08) !important; border: 1px solid var(--lv-b) !important; box-shadow: none !important; }
+html body .lb-lx .lb-brow-b { flex: 1; min-width: 0; }
+html.lb-lib body .lb-lx .lb-row-t, html body .lb-lx .lb-row-t { font-size: 14.5px !important; font-weight: 700 !important; line-height: 1.4; color: var(--lv-t) !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+html body .lb-lx .lb-row-m { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; }
+html.lb-lib body .lb-lx .lb-row-m > span, html body .lb-lx .lb-row-m > span { padding: 0 !important; border: 0 !important; background: none !important; font-size: 12px !important; color: var(--lv-m) !important; box-shadow: none !important; }
+html body .lb-lx .lb-row-m > .m-type { color: var(--lv-or) !important; font-weight: 600; }
+html body .lb-lx .lb-row-m > .lb-brow-g { color: #9DB4D8 !important; }
+html body .lb-lx .lb-st { flex: none; font-size: 11px !important; }
+html body .lb-lx .lb-brow-go { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-style: normal; font-size: 17px; color: var(--lv-m); background: rgba(148, 163, 184, .08); transition: color .2s, background .2s, transform .2s; }
+html body .lb-lx > li.lb-brow > a:hover .lb-brow-go { color: var(--lv-or); background: rgba(255, 152, 40, .1); transform: translateX(2px); }
+@media (max-width: 559.98px) { html body .lb-lx .lb-st { display: none; } }
 
-/* ---------- โหมดมืด ---------- */
-html.gd-dark body .lb-sec-x > h2 small { color: #93A2B8; }
-html.gd-dark body .lb-tx > a.lb-tc { --tcl: color-mix(in srgb, var(--tc) 18%, #13223A); background: linear-gradient(160deg, var(--tcl), #13223A 75%) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 30%, rgba(255, 255, 255, .06)), 0 8px 18px -12px rgba(0, 0, 0, .7) !important; }
-html.gd-dark body .lb-tx > a.lb-tc.is-feat { background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--tc) 28%, transparent), transparent 60%), linear-gradient(160deg, var(--tcl), #13223A 80%) !important; }
-html.gd-dark body .lb-tx > a.lb-tc:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 55%, transparent), 0 14px 26px -14px rgba(0, 0, 0, .8) !important; }
-html.gd-dark body .lb-tx .lb-topic3-b b { color: #F1F5FA !important; }
-html.gd-dark body .lb-tx .lb-topic3-b small { color: #A7B5C8 !important; }
-html.gd-dark body .lb-tx .lb-topic3-n { color: color-mix(in srgb, var(--tc) 35%, #fff) !important; background: color-mix(in srgb, var(--tc) 18%, transparent) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 35%, transparent); }
-html.gd-dark .lb-tc-chev { border-color: color-mix(in srgb, var(--tc) 40%, #fff); }
-html.gd-dark .lb-tc-go { color: color-mix(in srgb, var(--tc) 35%, #fff); }
-html.gd-dark body .lb-seg { background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
-html.gd-dark body .lb-seg .lb-chip { color: #A9B8CD !important; }
-html.gd-dark body .lb-seg .lb-chip:hover { color: #fff !important; background: rgba(255, 255, 255, .06) !important; }
-html.gd-dark body .lb-seg .lb-chip .n { background: rgba(255, 255, 255, .08); }
-html.gd-dark body .lb-seg .lb-chip.on { color: #2A1503 !important; }
-html.gd-dark body .lb-seg .lb-chip.on .n { background: rgba(42, 21, 3, .14); }
+/* ---------- โหมดสว่าง: โครงเดียวกัน สีอ่อน ---------- */
+html:not(.gd-dark) { --lv-card: #FFFFFF; --lv-card2: #FFFBF6; --lv-t: #172A45; --lv-m: #64748B; --lv-b: rgba(23, 42, 69, .1); --lv-b2: rgba(23, 42, 69, .18); --lv-or: #E8800F; }
+html:not(.gd-dark) body .lb-tx > a.lb-tc.lb-topic3 { box-shadow: 0 1px 2px rgba(23, 42, 69, .04), 0 6px 16px -12px rgba(23, 42, 69, .25) !important; }
 
 /* ---------- จอใหญ่ ---------- */
-@media (min-width: 720px) {
-  html body .lb-tx { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  html body .lb-tx > a.lb-tc.is-feat { grid-column: span 2; grid-row: span 2; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 22px !important; }
-  html body .lb-tx > a.lb-tc.is-feat .lb-tc-ic { width: 72px; height: 72px; border-radius: 22px; margin-bottom: auto; }
-  html body .lb-tx > a.lb-tc.is-feat .lb-tc-ic svg { width: 36px; height: 36px; }
-  html body .lb-tx > a.lb-tc.is-feat .lb-topic3-b b { font-size: 22px !important; }
-  html body .lb-tx > a.lb-tc.is-feat .lb-topic3-b small { font-size: 14px; }
-  html body .lb-tx > a.lb-tc.is-wide { grid-column: auto; flex-direction: column; align-items: flex-start; }
-  html body .lb-tx > a.lb-tc.is-wide .lb-topic3-b small { display: none; }
-  html body .lb-tx > a.lb-tc.is-wide .lb-tc-chev { top: 18px; margin-top: 0; }
-  html body .lb-lx { grid-template-columns: 1fr 1fr; gap: 10px; }
-  html body .lb-lx > li.lb-brow.is-feat { grid-column: 1 / -1; }
-}
+@media (min-width: 720px) { html body .lb-tx { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } html body .lb-tx .lb-topic3-b small { display: block !important; font-size: 12.5px; line-height: 1.45; color: var(--lv-m) !important; } html.lb-lib body .lb-tx > a.lb-tc.lb-topic3, html body .lb-tx > a.lb-tc.lb-topic3 { min-height: 156px; padding: 16px !important; } }
 @media (min-width: 1100px) { html body .lb-tx { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 359.98px) { html body .lb-tx { gap: 8px; } html body .lb-tx > a.lb-tc { padding: 12px 11px !important; } html body .lb-tx .lb-topic3-b b { font-size: 13.5px !important; } .lb-tc-ic { width: 38px; height: 38px; } }
-@media (prefers-reduced-motion: reduce) { html body .lb-tx > a.lb-tc { animation: none; transition: none; } html body .lb-seg .lb-chip, html body .lb-lx > li.lb-brow > a { transition: none; } }
-/* ชนะกฎโหมดมืดเดิมของคลัง (html.gd-dark.lb-lib …) */
-html.lb-lib body .lb-tx > a.lb-tc.lb-topic3, html body .lb-tx > a.lb-tc.lb-topic3 { border: 0 !important; flex-direction: column !important; align-items: flex-start !important; }
-html.lb-lib body .lb-tx > a.lb-tc.lb-topic3::before, html body .lb-tx > a.lb-tc.lb-topic3::before { content: none !important; display: none !important; }
-html.lb-lib body .lb-tx > a.lb-tc.lb-topic3.is-feat, html.lb-lib body .lb-tx > a.lb-tc.lb-topic3.is-wide, html body .lb-tx > a.lb-tc.lb-topic3.is-feat, html body .lb-tx > a.lb-tc.lb-topic3.is-wide { flex-direction: row !important; align-items: center !important; }
-html.lb-lib body .lb-tx .lb-topic3-b b { padding-right: 14px; }
-html.gd-dark.lb-lib body .lb-tx > a.lb-tc.lb-topic3 { background: linear-gradient(160deg, var(--tcl), #13223A 75%) !important; }
-html.gd-dark.lb-lib body .lb-tx > a.lb-tc.lb-topic3.is-feat { background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--tc) 28%, transparent), transparent 60%), linear-gradient(160deg, var(--tcl), #13223A 80%) !important; }
-html.gd-dark.lb-lib body .lb-seg.lb-quick { background: rgba(255, 255, 255, .04) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
-html.lb-lib body .lb-seg.lb-quick { margin-left: 0; margin-right: 0; padding: 5px; }
-@media (min-width: 720px) {
-  html.lb-lib body .lb-tx > a.lb-tc.lb-topic3.is-feat, html body .lb-tx > a.lb-tc.lb-topic3.is-feat { flex-direction: column !important; align-items: flex-start !important; }
-  html.lb-lib body .lb-tx > a.lb-tc.lb-topic3.is-wide, html body .lb-tx > a.lb-tc.lb-topic3.is-wide { flex-direction: column !important; align-items: flex-start !important; }
-}
-/* คอม 4 คอลัมน์: ใบท้ายขยายเติมแถวสุดท้ายให้เต็ม ไม่เหลือช่องว่าง */
-@media (min-width: 1100px) { html body .lb-tx > a.lb-tc.d2 { grid-column: span 2; } html body .lb-tx > a.lb-tc.d4 { grid-column: 1 / -1; } }
+@media (max-width: 359.98px) { html body .lb-tx { gap: 8px; } html.lb-lib body .lb-tx > a.lb-tc.lb-topic3, html body .lb-tx > a.lb-tc.lb-topic3 { padding: 12px !important; min-height: 120px; } html body .lb-tx .lb-topic3-b b { font-size: 13.5px !important; } }
+@media (prefers-reduced-motion: reduce) { html body .lb-tx > a.lb-tc { animation: none; transition: none; } }

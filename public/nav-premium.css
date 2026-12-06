@@ -82,3 +82,8 @@ html body .gd-subnav .gd-theme svg, html body .lb-subnav .gd-theme svg { color: 
 html body .gd-subnav .gd-theme:hover svg, html body .lb-subnav .gd-theme:hover svg { transform: rotate(25deg) scale(1.08); }
 html body .gd-subnav .gd-theme svg, html body .gd-subnav .gd-theme svg * { fill: none !important; stroke: #FFC069 !important; }
 html body .gd-subnav .gd-theme svg circle { fill: rgba(255, 192, 105, .25) !important; }
+/* v5: ตัวชี้เมนูที่เลือก — ส้มนุ่มขึ้น เรืองน้อยลง (ไม่แสบตา) */
+html body .np-ind { background: linear-gradient(180deg, #FFA43E 0%, #F28C1F 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 0 0 1px rgba(255, 170, 80, .35), 0 4px 12px -4px rgba(255, 152, 40, .55) !important; }
+html body .np-ind::before { opacity: .55; }
+html body .np-seg > a.np-a { height: 36px; font-size: 13.5px !important; }
+html body .np-seg { border-radius: 14px; } html body .np-ind { border-radius: 10px; } html body .np-seg::before { border-radius: 14px 14px 0 0; }
