@@ -3326,6 +3326,44 @@ RECIPES[:0] = [
  ('sme-rehab-petition', 'sphearing', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + balance2(132, 116), 132, 1.15) + sign2(226, 'ศาลดู', 'สุจริต + แผนเข้าเกณฑ์', '#2e8a6a')),
 ]
 
+# ชุด v50 (เรื่อง 370–376)
+def handsup(x, y=146):
+    g = ''
+    for i in range(4):
+        cx = x - 36 + i * 24
+        g += f'<path d="M{cx} {y}v-{40+(i%2)*8}" stroke="{("#f2c8a0", "#d8a878", "#e8b890", "#c89068")[i]}" stroke-width="7" stroke-linecap="round"/><circle cx="{cx}" cy="{y-44-(i%2)*8}" r="5.4" fill="{("#f2c8a0", "#d8a878", "#e8b890", "#c89068")[i]}"/>'
+    return g + f'<rect x="{x-46}" y="{y-14}" width="92" height="14" rx="3" fill="#5a6a8a"/><text x="{x}" y="{y-4}" font-size="6" text-anchor="middle" fill="#fff">ยกมือ?</text>'
+def threeverdict(x, y=116):
+    cs = (('ยก', '#c0392b'), ('เต็ม', '#2e8a6a'), ('บางส่วน', '#e07f1f'))
+    return ''.join(f'<g filter="{SH}"><rect x="{x-36+i*25}" y="{y-22}" width="22" height="20" rx="2" fill="{c}"/></g><text x="{x-25+i*25}" y="{y-9}" font-size="5.4" text-anchor="middle" fill="#fff" font-weight="700">{t}</text>' for i, (t, c) in enumerate(cs))
+def votebooth(x, y=146):
+    return (shadow(x, y, 26, .14) + f'<rect x="{x-26}" y="{y-86}" width="52" height="86" fill="#3d5a8a"/><rect x="{x-22}" y="{y-80}" width="44" height="80" fill="#e8eef6"/>'
+            f'<path d="M{x-22} {y-80}q6 30 2 80h-2zM{x+22} {y-80}q-6 30-2 80h2z" fill="#c0392b"/>' + ''.join(f'<path d="M{x-16+i*8} {y-80}q2 40 0 80" stroke="#a83228" stroke-width="1" fill="none"/>' for i in range(5))
+            + f'<path d="M{x-22} {y-80}h44" stroke="#c0392b" stroke-width="6"/><rect x="{x-20}" y="{y-98}" width="40" height="12" rx="2" fill="#2e8a6a"/><text x="{x}" y="{y-89.6}" font-size="6.4" text-anchor="middle" fill="#fff" font-weight="700">ลงคะแนนลับ</text>')
+RECIPES[:0] = [
+ ('bankrupt-business-continue', 'bcnews', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + newspaper(132, 116, 'พิทักษ์ทรัพย์'), 132, 1.15) + sign2(226, 'มีผลทันที', 'ตั้งแต่วันพิทักษ์ทรัพย์', '#c0392b')),
+ ('bankrupt-business-continue', 'bcmanager', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(228, 146, 70) + nameplate(216, 116, 'ผู้จัดการ') + keyonring(250, 116), 228, 1.0) + sign2(124, 'คนจัดการร้าน', 'เจ้าพนักงาน / ผู้จัดการ', '#3d7ea6')),
+ ('bankrupt-business-continue', 'bcsafe', (-20, 380), lambda: BG('outdoor', 'L') + big(stall(124), 124, 1.0) + sign2(226, 'ส่งของต่อ', 'ถามอำนาจ เก็บเงินไว', '#2e8a6a')),
+ ('company-debenture-preferred', 'cdbond', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + sharecerts(132, 116), 132, 1.2) + sign2(226, 'บริษัทจำกัด', 'ออกหุ้นกู้ไม่ได้', '#c0392b')),
+ ('company-debenture-preferred', 'cdoffer', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(228, 146, 70) + doc2(218, 84, 'หนังสือชี้ชวน', '#3d7ea6') + stamp(250, 116, '#3d7ea6'), 228, 1.0) + sign2(124, 'หนังสือเสนอขาย', 'ลงวันที่ + กรรมการเซ็น', '#3d7ea6')),
+ ('company-debenture-preferred', 'cdpref', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + lockedfile(132, 116), 132, 1.2) + sign2(226, 'หุ้นบุริมสิทธิ', 'ห้ามแก้ภายหลัง', '#7a5ab0')),
+ ('bankrupt-vs-enforcement', 'beauction', (-20, 380), lambda: BG('outdoor', 'L') + big(auctionsign(126), 126, 1.05) + sign2(226, 'ขายยังไม่บริบูรณ์', 'ยันกองทรัพย์ไม่ได้', '#c0392b')),
+ ('bankrupt-vs-enforcement', 'behold', (-20, 380), lambda: BG('warehouse', 'R') + big(sealedcrates(214), 214, 1.0) + sign2(124, 'ยึดแล้วยังไม่ขาย', 'ส่งต่อเจ้าพนักงาน', '#e07f1f')),
+ ('bankrupt-vs-enforcement', 'berace', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + gavel(124, 116) + shield(156, 112, '#2e8a6a'), 132, 1.15) + sign2(226, 'ขายบริบูรณ์ก่อน', '= ปลอดภัย', '#2e8a6a')),
+ ('bankrupt-composition-vote', 'bcvote', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + envelopes3(132), 132, 1.15) + sign2(226, 'ไปประชุมไม่ได้', 'โหวตเป็นหนังสือ', '#3d7ea6')),
+ ('bankrupt-composition-vote', 'bccourt', (-20, 380), lambda: BG('outdoor', 'R') + big(courtfront(218, 146, 96), 218, 0.95) + sign2(124, 'โหวตรับแล้ว', 'ยังค้านต่อศาลได้', '#e07f1f')),
+ ('bankrupt-composition-vote', 'bcafter', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'สัญญาค้ำ', '#7a5ab0') + keyonring(156, 116), 132, 1.12) + sign2(226, 'ประนอมหนี้แล้ว', 'ผู้ค้ำไม่หลุด', '#7a5ab0')),
+ ('proxy-form-secret-ballot', 'pbform', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'ใบมอบฉันทะ'), 126, 1.05) + sign2(226, 'ใบมอบฉันทะ', 'วันที่ + ลายเซ็น + 3 รายการ', '#3d7ea6')),
+ ('proxy-form-secret-ballot', 'pbvote', (-20, 380), lambda: BG('condo', 'R') + big(votebooth(222), 222, 1.0) + sign2(124, 'ไม่เชื่อผลยกมือ', 'ขอลงคะแนนลับได้', '#7a5ab0')),
+ ('proxy-form-secret-ballot', 'pbprep', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + ballotbox(122, 116) + doc2(154, 80, 'มอบฉันทะ', '#2e8a6a'), 132, 1.12) + sign2(226, 'เตรียมใบมอบฉันทะ', 'ขอคะแนนลับให้ทัน', '#2e8a6a')),
+ ('bankrupt-claim-rent-interest', 'brrent', (-20, 380), lambda: BG('outdoor', 'L') + big(stall(124, 146, '#3d7ea6'), 124, 1.0) + sign2(226, 'ค่าเช่าแผง', 'คิดถึงวันพิทักษ์', '#3d7ea6')),
+ ('bankrupt-claim-rent-interest', 'brinterest', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + downchart(218, 116), 218, 1.15) + sign2(124, 'ดอกเบี้ยหลังพิทักษ์', 'ขอไม่ได้', '#c0392b')),
+ ('bankrupt-claim-rent-interest', 'brprep', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + calc(120, 104) + receiptlong(154, 116), 132, 1.15) + sign2(226, 'คิดยอดหนี้', 'ถึงวันพิทักษ์ทรัพย์', '#e07f1f')),
+ ('bankrupt-claim-objection', 'bocheck', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + magnifier2(132, 116), 132, 1.15) + sign2(226, 'ไปวันตรวจคำขอ', 'โต้แย้งได้', '#3d7ea6')),
+ ('bankrupt-claim-objection', 'boresult', (-20, 380), lambda: BG('court', 'R') + big(teaktable(218, 146, 70) + threeverdict(218, 116), 218, 1.2) + sign2(124, 'เจ้าพนักงานสั่ง', 'ยก / เต็ม / บางส่วน', '#7a5ab0')),
+ ('bankrupt-claim-objection', 'boprep', (-20, 380), lambda: BG('home', 'L') + big(daydial(128, '14', 'วัน', 146, '#e07f1f'), 128, 1.3) + sign2(226, 'รวมหลักฐาน', 'คัดค้านใน 14 วัน', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
