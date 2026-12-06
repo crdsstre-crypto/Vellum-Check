@@ -430,19 +430,21 @@
         lastFocus = btn; removeSheet(); lastFocus = btn;
         const bg = document.createElement('div'); bg.className = 'gd-sheet-bg sf-bg';
         bg.innerHTML = `<div class="gd-sheet sf" role="dialog" aria-modal="true" aria-labelledby="sf-t"><div class="gd-grab" aria-hidden="true"></div>
-          <div class="gd-sheet-h"><h2 id="sf-t">ตัวกรองผลการค้นหา</h2><button class="gd-x" type="button" aria-label="ปิด">✕</button></div>
+          <div class="gd-sheet-h"><span class="sf-hi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><h2 id="sf-t">ตัวกรองผลการค้นหา</h2><button class="gd-x" type="button" aria-label="ปิด">✕</button></div>
           <form class="sf-form">
             <fieldset><legend>เรียงตาม</legend><div class="sf-row">${radio('sort', '', 'ความเกี่ยวข้อง', sSort)}${radio('sort', 'latest', 'อัปเดตล่าสุด', sSort)}</div></fieldset>
-            <fieldset><legend>ประเภทเนื้อหา</legend><div class="sf-col">${TYPES.map(([k2, l]) => radio('type', k2, l, sType, k2 === '' ? (T.problem || 0) + (T.know || 0) : T[k2] || 0)).join('')}</div></fieldset>
+            <fieldset><legend>ประเภทเนื้อหา</legend><div class="sf-col">${TYPES.map(([k2, l]) => radio('type', k2, `<i class="sf-ti" aria-hidden="true">${{ '': '✦', problem: '⚖️', know: '💡', doc: '📄', law: '📜', qa: '💬' }[k2] || ''}</i>${l}`, sType, k2 === '' ? (T.problem || 0) + (T.know || 0) : T[k2] || 0)).join('')}</div></fieldset>
             <fieldset><legend>หมวดหมู่</legend><div class="sf-col">${radio('cat', '', 'ทุกหมวด', cat)}${f.cats.map(c => radio('cat', c.name, `${c.icon ? esc(c.icon) + ' ' : ''}${esc(c.name)}`, cat, c.count)).join('')}</div></fieldset>
             <fieldset><legend>วันที่อัปเดต</legend><div class="sf-row wrap">${DATES.map(([v, l]) => radio('since', v, l, curDate)).join('')}</div></fieldset>
             <div class="sf-act"><button type="button" class="sf-reset">ล้างตัวกรอง</button><button type="submit" class="sf-go">ดูผลลัพธ์</button></div>
           </form></div>`;
         const form = bg.querySelector('form');
         form.addEventListener('submit', e => { e.preventDefault(); const v = new FormData(form); sSort = v.get('sort') || ''; sType = v.get('type') || ''; sSince = v.get('since') || ''; cat = v.get('cat') || ''; chips.forEach(x => { const on = x.dataset.cat === cat; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); closeSheet(); sReload(); });
-        bg.querySelector('.sf-reset').addEventListener('click', () => { form.querySelectorAll('input[value=""]').forEach(x => { x.checked = true; }); });
+        const sfSync = () => { let n = 0; form.querySelectorAll('fieldset').forEach(fs => { const on = !!fs.querySelector('input:checked:not([value=""])'); fs.classList.toggle('sf-on', on); if (on) n++; }); const g = form.querySelector('.sf-go'); g.dataset.n = n ? toTh(n) : ''; form.querySelector('.sf-reset').disabled = !n; };
+        form.addEventListener('change', sfSync);
+        bg.querySelector('.sf-reset').addEventListener('click', () => { form.querySelectorAll('input[value=""]').forEach(x => { x.checked = true; }); sfSync(); });
         bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.gd-x')) closeSheet(); });
-        document.body.appendChild(bg); document.addEventListener('keydown', onKey); bg.querySelector('.gd-x').focus();
+        document.body.appendChild(bg); sfSync(); document.addEventListener('keydown', onKey); bg.querySelector('.gd-x').focus();
       }
       // ประวัติการค้นหา (เก็บเฉพาะในเครื่องนี้ ล้างได้)
       const HKEY = 'gdSearchHist';

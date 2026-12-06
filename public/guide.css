@@ -4348,5 +4348,21 @@ html.gd-dark .gd-sheet.sf .sf-opt::before { border-color: rgba(160, 175, 220, .3
   background: linear-gradient(transparent, var(--f-bg) 26%) !important; border: 0 !important; }
 .gd-sheet.sf .sf-reset { height: 50px; border-radius: 16px !important; font: inherit; font-weight: 700; cursor: pointer; border: 1px solid var(--f-ln) !important; background: var(--f-op) !important; color: var(--f-tx) !important; }
 .gd-sheet.sf .sf-go { height: 50px; border-radius: 16px !important; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; border: 0 !important; color: #2A1606 !important; background: linear-gradient(135deg, #FFB25E, #E8791A) !important; box-shadow: 0 12px 24px -12px rgba(232, 121, 26, .9); }
-.gd-sheet.sf .gd-sheet-h { margin-bottom: 14px; } .gd-sheet.sf .sf-opt span { overflow-wrap: anywhere; }
+.gd-sheet.sf .gd-sheet-h { margin-bottom: 14px; } .gd-sheet.sf .sf-opt span { overflow-wrap: normal; word-break: normal; }
 @media (min-width: 700px) { .gd-sheet.sf { width: min(560px, calc(100vw - 32px)) !important; max-width: none !important; } }
+/* v254 ตัวกรอง: ไอคอนหัว, ไอคอนประเภท, จุดบอกกลุ่มที่ตั้งค่าไว้, ตัวนับบนปุ่ม */
+.gd-sheet.sf .gd-sheet-h { display: grid !important; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 12px; }
+.gd-sheet.sf .sf-hi { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; color: #fff; background: linear-gradient(145deg, #FFB25E, #E8791A); box-shadow: 0 8px 18px -8px rgba(232, 121, 26, .8); }
+.gd-sheet.sf .sf-hi svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.gd-sheet.sf .sf-ti { display: inline-block; width: 20px; margin-right: 4px; font-style: normal; text-align: center; color: #E8791A; }
+.gd-sheet.sf legend::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(127, 139, 166, .4); transition: background .2s, box-shadow .2s; }
+.gd-sheet.sf fieldset.sf-on legend { color: #C2610F !important; } html.gd-dark .gd-sheet.sf fieldset.sf-on legend { color: #FFB35C !important; }
+.gd-sheet.sf fieldset.sf-on legend::before { background: #E8791A; box-shadow: 0 0 0 4px rgba(232, 121, 26, .18); }
+.gd-sheet.sf .sf-go { position: relative; }
+.gd-sheet.sf .sf-go:not([data-n=""])::after { content: attr(data-n); position: absolute; top: -8px; right: -6px; min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border-radius: 999px; font-size: 12px; font-weight: 800; color: #fff; background: #18233A; border: 2px solid var(--f-bg); }
+.gd-sheet.sf .sf-reset:disabled { opacity: .45; cursor: default; }
+.gd-sheet.sf .sf-opt { transition: border-color .18s, background .18s, transform .12s, box-shadow .18s; }
+@media (hover: hover) { .gd-sheet.sf .sf-opt:not(.zero):hover { border-color: rgba(232, 121, 26, .4) !important; transform: translateY(-1px); } }
+@media (prefers-reduced-motion: no-preference) { .gd-sheet.sf .sf-opt:has(input:checked)::before { animation: sfPop .25s ease-out; } }
+@keyframes sfPop { 50% { transform: scale(1.25); } }
+.gd-sheet.sf .sf-opt span:has(> .sf-ti) { display: flex; align-items: flex-start; gap: 6px; } .gd-sheet.sf .sf-ti { flex: none; margin: 0; width: 18px; }
