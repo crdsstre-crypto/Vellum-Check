@@ -77,8 +77,8 @@
       "panel": {
         "scene": "w30report",
         "mood": "thumb+relief+cal+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขึ้นทะเบียน **รายงานตัวทุกเดือน**"
       },
       "items": [

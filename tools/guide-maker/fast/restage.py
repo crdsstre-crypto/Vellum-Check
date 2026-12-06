@@ -5205,6 +5205,33 @@ RECIPES[:0] = [
  ('ss-old-age-pension-or-lump', 'w31lump', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + coinstacks(184, 118) + label(214, 100, 'ก้อนเดียว', bg='#3d7ea6', fg='#fff', fs=6), 194, 0.95) + sign2(284, 'ส่งไม่ครบ 180', 'ได้บำเหน็จก้อนเดียว', '#3d7ea6')),
 ]
 
+# ชุด v101 (เรื่อง 130–133)
+def brokenfence(x, y=146):
+    return (fence(x-46, x+46, y, '#d8b888') + f'<path d="M{x+6} {y-30}l8 10l-6 8l10 12" stroke="#c0392b" stroke-width="2.2" fill="none"/><path d="M{x+16} {y-2}l8-4l3 4z" fill="#b8986a"/>'
+            + label(x-20, y-38, 'ส่วนที่ได้', bg='#7a5ab0', fg='#fff', fs=5.6) + label(x+24, y-38, 'ชำรุด', bg='#c0392b', fg='#fff', fs=5.6))
+RECIPES[:0] = [
+ ('usufruct-costs-repairs', 'ktbills', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'ภาษีที่ดิน', '#3d7ea6') + receiptlong(258, 118), 240, 1.1) + sign2(124, 'ระหว่างมีสิทธิ', 'ผู้ทรงสิทธิจ่ายภาษี', '#3d7ea6')),
+ ('usufruct-costs-repairs', 'ktkeys', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(194, 146, 64) + bigkey(190, 118, 'ใช้ตามปกติ'), 194, 0.9) + sign2(284, 'เสื่อมเพราะใช้ตามควร', 'ไม่ต้องชดใช้', '#2e8a6a')),
+ ('teen-worker-wage-paid-to-parent', 'twdeposit', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + cashstack(116, 118, '฿') + label(140, 90, 'ห้ามเก็บประกัน', bg='#c0392b', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'ลูกจ้างเด็ก', 'ห้ามเรียกเงินประกัน', '#c0392b')),
+ ('teen-worker-wage-paid-to-parent', 'twbank', (-20, 380), lambda: BG('outdoor', 'R') + big(atm(242) + label(242, 70, 'บัญชีเด็ก', bg='#2e8a6a', fg='#fff', fs=6), 242, 1.0) + sign2(124, 'ค่าจ้าง', 'จ่ายให้เด็กโดยตรง', '#2e8a6a')),
+ ('teen-worker-wage-paid-to-parent', 'twready', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + bankbook(108, 86) + label(142, 96, 'ชื่อเด็ก', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'เปิดบัญชี', 'ชื่อเด็กเอง', '#3d7ea6')),
+ ('co-owner-partition-debts', 'fmtable', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + coinstacks(232, 118) + label(256, 94, 'หักส่วนน้อง', bg='#e07f1f', fg='#fff', fs=5.6), 240, 1.15) + sign2(124, 'น้องติดเงินพี่', 'หักจากส่วนน้องก่อน', '#e07f1f')),
+ ('co-owner-partition-debts', 'fmfence', (-20, 380), lambda: BG('outdoor', 'L') + big(brokenfence(194), 194, 1.0) + sign2(284, 'ส่วนที่ได้ชำรุด', 'คนอื่นรับผิดเหมือนผู้ขาย', '#7a5ab0')),
+ ('equal-pay-women-same-job', 'epshelf', (-20, 380), lambda: BG('warehouse', 'L') + big(groceryshelf(124) + label(124, 40, 'งานเดียวกัน', bg='#2e8a6a', fg='#fff', fs=6), 124, 0.9) + sign2(226, 'งานเท่ากัน', 'จ่ายเท่ากัน', '#2e8a6a')),
+ ('equal-pay-women-same-job', 'eplog', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 64) + doc2(108, 86, 'ยอดงาน ชาย', '#3d7ea6') + doc2(140, 86, 'ยอดงาน หญิง', '#e07f1f'), 124, 1.05) + sign2(226, 'จดยอดงาน', 'รายวันเทียบกัน', '#3d7ea6')),
+ ('ss-unemployment-benefit-conditions', 'w30months', (-20, 380), lambda: BG('gov', 'L') + big(daydial(124, '6', 'เดือน', 146, '#3d7ea6'), 124, 1.1) + sign2(226, 'ว่างงาน', 'ต้องส่งครบ 6 เดือน', '#3d7ea6')),
+ ('ss-unemployment-benefit-conditions', 'w30fired', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + torndoc(222, 84) + label(254, 96, 'ผิดร้ายแรง', bg='#c0392b', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'ถูกไล่ออกเพราะผิด', 'ไม่ได้เงินทดแทน', '#c0392b')),
+ ('ss-unemployment-benefit-conditions', 'w30report', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(194, 146, 64) + sso_card(184, 118) + label(212, 100, 'ทุกเดือน', bg='#2e8a6a', fg='#fff', fs=6), 194, 0.9) + sign2(284, 'ขึ้นทะเบียนแล้ว', 'รายงานตัวทุกเดือน', '#2e8a6a')),
+ ('factory-fire-no-75-pay', 'ffash', (-20, 380), lambda: BG('warehouse', 'R') + big(warehouse_fire(206) + label(241, 66, 'เหตุสุดวิสัย?', bg='#c0392b', fg='#fff', fs=6), 241, 1.0) + sign2(124, 'อ้างเหตุสุดวิสัย', 'ต้องพิสูจน์', '#c0392b')),
+ ('factory-fire-no-75-pay', 'ffwait', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ประกาศหยุดงาน', '#3d7ea6') + stamp(146, 116, '#3d7ea6'), 124, 1.05) + sign2(226, 'ขอให้ประกาศ', 'เป็นหนังสือ', '#3d7ea6')),
+ ('possession-presumptions', 'qcfield', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot2(124, 100, 'ครอบครองอยู่'), 124, 1.0) + sign2(226, 'ผู้ครอบครอง', 'สันนิษฐานว่าสุจริต', '#2e8a6a')),
+ ('possession-presumptions', 'qcoffice', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + pinkbook(232, 118) + label(256, 96, 'มีชื่อ', bg='#3d7ea6', fg='#fff', fs=6.5), 240, 1.15) + sign2(124, 'มีชื่อในทะเบียน', 'สันนิษฐานว่ามีสิทธิ', '#3d7ea6')),
+ ('possession-presumptions', 'qcshed', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + handcuffs(182, 118) + hourglass(212, 118), 194, 0.9) + sign2(284, 'ได้มาโดยทำผิด', 'รอพ้นอายุความอาญา', '#c0392b')),
+ ('ss-maternity-benefit-claim', 'w29months', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + babybottle(108, 118) + sso_card(138, 118) + label(124, 84, 'ส่งครบ 5 เดือน', bg='#e07f1f', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ใช้สิทธิคลอด', 'ต้องส่งครบ 5 เดือน', '#e07f1f')),
+ ('ss-maternity-benefit-claim', 'w29husband', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + sso_card(230, 118) + babybottle(258, 118), 240, 1.15) + sign2(124, 'ภรรยาไม่มีสิทธิ', 'สามีใช้แทนได้', '#3d7ea6')),
+ ('ss-maternity-benefit-claim', 'w29allowance', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + coinstacks(184, 118) + label(212, 100, '50% · 90 วัน', bg='#2e8a6a', fg='#fff', fs=5.6), 194, 0.95) + sign2(284, 'หยุดงานคลอด', 'ได้ 50% 90 วัน', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
