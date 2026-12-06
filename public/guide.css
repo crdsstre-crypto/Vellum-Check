@@ -4258,3 +4258,17 @@ html.gd-dark .sr-end-a .sr-chip { background: rgba(255, 255, 255, .05); border-c
   html body .gd-res .sr-list > .sr-card:first-child:hover .sr-thumb .sr-timg { transform: scale(.94) !important; }
   html body .gd-res .sr-thumb { overflow: hidden !important; }
 }
+/* v247 แก้มือถือ: แถวหมวด/ป้ายในการ์ดผลค้นหาไม่บีบ, เส้นขาวใต้การ์ดโหมดมืด, ไฮไลต์คำค้นแบบปากกาเน้น */
+body .sr-cat { flex-wrap: wrap !important; align-items: center; row-gap: 5px; column-gap: 6px; }
+body .sr-cat > *, body .sr-cat .sr-doc, body .sr-cat .sr-why, body .sr-cat .sr-st { white-space: nowrap; flex: none; }
+body .sr-cat .sr-doc { display: inline-flex; align-items: center; height: auto; min-height: 0; padding: 1px 9px; border-radius: 999px; font-size: 11px; line-height: 1.6; margin-left: 0; }
+body .sr-cat .sr-why, body .sr-cat .sr-st { margin-left: 0; }
+html.gd-dark body .sr-card { box-shadow: 0 14px 32px -24px rgba(0, 0, 0, .6) !important; }
+html body mark.sr-hl { padding: 0 1px !important; border-radius: 3px; color: inherit !important; font-weight: 800; background: linear-gradient(transparent 58%, rgba(255, 178, 94, .55) 0) !important; box-shadow: none !important; }
+html.gd-dark body mark.sr-hl { color: #FFE2C2 !important; background: linear-gradient(transparent 58%, rgba(242, 154, 62, .38) 0) !important; }
+@media (max-width: 1023px) {
+  body .sr-card .sr-cat { font-size: 12.5px; }
+  body .sr-list > .sr-card:not(:first-child) .sr-why { border-color: transparent !important; background: transparent !important; padding-left: 0; color: #8E9AB5; }
+  html:not(.gd-dark) body .sr-list > .sr-card:not(:first-child) .sr-why { color: #6B7486; }
+  body .sr-card .sr-admin { padding-top: 6px; }
+}
