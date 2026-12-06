@@ -77,8 +77,8 @@
       "panel": {
         "scene": "n39long",
         "mood": "palm+firm+cal+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ซ่อมนานเกินควร **เลิกเช่าได้**"
       },
       "items": [

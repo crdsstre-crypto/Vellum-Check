@@ -82,8 +82,8 @@
       "panel": {
         "scene": "n38check",
         "mood": "palm+firm+pen+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขอดู **สัญญาเช่าและเงินประกัน**"
       },
       "items": [
