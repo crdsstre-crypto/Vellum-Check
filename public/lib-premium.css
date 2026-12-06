@@ -1037,3 +1037,42 @@ html.lb-lib body .lb-fnpop .fnp-h span { display: none; }
   html.lb-lib body .lb-acts .lb-findbtn[aria-expanded="true"], html.lb-lib body .lb-acts .lb-aabtn[aria-expanded="true"], html.lb-lib body .lb-acts .lb-savelaw[aria-pressed="true"] {
     background: linear-gradient(160deg, rgba(242, 160, 74, .28), rgba(242, 160, 74, .1)) !important; border-color: rgba(242, 160, 74, .55) !important; }
 }
+/* ===== v90 แผง "ปรับการอ่าน": ไอคอนเส้นในกรอบสี ปุ่มเลือกแบบแคปซูล สวิตช์ชัด ทั้งสองธีม ===== */
+html.lb-lib body .lb-aa { --a-bg: #fff; --a-ln: #EFE4D4; --a-tx: #18233A; --a-mu: #7A6F5E; --a-seg: #F7F1E7; overflow: hidden; border-radius: 22px !important; border: 1px solid var(--a-ln) !important; background: var(--a-bg) !important; box-shadow: 0 24px 50px -24px rgba(80, 50, 10, .45) !important; }
+html.gd-dark.lb-lib body .lb-aa { --a-bg: #131E33; --a-ln: rgba(160, 175, 220, .14); --a-tx: #F1F4FA; --a-mu: #8E9AB5; --a-seg: rgba(255, 255, 255, .05); box-shadow: 0 26px 54px -22px rgba(0, 0, 0, .85) !important; }
+html.lb-lib body .lb-aa .lb-aa-h { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 14px 16px !important; border-bottom: 1px solid var(--a-ln) !important;
+  background: radial-gradient(120% 140% at 0% 0%, rgba(242, 160, 74, .18), transparent 60%) !important; }
+html.lb-lib body .lb-aa .lb-aa-h > b { display: grid !important; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; font-size: 16px !important; font-weight: 800; color: var(--a-tx) !important; }
+html.lb-lib body .lb-aa .lb-aa-hi { grid-row: 1 / 3; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; font: 800 17px/1 Georgia, serif; font-style: normal; color: #fff; background: linear-gradient(145deg, #E8963F, #B65A17); box-shadow: 0 6px 14px -6px rgba(180, 90, 20, .7); }
+html.lb-lib body .lb-aa .lb-aa-h small { font-size: 11.5px; font-weight: 500; color: var(--a-mu); }
+html.lb-lib body .lb-aa .lb-aa-x { width: 34px !important; height: 34px !important; border-radius: 11px !important; border: 1px solid var(--a-ln) !important; background: var(--a-seg) !important; color: var(--a-mu) !important; font-size: 14px; }
+html.lb-lib body .lb-aa .lb-aa-pv2 { margin: 14px 14px 4px !important; border-radius: 16px !important; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06), 0 8px 20px -14px rgba(0, 0, 0, .5) !important; border: 0 !important; }
+html.lb-lib body .lb-aa .lb-aa-g { padding: 14px 16px !important; border-top: 1px solid var(--a-ln) !important; border-bottom: 0 !important; }
+html.lb-lib body .lb-aa .lb-aa-g:first-of-type { border-top: 0 !important; }
+html.lb-lib body .lb-aa .lb-aa-gh { display: flex !important; align-items: center; gap: 8px; margin-bottom: 10px !important; font-size: 13px !important; font-weight: 800 !important; color: var(--a-tx) !important; }
+html.lb-lib body .lb-aa .lb-aa-gh > .ai { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; --ac: 232, 121, 26; color: rgb(var(--ac)); background: rgba(var(--ac), .13); box-shadow: inset 0 0 0 1px rgba(var(--ac), .28); }
+html.lb-lib body .lb-aa .ai.c2 { --ac: 79, 142, 247; } html.lb-lib body .lb-aa .ai.c3 { --ac: 124, 131, 245; } html.lb-lib body .lb-aa .ai.c4 { --ac: 217, 71, 120; } html.lb-lib body .lb-aa .ai.c5 { --ac: 46, 143, 200; } html.lb-lib body .lb-aa .ai.c6 { --ac: 30, 150, 100; }
+html.lb-lib body .lb-aa .lb-aa-gh > .ai svg { width: 15px; height: 15px; }
+html.lb-lib body .lb-aa .lb-aa-gh b { margin-left: auto; padding: 2px 10px; border-radius: 999px; font-size: 12px; color: #fff !important; background: linear-gradient(135deg, #D4772E, #B65A17) !important; }
+/* แคปซูลเลือก */
+html.lb-lib body .lb-aa .lb-seg { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 !important; padding: 3px !important; border-radius: 12px !important; background: var(--a-seg) !important; border: 1px solid var(--a-ln) !important; }
+html.lb-lib body .lb-aa .lb-seg button { min-height: 36px; padding: 6px 8px !important; border: 0 !important; border-radius: 9px !important; background: transparent !important; box-shadow: none !important; font-size: 13.5px !important; font-weight: 700 !important; color: var(--a-mu) !important; transition: background .15s, color .15s; }
+html.lb-lib body .lb-aa .lb-seg button[aria-pressed="true"] { color: #fff !important; background: linear-gradient(135deg, #D4772E, #B65A17) !important; box-shadow: 0 4px 10px -6px rgba(150, 70, 10, .8) !important; }
+html.lb-lib body .lb-aa .lb-aa-g.two { display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px !important; }
+/* แถบขนาด */
+html.lb-lib body .lb-aa .lb-aa-st { width: 40px !important; height: 40px !important; border-radius: 12px !important; border: 1px solid var(--a-ln) !important; background: var(--a-seg) !important; color: var(--a-tx) !important; font-weight: 800; }
+/* พื้นหลัง */
+html.lb-lib body .lb-aa .lb-bgs2 { gap: 10px !important; }
+html.lb-lib body .lb-aa .lb-bgs2 button { gap: 6px !important; font-size: 12px !important; font-weight: 700; color: var(--a-mu) !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+html.lb-lib body .lb-aa .lb-bgs2 button i { width: 100%; height: 50px; display: grid; place-items: center; border-radius: 14px !important; font-style: normal; font-size: 17px; font-weight: 800; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1) !important; border: 0 !important; outline: 0 !important; transition: transform .15s; }
+html.lb-lib body .lb-aa .lb-bgs2 button[aria-pressed="true"] { color: #D4772E !important; }
+html.lb-lib body .lb-aa .lb-bgs2 button[aria-pressed="true"] i { box-shadow: 0 0 0 2.5px var(--a-bg), 0 0 0 4.5px #E8862E !important; transform: translateY(-2px); }
+/* สวิตช์ */
+html.lb-lib body .lb-aa .lb-sw { width: 52px !important; height: 30px !important; border-radius: 999px !important; border: 1px solid var(--a-ln) !important; background: var(--a-seg) !important; position: relative; padding: 0 !important; }
+html.lb-lib body .lb-aa .lb-sw i { position: absolute; left: 3px; top: 50%; width: 24px; height: 24px; margin-top: -12px; border-radius: 50%; background: #fff !important; box-shadow: 0 2px 5px rgba(0, 0, 0, .3); transition: transform .2s; }
+html.lb-lib body .lb-aa .lb-sw[aria-pressed="true"] { background: linear-gradient(135deg, #3CC08E, #1E8E64) !important; border-color: transparent !important; }
+html.lb-lib body .lb-aa .lb-sw[aria-pressed="true"] i { transform: translateX(22px); }
+/* คืนค่า */
+html.lb-lib body .lb-aa .lb-aa-reset { display: flex !important; align-items: center; justify-content: center; gap: 7px; width: calc(100% - 32px); margin: 4px 16px 16px !important; height: 42px; border-radius: 13px !important;
+  border: 1px solid var(--a-ln) !important; background: var(--a-seg) !important; color: var(--a-mu) !important; font-size: 13px !important; font-weight: 700; }
+html.lb-lib body .lb-aa .lb-aa-reset svg { width: 16px; height: 16px; }
