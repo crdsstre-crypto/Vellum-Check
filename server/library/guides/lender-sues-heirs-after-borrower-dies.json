@@ -77,8 +77,8 @@
       "panel": {
         "scene": "b44deadline",
         "mood": "cross+firm+cal+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "**ฟ้องใน 1 ปีหลังรู้**"
       },
       "items": [

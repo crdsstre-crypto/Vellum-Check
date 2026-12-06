@@ -77,8 +77,8 @@
       "panel": {
         "scene": "b45change",
         "mood": "cross+firm+pen+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เปลี่ยนผู้รับ **ได้ในบางกรณี**"
       },
       "items": [

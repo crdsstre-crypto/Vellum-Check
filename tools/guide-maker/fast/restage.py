@@ -4321,6 +4321,37 @@ RECIPES[:0] = [
  ('child-money-guardian-account-at-adult', 'b53deadline', (-20, 380), lambda: BG('court', 'L') + big(daydial(118, '1', 'ปี', 146, '#c0392b'), 118, 1.1) + sign2(226, 'ฟ้องผู้แทน', 'ภายใน 1 ปีหลังบรรลุ', '#c0392b')),
 ]
 
+# ชุด v74 (เรื่อง 212–215)
+def usdinvoice(x, y=116):
+    return doc2(x, y - 36, 'INVOICE $', '#2e8a6a') + f'<circle cx="{x+14}" cy="{y-10}" r="8" fill="#e0b84a"/><text x="{x+14}" y="{y-7}" font-size="9" text-anchor="middle" fill="#7a5a12" font-weight="900">฿</text>'
+def lanterns(x, y=116):
+    return f'<path d="M{x-40} {y-60}q40 14 80 0" stroke="#5a5f6a" fill="none"/>' + ''.join(f'<path d="M{x-30+i*20} {y-56+(i%2)*4}v6" stroke="#5a5f6a"/><ellipse cx="{x-30+i*20}" cy="{y-42+(i%2)*4}" rx="7" ry="9" fill="#c0392b"/><rect x="{x-34+i*20}" y="{y-52+(i%2)*4}" width="8" height="2.4" fill="#e0b84a"/><rect x="{x-34+i*20}" y="{y-34+(i%2)*4}" width="8" height="2.4" fill="#e0b84a"/>' for i in range(4))
+def scratchedcar(x, y=146):
+    return usedcar(x, y, '#e8eef4') + f'<path d="M{x-22} {y-26}l14 4l10-3l12 5" stroke="#c0392b" stroke-width="1.8" fill="none"/>'
+RECIPES[:0] = [
+ ('foreign-currency-invoice', 'fxinbox', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 66) + usdinvoice(124, 120), 124, 0.95) + sign2(226, 'บิลดอลลาร์', 'จ่ายเป็นบาทได้', '#2e8a6a')),
+ ('foreign-currency-invoice', 'fxlate', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + downchart(240, 116), 240, 1.1) + sign2(124, 'จ่ายช้า', 'เสี่ยงเรทแย่ลง', '#c0392b')),
+ ('foreign-currency-invoice', 'fxhotel', (-20, 380), lambda: BG('condo', 'L') + big(fxboard(126), 126, 1.05) + sign2(226, 'ในสัญญา', 'ระบุสกุลเงิน + เรท', '#3d7ea6')),
+ ('carwash-staff-damage', 'cwbay', (-20, 380), lambda: BG('outdoor', 'L') + big(scratchedcar(124), 124, 1.05) + sign2(226, 'ลูกจ้างทำรถพัง', 'นายจ้างร่วมรับผิด', '#c0392b')),
+ ('carwash-staff-damage', 'cwstaff', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + receiptlong(230, 116) + label(258, 104, 'มีเพดาน', bg='#e07f1f', fg='#fff', fs=5.6), 240, 1.1) + sign2(124, 'ไล่เบี้ยลูกจ้างได้', 'หักเงินเดือนมีเพดาน', '#e07f1f')),
+ ('carwash-staff-damage', 'cwcheck', (-20, 380), lambda: BG('outdoor', 'L') + big(carwash(124), 124, 1.0) + sign2(226, 'ก่อนรับรถ', 'ถ่ายรูปรอบคัน', '#2e8a6a')),
+ ('partner-death-shop', 'pdnoodle', (-20, 380), lambda: BG('noodle', 'L') + big(teaktable(132, 146, 66) + bowls(120, 112, 2) + tombstone_frame(158, 116), 132, 1.1) + sign2(226, 'หุ้นส่วนเสียชีวิต', '= ห้างเลิกกัน', '#5a5f6a')),
+ ('partner-death-shop', 'pdfamily', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 62) + receiptlong(230, 116) + coins(258, 116), 240, 1.1) + sign2(124, 'จ่ายหนี้คนนอกก่อน', 'ค่อยแบ่งทีหลัง', '#3d7ea6')),
+ ('partner-death-shop', 'pdbuyout', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + sharecerts(122, 116) + handshake2(160, 116), 132, 1.1) + sign2(226, 'ซื้อหุ้นคืน', 'ทำบันทึกกับผู้จัดการมรดก', '#2e8a6a')),
+ ('supplier-late-for-festival', 'lfwarehouse', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(120, 146, 66) + weekendcal(120, 120), 120, 1.0) + sign2(226, 'ระบุวันในปฏิทิน', '= ผิดนัดทันที', '#e07f1f')),
+ ('supplier-late-for-festival', 'lflatetruck', (-20, 380), lambda: BG('outdoor', 'R') + big(van(230) + label(230, 82, 'มาช้า', bg='#c0392b', fg='#fff', fs=6.4), 230, 1.0) + sign2(124, 'ส่งช้าจนไร้ประโยชน์', 'ปฏิเสธรับได้', '#c0392b')),
+ ('supplier-late-for-festival', 'lfclaim', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + moneybag(120, 116, 'มัดจำ') + label(156, 104, '+ กำไร', bg='#2e8a6a', fg='#fff', fs=6), 132, 1.15) + sign2(226, 'เรียกคืนมัดจำ', '+ กำไรที่เสียไป', '#2e8a6a')),
+ ('lender-sues-heirs-after-borrower-dies', 'b44gone', (-20, 380), lambda: BG('home', 'L') + big(teaktable(110, 146, 60) + tombstone_frame(110, 116), 110, 1.2) + sign2(226, 'ผู้ยืมเสียชีวิต', 'หนี้อยู่ในกองมรดก', '#5a5f6a')),
+ ('lender-sues-heirs-after-borrower-dies', 'b44limit', (-20, 380), lambda: BG('office', 'R') + big(scale_debt(244, 146, '≤ มรดก'), 244, 0.95) + sign2(124, 'ทายาทจ่าย', 'ไม่เกินมรดกที่ได้', '#3d7ea6')),
+ ('lender-sues-heirs-after-borrower-dies', 'b44deadline', (-20, 380), lambda: BG('court', 'L') + big(daydial(150, '1', 'ปี', 146, '#c0392b'), 150, 1.0) + sign2(226, 'ฟ้องทายาท', 'ใน 1 ปีหลังรู้', '#c0392b')),
+ ('life-insurance-beneficiary-estate-creditor', 'b45creditor', (-20, 380), lambda: BG('home', 'L') + big(teaktable(110, 146, 60) + doc2(110, 86, 'ผู้รับ: ลูก', '#2e8a6a') + shield(130, 104, '#2e8a6a'), 110, 1.1) + sign2(226, 'ระบุชื่อผู้รับ', 'ไม่ใช่มรดก', '#2e8a6a')),
+ ('life-insurance-beneficiary-estate-creditor', 'b45heirs', (-20, 380), lambda: BG('office', 'R') + big(teaktable(246, 146, 60) + doc2(246, 86, 'ผู้รับ: ?', '#e07f1f'), 246, 1.1) + sign2(124, 'ไม่ระบุชื่อผู้รับ', 'เป็นกองมรดก', '#e07f1f')),
+ ('life-insurance-beneficiary-estate-creditor', 'b45change', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(110, 146, 60) + doc2(104, 86, 'แก้ผู้รับ', '#3d7ea6') + stamp(126, 116, '#3d7ea6'), 110, 1.1) + sign2(226, 'เปลี่ยนผู้รับประโยชน์', 'ได้ในบางกรณี', '#3d7ea6')),
+ ('loan-contract-inflated-amount-interest', 'b46inflate', (-20, 380), lambda: BG('home', 'L') + big(teaktable(110, 146, 60) + doc2(110, 86, 'กู้ 100,000', '#c0392b') + label(110, 76, 'จริง 50,000', bg='#2e8a6a', fg='#fff', fs=5.4), 110, 1.1) + sign2(226, 'เขียนยอดเท็จ', 'ผิดอาญา', '#c0392b')),
+ ('loan-contract-inflated-amount-interest', 'b46interest', (-20, 380), lambda: BG('office', 'R') + big(teaktable(246, 146, 60) + calc(236, 104) + label(260, 104, '15%', bg='#3d7ea6', fg='#fff', fs=7), 246, 1.1) + sign2(124, 'ดอกเกิน 15%/ปี', 'ลดเหลือ 15%', '#3d7ea6')),
+ ('loan-contract-inflated-amount-interest', 'b46proof', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(110, 146, 60) + receiptlong(104, 116) + stamp(126, 116, '#2e8a6a'), 110, 1.15) + sign2(226, 'ใช้หนี้แล้ว', 'ขอใบรับลงชื่อ', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

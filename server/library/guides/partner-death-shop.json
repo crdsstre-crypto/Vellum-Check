@@ -130,8 +130,8 @@
       "panel": {
         "scene": "pdbuyout",
         "mood": "up+firm+mag+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "**บันทึกซื้อหุ้น** กับผู้จัดการมรดก"
       },
       "items": [
