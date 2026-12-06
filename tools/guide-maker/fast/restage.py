@@ -5643,6 +5643,34 @@ RECIPES[:0] = [
  ('sms-phishing-link-card-data-stolen', 'f41steps', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + bigcard(194, 118), 194, 0.9) + sign2(284, 'อายัดบัตรทันที', 'และปฏิเสธรายการ', '#2e8a6a')),
 ]
 
+# ชุด v116 (เรื่อง 74–76)
+RECIPES[:0] = [
+ ('notice-next-payday-calc', 'w5cal', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + bigcal(99, 74, 'เงินออก', ('30',)), 124, 1.05) + sign2(226, 'บอกก่อนวันเงินออก', 'มีผลรอบหน้า', '#3d7ea6')),
+ ('notice-next-payday-calc', 'w5pay', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + cashstack(232, 118, '฿') + label(256, 92, 'จ่ายแทน', bg='#e07f1f', fg='#fff', fs=6.5), 240, 1.15) + sign2(124, 'ให้ออกทันที', 'ต้องจ่ายค่าจ้างแทน', '#e07f1f')),
+ ('notice-next-payday-calc', 'w5probe', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'ทดลองงาน', '#7a5ab0') + hourglass(214, 118), 194, 0.9) + sign2(284, 'ทดลองงาน', 'ก็ต้องบอกล่วงหน้า', '#7a5ab0')),
+ ('dangerous-goods-warning', 'dgsuspect', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + warnbottle(112, 118) + firstaid(142, 118) + label(124, 76, 'แจ้ง สคบ.', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'สินค้าทำคนเจ็บ', 'แจ้ง สคบ. โดยเร็ว', '#c0392b')),
+ ('dangerous-goods-warning', 'dgrecall', (-20, 380), lambda: BG('warehouse', 'R') + big(sealedcrates(208) + label(242, 102, 'เรียกคืน 5 วัน', bg='#e07f1f', fg='#fff', fs=6), 242, 1.1) + sign2(124, 'เรียกคืนสินค้าแล้ว', 'รายงานใน 5 วัน', '#e07f1f')),
+ ('dangerous-goods-warning', 'dgban', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + megaphone(124, 118) + label(124, 84, 'ห้ามขาย', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'สั่งห้ามขายแล้ว', 'ประกาศใน 3 วัน', '#c0392b')),
+ ('conditional-land-house-built', 'clgift', (-20, 380), lambda: BG('outdoor', 'L') + big(bungalow(124) + label(124, 60, 'ที่ดินมีเงื่อนไข', bg='#7a5ab0', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'สร้างบนที่มีเงื่อนไข', 'ใช้หลักลาภมิควรได้', '#7a5ab0')),
+ ('car-insurance-claim-subrogation-third', 'o41claim', (-20, 380), lambda: BG('outdoor', 'L') + big(scratchedcar(118) + label(118, 86, 'ประกันจ่ายแล้ว', bg='#3d7ea6', fg='#fff', fs=6), 118, 0.9) + sign2(226, 'ประกันจ่ายแล้ว', 'ไล่เบี้ยคู่กรณีได้', '#3d7ea6')),
+ ('car-insurance-claim-subrogation-third', 'o41direct', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'กรมธรรม์คู่กรณี', '#2e8a6a') + label(258, 100, 'เรียกตรง', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'เรียกจาก', 'ประกันคู่กรณีได้ตรง', '#2e8a6a')),
+ ('car-insurance-claim-subrogation-third', 'o41deny', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + torndoc(176, 90) + label(212, 100, 'ประมาทร้ายแรง', bg='#c0392b', fg='#fff', fs=5.6), 194, 0.9) + sign2(284, 'ประมาทร้ายแรง', 'ประกันไม่ต้องจ่าย', '#c0392b')),
+ ('patent-application-drafting', 'padraft', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'คำขอสิทธิบัตร', '#3d7ea6') + ideabulb(146, 118, 'วิธีทำ'), 124, 1.05) + sign2(226, 'เขียนให้', 'คนในสาขาทำตามได้', '#3d7ea6')),
+ ('patent-application-drafting', 'pasplit', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '120', 'วัน', 146, '#e07f1f'), 240, 1.05) + sign2(124, 'ถูกสั่งแยกคำขอ', 'ยื่นใน 120 วัน', '#e07f1f')),
+ ('patent-application-drafting', 'pasecret', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + lockedfile(116, 118) + label(144, 92, '90 วัน', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'ไม่ส่งเอกสารใน 90 วัน', 'คำขอหลุด', '#c0392b')),
+ ('late-wage-interest-surcharge', 'w4wait', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + coinstacks(116, 118) + label(144, 92, '15%/ปี', bg='#e07f1f', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'จ่ายค่าจ้างช้า', 'ดอกเบี้ย 15% ต่อปี', '#e07f1f')),
+ ('late-wage-interest-surcharge', 'w4calc', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + bigcal(215, 74, 'ทุก 7 วัน', ('7', '14')), 240, 1.05) + sign2(124, 'จงใจไม่จ่าย', 'เพิ่ม 15% ทุก 7 วัน', '#c0392b')),
+ ('late-wage-interest-surcharge', 'w4office', (-20, 380), lambda: BG('gov', 'L') + big(safe(194) + label(194, 94, 'วางเงินแล้ว', bg='#2e8a6a', fg='#fff', fs=6), 194, 0.95) + sign2(284, 'วางเงินต่ออธิบดี', 'ดอกเบี้ยหยุด', '#2e8a6a')),
+ ('land-survey-zone-must-report', 'lsnotice', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'ประกาศเดินสำรวจ', '#3d7ea6') + magnifier2(146, 118, 'แผนที่'), 124, 1.05) + sign2(226, 'ดูแผนที่', 'ท้ายประกาศก่อน', '#3d7ea6')),
+ ('land-survey-zone-must-report', 'lspoint', (-20, 380), lambda: BG('outdoor', 'R') + big(surveytripod(240) + label(240, 90, 'แจ้งตามเวลา', bg='#e07f1f', fg='#fff', fs=6), 240, 1.3) + sign2(124, 'แจ้งสิทธิ', 'ภายในเวลาที่ประกาศ', '#e07f1f')),
+ ('fake-pool-villa-booking-deposit-scam', 'f40arrive', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'จองพูลวิลล่า'), 124, 1.05) + sign2(226, 'มัดจำที่พักไม่มีจริง', 'เป็นฉ้อโกง', '#c0392b')),
+ ('fake-pool-villa-booking-deposit-scam', 'f40clone', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + photoframe_bw(232, 84) + label(258, 100, 'เพจปลอม', bg='#c0392b', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'ปลอมเพจที่พักจริง', 'โทษหนักขึ้น', '#c0392b')),
+ ('buy-buffalo-cattle-must-register', 'o40lead', (-20, 380), lambda: BG('home', 'L') + big(goat(124) + label(124, 108, 'ไม่จดทะเบียน', bg='#c0392b', fg='#fff', fs=6), 124, 1.4) + sign2(226, 'ซื้อสัตว์ใหญ่ไม่จดทะเบียน', 'เป็นโมฆะ', '#c0392b')),
+ ('subcontractor-wage-chain', 'w3money', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + wagelist(234, 118) + label(258, 92, 'ทั้งสาย', bg='#3d7ea6', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'OT ค่าชดเชย', 'เรียกได้ทั้งสาย', '#3d7ea6')),
+ ('subcontractor-wage-chain', 'w3office', (-20, 380), lambda: BG('office', 'L') + big(teaktable(194, 146, 64) + swaparrows(194, 118) + label(194, 84, 'ไล่เบี้ยคืน', bg='#2e8a6a', fg='#fff', fs=6), 194, 0.9) + sign2(284, 'จ่ายแทนแล้ว', 'ไล่เบี้ยคืนได้', '#2e8a6a')),
+ ('state-allotted-land-baijong', 'safarm', (-20, 380), lambda: BG('shop', 'R') + big(ricefield2(240) + label(240, 92, 'ได้เอกสารสิทธิ', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'ทำประโยชน์ครบ', 'ได้เอกสารสิทธิ', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

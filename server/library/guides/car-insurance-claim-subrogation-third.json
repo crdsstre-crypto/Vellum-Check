@@ -77,8 +77,8 @@
       "panel": {
         "scene": "o41deny",
         "mood": "palm+firm+shield+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ประมาทร้ายแรง **ไม่ต้องจ่าย**"
       },
       "items": [

@@ -82,8 +82,8 @@
       "panel": {
         "scene": "w4office",
         "mood": "point+firm+pen+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "วางเงินต่ออธิบดี **ดอกเบี้ยหยุด**"
       },
       "items": [

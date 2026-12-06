@@ -82,8 +82,8 @@
       "panel": {
         "scene": "w5probe",
         "mood": "chin+hmm+clip+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ทดลองงาน **ก็ต้องบอกล่วงหน้า**"
       },
       "items": [

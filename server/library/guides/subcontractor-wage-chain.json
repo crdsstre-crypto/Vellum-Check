@@ -77,8 +77,8 @@
       "panel": {
         "scene": "w3office",
         "mood": "point+firm+sign+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "จ่ายแทนแล้ว **ไล่เบี้ยคืนได้**"
       },
       "items": [
