@@ -294,3 +294,18 @@ html.lb-lib body .lb-trust.lb-feat > .lb-legend.lb-legend::before { content: '�
   .lb-tx-more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
   .lb-tx-more[aria-expanded="true"] svg { transform: rotate(180deg); }
 }
+/* v27 แถบตัวเลขสรุป: 3 การ์ดย่อยมีไอคอนสี แสงจางตามสี · ยืนยันที่มามีแถบสัดส่วนจริง */
+html body .lb-kpi { gap: 8px; border: 0; background: none; overflow: visible; }
+html body .lb-kpi-i { --k: #FF9828; position: relative; gap: 2px; padding: 12px 12px 12px; border: 1px solid var(--lv-b); border-radius: 16px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--k) 16%, transparent), transparent 60%), var(--lv-card); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 8px 18px -14px rgba(0, 0, 0, .7); }
+html body .lb-kpi-i + .lb-kpi-i { border-left: 1px solid var(--lv-b); }
+html body .lb-kpi-i.is-bl { --k: #6E9BE6; } html body .lb-kpi-i.is-ok { --k: #34C38F; }
+.lb-kpi-ic { display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 6px; border-radius: 9px; color: var(--k); background: color-mix(in srgb, var(--k) 15%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 32%, transparent); }
+.lb-kpi-ic svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+html body .lb-kpi-i b, html body .lb-kpi-i:first-child b, html body .lb-kpi-i.is-ok b { color: var(--lv-t); font-size: 24px; }
+html body .lb-kpi-i small { font-size: 11.5px; }
+.lb-kpi-bar { display: block; height: 3px; margin-top: 7px; border-radius: 3px; background: rgba(148, 163, 184, .14); overflow: hidden; }
+.lb-kpi-bar > i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #5FD3A5, #249B70); transition: width 1s cubic-bezier(.2, .8, .2, 1) .2s; }
+html:not(.gd-dark) body .lb-kpi-i { box-shadow: 0 6px 16px -12px rgba(23, 42, 69, .25); }
+@media (max-width: 359.98px) { html body .lb-kpi { gap: 6px; } html body .lb-kpi-i { padding: 10px 9px; } html body .lb-kpi-i b { font-size: 20px; } .lb-kpi-ic { width: 26px; height: 26px; } }
+@media (min-width: 720px) { html body .lb-kpi { gap: 12px; } html body .lb-kpi-i { padding: 16px 18px; flex-direction: column; } html body .lb-kpi-i b { font-size: 30px; } }
