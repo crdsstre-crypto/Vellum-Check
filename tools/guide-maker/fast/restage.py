@@ -6839,6 +6839,59 @@ RECIPES[:0] = [
 ]
 
 
+
+# ชุด o6 (ฉากรุ่นเก่า 7 ธ.ค.)
+RECIPES[:0] = [
+ ('impossible-performance', 'gtmango', (-20, 380), lambda: BG('outdoor', 'L') + big(fruitcrates(78), 78, 1.0)),
+ ('inflated-loan-amount', 'ixcash', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 60) + cashstack(140, 118, 'ได้จริง') + doc2(152, 86, 'สัญญากู้', '#3d7ea6'), 152, 1.15) + sign2(226, 'กู้ยืมสมบูรณ์', 'เมื่อส่งมอบเงิน', '#3d7ea6')),
+ ('inflated-loan-amount', 'ixledger', (-20, 380), lambda: BG('office', 'L') + big(teaktable(78, 146, 60) + receiptlong(66, 118) + cashstack(92, 118, 'คืน'), 78, 1.0)),
+ ('inflated-loan-amount', 'ixsafe', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 60) + doc2(140, 86, 'ยอดในสัญญา', '#c0392b') + cashstack(166, 118, 'ได้จริง'), 152, 1.15) + sign2(226, 'ยอดในสัญญา', 'ต้องตรงเงินที่ได้', '#c0392b')),
+ ('inherit-land-register-heir-30-days', 'n46admin', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(268, 146, 60) + doc2(256, 86, 'ผู้จัดการมรดก', '#2e8a6a') + certstamp(282, 118), 268, 1.1)),
+ ('inherit-land-transfer', 'ihoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 60) + doc2(140, 86, 'หลักฐานมรดก', '#3d7ea6') + certstamp(166, 118), 152, 1.15) + sign2(226, 'ยื่นที่ดิน', 'พร้อมหลักฐานมรดก', '#3d7ea6')),
+ ('inherited-house-personal-property', 'n5rent', (-20, 380), lambda: BG('home', 'R') + big(teaktable(268, 146, 60) + cashstack(268, 118, 'ค่าเช่า'), 268, 1.1)),
+ ('installment-sale', 'isowner', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(196, 146, 60) + bigkey(196, 118, 'ของเรา'), 196, 1.08) + sign2(124, 'ซื้อขายทั่วไป', 'เป็นของเราทันที', '#2e8a6a')),
+ ('installment-sale', 'islate', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(78, 146, 60) + swaparrows(78, 118), 78, 1.0)),
+ ('installment-sale', 'isdesk', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(152, 146, 60) + doc2(140, 86, 'เช็ก 3 ข้อ', '#e07f1f'), 152, 1.15) + sign2(226, 'เช็ก 3 ข้อ', 'ก่อนเซ็น', '#e07f1f')),
+ ('insurance-claim', 'isform', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + bigphone2(78, 118, 'แจ้งเคลม'), 78, 1.0)),
+ ('insurance-nondisclosure-claim-deny', 'o32late', (-20, 380), lambda: BG('home', 'R') + big(teaktable(196, 146, 60) + bigphone2(196, 118, 'แจ้งเคลม'), 196, 1.08) + sign2(124, 'เกิดเหตุแล้ว', 'แจ้งบริษัททันที', '#3d7ea6')),
+ ('insurance-nondisclosure-claim-deny', 'o32fault', (-20, 380), lambda: BG('office', 'R') + big(teaktable(268, 146, 60) + doc2(256, 86, 'ไม่จ่ายสินไหม', '#c0392b'), 268, 1.1)),
+ ('insurance-register-inspect-copy-policy', 'o35benef', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(196, 146, 60) + doc2(184, 86, 'ลงทะเบียน 7 วัน', '#3d7ea6') + certstamp(210, 118), 196, 1.08) + sign2(124, 'มีเหตุ', 'ลงทะเบียนใน 7 วัน', '#3d7ea6')),
+ ('insurer-capital-rumor-check', 'crcheck', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + bigphone2(78, 118, 'รีบโอนด่วน!'), 78, 1.0)),
+ ('insurer-director-qualification-banned', 'w39bank', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + nameplate(196, 118, 'กรรมการ'), 196, 1.08) + sign2(124, 'เคยล้มละลาย', 'ต้องห้าม', '#c0392b')),
+ ('insurer-financial-report-check-stable', 'o37fs', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + receiptlong(184, 118) + magnifier2(210, 118, 'งบ'), 196, 1.08) + sign2(124, 'งบการเงิน', 'ผู้สอบบัญชีตรวจ', '#3d7ea6')),
+ ('insurer-foreclosed-house-sell-5y', 'n39buyback', (-20, 380), lambda: BG('outdoor', 'R') + big(woodhouse(196), 196, 1.08) + sign2(124, 'บ้านหลุดจำนอง', 'ขายใน 5 ปี', '#e07f1f')),
+ ('insurer-quit-business-policy-transfer', 'o38news', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(196, 146, 60) + doc2(184, 86, 'ขออนุญาตเลิก', '#c0392b') + certstamp(210, 118), 196, 1.08) + sign2(124, 'เลิกกิจการ', 'ต้องขออนุญาตก่อน', '#c0392b')),
+ ('insurer-under-control-staff-duty', 'w38order', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + doc2(184, 86, 'คำสั่งมอบหมาย', '#3d7ea6'), 196, 1.08) + sign2(124, 'ถูกควบคุม', 'รอมอบหมาย', '#3d7ea6')),
+ ('intestate-inheritance', 'iitree', (-20, 380), lambda: BG('home', 'L') + big(teaktable(152, 146, 60) + doc2(140, 86, 'ลำดับทายาท', '#2e8a6a'), 152, 1.15) + sign2(226, 'ทายาท 6 ลำดับ', 'ก่อนตัดหลัง', '#2e8a6a')),
+ ('intestate-inheritance', 'iiheir', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + doc2(66, 86, 'ลำดับทายาท', '#2e8a6a'), 78, 1.0)),
+ ('intestate-inheritance', 'iicourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(152, 146, 60) + gavel(140, 118) + doc2(152, 86, 'ผู้จัดการมรดก', '#3d7ea6'), 152, 1.15) + sign2(226, 'แบ่งไม่ลงตัว', 'ขอศาลตั้งผู้จัดการ', '#3d7ea6')),
+ ('joint-bank-account', 'jaheir', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(78, 146, 60) + jointbook(78, 118), 78, 1.0)),
+ ('joint-creditors', 'nqbuffalo', (-20, 380), lambda: BG('outdoor', 'R') + big(goat(268), 268, 1.1)),
+ ('label-order-secret', 'ykprint', (-20, 380), lambda: BG('shop', 'R') + big(labelprinter(196), 196, 1.08) + sign2(124, 'ขอตรวจฉลาก', 'ก่อนพิมพ์ได้', '#2e8a6a')),
+ ('labor-inspector-complaint-steps', 'w20court', (-20, 380), lambda: BG('court', 'R') + big(daydial(268, '30', 'วัน', 146, '#c0392b'), 268, 1.1)),
+ ('labor-inspector-weekly-ot', 'w8visit', (-20, 380), lambda: BG('office', 'R') + big(teaktable(268, 146, 60) + doc2(256, 86, 'คำสั่งให้แก้ไข', '#c0392b'), 268, 1.1)),
+ ('labour-case-missed-hearing-7days', 'lhfix', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + doc2(66, 86, 'แถลงใน 7 วัน', '#e07f1f'), 78, 1.0)),
+ ('labour-central-court-six-provinces', 'lcfile', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + globe2(78, 118), 78, 1.0)),
+ ('labour-court-lay-judge-no-local-court', 'w19where', (-20, 380), lambda: BG('court', 'R') + big(teaktable(196, 146, 60) + lawbooks(196, 118), 196, 1.08) + sign2(124, 'ไม่มีศาลแรงงาน', 'ไปศาลจังหวัด', '#3d7ea6')),
+ ('labour-court-record-read-fingerprint', 'lrprint', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + doc2(66, 86, 'ลายพิมพ์นิ้ว', '#3d7ea6'), 78, 1.0)),
+ ('labour-lay-judge-object-service', 'w24object', (-20, 380), lambda: BG('court', 'R') + big(teaktable(196, 146, 60) + doc2(184, 86, 'คำคัดค้าน', '#c0392b'), 196, 1.08) + sign2(124, 'ผู้พิพากษาสมทบ', 'คัดค้านได้', '#c0392b')),
+ ('labour-lay-judge-object-service', 'w24bench', (-20, 380), lambda: BG('court', 'L') + big(teaktable(152, 146, 60) + gavel(152, 118), 152, 1.15) + sign2(226, 'ต้องนั่ง', 'จนเสร็จ', '#3d7ea6')),
+ ('labour-witness-summons-self-serve', 'lwproof', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + govenvelope(78, 118), 78, 1.0)),
+ ('land-building-tax-home', 'tqcounter', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(196, 146, 60) + taxform(196, 118, 'ภาษีที่ดิน'), 196, 1.08) + sign2(124, 'จ่ายภายในเมษายน', 'ขอผ่อนเป็นงวดได้', '#e07f1f')),
+ ('land-registration-priority', 'rgcancel', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(78, 146, 60) + doc2(66, 86, 'เพิกถอน', '#c0392b') + certstamp(92, 118), 78, 1.0)),
+ ('land-survey-zone-must-report', 'lsprep', (-20, 380), lambda: BG('outdoor', 'L') + big(surveytripod(78), 78, 1.0)),
+ ('land-tax-midyear-sale', 'n9mailbox', (-20, 380), lambda: BG('home', 'R') + big(teaktable(268, 146, 60) + taxform(268, 118, 'แจ้ง ก.พ.'), 268, 1.1)),
+ ('land-title-apply-wrong-issued', 'n32overlap', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(268, 146, 60) + doc2(256, 86, 'แก้ไขโฉนด', '#c0392b') + certstamp(282, 118), 268, 1.1)),
+ ('landlocked-right-of-way', 'rolock', (-20, 380), lambda: BG('outdoor', 'L') + big(irongate(152), 152, 1.15) + sign2(226, 'ไม่มีทางออก', 'ขอทางจำเป็นได้', '#3d7ea6')),
+ ('landlocked-right-of-way', 'roold', (-20, 380), lambda: BG('outdoor', 'L') + big(daydial(78, '10', 'ปี', 146, '#2e8a6a'), 78, 1.0)),
+ ('landlord-died-lease-heirs', 'ldfile', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + filetower(78, 118), 78, 1.0)),
+ ('landlord-enter-rental-inspect-repair', 'n39urgent', (-20, 380), lambda: BG('home', 'R') + big(toolbox2(196), 196, 1.08) + sign2(124, 'ซ่อมด่วน', 'ผู้เช่าปฏิเสธไม่ได้', '#e07f1f')),
+ ('landlord-enters-room-no-notice', 'leagree', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + bigphone2(78, 118, 'แจ้งก่อนเข้าห้อง'), 78, 1.0)),
+ ('landlord-lockout-remove-tenant-items', 'n43enter', (-20, 380), lambda: BG('home', 'R') + big(closeddoor(196, 146, 'ห้องผู้เช่า'), 196, 1.08) + sign2(124, 'เข้าเคหสถาน', 'ต้องมีเหตุสมควร', '#c0392b')),
+ ('landlord-lockout-remove-tenant-items', 'n43night', (-20, 380), lambda: BG('home', 'R') + big(teaktable(268, 146, 60) + handcuffs(268, 118), 268, 1.1)),
+]
+
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
