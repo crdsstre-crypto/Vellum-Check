@@ -3438,6 +3438,47 @@ RECIPES[:0] = [
  ('ex-partner-name-shop', 'enclose', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'ถอนชื่อ'), 126, 1.05) + sign2(226, 'ส่งหนังสือ แก้ทะเบียน', 'แจ้งคู่ค้า', '#2e8a6a')),
 ]
 
+# ชุด v53 (เรื่อง 349–355)
+def tilestack(x, y=146):
+    cs = ('#e8e2d6', '#cfd8e0', '#e0c8b0', '#d8e6d0')
+    g = shadow(x, y, 34, .12) + f'<rect x="{x-36}" y="{y-6}" width="72" height="6" fill="#a07a4a"/>'
+    for r in range(5):
+        for j in range(2):
+            g += f'<rect x="{x-34+j*35}" y="{y-12-r*7}" width="33" height="6" rx=".8" fill="{cs[(r+j)%4]}" stroke="#a8a296" stroke-width=".6"/>'
+    return g + f'<g transform="rotate(-8 {x+26} {y-60})"><rect x="{x+10}" y="{y-68}" width="30" height="30" fill="{cs[2]}" stroke="#a8a296"/><path d="M{x+10} {y-53}h30M{x+25} {y-68}v30" stroke="#fff"/></g>'
+def weekendcal(x, y=116):
+    g = f'<g filter="{SH}"><rect x="{x-30}" y="{y-36}" width="60" height="36" rx="3" fill="#fff"/></g><rect x="{x-30}" y="{y-36}" width="60" height="9" rx="3" fill="#3d7ea6"/>'
+    for i, d in enumerate(('จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา')):
+        hl = i >= 5
+        g += f'<rect x="{x-27+i*8}" y="{y-24}" width="7" height="18" rx="1" fill="{"#f6c8c8" if hl else "#f2f2ee"}"/><text x="{x-23.5+i*8}" y="{y-17}" font-size="3.4" text-anchor="middle" fill="{"#c0392b" if hl else "#5a5f6a"}" font-weight="700">{d}</text>'
+    return g + f'<circle cx="{x+20}" cy="{y-11}" r="3.6" fill="none" stroke="#c0392b" stroke-width="1.2"/>'
+def filetower(x, y=116):
+    cs = ('#3d7ea6', '#e07f1f', '#2e8a6a', '#c0392b', '#7a5ab0', '#e8c040')
+    return ''.join(f'<rect x="{x-14+(i%2)*3}" y="{y-6-i*6}" width="28" height="5.4" rx="1" fill="{cs[i%6]}"/>' for i in range(9)) + ''.join(f'<rect x="{x+18+(i%2)*2}" y="{y-6-i*6}" width="24" height="5.4" rx="1" fill="{cs[(i+3)%6]}"/>' for i in range(6))
+RECIPES[:0] = [
+ ('case-struck-off', 'sotile', (-20, 380), lambda: BG('shop', 'L') + big(tilestack(126), 126, 1.15) + sign2(226, 'จำหน่ายคดี', '≠ ศาลตัดสินว่าแพ้', '#3d7ea6')),
+ ('case-struck-off', 'sodeath', (-20, 380), lambda: BG('home', 'R') + big(teaktable(236, 146, 66) + tombstone_frame(224, 116) + archivebox(254, 116), 236, 0.95) + sign2(124, 'คู่ความตาย/โอนศาล', 'จำหน่ายคดีได้', '#5a5f6a')),
+ ('case-struck-off', 'sokeep', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + weekendcal(124, 116) + deskclock(160, 116), 132, 1.12) + sign2(226, 'ไม่อยากถูกจำหน่าย', 'ไปศาล + ทำตามสั่ง', '#2e8a6a')),
+ ('court-efiling-shop', 'efonline', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + bigphone2(122, 116, 'ยื่นสำเร็จ') + openedenv(152, 116), 128, 0.95) + sign2(226, 'ยื่นออนไลน์ได้', 'ตามข้อกำหนดศาล', '#3d7ea6')),
+ ('court-efiling-shop', 'efcounter', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(236, 146, 66) + doc2(226, 84, 'คำร้อง', '#e07f1f') + stamp(256, 116, '#e07f1f'), 236, 0.95) + sign2(124, 'ยื่นที่เจ้าหน้าที่', 'หรือระหว่างพิจารณา', '#e07f1f')),
+ ('court-efiling-shop', 'efverbal', (-20, 380), lambda: BG('court', 'L') + big(podiummic(118), 126, 1.05) + sign2(226, 'บางเรื่อง', 'ขอศาลด้วยวาจาได้', '#7a5ab0')),
+ ('company-authority-sue', 'casign', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + magnifier2(132, 116), 132, 1.15) + sign2(226, 'คนเซ็นฟ้อง', 'ตรวจอำนาจกรรมการ', '#e07f1f')),
+ ('company-authority-sue', 'capetition', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + twoforms(236, 116), 236, 1.0) + sign2(124, 'คำร้องโต้อำนาจ', 'ยื่นพร้อมคำให้การ', '#3d7ea6')),
+ ('company-authority-sue', 'caown', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + nameplate(120, 116, 'กรรมการ') + stamp(154, 116, '#2e8a6a'), 132, 1.15) + sign2(226, 'ร้านฟ้องเอง', 'เซ็นให้ถูกคน', '#2e8a6a')),
+ ('court-inspect-expert', 'ipoven', (-20, 380), lambda: BG('bakery', 'L') + big(lathe2(126), 126, 1.15) + sign2(226, 'เครื่องยกไปศาลไม่ได้', 'ศาลไปตรวจได้', '#e07f1f')),
+ ('court-inspect-expert', 'ipexpert', (-20, 380), lambda: BG('warehouse', 'R') + big(teaktable(236, 146, 66) + doc2(226, 84, 'ผู้เชี่ยวชาญ', '#3d7ea6') + hardhat(256, 116), 236, 0.95) + sign2(124, 'คู่ความตกลง', 'ตั้งผู้เชี่ยวชาญได้', '#3d7ea6')),
+ ('court-inspect-expert', 'ipreport', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'รายงาน', '#2e8a6a') + calc(156, 104), 132, 1.1) + sign2(226, 'อ่านรายงานแล้ว', 'ขอความเห็นเพิ่มได้', '#2e8a6a')),
+ ('court-hearing-schedule', 'htweekend', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + weekendcal(132, 116), 132, 1.25) + sign2(226, 'เรื่องฉุกเฉิน', 'นัดวันหยุดก็ได้', '#c0392b')),
+ ('court-hearing-schedule', 'htpostpone', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + filetower(226, 116), 236, 0.95) + sign2(124, 'คดีล้นศาล', 'เลื่อนนัดได้', '#e07f1f')),
+ ('court-hearing-schedule', 'htready', (-20, 380), lambda: BG('office', 'L') + big(luggage_trolley(110) + archivebox(150), 128, 1.0) + sign2(226, 'พร้อมทุกนัด', 'เผื่อถูกเลื่อน', '#2e8a6a')),
+ ('enforcement-cost-deposit', 'edorder', (-20, 380), lambda: BG('outdoor', 'L') + big(usedcar(124, 146, '#5a8ac8'), 124, 1.0) + sign2(226, 'จะยึดรถลูกหนี้', 'ต้องวางค่าใช้จ่าย', '#3d7ea6')),
+ ('enforcement-cost-deposit', 'edobject', (-20, 380), lambda: BG('gov', 'R') + big(daydial(236, '7', 'วัน', 146, '#e07f1f'), 236, 0.95) + sign2(124, 'ไม่เห็นด้วย', 'ค้านใน 7 วัน', '#e07f1f')),
+ ('enforcement-cost-deposit', 'edhold', (-20, 380), lambda: BG('outdoor', 'L') + big(bigstop(126, 146, 'งด'), 126, 1.1) + sign2(226, 'ไม่วางเงิน', 'งดบังคับคดี', '#c0392b')),
+ ('court-fee-basics', 'fblist', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + receiptlong(120, 116) + lawbooks(152, 116), 132, 1.15) + sign2(226, 'ค่าฤชาธรรมเนียม', 'รวมค่าทนายด้วย', '#3d7ea6')),
+ ('court-fee-basics', 'fbpay', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + cashstack(224, 116, 'ค่าขึ้นศาล') + govenvelope(256, 116), 236, 0.95) + sign2(124, 'ค่าขึ้นศาล', 'จ่ายตอนยื่นฟ้อง', '#e07f1f')),
+ ('court-fee-basics', 'fbexempt', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ขอยกเว้น', '#2e8a6a') + piggy(156, 116), 132, 1.1) + sign2(226, 'ขอยกเว้นค่าธรรมเนียม', 'ยังไม่ต้องจ่าย', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

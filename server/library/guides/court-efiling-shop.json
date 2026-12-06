@@ -119,8 +119,8 @@
       "panel": {
         "scene": "efverbal",
         "mood": "chin+shock+umbrella+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "**ขอด้วยวาจาได้บางเรื่อง**"
       },
       "items": [
