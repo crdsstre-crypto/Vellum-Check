@@ -98,8 +98,8 @@
       "panel": {
         "scene": "fzrisk",
         "mood": "thumb+relief+shield+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขอโดยประมาท **อาจต้องชดใช้**"
       },
       "items": [

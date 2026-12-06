@@ -4969,6 +4969,35 @@ RECIPES[:0] = [
  ('shop-counterclaim-settle', 'ccsettle', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + handshake2(122, 116) + gavel(160, 116), 132, 1.05) + sign2(226, 'ยอมความในศาล', 'อุทธรณ์ได้น้อยมาก', '#e07f1f')),
 ]
 
+# ชุด v93 (เรื่อง 153–156)
+def kidpay(x, y=116):
+    return bankbook(x-30, y-32) + label(x-17, y-38, 'ชื่อลูก', bg='#2e8a6a', fg='#fff', fs=5) + coins(x+8, y) + f'<path d="M{x-2} {y-18}h8m-3-3l3 3l-3 3" stroke="#e07f1f" stroke-width="2" fill="none" stroke-linecap="round"/>'
+def punchpost(x, y=146):
+    return f'<rect x="{x-3}" y="{y-60}" width="6" height="60" fill="#8a8f9a"/><rect x="{x-14}" y="{y-2}" width="28" height="4" rx="2" fill="#5a5f6a"/>' + timeclock(x-13, y-96) + label(x, y-104, 'งดบำนาญ', bg='#e07f1f', fg='#fff', fs=5.4)
+RECIPES[:0] = [
+ ('parents-send-child-work-take-wages', 'w55work', (-20, 380), lambda: BG('shop', 'L') + big(kidapron(132), 132, 1.0) + sign2(226, 'ให้ลูกทำงาน', 'ต้องพอดีกับวัย', '#2e8a6a')),
+ ('parents-send-child-work-take-wages', 'w55wages', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + piggy(230, 118) + coinstacks(258, 118), 240, 1.1) + sign2(124, 'เงินลูกที่เหลือ', 'ต้องเก็บไว้ให้ลูก', '#3d7ea6')),
+ ('parents-send-child-work-take-wages', 'w55account', (-20, 380), lambda: BG('office', 'L') + big(teaktable(196, 146, 60) + kidpay(200, 118), 196, 1.1) + sign2(286, 'ค่าจ้างเด็ก', 'ต้องจ่ายให้เด็กเอง', '#e07f1f')),
+ ('garnish-objection-creditor-average', 'b21object', (-20, 380), lambda: BG('gov', 'R') + big(frozenacct(242), 242, 0.95) + sign2(124, 'ถูกอายัดผิด', 'คัดค้านใน 15 วัน', '#e07f1f')),
+ ('garnish-objection-creditor-average', 'b21average', (-20, 380), lambda: BG('court', 'L') + big(creditorq(124), 124, 0.9) + sign2(226, 'ยึดซ้ำไม่ได้', 'ขอเฉลี่ยแทน', '#3d7ea6')),
+ ('garnish-objection-creditor-average', 'b21fresh', (-20, 380), lambda: BG('outdoor', 'L') + big(vegcrates(124) + label(124, 80, 'ขายด่วน', bg='#2e8a6a', fg='#fff', fs=6.5), 124, 1.0) + sign2(226, 'ของเสียง่าย', 'ขายได้ทันที', '#2e8a6a')),
+ ('bankruptcy-claim-secured-setoff-debtors', 'b20secured', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + pinkbook(232, 118) + label(258, 96, 'จำนอง', bg='#c0392b', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'ไม่แจ้งหลักประกัน', 'เสียหลักประกัน', '#c0392b')),
+ ('bankruptcy-claim-secured-setoff-debtors', 'b20setoff', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + coinstacks(110, 118) + govenvelope(142, 118), 124, 1.15) + sign2(226, 'ติดเงินลูกหนี้', 'จ่ายเจ้าพนักงาน', '#3d7ea6')),
+ ('bankruptcy-claim-secured-setoff-debtors', 'b20pending', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + hourglass(124, 118), 124, 1.15) + sign2(226, 'คดียังค้าง', 'นับจากวันคดีจบ', '#7a5ab0')),
+ ('seize-before-judgment', 'fzask', (-20, 380), lambda: BG('condo', 'L') + big(usedcar(112, 146, '#c0392b') + label(112, 88, 'ประกาศขาย', bg='#e07f1f', fg='#fff', fs=6), 112, 0.9) + sign2(226, 'เขาประกาศขายรถ', 'ยึดก่อนได้ไหม?', '#e07f1f')),
+ ('seize-before-judgment', 'fzurgent', (-20, 380), lambda: BG('court', 'R') + big(siren(242), 242, 1.0) + sign2(124, 'มีเหตุฉุกเฉิน', 'ขอพิจารณาด่วน', '#c0392b')),
+ ('seize-before-judgment', 'fzrisk', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + balance2(124, 118), 124, 1.15) + sign2(226, 'ขอยึดโดยประมาท', 'อาจต้องชดใช้', '#c0392b')),
+ ('work-family-business-unpaid-sue-parents', 'w54aunt', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(128, 146, 62) + wagelist(128, 118), 128, 1.15) + sign2(226, 'ทำงานให้นานปี', 'ถือว่าจะให้ค่าจ้าง', '#2e8a6a')),
+ ('work-family-business-unpaid-sue-parents', 'w54sibling', (-20, 380), lambda: BG('home', 'L') + big(teaktable(192, 146, 56) + magnifier2(192, 118, 'พิสูจน์'), 192, 1.05) + sign2(282, 'ช่วยกันในบ้าน', 'ต้องพิสูจน์ว่าจ้าง', '#7a5ab0')),
+ ('domestic-worker-fired-notice-wage', 'w52claim', (-20, 380), lambda: BG('home', 'L') + big(daydial(192, '2', 'ปี', 146, '#3d7ea6'), 192, 1.0) + sign2(282, 'งานแม่บ้าน', 'ทวงได้ใน 2 ปี', '#3d7ea6')),
+ ('ss-pensioner-dies-heirs-lump-sum', 'w53father', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + photoframe_bw(110, 84) + sso_card(142, 118), 124, 1.1) + sign2(226, 'ตายใน 5 ปี', 'ทายาทได้บำเหน็จ', '#3d7ea6')),
+ ('ss-pensioner-dies-heirs-lump-sum', 'w53backwork', (-20, 380), lambda: BG('office', 'R') + big(punchpost(242), 242, 1.05) + sign2(124, 'กลับไปทำงาน', 'บำนาญถูกงด', '#e07f1f')),
+ ('ss-pensioner-dies-heirs-lump-sum', 'w53disabled', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 62) + doc2(110, 86, 'ทุพพลภาพ', '#7a5ab0') + doc2(140, 86, 'ชราภาพ', '#2e8a6a'), 124, 1.05) + sign2(226, 'ได้สองสิทธิ', 'รับบำเหน็จแทน', '#2e8a6a')),
+ ('shop-default-retrial', 'drsummons', (-20, 380), lambda: BG('shop', 'L') + big(mailbox(124, 146, '#c0392b') + label(124, 70, 'หมายศาล', bg='#c0392b', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'หมายศาลมา', 'ตอบใน 15 วัน', '#c0392b')),
+ ('shop-default-retrial', 'drretrial', (-20, 380), lambda: BG('court', 'R') + big(daydial(240, '15', 'วัน', 146, '#e07f1f'), 240, 1.05) + sign2(124, 'ขอพิจารณาใหม่', 'ภายใน 15 วัน', '#e07f1f')),
+ ('shop-default-retrial', 'drrelief', (-20, 380), lambda: BG('court', 'L') + big(bigstop(124, 146, 'งดบังคับ'), 124, 0.95) + sign2(226, 'ศาลสั่ง', 'งดบังคับคดีไว้ก่อน', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

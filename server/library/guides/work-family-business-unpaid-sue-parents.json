@@ -82,8 +82,8 @@
       "panel": {
         "scene": "w54sibling",
         "mood": "thumb+firm+pen+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ช่วยกันในบ้าน **ต้องพิสูจน์**"
       },
       "items": [
