@@ -411,3 +411,40 @@ html body .lb-lx a:hover .lb-brow-i.has-th { transform: rotate(0) scale(1.06); }
 /* v37 ภาพสำรองเมื่อยังไม่มีฉากคู่มือ: ภาพวาดประจำหมวดบนกรอบพื้นสีหนังสือ */
 .lb-thumb.lb-thumb-art svg { padding: 8px 10px 2px; box-sizing: border-box; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--bk, #4A6FA5) 30%, #fff), color-mix(in srgb, var(--bk, #4A6FA5) 12%, #F6F1E8)); aspect-ratio: 6 / 5; }
 html.gd-dark .lb-thumb.lb-thumb-art svg { background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--bk, #4A6FA5) 55%, #1B2A44), color-mix(in srgb, var(--bk, #4A6FA5) 18%, #0F1A2C)); }
+/* ===== v38 คอม/โน๊ตบุ๊ค: ขนาดกระชับ ไม่ใหญ่เกิน ===== */
+@media (min-width: 900px) {
+  html.lb-lib .lb-main { max-width: 1100px; padding-top: 22px; }
+  html body .lb-hero3 { padding: 26px 34px !important; gap: 20px; }
+  html body .lb-hero3 h1 { font-size: clamp(26px, 2.5vw, 34px) !important; }
+  html body .lb-hero3 h1 span { font-size: .86em; }
+  html body .lb-hero3-s { font-size: 14px; margin: 8px 0 12px; }
+  html body .lb-hero3-m svg { width: 128px !important; height: auto; }
+  html body .lb-hero3 .lb-search.big { max-width: 600px; padding: 5px !important; }
+  html body .lb-hero3 .lb-search.big input { font-size: 15.5px !important; padding: 9px 8px !important; }
+  html body .lb-hero3 .lb-try3 a, html body .lb-hero3 .lb-try3 button, html body .lb-hero3 .lb-explore { font-size: 12.5px !important; padding: 5px 11px !important; }
+  html body .ls-hero { max-width: 600px; margin: 12px auto; }
+  /* ตัวเลขภาพรวม: แนวนอนเตี้ยลง */
+  html body .lb-kpi { gap: 12px !important; }
+  html body .lb-kpi-i { display: grid !important; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; min-height: 0 !important; padding: 14px 16px !important; }
+  html body .lb-kpi-i .lb-kpi-ic { grid-row: 1 / 3; margin: 0 !important; }
+  html body .lb-kpi-i b { font-size: 24px !important; line-height: 1.1; margin: 0 !important; }
+  html body .lb-kpi-i small { margin: 0 !important; }
+  html body .lb-kpi-i .lb-kpi-bar { grid-column: 1 / -1; margin-top: 8px !important; }
+  /* กฎหมายที่ใช้บ่อย: การ์ดเตี้ยลง ภาพเล็กลง */
+  html body .lb-shelf { gap: 12px !important; }
+  html body .lb-shelf > a.lb-book { min-height: 0 !important; padding: 14px 14px 12px !important; gap: 4px !important; }
+  html body .lb-shelf > a.lb-book .lb-thumb.has-th { height: 72px; }
+  html body .lb-shelf > a.lb-book:first-child .lb-thumb.has-th { height: 88px; }
+  html body .lb-shelf > a.lb-book .lb-book-t { font-size: 14.5px !important; margin-top: 6px !important; }
+  html body .lb-shelf > a.lb-book:first-child .lb-book-t { font-size: 17px !important; }
+  html body .lb-shelf > a.lb-book::before { font-size: 26px !important; }
+  .lb-amb { height: 110px; }
+  /* หมวด */
+  html.lb-lib body .lb-tx > a.lb-tc.lb-b-feat, html body .lb-tx > a.lb-tc.lb-b-feat { min-height: 200px !important; padding: 20px !important; }
+  html body .lb-tx > a.lb-tc.lb-b-feat .lb-tc-art { width: 150px; height: 150px; top: 50%; margin-top: -75px; }
+  html body .lb-tx > a.lb-tc.lb-b-med .lb-tc-art { width: 100px; height: 100px; }
+  html body .lb-tx > a.lb-tc.lb-b-cmp { min-height: 66px !important; }
+  html body .lb-tx > a.lb-tc.lb-b-cmp .lb-tc-art { width: 52px; height: 52px; margin-top: -26px; }
+  html body .lb-sec { margin-top: 26px !important; }
+  html body .lb-sec h2 { font-size: 19px !important; }
+}
