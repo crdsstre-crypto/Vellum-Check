@@ -929,3 +929,10 @@ html.gd-dark.lb-lib body .lb-head.l-ลักษณะ .lb-hk::before { backgrou
   html.lb-lib body .lb-text .lb-s.saved .lb-s-n::before { content: "★"; font-size: 14px; }
 }
 @media (max-width: 760px) { html.lb-lib body .lb-text .lb-s-n { font-family: var(--ui, 'Noto Sans Thai', 'Sarabun', sans-serif) !important; font-size: 19px !important; font-weight: 800 !important; letter-spacing: .01em; } html.lb-lib body .lb-text .lb-s-n small { font-family: inherit; } }
+/* v80 ป้ายมาตรา: สติกเกอร์เอกสารกฎหมายวาดเอง (กระดาษพับมุม + ตราประทับ) แทนวง § */
+@media (max-width: 760px) {
+  html.lb-lib body .lb-text .lb-s-n::before, html.lb-lib body .lb-text .lb-s.saved .lb-s-n::before { content: "" !important; width: 30px !important; height: 30px !important; border-radius: 0 !important;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%23fff' stroke-width='3' stroke-linejoin='round' paint-order='stroke'%3E%3Cpath d='M10 5h14l7 7v21a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z' fill='%23FFF8EC'/%3E%3C/g%3E%3Cpath d='M10 5h14l7 7v21a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z' fill='none' stroke='%23D98A3C' stroke-width='1.3'/%3E%3Cpath d='M24 5v5a2 2 0 0 0 2 2h5z' fill='%23F5D3A6' stroke='%23D98A3C' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M12.5 15h11M12.5 19h14M12.5 23h9' stroke='%23E3B07A' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M24 30l-2 7 3-1.6 3 1.6-1.4-7z' fill='%23D9473B'/%3E%3Ccircle cx='25.5' cy='28' r='5' fill='%23E8791A' stroke='%23fff' stroke-width='1.6'/%3E%3Cpath d='M23.3 28l1.6 1.6 2.9-3.1' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat !important; box-shadow: none !important; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .28)); transform: rotate(-8deg); margin: -2px 0 -2px 2px; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+  html.lb-lib body .lb-text .lb-s-n:hover::before, html.lb-lib body .lb-text .lb-s.act .lb-s-n::before { transform: rotate(0) scale(1.1); }
+  html.lb-lib body .lb-text .lb-s-n { padding-left: 6px !important; }
+}
