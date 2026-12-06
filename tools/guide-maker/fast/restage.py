@@ -5262,6 +5262,30 @@ RECIPES[:0] = [
  ('homework-beads-unpaid', 'hwnext', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 64) + doc2(106, 86, 'จดจำนวนชิ้น', '#2e8a6a') + beadtray(144, 118), 124, 1.05) + sign2(226, 'จดจำนวนชิ้น', 'ทุกครั้งที่ส่งงาน', '#2e8a6a')),
 ]
 
+# ชุด v103 (เรื่อง 125–129 ที่เหลือ)
+RECIPES[:0] = [
+ ('personal-leave-child-doctor', 'plslip', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + medcert(232, 118) + label(256, 96, 'ได้ค่าจ้าง', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ลากิจ 2 วันแรก', 'ต้องได้ค่าจ้าง', '#2e8a6a')),
+ ('personal-leave-child-doctor', 'plmix', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 64) + doc2(108, 86, 'ลากิจ', '#3d7ea6') + doc2(140, 86, 'ลาป่วย', '#e07f1f') + label(124, 124, 'เลือกให้ถูก', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'เลือก', 'ประเภทลาให้ถูก', '#3d7ea6')),
+ ('work-rules-late-fine-line', 'wrline', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + megaphone(232, 118) + doc2(260, 88, 'ระเบียบใหม่', '#e07f1f'), 240, 1.1) + sign2(124, 'แก้ระเบียบ', 'ต้องประกาศให้รู้', '#e07f1f')),
+ ('work-rules-late-fine-line', 'wrcalm', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + doc2(108, 86, 'ข้อบังคับ', '#3d7ea6') + magnifier2(146, 118, 'ฉบับจริง'), 124, 1.1) + sign2(226, 'ขอดู', 'ข้อบังคับฉบับจริง', '#3d7ea6')),
+ ('salary-paid-late-interest', 'slpayday', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + bigcal(99, 74, 'เงินเดือน', ('25',)), 124, 1.05) + sign2(226, 'ค่าจ้าง', 'ต้องจ่ายตามกำหนด', '#3d7ea6')),
+ ('salary-paid-late-interest', 'slinterest', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + coinstacks(232, 118) + label(256, 94, '15% ต่อปี', bg='#c0392b', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'จ่ายช้า', 'ดอกเบี้ย 15% ต่อปี', '#c0392b')),
+ ('salary-paid-late-interest', 'slask', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'เงินเข้า 25'), 124, 1.05) + sign2(226, 'จดวันเงินเข้า', 'ทุกเดือน', '#2e8a6a')),
+ ('suspended-during-investigation-pay', 'w25order', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ข้อบังคับ: พักงาน', '#7a5ab0') + stamp(146, 116, '#7a5ab0'), 124, 1.05) + sign2(226, 'สั่งพักงาน', 'ต้องมีข้อบังคับรองรับ', '#7a5ab0')),
+ ('suspended-during-investigation-pay', 'w25half', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + cashstack(232, 118, '½') + label(256, 94, '≥ 50%', bg='#e07f1f', fg='#fff', fs=6.5), 240, 1.15) + sign2(124, 'ระหว่างพักงาน', 'ได้อย่างน้อยครึ่งหนึ่ง', '#e07f1f')),
+ ('suspended-during-investigation-pay', 'w25clear', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + coinstacks(184, 118) + label(212, 100, 'เต็ม + ดอกเบี้ย', bg='#2e8a6a', fg='#fff', fs=5.6), 194, 0.9) + sign2(284, 'สอบแล้วไม่ผิด', 'ได้เต็มพร้อมดอกเบี้ย', '#2e8a6a')),
+ ('abandoned-items-animals', 'rwcurb', (-20, 380), lambda: BG('outdoor', 'L') + big(sofa2(124, 146, '#c8a070', 76) + label(124, 80, 'ทิ้งแล้ว', bg='#5a5f6a', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'เจ้าของตั้งใจทิ้ง', 'ของนั้นไม่มีเจ้าของ', '#5a5f6a')),
+ ('abandoned-items-animals', 'rwforest', (-20, 380), lambda: BG('outdoor', 'L') + big(goat(190) + label(190, 108, 'ผู้ทำเป็นเจ้าของ', bg='#2e8a6a', fg='#fff', fs=5.6), 190, 1.4)),
+ ('heavy-lifting-women-hazard-work', 'w24sack', (-20, 380), lambda: BG('warehouse', 'L') + big(sealedcrates(90) + label(124, 104, 'น้ำหนักมีเพดาน', bg='#e07f1f', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ยกของหนัก', 'มีเพดานน้ำหนัก', '#e07f1f')),
+ ('heavy-lifting-women-hazard-work', 'w24scaffold', (-20, 380), lambda: BG('condo', 'R') + big(scaffold(204, 146, 74, 80) + label(241, 56, 'ห้ามหญิงทำ', bg='#c0392b', fg='#fff', fs=6), 241, 1.0) + sign2(124, 'นั่งร้านสูง 10 เมตร', 'ห้ามหญิงทำ', '#c0392b')),
+ ('heavy-lifting-women-hazard-work', 'w24night', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + digiclock(194, 100, '00:30'), 194, 0.9) + sign2(284, 'กะหลังเที่ยงคืน', 'สั่งเปลี่ยนได้', '#7a5ab0')),
+ ('mixed-materials-ownership', 'mzsite', (-20, 380), lambda: BG('home', 'L') + big(cementbags(92) + label(124, 104, 'วัสดุของคนอื่น', bg='#7a5ab0', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'สร้างในที่ตัวเอง', 'เป็นเจ้าของ แต่ใช้ค่าวัสดุ', '#7a5ab0')),
+ ('mixed-materials-ownership', 'mzgold', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + goldtray(240, 118) + label(240, 92, 'หลอมรวมแล้ว', bg='#e0a020', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'รวมกันแยกไม่ได้', 'เป็นเจ้าของรวมตามมูลค่า', '#e0a020')),
+ ('mixed-materials-ownership', 'mztailor', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(194, 146, 66) + doc2(178, 92, 'ค่าผ้า 200', '#5a5f6a') + doc2(210, 92, 'ค่าแรง 3,000', '#3d7ea6'), 194, 0.9) + sign2(284, 'ค่าแรงเกินค่าผ้ามาก', 'ช่างเป็นเจ้าของ', '#3d7ea6')),
+ ('songkran-holiday-on-day-off', 'sgsunday', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + holidaycal(240, 118), 240, 1.05) + sign2(124, 'สงกรานต์ตรงวันหยุด', 'ต้องหยุดชดเชย', '#3d7ea6')),
+ ('songkran-holiday-on-day-off', 'sgcheck', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'ประกาศวันหยุด'), 124, 1.05) + sign2(226, 'ถ่ายรูป', 'ประกาศวันหยุดเก็บไว้', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

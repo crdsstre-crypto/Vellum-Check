@@ -120,8 +120,8 @@
       "panel": {
         "scene": "sgcheck",
         "mood": "scratch+laugh+mag+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ถ่ายรูป **ประกาศวันหยุด**"
       },
       "items": [

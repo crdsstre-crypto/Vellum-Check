@@ -120,8 +120,8 @@
       "panel": {
         "scene": "wrcalm",
         "mood": "up+relief+pen+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขอดู **ข้อบังคับฉบับจริง**"
       },
       "items": [
