@@ -1858,3 +1858,4 @@ vellum-check/                    ← root ของ repo บน GitHub
 - 7 ธ.ค. 2569: ฉากรุ่นเก่า (ของลอย) รอบ o1: restage 40 ฉาก (บล็อก 'ชุด o1' ใน restage.py) · ฉาก center: มาสคอตอยู่กลาง x≈140–215 → ของ x78 (คนขวา) หรือ x268 (คนซ้าย) ไม่ใส่ป้าย · ฉากคน PR() หลายบรรทัด (adverse-possession, ai-shop-images, booking-noshow-deposit) restage แล้ว JS พัง → ข้าม ต้องใช้ inject.py · รายการฉากเก่าที่เหลือ: สคริปต์ใน PROJECT_NOTES (ฉากไม่มี data-restage) เหลือ ~720
 - 7 ธ.ค. 2569: ฉากรุ่นเก่า รอบ o2: restage 40 ฉาก (บล็อก 'ชุด o2') · ข้าม co-guarantors (JS พัง) · สคริปต์ช่วย: /tmp/g/mk.py gen(spec) + /tmp/g/run.py (ใส่บล็อก→restage→ตรวจ node→ย้อนไฟล์ที่พัง) ถ้าหายเขียนใหม่ตามบล็อก o1/o2
 - 7 ธ.ค. 2569: ฉากรุ่นเก่า รอบ o3: restage 51 ฉาก (บล็อก 'ชุด o3') · daydial ฝั่ง R โดนบับเบิลบัง → ใช้เอกสารบนโต๊ะแทน
+- 7 ธ.ค. 2569: ฉากรุ่นเก่า รอบ o4: restage 53 ฉาก (บล็อก 'ชุด o4') · ข้ามฉากที่คนยืนกลาง (deed-as-collateral dkatm, elder-parent-support epcourt, ex-partner-money exchat)
