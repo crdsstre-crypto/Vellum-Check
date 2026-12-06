@@ -125,8 +125,8 @@
       "panel": {
         "scene": "pvcourt",
         "mood": "cheer+joy+calendar+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "จำเลยชนะ **ยกเลิกใน 7 วัน**"
       },
       "items": [

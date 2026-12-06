@@ -3804,6 +3804,41 @@ RECIPES[:0] = [
  ('class-action-shops', 'caoffice', (-20, 380), lambda: BG('outdoor', 'L') + big(shopcrowd(126), 126, 1.0) + sign2(226, 'ศาลอนุญาตแล้ว', 'วางค่าใช้จ่ายใน 7 วัน', '#7a5ab0')),
 ]
 
+# ชุด v61 (เรื่อง 293–299)
+def tmboard(x, y=146, t='ตราคู่แข่ง', cross=True):
+    g = shadow(x, y, 20, .14) + f'<path d="M{x-14} {y}l6-34M{x+14} {y}l-6-34" stroke="#7a5a3a" stroke-width="2.6"/><g filter="{SH}"><rect x="{x-28}" y="{y-86}" width="56" height="54" rx="3" fill="#fff"/></g>'
+    g += f'<circle cx="{x}" cy="{y-64}" r="14" fill="#e07f1f"/><text x="{x}" y="{y-60}" font-size="11" text-anchor="middle" fill="#fff" font-weight="900">®</text><text x="{x}" y="{y-40}" font-size="5.6" text-anchor="middle" fill="#5a3a12" font-weight="700">{t}</text>'
+    if cross:
+        g += f'<path d="M{x-22} {y-80}l44 42M{x+22} {y-80}l-44 42" stroke="#c0392b" stroke-width="3" stroke-linecap="round" opacity=".85"/>'
+    return g
+def megaphone(x, y=116):
+    return f'<path d="M{x-16} {y-20}h8l20-10v28l-20-10h-8z" fill="#e07f1f"/><rect x="{x-20}" y="{y-20}" width="6" height="10" rx="1" fill="#c0392b"/><path d="M{x-10} {y-10}l2 10" stroke="#5a5f6a" stroke-width="2.4"/><path d="M{x+16} {y-24}q6 8 0 16M{x+20} {y-28}q10 12 0 24" stroke="#e07f1f" stroke-width="1.4" fill="none"/>'
+def certstamp(x, y=116):
+    return doc2(x, y - 36, 'ตรารับรอง', '#2e8a6a') + f'<circle cx="{x+10}" cy="{y-10}" r="8" fill="#e0b84a" stroke="#b8902a"/><path d="M{x+6} {y-10}l3 3l5-6" stroke="#fff" stroke-width="1.6" fill="none"/>'
+RECIPES[:0] = [
+ ('tm-opposition-final-result', 'tochili', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(132, 146, 66) + saucebottles(122, 116) + openedenv(158, 116), 132, 1.15) + sign2(226, 'เพิกถอนเครื่องหมายแล้ว', 'ต้องแจ้งเรา', '#3d7ea6')),
+ ('tm-opposition-final-result', 'toboard', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '90', 'วัน', 146, '#c0392b'), 240, 1.1) + sign2(124, 'ไม่อุทธรณ์ทัน', '= เป็นที่สุด', '#c0392b')),
+ ('tm-opposition-final-result', 'toshelf', (-20, 380), lambda: BG('shop', 'L') + big(tmboard(126, 146, 'ตราของเรา', False), 126, 1.05) + sign2(226, 'ชนะถึงที่สุด', 'จดได้ ไม่ต้องประกาศซ้ำ', '#2e8a6a')),
+ ('provisional-order-defend', 'pvstudio', (-20, 380), lambda: BG('office', 'L') + big(ringlight(124), 124, 1.05) + sign2(226, 'โจทก์ต่างชาติ', 'ขอให้วางประกันได้', '#3d7ea6')),
+ ('provisional-order-defend', 'pvbank', (-20, 380), lambda: BG('gov', 'R') + big(frozenacct(230), 230, 1.0) + sign2(124, 'ถูกอายัดเกิน', 'ขอแก้คำสั่งได้', '#e07f1f')),
+ ('provisional-order-defend', 'pvcourt', (-20, 380), lambda: BG('court', 'L') + big(daydial(128, '7', 'วัน', 146, '#2e8a6a'), 128, 1.3) + sign2(226, 'จำเลยชนะคดี', 'คำสั่งยกเลิกใน 7 วัน', '#2e8a6a')),
+ ('small-claim-shop-debt', 'sctile', (-20, 380), lambda: BG('shop', 'L') + big(tilestack(126), 126, 1.15) + sign2(226, 'ทุนทรัพย์', 'คิดตามที่เรียก', '#3d7ea6')),
+ ('small-claim-shop-debt', 'sccounter', (-20, 380), lambda: BG('court', 'R') + big(podiummic(222), 230, 1.0) + sign2(124, 'คดีมโนสาเร่', 'แถลงด้วยวาจาได้', '#2e8a6a')),
+ ('small-claim-shop-debt', 'schall', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + gavel(122, 116) + nameplate(158, 116, 'พยาน'), 132, 1.15) + sign2(226, 'ศาลถามพยาน', 'เองก่อน', '#7a5ab0')),
+ ('product-recall-plan-7days', 'rpimport', (-20, 380), lambda: BG('warehouse', 'L') + big(stockpile(126), 126, 1.1) + sign2(226, 'ส่งแผนเรียกคืน', 'ภายใน 7 วัน', '#c0392b')),
+ ('product-recall-plan-7days', 'rpstudio', (-20, 380), lambda: BG('office', 'R') + big(teaktable(236, 146, 66) + megaphone(226, 116) + appphone(260, 116), 236, 0.95) + sign2(124, 'ประกาศเรียกคืน', 'ทุกช่องทางที่เคยโฆษณา', '#e07f1f')),
+ ('product-recall-plan-7days', 'rpmeeting', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ขอขยายเวลา', '#3d7ea6') + hourglass(156, 116), 132, 1.1) + sign2(226, 'ทำไม่ทัน', 'ขอขยายเวลาได้', '#3d7ea6')),
+ ('digital-service-registration-id', 'drstartup', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + appphone(122, 116) + lawbooks(156, 116), 132, 1.05) + sign2(226, 'บริการดิจิทัล', 'ดูพระราชกฤษฎีกาก่อน', '#3d7ea6')),
+ ('digital-service-registration-id', 'droffice', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(236, 146, 66) + doc2(224, 84, 'เอกสารขาด', '#c0392b') + hourglass(256, 116), 236, 1.0) + sign2(124, 'เอกสารขาด', 'แก้ให้ทันกำหนด', '#c0392b')),
+ ('digital-service-registration-id', 'drcounter', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + bigphone2(122, 116, 'e-KYC ✓') + idcard(156, 110), 132, 1.05) + sign2(226, 'ยืนยันตัวตน e-KYC', 'สันนิษฐานว่าจริง', '#2e8a6a')),
+ ('shop-missed-answer-default', 'dfaircon', (-20, 380), lambda: BG('shop', 'L') + big(acboxes(126), 126, 1.0) + sign2(226, 'ไม่ยื่นคำให้การ', 'ยังไม่แพ้ทันที', '#e07f1f')),
+ ('shop-missed-answer-default', 'dfpartner', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + mergefiles(236, 116), 236, 1.0) + sign2(124, 'หนี้แบ่งไม่ได้', 'รอตัดสินพร้อมกัน', '#3d7ea6')),
+ ('shop-missed-answer-default', 'dfcourt', (-20, 380), lambda: BG('court', 'L') + big(emptychairs(96, 3), 126, 1.0) + sign2(226, 'ไม่มาวันสืบพยาน', '= ขาดนัดพิจารณา', '#c0392b')),
+ ('tm-transfer-similar-consent', 'ttbakery', (-20, 380), lambda: BG('bakery', 'L') + big(tmboard(126, 146, 'ชื่อคล้าย'), 126, 1.05) + sign2(226, 'โอนแบรนด์ไปแล้ว', 'จดชื่อคล้ายไม่ได้', '#c0392b')),
+ ('tm-transfer-similar-consent', 'ttoffice', (-20, 380), lambda: BG('office', 'R') + big(daydial(240, '60', 'วัน', 146, '#e07f1f'), 240, 1.1) + sign2(124, 'แก้คำขอโอน', 'ภายใน 60 วัน', '#e07f1f')),
+ ('tm-transfer-similar-consent', 'ttassoc', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + certstamp(132, 116), 132, 1.15) + sign2(226, 'ตรารับรอง', 'ห้ามใช้กับของตัวเอง', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
