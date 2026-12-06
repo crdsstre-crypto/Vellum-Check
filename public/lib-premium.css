@@ -485,3 +485,6 @@ html.gd-dark .lb-thumb.lb-thumb-art svg { background: radial-gradient(circle at 
   html.lb-lib .lb-main:has(> .lb-hero3) > .lb-kpi .lb-kpi-i { grid-template-columns: 1fr; padding: 12px !important; }
   html.lb-lib .lb-main:has(> .lb-hero3) > .lb-kpi .lb-kpi-ic { grid-row: auto; width: 30px !important; height: 30px !important; margin-bottom: 6px !important; }
 }
+/* v45 กฎหมายที่ใช้บ่อย: เว้นระยะแถวข้อมูลกับป้ายสถานะ ไม่ให้เบียด */
+html body .lb-shelf > a.lb-book .lb-book-m { row-gap: 6px !important; padding-top: 10px !important; margin-bottom: 0 !important; line-height: 1.5; }
+html body .lb-shelf > a.lb-book > .lb-st { margin-top: 10px !important; align-self: flex-start; }
