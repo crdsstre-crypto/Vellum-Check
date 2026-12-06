@@ -4038,3 +4038,75 @@ html.gd-dark body .gd-tip-law { color: #14202E !important; }
   html body aside.gd-side.vx .gd-side-hero em { letter-spacing: .06em; }
 }
 @media (min-width: 1024px) { html body aside.gd-side.vx .gd-search:focus-within input { padding-right: 48px !important; } }
+/* ===== v237 หน้าผลค้นหา (คอม/โน๊ตบุ๊ค): หัวผลค้นหาแบบพาเนล + การ์ดผลลัพธ์พรีเมียม ===== */
+@media (min-width: 1024px) {
+  html body .gd-res { --sx-c: #fff; --sx-ln: #ECE4D6; --sx-tx: #18233A; --sx-mu: #6B7486; --sx-chip: #F7F3EC; }
+  html.gd-dark body .gd-res { --sx-c: #131E33; --sx-ln: rgba(160, 175, 220, .13); --sx-tx: #F1F4FA; --sx-mu: #8E9AB5; --sx-chip: rgba(255, 255, 255, .05); }
+  /* หัวผลค้นหา */
+  html body .gd-res .sr-head { position: relative; overflow: hidden; padding: 20px 22px 18px !important; margin-bottom: 14px !important; border-radius: 22px; border: 1px solid rgba(160, 175, 220, .16);
+    background: radial-gradient(120% 90% at 100% 0%, rgba(242, 154, 62, .16), transparent 55%), radial-gradient(90% 80% at 0% 100%, rgba(120, 110, 255, .12), transparent 60%), linear-gradient(160deg, #16213A, #0E1628) !important;
+    box-shadow: 0 22px 44px -26px rgba(6, 12, 30, .7); color: #C7D0E2; }
+  html body .gd-res .sr-head::after { content: ""; position: absolute; right: -30px; top: -30px; width: 150px; height: 150px; border-radius: 50%; border: 18px solid rgba(242, 154, 62, .08); pointer-events: none; }
+  html body .gd-res .sr-top { display: flex; align-items: center; gap: 12px; }
+  html body .gd-res .sr-h { margin: 0 !important; font-size: 24px !important; font-weight: 800; color: #F4F6FB !important; }
+  html body .gd-res .sr-n { padding: 4px 12px !important; border-radius: 999px !important; font-size: 13px !important; color: #FFE2C2 !important; background: rgba(242, 154, 62, .16) !important; border: 1px solid rgba(242, 154, 62, .35) !important; }
+  html body .gd-res .sr-n b { color: #FFC27A !important; font-size: 15px; }
+  html body .gd-res .sr-for { margin: 6px 0 0 !important; font-size: 14px !important; color: #9AA6BF !important; }
+  html body .gd-res .sr-for q { quotes: "“" "”"; font-weight: 800; color: #fff; }
+  html body .gd-res .sr-rel { margin-top: 12px !important; display: flex; flex-wrap: wrap; gap: 6px; }
+  html body .gd-res .sr-rel::before { content: "คำใกล้เคียง"; align-self: center; margin-right: 4px; font-size: 11.5px; font-weight: 700; color: #6F7C98; }
+  html body .gd-res .sr-rel button { padding: 4px 12px !important; border-radius: 999px !important; font-size: 12.5px !important; font-weight: 600; cursor: pointer; border: 1px solid rgba(160, 175, 220, .2) !important; background: rgba(255, 255, 255, .05) !important; color: #C7D0E2 !important; transition: border-color .15s, color .15s, background .15s; }
+  html body .gd-res .sr-rel button:hover { border-color: rgba(242, 154, 62, .55) !important; color: #FFD3A3 !important; background: rgba(242, 154, 62, .08) !important; }
+  /* แถบหมวด + เครื่องมือ */
+  html body .gd-res .sr-bar { margin-bottom: 14px !important; }
+  html body .gd-res .sr-cats { gap: 8px !important; padding-bottom: 4px; scrollbar-width: thin; }
+  html body .gd-res .sr-cats button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 8px 7px 13px !important; border-radius: 999px !important; font-size: 13px !important; font-weight: 700; white-space: nowrap;
+    border: 1px solid var(--sx-ln) !important; background: var(--sx-c) !important; color: var(--sx-tx) !important; box-shadow: 0 4px 12px -10px rgba(20, 30, 60, .5) !important; transition: border-color .15s, transform .15s; }
+  html body .gd-res .sr-cats button:hover { border-color: rgba(232, 121, 26, .5) !important; transform: translateY(-1px); }
+  html body .gd-res .sr-cats button .n { padding: 1px 8px !important; border-radius: 999px !important; font-size: 11px !important; background: var(--sx-chip) !important; color: var(--sx-mu) !important; }
+  html body .gd-res .sr-cats button[aria-pressed="true"] { background: linear-gradient(135deg, #FFB25E, #E8791A) !important; border-color: transparent !important; color: #2A1606 !important; box-shadow: 0 8px 18px -10px rgba(232, 121, 26, .8) !important; }
+  html body .gd-res .sr-cats button[aria-pressed="true"] .n { background: rgba(255, 255, 255, .35) !important; color: #2A1606 !important; }
+  html body .gd-res .sr-tools { margin-top: 10px !important; }
+  html body .gd-res .sr-sortlbl { font-size: 12.5px !important; color: var(--sx-mu) !important; }
+  html body .gd-res .sr-fbtn { border-radius: 12px !important; border: 1px solid var(--sx-ln) !important; background: var(--sx-c) !important; color: var(--sx-tx) !important; font-weight: 700; }
+  /* การ์ดผลลัพธ์ */
+  html body .gd-res .sr-list { gap: 12px !important; }
+  html body .gd-res .sr-card { position: relative; overflow: hidden; border-radius: 20px !important; border: 1px solid var(--sx-ln) !important; background: var(--sx-c) !important; box-shadow: 0 14px 32px -24px rgba(20, 30, 60, .55) !important; transition: transform .2s, box-shadow .2s, border-color .2s; }
+  html body .gd-res .sr-card::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #FFB25E, #E8791A); opacity: 0; transition: opacity .2s; z-index: 1; }
+  html body .gd-res .sr-card:hover { transform: translateY(-2px); border-color: rgba(232, 121, 26, .35) !important; box-shadow: 0 20px 40px -24px rgba(20, 30, 60, .6) !important; }
+  html body .gd-res .sr-card:hover::before { opacity: 1; }
+  html body .gd-res .sr-main { padding: 18px 20px 16px !important; column-gap: 18px !important; background: none !important; border: 0 !important; }
+  html body .gd-res .sr-thumb { width: 96px !important; height: 96px !important; border-radius: 18px !important; overflow: hidden; box-shadow: 0 0 0 1px var(--sx-ln), 0 10px 20px -12px rgba(20, 30, 60, .5) !important; }
+  html body .gd-res .sr-main.has-th { grid-template-columns: 96px minmax(0, 1fr) !important; }
+  html body .gd-res .sr-main.has-th > .sr-thumb { width: 96px !important; height: 96px !important; }
+  html body .gd-res .sr-thumb .sr-timg { transform: scale(.706) !important; transform-origin: 0 0 !important; }
+  html body .gd-res .sr-card:hover .sr-thumb .sr-timg { transform: scale(.76) !important; transform-origin: 30% 30% !important; }
+  html body .gd-res .sr-cat { font-size: 12px !important; font-weight: 700; color: #C2610F !important; }
+  html.gd-dark body .gd-res .sr-cat { color: #F2A04A !important; }
+  html body .gd-res .sr-doc { padding: 1px 9px !important; border-radius: 999px !important; font-size: 11px !important; font-weight: 700; background: rgba(35, 148, 107, .12) !important; color: #1E8E64 !important; border: 1px solid rgba(35, 148, 107, .3) !important; }
+  html.gd-dark body .gd-res .sr-doc { color: #5FCB9E !important; }
+  html body .gd-res .sr-main h3 { margin: 4px 0 6px !important; font-size: 17px !important; font-weight: 800 !important; line-height: 1.45 !important; color: var(--sx-tx) !important; }
+  html body .gd-res .sr-snip { font-size: 13.5px !important; line-height: 1.65 !important; color: var(--sx-mu) !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  html body .gd-res mark.sr-hl { padding: 0 2px !important; border-radius: 3px; color: inherit !important; font-weight: 800; background: linear-gradient(transparent 58%, rgba(255, 178, 94, .55) 0) !important; }
+  html.gd-dark body .gd-res mark.sr-hl { color: #FFE2C2 !important; background: linear-gradient(transparent 58%, rgba(242, 154, 62, .38) 0) !important; }
+  html body .gd-res .sr-foot { margin-top: 10px !important; padding-top: 12px !important; border-top: 1px solid var(--sx-ln) !important; align-items: center; }
+  html body .gd-res .sr-mc { padding: 4px 10px !important; border-radius: 999px !important; font-size: 12px !important; font-weight: 600; background: var(--sx-chip) !important; color: var(--sx-mu) !important; border: 0 !important; }
+  html body .gd-res .sr-mt { color: #C2610F !important; } html.gd-dark body .gd-res .sr-mt { color: #F2A04A !important; }
+  html body .gd-res .sr-go { padding: 7px 16px !important; border-radius: 999px !important; font-size: 13px !important; font-weight: 800 !important; color: #C2610F !important; background: rgba(232, 121, 26, .1) !important; border: 1px solid rgba(232, 121, 26, .3) !important; transition: background .2s, color .2s, gap .2s; }
+  html body .gd-res .sr-card:hover .sr-go { background: linear-gradient(135deg, #FFB25E, #E8791A) !important; color: #2A1606 !important; border-color: transparent !important; }
+  html.gd-dark body .gd-res .sr-go { color: #F2A04A !important; }
+  html.gd-dark body .gd-res .sr-card:hover .sr-go { color: #2A1606 !important; }
+  html body .gd-res .sr-admin { padding: 8px 20px 12px !important; border-top: 1px dashed var(--sx-ln) !important; background: none !important; justify-content: flex-end; }
+  /* บล็อกคำถาม/ตัวบท */
+  html body .gd-res .sr-block { border-radius: 20px !important; border: 1px solid var(--sx-ln) !important; background: var(--sx-c) !important; box-shadow: 0 14px 32px -24px rgba(20, 30, 60, .5) !important; padding: 16px 18px !important; }
+  html body .gd-res .sr-bh { font-size: 15px !important; font-weight: 800 !important; color: var(--sx-tx) !important; padding-bottom: 10px; margin-bottom: 10px !important; border-bottom: 1px solid var(--sx-ln); }
+  html body .gd-res .sr-bh small { color: var(--sx-mu) !important; font-weight: 500; }
+  html body .gd-res .sr-qa a { border-radius: 14px !important; border: 1px solid var(--sx-ln) !important; background: var(--sx-chip) !important; transition: border-color .15s, transform .15s; }
+  html body .gd-res .sr-qa a:hover { border-color: rgba(232, 121, 26, .45) !important; transform: translateY(-1px); }
+  html body .gd-res .sr-qa a b { color: var(--sx-tx) !important; } html body .gd-res .sr-qa a small { color: var(--sx-mu) !important; }
+  html body .gd-res .sr-more { border-radius: 18px !important; border: 1px dashed rgba(232, 121, 26, .45) !important; background: rgba(232, 121, 26, .05) !important; color: #C2610F !important; font-weight: 800; }
+  html.gd-dark body .gd-res .sr-more { color: #F2A04A !important; }
+}
+@media (min-width: 1024px) {
+  html body .gd-res mark.sr-hl { box-shadow: none !important; outline: 0 !important; border: 0 !important; }
+}
