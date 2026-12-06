@@ -125,8 +125,8 @@
       "panel": {
         "scene": "b25insure",
         "mood": "up+laugh+ledger+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ผู้รับประโยชน์ → **ได้เงินทั้งหมด**"
       },
       "items": [

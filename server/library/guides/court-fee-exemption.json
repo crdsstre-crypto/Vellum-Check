@@ -93,8 +93,8 @@
       "panel": {
         "scene": "fwdecide",
         "mood": "thumb+laugh+shield+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ยกเว้น **ทั้งหมดหรือบางส่วน**"
       },
       "items": [

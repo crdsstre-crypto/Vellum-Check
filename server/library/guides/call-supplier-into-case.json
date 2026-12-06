@@ -98,8 +98,8 @@
       "panel": {
         "scene": "csbound",
         "mood": "cross+star+phone+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "คำพิพากษา **ผูกพันซัพด้วย**"
       },
       "items": [

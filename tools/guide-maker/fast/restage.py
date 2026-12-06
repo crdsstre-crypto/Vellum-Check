@@ -4910,6 +4910,35 @@ RECIPES[:0] = [
  ('bankruptcy-trustee-demand', 'tdcourtrain', (-20, 380), lambda: BG('court', 'L') + big(daydial(124, '14', 'วัน', 146, '#e07f1f'), 124, 1.1) + sign2(226, 'คัดค้านต่อศาล', 'ภายใน 14 วัน', '#e07f1f')),
 ]
 
+# ชุด v91 (เรื่อง 160–163)
+def lotteryticket(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-24}" y="{y-20}" width="48" height="20" rx="2" fill="#fff6e6"/></g><rect x="{x-24}" y="{y-20}" width="48" height="6" rx="2" fill="#c0392b"/><text x="{x}" y="{y-5}" font-size="8" text-anchor="middle" fill="#2e4a7a" font-weight="900" font-family="monospace">123456</text><circle cx="{x+20}" cy="{y-24}" r="7" fill="#e0b84a"/><text x="{x+20}" y="{y-21}" font-size="7" text-anchor="middle" fill="#7a5a12" font-weight="900">฿</text>'
+def taxform(x, y=116, t='ภ.ง.ด.91'):
+    return doc2(x, y - 36, t, '#3d7ea6') + f'<rect x="{x+4}" y="{y-14}" width="22" height="10" rx="2" fill="#2e8a6a"/><text x="{x+15}" y="{y-7}" font-size="4.6" text-anchor="middle" fill="#fff" font-weight="700">หักได้</text>'
+RECIPES[:0] = [
+ ('no-double-lawsuit', 'ndpending', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + mergefiles(132, 116, True), 132, 1.2) + sign2(226, 'คดีเดิมยังค้าง', 'ฟ้องซ้อนไม่ได้', '#c0392b')),
+ ('no-double-lawsuit', 'ndfinal', (-20, 380), lambda: BG('office', 'R') + big(bigstop(244, 146, 'ห้ามรื้อ'), 244, 0.9) + sign2(124, 'คดีถึงที่สุดแล้ว', 'ห้ามรื้อฟ้อง', '#c0392b')),
+ ('no-double-lawsuit', 'ndbind', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'คำพิพากษา', '#3d7ea6') + handshake2(160, 116), 132, 1.05) + sign2(226, 'คำพิพากษาผูกพัน', 'เฉพาะคู่ความ', '#3d7ea6')),
+ ('call-supplier-into-case', 'cslawsuit', (-20, 380), lambda: BG('office', 'L') + big(conveyor(126), 126, 1.15) + sign2(226, 'ของเสียจากโรงงาน', 'เรียกซัพเข้าคดีได้', '#e07f1f')),
+ ('call-supplier-into-case', 'csfile', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 62) + twoforms(240, 116), 240, 1.1) + sign2(124, 'ยื่นคำร้อง', 'พร้อมคำให้การ', '#3d7ea6')),
+ ('call-supplier-into-case', 'csbound', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + gavel(122, 116) + nameplate(158, 116, 'ซัพพลายเออร์'), 132, 1.1) + sign2(226, 'คำพิพากษา', 'ผูกพันซัพด้วย', '#2e8a6a')),
+ ('gift-inheritance-lottery-tax-exempt', 'b27family', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + moneybag(230, 120, 'จากพ่อแม่') + label(258, 104, '≤20 ล.', bg='#2e8a6a', fg='#fff', fs=5.6), 240, 1.05) + sign2(124, 'เงินจากพ่อแม่', '≤ 20 ล้าน ยกเว้น', '#2e8a6a')),
+ ('gift-inheritance-lottery-tax-exempt', 'b27inherit', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + doc2(118, 90, 'มรดก', '#7a5ab0') + vatbadge(142, 120, 'ยกเว้น'), 124, 1.05) + sign2(226, 'รับมรดก', 'ยกเว้นภาษีเงินได้', '#7a5ab0')),
+ ('gift-inheritance-lottery-tax-exempt', 'b27lottery', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + lotteryticket(124, 120), 124, 1.2) + sign2(226, 'ถูกหวยรัฐบาล', 'ยกเว้นภาษี', '#e07f1f')),
+ ('first-income-tax-deduct-allowance', 'b26expense', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + taxform(240, 120), 240, 1.1) + sign2(124, 'หักค่าใช้จ่ายเหมา', '50% ไม่เกิน 1 แสน', '#3d7ea6')),
+ ('first-income-tax-deduct-allowance', 'b26allow', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + calc(114, 108) + label(140, 104, '60,000', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ลดหย่อนส่วนตัว', '60,000 บาท', '#2e8a6a')),
+ ('first-income-tax-deduct-allowance', 'b26rate', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + bankbook(116, 116) + label(142, 104, '15%', bg='#e07f1f', fg='#fff', fs=7), 124, 1.15) + sign2(226, 'ดอกเบี้ยเงินฝาก', 'เลือกเสีย 15% แยกได้', '#e07f1f')),
+ ('court-summons-delivery', 'sdstaff', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + govenvelope(122, 116) + signtablet(160, 116), 132, 1.05) + sign2(226, 'พนักงานเซ็นรับหมาย', 'นับว่าได้รับแล้ว', '#e07f1f')),
+ ('court-summons-delivery', 'sdpost', (-20, 380), lambda: BG('outdoor', 'R') + big(notice_door(240), 240, 1.0) + sign2(124, 'ปิดหมายไว้', 'มีผลเมื่อพ้น 15 วัน', '#c0392b')),
+ ('court-summons-delivery', 'sdplaintiff', (-20, 380), lambda: BG('court', 'L') + big(daydial(124, '7', 'วัน', 146, '#3d7ea6'), 124, 1.1) + sign2(226, 'ฟ้องแล้ว', 'ขอส่งหมายใน 7 วัน', '#3d7ea6')),
+ ('grandchild-inherit-funeral-insurance', 'b25rep', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + familytree(240, 86), 240, 1.0) + sign2(124, 'พ่อตายก่อนปู่', 'หลานรับแทนที่ได้', '#3d7ea6')),
+ ('grandchild-inherit-funeral-insurance', 'b25funeral', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + candles(118, 120) + tombstone_frame(138, 120), 124, 1.15) + sign2(226, 'ได้มรดกมากสุด', 'จัดงานศพ', '#5a5f6a')),
+ ('grandchild-inherit-funeral-insurance', 'b25insure', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(118, 90, 'ผู้รับประโยชน์', '#2e8a6a') + shield(142, 108, '#2e8a6a'), 124, 1.05) + sign2(226, 'ผู้รับประโยชน์', 'ได้เงินประกันทั้งหมด', '#2e8a6a')),
+ ('court-fee-exemption', 'fwneed', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + piggy(132, 116, '#c8ccd2'), 132, 1.25) + sign2(226, 'เงินไม่พอ', 'วางค่าธรรมเนียมศาล', '#e07f1f')),
+ ('court-fee-exemption', 'fwfile', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 62) + doc2(232, 84, 'หลักฐานฐานะ', '#3d7ea6') + receiptlong(258, 116), 240, 1.05) + sign2(124, 'ยื่นพร้อมคำฟ้อง', 'แนบหลักฐานฐานะ', '#3d7ea6')),
+ ('court-fee-exemption', 'fwdecide', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + gavel(122, 116) + piechart(146, 82, 30, 26), 132, 1.05) + sign2(226, 'ศาลยกเว้น', 'ทั้งหมดหรือบางส่วน', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
