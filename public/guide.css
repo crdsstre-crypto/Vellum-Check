@@ -3883,3 +3883,29 @@ html.gd-dark body .gd-sheet.sx .sx-dbtn, html body .gd-sheet.sx.dark .sx-dbtn { 
 html.gd-dark body .gd-sheet.sx .sx-dbtn.p, html.gd-dark body .gd-sheet.sx a.sx-dbtn[href*="law-print"], html body .gd-sheet.sx.dark .sx-dbtn.p, html body .gd-sheet.sx.dark a.sx-dbtn[href*="law-print"] { background: linear-gradient(135deg, #FFC27A, #E8791A) !important; color: #2A1606 !important; border-color: transparent !important; }
 html body .gd-sheet.sx .gd-sbtns a.p, html.gd-dark body .gd-sheet.sx .gd-sbtns a.p, html body .gd-sheet.sx.dark .gd-sbtns a.p { background: linear-gradient(135deg, #FFB25E, #E8791A) !important; border: 0 !important; color: #2A1606 !important; font-weight: 800 !important; opacity: 1 !important; }
 html.gd-dark body .gd-sheet.sx .gd-sbtns .sx-pdfb, html body .gd-sheet.sx.dark .gd-sbtns .sx-pdfb { background: #24467A !important; color: #fff !important; border: 1px solid #3E6AAE !important; font-weight: 800 !important; }
+/* ===== v227 ป๊อปอัปคำศัพท์ (คำศัพท์/สิทธิหน้าที่/ข้อห้าม) แบบพรีเมียม ===== */
+.gd-tip { --k: #B07A06; --kr: 217, 154, 18; }
+.gd-tip.k-right { --k: #3F74D6; --kr: 63, 116, 214; } .gd-tip.k-ban { --k: #D9473B; --kr: 217, 71, 59; }
+html body .gd-tip { border-radius: 20px !important; padding: 18px 18px 14px !important; overflow: hidden; border: 1px solid rgba(var(--kr), .22) !important;
+  background: radial-gradient(120% 70% at 0% 0%, rgba(var(--kr), .10), transparent 60%), #fff !important; box-shadow: 0 24px 50px -20px rgba(20, 30, 60, .35), 0 0 0 1px rgba(255, 255, 255, .6) inset !important; }
+html body .gd-tip::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--k), rgba(var(--kr), .35)); }
+html body .gd-tip-ic { width: 44px !important; height: 44px !important; border-radius: 14px !important; font-size: 21px !important; background: rgba(var(--kr), .13) !important; box-shadow: inset 0 0 0 1px rgba(var(--kr), .28); }
+html body .gd-tip-k { display: inline-block !important; padding: 2px 9px; border-radius: 999px; background: rgba(var(--kr), .12); color: var(--k) !important; font-weight: 800 !important; font-size: 11px !important; margin-bottom: 3px; }
+html body .gd-tip-h b { font-size: 21px !important; font-weight: 800; }
+html body .gd-tip-d { font-size: 15px; line-height: 1.7; margin: 12px 0 10px !important; }
+html body .gd-tip-e { border-left: 3px solid var(--k); border-radius: 0 12px 12px 0 !important; background: rgba(var(--kr), .07) !important; }
+html body .gd-tip-r { padding-top: 2px; }
+html body .gd-tip-r small { font-weight: 700 !important; margin-bottom: 2px; }
+html body .gd-tip-r button { padding: 5px 13px !important; font-weight: 700; border: 1px solid rgba(var(--kr), .35) !important; background: rgba(var(--kr), .09) !important; color: var(--k) !important; transition: transform .15s, background .15s; }
+html body .gd-tip-r button:hover { transform: translateY(-1px); background: rgba(var(--kr), .18) !important; }
+html body .gd-tip-f { border-top: 1px solid rgba(var(--kr), .18) !important; padding-top: 10px !important; }
+html body .gd-tip-law { border: 0 !important; background: linear-gradient(135deg, var(--k), rgba(var(--kr), .8)) !important; color: #fff !important; font-weight: 800 !important; padding: 6px 14px !important; }
+html body .gd-tip-x { transition: background .15s; } html body .gd-tip-x:hover { background: rgba(var(--kr), .15) !important; }
+/* โหมดมืด */
+html.gd-dark body .gd-tip, .gd-sheet.sx.dark ~ .gd-tip { --k: #F2C14E; --kr: 242, 193, 78; }
+html.gd-dark body .gd-tip.k-right, .gd-sheet.sx.dark ~ .gd-tip.k-right { --k: #8DB4FF; --kr: 120, 160, 255; }
+html.gd-dark body .gd-tip.k-ban, .gd-sheet.sx.dark ~ .gd-tip.k-ban { --k: #FF8A93; --kr: 255, 110, 120; }
+html.gd-dark body .gd-tip, html body .gd-sheet.sx.dark ~ .gd-tip { color: #E7ECF3 !important; background: radial-gradient(120% 70% at 0% 0%, rgba(var(--kr), .16), transparent 60%), linear-gradient(180deg, #1B2A42, #131F33) !important; box-shadow: 0 28px 56px -18px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .04) inset !important; }
+html.gd-dark body .gd-tip-h b { color: #fff; } html.gd-dark body .gd-tip-r small, html.gd-dark body .gd-tip-f small { color: #8C9AAF !important; }
+html.gd-dark body .gd-tip-x { background: rgba(255, 255, 255, .07) !important; color: #E7ECF3 !important; }
+html.gd-dark body .gd-tip-law { color: #14202E !important; }
