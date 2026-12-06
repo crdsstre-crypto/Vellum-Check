@@ -3983,6 +3983,38 @@ RECIPES[:0] = [
  ('seize-brand-lease-rights', 'srlease', (-20, 380), lambda: BG('outdoor', 'L') + big(shopclosed(124, 146, 84), 124, 1.0) + sign2(226, 'สิทธิเช่าทำเลดี', 'ก็มีราคา', '#2e8a6a')),
 ]
 
+# ชุด v66 (เรื่อง 258–264)
+def deliveryroute(x, y=146):
+    g = shadow(x, y, 46, .1) + f'<path d="M{x-50} {y-10}q30-30 50-10t50-10" stroke="#8a94a0" stroke-width="2" stroke-dasharray="4 3" fill="none"/>'
+    for i, cx in enumerate((x - 50, x, x + 50)):
+        g += f'<circle cx="{cx}" cy="{y-10-(i%2)*0-((i==1)*10)}" r="7" fill="{("#3d7ea6", "#e07f1f", "#2e8a6a")[i]}"/><text x="{cx}" y="{y-7-((i==1)*10)}" font-size="7" text-anchor="middle" fill="#fff" font-weight="900">{i+1}</text>'
+    return g
+def shieldbox(x, y=146):
+    return box(x - 4, y, 40, 32) + f'<path d="M{x+22} {y-58}l14 5v10q0 10-14 16q-14-6-14-16v-10z" fill="#2e8a6a"/><path d="M{x+16} {y-44}l4 4l8-8" stroke="#fff" stroke-width="2" fill="none"/>'
+RECIPES[:0] = [
+ ('consignee-refuses-delivery', 'crwarehouse', (-20, 380), lambda: BG('shop', 'L') + big(parcelshelf(126), 126, 1.05) + sign2(226, 'ค่าเก็บรักษาของ', 'ต้องสมควร', '#3d7ea6')),
+ ('consignee-refuses-delivery', 'crudon', (-20, 380), lambda: BG('outdoor', 'R') + big(van(228), 228, 1.0) + sign2(124, 'ผู้รับปฏิเสธ', 'ขนส่งถามผู้ส่งทันที', '#e07f1f')),
+ ('consignee-refuses-delivery', 'crroute', (-20, 380), lambda: BG('outdoor', 'L') + big(threeshops(126), 126, 0.95) + sign2(226, 'ขนส่งทอดสุดท้าย', 'เรียกแทนทุกทอดได้', '#2e8a6a')),
+ ('cargo-transit-insurance', 'ctkiln', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(132, 146, 66) + potteryset(132, 116), 132, 1.2) + sign2(226, 'คุ้มครองตั้งแต่', 'รับของ → ส่งถึงผู้รับ', '#3d7ea6')),
+ ('cargo-transit-insurance', 'ctoffice', (-20, 380), lambda: BG('office', 'R') + big(teaktable(236, 146, 66) + doc2(224, 84, 'กรมธรรม์', '#2e8a6a') + coins(256, 116), 236, 1.0) + sign2(124, 'ทุนประกัน', 'รวมค่าขนส่งได้', '#2e8a6a')),
+ ('cargo-transit-insurance', 'ctflood', (-20, 380), lambda: BG('outdoor', 'L') + big(van(124) + label(124, 76, 'ทางเลี่ยง', bg='#7a5ab0', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'เปลี่ยนเส้นทางจำเป็น', 'ยังคุ้มครอง', '#7a5ab0')),
+ ('agent-termination-notice', 'atsilk', (-20, 380), lambda: BG('shop', 'L') + big(fabricrolls(124), 124, 1.05) + sign2(226, 'เลิกตั้งตัวแทนแล้ว', 'ต้องแจ้งให้รู้', '#e07f1f')),
+ ('agent-termination-notice', 'atcustomer', (-20, 380), lambda: BG('home', 'R') + big(teaktable(236, 146, 66) + bigphone2(226, 116, 'สั่งของ') + receiptlong(258, 116), 236, 1.0) + sign2(124, 'ลูกค้าสุจริต', 'ร้านอาจต้องรับผิด', '#c0392b')),
+ ('agent-termination-notice', 'atconsign', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + handshake2(124, 116) + nameplate(158, 116, 'ตัวการ'), 132, 1.15) + sign2(226, 'ตัวแทนค้าต่าง', 'ผลตกแก่ตัวการ', '#3d7ea6')),
+ ('shop-insurance-premium-rights', 'sffryer', (-20, 380), lambda: BG('kitchen', 'L') + big(fryer(124), 124, 1.1) + sign2(226, 'ใครจ่ายเบี้ย', 'คนนั้นได้เงิน', '#3d7ea6')),
+ ('shop-insurance-premium-rights', 'sfkitchen', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(236, 146, 66) + downchart(236, 116), 236, 1.05) + sign2(124, 'เลิกขายของทอด', 'ขอลดเบี้ยได้', '#2e8a6a')),
+ ('shop-insurance-premium-rights', 'sfoffice', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'บอกเลิก', '#c0392b') + torndoc(156, 116), 132, 1.1) + sign2(226, 'บริษัทประกันล้ม', 'บอกเลิกได้', '#c0392b')),
+ ('credit-guarantor-claim', 'cgyard', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ค้ำไม่จำกัด', '#7a5ab0') + coinstacks(156, 116), 132, 1.1) + sign2(226, 'ค้ำไม่จำกัด', 'รวมดอก + ค่าใช้จ่าย', '#7a5ab0')),
+ ('credit-guarantor-claim', 'cgtruck', (-20, 380), lambda: BG('outdoor', 'R') + big(pickup(228), 228, 1.0) + sign2(124, 'มีหลักประกัน', 'บังคับเอาก่อนได้', '#e07f1f')),
+ ('credit-guarantor-claim', 'cgoffice', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + openedenv(122, 116) + nameplate(158, 116, 'ผู้ค้ำ'), 132, 1.15) + sign2(226, 'ผู้ค้ำจ่ายแล้ว', 'ต้องบอกลูกหนี้', '#3d7ea6')),
+ ('sale-option-withhold-price', 'sofurniture', (-20, 380), lambda: BG('home', 'L') + big(furnset(124), 124, 1.0) + sign2(226, 'ให้คำมั่นจะขาย', 'ตั้งเวลาให้ตอบได้', '#3d7ea6')),
+ ('sale-option-withhold-price', 'socarlot', (-20, 380), lambda: BG('outdoor', 'R') + big(usedcar(228, 146, '#e8c040'), 228, 1.0) + sign2(124, 'ถูกขู่ฟ้องเอาของ', 'ยึดเงินไว้ก่อนได้', '#e07f1f')),
+ ('sale-option-withhold-price', 'sofactory', (-20, 380), lambda: BG('warehouse', 'L') + big(daydial(128, '1', 'ปี', 146, '#c0392b'), 128, 1.3) + sign2(226, 'ของไม่ตรงตัวอย่าง', 'ฟ้องใน 1 ปี', '#c0392b')),
+ ('paid-storage-fees-lien', 'pslocker', (-20, 380), lambda: BG('office', 'L') + big(lockers(126), 126, 1.0) + sign2(226, 'รับฝากเป็นธุรกิจ', 'ถือว่ามีค่าฝาก', '#3d7ea6')),
+ ('paid-storage-fees-lien', 'psstation', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 62) + box(230, 116, 24, 20) + shield(258, 112, '#2e8a6a'), 240, 1.05) + sign2(124, 'ค้างค่าฝาก', 'ยึดของไว้ได้', '#2e8a6a')),
+ ('paid-storage-fees-lien', 'psvault', (-20, 380), lambda: BG('home', 'L') + big(safe(126), 126, 1.1) + sign2(226, 'กำหนดวันคืนแล้ว', 'คืนก่อนไม่ได้', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

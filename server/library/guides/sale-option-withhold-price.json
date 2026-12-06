@@ -127,8 +127,8 @@
       "panel": {
         "scene": "sofactory",
         "mood": "fist+star+bag+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่ตรงตัวอย่าง **ฟ้องใน 1 ปี**"
       },
       "items": [

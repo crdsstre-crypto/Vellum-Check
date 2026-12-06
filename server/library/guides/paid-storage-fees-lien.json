@@ -120,8 +120,8 @@
       "panel": {
         "scene": "psvault",
         "mood": "wave+proud+key+stomp",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "กำหนดวันคืนแล้ว **คืนก่อนไม่ได้**"
       },
       "items": [

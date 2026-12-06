@@ -119,8 +119,8 @@
       "panel": {
         "scene": "crroute",
         "mood": "cheer+calm+receipt+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ทอดสุดท้าย **เรียกแทนทุกทอดได้**"
       },
       "items": [

@@ -130,8 +130,8 @@
       "panel": {
         "scene": "sfoffice",
         "mood": "elbow+star+hourglass+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ประกันล้ม **บอกเลิกได้**"
       },
       "items": [
