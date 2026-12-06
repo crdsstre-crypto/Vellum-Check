@@ -77,8 +77,8 @@
       "panel": {
         "scene": "w26holiday",
         "mood": "thumb+relief+cal+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ตกลงจ่ายสูงกว่า **ต้องจ่ายตามนั้น**"
       },
       "items": [

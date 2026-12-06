@@ -77,8 +77,8 @@
       "panel": {
         "scene": "w28income",
         "mood": "thumb+relief+money+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "แพทย์สั่งหยุด **ได้ 50%**"
       },
       "items": [

@@ -120,8 +120,8 @@
       "panel": {
         "scene": "hwnext",
         "mood": "cross+laugh+cal+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "จด **จำนวนชิ้นทุกครั้ง**"
       },
       "items": [

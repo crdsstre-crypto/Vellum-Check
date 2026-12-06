@@ -82,8 +82,8 @@
       "panel": {
         "scene": "zkhall",
         "mood": "cross+firm+mag+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ซื้อจากขายทอดตลาดศาล**โดยสุจริต** **สิทธิไม่เสียไป**"
       },
       "items": [

@@ -5232,6 +5232,36 @@ RECIPES[:0] = [
  ('ss-maternity-benefit-claim', 'w29allowance', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + coinstacks(184, 118) + label(212, 100, '50% · 90 วัน', bg='#2e8a6a', fg='#fff', fs=5.6), 194, 0.95) + sign2(284, 'หยุดงานคลอด', 'ได้ 50% 90 วัน', '#2e8a6a')),
 ]
 
+# ชุด v102 (เรื่อง 127–129)
+def beadtray(x, y=116):
+    cs = ('#e85a5a', '#3d7ea6', '#f2c832', '#2e8a6a', '#a87ad8', '#e07f1f')
+    g = f'<g filter="{SH}"><rect x="{x-24}" y="{y-8}" width="48" height="8" rx="2" fill="#c8945a"/></g>'
+    g += ''.join(f'<circle cx="{x-19+(i%8)*5.4:.1f}" cy="{y-10-(i//8)*3.6:.1f}" r="2.1" fill="{cs[i%6]}"/>' for i in range(22))
+    return g + f'<path d="M{x+18} {y-12}q8-16 14-4" stroke="#8a5a32" stroke-width="1" fill="none"/>' + ''.join(f'<circle cx="{x+20+i*2.4:.1f}" cy="{y-16-i*1.4:.1f}" r="1.6" fill="{cs[i%6]}"/>' for i in range(5))
+RECIPES[:0] = [
+ ('ss-sick-not-work-related-pay', 'w28months', (-20, 380), lambda: BG('gov', 'L') + big(daydial(124, '3', 'เดือน', 146, '#3d7ea6'), 124, 1.1) + sign2(226, 'ส่งสมทบ', 'ครบ 3 เดือนก่อนป่วย', '#3d7ea6')),
+ ('ss-sick-not-work-related-pay', 'w28hospital', (-20, 380), lambda: BG('outdoor', 'R') + big(ambulance(242), 242, 0.95) + sign2(124, 'ค่ารักษา ค่ายา', 'ค่ารถพยาบาล', '#2e8a6a')),
+ ('ss-sick-not-work-related-pay', 'w28income', (-20, 380), lambda: BG('home', 'L') + big(teaktable(194, 146, 64) + medcert(184, 118) + label(212, 100, 'ได้ 50%', bg='#2e8a6a', fg='#fff', fs=6.5), 194, 0.9) + sign2(284, 'แพทย์สั่งหยุด', 'ได้เงินทดแทน 50%', '#2e8a6a')),
+ ('public-land-no-claim', 'pzriver', (-20, 380), lambda: BG('outdoor', 'L') + big(boat(124) + label(124, 92, 'ที่ชายตลิ่ง', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'ที่ชายตลิ่ง ทางน้ำ', 'เป็นสาธารณสมบัติ', '#3d7ea6')),
+ ('public-land-no-claim', 'pzshack', (-20, 380), lambda: BG('home', 'R') + big(tinshed(206, 146, 70) + label(241, 90, 'อยู่มา 30 ปี', bg='#c0392b', fg='#fff', fs=6), 241, 1.0) + sign2(124, 'อยู่นานแค่ไหน', 'ก็อ้างอายุความไม่ได้', '#c0392b')),
+ ('public-land-no-claim', 'pzoffice', (-20, 380), lambda: BG('gov', 'L') + big(govbuilding(150, 146, 88) + label(194, 54, 'ยึดไม่ได้', bg='#c0392b', fg='#fff', fs=6), 194, 0.8) + sign2(284, 'ชนะคดีแล้ว', 'ยึดทรัพย์แผ่นดินไม่ได้', '#c0392b')),
+ ('renew-contract-gaps-count-service', 'w27renew', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 64) + doc2(108, 86, 'สัญญา 1', '#3d7ea6') + doc2(140, 86, 'สัญญา 2', '#3d7ea6') + label(124, 124, 'นับรวม', bg='#2e8a6a', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'เว้นช่วงต่อสัญญา', 'อายุงานยังนับรวม', '#3d7ea6')),
+ ('renew-contract-gaps-count-service', 'w27switch', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + hardhat(230, 118) + label(256, 96, 'หน้าที่ใหม่', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'เปลี่ยนหน้าที่', 'อายุงานยังนับรวม', '#2e8a6a')),
+ ('renew-contract-gaps-count-service', 'w27severance', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + coinstacks(184, 118) + label(212, 100, '≥ 120 วัน', bg='#e07f1f', fg='#fff', fs=6), 194, 0.95) + sign2(284, 'อายุงานครบ 120 วัน', 'มีค่าชดเชย', '#e07f1f')),
+ ('land-charge-income', 'hxfield', (-20, 380), lambda: BG('outdoor', 'L') + big(ricefield2(124) + label(124, 92, 'ตลอดชีวิตผู้รับ', bg='#7a5ab0', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'ไม่กำหนดเวลา', 'อยู่ตลอดชีวิตผู้รับ', '#7a5ab0')),
+ ('land-charge-income', 'hxdesk', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + pinkbook(232, 118) + label(256, 96, 'โอนไม่ได้', bg='#c0392b', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ภาระติดพัน', 'โอนไม่ได้แม้ทางมรดก', '#c0392b')),
+ ('land-charge-income', 'hxcourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(182, 146, 56) + gavel(174, 118) + label(194, 98, 'ตั้งผู้รักษาทรัพย์', bg='#3d7ea6', fg='#fff', fs=5.4), 182, 0.85)),
+ ('good-faith-acquirer', 'zkcar', (-20, 380), lambda: BG('condo', 'L') + big(usedcar(114, 146, '#2e8a6a') + label(114, 88, 'ซื้อสุจริต', bg='#2e8a6a', fg='#fff', fs=6), 114, 0.9) + sign2(226, 'ซื้อสุจริต เสียเงินซื้อ', 'สิทธิไม่เสีย', '#2e8a6a')),
+ ('good-faith-acquirer', 'zkshop', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + cashstack(232, 118, '฿') + receiptlong(256, 118), 240, 1.15) + sign2(124, 'รับเงินโดยสุจริต', 'ไม่ต้องคืนเงินนั้น', '#2e8a6a')),
+ ('good-faith-acquirer', 'zkhall', (-20, 380), lambda: BG('court', 'L') + big(auctionsign(184), 194, 0.85) + sign2(284, 'ซื้อจากขายทอดตลาด', 'สิทธิไม่เสีย', '#3d7ea6')),
+ ('manager-sales-no-overtime-pay', 'w26title', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + nameplate(108, 118, 'ผู้จัดการ') + magnifier2(146, 118, 'อำนาจจริง'), 124, 1.15) + sign2(226, 'ชื่อตำแหน่งไม่พอ', 'ต้องดูอำนาจจริง', '#7a5ab0')),
+ ('manager-sales-no-overtime-pay', 'w26sales', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + coinstacks(232, 118) + label(256, 96, 'ค่าคอม', bg='#e07f1f', fg='#fff', fs=6.5), 240, 1.15) + sign2(124, 'เซลส์รับค่าคอม', 'ไม่ได้ค่าโอที', '#e07f1f')),
+ ('manager-sales-no-overtime-pay', 'w26holiday', (-20, 380), lambda: BG('home', 'L') + big(teaktable(194, 146, 70) + holidaycal(194, 118), 194, 0.8) + sign2(284, 'ตกลงจ่ายสูงกว่า', 'ต้องจ่ายตามนั้น', '#2e8a6a')),
+ ('homework-beads-unpaid', 'hwtable', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + beadtray(124, 118), 124, 1.2) + sign2(226, 'ทำงานที่บ้าน', 'ก็มีกฎหมายดูแล', '#3d7ea6')),
+ ('homework-beads-unpaid', 'hwcount', (-20, 380), lambda: BG('warehouse', 'R') + big(sealedcrates(208) + label(242, 102, 'ส่งงาน 500 ชิ้น', bg='#e07f1f', fg='#fff', fs=6), 242, 1.1) + sign2(124, 'ส่งงานแล้ว', 'ต้องได้ค่าแรง', '#e07f1f')),
+ ('homework-beads-unpaid', 'hwnext', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 64) + doc2(106, 86, 'จดจำนวนชิ้น', '#2e8a6a') + beadtray(144, 118), 124, 1.05) + sign2(226, 'จดจำนวนชิ้น', 'ทุกครั้งที่ส่งงาน', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

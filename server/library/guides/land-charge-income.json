@@ -104,8 +104,8 @@
       "panel": {
         "scene": "hxcourt",
         "mood": "open+laugh+money+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เจ้าของไม่จ่าย **ขอศาลตั้งผู้รักษาทรัพย์ได้**"
       },
       "items": [
