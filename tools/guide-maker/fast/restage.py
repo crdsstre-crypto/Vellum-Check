@@ -3878,6 +3878,43 @@ RECIPES[:0] = [
  ('enforcement-resume-third-party-rights', 'grcourt', (-20, 380), lambda: BG('court', 'L') + big(bigstop(126, 146, 'งด'), 126, 1.1) + sign2(226, 'งดบังคับคดี', 'รอคำสั่งศาล', '#e07f1f')),
 ]
 
+# ชุด v63 (เรื่อง 279–285)
+def speakers2(x, y=146):
+    g = ''
+    for dx, h in ((-22, 70), (22, 70)):
+        cx = x + dx
+        g += shadow(cx, y, 12, .12) + f'<rect x="{cx-14}" y="{y-h}" width="28" height="{h}" rx="3" fill="#2a2e38"/><circle cx="{cx}" cy="{y-h+18}" r="8" fill="#4a4f5a" stroke="#6a707a" stroke-width="2"/><circle cx="{cx}" cy="{y-20}" r="11" fill="#4a4f5a" stroke="#6a707a" stroke-width="2"/><circle cx="{cx}" cy="{y-20}" r="4" fill="#2a2e38"/>'
+    return g
+def goldtray(x, y=116):
+    return (f'<g filter="{SH}"><rect x="{x-26}" y="{y-8}" width="52" height="8" rx="2" fill="#7a1e2e"/></g>' + ''.join(f'<circle cx="{x-16+i*11}" cy="{y-12}" r="5" fill="none" stroke="#e0b84a" stroke-width="2.4"/>' for i in range(4))
+            + f'<rect x="{x-12}" y="{y-26}" width="24" height="8" rx="2" fill="#e0b84a"/><text x="{x}" y="{y-20}" font-size="4.4" text-anchor="middle" fill="#7a5a12" font-weight="700">ทอง</text>')
+def tailorform(x, y=146):
+    return (shadow(x, y, 12, .12) + f'<path d="M{x} {y}v-34M{x-12} {y}h24" stroke="#5a4a3a" stroke-width="3"/><path d="M{x-14} {y-34}q-4-20 2-38q12-6 24 0q6 18 2 38z" fill="#e8dcc8"/><path d="M{x-10} {y-60}h20" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="2 2"/>'
+            + f'<path d="M{x+18} {y-50}q16 10 6 30" stroke="#f2c832" stroke-width="2" fill="none"/><rect x="{x+20}" y="{y-24}" width="12" height="12" rx="2" fill="#a87ad8"/>')
+RECIPES[:0] = [
+ ('building-order-appeal', 'bashabu', (-20, 380), lambda: BG('menu:ชาบู', 'L') + big(teaktable(132, 146, 66) + hotpot(132, 116), 132, 1.15) + sign2(226, 'เทศบาลเข้าตรวจ', 'ในเวลาทำการ', '#3d7ea6')),
+ ('building-order-appeal', 'baparking', (-20, 380), lambda: BG('outdoor', 'R') + big(usedcar(228, 146, '#3d7ea6'), 228, 1.0) + sign2(124, 'ที่จอดรถทำเป็นร้าน', 'ต้องคืนสภาพ', '#c0392b')),
+ ('building-order-appeal', 'baoffice', (-20, 380), lambda: BG('gov', 'L') + big(daydial(128, '30', 'วัน', 146, '#e07f1f'), 128, 1.3) + sign2(226, 'ไม่เห็นด้วยคำสั่ง', 'อุทธรณ์ใน 30 วัน', '#e07f1f')),
+ ('machine-public-property-damage', 'mdnoodle', (-20, 380), lambda: BG('noodle', 'L') + big(teaktable(132, 146, 66) + bowls(124, 112, 2) + crack(150, 104), 132, 1.15) + sign2(226, 'ทำให้ใช้ไม่ได้', 'ก็ผิดฐานทำให้เสียทรัพย์', '#e07f1f')),
+ ('machine-public-property-damage', 'mdfactory', (-20, 380), lambda: BG('warehouse', 'R') + big(lathe2(230) + crack(240, 110), 230, 1.05) + sign2(124, 'เครื่องจักรโรงงาน', 'โทษหนักขึ้น', '#c0392b')),
+ ('machine-public-property-damage', 'mdbusstop', (-20, 380), lambda: BG('outdoor', 'L') + big(busstop(124) + crack(124, 90), 124, 1.0) + sign2(226, 'ทุบศาลาสาธารณะ', 'จำคุก ≤ 5 ปี', '#c0392b')),
+ ('underpay-workers-weak-seller', 'uptailor', (-20, 380), lambda: BG('shop', 'L') + big(tailorform(124), 124, 1.15) + sign2(226, 'หลอกคนงาน 10 คนขึ้นไป', 'ผิดอาญา', '#c0392b')),
+ ('underpay-workers-weak-seller', 'upgold', (-20, 380), lambda: BG('gold', 'R') + big(teaktable(236, 146, 66) + goldtray(236, 116), 236, 1.05) + sign2(124, 'คนหลงลืมมาขาย', 'อย่ากดราคา', '#e07f1f')),
+ ('underpay-workers-weak-seller', 'upnotebook', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + bigregister(122, 116) + camera(156, 116), 132, 1.15) + sign2(226, 'ก่อนร้องเรียน', 'เก็บหลักฐานไว้', '#2e8a6a')),
+ ('shop-owner-asset-protection-order', 'bkshowroom', (-20, 380), lambda: BG('shop', 'L') + big(usedcar(124, 146, '#e07f1f'), 124, 1.0) + sign2(226, 'คำสั่งพิทักษ์ทรัพย์', '= หมายให้ยึด', '#c0392b')),
+ ('shop-owner-asset-protection-order', 'bkofficeq', (-20, 380), lambda: BG('gov', 'R') + big(daydial(212, '24', 'ชม.', 146, '#c0392b') + daydial(252, '7', 'วัน', 146, '#e07f1f'), 232, 0.95) + sign2(124, 'ต้องทำใน', '24 ชม. และ 7 วัน', '#c0392b')),
+ ('shop-owner-asset-protection-order', 'bkhall', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + newspaper(132, 116, 'ประชุมเจ้าหนี้'), 132, 1.15) + sign2(226, 'ประชุมครั้งแรก', 'โฆษณาก่อน 7 วัน', '#3d7ea6')),
+ ('enforcement-stakeholder-rights', 'eaudio', (-20, 380), lambda: BG('shop', 'L') + big(speakers2(126), 126, 1.05) + sign2(226, 'ผู้มีส่วนได้เสีย', 'ขอดูเอกสารได้', '#3d7ea6')),
+ ('enforcement-stakeholder-rights', 'eawarehouse', (-20, 380), lambda: BG('warehouse', 'R') + big(sealedcrates(226), 226, 1.0) + sign2(124, 'ยึดเกินจำเป็น', 'เจ้าหนี้รับผิด', '#c0392b')),
+ ('enforcement-stakeholder-rights', 'eacourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + torndoc(122, 116) + gavel(156, 116), 132, 1.15) + sign2(226, 'หมายบังคับคดีผิด', 'ขอเพิกถอนได้', '#7a5ab0')),
+ ('hotel-manager-duties', 'hmlobby', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(132, 146, 66) + bell(122, 116) + nameplate(156, 116, 'เจ้าของ'), 132, 1.15) + sign2(226, 'โฮสเทลเล็ก', 'เจ้าของเป็นผู้จัดการได้', '#2e8a6a')),
+ ('hotel-manager-duties', 'hmcorridor', (-20, 380), lambda: BG('condo', 'R') + exitsign(240, 54) + big(teaktable(236, 146, 66) + firemap2(220, 84, 40, 30), 236, 1.0) + sign2(124, 'ติดป้าย ใบอนุญาต', 'ผังหนีไฟ', '#c0392b')),
+ ('hotel-manager-duties', 'hmkitchen', (-20, 380), lambda: BG('kitchen', 'L') + big(daydial(128, '15', 'วัน', 146, '#c0392b'), 128, 1.3) + sign2(226, 'เกิดไฟไหม้', 'แจ้งใน 15 วัน', '#c0392b')),
+ ('shop-build-supervisor-permit', 'bscafe', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ใบอนุญาตก่อสร้าง', '#3d7ea6') + hardhat(158, 116), 132, 1.1) + sign2(226, 'ได้ใบอนุญาตแล้ว', 'แจ้งผู้ควบคุมงาน', '#3d7ea6')),
+ ('shop-build-supervisor-permit', 'bssite', (-20, 380), lambda: BG('outdoor', 'R') + big(bigstop(238, 146, 'หยุดงาน'), 238, 0.95) + sign2(124, 'เปลี่ยนวิศวกร', 'หยุดงานก่อน', '#e07f1f')),
+ ('shop-build-supervisor-permit', 'bsoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + torndoc(122, 116) + doc2(158, 80, 'ใบแทน', '#2e8a6a'), 132, 1.1) + sign2(226, 'ใบอนุญาตหาย', 'ขอใบแทนใน 15 วัน', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

@@ -129,8 +129,8 @@
       "panel": {
         "scene": "bsoffice",
         "mood": "up+relief+folder+duck",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ใบหาย **ขอใบแทนใน 15 วัน**"
       },
       "items": [
