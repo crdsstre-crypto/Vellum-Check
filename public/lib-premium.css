@@ -152,3 +152,27 @@ html.lb-lib body .lb-tx > a.lb-tc.lb-b-feat, html body .lb-tx > a.lb-tc.lb-b-fea
 /* หัวเว็บจอเล็ก: ปุ่มตรวจสัญญาไม่ตัดบรรทัด */
 @media (max-width: 374.98px) { html body .lb-back { white-space: nowrap; font-size: 12.5px !important; padding-left: 10px !important; padding-right: 10px !important; } html body .lb-back::before { display: none !important; } }
 @media (max-width: 374.98px) { html body .lb-brand .gd-nv-tag { display: none !important; } }
+/* ===== v11 หมวด: ละเอียดขึ้น — แสงสีหมวดจางที่มุมแทนลายเส้นใหญ่ · แถบสัดส่วนจริงต่อหมวด · ไอคอนแก้ว · เด่นกระชับขึ้น ===== */
+html.lb-lib body .lb-tx > a.lb-tc.lb-topic3, html body .lb-tx > a.lb-tc.lb-topic3 {
+  background: radial-gradient(120% 90% at 100% 100%, color-mix(in srgb, var(--tc) 13%, transparent), transparent 55%), linear-gradient(180deg, rgba(255, 255, 255, .025), transparent 40%), var(--lv-card) !important; }
+html body .lb-tx .lb-tc-wm { opacity: .045 !important; width: 84px !important; height: 84px !important; right: -10px !important; bottom: -12px !important; }
+html body .lb-tx > a.lb-tc:hover .lb-tc-wm { opacity: .08 !important; }
+html body .lb-tx .lb-tc-ic { background: linear-gradient(150deg, color-mix(in srgb, var(--tc) 30%, transparent), color-mix(in srgb, var(--tc) 8%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 38%, transparent), inset 0 1px 0 rgba(255, 255, 255, .14), 0 6px 14px -8px color-mix(in srgb, var(--tc) 70%, transparent); }
+.lb-tc-meta { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.lb-tc-meta .lb-topic3-n { margin: 0 !important; }
+.lb-tc-pct { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--lv-m); }
+.lb-tc-bar { display: block; width: 100%; max-width: 160px; height: 3px; margin-top: 4px; border-radius: 3px; background: rgba(148, 163, 184, .12); overflow: hidden; }
+.lb-tc-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 60%, #fff), var(--tc)); animation: lvBar .9s .25s cubic-bezier(.2, .8, .2, 1) forwards; }
+@keyframes lvBar { to { width: var(--w); } }
+html body .lb-tx > a.lb-tc.lb-b-cmp .lb-tc-bar { max-width: 90px; }
+html body .lb-tx > a.lb-tc.lb-b-feat .lb-tc-bar { max-width: 220px; height: 4px; }
+html body .lb-tx > a.lb-tc.lb-b-feat .lb-tc-bar i { background: linear-gradient(90deg, #FFC27A, #FF9828); }
+/* เด่น: เตี้ยลง ไม่มีที่ว่างโหว่ · ลายเส้นบางโค้งมุมขวา */
+html.lb-lib body .lb-tx > a.lb-tc.lb-b-feat, html body .lb-tx > a.lb-tc.lb-b-feat { min-height: 0 !important; padding: 18px 18px 16px !important; justify-content: flex-start !important;
+  background: radial-gradient(70% 110% at 100% 0%, rgba(255, 152, 40, .2), transparent 60%), repeating-radial-gradient(circle at 100% 0%, transparent 0 22px, rgba(255, 179, 92, .05) 22px 23px), linear-gradient(160deg, #1B2F4D, #13223A 75%) !important; }
+html body .lb-tx > a.lb-tc.lb-b-feat .lb-tc-go { position: static; margin-top: 12px; height: 34px; padding: 0 14px; border-radius: 10px; background: rgba(255, 152, 40, .12); box-shadow: inset 0 0 0 1px rgba(255, 152, 40, .35); }
+html body .lb-tx > a.lb-tc.lb-b-feat:hover .lb-tc-go { background: rgba(255, 152, 40, .2); }
+html:not(.gd-dark) body .lb-tx > a.lb-tc.lb-b-feat { background: radial-gradient(70% 110% at 100% 0%, rgba(255, 152, 40, .16), transparent 60%), repeating-radial-gradient(circle at 100% 0%, transparent 0 22px, rgba(232, 128, 15, .06) 22px 23px), linear-gradient(160deg, #FFFFFF, #FFF8EE 80%) !important; }
+html:not(.gd-dark) body .lb-tx > a.lb-tc.lb-topic3:not(.lb-b-feat) { background: radial-gradient(120% 90% at 100% 100%, color-mix(in srgb, var(--tc) 9%, transparent), transparent 55%), #fff !important; }
+@media (min-width: 900px) { html.lb-lib body .lb-tx > a.lb-tc.lb-b-feat, html body .lb-tx > a.lb-tc.lb-b-feat { justify-content: flex-end !important; padding: 24px !important; } }
+@media (prefers-reduced-motion: reduce) { .lb-tc-bar i { animation: none; width: var(--w); } }
