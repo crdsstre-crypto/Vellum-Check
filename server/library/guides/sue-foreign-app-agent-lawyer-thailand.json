@@ -120,8 +120,8 @@
       "panel": {
         "scene": "f35scam",
         "mood": "bow+hmm+sign+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ทนายตัวจริง → **ตรวจได้**"
       },
       "items": [

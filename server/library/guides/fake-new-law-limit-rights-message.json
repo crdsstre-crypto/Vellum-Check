@@ -115,8 +115,8 @@
       "panel": {
         "scene": "f36warn",
         "mood": "point+star+sign+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขอเลขบัตร+รูปหน้า → **หยุด**"
       },
       "items": [
