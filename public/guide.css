@@ -4607,3 +4607,16 @@ html:not(.gd-dark) body .gd-rstat::after, html:not(.gd-dark) body .gd-prob::afte
     radial-gradient(200px 150px at 100% 100%, transparent 64%, rgba(232, 121, 26, .16) 65%, transparent 67%, transparent 76%, rgba(232, 121, 26, .1) 77%, transparent 79%); }
 /* การ์ดย่อย ให้โปร่งนิดเพื่อเห็นลาย */
 html.gd-dark body .gd-rstat .gd-rs-i { backdrop-filter: blur(2px); }
+/* ===== v273 คอม/โน๊ตบุ๊ค: ลวดลายเรียบขึ้น ไม่ลายตา ===== */
+@media (min-width: 1024px) {
+  html body .gd-rstat::after, html body .gd-prob::after, html body .gd-res .sr-head::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 120 120' fill='none' stroke='%23C8D2FF' stroke-opacity='.16' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M60 18v70M34 30h52M34 30l-12 26h24zM86 30l-12 26h24zM46 88h28M54 96h12'/%3E%3Ccircle cx='60' cy='16' r='4'/%3E%3C/svg%3E") right 28px bottom -24px / 220px 220px no-repeat,
+    radial-gradient(260px 200px at 100% 100%, transparent 62%, rgba(242, 160, 74, .10) 63%, transparent 64.5%, transparent 74%, rgba(242, 160, 74, .06) 75%, transparent 76.5%),
+    radial-gradient(circle, rgba(200, 210, 255, .10) 1px, transparent 1.5px) 0 0 / 22px 22px !important;
+  -webkit-mask-image: radial-gradient(120% 120% at 100% 100%, #000 30%, transparent 75%) !important; mask-image: radial-gradient(120% 120% at 100% 100%, #000 30%, transparent 75%) !important; }
+  html:not(.gd-dark) body .gd-rstat::after, html:not(.gd-dark) body .gd-prob::after, html:not(.gd-dark) body .gd-res .sr-head::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 120 120' fill='none' stroke='%23D9822B' stroke-opacity='.18' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M60 18v70M34 30h52M34 30l-12 26h24zM86 30l-12 26h24zM46 88h28M54 96h12'/%3E%3Ccircle cx='60' cy='16' r='4'/%3E%3C/svg%3E") right 28px bottom -24px / 220px 220px no-repeat,
+    radial-gradient(260px 200px at 100% 100%, transparent 62%, rgba(232, 121, 26, .16) 63%, transparent 64.5%, transparent 74%, rgba(232, 121, 26, .10) 75%, transparent 76.5%),
+    radial-gradient(circle, rgba(217, 130, 43, .18) 1px, transparent 1.5px) 0 0 / 22px 22px !important;
+  -webkit-mask-image: radial-gradient(120% 120% at 100% 100%, #000 30%, transparent 75%) !important; mask-image: radial-gradient(120% 120% at 100% 100%, #000 30%, transparent 75%) !important; }
+}
