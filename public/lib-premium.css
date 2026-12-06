@@ -202,28 +202,6 @@ html body .lb-trust.lb-feat { padding: 0 !important; margin: 0 0 8px !important;
 html body .lb-trust .lb-legend { margin: 0 !important; padding: 2px 2px 0 !important; border: 0 !important; display: flex; flex-wrap: wrap; gap: 6px 12px; }
 @media (min-width: 720px) { .lb-kpi-i { padding: 16px 20px; } .lb-kpi-i b { font-size: 28px; } .lb-kpi-i small { font-size: 12.5px; } }
 
-/* 2) ชั้นหนังสือ: ปกหนังสือมีสันสีหมวด เส้นทอง วางบนแผ่นชั้นไม้ */
-html body .lb-shelf { position: relative; gap: 12px !important; padding: 4px 2px 18px !important; }
-html body .lb-shelf::after { content: ''; position: sticky; left: 0; display: none; }
-html body .lb-sec:has(> .lb-shelf) { position: relative; }
-html body .lb-sec:has(> .lb-shelf)::after { content: ''; display: block; height: 10px; margin-top: -14px; border-radius: 3px; background: linear-gradient(180deg, #6B4A2E, #4A321E); box-shadow: 0 8px 14px -6px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 220, 170, .25); }
-html.lb-lib body .lb-shelf > a.lb-book, html body .lb-shelf > a.lb-book { position: relative; flex: none; width: 148px !important; min-height: 196px !important; padding: 14px 12px 12px 22px !important; display: flex !important; flex-direction: column; gap: 6px;
-  border: 0 !important; border-radius: 4px 12px 12px 4px !important; overflow: hidden;
-  background: linear-gradient(90deg, rgba(0, 0, 0, .28) 0, rgba(255, 255, 255, .06) 6%, transparent 14%), linear-gradient(160deg, color-mix(in srgb, var(--bk) 42%, #15243B), color-mix(in srgb, var(--bk) 18%, #0F1B2E)) !important;
-  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .06), 0 10px 18px -10px rgba(0, 0, 0, .8) !important; transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s !important; }
-html body .lb-shelf > a.lb-book::before { content: ''; position: absolute; left: 22px; right: 12px; top: 8px; height: 1px; background: linear-gradient(90deg, rgba(232, 194, 122, .7), rgba(232, 194, 122, .1)); box-shadow: 0 3px 0 rgba(232, 194, 122, .25); }
-html body .lb-shelf > a.lb-book::after { content: ''; position: absolute; left: 22px; right: 12px; bottom: 8px; height: 1px; background: linear-gradient(90deg, rgba(232, 194, 122, .5), transparent); }
-html body .lb-shelf > a.lb-book:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: inset -1px 0 0 rgba(255, 255, 255, .08), 0 18px 26px -12px rgba(0, 0, 0, .9) !important; }
-html body .lb-shelf > a.lb-book:active { transform: translateY(-2px) scale(.98); }
-html body .lb-shelf .lb-book-sp { position: absolute !important; left: 0; top: 0; bottom: 0; width: 12px !important; height: auto !important; border-radius: 0 !important; background: linear-gradient(90deg, color-mix(in srgb, var(--bk) 75%, #000), var(--bk)) !important; box-shadow: inset -2px 0 2px rgba(0, 0, 0, .3); }
-html.lb-lib body .lb-shelf .lb-book-i, html body .lb-shelf .lb-book-i { width: 34px !important; height: 34px !important; margin-top: 6px; border-radius: 10px !important; display: grid; place-items: center; font-size: 17px; background: rgba(255, 255, 255, .1) !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14) !important; }
-html.lb-lib body .lb-shelf .lb-book-t, html body .lb-shelf .lb-book-t { font-size: 14px !important; font-weight: 700 !important; line-height: 1.38 !important; color: #F5F1E6 !important; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-html body .lb-shelf .lb-book-m { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px; }
-html.lb-lib body .lb-shelf .lb-book-m > span, html body .lb-shelf .lb-book-m > span { padding: 0 !important; border: 0 !important; background: none !important; font-size: 11px !important; color: rgba(245, 241, 230, .65) !important; }
-html body .lb-shelf .lb-book-m > span + span::before { content: '· '; }
-html body .lb-shelf > a.lb-book .lb-st { align-self: flex-start; font-size: 10.5px !important; }
-html:not(.gd-dark) body .lb-sec:has(> .lb-shelf)::after { background: linear-gradient(180deg, #B98B5E, #8C6440); box-shadow: 0 8px 14px -8px rgba(80, 50, 20, .5), inset 0 1px 0 rgba(255, 240, 210, .5); }
-
 /* 4) จังหวะ: ระยะห่างระหว่างส่วนเท่ากัน · ค่อยๆ ปรากฏตอนเลื่อนถึง */
 html body #main > .lb-sec, html body .lb-main > .lb-sec, html body .lb-sec.lb-sec-x { margin-top: 28px !important; }
 html body .lb-sec > h2 { margin-bottom: 12px; }
@@ -232,25 +210,37 @@ html body .lb-sec > h2 { margin-bottom: 12px; }
 @media (prefers-reduced-motion: reduce) { .lb-rv { opacity: 1; transform: none; transition: none; } html body .lb-shelf > a.lb-book { transition: none !important; } }
 html.lb-lib body .lb-lx .lb-row-m > .lb-brow-g, html body .lb-lx .lb-row-m > .lb-brow-g { padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
 html.lb-lib body .lb-lx .lb-row-m > .lb-brow-g::after, html body .lb-lx .lb-row-m > .lb-brow-g::after { content: none !important; }
-html body .lb-sec:has(> .lb-shelf) { margin-bottom: 8px; }
 html.lb-lib body .lb-lx .lb-row-m > span.lb-brow-g::before, html body .lb-lx .lb-row-m > span.lb-brow-g::before { content: none !important; }
 html body .lb-lx .lb-row-m > .lb-brow-g { flex-basis: 100%; }
-/* v15 ชั้นหนังสือ: ปกสีหม่นเข้าชุด กรอบทองปั๊ม ชื่อย่อ พ.ร.บ. · เล่มแรกไม่ชิดขอบ · แผ่นชั้นเลื่อนไปกับหนังสือ เงาตกบนชั้น */
-html body .lb-sec:has(> .lb-shelf)::after { content: none !important; }
-html body .lb-shelf.lb-cards { gap: 14px !important; margin: 0 -16px !important; padding: 6px 16px 22px !important; scroll-padding: 0 16px; scroll-snap-type: x mandatory;
-  background: linear-gradient(180deg, #6B4A2E, #3F2A18) bottom left / 100% 12px no-repeat, radial-gradient(60% 14px at 50% calc(100% - 12px), rgba(0, 0, 0, .5), transparent) bottom / 100% 26px no-repeat !important;
-  background-attachment: local !important; }
-html.lb-lib body .lb-shelf > a.lb-book, html body .lb-shelf > a.lb-book { scroll-snap-align: start; width: 138px !important; min-height: 188px !important; padding: 16px 12px 12px 22px !important; border-radius: 3px 10px 10px 3px !important;
-  background: linear-gradient(90deg, rgba(0, 0, 0, .3) 0, rgba(255, 255, 255, .07) 7%, transparent 15%), linear-gradient(165deg, color-mix(in srgb, var(--bk) 26%, #1A2A44), color-mix(in srgb, var(--bk) 10%, #0E1A2C)) !important;
-  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .06), inset 0 1px 0 rgba(255, 255, 255, .05), 0 12px 14px -10px rgba(0, 0, 0, .85) !important; }
-html body .lb-shelf > a.lb-book::before { left: 20px; right: 8px; top: 8px; bottom: 8px; height: auto; background: none; box-shadow: none; border: 1px solid rgba(232, 194, 122, .28); border-radius: 2px 6px 6px 2px; }
-html body .lb-shelf > a.lb-book::after { left: 26px; right: 14px; top: 14px; bottom: 14px; height: auto; background: none; border: 1px solid rgba(232, 194, 122, .1); border-radius: 1px 4px 4px 1px; }
-html body .lb-shelf .lb-book-sp { width: 10px !important; background: linear-gradient(90deg, color-mix(in srgb, var(--bk) 45%, #0B1424), color-mix(in srgb, var(--bk) 60%, #1A2A44)) !important; }
-html.lb-lib body .lb-shelf .lb-book-i, html body .lb-shelf .lb-book-i { width: 30px !important; height: 30px !important; margin-top: 2px; font-size: 15px; background: rgba(232, 194, 122, .1) !important; box-shadow: inset 0 0 0 1px rgba(232, 194, 122, .3) !important; }
-html.lb-lib body .lb-shelf .lb-book-t, html body .lb-shelf .lb-book-t { position: relative; z-index: 1; font-size: 13.5px !important; line-height: 1.42 !important; color: #F3EBD8 !important; -webkit-line-clamp: 4; }
-html.lb-lib body .lb-shelf .lb-book-m > span, html body .lb-shelf .lb-book-m > span { color: rgba(243, 235, 216, .55) !important; }
-html body .lb-shelf .lb-book-m .m-type { display: none; }
-html body .lb-shelf > a.lb-book .lb-st { position: relative; z-index: 1; font-size: 10px !important; }
-html body .lb-shelf > a.lb-book:hover { transform: translateY(-8px) !important; }
-html:not(.gd-dark) body .lb-shelf.lb-cards { background: linear-gradient(180deg, #B98B5E, #8A6340) bottom left / 100% 12px no-repeat, radial-gradient(60% 14px at 50% calc(100% - 12px), rgba(80, 50, 20, .3), transparent) bottom / 100% 26px no-repeat !important; background-attachment: local !important; }
-html body .lb-shelf.lb-cards { padding-bottom: 12px !important; }
+
+
+/* v17 กฎหมายที่ใช้บ่อย: การ์ดอันดับ (สไตล์เดียวกับการ์ดหมวด) · เลขอันดับทองจาง · เลื่อนแนวนอนบนมือถือ / ตารางบนคอม */
+html body .lb-shelf.lb-cards { counter-reset: lvt; display: grid !important; grid-auto-flow: column; grid-auto-columns: 214px; gap: 10px !important; margin: 0 -16px !important; padding: 2px 16px 6px !important; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding: 0 16px; background: none !important; }
+html body .lb-shelf.lb-cards::-webkit-scrollbar { display: none; }
+html.lb-lib body .lb-shelf > a.lb-book, html body .lb-shelf > a.lb-book { counter-increment: lvt; scroll-snap-align: start; position: relative; display: flex !important; flex-direction: column; gap: 10px; width: auto !important; min-height: 0 !important; padding: 14px !important;
+  border: 1px solid var(--lv-b) !important; border-radius: 16px !important; overflow: hidden; isolation: isolate; color: var(--lv-t);
+  background: radial-gradient(110% 80% at 100% 0%, color-mix(in srgb, var(--bk) 14%, transparent), transparent 60%), var(--lv-card) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 8px 20px -14px rgba(0, 0, 0, .7) !important; transition: transform .2s ease, border-color .25s !important; }
+html body .lb-shelf > a.lb-book:hover { transform: translateY(-3px) !important; border-color: rgba(255, 152, 40, .38) !important; }
+html body .lb-shelf > a.lb-book:active { transform: scale(.98) !important; }
+html body .lb-shelf > a.lb-book::before { content: counter(lvt, decimal-leading-zero); position: absolute; z-index: -1; right: 12px; top: 6px; font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -.03em; color: transparent; -webkit-text-stroke: 1px rgba(232, 194, 122, .28); font-variant-numeric: tabular-nums; }
+html body .lb-shelf > a.lb-book:first-child::before { -webkit-text-stroke-color: rgba(255, 152, 40, .55); }
+html body .lb-shelf > a.lb-book::after { content: none; }
+html body .lb-shelf .lb-book-sp { display: none !important; }
+html.lb-lib body .lb-shelf .lb-book-i, html body .lb-shelf .lb-book-i { width: 38px !important; height: 38px !important; margin: 0; border-radius: 11px !important; display: grid; place-items: center; font-size: 18px;
+  background: color-mix(in srgb, var(--bk) 16%, transparent) !important; border: 0 !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bk) 35%, transparent) !important; }
+html.lb-lib body .lb-shelf .lb-book-t, html body .lb-shelf .lb-book-t { font-size: 14.5px !important; font-weight: 700 !important; line-height: 1.4 !important; color: var(--lv-t) !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.8em; }
+html body .lb-shelf .lb-book-m { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--lv-b); }
+html.lb-lib body .lb-shelf .lb-book-m > span, html body .lb-shelf .lb-book-m > span { padding: 0 !important; border: 0 !important; background: none !important; font-size: 12px !important; color: var(--lv-m) !important; }
+html body .lb-shelf .lb-book-m .m-type { display: inline; color: var(--lv-or) !important; font-weight: 600; }
+html body .lb-shelf .lb-book-m > span + span::before { content: '· '; color: rgba(148, 163, 184, .45); }
+html body .lb-shelf > a.lb-book .lb-st { align-self: flex-start; margin-top: -4px; font-size: 10.5px !important; }
+@media (min-width: 900px) { html body .lb-shelf.lb-cards { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-columns: auto; margin: 0 !important; padding: 0 !important; overflow: visible; gap: 12px !important; } }
+html.lb-lib body .lb-shelf .lb-book-m > span::before, html body .lb-shelf .lb-book-m > span::before { content: none !important; display: none !important; }
+html.lb-lib body .lb-shelf .lb-book-m > span + span::before, html body .lb-shelf .lb-book-m > span + span::before { content: '·' !important; display: inline !important; margin-right: 6px; color: rgba(148, 163, 184, .45) !important; background: none !important; width: auto !important; height: auto !important; }
+html body .lb-shelf > a.lb-book { min-width: 0; }
+html.gd-dark.lb-lib body .lb-trust.lb-feat, html.lb-lib body .lb-trust.lb-feat { background: none !important; border: 0 !important; box-shadow: none !important; display: block !important; max-width: none !important; }
+html.lb-lib body .lb-trust.lb-feat::before, html.lb-lib body .lb-trust.lb-feat::after { content: none !important; display: none !important; }
+html.lb-lib body .lb-trust .lb-legend { justify-content: flex-start; background: none !important; }
+html.gd-dark.lb-lib body .lb-trust .lb-legend, html.lb-lib body .lb-trust .lb-legend, html.lb-lib body .lb-legend { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 2px !important; flex-wrap: wrap !important; display: flex !important; grid-column: auto !important; }
+html.gd-dark.lb-lib body .lb-trust.lb-feat > .lb-legend.lb-legend, html.lb-lib body .lb-trust.lb-feat > .lb-legend.lb-legend { background: none !important; } html.lb-lib body .lb-trust.lb-feat > .lb-legend::before, html.lb-lib body .lb-trust.lb-feat > .lb-legend::after { content: none !important; display: none !important; }

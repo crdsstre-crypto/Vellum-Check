@@ -280,7 +280,7 @@
           <span class="lb-rs-ic" aria-hidden="true">${ic('<path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/>')}</span>
           <span class="lb-rs-t"><small>บันทึกของฉัน</small><span class="lb-rs-n">${[[nSaved, 'บันทึก'], [nHl, 'ไฮไลต์'], [nNote, 'โน้ต']].map(([n, t]) => `<span${n ? '' : ' class="z"'}><b>${toTh(n)}</b>${t}</span>`).join('')}</span></span><i aria-hidden="true">${ic('<path d="m10 7 5 5-5 5"/>')}</i></a>` : ''}
       </div>` : ''}
-      <section class="lb-sec lb-sec-x"><h2>ชั้นหนังสือ: กฎหมายที่ใช้บ่อย</h2><div class="lb-cards lb-shelf" data-popular>${'<span class="sk" style="height:108px"></span>'.repeat(4)}</div></section>
+      <section class="lb-sec lb-sec-x"><h2>กฎหมายที่ใช้บ่อย <small>เรียงตามความนิยม</small></h2><div class="lb-cards lb-shelf" data-popular>${'<span class="sk" style="height:108px"></span>'.repeat(4)}</div></section>
       <section class="lb-sec lb-sec-x" id="lb-topics"><h2>เลือกตามหมวด <small data-tn></small></h2><div class="lb-topics2 lb-tx" data-topics></div></section>
       <section class="lb-sec lb-sec-x"><h2>ประเภทกฎหมาย</h2><div class="lb-quick lb-seg" data-types role="tablist" aria-label="ประเภทกฎหมาย"></div></section>
       <section class="lb-sec lb-sec-x"><h2>เพิ่มเข้าคลังล่าสุด <a class="lb-more" href="/library?browse=1" data-nav>ดูทั้งหมด ›</a></h2><ul class="lb-list lb-lx" data-latest>${skRows(5)}</ul></section>`;
