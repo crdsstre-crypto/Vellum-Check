@@ -77,8 +77,8 @@
       "panel": {
         "scene": "n34unfair",
         "mood": "up+firm+sign+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ข้อที่ห้ามใช้ **ถือว่าไม่มี**"
       },
       "items": [

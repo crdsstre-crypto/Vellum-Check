@@ -77,8 +77,8 @@
       "panel": {
         "scene": "n36handover",
         "mood": "palm+think+clip+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "รับโอนผ่าน **นิติบุคคลหมู่บ้าน**"
       },
       "items": [
