@@ -82,8 +82,8 @@
       "panel": {
         "scene": "b20share",
         "mood": "cross+firm+cal+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "มีคนจ่ายไม่ได้ **ที่เหลือแบกร่วม**"
       },
       "items": [

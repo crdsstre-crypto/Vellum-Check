@@ -4673,6 +4673,39 @@ RECIPES[:0] = [
  ('shipping-note-bill-of-lading', 'sdpickup', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + ladingdoc(122, 116) + handshake2(160, 116), 132, 1.05) + sign2(226, 'รับของปลายทาง', 'ต้องเวนคืนใบตราส่ง', '#7a5ab0')),
 ]
 
+# ชุด v83 (เรื่อง 187–189)
+def ricefield2(x, y=146):
+    g = f'<path d="M{x-46} {y}h92l-8-20h-76z" fill="#9ad078"/>'
+    for i in range(9):
+        cx = x - 38 + i * 9.5
+        g += f'<path d="M{cx} {y-2}v-14M{cx} {y-10}l-3-4M{cx} {y-12}l3-4" stroke="#5a9a4a" stroke-width="1.4"/><ellipse cx="{cx+1}" cy="{y-17}" rx="1.6" ry="3" fill="#e0b840"/>'
+    return g
+def wagelist(x, y=116):
+    return doc2(x, y - 36, 'ค่าจ้าง OT ชดเชย', '#2e8a6a') + f'<rect x="{x+4}" y="{y-14}" width="22" height="10" rx="2" fill="#2e8a6a"/><text x="{x+15}" y="{y-7}" font-size="5" text-anchor="middle" fill="#fff" font-weight="700">ได้ก่อน</text>'
+RECIPES[:0] = [
+ ('posthumous-child-inheritance', 'pcwomb', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + babybottle(114, 120) + label(140, 104, '310 วัน', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'คลอดใน 310 วัน', 'เป็นทายาท', '#2e8a6a')),
+ ('posthumous-child-inheritance', 'pcrelatives', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + babybottle(230, 120) + hourglass(258, 120), 240, 1.1) + sign2(124, 'รอเด็กคลอด', 'ค่อยแบ่งมรดก', '#e07f1f')),
+ ('posthumous-child-inheritance', 'pcdocs', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + doc2(114, 90, 'สูติบัตร', '#3d7ea6') + doc2(138, 90, 'มรณบัตร', '#5a5f6a'), 124, 1.0) + sign2(226, 'เก็บเอกสาร', 'สูติบัตร + มรณบัตร', '#3d7ea6')),
+ ('landlord-preferential-tenant-goods', 'b19room', (-20, 380), lambda: BG('condo', 'L') + big(suitcases(120), 120, 1.15) + sign2(226, 'ค่าเช่าค้าง', 'มีบุริมสิทธิเหนือของ', '#e07f1f')),
+ ('landlord-preferential-tenant-goods', 'b19farm', (-20, 380), lambda: BG('outdoor', 'R') + big(ricefield2(244, 146), 244, 1.4) + sign2(124, 'เช่าที่ดิน', 'รวมถึงผลผลิต', '#2e8a6a')),
+ ('landlord-preferential-tenant-goods', 'b19lock', (-20, 380), lambda: BG('home', 'L') + big(bigstop(186, 146, 'ห้ามยึด'), 186, 0.85) + sign2(226, 'มีบุริมสิทธิ', 'แต่ห้ามยึดเอง', '#c0392b')),
+ ('joint-borrower-each-liable', 'b20one', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + twopeople_doc(124, 120), 124, 1.1) + sign2(226, 'ลูกหนี้ร่วม', 'โดนทวงเต็มได้', '#c0392b')),
+ ('joint-borrower-each-liable', 'b20split', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + coinstacks(230, 120) + label(258, 104, '½ คืน', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'จ่ายแทนไปแล้ว', 'เรียกส่วนเท่ากันคืน', '#2e8a6a')),
+ ('joint-borrower-each-liable', 'b20share', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(178, 146, 40) + coinstacks(178, 122), 178, 1.0) + sign2(226, 'มีคนจ่ายไม่ได้', 'ที่เหลือแบกร่วม', '#7a5ab0')),
+ ('bill-endorsement-rules', 'bewrite', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + billdraft(132, 116, 'สลักหลัง'), 132, 1.2) + sign2(226, 'แค่เซ็นด้านหลัง', 'ก็โอนได้', '#3d7ea6')),
+ ('bill-endorsement-rules', 'berules', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 62) + billdraft(240, 116, 'โอนครึ่งเดียว', 'โมฆะ'), 240, 1.05) + sign2(124, 'โอนครึ่งเดียว', 'เป็นโมฆะ', '#c0392b')),
+ ('bill-endorsement-rules', 'beprotect', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + billdraft(122, 116, 'ห้ามสลักหลังต่อ') + lockedfile(160, 116), 132, 1.05) + sign2(226, 'เขียนห้ามสลักหลังต่อ', 'ได้', '#2e8a6a')),
+ ('employer-bankrupt-wage-priority', 'b18closed', (-20, 380), lambda: BG('outdoor', 'L') + big(shopclosed(122, 146, 84), 122, 1.0) + sign2(226, 'บริษัทเจ๊ง', 'เงินลูกจ้างได้ก่อน', '#2e8a6a')),
+ ('employer-bankrupt-wage-priority', 'b18queue', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + wagelist(240, 120), 240, 1.05) + sign2(124, 'ค่าจ้าง OT ค่าชดเชย', 'ได้ก่อนเจ้าหนี้อื่น', '#2e8a6a')),
+ ('employer-bankrupt-wage-priority', 'b18cap', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(184, 146, 44) + moneybag(184, 122, '≤1 แสน'), 184, 1.0) + sign2(226, 'ได้ก่อน', 'ไม่เกิน 1 แสนต่อคน', '#e07f1f')),
+ ('build-on-mortgaged-land', 'blbuild', (-20, 380), lambda: BG('home', 'L') + big(scaffold(116, 146, 64, 70), 116, 1.05) + sign2(226, 'สร้างร้านทีหลัง', 'ร้านติดจำนองด้วย', '#e07f1f')),
+ ('build-on-mortgaged-land', 'blpartial', (-20, 380), lambda: BG('gov', 'R') + big(threeplots(240), 240, 1.05) + sign2(124, 'ขายแปลงหนึ่ง', 'ต้องให้ธนาคารยอม', '#c0392b')),
+ ('build-on-mortgaged-land', 'blrent', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + cashstack(122, 116, 'ค่าเช่า') + keyonring(158, 116), 132, 1.1) + sign2(226, 'ค่าเช่าจากร้าน', 'ยังเป็นของเรา', '#2e8a6a')),
+ ('spouse-share-before-estate', 'sscouple', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + rings(124, 120), 124, 1.25) + sign2(226, 'ภรรยาได้', 'ครึ่งสินสมรสก่อน', '#3d7ea6')),
+ ('spouse-share-before-estate', 'ssestate', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + fourcards(240, 120), 240, 1.05) + sign2(124, 'ที่เหลือ', 'ค่อยแบ่งทายาท', '#7a5ab0')),
+ ('spouse-share-before-estate', 'sstable', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + doc2(112, 90, 'สินส่วนตัว', '#2e8a6a') + doc2(138, 90, 'สินสมรส', '#e07f1f'), 124, 1.0) + sign2(226, 'แยกให้ชัด', 'สินส่วนตัว–สินสมรส', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
