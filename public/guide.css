@@ -4217,3 +4217,21 @@ html.gd-dark .sr-st.done { color: #6FD3A8; } html.gd-dark .sr-st.sv { color: #F2
   html body .gd-res .sr-qa.one a b { font-size: 14.5px; }
   html body .gd-res .sr-qa mark.sr-hl { background: linear-gradient(transparent 58%, rgba(142, 148, 255, .45) 0) !important; }
 }
+/* ===== v244 ผลค้นหา: แถบหมวดติดบนจอแบบกระจก + การ์ดคั่นจังหวะ ===== */
+@media (min-width: 1024px) {
+  html body .gd-res .sr-bar { position: sticky; top: 64px; z-index: 6; margin: 0 -10px 14px !important; padding: 10px 10px 8px; border-radius: 0 0 18px 18px;
+    background: color-mix(in srgb, var(--sx-bgp, #F6F4EF) 82%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); transition: box-shadow .25s; }
+  html.gd-dark body .gd-res .sr-bar { --sx-bgp: #0B1220; }
+  html body .gd-res .sr-bar.stuck { box-shadow: 0 14px 24px -18px rgba(6, 12, 30, .55); }
+  html body .gd-res .sr-bar.stuck .sr-tools { display: none !important; }
+  /* การ์ดที่ไม่ใช่ใบแรก: เบาลงเล็กน้อย ให้ใบแรกเด่น แต่ชี้แล้วชัดเต็ม */
+  html body .gd-res .sr-card .sr-main h3 { letter-spacing: -.005em; }
+  html body .gd-res .sr-card .sr-snip { color: color-mix(in srgb, var(--sx-mu) 92%, var(--sx-tx)) !important; }
+  /* ปุ่มกลับขึ้นบน */
+  .sr-top-btn { position: fixed; right: 24px; bottom: 96px; z-index: 30; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(232, 121, 26, .35); cursor: pointer; display: grid; place-items: center;
+    background: #fff; color: #C2610F; box-shadow: 0 12px 26px -12px rgba(20, 30, 60, .5); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .25s, transform .25s; }
+  .sr-top-btn.on { opacity: 1; transform: none; pointer-events: auto; }
+  .sr-top-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  html.gd-dark .sr-top-btn { background: #15223A; color: #F2A04A; border-color: rgba(242, 154, 62, .4); }
+}
+.sr-top-btn { display: none; } @media (min-width: 1024px) { .sr-top-btn { display: grid; } }

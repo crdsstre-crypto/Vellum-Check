@@ -295,6 +295,13 @@
 
   if (!window.__vxSlash) { window.__vxSlash = 1; document.addEventListener('keydown', e => { if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable) return;
     const i = document.querySelector('.gd-side.vx .gd-search input'); if (!i || !i.offsetParent) return; e.preventDefault(); i.focus(); }); }
+  // ผลค้นหา (คอม): แถบหมวดติดบน + ปุ่มกลับขึ้นบน
+  if (!window.__srStick) { window.__srStick = 1; let tb = null, raf = 0;
+    addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const bar = document.querySelector('.gd-res .sr-bar'), res = document.querySelector('.gd-res');
+      if (bar) bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 65 && scrollY > 200);
+      if (!tb) { tb = document.createElement('button'); tb.type = 'button'; tb.className = 'sr-top-btn'; tb.setAttribute('aria-label', 'กลับขึ้นด้านบนผลค้นหา'); tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+        tb.addEventListener('click', () => { const r = document.querySelector('.gd-res'); scrollTo({ top: r ? r.getBoundingClientRect().top + scrollY - 80 : 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }); document.body.appendChild(tb); }
+      tb.classList.toggle('on', !!res && res.isConnected && res.getBoundingClientRect().top < -600); }); }, { passive: true }); }
   async function viewList() {
     document.querySelector('.gd-toc')?.remove(); document.querySelector('.gd-rail')?.remove(); document.body.classList.remove('gd-has-toc', 'gd-has-rail'); progOff?.(); spotOff?.(); dockOff?.();
     document.title = 'เรียนรู้กฎหมายแบบภาษาง่าย · Vellum';
