@@ -5575,6 +5575,44 @@ RECIPES[:0] = [
  ('superficies-build-on-rented-land', 'n19end', (-20, 380), lambda: BG('kitchen', 'L') + big(bungalow(194) + label(194, 60, 'รื้อ หรือ ขาย', bg='#e07f1f', fg='#fff', fs=6), 194, 0.8) + sign2(284, 'หมดสิทธิ', 'รื้อ หรือขายให้เจ้าของที่', '#e07f1f')),
 ]
 
+# ชุด v114 (เรื่อง 79–80)
+def waterjugs(x, y=146):
+    g = shadow(x, y, 34, .14)
+    for dx, c in ((-24, '#3d7ea6'), (0, '#c0392b'), (24, '#2e8a6a')):
+        g += f'<g filter="{SH}"><path d="M{x+dx-10} {y}v-30q0-6 6-8v-6h8v6q6 2 6 8v30z" fill="#d8ecf6" opacity=".95"/></g><rect x="{x+dx-6}" y="{y-42}" width="12" height="5" rx="1" fill="{c}"/><rect x="{x+dx-10}" y="{y-22}" width="20" height="9" fill="{c}"/>'
+    return g
+def robotarm(x, y=146):
+    return (shadow(x, y, 24, .14) + f'<rect x="{x-20}" y="{y-12}" width="40" height="12" rx="3" fill="#5a5f6a"/><circle cx="{x}" cy="{y-14}" r="7" fill="#e8b83a"/>'
+            f'<path d="M{x} {y-14}l-14-36l30-16" stroke="#e8b83a" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="{x-14}" cy="{y-50}" r="5" fill="#5a5f6a"/>'
+            f'<path d="M{x+16} {y-66}l8-6M{x+16} {y-66}l9 4" stroke="#5a5f6a" stroke-width="3" stroke-linecap="round"/>')
+RECIPES[:0] = [
+ ('refill-branded-container', 'rfdepot', (-20, 380), lambda: BG('shop', 'L') + big(waterjugs(124) + label(124, 92, 'ขวดแบรนด์อื่น', bg='#c0392b', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'เติมขวดแบรนด์อื่น', 'ทำให้หลงเชื่อ ผิด', '#c0392b')),
+ ('refill-branded-container', 'rftruck', (-20, 380), lambda: BG('outdoor', 'R') + big(tarptruck(244) + label(240, 90, 'ยึดแล้ว รายงาน 3 วัน', bg='#3d7ea6', fg='#fff', fs=5.6), 242, 0.95) + sign2(124, 'ยึดของแล้ว', 'รายงานอธิบดีใน 3 วัน', '#3d7ea6')),
+ ('refill-branded-container', 'rfblock', (-20, 380), lambda: BG('gov', 'L') + big(bigstop(124, 146, 'ห้ามขัดขวาง'), 124, 0.9) + sign2(226, 'ขัดขวางเจ้าหน้าที่', 'คุกได้ถึง 1 ปี', '#c0392b')),
+ ('machine-layoff-special-severance', 'w13robot', (-20, 380), lambda: BG('warehouse', 'L') + big(robotarm(124) + label(150, 116, 'แจ้ง 60 วัน', bg='#e07f1f', fg='#fff', fs=6), 124, 1.2) + sign2(226, 'ใช้เครื่องจักรแทนคน', 'แจ้งก่อน 60 วัน', '#e07f1f')),
+ ('machine-layoff-special-severance', 'w13calc', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 64) + coinstacks(232, 118) + label(240, 88, '+15 วัน/ปี', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ทำงานเกิน 6 ปี', 'เพิ่ม 15 วันต่อปี', '#2e8a6a')),
+ ('machine-layoff-special-severance', 'w13notice', (-20, 380), lambda: BG('kitchen', 'L') + big(daydial(194, '360', 'วัน', 146, '#3d7ea6'), 194, 0.9) + sign2(284, 'ค่าชดเชยพิเศษ', 'สูงสุด 360 วัน', '#3d7ea6')),
+ ('fake-buyer-receive-money-link-seller', 'f45link', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'กดลิงก์รับเงิน'), 124, 1.05) + sign2(226, 'ลิงก์รับเงินปลอม', 'เป็นฉ้อโกง', '#c0392b')),
+ ('fake-buyer-receive-money-link-seller', 'f45brand', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + appphone(240, 118) + label(240, 76, 'แอปปลอม', bg='#c0392b', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'ปลอมเป็นแอปดัง', 'โทษหนักขึ้น', '#c0392b')),
+ ('fake-buyer-receive-money-link-seller', 'f45card', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + bigcard(194, 118), 194, 0.9) + sign2(284, 'ใช้บัตรคนอื่น', 'มีโทษ', '#c0392b')),
+ ('barter-swap-items-defect-rules', 'o45phone', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 64) + swaparrows(124, 118) + label(124, 84, 'แลกของกัน', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'แลกของกัน', 'ใช้กฎซื้อขาย', '#3d7ea6')),
+ ('barter-swap-items-defect-rules', 'o45topup', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + cashstack(232, 118, '฿') + label(256, 92, 'เงินเติม', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'เงินที่เติมให้', 'ใช้กฎเรื่องราคา', '#2e8a6a')),
+ ('barter-swap-items-defect-rules', 'o45stolen', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(194, 146, 64) + handcuffs(184, 118) + label(212, 100, 'ของโจร', bg='#c0392b', fg='#fff', fs=6), 194, 0.9) + sign2(284, 'ได้ของขโมยมา', 'อีกฝ่ายรับผิด', '#c0392b')),
+ ('unfair-employment-terms', 'w12bond', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + receiptlong(116, 118) + label(144, 92, 'ศาลลดได้', bg='#e07f1f', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ค่าปรับเกินควร', 'ศาลลดได้', '#e07f1f')),
+ ('pay-someone-else-debt-reclaim', 'o44dad', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + cashstack(116, 118, '฿') + label(142, 92, 'จ่ายแทน', bg='#2e8a6a', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'คนนอก', 'จ่ายหนี้แทนได้', '#2e8a6a')),
+ ('pay-someone-else-debt-reclaim', 'o44refuse', (-20, 380), lambda: BG('office', 'L') + big(teaktable(194, 146, 64) + cashstack(184, 118, '฿') + label(212, 100, 'ลูกหนี้ห้าม', bg='#c0392b', fg='#fff', fs=6), 194, 0.95) + sign2(284, 'ลูกหนี้ห้าม', 'จ่ายขืนใจไม่ได้', '#c0392b')),
+ ('landlord-died-lease-heirs', 'ldhouse', (-20, 380), lambda: BG('outdoor', 'L') + big(bungalow(124) + label(124, 60, 'สัญญาเช่ายังอยู่', bg='#2e8a6a', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'เจ้าของบ้านตาย', 'สัญญาเช่าไม่จบ', '#2e8a6a')),
+ ('landlord-died-lease-heirs', 'ldrentpay', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + bankbook(226, 86) + label(258, 96, 'บัญชีเดียว', bg='#3d7ea6', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ขอเลขบัญชีเดียว', 'เป็นหนังสือ', '#3d7ea6')),
+ ('id-card-copy-misused-forged-loan', 'f44loan', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'สัญญากู้', '#c0392b') + label(146, 100, 'ลายเซ็นปลอม', bg='#c0392b', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'ลงชื่อปลอม', 'ผิดปลอมเอกสาร', '#c0392b')),
+ ('id-card-copy-misused-forged-loan', 'f44use', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'เอกสารปลอม', '#c0392b') + handcuffs(258, 118), 240, 1.1) + sign2(124, 'ใช้ของปลอม', 'โทษเท่าคนปลอม', '#c0392b')),
+ ('habitation-right-live-free', 'n18mom', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'บอกเลิกล่วงหน้า', '#3d7ea6') + bigkey(146, 118, 'อาศัย'), 124, 1.05) + sign2(226, 'สิทธิอาศัยไม่มีกำหนด', 'เลิกได้แต่บอกก่อน', '#3d7ea6')),
+ ('habitation-right-live-free', 'n18family', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + familytree(212, 76) + label(258, 76, 'ส่งต่อไม่ได้', bg='#c0392b', fg='#fff', fs=5.6), 240, 1.05) + sign2(124, 'สิทธิอาศัย', 'ส่งต่อมรดกไม่ได้', '#c0392b')),
+ ('habitation-right-live-free', 'n18end', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(194, 146, 64) + wrench(186, 96) + label(212, 100, 'ไม่ต้องซ่อม', bg='#5a5f6a', fg='#fff', fs=6), 194, 0.9) + sign2(284, 'ผู้ให้อาศัย', 'ไม่ต้องซ่อมแซม', '#5a5f6a')),
+ ('design-patent-filing', 'dsstudio', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ภาพ 6 ด้าน', '#3d7ea6') + label(146, 100, 'ระบุผลิตภัณฑ์', bg='#3d7ea6', fg='#fff', fs=5.4), 124, 1.05) + sign2(226, 'ภาพครบทุกด้าน', 'ระบุผลิตภัณฑ์ให้ชัด', '#3d7ea6')),
+ ('design-patent-filing', 'dsabroad', (-20, 380), lambda: BG('warehouse', 'R') + big(teaktable(240, 146, 60) + globe2(240, 118) + label(240, 80, '6 เดือน', bg='#e07f1f', fg='#fff', fs=6.5), 240, 1.15) + sign2(124, 'ยื่นต่างประเทศแล้ว', 'ยื่นไทยตามใน 6 เดือน', '#e07f1f')),
+ ('design-patent-filing', 'dscopy', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 64) + doc2(108, 86, 'แบบเรา', '#2e8a6a') + doc2(140, 86, 'ของก๊อป', '#c0392b'), 124, 1.05) + sign2(226, 'รู้แล้วยังก๊อป', 'เรียกค่าเสียหายได้', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

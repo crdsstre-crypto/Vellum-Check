@@ -104,8 +104,8 @@
       "panel": {
         "scene": "dscopy",
         "mood": "point+firm+clip+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "รู้แล้วยังก๊อป **เรียกค่าเสียหายได้**"
       },
       "items": [

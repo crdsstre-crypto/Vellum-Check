@@ -82,8 +82,8 @@
       "panel": {
         "scene": "o44refuse",
         "mood": "palm+firm+shield+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ลูกหนี้ห้าม **จ่ายขืนใจไม่ได้**"
       },
       "items": [

@@ -82,8 +82,8 @@
       "panel": {
         "scene": "o45stolen",
         "mood": "palm+firm+shield+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ได้ของขโมย **อีกฝ่ายรับผิด**"
       },
       "items": [
