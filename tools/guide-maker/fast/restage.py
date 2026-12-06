@@ -3402,6 +3402,42 @@ RECIPES[:0] = [
  ('limited-partner-dies', 'ldplan', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'สัญญาห้าง'), 126, 1.05) + sign2(226, 'เรื่องหุ้นส่วนตาย', 'เขียนสัญญาไว้ก่อน', '#3d7ea6')),
 ]
 
+# ชุด v52 (เรื่อง 356–362)
+def closeddoor(x, y=146, t='พิจารณาลับ'):
+    return (shadow(x, y, 26, .14) + f'<rect x="{x-28}" y="{y-92}" width="56" height="92" fill="#6a4426"/><rect x="{x-24}" y="{y-88}" width="23" height="88" fill="#8a5a32"/><rect x="{x+1}" y="{y-88}" width="23" height="88" fill="#8a5a32"/>'
+            f'<circle cx="{x-4}" cy="{y-44}" r="2" fill="#e0c080"/><circle cx="{x+4}" cy="{y-44}" r="2" fill="#e0c080"/><rect x="{x-22}" y="{y-74}" width="44" height="13" rx="2" fill="#c0392b"/><text x="{x}" y="{y-65}" font-size="6.4" text-anchor="middle" fill="#fff" font-weight="700">{t}</text>')
+def shopsign2(x, y=146, t='ร้านสมชาย', cross=False):
+    g = shadow(x, y, 30, .14) + f'<path d="M{x-24} {y}v-50M{x+24} {y}v-50" stroke="#5a5f6a" stroke-width="3"/><g filter="{SH}"><rect x="{x-38}" y="{y-74}" width="76" height="26" rx="3" fill="#f2c832"/></g><text x="{x}" y="{y-57}" font-size="9" text-anchor="middle" fill="#5a3a12" font-weight="900">{t}</text>'
+    if cross:
+        g += f'<path d="M{x-34} {y-72}l68 22M{x+34} {y-72}l-68 22" stroke="#c0392b" stroke-width="3" stroke-linecap="round" opacity=".9"/>'
+    return g
+def mergeshops(x, y=146):
+    return (shadow(x, y, 46, .12) + f'<rect x="{x-46}" y="{y-44}" width="32" height="44" fill="#f6efe2"/><path d="M{x-48} {y-44}h36l-2 8h-32z" fill="#3d7ea6"/><rect x="{x+14}" y="{y-44}" width="32" height="44" fill="#f6efe2"/><path d="M{x+12} {y-44}h36l-2 8h-32z" fill="#e07f1f"/>'
+            f'<path d="M{x-10} {y-26}h8m-3-4l3 4l-3 4M{x+10} {y-26}h-8m3-4l-3 4l3 4" stroke="#2e8a6a" stroke-width="2" fill="none"/><rect x="{x-14}" y="{y-70}" width="28" height="14" rx="3" fill="#7a5ab0"/><text x="{x}" y="{y-60}" font-size="5.6" text-anchor="middle" fill="#fff" font-weight="700">ห้างใหม่</text>')
+RECIPES[:0] = [
+ ('closed-hearing-shop', 'chopen', (-20, 380), lambda: BG('outdoor', 'L') + big(courtfront(126, 146, 96), 126, 0.95) + sign2(226, 'พิจารณาคดี', 'หลักคือเปิดเผย', '#3d7ea6')),
+ ('closed-hearing-shop', 'chclose', (-20, 380), lambda: BG('court', 'R') + big(closeddoor(226), 226, 0.95) + sign2(124, 'ห้ามเข้าฟัง', 'ห้ามเผยแพร่', '#c0392b')),
+ ('closed-hearing-shop', 'chprep', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + recipebook(122, 116) + lockedfile(156, 116), 132, 1.15) + sign2(226, 'ขอลับ', 'เฉพาะส่วนที่ลับ', '#7a5ab0')),
+ ('limited-partner-claims-more', 'lcboast', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + bigphone2(124, 116, 'ลงทุน 5 ล้าน!') + cashstack(156, 116, '?'), 132, 1.15) + sign2(226, 'อวดว่าลงเท่าไร', 'รับผิดเท่านั้น', '#e07f1f')),
+ ('limited-partner-claims-more', 'lcwhat', (-20, 380), lambda: BG('office', 'R') + big(teaktable(236, 146, 66) + coinstacks(224, 116) + box(254, 116, 20, 16), 236, 0.95) + sign2(124, 'ลงหุ้นจำกัดฯ', 'เป็นเงิน/ทรัพย์สิน', '#3d7ea6')),
+ ('limited-partner-claims-more', 'lcproof', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + camera(120, 116) + doc2(154, 80, 'ทะเบียนห้าง', '#2e8a6a'), 132, 1.1) + sign2(226, 'แคปไว้', 'เทียบทะเบียน', '#2e8a6a')),
+ ('partner-sells-profit', 'spsell', (-20, 380), lambda: BG('outdoor', 'L') + big(stall(124, 146, '#e07f1f'), 124, 1.0) + sign2(226, 'ขายส่วนกำไร', 'คนซื้อไม่เป็นหุ้นส่วน', '#e07f1f')),
+ ('partner-sells-profit', 'spsalary', (-20, 380), lambda: BG('office', 'R') + big(teaktable(236, 146, 66) + doc2(226, 84, 'บำเหน็จ', '#3d7ea6') + moneybag(256, 116, ''), 236, 0.95) + sign2(124, 'ผู้จัดการขอเงินเดือน', 'ต้องตกลงไว้', '#3d7ea6')),
+ ('partner-sells-profit', 'spdeal', (-20, 380), lambda: BG('home', 'L') + big(checkboard(126, 146, 'ข้อตกลงหุ้นส่วน'), 126, 1.05) + sign2(226, 'เขียนให้ชัด', 'กำไร เงินเดือน โอนสิทธิ', '#2e8a6a')),
+ ('silent-partner-share', 'sfdeal', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + handshake2(132, 116), 132, 1.2) + sign2(226, 'ไม่มีชื่อในดีล', 'ยังขอส่วนแบ่งได้', '#2e8a6a')),
+ ('silent-partner-share', 'sfsue', (-20, 380), lambda: BG('court', 'R') + big(bigstop(238, 146, 'คนนอก'), 238, 0.95) + sign2(124, 'หุ้นส่วนลับฟ้องคนนอก', 'ใช้สิทธิไม่ได้', '#c0392b')),
+ ('silent-partner-share', 'sfprep', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'สัญญาในนามร้าน', '#3d7ea6') + stamp(156, 116, '#3d7ea6'), 132, 1.1) + sign2(226, 'เซ็นในนามร้าน', 'เก็บหลักฐานไว้', '#3d7ea6')),
+ ('partner-personal-creditor', 'pcshop', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + piggy(124, 116) + label(154, 106, 'กำไร', bg='#2e8a6a', fg='#fff', fs=6), 132, 1.15) + sign2(226, 'ห้างยังอยู่', 'ยึดได้แค่ส่วนกำไร', '#2e8a6a')),
+ ('partner-personal-creditor', 'pcdissolve', (-20, 380), lambda: BG('warehouse', 'R') + big(stockpile(224), 224, 1.0) + sign2(124, 'ห้างเลิกแล้ว', 'ยึดถึงหุ้นในทรัพย์', '#e07f1f')),
+ ('partner-personal-creditor', 'pcsplit', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + box(118, 116, 22, 18) + piggy(152, 116, '#7ab8e8'), 132, 1.15) + sign2(226, 'ทรัพย์ห้าง', '≠ ทรัพย์ส่วนตัว', '#7a5ab0')),
+ ('partnership-merge-creditor', 'mcletter', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + openedenv(132, 116), 132, 1.2) + sign2(226, 'ห้างจะควบรวม', 'ต้องแจ้งเจ้าหนี้', '#3d7ea6')),
+ ('partnership-merge-creditor', 'mcobject', (-20, 380), lambda: BG('office', 'R') + big(teaktable(236, 146, 66) + moneybag(224, 116, 'ใช้หนี้') + shield(254, 112, '#2e8a6a'), 236, 0.95) + sign2(124, 'เจ้าหนี้คัดค้าน', 'ใช้หนี้หรือให้ประกัน', '#e07f1f')),
+ ('partnership-merge-creditor', 'mcnew', (-20, 380), lambda: BG('outdoor', 'L') + big(mergeshops(126), 126, 1.05) + sign2(226, 'ห้างใหม่', 'รับหนี้เดิมไปด้วย', '#7a5ab0')),
+ ('ex-partner-name-shop', 'enname', (-20, 380), lambda: BG('outdoor', 'L') + big(shopsign2(126, 146, 'ห้างสมชาย', True), 126, 1.0) + sign2(226, 'ออกจากหุ้นส่วนแล้ว', 'ขอให้งดใช้ชื่อได้', '#c0392b')),
+ ('ex-partner-name-shop', 'enrisk', (-20, 380), lambda: BG('shop', 'R') + big(shopsign2(232, 146, 'ห้างสมชาย'), 232, 0.9) + sign2(124, 'ชื่อยังติดอยู่', 'คนยังเข้าใจผิด', '#e07f1f')),
+ ('ex-partner-name-shop', 'enclose', (-20, 380), lambda: BG('office', 'L') + big(checkboard(126, 146, 'ถอนชื่อ'), 126, 1.05) + sign2(226, 'ส่งหนังสือ แก้ทะเบียน', 'แจ้งคู่ค้า', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
