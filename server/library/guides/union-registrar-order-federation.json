@@ -115,8 +115,8 @@
       "panel": {
         "scene": "w23member",
         "mood": "up+focus+certificate+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "รับผิด → **ปรับ**"
       },
       "items": [

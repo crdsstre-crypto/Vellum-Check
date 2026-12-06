@@ -77,8 +77,8 @@
       "panel": {
         "scene": "n31agree",
         "mood": "up+think+clip+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ตกลงยกเว้นสิทธิ **ต้องจดทะเบียน**"
       },
       "items": [

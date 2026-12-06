@@ -5422,6 +5422,38 @@ RECIPES[:0] = [
  ('land-title-apply-wrong-issued', 'n32transfer', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'น.ส.3 ก.', '#3d7ea6') + label(258, 100, 'โอนได้', bg='#2e8a6a', fg='#fff', fs=6.5), 240, 1.05) + sign2(124, 'รับรองทำประโยชน์แล้ว', 'โอนได้', '#2e8a6a')),
 ]
 
+# ชุด v109 (เรื่อง 89–92)
+def hedgerow(x, y=146, w=90):
+    g = shadow(x, y, w*.5, .14)
+    g += ''.join(f'<circle cx="{x-w/2+10+i*14:.0f}" cy="{y-16-(i%2)*4}" r="14" fill="{("#4a9a5a","#5aaa6a")[i%2]}"/>' for i in range(int(w/14)))
+    return g + f'<rect x="{x-w/2}" y="{y-10}" width="{w}" height="10" fill="#3a8a4a"/>'
+RECIPES[:0] = [
+ ('split-land-no-road-boundary-tree', 'n31split', (-20, 380), lambda: BG('outdoor', 'L') + big(threeplots(124) + label(124, 70, 'ขอทางผ่านฟรี', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'แบ่งแล้วไม่มีทางออก', 'ขอทางผ่านได้ฟรี', '#2e8a6a')),
+ ('split-land-no-road-boundary-tree', 'n31agree', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'ยกเว้นสิทธิ', '#3d7ea6') + stamp(212, 116, '#3d7ea6'), 194, 0.9) + sign2(284, 'ตกลงยกเว้นสิทธิ', 'ต้องจดทะเบียน', '#3d7ea6')),
+ ('rental-aircon-broken-notify-first', 'raheat', (-20, 380), lambda: BG('condo', 'L') + big(ac_unit(124, 70) + drips(118, 92, 3) + label(124, 118, 'แอร์เสีย แจ้งก่อน', bg='#e07f1f', fg='#fff', fs=6), 124, 1.2) + sign2(226, 'ของในห้องเสีย', 'แจ้งเจ้าของก่อน', '#e07f1f')),
+ ('minimum-wage-committee-who-sets', 'w25board', (-20, 380), lambda: BG('office', 'R') + big(shopcrowd(244, 146, 3) + label(244, 70, 'สามฝ่าย', bg='#3d7ea6', fg='#fff', fs=6.5), 244, 1.0) + sign2(124, 'คณะกรรมการค่าจ้าง', 'ไตรภาคี ฝ่ายละ 5', '#3d7ea6')),
+ ('minimum-wage-committee-who-sets', 'w25vote', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + ballotbox(124, 118) + label(124, 86, 'มติ 2/3', bg='#7a5ab0', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'กำหนดค่าแรง', 'มติ 2 ใน 3', '#7a5ab0')),
+ ('minimum-wage-committee-who-sets', 'w25welfare', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + certstamp(122, 118), 124, 1.1) + sign2(226, 'แรงงานฝีมือ', 'มีอัตราเฉพาะ', '#2e8a6a')),
+ ('tenant-painted-walls-restore', 'tpwall', (-20, 380), lambda: BG('home', 'L') + big(paintset(124) + label(124, 108, 'ขอก่อน', bg='#e07f1f', fg='#fff', fs=6.5), 124, 1.3) + sign2(226, 'ทาสี เจาะผนัง', 'ต้องขอเจ้าของก่อน', '#e07f1f')),
+ ('tenant-painted-walls-restore', 'tprestore', (-20, 380), lambda: BG('condo', 'R') + big(paintset(232) + pail(258) + label(244, 106, 'ทำคืนสภาพ', bg='#3d7ea6', fg='#fff', fs=6), 244, 1.25) + sign2(124, 'เจ้าของเรียก', 'ต้องทำคืนสภาพ', '#3d7ea6')),
+ ('possession-house-tenant-abandon', 'n30relative', (-20, 380), lambda: BG('home', 'L') + big(bungalow(124) + label(124, 60, 'ญาติอยู่แทน', bg='#2e8a6a', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'ให้ญาติอยู่แทน', 'เรายังครอบครองอยู่', '#2e8a6a')),
+ ('labour-lay-judge-object-service', 'w24mail', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + nameplate(112, 118, 'ผู้พิพากษาสมทบ') + gavel(146, 118), 124, 1.2) + sign2(226, 'ผู้พิพากษาสมทบ', '= เจ้าพนักงานตุลาการ', '#7a5ab0')),
+ ('will-typed-on-phone-video-valid', 'f55note', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'พินัยกรรมในมือถือ'), 124, 1.05) + sign2(226, 'ไม่ตรงแบบ', 'ไม่เป็นพินัยกรรม', '#c0392b')),
+ ('will-typed-on-phone-video-valid', 'f55print', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'พินัยกรรม', '#3d7ea6') + label(258, 100, 'พยาน 2 คน', bg='#3d7ea6', fg='#fff', fs=6), 240, 1.05) + sign2(124, 'พิมพ์แล้วเซ็น', 'ต้องมีพยาน 2 คน', '#3d7ea6')),
+ ('union-registrar-order-federation', 'w23fed', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 64) + handshake2(124, 118) + label(124, 86, '2 สหภาพ', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.05) + sign2(226, '2 สหภาพขึ้นไป', 'รวมเป็นสหพันธ์ได้', '#3d7ea6')),
+ ('union-registrar-order-federation', 'w23member', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + receiptlong(116, 118) + label(144, 92, 'ปรับ', bg='#c0392b', fg='#fff', fs=7), 124, 1.15) + sign2(226, 'ฝ่าฝืน', 'มีโทษปรับ', '#c0392b')),
+ ('power-attorney-sell-house-limits', 'n29paper', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'หนังสือมอบอำนาจ', '#3d7ea6') + pinkbook(146, 118), 124, 1.05) + sign2(226, 'ขายบ้านแทน', 'ต้องมีหนังสือมอบอำนาจ', '#3d7ea6')),
+ ('power-attorney-sell-house-limits', 'n29general', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + doc2(232, 86, 'มอบอำนาจทั่วไป', '#5a5f6a') + label(256, 100, 'ขายบ้านไม่ได้', bg='#c0392b', fg='#fff', fs=5.6), 240, 1.05) + sign2(124, 'อำนาจทั่วไป', 'ขายบ้านไม่ได้', '#c0392b')),
+ ('power-attorney-sell-house-limits', 'n29exceed', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + torndoc(176, 90) + pinkbook(212, 118), 194, 0.9) + sign2(284, 'ทำเกินอำนาจ', 'ไม่ผูกพันเจ้าของ', '#c0392b')),
+ ('neighbor-cut-shared-hedge', 'nhstump', (-20, 380), lambda: BG('outdoor', 'L') + big(hedgerow(124) + label(124, 102, 'รั้วต้นไม้ร่วม', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'รั้วต้นไม้แนวเขต', 'เป็นของร่วม', '#2e8a6a')),
+ ('neighbor-cut-shared-hedge', 'nhfence', (-20, 380), lambda: BG('outdoor', 'R') + big(fence(204, 280, 146, '#9a6a3a') + label(242, 104, 'ทำรั้วแทน', bg='#e07f1f', fg='#fff', fs=6), 242, 1.15) + sign2(124, 'ตัดไปแล้ว', 'ต้องทำรั้วแทน', '#e07f1f')),
+ ('adopt-child-age-consent-register', 'o55niece', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + birthdaycake(116, 118, '25') + label(144, 92, '+15 ปี', bg='#7a5ab0', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'ผู้รับบุตรบุญธรรม', 'อายุ 25 + แก่กว่า 15 ปี', '#7a5ab0')),
+ ('adopt-child-age-consent-register', 'o55stepchild', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + birthdaycake(232, 118, '15') + label(258, 92, 'ยินยอมเอง', bg='#3d7ea6', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'เด็กอายุ 15 ขึ้นไป', 'ต้องยินยอมเอง', '#3d7ea6')),
+ ('sso-order-appeal-labour-court', 'w22deny', (-20, 380), lambda: BG('warehouse', 'R') + big(daydial(240, '30', 'วัน', 146, '#e07f1f'), 240, 1.05) + sign2(124, 'ไม่พอใจคำสั่ง สปส.', 'อุทธรณ์ใน 30 วัน', '#e07f1f')),
+ ('sso-order-appeal-labour-court', 'w22court', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + gavel(116, 118) + label(144, 92, '30 วัน', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'แพ้อุทธรณ์', 'ฟ้องศาลใน 30 วัน', '#c0392b')),
+ ('sso-order-appeal-labour-court', 'w22stay', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + sso_card(116, 118) + label(142, 92, 'ยังไม่ทุเลา', bg='#7a5ab0', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ยื่นอุทธรณ์', 'ไม่ทุเลาคำสั่งเอง', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

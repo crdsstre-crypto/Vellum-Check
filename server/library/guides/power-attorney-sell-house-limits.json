@@ -77,8 +77,8 @@
       "panel": {
         "scene": "n29exceed",
         "mood": "up+think+shield+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เกินอำนาจ **ไม่ผูกพันเจ้าของ**"
       },
       "items": [
