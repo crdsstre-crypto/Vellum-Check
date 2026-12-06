@@ -664,3 +664,35 @@ html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li:nth-child(3) a > i svg { trans
 html.lb-lib body .lb-sum30.basic ul.lb-sum30-q a:hover > i svg, html.lb-lib body .lb-sum30.basic ul.lb-sum30-q a:active > i svg { transform: rotate(0) scale(1.12); }
 html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li:first-child a > i { background: transparent !important; box-shadow: none !important; }
 html.lb-lib body .lb-sum30 ul.lb-sum30-q a > i svg { width: 30px; height: 30px; }
+/* ===== v65 หน้าอ่านตัวบท (มือถือ): หัวมาตราบรรทัดบน · ย่อหน้าตื้น · ตัวอักษรพอดี · การ์ดบางต่อมาตรา ===== */
+@media (max-width: 760px) {
+  html.lb-lib body .lb-text { --rd-ln: #ECE3D3; --rd-card: #FFFFFF; --rd-tx: #1C2433; --rd-mu: #8A7A62; padding-left: 0 !important; padding-right: 0 !important; }
+  html.gd-dark.lb-lib body .lb-text { --rd-ln: rgba(160, 175, 220, .12); --rd-card: rgba(255, 255, 255, .025); --rd-tx: #E8EDF5; --rd-mu: #8E9AB5; }
+  html.lb-lib body .lb-text .lb-s { display: block !important; margin: 0 0 10px !important; padding: 12px 14px 12px !important; border-radius: 16px !important;
+    border: 1px solid var(--rd-ln) !important; background: var(--rd-card) !important; box-shadow: none !important; }
+  html.lb-lib body .lb-text .lb-s:target, html.lb-lib body .lb-text .lb-s.flash { border-color: rgba(232, 121, 26, .55) !important; box-shadow: 0 0 0 3px rgba(232, 121, 26, .12) !important; }
+  /* หัวมาตรา */
+  html.lb-lib body .lb-text .lb-s-g { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 8px !important; margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px dashed var(--rd-ln); text-align: left !important; }
+  html.lb-lib body .lb-text .lb-s-n { display: inline-flex !important; align-items: baseline; gap: 5px; padding: 3px 11px 3px 10px !important; border-radius: 999px; text-align: left !important;
+    font: 700 16px/1.4 var(--read, inherit) !important; color: #C2610F !important; background: rgba(232, 121, 26, .1); border: 1px solid rgba(232, 121, 26, .28); }
+  html.gd-dark.lb-lib body .lb-text .lb-s-n { color: #FFB35C !important; background: rgba(242, 160, 74, .12); border-color: rgba(242, 160, 74, .3); }
+  html.lb-lib body .lb-text .lb-s-n small { font-size: 12px !important; font-weight: 600; opacity: .85; letter-spacing: 0; }
+  html.lb-lib body .lb-text .lb-s-g::after { content: "⋯"; margin-left: auto; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; font-size: 16px; line-height: 1; color: var(--rd-mu); border: 1px solid var(--rd-ln); pointer-events: none; }
+  html.lb-lib body .lb-text .lb-s-g .lb-gchip { margin: 0 !important; }
+  html.lb-lib body .lb-text .lb-s.saved .lb-s-g::before { margin: 0 !important; order: -1; }
+  /* เนื้อหา */
+  html.lb-lib body .lb-text .lb-s-b { font-size: 17px !important; line-height: 1.78 !important; color: var(--rd-tx); letter-spacing: 0; word-break: normal; }
+  html.lb-lib body .lb-text .lb-ln { margin: 0 0 .35em !important; }
+  html.lb-lib body .lb-text .lb-ln.it { position: relative; padding-left: 1.55em !important; text-indent: -1.05em !important; margin: .3em 0 .3em .1em !important; }
+  html.lb-lib body .lb-text .lb-ln.it::before { content: ""; position: absolute; left: 0; top: .45em; bottom: .3em; width: 2px; border-radius: 2px; background: rgba(232, 121, 26, .28); }
+  html.lb-lib body .lb-text .lb-ln.it2 { position: relative; padding-left: 2.6em !important; text-indent: -1.05em !important; margin: .2em 0 .2em .1em !important; }
+  html.lb-lib body .lb-text .lb-ln.it2::before { content: ""; position: absolute; left: 1.05em; top: .45em; bottom: .3em; width: 2px; border-radius: 2px; background: rgba(124, 131, 245, .28); }
+}
+@media (max-width: 760px) {
+  html.lb-lib body article.lb-text { border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; }
+  html.lb-lib body .lb-text .lb-s-n::after { content: none !important; display: none !important; }
+  html.lb-lib body .lb-text .lb-s-n { font-size: 19px !important; font-weight: 800 !important; }
+  html.lb-lib body .lb-text .lb-s-n small { font-size: 12.5px !important; font-weight: 700 !important; }
+  html.lb-lib body .lb-text .lb-s.act { border-color: rgba(232, 121, 26, .5) !important; }
+  html.lb-lib body .lb-text .lb-s.act .lb-s-g::after { color: #E8791A; border-color: rgba(232, 121, 26, .5); }
+}
