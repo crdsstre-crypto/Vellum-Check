@@ -700,6 +700,13 @@
     const a = e.target.closest('[data-xref]'); if (!a || !cur?.jump) return;
     e.preventDefault(); cur.jump(a.dataset.xref, a);
   });
+  // เชิงอรรถแบบมีโครงสร้าง: "มาตรา ๗ แก้ไขเพิ่มเติมโดย<ชื่อกฎหมาย> พ.ศ. ๒๕๖๔" → ป้ายประเภท + ชื่อกฎหมาย + ปี
+  function fnBody(t) {
+    const m = String(t).match(/^(.*?)(แก้ไขเพิ่มเติมโดย|เพิ่มเติมโดย|เพิ่มโดย|ยกเลิกโดย)\s*(.+?)(?:\s*พ\.ศ\.\s*([๐-๙0-9]{4}))?\s*$/);
+    if (!m) return `<p>${esc(t)}</p>`;
+    const k = /ยกเลิก/.test(m[2]) ? 'rm' : /แก้ไข/.test(m[2]) ? 'ed' : 'add', lab = { rm: 'ยกเลิกโดย', ed: 'แก้ไขโดย', add: 'เพิ่มโดย' }[k];
+    return `<div class="fnp-s">${m[1].trim() ? `<small>${esc(m[1].trim())}</small>` : ''}<div class="fnp-r"><em class="fnp-k ${k}">${lab}</em><b>${esc(m[3].trim())}</b>${m[4] ? `<span class="fnp-y">พ.ศ. ${esc(m[4])}</span>` : ''}</div></div>`;
+  }
   document.addEventListener('click', e => {
     const b = e.target.closest('button.lb-fn'); if (!b) return;
     const host = b.closest('.lb-s')?.querySelector('.lb-s-b'); if (!host) return;
@@ -709,7 +716,7 @@
     open?.remove();
     const p = document.createElement('div'); p.className = 'lb-fnpop'; p.dataset.for = fid;
     const amend = /แก้ไขเพิ่มเติมโดย|เพิ่มโดย|ยกเลิกโดย/.test(b.dataset.fn || '');
-    p.innerHTML = `<div class="fnp-h"><i aria-hidden="true"></i><b>เชิงอรรถ ${esc(fid)}</b>${amend ? '<span>ประวัติการแก้ไข</span>' : ''}<button type="button" class="fnp-x" aria-label="ปิดเชิงอรรถ">×</button></div><p>${esc(b.dataset.fn || '')}</p>`;
+    p.innerHTML = `<div class="fnp-h"><i aria-hidden="true"></i><b>เชิงอรรถ ${esc(fid)}</b>${amend ? '<span>ประวัติการแก้ไข</span>' : ''}<button type="button" class="fnp-x" aria-label="ปิดเชิงอรรถ">×</button></div>${fnBody(b.dataset.fn || '')}`;
     p.querySelector('.fnp-x').onclick = () => { p.remove(); b.setAttribute('aria-expanded', 'false'); };
     host.after(p); b.setAttribute('aria-expanded', 'true');
   });

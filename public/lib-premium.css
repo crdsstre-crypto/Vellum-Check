@@ -979,3 +979,15 @@ html.lb-lib body .lb-fnpop .fnp-h span { padding: 1px 8px; border-radius: 999px;
 html.gd-dark.lb-lib body .lb-fnpop .fnp-h span { color: #9CC2FF; }
 html.lb-lib body .lb-fnpop .fnp-x { margin-left: auto; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; font-size: 15px; line-height: 1; cursor: pointer; border: 1px solid rgba(201, 154, 58, .35); background: transparent; color: inherit; }
 html.lb-lib body .lb-fnpop p { margin: 0; padding: 9px 14px 11px 14px; font-size: 13.5px; line-height: 1.7; }
+/* v85 เชิงอรรถแบบมีโครงสร้าง: ป้ายประเภท (แก้ไข/เพิ่ม/ยกเลิก) + ชื่อกฎหมายตัวหนา + ปี */
+html.lb-lib body .lb-fnpop .fnp-s { position: relative; padding: 10px 14px 12px 34px; }
+html.lb-lib body .lb-fnpop .fnp-s::before { content: ""; position: absolute; left: 18px; top: 14px; bottom: 14px; width: 2px; border-radius: 2px; background: rgba(201, 154, 58, .35); }
+html.lb-lib body .lb-fnpop .fnp-s::after { content: ""; position: absolute; left: 14px; top: 14px; width: 10px; height: 10px; border-radius: 50%; background: #C99A3A; box-shadow: 0 0 0 3px rgba(201, 154, 58, .2); }
+html.lb-lib body .lb-fnpop .fnp-s > small { display: block; margin-bottom: 4px; font-size: 11.5px; font-weight: 700; opacity: .75; }
+html.lb-lib body .lb-fnpop .fnp-r { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+html.lb-lib body .lb-fnpop .fnp-r b { font-size: 14px; font-weight: 800; line-height: 1.55; color: #3E2F12; } html.gd-dark.lb-lib body .lb-fnpop .fnp-r b { color: #F6E7C4; }
+html.lb-lib body .lb-fnpop .fnp-k { flex: none; padding: 2px 9px; border-radius: 999px; font-style: normal; font-size: 11px; font-weight: 800; color: #fff; }
+html.lb-lib body .lb-fnpop .fnp-k.ed { background: #3F74D6; } html.lb-lib body .lb-fnpop .fnp-k.add { background: #1E8E64; } html.lb-lib body .lb-fnpop .fnp-k.rm { background: #D9473B; }
+html.lb-lib body .lb-fnpop .fnp-y { padding: 1px 9px; border-radius: 8px; font-size: 12px; font-weight: 800; color: #9A6C10; background: rgba(242, 200, 100, .22); border: 1px solid rgba(201, 154, 58, .35); }
+html.gd-dark.lb-lib body .lb-fnpop .fnp-y { color: #F2C873; background: rgba(242, 200, 100, .1); }
+html.lb-lib body .lb-fnpop .fnp-h span { display: none; }
