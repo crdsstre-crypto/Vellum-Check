@@ -87,8 +87,8 @@
       "panel": {
         "scene": "f9offer",
         "mood": "open+firm+shield+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "มีบัตรปลอม**ไว้ขาย** จำคุก **1–10 ปี**"
       },
       "items": [

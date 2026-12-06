@@ -77,8 +77,8 @@
       "panel": {
         "scene": "f7crowd",
         "mood": "up+firm+sign+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "หลอกประชาชน+ปลอมตัว **ถึง 7 ปี**"
       },
       "items": [

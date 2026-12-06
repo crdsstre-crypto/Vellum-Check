@@ -82,8 +82,8 @@
       "panel": {
         "scene": "f1private",
         "mood": "up+wink+shield+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เรื่องส่วนตัว **พิสูจน์ความจริงไม่ได้**"
       },
       "items": [

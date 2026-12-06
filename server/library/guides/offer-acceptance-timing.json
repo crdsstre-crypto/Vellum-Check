@@ -93,8 +93,8 @@
       "panel": {
         "scene": "o7counter",
         "mood": "point+wink+sign+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ตอบรับแต่ขอแก้ **= เสนอใหม่**"
       },
       "items": [

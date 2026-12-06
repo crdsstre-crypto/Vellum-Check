@@ -93,8 +93,8 @@
       "panel": {
         "scene": "cfcourt",
         "mood": "thumb+star+sign+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขอศาล **สั่งให้หยุด** ได้"
       },
       "items": [

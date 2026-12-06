@@ -87,8 +87,8 @@
       "panel": {
         "scene": "cyreview",
         "mood": "chin+relief+cup+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "รีวิวได้ แต่ **บอกเจ้าของงาน**"
       },
       "items": [

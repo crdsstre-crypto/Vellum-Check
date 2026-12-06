@@ -104,8 +104,8 @@
       "panel": {
         "scene": "tlsell",
         "mood": "up+star+cal+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขายแบรนด์ **ต้องจดทะเบียนการโอน**"
       },
       "items": [
