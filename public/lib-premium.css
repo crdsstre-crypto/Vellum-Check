@@ -936,3 +936,15 @@ html.gd-dark.lb-lib body .lb-head.l-ลักษณะ .lb-hk::before { backgrou
   html.lb-lib body .lb-text .lb-s-n:hover::before, html.lb-lib body .lb-text .lb-s.act .lb-s-n::before { transform: rotate(0) scale(1.1); }
   html.lb-lib body .lb-text .lb-s-n { padding-left: 6px !important; }
 }
+/* v81 ป้ายบรรพ/ภาค/ลักษณะ: นุ่มตา ไม่ส้มจ้า ใช้ที่คั่นหนังสือเล็กแทนจุด อ่านชัดทั้งสองธีม */
+html.lb-lib body .lb-head .lb-hk, html.gd-dark.lb-lib body .lb-head .lb-hk { display: inline-flex !important; align-items: center; gap: 7px; padding: 4px 12px 4px 10px !important; border-radius: 999px !important;
+  font-family: var(--ui, 'Noto Sans Thai', 'Sarabun', sans-serif) !important; font-size: 12.5px !important; font-weight: 800 !important; letter-spacing: .02em; box-shadow: none !important; text-shadow: none !important; }
+html.lb-lib body .lb-head .lb-hk::before, html.gd-dark.lb-lib body .lb-head .lb-hk::before { content: "" !important; width: 8px !important; height: 11px !important; border-radius: 1px !important; margin: 0 !important;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); background: currentColor !important; opacity: .9; }
+/* สว่าง */
+html.lb-lib:not(.gd-dark) body .lb-head.l-บรรพ .lb-hk, html.lb-lib:not(.gd-dark) body .lb-head.l-ภาค .lb-hk { color: #9A4A06 !important; background: #FFF1E0 !important; border: 1px solid #F2C79A !important; }
+html.lb-lib:not(.gd-dark) body .lb-head.l-ลักษณะ .lb-hk { color: #A0661E !important; background: #FFFAF2 !important; border: 1px solid #F3DEC0 !important; }
+/* มืด */
+html.gd-dark.lb-lib body .lb-head.l-บรรพ .lb-hk, html.gd-dark.lb-lib body .lb-head.l-ภาค .lb-hk { color: #FFD7A8 !important; background: rgba(242, 160, 74, .16) !important; border: 1px solid rgba(242, 160, 74, .42) !important; }
+html.gd-dark.lb-lib body .lb-head.l-ลักษณะ .lb-hk { color: #E9C49A !important; background: rgba(242, 160, 74, .07) !important; border: 1px solid rgba(242, 160, 74, .24) !important; }
+html.gd-dark.lb-lib body .lb-head.l-ส่วนที่ .lb-hk, html.gd-dark.lb-lib body .lb-head.l-ส่วน .lb-hk { color: #B9CDF0 !important; background: rgba(124, 155, 203, .12) !important; border: 1px solid rgba(124, 155, 203, .32) !important; }
