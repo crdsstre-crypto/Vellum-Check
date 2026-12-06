@@ -3630,6 +3630,39 @@ RECIPES[:0] = [
  ('minor-customer-lawsuit', 'mnprep', (-20, 380), lambda: BG('home', 'L') + big(daydial(128, '+', 'เลื่อนนัด', 146, '#3d7ea6'), 128, 1.3) + sign2(226, 'ผู้แทนตาย', 'ศาลเลื่อนให้หาคนใหม่', '#5a5f6a')),
 ]
 
+# ชุด v56 (เรื่อง 328–334)
+def redfolder(x, y=116, t='ฉุกเฉิน'):
+    return f'<g filter="{SH}"><path d="M{x-24} {y}v-28h16l4 4h28v24z" fill="#c0392b"/></g><rect x="{x-20}" y="{y-20}" width="40" height="12" rx="2" fill="#fff"/><text x="{x}" y="{y-11.4}" font-size="6.4" text-anchor="middle" fill="#c0392b" font-weight="900">{t}</text>'
+def holidaycal(x, y=116):
+    g = f'<g filter="{SH}"><rect x="{x-28}" y="{y-36}" width="56" height="36" rx="3" fill="#fff"/></g><rect x="{x-28}" y="{y-36}" width="56" height="9" rx="3" fill="#e07f1f"/>'
+    for i in range(7):
+        c = '#f6c8c8' if i in (2, 3, 4) else '#f2f2ee'
+        g += f'<rect x="{x-25+i*7.4}" y="{y-24}" width="6.4" height="18" rx="1" fill="{c}"/>'
+    return g + f'<path d="M{x-10} {y-15}h20" stroke="#c0392b" stroke-width="1.2"/><path d="M{x+16} {y-14}l4 4l-4 4" stroke="#2e8a6a" stroke-width="1.6" fill="none"/><text x="{x}" y="{y-29.4}" font-size="5" text-anchor="middle" fill="#fff" font-weight="700">หยุดยาว</text>'
+RECIPES[:0] = [
+ ('party-dies-during-case', 'hsnews', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + tombstone_frame(124, 116) + archivebox(156, 116), 132, 1.15) + sign2(226, 'ตายระหว่างคดี', 'เลื่อน ไม่ใช่จบ', '#5a5f6a')),
+ ('party-dies-during-case', 'hsrequest', (-20, 380), lambda: BG('court', 'R') + big(daydial(236, '1', 'ปี', 146, '#3d7ea6'), 236, 1.2) + sign2(124, 'ขอให้ทายาทเข้าแทน', 'ยื่นใน 1 ปี', '#3d7ea6')),
+ ('party-dies-during-case', 'hsestate', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + familytree(132, 82), 132, 1.0) + sign2(226, 'ทวงจากกองมรดก', 'ไม่ใช่ตัวทายาท', '#7a5ab0')),
+ ('emergency-court-order', 'uotruck', (-20, 380), lambda: BG('outdoor', 'L') + big(pickup(124), 124, 1.0) + sign2(226, 'ขนเครื่องคืนนี้', 'ยื่นคำขอฉุกเฉิน', '#c0392b')),
+ ('emergency-court-order', 'uohearing', (-20, 380), lambda: BG('court', 'R') + big(teaktable(236, 146, 66) + camera(224, 116) + gavel(256, 116), 236, 1.0) + sign2(124, 'ฉุกเฉินจริง', 'ต้องมีหลักฐาน', '#e07f1f')),
+ ('emergency-court-order', 'uofile', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + redfolder(132, 116), 132, 1.25) + sign2(226, 'เตรียมแฟ้มฉุกเฉิน', 'พร้อมเสมอ', '#c0392b')),
+ ('court-deadline-holiday', 'hcfirstday', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + weekendcal(132, 116), 132, 1.25) + sign2(226, 'นับระยะเวลา', 'ไม่นับวันแรก', '#3d7ea6')),
+ ('court-deadline-holiday', 'hcholiday', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(236, 146, 66) + holidaycal(236, 116), 236, 1.0) + sign2(124, 'ครบตรงวันหยุด', 'ยื่นวันทำการถัดไป', '#2e8a6a')),
+ ('court-deadline-holiday', 'hccalendar', (-20, 380), lambda: BG('office', 'L') + big(daydial(128, '-3', 'วัน', 146, '#e07f1f'), 128, 1.3) + sign2(226, 'กันพลาด', 'ยื่นก่อนครบ 3 วัน', '#e07f1f')),
+ ('judge-recusal-shop', 'rjhall', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + familytree(132, 82), 132, 1.0) + sign2(226, 'ผู้พิพากษาเป็นญาติ', 'คัดค้านได้', '#c0392b')),
+ ('judge-recusal-shop', 'rjpetition', (-20, 380), lambda: BG('office', 'R') + big(teaktable(236, 146, 66) + doc2(226, 84, 'คำคัดค้าน', '#7a5ab0') + deskclock(256, 116), 236, 0.95) + sign2(124, 'รู้เหตุแล้ว', 'ยื่นก่อนสืบพยาน', '#7a5ab0')),
+ ('judge-recusal-shop', 'rjpolite', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'หลักฐาน', '#2e8a6a') + camera(156, 116), 132, 1.1) + sign2(226, 'ยื่นอย่างสุภาพ', 'แนบหลักฐาน', '#2e8a6a')),
+ ('interim-order-appeal', 'ioadjourn', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'โต้แย้งคำสั่ง', '#e07f1f') + stamp(156, 116, '#e07f1f'), 132, 1.1) + sign2(226, 'คำสั่งระหว่างคดี', 'โต้แย้งไว้ก่อน', '#e07f1f')),
+ ('interim-order-appeal', 'ioprotect', (-20, 380), lambda: BG('gov', 'R') + big(daydial(244, '1', 'เดือน', 146, '#3d7ea6'), 244, 1.1) + sign2(124, 'คำสั่งคุ้มครอง', 'อุทธรณ์ใน 1 เดือน', '#3d7ea6')),
+ ('interim-order-appeal', 'iocalendar', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + weekendcal(124, 116) + nameplate(160, 116, 'จดวันสั่ง'), 132, 1.1) + sign2(226, 'จดวันคำสั่ง', 'ทุกครั้ง', '#2e8a6a')),
+ ('irregular-procedure-revoke', 'rvoldshop', (-20, 380), lambda: BG('outdoor', 'L') + big(notice_door(124), 124, 1.0) + sign2(226, 'ส่งหมายผิดที่อยู่', '= ผิดระเบียบ', '#c0392b')),
+ ('irregular-procedure-revoke', 'rv8days', (-20, 380), lambda: BG('court', 'R') + big(daydial(236, '8', 'วัน', 146, '#e07f1f'), 236, 0.95) + sign2(124, 'รู้แล้ว', 'ยื่นภายใน 8 วัน', '#e07f1f')),
+ ('irregular-procedure-revoke', 'rvpetition', (-20, 380), lambda: BG('shop', 'L') + big(checkboard(126, 146, 'อัปเดตที่อยู่'), 126, 1.05) + sign2(226, 'ที่อยู่ร้านเปลี่ยน', 'อัปเดตทุกช่องทาง', '#3d7ea6')),
+ ('court-mediation-settle', 'cmsummon', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + govenvelope(132, 116), 132, 1.2) + sign2(226, 'ศาลสั่งมาเอง', 'ต้องไปด้วยตัวเอง', '#c0392b')),
+ ('court-mediation-settle', 'cmroom', (-20, 380), lambda: BG('court', 'R') + big(roundtable2(222) + emptychairs(246, 1), 230, 1.0) + sign2(124, 'ไกล่เกลี่ยได้', 'ทุกขั้นตอน', '#2e8a6a')),
+ ('court-mediation-settle', 'cmagree', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'สัญญายอม', '#c0392b') + gavel(156, 116), 132, 1.1) + sign2(226, 'ผิดนัดสัญญายอม', 'บังคับได้เต็ม', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
