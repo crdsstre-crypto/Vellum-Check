@@ -115,8 +115,8 @@
       "panel": {
         "scene": "smspay",
         "mood": "open+sad+sign+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "จ่ายนอกการค้าปกติ = **คุก ≤ 3 ปี**"
       },
       "items": [

@@ -120,8 +120,8 @@
       "panel": {
         "scene": "vbxplanner",
         "mood": "cheer+laugh+shield+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ทุจริตในหน้าที่ = **คุก ≤ 5 ปี**"
       },
       "items": [

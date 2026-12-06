@@ -3137,6 +3137,42 @@ RECIPES[:0] = [
  ('bankrupt-annul', 'bkaprep', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + newspaper(132, 116, 'ราชกิจจาฯ'), 132, 1.15) + sign2(226, 'ศาลยกเลิกแล้ว', 'ประกาศราชกิจจาฯ + นสพ.', '#5a5f6a')),
 ]
 
+# ชุด v46 (เรื่อง 398–404)
+def balance(x, y=116):
+    return (f'<path d="M{x} {y}v-40M{x-12} {y}h24" stroke="#b8902a" stroke-width="2.6"/><path d="M{x-24} {y-38}h48" stroke="#b8902a" stroke-width="2.4"/><circle cx="{x}" cy="{y-42}" r="3" fill="#e0b84a"/>'
+            + ''.join(f'<path d="M{x+d} {y-38}l-8 16h16z" fill="none" stroke="#b8902a" stroke-width="1"/><path d="M{x+d-10} {y-22}q10 8 20 0z" fill="#e0b84a"/>' for d in (-22, 22)))
+def magnifier(x, y=116, t='เกินจริง'):
+    return doc2(x - 6, y - 36, 'ยอดหนี้', '#c0392b') + f'<circle cx="{x+10}" cy="{y-18}" r="9" fill="#dff0fb" fill-opacity=".6" stroke="#3a3f4a" stroke-width="2.4"/><path d="M{x+16} {y-11}l8 9" stroke="#3a3f4a" stroke-width="3.4" stroke-linecap="round"/>'
+def tomorrowcal(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-20}" y="{y-34}" width="40" height="34" rx="3" fill="#fff"/></g><rect x="{x-20}" y="{y-34}" width="40" height="10" rx="3" fill="#e07f1f"/><text x="{x}" y="{y-26.6}" font-size="6" text-anchor="middle" fill="#fff" font-weight="700">พรุ่งนี้</text><text x="{x}" y="{y-7}" font-size="16" text-anchor="middle" fill="#3a3f4a" font-weight="900">+1</text>'
+def bigstop(x, y=146, t='พักหนี้'):
+    import math
+    pts = ' '.join(f'{x+20*math.cos(math.radians(22.5+45*i)):.1f},{y-56+20*math.sin(math.radians(22.5+45*i)):.1f}' for i in range(8))
+    return shadow(x, y, 12, .14) + f'<path d="M{x} {y}v-40" stroke="#8a8f9a" stroke-width="3.4"/><polygon points="{pts}" fill="#d9363e" stroke="#fff" stroke-width="2"/><text x="{x}" y="{y-53}" font-size="8.6" text-anchor="middle" fill="#fff" font-weight="900">{t}</text>'
+RECIPES[:0] = [
+ ('rehab-plan-meeting-stall', 'pmsadjourn', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + tomorrowcal(218, 116), 218, 1.2) + sign2(124, 'ประชุมไม่จบวันนี้', 'นัดต่อพรุ่งนี้', '#e07f1f')),
+ ('rehab-plan-meeting-stall', 'pmsnoshow', (-20, 380), lambda: BG('gov', 'L') + big(emptychairs(96, 3), 126, 1.0) + sign2(226, 'ผู้ทำแผนไม่มาอีก', 'โหวตตั้งคนใหม่', '#c0392b')),
+ ('rehab-plan-meeting-stall', 'pmsnewplanner', (-20, 380), lambda: BG('home', 'L') + big(daydial(128, '45', 'วัน', 146, '#3d7ea6'), 128, 1.35) + sign2(226, 'ผู้ทำแผนคนใหม่', 'ส่งแผนใน 45 วัน', '#3d7ea6')),
+ ('rehab-vote-buying-crime', 'vbxoffer', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(218, 146, 70) + ribbonenv(206, 116) + ballotbox(240, 116), 218, 1.15) + sign2(124, 'ให้เงินแลกโหวต', 'ให้ก็ผิด รับก็ผิด', '#c0392b')),
+ ('rehab-vote-buying-crime', 'vbxleak', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + lockedfile(132, 116), 132, 1.15) + sign2(226, 'เปิดข้อมูลลับ', 'จำคุก ≤ 3 ปี', '#7a5ab0')),
+ ('rehab-vote-buying-crime', 'vbxplanner', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + cashdrawer_open(132, 116), 132, 1.15) + sign2(226, 'ผู้ทำแผนทุจริต', 'จำคุก ≤ 5 ปี', '#c0392b')),
+ ('rehab-false-claim-crime', 'fcxinflate', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + magnifier(218, 116), 218, 1.15) + sign2(124, 'ยื่นหนี้เท็จ', 'จำคุก ≤ 3 ปี', '#c0392b')),
+ ('rehab-false-claim-crime', 'fcxhide', (-20, 380), lambda: BG('gov', 'L') + big(daydial(128, '15', 'วัน', 146, '#e07f1f'), 128, 1.35) + sign2(226, 'รู้ว่าหนี้เท็จ', 'แจ้งใน 15 วัน', '#e07f1f')),
+ ('rehab-false-claim-crime', 'fcxreport', (-20, 380), lambda: BG('outdoor', 'L') + big(policebox(124), 124, 1.0) + sign2(226, 'เจ้าหนี้รายอื่น', 'เป็นผู้เสียหาย', '#3d7ea6')),
+ ('sme-rehab-stay-rules', 'smsfreeze', (-20, 380), lambda: BG('shop', 'R') + big(bigstop(226), 226, 1.1) + sign2(124, 'ศาลรับคำร้อง', 'พักหนี้ทันที', '#c0392b')),
+ ('sme-rehab-stay-rules', 'smshire', (-20, 380), lambda: BG('warehouse', 'L') + big(lathe(126), 126, 1.15) + sign2(226, 'เครื่องเช่าซื้อ', 'ค้าง 2 งวดติด ยึดได้', '#e07f1f')),
+ ('sme-rehab-stay-rules', 'smspay', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + moneybag(122, 116, 'จ่ายลับ') + label(154, 106, 'นอกแผน', bg='#c0392b', fg='#fff', fs=5.6), 132, 1.15) + sign2(226, 'จ่ายนอกการค้าปกติ', 'จำคุก ≤ 3 ปี', '#c0392b')),
+ ('sme-plan-contents-approval', 'smpcheck', (-20, 380), lambda: BG('home', 'L') + big(daydial(128, '3', 'ปี', 146, '#2e8a6a'), 128, 1.35) + sign2(226, 'ระยะเวลาแผน', 'ไม่เกิน 3 ปี', '#2e8a6a')),
+ ('sme-plan-contents-approval', 'smpcourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(226, 146, 70) + balance(226, 116), 226, 1.05) + sign2(124, 'เจ้าหนี้กลุ่มเดียวกัน', 'ต้องได้เท่ากัน', '#b8902a')),
+ ('sme-plan-contents-approval', 'smpobject', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'คำคัดค้านแผน', '#c0392b') + label(154, 106, '≥ 3 วัน', bg='#c0392b', fg='#fff', fs=6), 132, 1.12) + sign2(226, 'ค้านแผน', 'ก่อนนัดแรก ≥ 3 วัน', '#c0392b')),
+ ('rehab-creditor-committee-court', 'ccxcommittee', (-20, 380), lambda: BG('condo', 'L') + big(roundtable2(118) + emptychairs(146, 1), 126, 1.05) + sign2(226, 'ตั้งกรรมการเจ้าหนี้', 'โต้แย้ง = เจ้าพนักงานชี้', '#7a5ab0')),
+ ('rehab-creditor-committee-court', 'ccxhearing', (-20, 380), lambda: BG('court', 'R') + big(daydial(226, '3', 'วัน', 146, '#3d7ea6'), 226, 1.15) + sign2(124, 'แจ้งวันพิจารณา', 'ล่วงหน้า ≥ 3 วัน', '#3d7ea6')),
+ ('rehab-creditor-committee-court', 'ccxobject', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'คำค้านแผน', '#e07f1f') + gavel(154, 116), 132, 1.1) + sign2(226, 'ไม่ได้รับแผน', 'ค้านต่อศาลได้', '#e07f1f')),
+ ('sme-plan-binding-missing-debt', 'smbnotice', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + openedenv(132, 116), 132, 1.15) + sign2(226, 'ไม่ได้รับแจ้งแผน', 'ถามก่อนว่าผูกไหม', '#3d7ea6')),
+ ('sme-plan-binding-missing-debt', 'smbclaim', (-20, 380), lambda: BG('court', 'R') + big(teaktable(218, 146, 70) + gavel(206, 116) + doc2(238, 80, 'ยกเลิกคำสั่ง', '#c0392b'), 218, 1.08) + sign2(124, 'ผิดสาระสำคัญ', 'ขอยกเลิกคำสั่ง', '#c0392b')),
+ ('sme-plan-binding-missing-debt', 'smbadmin', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + nameplate(132, 116, 'ผู้บริหารแผน') + keyonring(160, 116), 132, 1.15) + sign2(226, 'อำนาจจัดการ', 'อยู่ที่ผู้บริหารแผน', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

@@ -115,8 +115,8 @@
       "panel": {
         "scene": "smbadmin",
         "mood": "scratch+star+cup+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "อำนาจ → **ผู้บริหารแผน**"
       },
       "items": [
