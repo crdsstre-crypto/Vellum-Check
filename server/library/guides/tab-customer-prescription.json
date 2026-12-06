@@ -119,8 +119,8 @@
       "panel": {
         "scene": "tlack",
         "mood": "palm+smile+clip+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "**เซ็นรับยอด**ทุกสิ้นเดือน"
       },
       "items": [

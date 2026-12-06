@@ -82,8 +82,8 @@
       "panel": {
         "scene": "b34write",
         "mood": "cross+firm+clip+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เขียนให้ชัด **ว่าสละสิทธิอะไร**"
       },
       "items": [

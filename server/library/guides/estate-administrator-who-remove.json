@@ -82,8 +82,8 @@
       "panel": {
         "scene": "b33remove",
         "mood": "cross+firm+mag+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ไม่ทำหน้าที่ **ขอศาลถอนได้**"
       },
       "items": [

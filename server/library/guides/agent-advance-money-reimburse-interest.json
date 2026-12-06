@@ -77,8 +77,8 @@
       "panel": {
         "scene": "b35loss",
         "mood": "cross+firm+shield+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เสียหายไม่ใช่ความผิดเรา **เรียกได้**"
       },
       "items": [

@@ -4418,6 +4418,34 @@ RECIPES[:0] = [
  ('try-before-buy-sale', 'tsform', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ใบรับลอง', '#3d7ea6') + weekendcal(160, 116), 132, 1.05) + sign2(226, 'ใบรับลอง', 'มีวันครบกำหนด', '#3d7ea6')),
 ]
 
+# ชุด v77 (เรื่อง 202–205)
+def tabbook(x, y=116):
+    return (f'<g filter="{SH}"><rect x="{x-22}" y="{y-30}" width="44" height="30" rx="2" fill="#fff6c8"/></g><path d="M{x} {y-30}v30" stroke="#d8c890"/>'
+            + ''.join(f'<path d="M{x-18} {y-24+i*5}h14M{x+4} {y-24+i*5}h14" stroke="#c8b860" stroke-width="1"/>' for i in range(4)) + f'<text x="{x+11}" y="{y-3}" font-size="4.4" text-anchor="middle" fill="#c0392b" font-weight="700">ค้าง</text>')
+RECIPES[:0] = [
+ ('won-case-enforce-10-years-seize-car', 'b36tenyears', (-20, 380), lambda: BG('court', 'L') + big(daydial(110, '10', 'ปี', 146, '#3d7ea6'), 110, 1.15) + sign2(226, 'บังคับคดีได้', 'ภายใน 10 ปี', '#3d7ea6')),
+ ('won-case-enforce-10-years-seize-car', 'b36car', (-20, 380), lambda: BG('outdoor', 'R') + big(usedcar(240, 146, '#5a8ac8') + label(240, 92, 'ยึด', bg='#c0392b', fg='#fff', fs=7), 240, 1.0) + sign2(124, 'ยึดรถ', 'แจ้งนายทะเบียน', '#c0392b')),
+ ('won-case-enforce-10-years-seize-car', 'b36install', (-20, 380), lambda: BG('office', 'L') + big(teaktable(172, 146, 50) + weekendcal(172, 120), 172, 0.95) + sign2(226, 'ผ่อนเป็นงวด', 'นับแยกทีละงวด', '#7a5ab0')),
+ ('agent-advance-money-reimburse-interest', 'b35advance', (-20, 380), lambda: BG('home', 'L') + big(teaktable(122, 146, 60) + moneybag(122, 116, 'ทดรอง'), 122, 1.15) + sign2(226, 'รับฝากธุระ', 'ขอเงินทดรองก่อนได้', '#3d7ea6')),
+ ('agent-advance-money-reimburse-interest', 'b35repay', (-20, 380), lambda: BG('office', 'R') + big(teaktable(246, 146, 60) + coinstacks(238, 116) + label(262, 104, '+ ดอก', bg='#2e8a6a', fg='#fff', fs=6), 246, 1.05) + sign2(124, 'ออกเงินไปก่อน', 'คืนพร้อมดอกเบี้ย', '#2e8a6a')),
+ ('agent-advance-money-reimburse-interest', 'b35loss', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(150, 146, 44) + crackedphones(150, 122), 150, 1.0) + sign2(226, 'เสียหายไม่ใช่ความผิดเรา', 'เรียกได้', '#e07f1f')),
+ ('estate-administrator-who-remove', 'b33who', (-20, 380), lambda: BG('court', 'L') + big(bigstop(110, 146, 'ห้าม'), 110, 1.0) + sign2(226, 'ผู้เยาว์/คนล้มละลาย', 'เป็นผู้จัดการไม่ได้', '#c0392b')),
+ ('estate-administrator-who-remove', 'b33many', (-20, 380), lambda: BG('office', 'R') + big(teaktable(214, 146, 60) + ballotbox(214, 116), 214, 1.1) + sign2(124, 'ผู้จัดการหลายคน', 'ใช้เสียงข้างมาก', '#3d7ea6')),
+ ('estate-administrator-who-remove', 'b33remove', (-20, 380), lambda: BG('court', 'L') + big(teaktable(172, 146, 50) + gavel(166, 120) + nameplate(184, 120, 'ถอน'), 172, 0.95) + sign2(226, 'ไม่ทำหน้าที่', 'ขอศาลถอนได้', '#7a5ab0')),
+ ('shop-building-sold-lease', 'bsnotice', (-20, 380), lambda: BG('outdoor', 'L') + big(auctionsign(120), 120, 1.05) + sign2(226, 'ขายตึก', 'ไม่เลิกสัญญาเช่า', '#2e8a6a')),
+ ('shop-building-sold-lease', 'bsnewowner', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 62) + doc2(230, 84, 'สัญญาเช่า 5 ปี', '#3d7ea6') + stamp(260, 116, '#3d7ea6'), 240, 1.0) + sign2(124, 'เช่าเกิน 3 ปี', 'ต้องจดทะเบียน', '#3d7ea6')),
+ ('shop-building-sold-lease', 'bslease', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'สำเนาสัญญา', '#2e8a6a') + openedenv(158, 116), 132, 1.05) + sign2(226, 'ส่งสำเนาสัญญา', 'ตอบอย่างสุภาพ', '#2e8a6a')),
+ ('tab-customer-prescription', 'tlnotebook', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + tabbook(132, 116), 132, 1.2) + sign2(226, 'ค่าของร้านค้า', 'อายุความ 2 ปี', '#e07f1f')),
+ ('tab-customer-prescription', 'tlchat', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 62) + bigphone2(240, 116, 'โอน 500 ก่อนนะ'), 240, 1.15) + sign2(124, 'จ่ายบางส่วน', '= เริ่มนับใหม่', '#2e8a6a')),
+ ('tab-customer-prescription', 'tlack', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + receiptlong(122, 116) + signtablet(160, 116), 132, 1.05) + sign2(226, 'ทุกสิ้นเดือน', 'ให้ลูกค้าเซ็นรับยอด', '#3d7ea6')),
+ ('compromise-agreement-debt-settle', 'b34cut', (-20, 380), lambda: BG('home', 'L') + big(teaktable(110, 146, 60) + downchart(110, 116), 110, 1.15) + sign2(226, 'ลดหนี้แล้ว', 'ส่วนที่สละระงับไป', '#2e8a6a')),
+ ('compromise-agreement-debt-settle', 'b34oral', (-20, 380), lambda: BG('court', 'R') + big(teaktable(226, 146, 60) + handshake2(226, 120), 226, 1.0) + sign2(124, 'ยอมความด้วยปาก', 'ฟ้องบังคับไม่ได้', '#c0392b')),
+ ('compromise-agreement-debt-settle', 'b34write', (-20, 380), lambda: BG('office', 'L') + big(teaktable(110, 146, 60) + doc2(104, 90, 'ประนีประนอม', '#3d7ea6') + stamp(128, 116, '#3d7ea6'), 110, 1.1) + sign2(226, 'เขียนให้ชัด', 'ว่าสละสิทธิอะไร', '#3d7ea6')),
+ ('used-equipment-as-is', 'ugmarket', (-20, 380), lambda: BG('outdoor', 'L') + big(antiques(124), 124, 1.0) + sign2(226, 'ขายตามสภาพ', '≠ ปกปิดได้', '#e07f1f')),
+ ('used-equipment-as-is', 'ugbroken', (-20, 380), lambda: BG('office', 'R') + big(lathe2(236) + crack(246, 108), 236, 1.1) + sign2(124, 'รู้แล้วปกปิด', 'ยังต้องรับผิด', '#c0392b')),
+ ('used-equipment-as-is', 'ugreceipt', (-20, 380), lambda: BG('shop', 'L') + big(checkboard(126, 146, 'ประวัติซ่อม'), 126, 1.05) + sign2(226, 'ก่อนจ่ายเงิน', 'ถามประวัติซ่อม', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
