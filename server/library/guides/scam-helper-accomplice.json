@@ -77,8 +77,8 @@
       "panel": {
         "scene": "f5web",
         "mood": "scratch+think+mag+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ช่วยให้สะดวก **= ผู้สนับสนุน**"
       },
       "items": [

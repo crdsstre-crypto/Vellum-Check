@@ -77,8 +77,8 @@
       "panel": {
         "scene": "o4contract",
         "mood": "wave+firm+clip+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ประมาทเอง **อ้างไม่ได้**"
       },
       "items": [

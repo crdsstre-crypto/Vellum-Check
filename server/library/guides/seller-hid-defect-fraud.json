@@ -87,8 +87,8 @@
       "panel": {
         "scene": "o5both",
         "mood": "cross+firm+shield+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "หลอกทั้งคู่ **อ้างไม่ได้**"
       },
       "items": [
