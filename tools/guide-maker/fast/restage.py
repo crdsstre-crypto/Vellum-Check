@@ -2950,6 +2950,48 @@ RECIPES[:0] = [
  ('bill-of-exchange-set-copies', 'bspaid', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + billset(132, 116), 132, 1.15) + sign2(226, 'จ่ายฉบับเดียว', 'จบทั้งสำรับ', '#2e8a6a')),
 ]
 
+# ชุด v42 (เรื่อง 426–432)
+def policebox(x, y=146):
+    return (shadow(x, y, 34, .14) + f'<g filter="{SH}"><rect x="{x-32}" y="{y-80}" width="64" height="80" rx="3" fill="#f2efe6"/></g><rect x="{x-36}" y="{y-90}" width="72" height="14" rx="2" fill="#2a3a5a"/>'
+            f'<text x="{x}" y="{y-80}" font-size="7.4" text-anchor="middle" fill="#fff" font-weight="700">สถานีตำรวจ</text><rect x="{x-12}" y="{y-44}" width="24" height="44" fill="#6a8aa8"/><rect x="{x-26}" y="{y-66}" width="14" height="14" fill="#cfe4f2"/><rect x="{x+12}" y="{y-66}" width="14" height="14" fill="#cfe4f2"/>'
+            f'<circle cx="{x+28}" cy="{y-94}" r="3" fill="#c0392b"/><circle cx="{x+20}" cy="{y-94}" r="3" fill="#3d7ea6"/>')
+def brokenpane(x, y=146):
+    return (shadow(x, y, 32, .12) + f'<rect x="{x-32}" y="{y-86}" width="64" height="86" rx="2" fill="#8a6a4a"/><rect x="{x-28}" y="{y-82}" width="56" height="78" fill="#cfe8f4"/>'
+            f'<path d="M{x+4} {y-50}l-14-24M{x+4} {y-50}l18-20M{x+4} {y-50}l22 10M{x+4} {y-50}l-6 34M{x+4} {y-50}l-26 4" stroke="#7a9ab0" stroke-width="1.2"/><path d="M{x-10} {y-64}l14 4l12-10M{x-14} {y-46}l18-4l14 14" stroke="#7a9ab0" fill="none"/>'
+            + ''.join(f'<path d="M{x-20+i*9} {y-2}l3-4l3 4z" fill="#cfe8f4" stroke="#7a9ab0" stroke-width=".5"/>' for i in range(5)))
+def chickenbucket(x, y=116):
+    return (f'<path d="M{x-14} {y-26}h28l-3 26h-22z" fill="#c0392b"/><path d="M{x-12} {y-20}h24M{x-11} {y-10}h22" stroke="#fff" stroke-width="2"/>'
+            + ''.join(f'<ellipse cx="{x-9+i*6}" cy="{y-28}" rx="4" ry="5" fill="#d8903a"/>' for i in range(4)))
+def groceryshelf(x, y=146):
+    cs = ('#e85a5a', '#f2c832', '#3d7ea6', '#5aa06a', '#e07f1f')
+    g = shadow(x, y, 40, .12) + f'<rect x="{x-40}" y="{y-84}" width="80" height="84" fill="#c89a6a"/>'
+    for r in range(3):
+        g += f'<rect x="{x-38}" y="{y-82+r*27}" width="76" height="25" fill="#f6efe2"/>' + ''.join(f'<rect x="{x-35+j*12}" y="{y-78+r*27+(j%2)*4}" width="9" height="{17-(j%2)*4}" fill="{cs[(j+r)%5]}"/>' for j in range(6))
+    return g
+RECIPES[:0] = [
+ ('criminal-mediation-deal-done', 'caphone', (-20, 380), lambda: BG('shop', 'L') + big(showcase_phones(80, 100), 128, 1.0) + sign2(226, 'ตกลงกันได้', 'ลงชื่อทุกฝ่าย', '#2e8a6a')),
+ ('criminal-mediation-deal-done', 'cacounter', (-20, 380), lambda: BG('gov', 'R') + big(cashier_window(172, 96), 220, 1.0) + sign2(124, 'จงใจไม่จ่าย', 'ดำเนินคดีต่อ', '#c0392b')),
+ ('criminal-mediation-deal-done', 'cadone', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'คำสั่งยุติคดี', '#3d7ea6') + stamp(154, 116, '#3d7ea6'), 132, 1.12) + sign2(226, 'อัยการสั่งยุติ', 'คดีจบ', '#3d7ea6')),
+ ('criminal-mediation-session-shop', 'cslaundry', (-20, 380), lambda: BG('home', 'L') + big(washers(106, 2), 128, 1.0) + sign2(226, 'เลือกคนกลาง', 'ภายใน 7 วัน', '#3d7ea6')),
+ ('criminal-mediation-session-shop', 'csroom', (-20, 380), lambda: BG('outdoor', 'R') + big(policebox(218), 218, 1.0) + sign2(124, 'วันไกล่เกลี่ย', 'ต้องไปด้วยตัวเอง', '#e07f1f')),
+ ('criminal-mediation-session-shop', 'csoffice', (-20, 380), lambda: BG('gov', 'L') + big(roundtable2(118) + emptychairs(146, 1), 126, 1.05) + sign2(226, 'ไม่อยากไกล่เกลี่ยต่อ', 'ถอนตัวได้ทุกเมื่อ', '#7a5ab0')),
+ ('agent-tort-safety-rule', 'agtagent', (-20, 380), lambda: BG('outdoor', 'R') + big(scooter_r(218, 146) + box(232, 120, 20, 16), 218, 1.1) + sign2(124, 'ตัวแทนทำเสียหาย', 'ร้านร่วมรับผิด', '#c0392b')),
+ ('agent-tort-safety-rule', 'agtsafety', (-20, 380), lambda: BG('warehouse', 'L') + big(wetfloor(110) + hardhat(150), 128, 1.25) + sign2(226, 'ฝ่าฝืนกฎความปลอดภัย', 'ถือว่าผิดไว้ก่อน', '#e07f1f')),
+ ('agent-tort-safety-rule', 'agtcriminal', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + gavel(124, 116) + doc2(152, 80, 'คดีแพ่ง', '#3d7ea6'), 132, 1.1) + sign2(226, 'ฟ้องแพ่ง', 'ไม่ต้องรอคดีอาญา', '#3d7ea6')),
+ ('arbitration-award-typo-costs', 'ahfactory', (-20, 380), lambda: BG('warehouse', 'L') + big(conveyor(126), 126, 1.05) + sign2(226, 'ยื่นเอกสาร', 'ส่งอีกฝ่ายด้วย', '#3d7ea6')),
+ ('arbitration-award-typo-costs', 'ahfixdesk', (-20, 380), lambda: BG('office', 'R') + big(daydial(218, '30', 'วัน', 146, '#e07f1f'), 218, 1.35) + sign2(124, 'ตัวเลขผิด', 'ขอแก้ใน 30 วัน', '#e07f1f')),
+ ('arbitration-award-typo-costs', 'ahdesk', (-20, 380), lambda: BG('court', 'L') + big(courtfront(126, 146, 96), 126, 0.95) + sign2(226, 'ไม่ระบุค่าใช้จ่าย', 'ร้องศาลได้', '#7a5ab0')),
+ ('shop-criminal-mediation-police', 'cmchicken', (-20, 380), lambda: BG('menu:ไก่ทอด', 'L') + big(teaktable(132, 146, 66) + chickenbucket(132, 116), 132, 1.15) + sign2(226, 'คดียอมความได้', 'ไกล่เกลี่ยได้', '#2e8a6a')),
+ ('shop-criminal-mediation-police', 'cmstation', (-20, 380), lambda: BG('shop', 'R') + big(brokenpane(218), 218, 1.0) + sign2(124, 'ไกล่เกลี่ยได้', 'ถ้าสมัครใจทั้งคู่', '#e07f1f')),
+ ('shop-criminal-mediation-police', 'cmoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + hourglass(124, 116) + label(152, 106, 'หยุดนับ', bg='#7a5ab0', fg='#fff', fs=6), 132, 1.15) + sign2(226, 'ระหว่างไกล่เกลี่ย', 'อายุความหยุดนับ', '#7a5ab0')),
+ ('land-tax-exempt-adjacent-plots', 'lxgrocery', (-20, 380), lambda: BG('shop', 'L') + big(groceryshelf(126), 126, 1.0) + sign2(226, 'ที่ดินบางส่วน', 'ได้ยกเว้นภาษี', '#2e8a6a')),
+ ('land-tax-exempt-adjacent-plots', 'lxplots', (-20, 380), lambda: BG('outdoor', 'R') + big(stakes(170, 266) + woodsign(196, 146, 'แปลง 1') + woodsign(244, 146, 'แปลง 2'), 220, 1.1) + sign2(124, 'แปลงติดกัน', 'รวมมูลค่าคิดภาษี', '#e07f1f')),
+ ('land-tax-exempt-adjacent-plots', 'lxoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'ราคาประเมิน', '#3d7ea6') + coinstacks(154, 116), 132, 1.12) + sign2(226, 'ใช้ราคาประเมิน', 'ของกรมธนารักษ์', '#3d7ea6')),
+ ('land-tax-survey-shop-list', 'lscafe', (-20, 380), lambda: BG('shop', 'L') + big(daydial(128, '15', 'วัน', 146, '#3d7ea6'), 128, 1.35) + sign2(226, 'จะเข้าสำรวจ', 'ประกาศก่อน 15 วัน', '#3d7ea6')),
+ ('land-tax-survey-shop-list', 'lsgarden', (-20, 380), lambda: BG('outdoor', 'R') + big(surveytripod(200) + plant(240, 146, 1.2), 218, 1.05) + sign2(124, 'เจ้าหน้าที่มา', 'ขอดูบัตรก่อน', '#e07f1f')),
+ ('land-tax-survey-shop-list', 'lsdesk', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + bigregister(122, 116) + label(154, 108, 'ผิด', bg='#c0392b', fg='#fff', fs=7), 132, 1.15) + sign2(226, 'บัญชีที่ดินผิด', 'สั่งแก้ได้', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
