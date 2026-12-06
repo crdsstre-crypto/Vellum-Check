@@ -98,8 +98,8 @@
       "panel": {
         "scene": "cdfix",
         "mood": "palm+smile+sign+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ผิดตอนตั้งบริษัท **ศาลให้แก้แทนได้**"
       },
       "items": [

@@ -4793,6 +4793,36 @@ RECIPES[:0] = [
  ('company-capital-reduction', 'crlate', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + sharecerts(122, 116) + label(154, 104, '2 ปี', bg='#7a5ab0', fg='#fff', fs=7), 132, 1.15) + sign2(226, 'ไม่รู้เรื่องลดทุน', 'ตามผู้ถือหุ้นได้ 2 ปี', '#7a5ab0')),
 ]
 
+# ชุด v87 (เรื่อง 174–177)
+def feetable(x, y=116):
+    g = f'<g filter="{SH}"><rect x="{x-26}" y="{y-34}" width="52" height="34" rx="2" fill="#fff"/></g><rect x="{x-26}" y="{y-34}" width="52" height="8" rx="2" fill="#2e4a7a"/><text x="{x}" y="{y-28}" font-size="4.6" text-anchor="middle" fill="#fff" font-weight="700">ตารางค่าบริการ</text>'
+    for i in range(4):
+        g += f'<path d="M{x-22} {y-20+i*5}h28M{x+12} {y-20+i*5}h10" stroke="#c8ccd2" stroke-width="1.2"/>'
+    return g
+RECIPES[:0] = [
+ ('composition-court-approval-hearing', 'hrvote', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + ballotbox(122, 116) + gavel(158, 116), 132, 1.1) + sign2(226, 'เจ้าหนี้โหวตรับแล้ว', 'ศาลยังต้องเห็นชอบ', '#3d7ea6')),
+ ('composition-court-approval-hearing', 'hrexam', (-20, 380), lambda: BG('court', 'R') + big(bigstop(250, 146, 'ไต่สวนก่อน'), 250, 0.8) + sign2(124, 'ยังไม่ไต่สวน', 'ศาลพิจารณาไม่ได้', '#e07f1f')),
+ ('composition-court-approval-hearing', 'hrcount', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + ballotbox(124, 116) + label(154, 104, 'ไม่นับ?', bg='#c0392b', fg='#fff', fs=6), 132, 1.1) + sign2(226, 'มีคนค้าน', 'บางเสียงอาจไม่ถูกนับ', '#7a5ab0')),
+ ('bank-rate-fee-notice-scope', 'b40fee', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + feetable(240, 116), 240, 1.15) + sign2(124, 'ค่าบริการทุกชนิด', 'ต้องประกาศ', '#3d7ea6')),
+ ('bank-rate-fee-notice-scope', 'b40scope', (-20, 380), lambda: BG('office', 'L') + big(bigstop(124, 146, 'ขายพ่วง'), 124, 0.95) + sign2(226, 'ธนาคาร', 'ขายได้เฉพาะที่เกี่ยว', '#c0392b')),
+ ('bank-rate-fee-notice-scope', 'b40ask', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + feetable(124, 116) + magnifier2(160, 116), 132, 1.05) + sign2(226, 'ก่อนเซ็น', 'ขอดูตารางค่าบริการ', '#2e8a6a')),
+ ('company-dissolution-grounds', 'cdvote', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(132, 146, 66) + ballotbox(122, 116) + label(154, 104, '¾', bg='#7a5ab0', fg='#fff', fs=9), 132, 1.15) + sign2(226, 'โหวตเลิกบริษัท', 'ต้อง 3 ใน 4', '#7a5ab0')),
+ ('company-dissolution-grounds', 'cdcourt', (-20, 380), lambda: BG('office', 'R') + big(daydial(244, '1', 'ปี', 146, '#c0392b'), 244, 1.0) + sign2(124, 'หยุดทำการ 1 ปี', 'ขอศาลสั่งเลิกได้', '#c0392b')),
+ ('company-dissolution-grounds', 'cdfix', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'หนังสือบริคณห์', '#3d7ea6') + gavel(158, 116), 132, 1.05) + sign2(226, 'ผิดตอนตั้งบริษัท', 'ศาลให้แก้ได้', '#2e8a6a')),
+ ('insurance-claim-complaint-mediation', 'iccomp', (-20, 380), lambda: BG('gov', 'L') + big(roundtable2(118) + emptychairs(146, 1), 126, 1.05) + sign2(226, 'ร้องเรียนได้', 'นายทะเบียนไกล่เกลี่ย', '#3d7ea6')),
+ ('insurance-claim-complaint-mediation', 'ichours', (-20, 380), lambda: BG('office', 'R') + big(clockwait(240, 146, 'เปิด 8:30'), 240, 0.95) + sign2(124, 'บริษัทประกัน', 'ต้องเปิดตามเวลาที่ประกาศ', '#e07f1f')),
+ ('insurance-claim-complaint-mediation', 'icfin', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'งบการเงิน', '#2e8a6a') + magnifier2(158, 116), 132, 1.05) + sign2(226, 'นายทะเบียน', 'สั่งเปิดเผยข้อมูลได้', '#2e8a6a')),
+ ('liquidation-creditor-claim', 'lqnotice', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + newspaper(122, 116, 'เลิกกิจการ') + receiptlong(160, 116), 132, 1.05) + sign2(226, 'บริษัทลูกค้าเลิก', 'ยื่นทวงหนี้ร้าน', '#e07f1f')),
+ ('liquidation-creditor-claim', 'lqpriority', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + fourcards(240, 116), 240, 1.05) + sign2(124, 'ใช้หนี้ก่อน', 'แบ่งผู้ถือหุ้นทีหลัง', '#2e8a6a')),
+ ('liquidation-creditor-claim', 'lqdeadline', (-20, 380), lambda: BG('court', 'L') + big(daydial(124, '2', 'ปี', 146, '#c0392b'), 124, 1.1) + sign2(226, 'ชำระบัญชีเสร็จ', 'ฟ้องได้ใน 2 ปี', '#c0392b')),
+ ('partnership-exit-court', 'peexit', (-20, 380), lambda: BG('shop', 'L') + big(daydial(124, '6', 'เดือน', 146, '#e07f1f'), 124, 1.1) + sign2(226, 'อยากเลิกห้าง', 'บอกล่วงหน้า 6 เดือน', '#e07f1f')),
+ ('partnership-exit-court', 'pebreach', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 62) + gavel(230, 116) + torndoc(258, 116), 240, 1.1) + sign2(124, 'ผิดสัญญาร้ายแรง', 'ขอศาลสั่งเลิกได้', '#c0392b')),
+ ('partnership-exit-court', 'pebuyout', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + sharecerts(122, 116) + handshake2(160, 116), 132, 1.05) + sign2(226, 'ซื้อหุ้นคนที่ออก', 'ร้านไปต่อได้', '#2e8a6a')),
+ ('registrar-order-fix-insurer-remove-director', 'b39fix', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 62) + downchart(240, 116), 240, 1.15) + sign2(124, 'ฐานะบริษัทประกันเสี่ยง', 'นายทะเบียนสั่งแก้', '#e07f1f')),
+ ('registrar-order-fix-insurer-remove-director', 'b39remove', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + nameplate(132, 116, 'ผู้บริหาร (ถอด)'), 132, 1.15) + sign2(226, 'ผู้บริหารต้นเหตุ', 'ถอดถอนได้', '#c0392b')),
+ ('registrar-order-fix-insurer-remove-director', 'b39meaning', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'กรมธรรม์', '#2e8a6a') + shield(158, 104, '#2e8a6a'), 132, 1.1) + sign2(226, 'เป้าหมาย', 'ปกป้องผู้เอาประกัน', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
