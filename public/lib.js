@@ -98,7 +98,7 @@
   const lkey = t => String(t || '').replace(/[๐-๙]/g, d => TH.indexOf(d)).replace(/\(.*?\)/g, '').replace(/พุทธศักราช/g, 'พ.ศ.').replace(/\s*พ\.ศ\.\s*\d{4}.*$/, '').replace(/[\s"“”]+/g, '');
   async function markCounts(root) {
     if (!lawCounts) { try { const r = await fetch('/api/guides/law-counts', { credentials: 'same-origin' }); lawCounts = (await r.json()).counts || {}; } catch { lawCounts = {}; } }
-    (root || document).querySelectorAll('a[data-lt]').forEach(a => { const n = lawCounts[lkey(a.dataset.lt)]; const g = a.querySelector('.lb-brow-g'); if (n && g) { g.hidden = false; g.textContent = `📘 คู่มือ ${toTh(n.toLocaleString('en-US'))} เรื่อง`; } });
+    (root || document).querySelectorAll('a[data-lt]').forEach(a => { const n = lawCounts[lkey(a.dataset.lt)]; const g = a.querySelector('.lb-brow-g'); if (n && g) { g.hidden = false; g.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 9.2 12 5l9.2 4.2L12 13.4z"/><path d="M6.5 11v4.2c1.6 1.4 3.5 2.1 5.5 2.1s3.9-.7 5.5-2.1V11"/></svg>คู่มือภาษาง่าย ${toTh(n.toLocaleString('en-US'))} เรื่อง`; } });
   }
   const skRows = n => Array.from({ length: n }, () => '<li class="lb-row" style="padding:14px 4px"><span class="sk" style="height:14px;width:70%"></span><span class="sk" style="height:10px;width:35%;margin-top:8px"></span></li>').join('');
   const errBox = (e, retry = true) => `<div class="lb-band" role="alert"><div><b>${esc(e.message)}</b>${retry ? '<br><button class="lb-btn" data-retry style="margin-top:8px">ลองอีกครั้ง</button>' : ''}</div></div>`;

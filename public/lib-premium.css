@@ -339,3 +339,11 @@ html.lb-lib body .lb-lx .lb-row-m > span.m-add::before { content: none !importan
 html.lb-lib body .lb-lx .lb-row-m > span.m-add.is-new { color: #5FD3A5 !important; font-weight: 700; }
 html:not(.gd-dark).lb-lib body .lb-lx .lb-row-m > span.m-add.is-new { color: #1E8A61 !important; }
 html.lb-lib body .lb-lx .lb-row-m > span.lb-brow-g { order: 8; }
+/* v32 ล่าสุด: ป้ายคู่มือเป็นชิปไอคอนเส้น (แทนอีโมจิ) อยู่แถวเดียวกับวันที่ · มือถือแสดง 5 แถวแรก (ที่เหลือกด "ดูทั้งหมด") */
+html.lb-lib body .lb-lx .lb-row-m > span.lb-brow-g { order: 10; display: inline-flex !important; align-items: center; gap: 4px; padding: 1px 8px !important; border-radius: 6px !important; font-size: 11px !important; font-weight: 700; color: #8FB0F0 !important; background: rgba(110, 155, 230, .12) !important; }
+html.lb-lib body .lb-lx .lb-row-m > span.lb-brow-g[hidden] { display: none !important; }
+html.lb-lib body .lb-lx .lb-row-m > span.lb-brow-g svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+html.lb-lib body .lb-lx .lb-row-m > span.m-add { flex-basis: auto; order: 9; margin-right: 4px; }
+html:not(.gd-dark).lb-lib body .lb-lx .lb-row-m > span.lb-brow-g { color: #3F67B5 !important; background: rgba(63, 103, 181, .08) !important; }
+@media (max-width: 719.98px) { html body .lb-lx > li.lb-brow:nth-child(n+6) { display: none !important; } }
+html.lb-lib body .lb-lx .lb-row-m > span.lb-brow-g { flex: none !important; flex-basis: auto !important; width: auto !important; }
