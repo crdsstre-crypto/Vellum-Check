@@ -519,3 +519,19 @@ html.lb-lib:not(.gd-dark) body .lb-hero3::before {
   html.lb-lib body .lb-kpi-i .lb-kpi-ic::after { content: ""; position: absolute; right: -96px; bottom: -110px; width: 92px; height: 92px; border-radius: 50%; pointer-events: none; z-index: -1;
     border: 1.5px solid currentColor; opacity: .12; box-shadow: 0 0 0 10px rgba(255, 255, 255, .015); }
 }
+/* ===== v53 ลวดลายธีมสว่าง: ชัดขึ้น อุ่นขึ้น ===== */
+html.lb-lib:not(.gd-dark) body .lb-hero3::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23D9822B' stroke-opacity='.32' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 18v22M20 22h20M20 22l-5 10h10zM40 22l-5 10h10zM25 40h10'/%3E%3Cpath d='M78 70h18v24H78zM82 76h10M82 81h10M82 86h6'/%3E%3Cpath d='M92 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' fill='%23F2B35E' fill-opacity='.25'/%3E%3Cpath d='M18 88l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z' fill='%23F2B35E' fill-opacity='.25'/%3E%3C/svg%3E") 0 0 / 120px 120px,
+    radial-gradient(circle, rgba(217, 130, 43, .26) 1.2px, transparent 1.7px) 0 0 / 16px 16px,
+    radial-gradient(180px 140px at 100% 100%, transparent 64%, rgba(232, 121, 26, .16) 65%, transparent 67%, transparent 76%, rgba(232, 121, 26, .10) 77%, transparent 79%),
+    radial-gradient(120px 120px at 0% 0%, rgba(255, 200, 130, .35), transparent 70%) !important;
+  -webkit-mask-image: none !important; mask-image: none !important; }
+html.lb-lib:not(.gd-dark) body .lb-hero3 { border-color: #F2D6B0 !important; box-shadow: 0 18px 36px -24px rgba(180, 100, 30, .45) !important; }
+@media (max-width: 959px) {
+  html.lb-lib:not(.gd-dark) body .lb-kpi-i::after { background: radial-gradient(circle, rgba(217, 130, 43, .24) 1.1px, transparent 1.6px) 0 0 / 13px 13px !important;
+    -webkit-mask-image: linear-gradient(135deg, transparent 25%, #000 80%); mask-image: linear-gradient(135deg, transparent 25%, #000 80%); }
+  html.lb-lib:not(.gd-dark) body .lb-kpi-i .lb-kpi-ic::after { opacity: .28; border-width: 2px; box-shadow: 0 0 0 9px currentColor; }
+  html.lb-lib:not(.gd-dark) body .lb-kpi-i .lb-kpi-ic::after { box-shadow: none; outline: 2px solid currentColor; outline-offset: 9px; }
+  html.lb-lib:not(.gd-dark) body .lb-kpi-i { border-color: #EFE2CF !important; box-shadow: 0 10px 22px -16px rgba(180, 100, 30, .4) !important; }
+}
