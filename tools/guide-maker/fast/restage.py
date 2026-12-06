@@ -5954,6 +5954,34 @@ RECIPES[:0] = [
  ('community-forest-resource-share', 'n33plan', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'ยื่นหนังสือ ม.57', '#3d7ea6') + govenvelope(146, 118), 124, 1.05) + sign2(226, 'ยื่นหนังสือ', 'อ้างมาตรา 57', '#3d7ea6')),
 ]
 
+# ชุด v124 (เรื่อง 58–60)
+RECIPES[:0] = [
+ ('choice-of-goods-quality-option', 'o25grade', (-20, 380), lambda: BG('kitchen', 'L') + big(vegcrates(124) + label(124, 80, 'ชนิดปานกลาง', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'ไม่ระบุเกรด', 'ส่งของชนิดปานกลาง', '#3d7ea6')),
+ ('choice-of-goods-quality-option', 'o25option', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 64) + doc2(226, 86, 'แบบ A', '#3d7ea6') + doc2(256, 86, 'แบบ B', '#e07f1f') + label(240, 124, 'ลูกหนี้เลือก', bg='#2e8a6a', fg='#fff', fs=5.6), 240, 1.05) + sign2(124, 'ไม่ได้ตกลงกัน', 'ลูกหนี้เป็นคนเลือก', '#2e8a6a')),
+ ('choice-of-goods-quality-option', 'o25deadline', (-20, 380), lambda: BG('home', 'L') + big(daydial(194, '7', 'วัน', 146, '#e07f1f'), 194, 0.9) + sign2(284, 'ไม่เลือกตามกำหนด', 'สิทธิตกอีกฝ่าย', '#e07f1f')),
+ ('birthday-cake-late-cancel', 'bcclock', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + digiclock(124, 98, '20:00') + label(124, 90, 'เลยเวลางาน', bg='#c0392b', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'เค้กมาเลยเวลางาน', 'เลิกสัญญาได้', '#c0392b')),
+ ('birthday-cake-late-cancel', 'bcrefund', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + birthdaycake(232, 118, '') + label(258, 92, 'ปฏิเสธตอนส่ง', bg='#e07f1f', fg='#fff', fs=5.6), 240, 1.15) + sign2(124, 'ตอนมาส่ง', 'ปฏิเสธทันที', '#e07f1f')),
+ ('state-housing-land-planning-duty', 'n32land', (-20, 380), lambda: BG('outdoor', 'L') + big(threeplots(124) + label(124, 70, 'กระจายเป็นธรรม', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'รัฐพึงกระจายที่ดิน', 'อย่างเป็นธรรม', '#2e8a6a')),
+ ('state-housing-land-planning-duty', 'n32water', (-20, 380), lambda: BG('gov', 'L') + big(waterjugs(124) + label(124, 92, 'น้ำพอเพียง', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'รัฐพึงจัดน้ำ', 'คุณภาพดี เพียงพอ', '#3d7ea6')),
+ ('scam-money-recovery-page', 'rrbank', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 118, 'โทรธนาคาร 24 ชม.'), 240, 1.05) + sign2(124, 'โอนไปแล้ว', 'แจ้งธนาคารทันที', '#c0392b')),
+ ('risk-of-loss-before-delivery', 'o24bike', (-20, 380), lambda: BG('warehouse', 'L') + big(motorbike(124) + label(124, 74, 'ของเฉพาะสิ่ง', bg='#e07f1f', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'ของเฉพาะสิ่งเสียหาย', 'ผู้ซื้อรับเสี่ยง', '#e07f1f')),
+ ('risk-of-loss-before-delivery', 'o24rice', (-20, 380), lambda: BG('kitchen', 'R') + big(ricesacks(240) + label(240, 84, 'ยังไม่แยกกอง', bg='#3d7ea6', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'ยังไม่แยกของ', 'ผู้ซื้อยังไม่รับเสี่ยง', '#3d7ea6')),
+ ('risk-of-loss-before-delivery', 'o24loan', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'มีเงื่อนไข', '#7a5ab0') + label(214, 104, 'ลดราคาได้', bg='#2e8a6a', fg='#fff', fs=5.6), 194, 0.9) + sign2(284, 'สัญญามีเงื่อนไข', 'ขอลดราคาได้', '#2e8a6a')),
+ ('fake-passport-visa-agent', 'f24agent', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + passportdesk(114, 118) + label(140, 90, 'วีซ่าปลอม', bg='#c0392b', fg='#fff', fs=6), 124, 1.2) + sign2(226, 'ทำวีซ่าปลอม', 'มีความผิดหนัก', '#c0392b')),
+ ('fake-passport-visa-agent', 'f24fake', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + passportdesk(226, 118) + passportdesk(254, 118) + label(240, 86, '2 เล่ม', bg='#c0392b', fg='#fff', fs=6.5), 240, 1.2) + sign2(124, 'มีพาสปอร์ตปลอม 2 เล่ม', 'ถือว่ามีไว้ขาย', '#c0392b')),
+ ('built-in-kitchen-late-defects', 'bicolor', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'แจ้งแก้ใน 15 วัน', '#3d7ea6') + paintset(262, 118), 240, 1.05) + sign2(124, 'บอกให้แก้', 'กำหนดเวลาชัดเจน', '#3d7ea6')),
+ ('arbitrator-appointment', 'aopick', (-20, 380), lambda: BG('office', 'L') + big(daydial(124, '30', 'วัน', 146, '#e07f1f'), 124, 1.1) + sign2(226, 'อีกฝ่ายเงียบเกิน 30 วัน', 'ให้ศาลตั้งแทน', '#e07f1f')),
+ ('arbitrator-appointment', 'aoscope', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 64) + doc2(108, 86, 'สัญญาหลัก', '#5a5f6a') + doc2(140, 86, 'ข้ออนุญาโตฯ', '#7a5ab0') + label(124, 124, 'แยกกัน', bg='#7a5ab0', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'ข้ออนุญาโตตุลาการ', 'แยกจากสัญญาหลัก', '#7a5ab0')),
+ ('sold-car-not-transferred-fines', 'scdeal', (-20, 380), lambda: BG('outdoor', 'L') + big(usedcar(114, 146, '#2e8a6a') + label(114, 88, 'ขายแล้ว', bg='#2e8a6a', fg='#fff', fs=6.5), 114, 0.9) + sign2(226, 'ขายรถแล้ว', 'กรรมสิทธิ์โอนทันที', '#2e8a6a')),
+ ('sold-car-not-transferred-fines', 'scticket', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'ใบส่งมอบรถ', '#3d7ea6') + bigkey(256, 118, 'ส่งแล้ว'), 240, 1.05) + sign2(124, 'เก็บหลักฐาน', 'วันส่งมอบรถ', '#3d7ea6')),
+ ('scale-fake-brand-crime', 'sfscale', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 60) + balance2(124, 118) + label(124, 80, 'ตาชั่งโกง', bg='#c0392b', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ใช้ตาชั่งโกง', 'ผิดอาญา', '#c0392b')),
+ ('scale-fake-brand-crime', 'sfcounter', (-20, 380), lambda: BG('outdoor', 'R') + big(teaktable(240, 146, 64) + doc2(226, 86, 'ปลอม 3 ปี', '#c0392b') + doc2(256, 86, 'เลียน 1 ปี', '#e07f1f'), 240, 1.05) + sign2(124, 'ปลอมแบรนด์ 3 ปี', 'เลียนแบบ 1 ปี', '#c0392b')),
+ ('scale-fake-brand-crime', 'sfport', (-20, 380), lambda: BG('kitchen', 'L') + big(sealedcrates(90) + label(124, 104, 'ของปลอม', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'ขายของปลอม', 'โทษเท่าคนทำ', '#c0392b')),
+ ('offer-acceptance-late-counter', 'o23late', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'คำเสนอ', '#5a5f6a') + hourglass(146, 118) + label(124, 124, 'หมดเวลา', bg='#c0392b', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'ตอบเกินกำหนด', 'คำเสนอสิ้นผล', '#c0392b')),
+ ('offer-acceptance-late-counter', 'o23post', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + govenvelope(232, 118) + label(256, 92, 'ถือว่าทัน', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ผู้เสนอไม่แจ้งว่าช้า', 'ถือว่าตอบทัน', '#2e8a6a')),
+ ('offer-acceptance-late-counter', 'o23counter', (-20, 380), lambda: BG('home', 'L') + big(teaktable(194, 146, 64) + swaparrows(194, 118) + label(194, 84, 'ข้อเสนอใหม่', bg='#e07f1f', fg='#fff', fs=6), 194, 0.9) + sign2(284, 'ตอบรับแต่ขอแก้', '= ข้อเสนอใหม่', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
