@@ -115,8 +115,8 @@
       "panel": {
         "scene": "spoffice",
         "mood": "cheer+relief+gavel+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ได้รับอนุญาต **ศาลล่างอาจตัดสินใหม่**"
       },
       "items": [

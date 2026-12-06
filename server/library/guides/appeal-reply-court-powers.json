@@ -115,8 +115,8 @@
       "panel": {
         "scene": "aroffice",
         "mood": "thumb+relief+gavel+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ศาลอุทธรณ์ **ส่งคดีกลับได้**"
       },
       "items": [

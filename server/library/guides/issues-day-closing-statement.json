@@ -115,8 +115,8 @@
       "panel": {
         "scene": "idoffice",
         "mood": "fist+relief+mic+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "สืบเสร็จ **แถลงปิดคดีได้**"
       },
       "items": [
