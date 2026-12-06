@@ -77,8 +77,8 @@
       "panel": {
         "scene": "jqcafe",
         "mood": "up+firm+letter+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ถอนตัวได้ **แจ้งเป็นหนังสือ**"
       },
       "items": [
