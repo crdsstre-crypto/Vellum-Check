@@ -258,6 +258,7 @@
           <p class="lb-hero3-s">เราหาให้ทั้ง <b>คู่มือภาษาง่าย</b> และ <b>มาตราจริง</b> ที่เกี่ยวข้อง · หรือพิมพ์ชื่อกฎหมาย/เลขมาตราก็ได้</p>
           ${searchForm()}
           <div class="lb-try3">${[['<rect x="3.5" y="7" width="17" height="10" rx="2.5"/><circle cx="12" cy="12" r="2.3"/>', 'นายจ้างไม่จ่ายโอที'], ['<path d="M4 11 12 4.5 20 11M6.5 9.5V19h11V9.5"/><path d="M10.5 19v-5h3v5"/>', 'เจ้าของหอไม่คืนเงินประกัน'], ['<path d="M12 3.5 20 7v5.2c0 4.3-3.3 7.4-8 8.8-4.7-1.4-8-4.5-8-8.8V7z"/><path d="M12 8.5v4M12 15.6v.1"/>', 'โดนหลอกโอนเงิน'], ['<path d="M3.5 12.5 7 9l3 1.5 3-2.5 3.5.5 4 3.5-4 4-2-1.5-2 1.5-2.5-2-2.5 1.5z"/>', 'เพื่อนยืมเงินไม่คืน'], ['<path d="M3.5 4.5h2.2l2 10.5h10l1.8-7.5H7"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/>', 'ซื้อของออนไลน์ได้ของปลอม'], ['<path d="M12 4v15M7 19h10M5 8h14M5 8l-2.5 5.5a2.5 2.5 0 0 0 5 0zM19 8l-2.5 5.5a2.5 2.5 0 0 0 5 0z"/>', 'ปพพ มาตรา 420']].map(([i, x]) => `<a href="/library?q=${encodeURIComponent(x)}" data-nav><svg class="lb-try-i" viewBox="0 0 24 24" aria-hidden="true">${i}</svg>${esc(x)}</a>`).join('')}</div>
+          <button type="button" class="lb-explore" onclick="document.getElementById('lb-topics')?.scrollIntoView({behavior:'smooth',block:'start'})"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>สำรวจหมวดหมู่</button>
         </div>
         <div class="lb-hero3-m" aria-hidden="true">${window.VCMascot ? VCMascot.svg('point+smile+mag+bob', 170) : ''}<span class="lb-bub">พิมพ์มาได้เลย<br>เดี๋ยวช่วยหาให้!</span></div>
       </section>
@@ -279,9 +280,9 @@
           <span class="lb-rs-t"><small>บันทึกของฉัน</small><span class="lb-rs-n">${[[nSaved, 'บันทึก'], [nHl, 'ไฮไลต์'], [nNote, 'โน้ต']].map(([n, t]) => `<span${n ? '' : ' class="z"'}><b>${toTh(n)}</b>${t}</span>`).join('')}</span></span><i aria-hidden="true">${ic('<path d="m10 7 5 5-5 5"/>')}</i></a>` : ''}
       </div>` : ''}
       <section class="lb-sec"><h2>📖 ชั้นหนังสือ: กฎหมายที่ใช้บ่อย</h2><div class="lb-cards lb-shelf" data-popular>${'<span class="sk" style="height:108px"></span>'.repeat(4)}</div></section>
-      <section class="lb-sec"><h2>เลือกตามหมวด</h2><div class="lb-topics2" data-topics></div></section>
-      <section class="lb-sec"><h2>ประเภทกฎหมาย</h2><div class="lb-quick" data-types></div></section>
-      <section class="lb-sec"><h2>เพิ่มเข้าคลังล่าสุด <a class="lb-more" href="/library?browse=1" data-nav>ดูทั้งหมด ›</a></h2><ul class="lb-list" data-latest>${skRows(5)}</ul></section>`;
+      <section class="lb-sec lb-sec-x" id="lb-topics"><h2>เลือกตามหมวด <small data-tn></small></h2><div class="lb-topics2 lb-tx" data-topics></div></section>
+      <section class="lb-sec lb-sec-x"><h2>ประเภทกฎหมาย</h2><div class="lb-quick lb-seg" data-types role="tablist" aria-label="ประเภทกฎหมาย"></div></section>
+      <section class="lb-sec lb-sec-x"><h2>เพิ่มเข้าคลังล่าสุด <a class="lb-more" href="/library?browse=1" data-nav>ดูทั้งหมด ›</a></h2><ul class="lb-list lb-lx" data-latest>${skRows(5)}</ul></section>`;
     if (last) { $main.querySelector('[data-lt]').textContent = last.title; const ln = $main.querySelector('[data-ln]'); if (ln) ln.textContent = last.number; }
     bindSearch();
     // การ์ด "เรียนรู้" — แสดงเมื่อมีคู่มือที่เผยแพร่แล้ว (แอดมินเห็นฉบับร่างด้วย)
@@ -296,11 +297,20 @@
       if (tok !== viewToken) return;
       const q = sel => $main.querySelector(sel);
       q('[data-n]').textContent = toTh(d.total.laws);
-      q('[data-types]').innerHTML = d.docTypes.map(t => `<a class="lb-chip" href="/library?type=${esc(t.key)}" data-nav>${esc(t.label)}<span class="n">${toTh(t.n)}</span></a>`).join('');
-      q('[data-topics]').innerHTML = d.topics.length ? d.topics.map(t => { const [c, e, ex] = TOPIC_LOOK[t.key] || ['#4A5A73', '📘', '']; return `<a class="lb-topic3" href="/library?topic=${esc(t.key)}" data-nav style="--tc:${c}"><span class="lb-topic3-e" aria-hidden="true">${e}</span><span class="lb-topic3-b"><b>${esc(t.label)}</b>${ex ? `<small>${esc(ex)}</small>` : ''}<span class="lb-topic3-n">${toTh(t.n)} ฉบับ</span></span></a>`; }).join('') : '<p class="lb-empty">ยังไม่มีหมวดหมู่</p>';
+      const TYPE_IC = { act: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>', code: '<path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>', royal_ordinance: '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/>', constitution: '<path d="M12 3l8 4v2H4V7zM6 10v7M10 10v7M14 10v7M18 10v7M4 20h16"/>' };
+      const allN = d.docTypes.reduce((a, t) => a + (t.n || 0), 0);
+      q('[data-types]').innerHTML = `<a class="lb-chip on" href="/library?browse=1" data-nav role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>ทั้งหมด<span class="n">${toTh(allN)}</span></a>`
+        + d.docTypes.map(t => `<a class="lb-chip" href="/library?type=${esc(t.key)}" data-nav role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true">${TYPE_IC[t.key] || TYPE_IC.act}</svg>${esc(t.label)}<span class="n">${toTh(t.n)}</span></a>`).join('');
+      q('[data-types]').addEventListener('click', e => { const a = e.target.closest('.lb-chip'); if (!a) return; q('[data-types]').querySelectorAll('.lb-chip').forEach(x => { x.classList.toggle('on', x === a); x.setAttribute('aria-selected', String(x === a)); }); });
+      // หมวด: เรียงตามจำนวน → หมวดใหญ่สุดเป็นการ์ดเด่นเต็มแถว · ที่เหลือ 2 คอลัมน์ · ถ้าเหลือเศษ ใบสุดท้ายกว้างเต็มแถว
+      const tps = [...d.topics].sort((a, b) => (b.n || 0) - (a.n || 0));
+      const tIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${TOPIC_IC[k] || TOPIC_IC.contract}</svg>`;
+      q('[data-tn]').textContent = tps.length ? `${toTh(tps.length)} หมวด` : '';
+      q('[data-topics]').innerHTML = tps.length ? tps.map((t, i) => { const [c, , ex] = TOPIC_LOOK[t.key] || ['#4A5A73', '📘', '']; const feat = i === 0, wide = !feat && i === tps.length - 1 && (tps.length - 1) % 2 === 1, r4 = (tps.length - 1) % 4, last = tps.length - 1 - i, dsp = !feat && ((r4 === 2 && last < 2) ? 2 : (r4 === 1 && last === 0) ? 4 : (r4 === 3 && last === 0) ? 2 : 0);
+        return `<a class="lb-topic3 lb-tc${feat ? ' is-feat' : ''}${wide ? ' is-wide' : ''}${dsp ? ' d' + dsp : ''}" href="/library?topic=${esc(t.key)}" data-nav style="--tc:${c};--i:${i}"><span class="lb-tc-ic">${tIc(t.key)}</span><span class="lb-topic3-b"><b>${esc(t.label)}</b>${ex && (feat || wide) ? `<small>${esc(ex)}</small>` : ''}<span class="lb-topic3-n">${toTh(t.n)} ฉบับ</span></span>${feat ? '<span class="lb-tc-go">สำรวจหมวดนี้ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></span>' : '<i class="lb-tc-chev" aria-hidden="true"></i>'}</a>`; }).join('') : '<p class="lb-empty">ยังไม่มีหมวดหมู่</p>';
       q('[data-popular]').innerHTML = d.popular.length ? d.popular.slice(0, 8).map(bookCard).join('') : '<p class="lb-empty">คลังยังว่าง</p>';
       setTimeout(() => markCounts($main), 0);
-      q('[data-latest]').innerHTML = d.latest.length ? d.latest.map(lawRow).join('') : '<li class="lb-empty">คลังยังว่าง แอดมินนำเข้าข้อมูลได้ที่หน้า "จัดการข้อมูล"</li>';
+      q('[data-latest]').innerHTML = d.latest.length ? d.latest.map(lawRow).join('').replace('<li class="lb-row lb-brow"', '<li class="lb-row lb-brow is-feat" data-new="เพิ่มล่าสุด"') : '<li class="lb-empty">คลังยังว่าง แอดมินนำเข้าข้อมูลได้ที่หน้า "จัดการข้อมูล"</li>';
     } catch (e) { if (tok === viewToken) $main.querySelector('[data-latest]').innerHTML = `<li>${errBox(e)}</li>`; }
   }
 
