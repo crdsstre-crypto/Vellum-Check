@@ -2992,6 +2992,45 @@ RECIPES[:0] = [
  ('land-tax-survey-shop-list', 'lsdesk', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + bigregister(122, 116) + label(154, 108, 'ผิด', bg='#c0392b', fg='#fff', fs=7), 132, 1.15) + sign2(226, 'บัญชีที่ดินผิด', 'สั่งแก้ได้', '#c0392b')),
 ]
 
+# ชุด v43 (เรื่อง 419–425)
+def bigphone(x, y=116, t='โอเค ตกลง'):
+    return (f'<g filter="{SH}"><rect x="{x-15}" y="{y-50}" width="30" height="50" rx="5" fill="#2a2e38"/></g><rect x="{x-12}" y="{y-45}" width="24" height="38" rx="2" fill="#eaf4fb"/>'
+            f'<rect x="{x-10}" y="{y-40}" width="16" height="7" rx="3" fill="#fff" stroke="#c8d8e4" stroke-width=".5"/><rect x="{x-6}" y="{y-30}" width="16" height="7" rx="3" fill="#7ac08a"/>'
+            f'<text x="{x+2}" y="{y-25}" font-size="3.4" text-anchor="middle" fill="#fff" font-weight="700">{t}</text><circle cx="{x}" cy="{y-3.6}" r="1.6" fill="#5a5f6a"/>')
+def parcelshelf(x, y=146):
+    g = shadow(x, y, 40, .12) + f'<path d="M{x-40} {y}v-84M{x+40} {y}v-84" stroke="#7a5a3a" stroke-width="3"/>' + ''.join(f'<rect x="{x-40}" y="{y-84+r*28}" width="80" height="3" fill="#a07a4a"/>' for r in range(4))
+    for r in range(3):
+        for j in range(3):
+            g += box(x - 24 + j * 24, y - 59 + r * 28, 18, 14 + (j % 2) * 4)
+    return g + f'<rect x="{x+10}" y="{y-50}" width="14" height="8" fill="#fff" stroke="#c0392b" stroke-width=".6"/><text x="{x+17}" y="{y-44.6}" font-size="3.6" text-anchor="middle" fill="#c0392b">รอรับ</text>'
+def houseplus(x, y=146):
+    return framehouse(x - 14, y, 70) + f'<rect x="{x+22}" y="{y-40}" width="28" height="40" fill="#f6efd8" stroke="#e07f1f" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M{x+20} {y-40}l16-14l16 14" fill="none" stroke="#e07f1f" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M{x+36} {y-64}v-14m-5 5l5-5l5 5" stroke="#2e8a6a" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+def nolsign(x, y=116):
+    return f'<g filter="{SH}"><rect x="{x-24}" y="{y-26}" width="48" height="26" rx="2" fill="#fffaf0"/></g><text x="{x}" y="{y-15}" font-size="5" text-anchor="middle" fill="#5a3a12" font-weight="700">ร้านไม่รับผิด</text><text x="{x}" y="{y-7}" font-size="5" text-anchor="middle" fill="#5a3a12" font-weight="700">ทุกกรณี</text><path d="M{x-22} {y-24}l44 22M{x+22} {y-24}l-44 22" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>'
+RECIPES[:0] = [
+ ('customer-no-pickup-default', 'npdesign', (-20, 380), lambda: BG('office', 'R') + big(easel(218), 218, 1.05) + sign2(124, 'ลูกค้ายังไม่ส่งแบบ', 'ร้านรอได้', '#3d7ea6')),
+ ('customer-no-pickup-default', 'nppickup', (-20, 380), lambda: BG('shop', 'L') + big(parcelshelf(126), 126, 1.05) + sign2(226, 'ไม่มารับของ', '= ลูกค้าผิดนัด', '#e07f1f')),
+ ('customer-no-pickup-default', 'npkeep', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(132, 146, 66) + box(120, 116, 24, 20) + box(148, 116, 20, 16) + box(134, 96, 18, 14), 132, 1.15) + sign2(226, 'ยังต้องเก็บรักษา', 'อย่างวิญญูชน', '#2e8a6a')),
+ ('chat-deal-contract-formed', 'cdphone', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + bigphone(132, 116), 132, 1.2) + sign2(226, 'ตกลงทางโทรศัพท์', 'ต้องตอบตอนนั้น', '#3d7ea6')),
+ ('chat-deal-contract-formed', 'cdlate', (-20, 380), lambda: BG('outdoor', 'R') + big(van(218, 146, '#f2f0ea'), 218, 1.0) + sign2(124, 'คำตอบมาช้า', 'ต้องรีบแจ้ง', '#e07f1f')),
+ ('chat-deal-contract-formed', 'cdterms', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'ร่างสัญญา', '#c0392b') + label(154, 106, '? ราคา', bg='#c0392b', fg='#fff', fs=5.6), 132, 1.12) + sign2(226, 'ข้อสำคัญยังไม่ครบ', '= ยังไม่มีสัญญา', '#c0392b')),
+ ('contractor-property-privilege', 'ctpvalue', (-20, 380), lambda: BG('outdoor', 'R') + big(houseplus(214), 214, 1.0) + sign2(124, 'บุริมสิทธิผู้รับเหมา', 'เท่าราคาที่เพิ่มขึ้น', '#2e8a6a')),
+ ('contractor-property-privilege', 'ctpregister', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'ประมาณราคา', '#3d7ea6') + stamp(154, 116, '#3d7ea6'), 132, 1.12) + sign2(226, 'จดประมาณราคา', 'ก่อนลงมือ', '#3d7ea6')),
+ ('contractor-property-privilege', 'ctpland', (-20, 380), lambda: BG('outdoor', 'L') + big(framehouse(124, 146, 84), 124, 1.05) + sign2(226, 'จดแล้ว', 'ได้ก่อนผู้รับจำนอง', '#2e8a6a')),
+ ('debtor-loses-time-benefit', 'dtsecurity', (-20, 380), lambda: BG('home', 'R') + big(safe_alarm(218), 218, 1.05) + sign2(124, 'ของประกันหาย', 'เรียกทั้งหมดได้', '#c0392b')),
+ ('debtor-loses-time-benefit', 'dtbankrupt', (-20, 380), lambda: BG('outdoor', 'L') + big(auctionsign(126), 126, 1.05) + sign2(226, 'ถูกพิทักษ์เด็ดขาด', 'หนี้ถึงกำหนดทันที', '#e07f1f')),
+ ('debtor-loses-time-benefit', 'dtcondition', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + moneyjar(132, 116, 'มัดจำ'), 132, 1.15) + sign2(226, 'ระหว่างรอผล', 'ขอมัดจำได้', '#3d7ea6')),
+ ('no-liability-clause-cancel', 'nlclause', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + nolsign(132, 116), 132, 1.2) + sign2(226, 'ประมาทร้ายแรง', 'ยกเว้นไม่ได้', '#c0392b')),
+ ('no-liability-clause-cancel', 'nlimpossible', (-20, 380), lambda: BG('kitchen', 'R') + big(brokencabinet(218) + brokenplates(186, 150), 214, 1.0) + sign2(124, 'พ้นวิสัยเพราะร้าน', 'ลูกค้าเลิกได้', '#e07f1f')),
+ ('no-liability-clause-cancel', 'nllost', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + crackedphones(132, 116), 132, 1.15) + sign2(226, 'ลูกค้าทำพังเอง', 'เลิกสัญญาไม่ได้', '#7a5ab0')),
+ ('paid-wrong-person-receipt', 'wpreceipt', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + receiptlong(132, 116), 132, 1.15) + sign2(226, 'ถือใบเสร็จมา', 'นับว่ามีสิทธิรับ', '#3d7ea6')),
+ ('paid-wrong-person-receipt', 'wpgarnish', (-20, 380), lambda: BG('outdoor', 'R') + big(frozenacct(218), 218, 1.05) + sign2(124, 'อายัดแล้วยังจ่าย', '= ต้องจ่ายซ้ำ', '#c0392b')),
+ ('paid-wrong-person-receipt', 'wporder', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + chequebook(122, 116) + stamp(154, 116), 132, 1.15) + sign2(226, 'หนี้ตามเขาสั่ง', 'สลักหลัง + ส่งมอบ', '#2e8a6a')),
+ ('setoff-after-garnish', 'sgbuy', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + doc2(206, 80, 'ซื้อหนี้', '#c0392b') + label(240, 106, 'หลังอายัด', bg='#c0392b', fg='#fff', fs=5.4), 218, 1.1) + sign2(124, 'ได้หนี้มาทีหลัง', 'หักกลบไม่ได้', '#c0392b')),
+ ('setoff-after-garnish', 'sgbranch', (-20, 380), lambda: BG('outdoor', 'L') + big(twoshops(124), 126, 0.95) + sign2(226, 'จ่ายต่างที่', 'หักได้ แต่จ่ายค่าเสียหาย', '#e07f1f')),
+ ('setoff-after-garnish', 'sgexempt', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + piggy(132, 116), 132, 1.15) + sign2(226, 'ทรัพย์ที่ยึดไม่ได้', '= โอนไม่ได้', '#7a5ab0')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

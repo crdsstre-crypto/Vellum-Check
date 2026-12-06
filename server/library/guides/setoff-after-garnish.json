@@ -125,8 +125,8 @@
       "panel": {
         "scene": "sgexempt",
         "mood": "cheer+relief+clip+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ยึดไม่ได้ = **โอนไม่ได้**"
       },
       "items": [
