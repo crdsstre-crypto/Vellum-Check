@@ -4478,6 +4478,39 @@ RECIPES[:0] = [
  ('repost-customer-video', 'rvpermission', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + bigphone2(132, 116, 'ขอใช้คลิปได้ไหม?'), 132, 1.2) + sign2(226, 'ขออนุญาตเป็นข้อความ', 'บอกขอบเขตการใช้', '#2e8a6a')),
 ]
 
+# ชุด v79 (เรื่อง 197–199)
+def parts2(x, y=116):
+    return (f'<rect x="{x-24}" y="{y-14}" width="20" height="14" rx="2" fill="#c8ccd2" stroke="#8a94a0"/><circle cx="{x-14}" cy="{y-7}" r="4" fill="none" stroke="#5a5f6a" stroke-width="1.6"/><text x="{x-14}" y="{y-17}" font-size="4.6" text-anchor="middle" fill="#2e8a6a" font-weight="700">แท้</text>'
+            f'<rect x="{x+4}" y="{y-14}" width="20" height="14" rx="2" fill="#e8dcc8" stroke="#a89878"/><circle cx="{x+14}" cy="{y-7}" r="4" fill="none" stroke="#8a7a5a" stroke-width="1.6"/><text x="{x+14}" y="{y-17}" font-size="4.6" text-anchor="middle" fill="#c0392b" font-weight="700">เทียบ</text>')
+def boothtent(x, y=146, cancel=False):
+    g = shadow(x, y, 34, .12) + f'<path d="M{x-34} {y}v-56M{x+34} {y}v-56" stroke="#8a94a0" stroke-width="2.4"/><path d="M{x-40} {y-56}l40-20l40 20z" fill="#3d7ea6"/><rect x="{x-30}" y="{y-26}" width="60" height="26" fill="#f6efe2"/><rect x="{x-20}" y="{y-50}" width="40" height="10" rx="2" fill="#fff"/><text x="{x}" y="{y-43}" font-size="5.4" text-anchor="middle" fill="#3d7ea6" font-weight="700">บูธ A12</text>'
+    if cancel:
+        g += f'<rect x="{x-26}" y="{y-38}" width="52" height="12" rx="2" fill="#c0392b" transform="rotate(-10 {x} {y-32})"/><text x="{x}" y="{y-29}" font-size="6.4" text-anchor="middle" fill="#fff" font-weight="900" transform="rotate(-10 {x} {y-32})">ยกเลิก</text>'
+    return g
+RECIPES[:0] = [
+ ('lender-extends-time-guarantor-freed', 'egnote', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + hourglass(114, 120) + label(138, 106, '+1 ปี', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'ยืดเวลาไม่ถามผู้ค้ำ', 'ผู้ค้ำหลุด', '#2e8a6a')),
+ ('lender-extends-time-guarantor-freed', 'egfine', (-20, 380), lambda: BG('gov', 'R') + big(bigstop(240, 146, 'ใช้ไม่ได้'), 240, 0.9) + sign2(124, 'ยอมล่วงหน้าในสัญญา', 'ใช้ไม่ได้', '#c0392b')),
+ ('lender-extends-time-guarantor-freed', 'egnext', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + magnifier2(124, 120), 124, 1.05) + sign2(226, 'สัญญาค้ำประกัน', 'อ่านก่อนค่อยเซ็น', '#3d7ea6')),
+ ('guarantor-defenses-debt-cut-quit', 'b29defense', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + shield(116, 108, '#3d7ea6') + nameplate(140, 120, 'ผู้ค้ำ'), 124, 1.1) + sign2(226, 'ข้อต่อสู้ลูกหนี้', 'คนค้ำยกได้', '#3d7ea6')),
+ ('guarantor-defenses-debt-cut-quit', 'b29release', (-20, 380), lambda: BG('outdoor', 'R') + big(usedcar(240, 146, '#e8c040') + label(240, 90, 'ปล่อยแล้ว', bg='#e07f1f', fg='#fff', fs=6), 240, 1.0) + sign2(124, 'ปล่อยหลักประกัน', 'คนค้ำหลุดบางส่วน', '#e07f1f')),
+ ('guarantor-defenses-debt-cut-quit', 'b29quit', (-20, 380), lambda: BG('office', 'L') + big(teaktable(182, 146, 44) + doc2(182, 92, 'บอกเลิก', '#7a5ab0'), 182, 1.0) + sign2(226, 'ค้ำต่อเนื่อง', 'บอกเลิกได้', '#7a5ab0')),
+ ('ex-collector-with-receipt', 'ecdoor', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + receiptlong(124, 120), 124, 1.15) + sign2(226, 'ถือใบเสร็จร้านมา', 'ถือว่ามีสิทธิรับ', '#3d7ea6')),
+ ('ex-collector-with-receipt', 'ecreply', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + camera(230, 120) + receiptlong(256, 120), 240, 1.05) + sign2(124, 'อย่าคืนใบเสร็จ', 'ถ่ายรูปไว้', '#e07f1f')),
+ ('ex-collector-with-receipt', 'ecsafe', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 120, 'บัญชีร้าน 123-4'), 124, 1.1) + sign2(226, 'โอนเข้า', 'บัญชีร้านโดยตรง', '#2e8a6a')),
+ ('repair-fake-parts', 'rpcounter', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(126, 146, 70) + parts2(126, 116), 126, 1.2) + sign2(226, 'บอกว่าแท้แต่ไม่แท้', '= หลอกลวง', '#c0392b')),
+ ('repair-fake-parts', 'rpquotecard', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + quotepaper2(240, 116, 'อะไหล่เทียบ'), 240, 1.05) + sign2(124, 'บอกลูกค้าก่อน', '= ไม่หลอก', '#2e8a6a')),
+ ('repair-fake-parts', 'rpreceipt', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(132, 146, 66) + receiptlong(118, 116) + box(156, 116, 22, 18), 132, 1.15) + sign2(226, 'ระบุชนิดอะไหล่', 'คืนของเก่าให้ลูกค้า', '#3d7ea6')),
+ ('event-booth-cancelled', 'ebfairground', (-20, 380), lambda: BG('outdoor', 'L') + big(boothtent(124, 146, True), 124, 1.05) + sign2(226, 'ผู้จัดยกเลิกเอง', 'ต้องคืนเงิน', '#c0392b')),
+ ('event-booth-cancelled', 'ebrefundsign', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + doc2(240, 84, 'ไม่คืนทุกกรณี', '#c0392b'), 240, 1.05) + sign2(124, 'เขียนไม่คืนทุกกรณี', '≠ ผู้จัดผิดก็ไม่คืน', '#e07f1f')),
+ ('event-booth-cancelled', 'ebchecklist', (-20, 380), lambda: BG('shop', 'L') + big(checkboard(126, 146, 'ก่อนจ่ายค่าบูธ'), 126, 1.05) + sign2(226, 'แคปผังบูธ', 'อ่านข้อคืนเงิน', '#3d7ea6')),
+ ('relative-pays-debt-creditor-refuses', 'rpshop', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + cashstack(124, 120, 'จ่ายแทน'), 124, 1.15) + sign2(226, 'หนี้เงิน', 'คนอื่นจ่ายแทนได้', '#2e8a6a')),
+ ('relative-pays-debt-creditor-refuses', 'rppay', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + nameplate(240, 120, 'เจ้าหนี้ตัวจริง'), 240, 1.1) + sign2(124, 'จ่ายให้', 'เจ้าหนี้ตัวจริง', '#e07f1f')),
+ ('relative-pays-debt-creditor-refuses', 'rpafter', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + receiptlong(116, 120) + label(140, 106, 'ชำระแทน', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.1) + sign2(226, 'ขอใบเสร็จ', 'ระบุว่าชำระแทน', '#3d7ea6')),
+ ('deposit-friend-return-money-use', 'b28early', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + box(124, 120, 26, 20) + label(124, 92, 'ขอคืน', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'ผู้ฝาก', 'เรียกคืนได้ทุกเมื่อ', '#2e8a6a')),
+ ('deposit-friend-return-money-use', 'b28cost', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + receiptlong(230, 120) + coins(256, 120), 240, 1.05) + sign2(124, 'ค่าดูแลที่ควร', 'ผู้ฝากจ่าย', '#e07f1f')),
+ ('deposit-friend-return-money-use', 'b28cash', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(182, 146, 44) + moneyjar(182, 122, 'ฝาก'), 182, 1.05) + sign2(226, 'ฝากเงินใช้ได้', 'แต่ต้องคืนครบ', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

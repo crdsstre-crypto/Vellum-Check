@@ -87,8 +87,8 @@
       "panel": {
         "scene": "b28cash",
         "mood": "cross+firm+coin+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ฝากเงิน **ใช้ได้แต่ต้องคืนครบ**"
       },
       "items": [

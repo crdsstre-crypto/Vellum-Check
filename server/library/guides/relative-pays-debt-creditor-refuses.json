@@ -120,8 +120,8 @@
       "panel": {
         "scene": "rpafter",
         "mood": "chin+hmm+money+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขอใบเสร็จ **ระบุชำระแทน**"
       },
       "items": [

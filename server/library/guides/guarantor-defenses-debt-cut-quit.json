@@ -82,8 +82,8 @@
       "panel": {
         "scene": "b29quit",
         "mood": "cross+firm+pen+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ค้ำต่อเนื่อง **บอกเลิกได้**"
       },
       "items": [

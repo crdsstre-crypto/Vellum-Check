@@ -127,8 +127,8 @@
       "panel": {
         "scene": "egnext",
         "mood": "bow+star+clip+lean",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "อ่านก่อน **ค่อยเซ็น**"
       },
       "items": [
