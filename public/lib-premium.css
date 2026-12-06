@@ -315,3 +315,18 @@ html body .lb-s-g .lb-gchip { flex: none; white-space: nowrap; font-size: 11.5px
 html body .lb-s-g .lb-gchip span { font-size: 11px; }
 @media (min-width: 720px) { html body .lb-s-g { display: flex; flex-direction: column; align-items: flex-end; } }
 html body .lb-s-g { align-content: flex-start; align-items: center; } html body .lb-s-g .lb-gchip { margin-top: 2px; } html body .lb-s-g > .lb-gchip ~ .lb-gchip { display: none; }
+/* v30 เพิ่มเข้าคลังล่าสุด: แถวกระชับ ไม่ตัดข้อมูล · ชื่อย่อ พ.ร.บ. · เลขลำดับในวงเล็ก · ประเภทเป็นป้ายเล็ก · ลูกศรเบา */
+html.lb-lib body .lb-lx > li.lb-brow > a, html body .lb-lx > li.lb-brow > a { height: auto !important; max-height: none !important; min-height: 0 !important; align-items: flex-start; gap: 12px; padding: 13px 14px !important; }
+html body .lb-lx .lb-row-m { overflow: visible !important; flex-wrap: wrap !important; align-items: center; margin-top: 6px !important; }
+html.lb-lib body .lb-lx .lb-brow-i, html body .lb-lx .lb-brow-i { width: 30px !important; height: 30px !important; padding: 0 !important; margin-top: 1px; align-self: flex-start; border-radius: 50% !important; display: grid !important; place-items: center; background: rgba(148, 163, 184, .08) !important; box-shadow: inset 0 0 0 1px var(--lv-b) !important; }
+html body .lb-lx .lb-brow-i::before { font-size: 12.5px !important; font-weight: 800; letter-spacing: 0; color: var(--lv-m) !important; }
+html body .lb-lx > li.lb-brow:first-child .lb-brow-i { background: rgba(255, 152, 40, .14) !important; box-shadow: inset 0 0 0 1px rgba(255, 152, 40, .4) !important; }
+html body .lb-lx > li.lb-brow:first-child .lb-brow-i::before { color: var(--lv-or) !important; }
+html.lb-lib body .lb-lx .lb-row-t, html body .lb-lx .lb-row-t { font-size: 15px !important; line-height: 1.42 !important; }
+html.gd-dark.lb-lib body .lb-lx .lb-row-m > span.m-type, html.lb-lib body .lb-lx .lb-row-m > span.m-type { padding: 1px 8px !important; border-radius: 6px !important; font-size: 11px !important; font-weight: 700; color: var(--lv-or) !important; background: rgba(255, 152, 40, .1) !important; }
+html.lb-lib body .lb-lx .lb-row-m > span.m-type + span::before { content: none !important; }
+html body .lb-lx .lb-brow-go { width: 22px !important; height: 22px !important; margin-top: 4px; align-self: flex-start; background: none !important; font-size: 18px !important; }
+html body .lb-lx > li.lb-brow > a:hover .lb-brow-go { background: none !important; }
+html body .lb-lx > li.lb-brow + li.lb-brow { border-top-color: rgba(148, 163, 184, .1) !important; }
+html body .lb-lx > li.lb-brow > a:hover, html body .lb-lx > li.lb-brow > a:focus-visible { background: rgba(255, 152, 40, .04) !important; }
+html:not(.gd-dark) body .lb-lx > li.lb-brow > a:hover { background: #FFFBF5 !important; }

@@ -323,7 +323,7 @@
           paint(); box.after(b); } }
       q('[data-popular]').innerHTML = d.popular.length ? d.popular.slice(0, 8).map(bookCard).join('') : '<p class="lb-empty">คลังยังว่าง</p>';
       setTimeout(() => markCounts($main), 0);
-      q('[data-latest]').innerHTML = d.latest.length ? d.latest.map(lawRow).join('') : '<li class="lb-empty">คลังยังว่าง แอดมินนำเข้าข้อมูลได้ที่หน้า "จัดการข้อมูล"</li>';
+      q('[data-latest]').innerHTML = d.latest.length ? d.latest.map(l => lawRow({ ...l, title: l.title.replace(/^พระราชบัญญัติ\s*/, 'พ.ร.บ. ').replace(/^พระราชกำหนด\s*/, 'พ.ร.ก. ').replace(/พุทธศักราช/, 'พ.ศ.') })).join('') : '<li class="lb-empty">คลังยังว่าง แอดมินนำเข้าข้อมูลได้ที่หน้า "จัดการข้อมูล"</li>';
     } catch (e) { if (tok === viewToken) $main.querySelector('[data-latest]').innerHTML = `<li>${errBox(e)}</li>`; }
   }
 
