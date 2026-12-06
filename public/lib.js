@@ -903,13 +903,13 @@
       head?.insertAdjacentHTML('afterend', `<section class="lb-sum30 lb-s30" aria-label="สรุปฉบับนี้ใน 30 วินาที">
         <div class="lb-s30-h"><span class="lb-s30-m" aria-hidden="true">${window.VCMascot ? VCMascot.svg('point+smile+clip', 58) : '⚡'}</span>
           <div class="lb-s30-t"><b>สรุปฉบับนี้ใน 30 วินาที</b><small>จากคู่มือภาษาง่ายที่อ้างกฎหมายฉบับนี้</small></div>
-          <a class="lb-s30-all" href="#lb-gbox" data-gall><b>📘 ${toTh(d.total.toLocaleString('en-US'))}</b><span>คู่มือ</span></a></div>
+          <a class="lb-s30-all" href="#lb-gbox" data-gall><svg class="lb-bk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v16H7.5A2.5 2.5 0 0 0 5 20.5z" fill="#4F8EF7"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5A1 1 0 0 1 5 20.5z" fill="#EAF2FF"/><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H9v16H7.5A2.5 2.5 0 0 0 5 20.5z" fill="#2F6FD8"/><path d="M12 2h4v7l-2-1.4L12 9z" fill="#F2A04A"/></svg><b>${toTh(d.total.toLocaleString('en-US'))}</b><span>คู่มือ</span></a></div>
         <div class="lb-s30-g">
-          <div class="lb-s30-col"><h3><i aria-hidden="true">🧭</i>คนมักเจอกฎหมายนี้ในเรื่อง</h3>
+          <div class="lb-s30-col"><h3><i aria-hidden="true" class="c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg></i>คนมักเจอกฎหมายนี้ในเรื่อง</h3>
             <div class="lb-s30-cats">${Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([c, n]) => `<span><i aria-hidden="true">${esc(cIc[c])}</i>${esc(c)}<em>${toTh(n)}</em></span>`).join('')}</div>
-            <h3><i aria-hidden="true">💡</i>ตัวอย่างเรื่องจริง</h3>
+            <h3><i aria-hidden="true" class="c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></i>ตัวอย่างเรื่องจริง</h3>
             <div class="lb-s30-ex">${d.guides.slice(0, 2).map(g => `<a href="/guide/${esc(g.slug)}"><i aria-hidden="true">${esc(g.categoryIcon || '📘')}</i><span>${esc(cl(g.title, 70))}</span><em aria-hidden="true">›</em></a>`).join('')}</div></div>
-          <div class="lb-s30-col"><h3><i aria-hidden="true">⭐</i>มาตราที่ควรอ่านก่อน<small>ถูกอ้างบ่อยสุด จาก ${toTh(nSec.toLocaleString('en-US'))} มาตราที่มีคู่มือ</small></h3>
+          <div class="lb-s30-col"><h3><i aria-hidden="true" class="c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i>มาตราที่ควรอ่านก่อน<small>ถูกอ้างบ่อยสุด จาก ${toTh(nSec.toLocaleString('en-US'))} มาตราที่มีคู่มือ</small></h3>
             <ol class="lb-s30-top">${top.map(([k, n], i) => `<li><a href="#${esc(keyId(k))}" data-xref="${esc(k)}"><span class="r">${toTh(i + 1)}</span><span class="k">มาตรา ${esc(toTh(k))}</span><span class="bar" aria-hidden="true"><i style="width:${Math.max(8, n / mx * 100).toFixed(0)}%"></i></span><span class="n">${toTh(n)} เรื่อง</span></a></li>`).join('')}</ol></div>
         </div></section>`);
       $main.querySelector('[data-gall]')?.addEventListener('click', e => { const b = document.getElementById('lb-gbox'); if (b) { e.preventDefault(); b.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }); }
