@@ -294,7 +294,7 @@
             <div class="gd-grid${LS.get('gdLayout') === 'plain' ? '' : ' gd-ed'}" data-ed style="--lead:'${G.name === 'ที่ตรงกับปัญหาของคุณ' ? 'ตรงกับปัญหาที่สุด' : 'เรื่องใหม่ล่าสุดในหมวด'}'">${G.items.map(lcard).join('')}</div>${moreBtn(G)}</section>`;
 
   async function viewList() {
-    document.querySelector('.gd-toc')?.remove(); document.body.classList.remove('gd-has-toc'); progOff?.(); spotOff?.(); dockOff?.();
+    document.querySelector('.gd-toc')?.remove(); document.querySelector('.gd-rail')?.remove(); document.body.classList.remove('gd-has-toc', 'gd-has-rail'); progOff?.(); spotOff?.(); dockOff?.();
     document.title = 'เรียนรู้กฎหมายแบบภาษาง่าย · Vellum';
     try {
       const d = await get(listUrl({}));
@@ -785,6 +785,7 @@
     richAnswers(g);
     $main.addEventListener('click', e => { const b = e.target.closest('button.gd-law'); if (b) return openCite(b); const mk = e.target.closest('.gd-a mark.gd-hl'); if (mk && !mk.closest('.gd-ck, .gd-letter')) openHl(mk); });
     deskToc();
+    deskRail(g);
     readProgress(g);
     readNext(g);
     ctaMid(g);
@@ -2392,6 +2393,41 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F2A04A; color: #1b
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
   })();
+  // 🧭 แผงข้างขวา (คอมจอกว้าง): มาตราที่อ้าง · ศัพท์ · อ่านต่อ · ทางลัด — สร้างจากเนื้อหาในหน้า ไม่ยิง API เพิ่ม
+  let railObs = null;
+  function deskRail(g) {
+    document.querySelector('.gd-rail')?.remove(); railObs?.disconnect(); document.body.classList.remove('gd-has-rail');
+    const laws = new Map();
+    $main.querySelectorAll('button.gd-law[data-sec]').forEach(b => { const k = b.dataset.law + '|' + b.dataset.sec; if (!laws.has(k)) laws.set(k, b); });
+    const getTerms = () => [...new Set([...$main.querySelectorAll('.gd-term[data-t]:not(.demo)')].map(b => b.dataset.t))];
+    if (!laws.size) return;
+    const rail = document.createElement('aside'); rail.className = 'gd-rail'; rail.setAttribute('aria-label', 'ข้อมูลประกอบเรื่องนี้');
+    const L = [...laws.values()];
+    const svgI = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    const IC = { law: svgI('<path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/>'), term: svgI('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6"/>'), next: svgI('<path d="M5 12h14M13 6l6 6-6 6"/>'), star: svgI('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'), link: svgI('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>') };
+    rail.innerHTML = `<div class="gd-rl-act"><button type="button" data-rl="star">${IC.star}<span>เก็บไว้</span></button><button type="button" data-rl="link">${IC.link}<span>คัดลอกลิงก์</span></button></div>
+      ${L.length ? `<section class="gd-rl-c"><h3>${IC.law}มาตราที่อ้างในเรื่องนี้<i>${toTh(L.length)}</i></h3><ul>${L.slice(0, 4).map((b, i) => `<li><button type="button" data-rlaw="${i}"><b>${esc(b.textContent.replace(/\s*›\s*$/, ''))}</b>${b.dataset.easy ? `<small>${esc(b.dataset.easy)}</small>` : ''}</button></li>`).join('')}</ul>${L.length > 4 ? `<p class="gd-rl-more">และอีก ${toTh(L.length - 4)} มาตราในเนื้อหา</p>` : ''}</section>` : ''}
+      <section class="gd-rl-c gd-rl-terms" hidden><h3>${IC.term}ศัพท์ในเรื่องนี้<i></i></h3><div class="gd-rl-tags"></div></section>
+      <section class="gd-rl-c gd-rl-next" hidden><h3>${IC.next}อ่านต่อเรื่องใกล้กัน</h3><ul></ul></section>`;
+    document.body.appendChild(rail); document.body.classList.add('gd-has-rail');
+    const star = () => $main.querySelector('.gd-acts .gd-star, .gd-star');
+    const syncStar = () => { const s = star(), on = s?.getAttribute('aria-pressed') === 'true', b = rail.querySelector('[data-rl=star]'); if (!b) return; b.classList.toggle('on', on); b.querySelector('span').textContent = on ? 'เก็บแล้ว' : 'เก็บไว้'; b.hidden = !s; };
+    syncStar();
+    const fillNext = () => { const as = [...$main.querySelectorAll('.gd-next a.gd-lc')].slice(0, 3); if (!as.length) return false;
+      const sec = rail.querySelector('.gd-rl-next'); sec.querySelector('ul').innerHTML = as.map((a, i) => { const im = a.querySelector('.gd-lc-img'), sc = im?.dataset.sc, sv = sc && window.VCScenes?.svg?.(sc, 'rl' + i); return `<li><a href="${esc(a.getAttribute('href'))}">${sv ? `<span class="gd-rl-th">${sv}</span>` : ''}<b>${esc(a.querySelector('h3')?.textContent || '')}</b></a></li>`; }).join(''); sec.hidden = false; return true; };
+    const fillTerms = () => { const t = getTerms(), sec = rail.querySelector('.gd-rl-terms'); if (!t.length || !sec) return; sec.querySelector('i').textContent = toTh(t.length);
+      sec.querySelector('.gd-rl-tags').innerHTML = t.slice(0, 10).map(x => `<button type="button" data-rterm="${esc(x)}">${esc(x)}</button>`).join(''); sec.hidden = false; };
+    [0, 700, 1800, 4000].forEach(ms => setTimeout(() => { if (rail.isConnected) { fillTerms(); syncStar(); } }, ms));
+    if (!fillNext()) { railObs = new MutationObserver(() => { if (fillNext()) railObs.disconnect(); }); railObs.observe($main, { childList: true }); }
+    rail.addEventListener('click', e => {
+      const t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.rlaw) return L[+t.dataset.rlaw]?.click();
+      if (t.dataset.rterm) { const n = t.dataset.rterm, el = [...$main.querySelectorAll('.gd-term[data-t]:not(.demo):not(.chip)')].find(x => x.dataset.t === n && x.offsetParent) || $main.querySelector(`.gd-term.chip[data-t="${CSS.escape(n)}"]`);
+        if (!el) return; el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setTimeout(() => el.click(), 380); return; }
+      if (t.dataset.rl === 'star') { star()?.click(); setTimeout(syncStar, 60); return; }
+      if (t.dataset.rl === 'link') { navigator.clipboard?.writeText(location.origin + location.pathname).then(() => { const sp = t.querySelector('span'); sp.textContent = 'คัดลอกแล้ว ✓'; setTimeout(() => { sp.textContent = 'คัดลอกลิงก์'; }, 1600); }); }
+    });
+  }
   let tocObs = null;
   function deskToc() {
     document.querySelector('.gd-toc')?.remove(); tocObs?.disconnect();
