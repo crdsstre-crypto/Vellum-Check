@@ -656,3 +656,11 @@ html body .lb-shelf > a.lb-book > .lb-amb { display: none !important; }
   html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li:first-child a > i { color: #fff; background: rgba(255, 255, 255, .2) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
   html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li:first-child a > i svg { margin-left: 2px; }
 }
+/* v64 ทางลัด: ไอคอนแบบสติกเกอร์ (วาดเอง ขอบขาว เงา เอียงเล็กน้อย) */
+html.lb-lib body .lb-sum30.basic ul.lb-sum30-q a > i { background: transparent !important; box-shadow: none !important; width: 40px !important; height: 40px !important; }
+html.lb-lib body .lb-sum30.basic ul.lb-sum30-q a > i svg { width: 38px !important; height: 38px !important; margin: 0 !important; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .25)); transform: rotate(-6deg); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li:nth-child(2) a > i svg { transform: rotate(5deg); }
+html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li:nth-child(3) a > i svg { transform: rotate(-3deg); }
+html.lb-lib body .lb-sum30.basic ul.lb-sum30-q a:hover > i svg, html.lb-lib body .lb-sum30.basic ul.lb-sum30-q a:active > i svg { transform: rotate(0) scale(1.12); }
+html.lb-lib body .lb-sum30.basic ul.lb-sum30-q li:first-child a > i { background: transparent !important; box-shadow: none !important; }
+html.lb-lib body .lb-sum30 ul.lb-sum30-q a > i svg { width: 30px; height: 30px; }
