@@ -268,3 +268,20 @@ html:not(.gd-dark) body .lb-shelf .lb-book-i { color: color-mix(in srgb, var(--b
 html:not(.gd-dark) body .lb-shelf > a.lb-book:first-child .lb-book-i { color: #E8800F; }
 @media (min-width: 900px) { html body .lb-shelf.lb-cards { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); } html.lb-lib body .lb-shelf > a.lb-book:first-child, html body .lb-shelf > a.lb-book:first-child { grid-column: span 2; grid-row: span 2; } html body .lb-shelf > a.lb-book:first-child .lb-book-t { font-size: 20px !important; -webkit-line-clamp: 3; } html body .lb-shelf > a.lb-book:first-child::before { font-size: 64px; } }
 @media (min-width: 900px) { html.lb-lib body .lb-shelf > a.lb-book:first-child, html body .lb-shelf > a.lb-book:first-child { grid-row: auto; } html body .lb-shelf > a.lb-book:first-child .lb-book-t { font-size: 18px !important; -webkit-line-clamp: 2; } html body .lb-shelf > a.lb-book:first-child::before { font-size: 48px; } html body .lb-shelf > a.lb-book:nth-child(8) { display: none !important; } }
+/* v24 เก็บรายละเอียดทั้งหน้า */
+html.gd-dark.lb-lib body .lb-lx .lb-row-m > span, html.lb-lib body .lb-lx .lb-row-m > span { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+html.gd-dark.lb-lib body .lb-shelf .lb-book-m > span, html.lb-lib body .lb-shelf .lb-book-m > span { background: none !important; border: 0 !important; padding: 0 !important; }
+/* ภาพห้องสมุด: เตี้ยลง ไม่กินจอ */
+@media (max-width: 719.98px) { html body .ls-hero { height: 128px; overflow: hidden; display: grid; place-items: center; border-radius: 18px !important; } html body .ls-hero > svg { width: auto !important; height: 150px !important; max-width: none; } }
+/* ป้ายสถานะ: แถวเดียวเรียบๆ มีหัวข้อ */
+html body .lb-trust .lb-legend { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; gap: 6px !important; align-items: center; }
+html body .lb-trust .lb-legend::-webkit-scrollbar { display: none; }
+html body .lb-trust .lb-legend::before { content: 'สถานะ' !important; display: inline !important; position: static !important; flex: none; width: auto !important; height: auto !important; background: none !important; font-size: 11.5px; font-weight: 700; color: var(--lv-m); margin-right: 2px; }
+html.lb-lib body .lb-trust .lb-legend .lb-st { flex: none; font-size: 11px !important; padding: 2px 8px !important; background: transparent !important; border: 1px solid var(--lv-b) !important; }
+/* แถบตัวเลขสรุป: ไอคอนเล็กนำ */
+.lb-kpi-i b::after { content: ''; }
+.lb-kpi { background: linear-gradient(180deg, rgba(255, 255, 255, .025), transparent), var(--lv-card); }
+/* ท้ายหน้า: เส้นทองบางคั่น */
+html body .lb-foot, html body footer.lb-foot { border-top: 1px solid rgba(232, 194, 122, .18) !important; }
+html.lb-lib body .lb-trust.lb-feat > .lb-legend.lb-legend { flex-wrap: nowrap !important; overflow-x: auto; }
+html.lb-lib body .lb-trust.lb-feat > .lb-legend.lb-legend::before { content: 'สถานะ' !important; display: inline !important; position: static !important; flex: none; font-size: 11.5px; font-weight: 700; color: var(--lv-m); background: none !important; width: auto !important; height: auto !important; }
