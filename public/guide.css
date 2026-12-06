@@ -4679,3 +4679,10 @@ html body .gd-mtabs button[data-t="done"]::before { background-image: url("data:
 html body .gd-ms-k .gd-ms-i { width: 28px !important; height: 28px !important; top: 8px !important; right: 8px !important; }
 html body .gd-ms-k .gd-ms-i::before, html body .gd-ms-k .gd-ms-i::after { content: none !important; display: none !important; } html.gd-dark body .gd-ms-k .gd-ms-i { background-color: transparent !important; outline: 0 !important; }
 html.gd-dark body .gd-ms-k .gd-ms-i, html body .gd-ms-k.gd-ms-k .gd-ms-i { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; background-color: transparent !important; }
+/* v283 การ์ดตัวเลขของฉัน: ลวดลายเดียวกันทั้ง 3 ใบ (ลายจุด + เส้นโค้งมุมขวาล่าง) ทั้งสองธีม */
+html body .gd-ms-k { position: relative; overflow: hidden; isolation: isolate; }
+html body .gd-ms-k::before { content: ""; display: block !important; position: absolute; inset: 0; width: auto; height: auto; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(circle at 100% 100%, transparent 26px, rgba(242, 160, 74, .22) 27px, transparent 28.5px, transparent 38px, rgba(242, 160, 74, .14) 39px, transparent 40.5px),
+    radial-gradient(circle, rgba(255, 255, 255, .08) 1px, transparent 1.5px) 0 0 / 11px 11px; }
+html:not(.gd-dark) body .gd-ms-k::before { background: radial-gradient(circle at 100% 100%, transparent 26px, rgba(232, 134, 46, .28) 27px, transparent 28.5px, transparent 38px, rgba(232, 134, 46, .16) 39px, transparent 40.5px),
+    radial-gradient(circle, rgba(194, 97, 15, .13) 1px, transparent 1.5px) 0 0 / 11px 11px, linear-gradient(160deg, transparent 50%, rgba(255, 200, 140, .18)); }
