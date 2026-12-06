@@ -115,8 +115,8 @@
       "panel": {
         "scene": "o25supreme",
         "mood": "pray+worried+chat+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ฎีกา → **ใช้วิธีคดีผู้บริโภค**"
       },
       "items": [

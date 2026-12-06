@@ -6297,6 +6297,34 @@ RECIPES[:0] = [
  ('condo-title-deed-copy', 'n8bank', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(194, 146, 64) + bigkey(190, 118, 'ปลอดจำนอง'), 194, 0.9) + sign2(284, 'ซื้อห้องมือหนึ่ง', 'รับโอนปลอดจำนอง', '#2e8a6a')),
 ]
 
+# ชุด v136 (เรื่อง 25–28)
+RECIPES[:0] = [
+ ('unregistrable-brand-name', 'rjherb', (-20, 380), lambda: BG('shop', 'L') + big(tmboard(124, 146, 'ธงชาติ', True) + label(124, 52, 'จดไม่ได้', bg='#c0392b', fg='#fff', fs=6.5), 124, 0.9) + sign2(226, 'ธงชาติ กาชาด', 'จดเป็นตราไม่ได้', '#c0392b')),
+ ('unregistrable-brand-name', 'rjstudio', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 64) + doc2(226, 86, 'ตรา A', '#3d7ea6') + doc2(256, 86, 'ตรา A′', '#e07f1f'), 240, 1.05) + sign2(124, 'คล้ายจนสับสน', 'จดไม่ได้', '#c0392b')),
+ ('online-ekyc-payment-unregistered', 'f27kyc', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'ยืนยันตัวตนเถื่อน'), 124, 1.05) + sign2(226, 'รับยืนยันตัวตนเถื่อน', 'คุก ≤ 3 ปี', '#c0392b')),
+ ('online-ekyc-payment-unregistered', 'f27check', (-20, 380), lambda: BG('gov', 'L') + big(policebox(124) + label(124, 120, 'แจ้งความทันที', bg='#c0392b', fg='#fff', fs=6), 124, 0.85) + sign2(226, 'ข้อมูลหลุด', 'แจ้งความทันที', '#c0392b')),
+ ('contract-farming-unfair-name-shame', 'o27shame', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(124, 146, 60) + megaphone(114, 118) + doc2(146, 88, 'ประกาศชื่อ', '#c0392b'), 124, 1.1) + sign2(226, 'บริษัทเอาเปรียบ', 'ประกาศชื่อได้', '#c0392b')),
+ ('contract-farming-unfair-name-shame', 'o27invite', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + filetower(124, 118) + label(124, 76, 'อยู่ในทะเบียน', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'บริษัทพันธสัญญา', 'ต้องอยู่ในทะเบียน', '#3d7ea6')),
+ ('online-lure-teen-confine-work', 'f26teen', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + handcuffs(116, 118) + label(142, 92, '≤ 5 ปี', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'ล่อเด็กไปแม้ยินยอม', 'คุก ≤ 5 ปี', '#c0392b')),
+ ('life-insurance-agent-misselling-complaint', 'o26agent', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ข้อมูลกรมธรรม์', '#3d7ea6') + nameplate(146, 118, 'ตัวแทน'), 124, 1.1) + sign2(226, 'ตัวแทนประกัน', 'ต้องเปิดเผยข้อมูลครบ', '#3d7ea6')),
+ ('life-insurance-agent-misselling-complaint', 'o26revoke', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + torndoc(104, 84) + label(140, 96, 'เพิกถอนใบอนุญาต', bg='#c0392b', fg='#fff', fs=5.6), 124, 1.1) + sign2(226, 'ก่อความเสียหาย', 'เพิกถอนใบอนุญาต', '#c0392b')),
+ ('guesthouse-license-renewal', 'ghframe', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + certstamp(116, 118) + label(144, 90, 'อายุ 5 ปี', bg='#3d7ea6', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'ใบอนุญาตอายุ 5 ปี', 'ต่อก่อนหมดอายุ', '#3d7ea6')),
+ ('guesthouse-license-renewal', 'ghsign', (-20, 380), lambda: BG('outdoor', 'R') + big(bungalow(242) + label(242, 60, 'บ้านพักสุขใจ', bg='#2e8a6a', fg='#fff', fs=6.5), 242, 0.95) + sign2(124, 'ชื่อสถานที่', 'ต้องเป็นอักษรไทย', '#2e8a6a')),
+ ('guesthouse-license-renewal', 'ghclose', (-20, 380), lambda: BG('home', 'L') + big(daydial(194, '15', 'วัน', 146, '#e07f1f'), 194, 0.9) + sign2(284, 'เลิกกิจการ', 'แจ้งก่อน 15 วัน', '#e07f1f')),
+ ('derivative-compilation-work', 'nqatelier', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 64) + doc2(108, 86, 'ต้นฉบับ', '#5a5f6a') + doc2(140, 86, 'ดัดแปลง', '#2e8a6a') + label(124, 124, 'ได้รับอนุญาต', bg='#2e8a6a', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'ดัดแปลงโดยได้รับอนุญาต', 'ลิขสิทธิ์ของเรา', '#2e8a6a')),
+ ('derivative-compilation-work', 'nqkitchen', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + lawbooks(240, 118) + label(240, 82, 'คัดเลือกเอง', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'คัดเลือก จัดลำดับเอง', 'มีลิขสิทธิ์', '#2e8a6a')),
+ ('shop-cartel-pricing', 'vzalley', (-20, 380), lambda: BG('outdoor', 'L') + big(teaktable(124, 146, 64) + handshake2(124, 118) + label(124, 86, 'ฮั้วราคา', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.05) + sign2(226, 'นัดราคากับคู่แข่ง', 'เสี่ยงติดคุก', '#c0392b')),
+ ('shop-cartel-pricing', 'vzwarehouse', (-20, 380), lambda: BG('warehouse', 'R') + big(sealedcrates(208) + label(242, 102, 'บังคับราคาขายต่อ', bg='#c0392b', fg='#fff', fs=5.6), 242, 1.1) + sign2(124, 'ไม่ใช่คู่แข่ง', 'ก็ผิดได้', '#c0392b')),
+ ('online-obscene-clip-group-chat', 'f25child', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + nophone(124, 118, 'ห้ามส่งต่อ'), 124, 1.05) + sign2(226, 'ส่งต่อสื่อเด็ก', 'คุก ≤ 7 ปี', '#c0392b')),
+ ('online-obscene-clip-group-chat', 'f25sell', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + handcuffs(116, 118) + label(142, 92, '3–10 ปี', bg='#c0392b', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'ค้าสื่อเด็ก', 'คุก 3–10 ปี', '#c0392b')),
+ ('daily-room-hotel-license', 'hzsuitcase', (-20, 380), lambda: BG('condo', 'L') + big(suitcases(138) + label(124, 92, 'รายเดือน ≠ โรงแรม', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'เก็บรายเดือนขึ้นไป', 'ไม่ใช่โรงแรม', '#3d7ea6')),
+ ('daily-room-hotel-license', 'hzlicense', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + certstamp(240, 118) + label(240, 80, 'ใบอนุญาตโรงแรม', bg='#3d7ea6', fg='#fff', fs=5.6), 240, 1.1) + sign2(124, 'ห้องรายวัน', 'ต้องได้ใบอนุญาต', '#3d7ea6')),
+ ('daily-room-hotel-license', 'hzdesk', (-20, 380), lambda: BG('shop', 'L') + big(daydial(194, '24', 'ชม.', 146, '#e07f1f'), 194, 0.9) + sign2(284, 'ลงทะเบียนผู้พัก', 'ภายใน 24 ชั่วโมง', '#e07f1f')),
+ ('contract-dispute-mediation-consumer-appeal', 'o25appeal', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + receiptlong(116, 118) + label(144, 90, 'ตามระเบียบ', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ค่าตอบแทนผู้ไกล่เกลี่ย', 'ตามระเบียบ', '#3d7ea6')),
+ ('contract-dispute-mediation-consumer-appeal', 'o25supreme', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + lawbooks(112, 118) + gavel(146, 118), 124, 1.15) + sign2(226, 'ฎีกา', 'ใช้วิธีคดีผู้บริโภค', '#7a5ab0')),
+ ('online-fake-concert-bus-ticket', 'f24tool', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 60) + receiptprinter(116, 118) + label(142, 90, 'เครื่องทำตั๋ว', bg='#c0392b', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'มีเครื่องมือทำตั๋วปลอม', 'คุก ≤ 2 ปี', '#c0392b')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
