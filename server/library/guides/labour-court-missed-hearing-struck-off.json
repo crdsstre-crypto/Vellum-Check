@@ -77,8 +77,8 @@
       "panel": {
         "scene": "w50default",
         "mood": "thumb+firm+pen+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "จำเลยไม่มา **ตัดสินฝ่ายเดียว**"
       },
       "items": [

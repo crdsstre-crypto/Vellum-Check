@@ -5033,6 +5033,35 @@ RECIPES[:0] = [
  ('union-dismissal-complaint-lrc-reinstate', 'w51criminal', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 58) + handcuffs(186, 118) + label(214, 92, '① ครส.', bg='#7a5ab0', fg='#fff', fs=6.5), 194, 1.1) + sign2(284, 'จะฟ้องอาญา', 'ต้องร้อง ครส. ก่อน', '#7a5ab0')),
 ]
 
+# ชุด v95 (เรื่อง 149–151)
+def scanbox(x, y=146):
+    return copier2(x, y) + f'<rect x="{x-14}" y="{y-58}" width="28" height="14" rx="1" fill="#fffdf6" stroke="#d8dee4"/><path d="M{x-10} {y-53}h20M{x-10} {y-49}h14" stroke="#3d7ea6"/><path d="M{x-24} {y-41}h48" stroke="#7af0a0" stroke-width="2" opacity=".85"/>' + label(x, y-66, 'สแกน PDF', bg='#3d7ea6', fg='#fff', fs=5.6)
+def emailphone(x, y=116):
+    return bigphone2(x, y, 'แจ้งทางอีเมล') + f'<rect x="{x-9}" y="{y-26}" width="18" height="12" rx="1.5" fill="#fff" stroke="#2e8a6a"/><path d="M{x-9} {y-26}l9 7l9-7" stroke="#2e8a6a" fill="none" stroke-width="1.2"/>'
+RECIPES[:0] = [
+ ('e-scan-notice-records', 'snscan', (-20, 380), lambda: BG('office', 'L') + big(scanbox(124), 124, 1.15) + sign2(226, 'สแกนเก็บแทนกระดาษ', 'ต้องตามหลักเกณฑ์', '#3d7ea6')),
+ ('e-scan-notice-records', 'snnotice', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + emailphone(240, 118), 240, 1.1) + sign2(124, 'บอกกล่าว', 'ทางอีเมลได้', '#2e8a6a')),
+ ('e-scan-notice-records', 'sncert', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + certstamp(122, 118), 124, 1.1) + sign2(226, 'ใบรับรอง', 'ต้องตรวจสอบได้', '#7a5ab0')),
+ ('fraud-transfer-revoke-deadline', 'b16buyer', (-20, 380), lambda: BG('outdoor', 'L') + big(bungalow(124) + shield(168, 108, '#2e8a6a') + label(124, 60, 'ซื้อสุจริต', bg='#2e8a6a', fg='#fff', fs=6), 128, 0.95) + sign2(226, 'คนซื้อต่อสุจริต', 'ไม่ถูกเพิกถอน', '#2e8a6a')),
+ ('fraud-transfer-revoke-deadline', 'b16crowd', (-20, 380), lambda: BG('gov', 'R') + big(shopcrowd(244, 146, 4) + label(244, 70, 'ได้ทุกเจ้าหนี้', bg='#3d7ea6', fg='#fff', fs=6), 244, 0.95) + sign2(124, 'เพิกถอนแล้ว', 'ทรัพย์กลับมาให้ทุกคน', '#3d7ea6')),
+ ('fraud-transfer-revoke-deadline', 'b16clock', (-20, 380), lambda: BG('home', 'L') + big(daydial(124, '1', 'ปี', 146, '#c0392b'), 124, 1.1) + sign2(226, 'รู้เรื่องแล้ว', 'ฟ้องภายใน 1 ปี', '#c0392b')),
+ ('labour-court-missed-hearing-struck-off', 'w50missed', (-20, 380), lambda: BG('court', 'L') + big(emptychairs(96, 3) + label(124, 92, 'โจทก์ไม่มา', bg='#c0392b', fg='#fff', fs=6), 124, 1.05) + sign2(226, 'โจทก์ไม่มาศาล', 'คดีถูกจำหน่าย', '#c0392b')),
+ ('labour-court-missed-hearing-struck-off', 'w50sick', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + medcert(232, 118) + label(258, 92, '7 วัน', bg='#2e8a6a', fg='#fff', fs=6.5), 240, 1.1) + sign2(124, 'แถลงเหตุใน 7 วัน', 'ขอพิจารณาใหม่', '#2e8a6a')),
+ ('labour-court-missed-hearing-struck-off', 'w50default', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 58) + gavel(190, 118) + label(212, 92, 'ฝ่ายเดียว', bg='#e07f1f', fg='#fff', fs=6), 194, 1.1) + sign2(284, 'จำเลยไม่มา', 'ตัดสินฝ่ายเดียว', '#e07f1f')),
+ ('consumer-contract-precheck', 'ccform', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + receiptprinter(118, 118) + magnifier2(146, 118, 'ครบไหม'), 124, 1.15) + sign2(226, 'ใบเสร็จร้านเรา', 'ข้อความครบไหม?', '#3d7ea6')),
+ ('consumer-contract-precheck', 'ccask', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + govenvelope(232, 118) + doc2(258, 86, 'ขอความเห็น', '#2e8a6a'), 240, 1.1) + sign2(124, 'ส่งแบบฟอร์มไป สคบ.', 'ขอความเห็นก่อนได้', '#2e8a6a')),
+ ('consumer-contract-precheck', 'ccfine', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + receiptlong(118, 118) + label(146, 84, 'เกินจริง', bg='#c0392b', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ใบเสร็จเกินจำนวน', 'มีโทษ', '#c0392b')),
+ ('creditor-sue-debtors-debtor', 'b15lazy', (-20, 380), lambda: BG('condo', 'L') + big(sofa2(124, 146, '#7ab8a0', 76) + label(124, 80, 'ลูกหนี้นิ่งเฉย', bg='#e07f1f', fg='#fff', fs=6), 124, 1.0) + sign2(226, 'ลูกหนี้ไม่ทวงเงิน', 'เจ้าหนี้ใช้สิทธิแทน', '#e07f1f')),
+ ('creditor-sue-debtors-debtor', 'b15court', (-20, 380), lambda: BG('court', 'R') + big(witnessbench(242) + govenvelope(242, 100) + label(242, 64, 'หมายเรียก', bg='#3d7ea6', fg='#fff', fs=6), 242, 1.0) + sign2(124, 'ฟ้องแทน', 'ต้องเรียกลูกหนี้เข้าคดี', '#3d7ea6')),
+ ('creditor-sue-debtors-debtor', 'b15defense', (-20, 380), lambda: BG('home', 'L') + big(teaktable(194, 146, 58) + lockedfile(194, 118), 194, 1.15) + sign2(284, 'สิทธิเฉพาะตัว', 'ใช้แทนไม่ได้', '#7a5ab0')),
+ ('teen-worker-wage-paid-to-parents', 'w49parent', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + payslips(104, 118) + label(146, 88, 'ให้เด็ก', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ค่าจ้างเด็ก', 'ต้องจ่ายให้เด็กเอง', '#2e8a6a')),
+ ('teen-worker-wage-paid-to-parents', 'w49advance', (-20, 380), lambda: BG('outdoor', 'R') + big(bigstop(244, 146, 'ห้ามหัก'), 244, 0.9) + sign2(124, 'เงินล่วงหน้า', 'ห้ามหักค่าจ้างเด็ก', '#c0392b')),
+ ('teen-worker-wage-paid-to-parents', 'w49later', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(194, 146, 58) + birthdaycake(194, 118, '20'), 194, 1.15) + sign2(284, 'ผู้เยาว์', 'ยืด 1 ปีหลังบรรลุ', '#7a5ab0')),
+ ('guarantor-paid-subrogation', 'b14guar', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'สิทธิเจ้าหนี้', '#2e8a6a') + coinstacks(146, 118), 124, 1.05) + sign2(226, 'ค้ำแล้วจ่ายแทน', 'รับช่วงสิทธิ', '#2e8a6a')),
+ ('guarantor-paid-subrogation', 'b14house', (-20, 380), lambda: BG('outdoor', 'R') + big(bungalow(242) + label(242, 60, 'ปลดจำนอง', bg='#3d7ea6', fg='#fff', fs=6), 242, 0.95) + sign2(124, 'ใช้เงินปลดจำนอง', 'ได้สิทธิเจ้าหนี้', '#3d7ea6')),
+ ('guarantor-paid-subrogation', 'b14insure', (-20, 380), lambda: BG('warehouse', 'L') + big(scratchedcar(196) + label(196, 86, 'จ่ายเต็มราคา', bg='#3d7ea6', fg='#fff', fs=6), 196, 0.8) + sign2(290, 'จ่ายเต็มราคาแล้ว', 'ได้สิทธิในทรัพย์', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

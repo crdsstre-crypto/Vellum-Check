@@ -82,8 +82,8 @@
       "panel": {
         "scene": "b15defense",
         "mood": "cross+hmm+shield+peek",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "สิทธิส่วนตัวโดยแท้ **ใช้แทนไม่ได้**"
       },
       "items": [

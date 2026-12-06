@@ -77,8 +77,8 @@
       "panel": {
         "scene": "w49later",
         "mood": "thumb+firm+cal+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ผู้เยาว์ **อายุความยืด 1 ปีหลังบรรลุ**"
       },
       "items": [

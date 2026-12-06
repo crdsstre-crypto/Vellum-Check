@@ -82,8 +82,8 @@
       "panel": {
         "scene": "b16clock",
         "mood": "cross+firm+cal+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "รู้แล้ว **ฟ้องภายใน 1 ปี**"
       },
       "items": [
