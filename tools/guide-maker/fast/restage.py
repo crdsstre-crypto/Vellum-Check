@@ -6566,6 +6566,16 @@ RECIPES[:0] = [
  ('trademark-register-basics', 'tmrenew', (-20, 380), lambda: BG('gov', 'L') + big(daydial(194, '10', 'ปี', 146, '#3d7ea6'), 194, 0.9) + sign2(284, 'คุ้มครอง 10 ปี', 'ต่ออายุก่อนหมด 3 เดือน', '#3d7ea6')),
 ]
 
+# ชุด v144 (ตกค้าง 6 ฉาก)
+RECIPES[:0] = [
+ ('condo-shop-zone-renovate', 'znnail', (-20, 380), lambda: BG('condo', 'L') + big(groceryshelf(124) + label(124, 40, 'เฉพาะโซนการค้า', bg='#e07f1f', fg='#fff', fs=6), 124, 0.9) + sign2(226, 'ค้าขายในคอนโด', 'เฉพาะโซนการค้า', '#e07f1f')),
+ ('grandchild-inherit-by-representation', 'b55uncles', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + familytree(96, 76) + label(142, 76, 'หลานรับแทน', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.1) + sign2(226, 'ลูกตายก่อน', 'หลานรับมรดกแทนที่', '#2e8a6a')),
+ ('grandchild-inherit-by-representation', 'b55renounce', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + doc2(110, 86, 'สละมรดกพ่อ', '#5a5f6a') + label(146, 100, 'ยังรับแทนได้', bg='#2e8a6a', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'สละมรดกของพ่อ', 'ยังรับแทนที่ได้', '#2e8a6a')),
+ ('sue-father-acknowledge-child-support', 'b54evidence', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'จดหมายพ่อ', '#3d7ea6') + photoframe_bw(146, 84), 124, 1.1) + sign2(226, 'มีเอกสารของพ่อ', 'ถือว่าเป็นลูก', '#3d7ea6')),
+ ('sue-father-acknowledge-child-support', 'b54age', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + birthdaycake(232, 118, '15') + gavel(258, 118), 240, 1.15) + sign2(124, 'อายุ 15 ขึ้นไป', 'เด็กต้องฟ้องเอง', '#7a5ab0')),
+ ('sue-father-acknowledge-child-support', 'b54support', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + babybottle(112, 118) + coinstacks(144, 118) + label(124, 84, 'ค่าเลี้ยงดู', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.2) + sign2(226, 'เป็นลูกตั้งแต่เกิด', 'พ่อต้องเลี้ยงดู', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
