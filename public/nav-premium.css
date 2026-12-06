@@ -87,3 +87,32 @@ html body .np-ind { background: linear-gradient(180deg, #FFA43E 0%, #F28C1F 100%
 html body .np-ind::before { opacity: .55; }
 html body .np-seg > a.np-a { height: 36px; font-size: 13.5px !important; }
 html body .np-seg { border-radius: 14px; } html body .np-ind { border-radius: 10px; } html body .np-seg::before { border-radius: 14px 14px 0 0; }
+/* ===== v6 แท็บแบบเดียวกับเมนูคอม (มือถือ: คลัง+เรียนรู้ · คอม: เรียนรู้ย้ายเข้าหัวเว็บ) ===== */
+html body nav.np-tabs { display: flex !important; align-items: center; gap: 6px !important; padding: 9px 12px !important; overflow-x: auto !important; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-padding: 0 60px; }
+html body nav.np-tabs::-webkit-scrollbar { display: none; }
+html body nav.np-tabs > a { position: relative; display: inline-flex !important; align-items: center; gap: 7px; flex: none; min-height: 38px; padding: 7px 14px 7px 12px !important; border-radius: 999px !important; border: 0 !important;
+  font-size: 14px !important; font-weight: 700 !important; color: #B9C3D8 !important; background: transparent !important; box-shadow: none !important; text-decoration: none; white-space: nowrap; transition: background .18s, color .18s; }
+html body nav.np-tabs > a:hover { background: rgba(255, 255, 255, .06) !important; color: #fff !important; }
+html body nav.np-tabs > a[aria-current="page"] { background: linear-gradient(135deg, #FFB35C, #F08A24) !important; color: #2A1606 !important; box-shadow: 0 6px 16px -8px rgba(240, 138, 36, .85), inset 0 1px 0 rgba(255, 255, 255, .35) !important; }
+html body nav.np-tabs > a .gd-nv-i, html body nav.np-tabs > a .lb-nv-i { display: inline-grid !important; place-items: center; width: 18px; height: 18px; margin: 0 !important; background: none !important; box-shadow: none !important; color: inherit !important; }
+html body nav.np-tabs > a .gd-nv-i svg, html body nav.np-tabs > a .lb-nv-i svg { width: 18px !important; height: 18px !important; }
+html body nav.np-tabs > a .gd-nv-n { margin-left: 2px; padding: 0 6px; border-radius: 999px; font-size: 11px; background: rgba(240, 138, 36, .9); color: #fff; }
+html body nav.np-tabs > a[aria-current="page"] .gd-nv-n { background: rgba(42, 22, 6, .2); color: #2A1606; }
+html body nav.np-tabs > a .lb-new { display: none; }
+html body nav.np-tabs > a[hidden] { display: none !important; }
+html body nav.np-tabs::after { display: none !important; }
+/* ปุ่มสลับธีมติดขวาตอนเลื่อน */
+html body nav.np-tabs .gd-theme { position: sticky !important; right: 0; margin-left: auto !important; flex: none; z-index: 2; }
+/* คอม: แท็บเรียนรู้อยู่ในหัวเว็บ */
+html body .lb-topnav > nav.np-tabs.in-top { padding: 0 !important; margin: 0 4px 0 0; background: none !important; border: 0 !important; box-shadow: none !important; overflow: visible !important; gap: 4px !important; }
+html body .lb-topnav > nav.np-tabs.in-top .gd-theme { position: static !important; margin-left: 4px !important; }
+@media (max-width: 820px) { html body .lb-topnav > nav.np-tabs { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { html body nav.np-tabs > a { transition: none; } }
+html body nav.np-tabs { --np-bg: #13233A; } html.gd-dark body nav.np-tabs { --np-bg: #0C1627; }
+html body nav.np-tabs:not(.in-top) .gd-theme { background-color: var(--np-bg) !important; box-shadow: -18px 0 14px 4px var(--np-bg), inset 0 0 0 1px rgba(255, 255, 255, .1), 0 8px 18px rgba(0, 0, 0, .5) !important; }
+@media (max-width: 820px) { html body nav.np-tabs > a { padding: 7px 12px 7px 10px !important; font-size: 13.5px !important; gap: 6px; } html body nav.np-tabs > a:last-of-type { margin-right: 8px; } }
+html body nav.np-tabs:not(.in-top) .gd-theme { box-shadow: -18px 0 14px 4px var(--np-bg), 16px 0 0 4px var(--np-bg), inset 0 0 0 1px rgba(255, 255, 255, .1) !important; }
+@media (min-width: 821px) { html body nav.lb-subnav.np-tabs { display: none !important; } }
+html body .lb-topnav > nav.np-tabs.in-top > a[aria-current="page"], html.gd-dark body .lb-topnav > nav.np-tabs.in-top > a[aria-current="page"], html body nav.np-tabs > a[aria-current="page"], html.gd-dark body nav.np-tabs > a[aria-current="page"] {
+  background: linear-gradient(135deg, #FFB35C, #F08A24) !important; color: #2A1606 !important; -webkit-text-fill-color: #2A1606 !important; opacity: 1 !important; }
+html body nav.np-tabs > a[aria-current="page"] * { color: #2A1606 !important; }

@@ -3,6 +3,9 @@
 (() => {
   const nav = document.querySelector('.gd-subnav, .lb-subnav');
   if (!nav || nav.dataset.np) return; nav.dataset.np = '1';
+  if (nav.classList.contains('np-tabs')) { // แบบแท็บ (เหมือนเมนูคอม) — เลื่อนแนบตัวที่เลือกให้อยู่ในจอ
+    const go = () => nav.querySelector('a[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    setTimeout(go, 300); new MutationObserver(go).observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current'] }); return; }
   const S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
   const ICON = {
     lib: `<svg ${S}><path d="M3.5 9.5 12 4.5l8.5 5"/><path d="M5.5 10v7.5M9.8 10v7.5M14.2 10v7.5M18.5 10v7.5"/><path d="M3.5 19.5h17"/></svg>`,

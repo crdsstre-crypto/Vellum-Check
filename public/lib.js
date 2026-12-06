@@ -209,7 +209,8 @@
     document.querySelectorAll('.lb-topnav a, .lb-subnav a').forEach(a => a.removeAttribute('aria-current'));
     const sel = { home: '.lb-topnav a[href="/library"]', browse: '.lb-topnav a[href="/library?browse=1"]', saved: '.lb-topnav a[href="/library?saved=1"]', admin: '.lb-admin-link' }[which];
     if (sel) document.querySelector(sel)?.setAttribute('aria-current', 'page');
-    document.querySelector(which === 'saved' ? '.lb-subnav a[href="/library?saved=1"]' : '.lb-subnav a[href="/library"]')?.setAttribute('aria-current', 'page');
+    const h = { home: '/library', browse: '/library?browse=1', saved: '/library?saved=1', admin: '/library/admin' }[which] || '/library?browse=1';
+    if (h) document.querySelector(`.lb-subnav a[href="${h}"]`)?.setAttribute('aria-current', 'page');
   }
 
   function route() {
@@ -1429,7 +1430,7 @@
 
   // ---------- เริ่ม ----------
   fetch('/api/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).catch(() => null).then(m => {
-    me = m; if (me?.is_admin) document.querySelector('.lb-admin-link').hidden = false;
+    me = m; if (me?.is_admin) document.querySelectorAll('.lb-admin-link').forEach(x => { x.hidden = false; });
     route();
   });
 })();

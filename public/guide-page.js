@@ -1845,6 +1845,10 @@ ${(L.body || []).concat(L.close ? [L.close] : []).map(p => `<p style="text-inden
       btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gd-theme';
       btn.addEventListener('click', () => { const now = Date.now(); if (now - last < 450) return; last = now; mem = !want(); LS.set('gdTheme', mem ? 'dark' : 'light'); apply(); document.dispatchEvent(new CustomEvent('gd-theme-toggle', { detail: { dark: want() } })); });
       nav.appendChild(btn);
+      // จอใหญ่: ย้ายแท็บเข้าแถบหัวเว็บ (แบบเดียวกับคลังกฎหมาย) · จอเล็ก: เป็นแถวแท็บใต้หัวเว็บ
+      const wide = matchMedia('(min-width: 821px)'), top = document.querySelector('.lb-topnav'), home = nav.parentNode, after = nav.nextSibling;
+      const place = () => { if (wide.matches && top) { top.insertBefore(nav, top.querySelector('.lb-back')); nav.classList.add('in-top'); } else { home.insertBefore(nav, after); nav.classList.remove('in-top'); } };
+      wide.addEventListener?.('change', place); place();
     }
     mq.addEventListener?.('change', apply);
     apply();
