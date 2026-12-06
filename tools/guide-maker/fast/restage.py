@@ -723,6 +723,51 @@ def roomwall(x, y, w, h, c='#c8b8a0'):
 R = (92, 264)   # คนซ้าย น้องม้วนขวา
 # ---------- สูตรแต่ละฉาก: (slug, scene, zone(x0,x1), parts) ----------
 L = (98, 288)   # น้องม้วนซ้าย คนขวา
+# ---- โต๊ะ/หน้าปัดหลายแบบ (ผู้ใช้ว่าจำเจ: โต๊ะไม้ + หน้าปัดกลมซ้ำทุกฉาก) · สุ่มตามฉาก, สูงเท่าเดิม (ผิวโต๊ะ y-30) ----
+_teak0 = teaktable
+def teaktable(x, y=146, w=60, c='#b8783e'):
+    if __import__('os').environ.get('TBOLD') or not CUR[0]:
+        return _teak0(x, y, w, c)
+    v = _spick(6, 'tb')
+    h = w / 2
+    if v == 1:   # โต๊ะขาวขาเหล็ก + ลิ้นชัก
+        return (shadow(x, y, h, .14) + f'<g filter="{SH}"><rect x="{x-h}" y="{y-30}" width="{w}" height="5" rx="1" fill="#f8f8f4"/></g><rect x="{x-h}" y="{y-25}" width="{w}" height="1.4" fill="#d8dcd6"/>'
+                f'<path d="M{x-h+4} {y-25}v25M{x+h-4} {y-25}v25" stroke="#8a94a0" stroke-width="2.2"/><rect x="{x+h-24}" y="{y-24}" width="18" height="14" rx="1" fill="#eceee8" stroke="#d0d4ce" stroke-width=".6"/><path d="M{x+h-18} {y-17}h6" stroke="#8a94a0" stroke-width="1.2"/>')
+    if v == 2:   # โต๊ะกระจกขาโครเมียม
+        return (shadow(x, y, h, .12) + f'<rect x="{x-h}" y="{y-30}" width="{w}" height="4" rx="1" fill="#bfe0ee" opacity=".85"/><path d="M{x-h+3} {y-29}h{w*.4:.0f}" stroke="#fff" stroke-width="1"/>'
+                f'<path d="M{x-h+6} {y-26}L{x+h-6} {y}M{x+h-6} {y-26}L{x-h+6} {y}" stroke="#a8b0ba" stroke-width="2"/>')
+    if v == 3:   # โต๊ะกลมคาเฟ่
+        return (shadow(x, y, h * .7, .14) + f'<g filter="{SH}"><ellipse cx="{x}" cy="{y-28}" rx="{h}" ry="4.6" fill="#f2e6d0"/></g><ellipse cx="{x}" cy="{y-29}" rx="{h-3}" ry="3" fill="#fbf4e6"/>'
+                f'<path d="M{x} {y-24}v22" stroke="#3a3f4a" stroke-width="3"/><path d="M{x-12} {y}h24" stroke="#3a3f4a" stroke-width="3" stroke-linecap="round"/>')
+    if v == 4:   # โต๊ะทำงานไม้เข้มทึบ มีลิ้นชัก
+        return (shadow(x, y, h, .16) + f'<g filter="{SH}"><rect x="{x-h}" y="{y-30}" width="{w}" height="6" rx="1" fill="#6a4426"/></g><rect x="{x-h+2}" y="{y-24}" width="{w-4}" height="24" fill="#7a5232"/>'
+                f'<rect x="{x-h+5}" y="{y-21}" width="{w/2-7}" height="9" rx="1" fill="#8a603c"/><rect x="{x+2}" y="{y-21}" width="{w/2-7}" height="9" rx="1" fill="#8a603c"/>'
+                f'<circle cx="{x-h/2}" cy="{y-16.5}" r="1.2" fill="#e0c080"/><circle cx="{x+h/2}" cy="{y-16.5}" r="1.2" fill="#e0c080"/>')
+    if v == 5:   # เคาน์เตอร์สีพาสเทล
+        cc = [('#f2b8c6', '#e8a0b2'), ('#a8d8c8', '#8cc4b2'), ('#b8ccec', '#9cb4dc'), ('#f6d89a', '#e8c478')][_spick(4, 'tc')]
+        return (shadow(x, y, h, .14) + f'<g filter="{SH}"><rect x="{x-h}" y="{y-30}" width="{w}" height="5" rx="1.4" fill="#fbf8f2"/></g><rect x="{x-h+2}" y="{y-25}" width="{w-4}" height="25" fill="{cc[0]}"/>'
+                + ''.join(f'<path d="M{x-h+8+i*10} {y-22}v20" stroke="{cc[1]}" stroke-width="1.2"/>' for i in range(int((w-12)//10))))
+    return _teak0(x, y, w, c)
+_dd0 = daydial
+def daydial(x, n='30', t='วัน', y=146, c='#e8833a'):
+    if __import__('os').environ.get('TBOLD') or not CUR[0]:
+        return _dd0(x, n, t, y, c)
+    v = _spick(4, 'dd')
+    fs = 15 if len(str(n)) < 3 else 11
+    if v == 1:   # ปฏิทินตั้งโต๊ะใหญ่บนขาตั้ง
+        return (shadow(x, y, 16, .14) + f'<path d="M{x-12} {y}l6-26M{x+12} {y}l-6-26" stroke="#7a5a3a" stroke-width="2.6"/><g filter="{SH}"><rect x="{x-20}" y="{y-66}" width="40" height="40" rx="3" fill="#fff"/></g>'
+                f'<rect x="{x-20}" y="{y-66}" width="40" height="11" rx="3" fill="{c}"/><circle cx="{x-10}" cy="{y-66}" r="1.6" fill="#5a5f6a"/><circle cx="{x+10}" cy="{y-66}" r="1.6" fill="#5a5f6a"/>'
+                f'<text x="{x}" y="{y-58}" font-size="6" text-anchor="middle" fill="#fff" font-weight="700">{t}</text><text x="{x}" y="{y-34}" font-size="{fs+2}" text-anchor="middle" fill="#2a2a32" font-weight="900">{n}</text>')
+    if v == 2:   # ป้ายไฟ LED บนเสา
+        return (shadow(x, y, 10, .14) + f'<rect x="{x-2}" y="{y-30}" width="4" height="30" fill="#5a5f6a"/><g filter="{SH}"><rect x="{x-24}" y="{y-62}" width="48" height="32" rx="3" fill="#1e2430"/></g>'
+                f'<rect x="{x-21}" y="{y-59}" width="42" height="26" rx="2" fill="#10141c"/><text x="{x}" y="{y-41}" font-size="{fs}" text-anchor="middle" fill="{c}" font-weight="900" font-family="monospace">{n}</text>'
+                f'<text x="{x}" y="{y-35}" font-size="4.8" text-anchor="middle" fill="#ffe08a">{t}</text>')
+    if v == 3:   # ป้ายนับวันทรงโค้ง (มีนาฬิกาทรายเล็ก)
+        return (shadow(x, y, 12, .14) + f'<path d="M{x-10} {y}v-26M{x+10} {y}v-26" stroke="#8a8f9a" stroke-width="2.4"/><g filter="{SH}"><path d="M{x-24} {y-26}v-24a24 16 0 0 1 48 0v24z" fill="{c}"/></g>'
+                f'<path d="M{x-19} {y-30}v-20a19 12 0 0 1 38 0v20z" fill="#fff"/><text x="{x+4}" y="{y-38}" font-size="{fs}" text-anchor="middle" fill="#2a2a32" font-weight="900">{n}</text>'
+                f'<text x="{x+4}" y="{y-32}" font-size="4.6" text-anchor="middle" fill="#6a6a72">{t}</text><path d="M{x-15} {y-56}h7l-7 10h7z" fill="none" stroke="{c}" stroke-width="1.2"/>')
+    return _dd0(x, n, t, y, c)
+
 RECIPES = [
  ('work-family-business-unpaid-sue-parents', 'w54father', (92, 288), lambda: plate(232, 84, 52, 'วัสดุก่อสร้าง', '#5a6a7a') + cementbags(116) + bricks(196) + handtruck(246)),
  ('hired-work-destroyed-maker-dies', 'o27flood', (92, 288), lambda: watermark(92, 288, 118) + plank(110, 140) + plank(114, 132) + brokencabinet(196) + pail(246)),
@@ -2875,17 +2920,17 @@ RECIPES[:0] = [
 ]
 
 # ชุด v38 (เรื่อง 454–460)
-def landplot(x, w=110, t='ที่ดิน'):
+def landplot2(x, w=110, t='ที่ดิน'):
     return grassplot(x - w // 2, w) + stakes(x - w // 2 + 4, x + w // 2 - 4) + woodsign(x, 146, t)
 def glassesrack(x, y=146):
     return showcase(x - 40, 80, y) + ''.join(f'<g transform="translate({x-30+i*20} {y-44})"><circle cx="-4" cy="0" r="3.6" fill="none" stroke="#2a2a32" stroke-width="1.4"/><circle cx="5" cy="0" r="3.6" fill="none" stroke="#2a2a32" stroke-width="1.4"/><path d="M-.4 0h1.8" stroke="#2a2a32"/></g>' for i in range(4))
 RECIPES[:0] = [
  ('land-nominee-for-foreigner', 'nmspa', (-20, 380), lambda: BG('cosmetic', 'L') + big(teaktable(132, 146, 66) + spatowels(132, 116), 132, 1.15) + sign2(226, 'ถือที่ดินแทนต่างด้าว', 'มีโทษอาญา', '#c0392b')),
- ('land-nominee-for-foreigner', 'nmland', (-20, 380), lambda: BG('outdoor', 'R') + big(landplot(218, 100, 'อธิบดีสั่งขาย'), 218, 1.0) + sign2(124, 'ที่ดินถือแทน', 'อธิบดีสั่งขายได้', '#e07f1f')),
+ ('land-nominee-for-foreigner', 'nmland', (-20, 380), lambda: BG('outdoor', 'R') + big(landplot2(218, 100, 'อธิบดีสั่งขาย'), 218, 1.0) + sign2(124, 'ที่ดินถือแทน', 'อธิบดีสั่งขายได้', '#e07f1f')),
  ('land-nominee-for-foreigner', 'nmoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + moneybag(132, 116, '5 หมื่น'), 132, 1.15) + sign2(226, 'ผิดเงื่อนไข', 'ปรับ 5 หมื่น', '#c0392b')),
  ('foreign-share-company-land', 'fccoffee', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + piechart(132, 70, 52, 42), 132, 1.05) + sign2(226, 'หุ้นต่างชาติ > 49%', '= ต่างด้าว', '#e07f1f')),
  ('foreign-share-company-land', 'fcgroup', (-20, 380), lambda: BG('outdoor', 'R') + big(twoshops(214), 214, 0.95) + sign2(124, 'บริษัทลูกของต่างด้าว', 'นับเป็นต่างด้าว', '#7a5ab0')),
- ('foreign-share-company-land', 'fcoffice', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot(124, 100, 'ส่วนเกิน'), 124, 1.0) + sign2(226, 'เป็นต่างด้าวทีหลัง', 'ขายที่ส่วนเกิน', '#3d7ea6')),
+ ('foreign-share-company-land', 'fcoffice', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot2(124, 100, 'ส่วนเกิน'), 124, 1.0) + sign2(226, 'เป็นต่างด้าวทีหลัง', 'ขายที่ส่วนเกิน', '#3d7ea6')),
  ('foreigner-land-use-change-sell', 'furamen', (-20, 380), lambda: BG('noodle', 'L') + big(teaktable(132, 146, 66) + bowls(132, 112, 2), 132, 1.15) + sign2(226, 'เลิกใช้ที่ดิน', 'แจ้งใน 30 วัน', '#3d7ea6')),
  ('foreigner-land-use-change-sell', 'fusell', (-20, 380), lambda: BG('outdoor', 'R') + big(auctionsign(218), 218, 1.05) + sign2(124, 'ต้องขายที่ดิน', 'ใน 180 วัน – 1 ปี', '#c0392b')),
  ('foreigner-land-use-change-sell', 'fuoffice', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'ขอเปลี่ยนการใช้', '#2e8a6a') + stamp(154, 116, '#2e8a6a'), 132, 1.12) + sign2(226, 'จะเปลี่ยนกิจการ', 'ขอก่อนเลิกใช้', '#2e8a6a')),
@@ -2911,7 +2956,7 @@ RECIPES[:0] = [
  ('cafe-screening-theater-license', 'cmcafe', (-20, 380), lambda: BG('shop', 'L') + big(cinemaseats(86, 3), 126, 1.0) + sign2(226, 'ฉายหนังเก็บเงิน', 'ต้องใบอนุญาตโรงมหรสพ', '#7a5ab0')),
  ('cafe-screening-theater-license', 'cmscreen', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + crackedtv(218, 116), 218, 1.15) + sign2(124, 'ระบบความปลอดภัยเสีย', 'สั่งห้ามใช้ได้', '#c0392b')),
  ('cafe-screening-theater-license', 'cmrenew', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(122, 80, 'ใบอนุญาตโรงมหรสพ', '#7a5ab0') + hourglass(156, 116), 132, 1.12) + sign2(226, 'ใบอนุญาต', 'ต่ออายุก่อนหมด', '#7a5ab0')),
- ('shop-land-transfer-fee-2pct', 'lfagri', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot(124, 100, 'ราคาประเมิน'), 124, 1.0) + sign2(226, 'ค่าโอน 2%', 'คิดจากราคาประเมิน', '#3d7ea6')),
+ ('shop-land-transfer-fee-2pct', 'lfagri', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot2(124, 100, 'ราคาประเมิน'), 124, 1.0) + sign2(226, 'ค่าโอน 2%', 'คิดจากราคาประเมิน', '#3d7ea6')),
  ('shop-land-transfer-fee-2pct', 'lfcounter', (-20, 380), lambda: BG('outdoor', 'R') + big(govbuilding(216, 146, 100), 216, 0.95) + sign2(124, 'ยกที่ให้ราชการ', 'ยกเว้นค่าโอน', '#2e8a6a')),
  ('shop-land-transfer-fee-2pct', 'lfdeed', (-20, 380), lambda: BG('gov', 'L') + big(filecabinet(126), 126, 1.05) + sign2(226, 'ฉบับสำนักงานหาย', 'ทำใหม่ได้', '#e07f1f')),
  ('condo-title-lost-mortgage-fix', 'ctnail', (-20, 380), lambda: BG('cosmetic', 'L') + big(salonchair(124), 124, 1.05) + sign2(226, 'ซื้อจากโครงการครั้งแรก', 'ต้องปลอดจำนอง', '#2e8a6a')),
@@ -3036,7 +3081,7 @@ RECIPES[:0] = [
 ]
 
 # ชุด v43 (เรื่อง 419–425)
-def bigphone(x, y=116, t='โอเค ตกลง'):
+def bigphone2(x, y=116, t='โอเค ตกลง'):
     return (f'<g filter="{SH}"><rect x="{x-15}" y="{y-50}" width="30" height="50" rx="5" fill="#2a2e38"/></g><rect x="{x-12}" y="{y-45}" width="24" height="38" rx="2" fill="#eaf4fb"/>'
             f'<rect x="{x-10}" y="{y-40}" width="16" height="7" rx="3" fill="#fff" stroke="#c8d8e4" stroke-width=".5"/><rect x="{x-6}" y="{y-30}" width="16" height="7" rx="3" fill="#7ac08a"/>'
             f'<text x="{x+2}" y="{y-25}" font-size="3.4" text-anchor="middle" fill="#fff" font-weight="700">{t}</text><circle cx="{x}" cy="{y-3.6}" r="1.6" fill="#5a5f6a"/>')
@@ -3054,7 +3099,7 @@ RECIPES[:0] = [
  ('customer-no-pickup-default', 'npdesign', (-20, 380), lambda: BG('office', 'R') + big(easel(218), 218, 1.05) + sign2(124, 'ลูกค้ายังไม่ส่งแบบ', 'ร้านรอได้', '#3d7ea6')),
  ('customer-no-pickup-default', 'nppickup', (-20, 380), lambda: BG('shop', 'L') + big(parcelshelf(126), 126, 1.05) + sign2(226, 'ไม่มารับของ', '= ลูกค้าผิดนัด', '#e07f1f')),
  ('customer-no-pickup-default', 'npkeep', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(132, 146, 66) + box(120, 116, 24, 20) + box(148, 116, 20, 16) + box(134, 96, 18, 14), 132, 1.15) + sign2(226, 'ยังต้องเก็บรักษา', 'อย่างวิญญูชน', '#2e8a6a')),
- ('chat-deal-contract-formed', 'cdphone', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + bigphone(132, 116), 132, 1.2) + sign2(226, 'ตกลงทางโทรศัพท์', 'ต้องตอบตอนนั้น', '#3d7ea6')),
+ ('chat-deal-contract-formed', 'cdphone', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + bigphone2(132, 116), 132, 1.2) + sign2(226, 'ตกลงทางโทรศัพท์', 'ต้องตอบตอนนั้น', '#3d7ea6')),
  ('chat-deal-contract-formed', 'cdlate', (-20, 380), lambda: BG('outdoor', 'R') + big(van(218, 146, '#f2f0ea'), 218, 1.0) + sign2(124, 'คำตอบมาช้า', 'ต้องรีบแจ้ง', '#e07f1f')),
  ('chat-deal-contract-formed', 'cdterms', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'ร่างสัญญา', '#c0392b') + label(154, 106, '? ราคา', bg='#c0392b', fg='#fff', fs=5.6), 132, 1.12) + sign2(226, 'ข้อสำคัญยังไม่ครบ', '= ยังไม่มีสัญญา', '#c0392b')),
  ('contractor-property-privilege', 'ctpvalue', (-20, 380), lambda: BG('outdoor', 'R') + big(houseplus(214), 214, 1.0) + sign2(124, 'บุริมสิทธิผู้รับเหมา', 'เท่าราคาที่เพิ่มขึ้น', '#2e8a6a')),
@@ -3075,7 +3120,7 @@ RECIPES[:0] = [
 ]
 
 # ชุด v44 (เรื่อง 412–418)
-def lathe(x, y=146):
+def lathe2(x, y=146):
     return (shadow(x, y, 40, .14) + f'<rect x="{x-38}" y="{y-14}" width="76" height="14" fill="#5a6470"/><g filter="{SH}"><rect x="{x-40}" y="{y-44}" width="80" height="30" rx="3" fill="#3d7ea6"/></g>'
             f'<rect x="{x-34}" y="{y-40}" width="22" height="22" rx="2" fill="#2e6a8e"/><circle cx="{x-23}" cy="{y-29}" r="6" fill="#d8dce2" stroke="#8a94a0"/><rect x="{x-10}" y="{y-32}" width="44" height="6" fill="#c8ccd2"/>'
             f'<rect x="{x+20}" y="{y-40}" width="14" height="22" rx="2" fill="#2e6a8e"/><circle cx="{x+27}" cy="{y-46}" r="3" fill="#e0b040"/><path d="M{x+27} {y-49}v-8" stroke="#5a5f6a" stroke-width="1.4"/>')
@@ -3085,7 +3130,7 @@ def globe2(x, y=116):
     return (f'<path d="M{x} {y}v-4M{x-10} {y}h20" stroke="#7a4a2a" stroke-width="2.4"/><path d="M{x+14} {y-20}a16 16 0 0 1-26 14" fill="none" stroke="#b8902a" stroke-width="1.6"/>'
             f'<circle cx="{x}" cy="{y-20}" r="13" fill="#6aa6d6"/><path d="M{x-8} {y-28}q6 2 4 8q-4 2-2 8M{x+4} {y-30}q6 4 2 10q4 4 0 8" fill="#7ab86a"/>')
 RECIPES[:0] = [
- ('movable-seller-privilege', 'mvpright', (-20, 380), lambda: BG('warehouse', 'R') + big(lathe(218), 218, 1.15) + sign2(124, 'ผู้ขายเงินเชื่อ', 'บุริมสิทธิเหนือเครื่อง', '#3d7ea6')),
+ ('movable-seller-privilege', 'mvpright', (-20, 380), lambda: BG('warehouse', 'R') + big(lathe2(218), 218, 1.15) + sign2(124, 'ผู้ขายเงินเชื่อ', 'บุริมสิทธิเหนือเครื่อง', '#3d7ea6')),
  ('movable-seller-privilege', 'mvporder', (-20, 380), lambda: BG('shop', 'L') + big(toolbox2(126), 126, 1.4) + sign2(226, 'ลำดับบุริมสิทธิ', 'เช่า → ซ่อม → ผู้ขาย', '#e07f1f')),
  ('movable-seller-privilege', 'mvplost', (-20, 380), lambda: BG('outdoor', 'L') + big(pickup(124) + box(124, 116, 30, 22), 124, 1.0) + sign2(226, 'ขายส่งมอบคนนอกแล้ว', '= หมดบุริมสิทธิ', '#c0392b')),
  ('bankrupt-unclaimed-fees', 'bkuunpaid', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + coinstacks(206, 116) + hourglass(242, 116), 218, 1.15) + sign2(124, 'เงินปันผลไม่มีคนรับ', 'เก็บ 5 ปี 2 เดือน', '#e07f1f')),
@@ -3119,7 +3164,7 @@ RECIPES[:0] = [
  ('rehab-who-in-charge', 'rwcreturn', (-20, 380), lambda: BG('outdoor', 'L') + big(shopclosed(124, 146, 84), 124, 1.0) + sign2(226, 'ศาลยกเลิกแผน', 'กลับกรรมการเดิม', '#e07f1f')),
  ('bankrupt-final-close', 'bkcpay', (-20, 380), lambda: BG('office', 'L') + big(daydial(128, '14', 'วัน', 146, '#3d7ea6'), 128, 1.35) + sign2(226, 'ส่งบัญชีเงินค้าง', 'ภายใน 14 วัน', '#3d7ea6')),
  ('bankrupt-final-close', 'bkcobject', (-20, 380), lambda: BG('court', 'R') + big(teaktable(218, 146, 70) + archivebox(206, 116) + gavel(240, 116), 218, 1.12) + sign2(124, 'จะปิดคดี', 'เจ้าหนี้ค้านได้', '#e07f1f')),
- ('bankrupt-final-close', 'bkcreopen', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot(124, 100, 'เจอทรัพย์ใหม่'), 124, 1.0) + sign2(226, 'พบทรัพย์ทีหลัง', 'เปิดแบ่งต่อได้', '#2e8a6a')),
+ ('bankrupt-final-close', 'bkcreopen', (-20, 380), lambda: BG('outdoor', 'L') + big(landplot2(124, 100, 'เจอทรัพย์ใหม่'), 124, 1.0) + sign2(226, 'พบทรัพย์ทีหลัง', 'เปิดแบ่งต่อได้', '#2e8a6a')),
  ('bankrupt-trustee-complaint', 'bktcommittee', (-20, 380), lambda: BG('gov', 'L') + big(roundtable2(118) + emptychairs(146, 1), 126, 1.05) + sign2(226, 'จะยอมความ', 'กรรมการเจ้าหนี้ต้องเห็นชอบ', '#7a5ab0')),
  ('bankrupt-trustee-complaint', 'bktobject', (-20, 380), lambda: BG('office', 'R') + big(daydial(226, '14', 'วัน', 146, '#c0392b'), 226, 1.1) + sign2(124, 'ไม่พอใจเจ้าพนักงาน', 'ร้องศาลใน 14 วัน', '#c0392b')),
  ('bankrupt-trustee-complaint', 'bktsue', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'คำฟ้อง', '#3d7ea6') + hourglass(156, 116), 132, 1.12) + sign2(226, 'ฟ้องเจ้าพนักงาน', 'ภายใน 6 เดือน', '#3d7ea6')),
@@ -3138,10 +3183,10 @@ RECIPES[:0] = [
 ]
 
 # ชุด v46 (เรื่อง 398–404)
-def balance(x, y=116):
+def balance2(x, y=116):
     return (f'<path d="M{x} {y}v-40M{x-12} {y}h24" stroke="#b8902a" stroke-width="2.6"/><path d="M{x-24} {y-38}h48" stroke="#b8902a" stroke-width="2.4"/><circle cx="{x}" cy="{y-42}" r="3" fill="#e0b84a"/>'
             + ''.join(f'<path d="M{x+d} {y-38}l-8 16h16z" fill="none" stroke="#b8902a" stroke-width="1"/><path d="M{x+d-10} {y-22}q10 8 20 0z" fill="#e0b84a"/>' for d in (-22, 22)))
-def magnifier(x, y=116, t='เกินจริง'):
+def magnifier2(x, y=116, t='เกินจริง'):
     return doc2(x - 6, y - 36, 'ยอดหนี้', '#c0392b') + f'<circle cx="{x+10}" cy="{y-18}" r="9" fill="#dff0fb" fill-opacity=".6" stroke="#3a3f4a" stroke-width="2.4"/><path d="M{x+16} {y-11}l8 9" stroke="#3a3f4a" stroke-width="3.4" stroke-linecap="round"/>'
 def tomorrowcal(x, y=116):
     return f'<g filter="{SH}"><rect x="{x-20}" y="{y-34}" width="40" height="34" rx="3" fill="#fff"/></g><rect x="{x-20}" y="{y-34}" width="40" height="10" rx="3" fill="#e07f1f"/><text x="{x}" y="{y-26.6}" font-size="6" text-anchor="middle" fill="#fff" font-weight="700">พรุ่งนี้</text><text x="{x}" y="{y-7}" font-size="16" text-anchor="middle" fill="#3a3f4a" font-weight="900">+1</text>'
@@ -3156,14 +3201,14 @@ RECIPES[:0] = [
  ('rehab-vote-buying-crime', 'vbxoffer', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(218, 146, 70) + ribbonenv(206, 116) + ballotbox(240, 116), 218, 1.15) + sign2(124, 'ให้เงินแลกโหวต', 'ให้ก็ผิด รับก็ผิด', '#c0392b')),
  ('rehab-vote-buying-crime', 'vbxleak', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + lockedfile(132, 116), 132, 1.15) + sign2(226, 'เปิดข้อมูลลับ', 'จำคุก ≤ 3 ปี', '#7a5ab0')),
  ('rehab-vote-buying-crime', 'vbxplanner', (-20, 380), lambda: BG('home', 'L') + big(teaktable(132, 146, 66) + cashdrawer_open(132, 116), 132, 1.15) + sign2(226, 'ผู้ทำแผนทุจริต', 'จำคุก ≤ 5 ปี', '#c0392b')),
- ('rehab-false-claim-crime', 'fcxinflate', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + magnifier(218, 116), 218, 1.15) + sign2(124, 'ยื่นหนี้เท็จ', 'จำคุก ≤ 3 ปี', '#c0392b')),
+ ('rehab-false-claim-crime', 'fcxinflate', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + magnifier2(218, 116), 218, 1.15) + sign2(124, 'ยื่นหนี้เท็จ', 'จำคุก ≤ 3 ปี', '#c0392b')),
  ('rehab-false-claim-crime', 'fcxhide', (-20, 380), lambda: BG('gov', 'L') + big(daydial(128, '15', 'วัน', 146, '#e07f1f'), 128, 1.35) + sign2(226, 'รู้ว่าหนี้เท็จ', 'แจ้งใน 15 วัน', '#e07f1f')),
  ('rehab-false-claim-crime', 'fcxreport', (-20, 380), lambda: BG('outdoor', 'L') + big(policebox(124), 124, 1.0) + sign2(226, 'เจ้าหนี้รายอื่น', 'เป็นผู้เสียหาย', '#3d7ea6')),
  ('sme-rehab-stay-rules', 'smsfreeze', (-20, 380), lambda: BG('shop', 'R') + big(bigstop(226), 226, 1.1) + sign2(124, 'ศาลรับคำร้อง', 'พักหนี้ทันที', '#c0392b')),
- ('sme-rehab-stay-rules', 'smshire', (-20, 380), lambda: BG('warehouse', 'L') + big(lathe(126), 126, 1.15) + sign2(226, 'เครื่องเช่าซื้อ', 'ค้าง 2 งวดติด ยึดได้', '#e07f1f')),
+ ('sme-rehab-stay-rules', 'smshire', (-20, 380), lambda: BG('warehouse', 'L') + big(lathe2(126), 126, 1.15) + sign2(226, 'เครื่องเช่าซื้อ', 'ค้าง 2 งวดติด ยึดได้', '#e07f1f')),
  ('sme-rehab-stay-rules', 'smspay', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + moneybag(122, 116, 'จ่ายลับ') + label(154, 106, 'นอกแผน', bg='#c0392b', fg='#fff', fs=5.6), 132, 1.15) + sign2(226, 'จ่ายนอกการค้าปกติ', 'จำคุก ≤ 3 ปี', '#c0392b')),
  ('sme-plan-contents-approval', 'smpcheck', (-20, 380), lambda: BG('home', 'L') + big(daydial(128, '3', 'ปี', 146, '#2e8a6a'), 128, 1.35) + sign2(226, 'ระยะเวลาแผน', 'ไม่เกิน 3 ปี', '#2e8a6a')),
- ('sme-plan-contents-approval', 'smpcourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(226, 146, 70) + balance(226, 116), 226, 1.05) + sign2(124, 'เจ้าหนี้กลุ่มเดียวกัน', 'ต้องได้เท่ากัน', '#b8902a')),
+ ('sme-plan-contents-approval', 'smpcourt', (-20, 380), lambda: BG('court', 'R') + big(teaktable(226, 146, 70) + balance2(226, 116), 226, 1.05) + sign2(124, 'เจ้าหนี้กลุ่มเดียวกัน', 'ต้องได้เท่ากัน', '#b8902a')),
  ('sme-plan-contents-approval', 'smpobject', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(132, 146, 66) + doc2(124, 80, 'คำคัดค้านแผน', '#c0392b') + label(154, 106, '≥ 3 วัน', bg='#c0392b', fg='#fff', fs=6), 132, 1.12) + sign2(226, 'ค้านแผน', 'ก่อนนัดแรก ≥ 3 วัน', '#c0392b')),
  ('rehab-creditor-committee-court', 'ccxcommittee', (-20, 380), lambda: BG('condo', 'L') + big(roundtable2(118) + emptychairs(146, 1), 126, 1.05) + sign2(226, 'ตั้งกรรมการเจ้าหนี้', 'โต้แย้ง = เจ้าพนักงานชี้', '#7a5ab0')),
  ('rehab-creditor-committee-court', 'ccxhearing', (-20, 380), lambda: BG('court', 'R') + big(daydial(226, '3', 'วัน', 146, '#3d7ea6'), 226, 1.15) + sign2(124, 'แจ้งวันพิจารณา', 'ล่วงหน้า ≥ 3 วัน', '#3d7ea6')),
@@ -3243,7 +3288,7 @@ RECIPES[:0] = [
  ('rehab-missed-claim', 'rmsupply', (-20, 380), lambda: BG('outdoor', 'R') + big(van(218), 218, 1.0) + sign2(124, 'ส่งของหลังศาลสั่ง', 'ไม่ต้องยื่นขอรับชำระ', '#2e8a6a')),
  ('rehab-missed-claim', 'rmprep', (-20, 380), lambda: BG('office', 'L') + big(teaktable(132, 146, 66) + newspaper(120, 116, 'ประกาศ') + receiptlong(156, 116), 132, 1.12) + sign2(226, 'ดูประกาศ', 'แยกบิลก่อน–หลัง', '#3d7ea6')),
  ('rehab-claim-objection', 'rocount', (-20, 380), lambda: BG('gov', 'L') + big(daydial(128, '14', 'วัน', 146, '#e07f1f'), 128, 1.35) + sign2(226, 'โต้แย้งหนี้คนอื่น', 'ภายใน 14 วัน', '#e07f1f')),
- ('rehab-claim-objection', 'roresult', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + magnifier(218, 116), 218, 1.15) + sign2(124, 'มีคนโต้แย้ง', 'สอบสวนแล้วสั่ง', '#3d7ea6')),
+ ('rehab-claim-objection', 'roresult', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + magnifier2(218, 116), 218, 1.15) + sign2(124, 'มีคนโต้แย้ง', 'สอบสวนแล้วสั่ง', '#3d7ea6')),
  ('rehab-claim-objection', 'rosecured', (-20, 380), lambda: BG('home', 'L') + big(safe(126), 126, 1.05) + sign2(226, 'เจ้าหนี้มีประกัน', 'ไม่ยื่นก็ได้', '#2e8a6a')),
  ('rehab-planner-removal', 'prstall', (-20, 380), lambda: BG('outdoor', 'L') + big(shopclosed(124, 146, 84), 124, 1.0) + sign2(226, 'ไม่ทำตามแผน', 'ขอศาลปลดได้', '#c0392b')),
  ('rehab-planner-removal', 'prend', (-20, 380), lambda: BG('office', 'R') + big(teaktable(218, 146, 70) + nameplate(218, 116, 'ตำแหน่งว่าง'), 218, 1.15) + sign2(124, 'ตาย ลาออก ศาลปลด', 'พ้นตำแหน่ง', '#5a5f6a')),
