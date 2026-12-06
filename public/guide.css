@@ -4168,3 +4168,34 @@ html.gd-dark .sr-st.done { color: #6FD3A8; } html.gd-dark .sr-st.sv { color: #F2
   }
 }
 @keyframes srIn { from { opacity: 0; transform: translateY(10px); } }
+/* ===== v242 ผลค้นหา: กล่องสถานการณ์/ตัวบทแยกเอกลักษณ์ + ป้ายเหตุผลเงียบลง ===== */
+@media (min-width: 1024px) {
+  /* ป้ายเหตุผล: เด่นเฉพาะใบแรก ใบอื่นเป็นตัวหนังสือเบาๆ */
+  html body .gd-res .sr-list > .sr-card:not(:first-child) .sr-why { border-color: transparent !important; background: transparent !important; padding-left: 2px; color: var(--sx-mu) !important; font-weight: 600; }
+  html body .gd-res .sr-list > .sr-card:not(:first-child) .sr-why::before { color: #4FB38C; }
+  /* กล่องสถานการณ์ (คำถามในคู่มือ) */
+  html body .gd-res .sr-block { position: relative; overflow: hidden; padding: 18px 20px 20px !important;
+    background: radial-gradient(100% 120% at 100% 0%, rgba(120, 110, 255, .10), transparent 55%), var(--sx-c) !important; border-color: rgba(120, 130, 230, .22) !important; }
+  html body .gd-res .sr-block::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #7C83F5, rgba(124, 131, 245, .2)); }
+  html body .gd-res .sr-bh { display: flex; align-items: center; gap: 10px; border-bottom: 0 !important; padding-bottom: 4px !important; margin-bottom: 12px !important; }
+  html body .gd-res .sr-bh > span:first-child { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: rgba(124, 131, 245, .14); box-shadow: inset 0 0 0 1px rgba(124, 131, 245, .3); font-size: 16px; }
+  html body .gd-res .sr-bh small { font-size: 12px !important; }
+  html body .gd-res .sr-qa { gap: 10px !important; }
+  html body .gd-res .sr-qa a { position: relative; display: block; padding: 12px 38px 12px 44px !important; border: 1px solid var(--sx-ln) !important; background: var(--sx-chip) !important; text-decoration: none; }
+  html body .gd-res .sr-qa a::before { content: "Q"; position: absolute; left: 12px; top: 12px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; font: 800 11.5px/1 Georgia, serif; color: #fff; background: linear-gradient(135deg, #8E94FF, #5F67E0); }
+  html body .gd-res .sr-qa a::after { content: "→"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--sx-mu); transition: transform .2s, color .2s; }
+  html body .gd-res .sr-qa a:hover { border-color: rgba(124, 131, 245, .55) !important; background: rgba(124, 131, 245, .08) !important; }
+  html body .gd-res .sr-qa a:hover::after { transform: translate(3px, -50%); color: #8E94FF; }
+  html body .gd-res .sr-qa a b { font-size: 14px; line-height: 1.5; font-weight: 700; }
+  html body .gd-res .sr-qa a small { display: block; margin-top: 4px; font-size: 11.5px !important; opacity: .85; }
+  /* กล่องตัวบท: โทนทองแบบเอกสารกฎหมาย */
+  html body .gd-res .sr-block:has(.sr-law) { background: radial-gradient(100% 120% at 100% 0%, rgba(217, 154, 18, .10), transparent 55%), var(--sx-c) !important; border-color: rgba(217, 154, 18, .25) !important; }
+  html body .gd-res .sr-block:has(.sr-law)::before { background: linear-gradient(90deg, #E0B23C, rgba(224, 178, 60, .2)); }
+  html body .gd-res .sr-block:has(.sr-law) .sr-bh > span:first-child { background: rgba(217, 154, 18, .14); box-shadow: inset 0 0 0 1px rgba(217, 154, 18, .32); }
+  html body .gd-res .sr-law { gap: 8px !important; }
+  html body .gd-res .sr-lawi { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 3px; border-radius: 999px; border: 1px solid var(--sx-ln); background: var(--sx-chip); }
+  html body .gd-res .sr-lawi .gd-law { border: 0 !important; background: rgba(217, 154, 18, .14) !important; color: #9A6407 !important; font-weight: 800 !important; border-radius: 999px !important; }
+  html.gd-dark body .gd-res .sr-lawi .gd-law { color: #F2C14E !important; }
+  html body .gd-res .sr-lawi a { padding: 0 8px; font-size: 12px; font-weight: 700; color: var(--sx-mu); text-decoration: none; }
+  html body .gd-res .sr-lawi a:hover { color: #E8791A; }
+}
