@@ -818,3 +818,13 @@ html.lb-lib body .lb-gpop .lb-gpop-f, html.lb-lib body .lb-gpop .lb-gpop-b > p {
   html.lb-lib body .lb-s30 ol.lb-s30-top li:first-child a::before { content: "อ่านก่อน"; position: absolute; top: -8px; right: 12px; padding: 1px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #fff; background: #D4772E; }
   html.lb-lib body .lb-s30 ol.lb-s30-top li:first-child { margin-top: 6px !important; }
 }
+/* v71 อันดับมาตรา: เลขตัวพิมพ์ใหญ่ไม่มีวงกลม + เส้นแบ่งบาง แทนเหรียญ */
+@media (max-width: 760px) {
+  html.lb-lib body .lb-s30 ol.lb-s30-top a { grid-template-columns: 26px auto minmax(0, 1fr) auto 10px !important; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top .r, html.lb-lib body .lb-s30 ol.lb-s30-top li:nth-child(n) .r { width: auto !important; height: auto !important; padding: 0 8px 0 0 !important; border-radius: 0 !important; display: block !important; text-align: left;
+    background: none !important; box-shadow: none !important; border-right: 1px solid var(--s-ln); font: 800 20px/1 Georgia, 'Times New Roman', serif !important; color: var(--s-mu) !important; opacity: .55; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top li:nth-child(-n+3) .r { opacity: 1; color: #D4772E !important; }
+  html.lb-lib body .lb-s30 ol.lb-s30-top li:first-child .r { font-size: 24px !important; -webkit-text-fill-color: transparent; background: linear-gradient(160deg, #F5B565, #C2610F) !important; -webkit-background-clip: text !important; background-clip: text !important; }
+  html.gd-dark.lb-lib body .lb-s30 ol.lb-s30-top li:nth-child(-n+3) .r { color: #F2A04A !important; }
+  html.gd-dark.lb-lib body .lb-s30 ol.lb-s30-top li:first-child .r { background: linear-gradient(160deg, #FFD08A, #E8791A) !important; -webkit-background-clip: text !important; background-clip: text !important; }
+}
