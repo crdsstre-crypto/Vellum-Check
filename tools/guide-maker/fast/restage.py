@@ -5311,6 +5311,32 @@ RECIPES[:0] = [
  ('welfare-committee-50staff', 'w19clock', (-20, 380), lambda: BG('condo', 'L') + big(daydial(194, '3', 'เดือน', 146, '#7a5ab0'), 194, 0.95) + sign2(284, 'ประชุม', 'อย่างน้อยทุก 3 เดือน', '#7a5ab0')),
 ]
 
+# ชุด v105 (เรื่อง 114–120)
+RECIPES[:0] = [
+ ('employee-post-criticize-company', 'eppost', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'โพสต์ระบาย'), 124, 1.05) + sign2(226, 'โพสต์ว่าบริษัท', 'ความผิดดูที่ข้อความ', '#7a5ab0')),
+ ('employee-post-criticize-company', 'epdefame', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + megaphone(232, 118) + doc2(260, 88, 'ข่าวลือ', '#c0392b'), 240, 1.1) + sign2(124, 'กล่าวหาลอยๆ', 'เสี่ยงหมิ่นประมาท', '#c0392b')),
+ ('ordination-leave-pay-days', 'oltemple', (-20, 380), lambda: BG('outdoor', 'L') + big(temple(124) + label(124, 64, 'ลาบวช', bg='#e0a020', fg='#fff', fs=6.5), 124, 1.05) + sign2(226, 'ลากิจได้', 'อย่างน้อย 3 วัน', '#e0a020')),
+ ('ordination-leave-pay-days', 'olpay', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + almsbowl(230, 118) + label(256, 96, '3 วัน/ปี', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'จ่ายค่าจ้างเต็ม', 'ไม่เกิน 3 วัน/ปี', '#2e8a6a')),
+ ('employee-register-payslip-records', 'w18reg', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'ทะเบียนลูกจ้าง', '#3d7ea6') + label(146, 100, '15 วัน', bg='#3d7ea6', fg='#fff', fs=6.5), 124, 1.05) + sign2(226, 'ทำทะเบียนลูกจ้าง', 'ภายใน 15 วัน', '#3d7ea6')),
+ ('employee-register-payslip-records', 'w18slip', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + payslips(222, 118) + label(256, 96, 'เซ็นรับ', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'จ่ายเงิน', 'ต้องมีเอกสารให้เซ็น', '#2e8a6a')),
+ ('employee-register-payslip-records', 'w18box', (-20, 380), lambda: BG('warehouse', 'L') + big(archivebox(182) + archivebox(208, 146) + label(194, 112, 'เก็บ ≥ 2 ปี', bg='#7a5ab0', fg='#fff', fs=6), 194, 1.15) + sign2(284, 'เก็บเอกสาร', 'อย่างน้อย 2 ปี', '#7a5ab0')),
+ ('domestic-maid-verbal-hire', 'mdkitchen', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + wok(124, 118) + label(124, 84, 'ตกลงปากเปล่า', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'จ้างปากเปล่า', 'ก็เป็นสัญญาจ้าง', '#3d7ea6')),
+ ('domestic-maid-verbal-hire', 'mdnotice', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + bigcal(215, 74, 'เงินเดือน', ('30',)), 240, 1.05) + sign2(124, 'บอกเลิกก่อน', 'วันจ่ายเงินเดือน', '#e07f1f')),
+ ('social-security-fund-where-money-goes', 'sffund', (-20, 380), lambda: BG('gov', 'L') + big(safe(124) + label(124, 92, 'กองทุนประกันสังคม', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'เงินสมทบ', 'อยู่ในกองทุนประกันสังคม', '#3d7ea6')),
+ ('social-security-fund-where-money-goes', 'sfthree', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 64) + coinstacks(240, 118) + label(240, 90, 'ลูกจ้าง·นายจ้าง·รัฐ', bg='#2e8a6a', fg='#fff', fs=5.4), 240, 1.15) + sign2(124, 'สมทบ', '3 ฝ่าย', '#2e8a6a')),
+ ('labour-central-court-six-provinces', 'lccentral', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + thaimap(102, 64) + label(140, 74, 'ศาลแรงงานกลาง', bg='#3d7ea6', fg='#fff', fs=5.4), 124, 1.05) + sign2(226, 'ปทุมธานี', 'อยู่ศาลแรงงานกลาง', '#3d7ea6')),
+ ('labour-central-court-six-provinces', 'lchome', (-20, 380), lambda: BG('outdoor', 'R') + big(busstop(242) + label(242, 74, 'ศาลใกล้บ้าน', bg='#e07f1f', fg='#fff', fs=6), 242, 0.95) + sign2(124, 'ฟ้องศาลใกล้บ้าน', 'ต้องแสดงว่าสะดวก', '#e07f1f')),
+ ('child-residence-custody-stepparent', 'n55agree', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 64) + doc2(108, 86, 'บันทึกหย่า', '#7a5ab0') + doc2(140, 86, 'ลูกอยู่กับใคร', '#3d7ea6'), 124, 1.05) + sign2(226, 'หย่ายินยอม', 'เขียนตกลงเรื่องลูก', '#7a5ab0')),
+ ('labour-court-record-read-fingerprint', 'lrread', (-20, 380), lambda: BG('court', 'L') + big(teaktable(124, 146, 60) + doc2(112, 86, 'บันทึกคำเบิกความ', '#3d7ea6') + label(146, 100, 'อ่านให้ฟัง', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.05) + sign2(226, 'ขอให้', 'อ่านบันทึกให้ฟัง', '#3d7ea6')),
+ ('labour-court-record-read-fingerprint', 'lrfix', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + doc2(230, 86, 'บันทึก', '#e07f1f') + magnifier2(258, 118, 'ไม่ตรง'), 240, 1.05) + sign2(124, 'ไม่ตรง', 'ขอแก้ก่อนลงชื่อ', '#e07f1f')),
+ ('child-out-of-wedlock-claim-father-house', 'n54sold', (-20, 380), lambda: BG('outdoor', 'R') + big(bungalow(240) + shield(276, 104, '#2e8a6a') + label(240, 60, 'ซื้อสุจริต', bg='#2e8a6a', fg='#fff', fs=6), 244, 0.95) + sign2(124, 'คนซื้อสุจริต', 'ไม่ถูกกระทบ', '#2e8a6a')),
+ ('child-out-of-wedlock-claim-father-house', 'n54proof', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(194, 146, 64) + doc2(194, 92, 'หนังสือรับรองบุตร', '#3d7ea6'), 194, 0.9) + sign2(284, 'มีเอกสารของพ่อ', 'ถือว่าเป็นลูก', '#3d7ea6')),
+ ('labour-witness-summons-self-serve', 'lwcourt', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(124, 146, 60) + lawbooks(124, 118) + label(124, 82, 'ป.วิ.แพ่ง', bg='#7a5ab0', fg='#fff', fs=6.5), 124, 1.15) + sign2(226, 'ศาลแรงงาน', 'ใช้ ป.วิ.แพ่งได้', '#7a5ab0')),
+ ('labour-witness-summons-self-serve', 'lwdaylight', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 60) + govenvelope(230, 118) + label(256, 96, 'กลางวันเท่านั้น', bg='#e07f1f', fg='#fff', fs=5.6), 240, 1.15) + sign2(124, 'ส่งหมายพยาน', 'ตอนกลางวันเท่านั้น', '#e07f1f')),
+ ('buy-house-owned-by-minor-court-permission', 'n53sell', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(124, 146, 60) + pinkbook(112, 118) + gavel(146, 118) + label(124, 84, 'ศาลอนุญาต', bg='#c0392b', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ขายบ้านของเด็ก', 'ต้องให้ศาลอนุญาต', '#c0392b')),
+ ('buy-house-owned-by-minor-court-permission', 'n53buyer', (-20, 380), lambda: BG('court', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'คำสั่งศาล', '#2e8a6a') + magnifier2(214, 118, 'ขอดู'), 194, 0.9) + sign2(284, 'ซื้อบ้านของเด็ก', 'ขอดูคำสั่งศาล', '#2e8a6a')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

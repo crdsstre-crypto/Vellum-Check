@@ -82,8 +82,8 @@
       "panel": {
         "scene": "n53buyer",
         "mood": "thumb+firm+clip+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ซื้อบ้านเด็ก **ขอดูคำสั่งศาล**"
       },
       "items": [
