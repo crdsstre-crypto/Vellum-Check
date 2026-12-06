@@ -991,3 +991,36 @@ html.lb-lib body .lb-fnpop .fnp-k.ed { background: #3F74D6; } html.lb-lib body .
 html.lb-lib body .lb-fnpop .fnp-y { padding: 1px 9px; border-radius: 8px; font-size: 12px; font-weight: 800; color: #9A6C10; background: rgba(242, 200, 100, .22); border: 1px solid rgba(201, 154, 58, .35); }
 html.gd-dark.lb-lib body .lb-fnpop .fnp-y { color: #F2C873; background: rgba(242, 200, 100, .1); }
 html.lb-lib body .lb-fnpop .fnp-h span { display: none; }
+/* ===== v86 แถบเครื่องมืออ่าน (มือถือ): ปุ่มชุดเดียวกัน ไอคอนเส้นวาดเอง ช่องไปที่มาตราเรียบ ===== */
+@media (max-width: 760px) {
+  html.lb-lib body .lb-acts { gap: 7px !important; padding: 8px 10px !important; }
+  html.lb-lib body .lb-acts .lb-btn { width: 42px; height: 42px; min-width: 42px; padding: 0 !important; display: grid !important; place-items: center; border-radius: 14px !important; font-size: 0 !important;
+    border: 1px solid rgba(160, 175, 220, .18) !important; background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)) !important; color: #F2A04A !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 6px 14px -10px rgba(0, 0, 0, .7) !important; transition: transform .15s, background .15s, border-color .15s; }
+  html.lb-lib body .lb-acts .lb-btn:active { transform: scale(.94); }
+  html.lb-lib body .lb-acts .lb-btn svg { width: 20px !important; height: 20px !important; stroke-width: 2.1; }
+  html.lb-lib body .lb-acts .lb-btn > span { display: none !important; }
+  html.lb-lib body .lb-acts .lb-aabtn b { font: 800 17px/1 Georgia, 'Times New Roman', serif !important; color: inherit; letter-spacing: -.02em; }
+  html.lb-lib body .lb-acts .lb-btn[aria-expanded="true"], html.lb-lib body .lb-acts .lb-savelaw[aria-pressed="true"] { color: #fff !important; border-color: transparent !important; background: linear-gradient(145deg, #E08A3C, #B65A17) !important; }
+  html.lb-lib body .lb-acts .lb-savelaw[aria-pressed="true"] svg { fill: currentColor; }
+  /* สารบัญ: ปุ่มกว้างมีคำ */
+  html.lb-lib body .lb-acts .lb-tocbtn { width: auto; padding: 0 13px 0 11px !important; display: inline-flex !important; gap: 6px; font-size: 13.5px !important; font-weight: 800; color: #E7ECF3 !important; }
+  html.lb-lib body .lb-acts .lb-tocbtn svg { color: #F2A04A; width: 18px !important; height: 18px !important; }
+  /* ไปที่มาตรา */
+  html.lb-lib body .lb-acts .lb-jump { flex: 1; min-width: 0; height: 42px; display: flex !important; align-items: center; padding: 0 4px 0 12px !important; border-radius: 14px !important; overflow: hidden;
+    border: 1px solid rgba(160, 175, 220, .18) !important; background: rgba(255, 255, 255, .03) !important; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .25); }
+  html.lb-lib body .lb-acts .lb-jump:focus-within { border-color: rgba(242, 154, 62, .6) !important; box-shadow: 0 0 0 3px rgba(242, 154, 62, .15) !important; }
+  html.lb-lib body .lb-acts .lb-jump label { flex: none; font-size: 11.5px !important; font-weight: 700; color: #8E9AB5 !important; white-space: nowrap; }
+  html.lb-lib body .lb-acts .lb-jump input { flex: 1; min-width: 0; width: 100%; height: 100%; padding: 0 6px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; font-size: 15px !important; font-weight: 800; color: #F1F4FA !important; }
+  html.lb-lib body .lb-acts .lb-jump button { flex: none; width: 34px !important; height: 34px !important; min-width: 0; padding: 0 !important; display: grid; place-items: center; border-radius: 11px !important; border: 0 !important;
+    color: #fff !important; background: linear-gradient(145deg, #E08A3C, #B65A17) !important; box-shadow: 0 4px 10px -4px rgba(180, 90, 20, .8) !important; }
+  html.lb-lib body .lb-acts .lb-jump button svg { width: 18px; height: 18px; stroke-width: 2.6; }
+  /* ธีมสว่าง */
+  html.lb-lib:not(.gd-dark) body .lb-acts .lb-btn { border-color: #EADFCF !important; background: linear-gradient(160deg, #FFFFFF, #FFF8EE) !important; color: #C2610F !important; box-shadow: 0 6px 14px -10px rgba(150, 90, 20, .45) !important; }
+  html.lb-lib:not(.gd-dark) body .lb-acts .lb-tocbtn { color: #3A2E1E !important; }
+  html.lb-lib:not(.gd-dark) body .lb-acts .lb-tocbtn svg { color: #C2610F; }
+  html.lb-lib:not(.gd-dark) body .lb-acts .lb-jump { border-color: #EADFCF !important; background: #fff !important; box-shadow: inset 0 1px 3px rgba(150, 90, 20, .08); }
+  html.lb-lib:not(.gd-dark) body .lb-acts .lb-jump label { color: #8A7A62 !important; } html.lb-lib:not(.gd-dark) body .lb-acts .lb-jump input { color: #18233A !important; }
+}
+@media (max-width: 760px) { html.lb-lib body .lb-acts .lb-jump label { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } html.lb-lib body .lb-acts .lb-jump { padding-left: 6px !important; } html.lb-lib body .lb-acts .lb-jump input { font-size: 14px !important; } html.lb-lib body .lb-acts .lb-jump input::placeholder { font-weight: 600; color: #8E9AB5; opacity: 1; } html.lb-lib:not(.gd-dark) body .lb-acts .lb-jump input::placeholder { color: #9A8C78; } }
+@media (max-width: 760px) { html.lb-lib body .lb-acts .lb-btn:not(.lb-tocbtn) { width: 38px; min-width: 38px; height: 40px; border-radius: 12px !important; } html.lb-lib body .lb-acts .lb-jump, html.lb-lib body .lb-acts .lb-tocbtn { height: 40px; } html.lb-lib body .lb-acts { gap: 6px !important; } }

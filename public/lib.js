@@ -519,8 +519,8 @@
       </header>
         <div class="lb-acts" data-acts>
           <button type="button" class="lb-btn lb-tocbtn" data-tocbtn>${ic('<path d="M4 6h16M4 12h16M4 18h10"/>')}สารบัญ</button>
-          <form class="lb-jump" data-jump><label for="jump">ไปที่มาตรา</label><input id="jump" name="n" inputmode="numeric" placeholder="420" maxlength="12" autocomplete="off"><button type="submit" aria-label="ไป">›</button></form>
-          <button type="button" class="lb-btn lb-findbtn" data-findbtn aria-expanded="false">🔎<span>ค้นในฉบับนี้</span></button>
+          <form class="lb-jump" data-jump><label for="jump">ไปที่มาตรา</label><input id="jump" name="n" inputmode="numeric" placeholder="420" maxlength="12" autocomplete="off"><button type="submit" aria-label="ไป">${ic('<path d="M9 6l6 6-6 6"/>')}</button></form>
+          <button type="button" class="lb-btn lb-findbtn" data-findbtn aria-expanded="false" aria-label="ค้นในฉบับนี้">${ic('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')}<span>ค้นในฉบับนี้</span></button>
           <button type="button" class="lb-btn lb-aabtn" data-aabtn aria-expanded="false" aria-label="ปรับการอ่าน"><b>Aa</b><span>ปรับการอ่าน</span></button>
           <button type="button" class="lb-btn lb-savelaw" data-savelaw aria-pressed="false">${ic('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>')}<span>บันทึกกฎหมายนี้</span></button>
         </div>
@@ -555,7 +555,7 @@
     prettyToc(tocEl, law.title); arabize(tocEl);
     const keyOrd = new Map(toc.keys);
     { const nums = toc.keys.map(([k]) => String(k)).filter(k => /^\d+$/.test(k)).map(Number); cur.secRange = nums.length ? [Math.min(...nums), Math.max(...nums)] : null;
-      const ji = $main.querySelector('#jump'); if (ji) ji.placeholder = cur.secRange ? `${cur.secRange[0]}–${cur.secRange[1]}` : 'เลขมาตรา'; }
+      const ji = $main.querySelector('#jump'); if (ji) ji.placeholder = (innerWidth <= 760 ? 'ม. ' : '') + (cur.secRange ? `${cur.secRange[0]}–${cur.secRange[1]}` : 'เลขมาตรา'); }
     cur.ensureOrd = ord => ensure(ord);
     sum30Basic(law, v, toc);
     // Back/Forward ภายในกฎหมายฉบับเดิม: เลื่อนไปมาตราตามประวัติ ไม่ต้องโหลดหน้าใหม่
