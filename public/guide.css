@@ -4249,3 +4249,12 @@ html.gd-dark .sr-end { color: #F1F4FA; border-color: rgba(242, 154, 62, .35); ba
 html.gd-dark .sr-end-t small { color: #8E9AB5; }
 html.gd-dark .sr-end-a .sr-chip { background: rgba(255, 255, 255, .05); border-color: rgba(160, 175, 220, .2); color: #C7D0E2; }
 @media (max-width: 640px) { .sr-end { flex-direction: column; text-align: center; } .sr-end-a { justify-content: center; } .sr-end-cta { margin: 4px auto 0; } }
+/* v246 แก้: ปุ่มกลับขึ้นบนตรงแนวกับปุ่มสลับรูปแบบ / ภาพย่อไม่หดตอนชี้เมาส์ */
+@media (min-width: 1024px) {
+  .sr-top-btn { width: 52px; height: 52px; right: 28px; bottom: 92px; }
+  body:has(.gd-lay-t.is-mini) .sr-top-btn { right: max(14px, env(safe-area-inset-right)); }
+  body:not(:has(.gd-lay-t.on)) .sr-top-btn { bottom: 28px; }
+  html body .gd-res .sr-card:hover .sr-thumb .sr-timg { transform: scale(.76) !important; transform-origin: 0 0 !important; }
+  html body .gd-res .sr-list > .sr-card:first-child:hover .sr-thumb .sr-timg { transform: scale(.94) !important; }
+  html body .gd-res .sr-thumb { overflow: hidden !important; }
+}
