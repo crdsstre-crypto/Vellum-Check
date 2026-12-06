@@ -93,8 +93,8 @@
       "panel": {
         "scene": "ccsettle",
         "mood": "cross+smile+phone+hop",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ยอมความในศาล **อุทธรณ์ได้น้อยมาก**"
       },
       "items": [

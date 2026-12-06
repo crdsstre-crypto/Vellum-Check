@@ -125,8 +125,8 @@
       "panel": {
         "scene": "b22minor",
         "mood": "nod+worried+gift+tiptoe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ขายสิทธิมรดกล่วงหน้า → **ไม่ได้**"
       },
       "items": [

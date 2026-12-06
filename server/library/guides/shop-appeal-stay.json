@@ -93,8 +93,8 @@
       "panel": {
         "scene": "ascondition",
         "mood": "bow+laugh+phone+shake",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ทุเลาได้ แต่ **ห้ามยักย้ายทรัพย์**"
       },
       "items": [

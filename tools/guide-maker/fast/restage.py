@@ -4939,6 +4939,36 @@ RECIPES[:0] = [
  ('court-fee-exemption', 'fwdecide', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + gavel(122, 116) + piechart(146, 82, 30, 26), 132, 1.05) + sign2(226, 'ศาลยกเว้น', 'ทั้งหมดหรือบางส่วน', '#2e8a6a')),
 ]
 
+# ชุด v92 (เรื่อง 157–159)
+def consignshelf(x, y=146):
+    return groceryshelf(x, y) + f'<rect x="{x-30}" y="{y-96}" width="60" height="12" rx="2" fill="#2e8a6a"/><text x="{x}" y="{y-87}" font-size="6" text-anchor="middle" fill="#fff" font-weight="700">ของฝากขาย</text>'
+RECIPES[:0] = [
+ ('estate-debt-creditor-heirs-pay', 'b24claim', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + bigregister(230, 120) + receiptlong(258, 120), 240, 1.05) + sign2(124, 'ทายาท', 'ต้องบอกทรัพย์ + หนี้', '#3d7ea6')),
+ ('estate-debt-creditor-heirs-pay', 'b24order', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + coinstacks(114, 120) + label(140, 104, '≤ ที่ได้', bg='#2e8a6a', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'หลังแบ่งมรดก', 'จ่ายไม่เกินที่ได้รับ', '#2e8a6a')),
+ ('estate-debt-creditor-heirs-pay', 'b24sell', (-20, 380), lambda: BG('outdoor', 'L') + big(usedcar(108, 146, '#5a8ac8') + label(108, 92, '1', bg='#e07f1f', fg='#fff', fs=8), 108, 0.9) + sign2(226, 'ขายใช้หนี้', 'รถก่อน บ้านทีหลัง', '#e07f1f')),
+ ('will-change-sold-asset-heir-died', 'b23revoke', (-20, 380), lambda: BG('home', 'R') + big(teaktable(240, 146, 60) + doc2(228, 86, 'ฉบับ 1', '#7a5ab0') + doc2(254, 86, 'ฉบับ 2', '#7a5ab0'), 240, 1.0) + sign2(124, 'มี 2 ฉบับ', 'ต้องเพิกถอนทั้งคู่', '#7a5ab0')),
+ ('will-change-sold-asset-heir-died', 'b23sold', (-20, 380), lambda: BG('outdoor', 'L') + big(auctionsign(124), 124, 1.05) + sign2(226, 'ขายทรัพย์นั้นไปแล้ว', 'ข้อนั้นถูกถอน', '#e07f1f')),
+ ('will-change-sold-asset-heir-died', 'b23lapse', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + tombstone_frame(116, 120) + doc2(140, 90, 'ตกไป', '#5a5f6a'), 124, 1.05) + sign2(226, 'ผู้รับตายก่อน', 'ข้อนั้นตกไป', '#5a5f6a')),
+ ('shop-appeal-stay', 'asdeadline', (-20, 380), lambda: BG('court', 'L') + big(daydial(124, '1', 'เดือน', 146, '#3d7ea6'), 124, 1.1) + sign2(226, 'อ่านคำพิพากษาแล้ว', 'อุทธรณ์ใน 1 เดือน', '#3d7ea6')),
+ ('shop-appeal-stay', 'asstay', (-20, 380), lambda: BG('court', 'R') + big(bigstop(244, 146, 'ทุเลา'), 244, 0.9) + sign2(124, 'ยื่นคำขอ', 'ทุเลาการบังคับคดี', '#e07f1f')),
+ ('shop-appeal-stay', 'ascondition', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + lockedfile(132, 116), 132, 1.2) + sign2(226, 'ได้ทุเลาแล้ว', 'ห้ามยักย้ายทรัพย์', '#c0392b')),
+ ('small-claims-shop', 'scwhat', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(132, 146, 66) + receiptlong(122, 116) + label(154, 104, '32,000', bg='#e07f1f', fg='#fff', fs=6), 132, 1.15) + sign2(226, 'ค้างไม่ถึง 4 หมื่น', 'เป็นคดีมโนสาเร่', '#e07f1f')),
+ ('small-claims-shop', 'scoral', (-20, 380), lambda: BG('court', 'R') + big(podiummic(234), 240, 1.0) + sign2(124, 'ฟ้องด้วยวาจา', 'ได้', '#2e8a6a')),
+ ('small-claims-shop', 'scday', (-20, 380), lambda: BG('court', 'L') + big(daydial(124, '1', 'นัด', 146, '#2e8a6a'), 124, 1.1) + sign2(226, 'จบได้', 'ในวันนัดเดียว', '#2e8a6a')),
+ ('seized-goods-not-debtors', 'sgseize', (-20, 380), lambda: BG('shop', 'L') + big(consignshelf(126), 126, 0.95) + sign2(226, 'ของฝากขาย', 'ไม่ใช่ของลูกหนี้', '#2e8a6a')),
+ ('seized-goods-not-debtors', 'sgdeadline', (-20, 380), lambda: BG('court', 'R') + big(daydial(240, '60', 'วัน', 146, '#c0392b'), 240, 1.05) + sign2(124, 'ร้องขัดทรัพย์', 'ภายใน 60 วัน', '#c0392b')),
+ ('seized-goods-not-debtors', 'sggarnish', (-20, 380), lambda: BG('office', 'L') + big(daydial(124, '15', 'วัน', 146, '#e07f1f'), 124, 1.1) + sign2(226, 'ถูกอายัดผิดคน', 'คัดค้านใน 15 วัน', '#e07f1f')),
+ ('renounce-inheritance-creditors', 'b22creditor', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + gavel(230, 120) + torndoc(258, 120), 240, 1.1) + sign2(124, 'สละหนีเจ้าหนี้', 'เจ้าหนี้เพิกถอนได้', '#c0392b')),
+ ('renounce-inheritance-creditors', 'b22partial', (-20, 380), lambda: BG('gov', 'L') + big(bigstop(124, 146, 'ถอนไม่ได้'), 124, 0.95) + sign2(226, 'สละบางส่วนไม่ได้', 'และถอนคืนไม่ได้', '#e07f1f')),
+ ('renounce-inheritance-creditors', 'b22minor', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + doc2(124, 90, 'ขายสิทธิมรดก', '#c0392b') + label(124, 76, 'ห้าม', bg='#c0392b', fg='#fff', fs=7), 124, 1.05) + sign2(226, 'ขายสิทธิมรดกล่วงหน้า', 'ทำไม่ได้', '#c0392b')),
+]
+
+RECIPES[:0] = [
+ ('shop-counterclaim-settle', 'ccanswer', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + swaparrows(132, 116), 132, 1.25) + sign2(226, 'เขาก็ค้างร้าน', 'ฟ้องแย้งได้เลย', '#2e8a6a')),
+ ('shop-counterclaim-settle', 'ccamend', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 62) + doc2(232, 84, 'แก้คำให้การ', '#3d7ea6') + stamp(258, 116, '#3d7ea6'), 240, 1.05) + sign2(124, 'แก้คำให้การ', 'เพิ่มข้อต่อสู้ได้', '#3d7ea6')),
+ ('shop-counterclaim-settle', 'ccsettle', (-20, 380), lambda: BG('court', 'L') + big(teaktable(132, 146, 66) + handshake2(122, 116) + gavel(160, 116), 132, 1.05) + sign2(226, 'ยอมความในศาล', 'อุทธรณ์ได้น้อยมาก', '#e07f1f')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
