@@ -77,8 +77,8 @@
       "panel": {
         "scene": "n21court",
         "mood": "up+laugh+cal+spin",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ถูกแย่ง **ฟ้องเอาคืนภายใน 1 ปี**"
       },
       "items": [

@@ -104,8 +104,8 @@
       "panel": {
         "scene": "shrepeat",
         "mood": "thumb+firm+sign+bob",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ผิดซ้ำใน 5 ปี **โทษสองเท่า**"
       },
       "items": [

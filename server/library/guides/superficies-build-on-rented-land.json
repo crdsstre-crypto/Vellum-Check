@@ -77,8 +77,8 @@
       "panel": {
         "scene": "n19end",
         "mood": "point+firm+sign+sway",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "หมดสิทธิ **รื้อหรือขายให้เขา**"
       },
       "items": [
