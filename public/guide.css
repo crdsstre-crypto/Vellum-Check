@@ -3874,3 +3874,12 @@ html.gd-dark body .gd-hlq .gd-hl, .gd-sheet.sx.dark .gd-hlq .gd-hl { color: #FFE
 .gd-sheet.sx .gd-sbtns { border-top: 1px solid var(--sx-ln2); }
 .gd-sheet.sx .gd-sbtns .p { background: linear-gradient(135deg, #FFB25E, #E8791A) !important; border-color: transparent !important; color: #2A1606 !important; font-weight: 800; }
 .gd-sheet.sx .gd-sbtns .sx-pdfb { font-weight: 700; border: 1px solid var(--sx-ln2) !important; }
+/* v226 ปุ่มในการ์ดเอกสาร/ท้ายแผ่นตัวบท: สีเด่น ไม่กลืนพื้น */
+html body .gd-sheet.sx .sx-dbtn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px !important; border-radius: 999px !important; font-weight: 700 !important; text-decoration: none;
+  background: #EAF2FF !important; color: #1D4F91 !important; border: 1px solid #B9D0F2 !important; box-shadow: 0 2px 6px -3px rgba(29, 79, 145, .4); transition: transform .15s, filter .15s; }
+html body .gd-sheet.sx .sx-dbtn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+html body .gd-sheet.sx .sx-dbtn.p, html body .gd-sheet.sx a.sx-dbtn[href*="law-print"] { background: linear-gradient(135deg, #FFB25E, #E8791A) !important; color: #2A1606 !important; border-color: transparent !important; box-shadow: 0 6px 14px -6px rgba(232, 121, 26, .7); }
+html.gd-dark body .gd-sheet.sx .sx-dbtn, html body .gd-sheet.sx.dark .sx-dbtn { background: #24467A !important; color: #fff !important; border-color: #3E6AAE !important; }
+html.gd-dark body .gd-sheet.sx .sx-dbtn.p, html.gd-dark body .gd-sheet.sx a.sx-dbtn[href*="law-print"], html body .gd-sheet.sx.dark .sx-dbtn.p, html body .gd-sheet.sx.dark a.sx-dbtn[href*="law-print"] { background: linear-gradient(135deg, #FFC27A, #E8791A) !important; color: #2A1606 !important; border-color: transparent !important; }
+html body .gd-sheet.sx .gd-sbtns a.p, html.gd-dark body .gd-sheet.sx .gd-sbtns a.p, html body .gd-sheet.sx.dark .gd-sbtns a.p { background: linear-gradient(135deg, #FFB25E, #E8791A) !important; border: 0 !important; color: #2A1606 !important; font-weight: 800 !important; opacity: 1 !important; }
+html.gd-dark body .gd-sheet.sx .gd-sbtns .sx-pdfb, html body .gd-sheet.sx.dark .gd-sbtns .sx-pdfb { background: #24467A !important; color: #fff !important; border: 1px solid #3E6AAE !important; font-weight: 800 !important; }
