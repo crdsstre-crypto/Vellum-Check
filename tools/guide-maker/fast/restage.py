@@ -5518,6 +5518,34 @@ RECIPES[:0] = [
  ('work-rules-handbook-10staff', 'w17ten', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(194, 146, 64) + megaphone(190, 118), 194, 0.9) + sign2(284, 'แก้ข้อบังคับ', 'ต้องประกาศ', '#e07f1f')),
 ]
 
+# ชุด v112 (เรื่อง 82–84)
+RECIPES[:0] = [
+ ('quit-job-section39-ends-when', 'w17miss', (-20, 380), lambda: BG('gov', 'R') + big(daydial(240, '3', 'เดือน', 146, '#c0392b'), 240, 1.05) + sign2(124, 'ขาดส่ง 3 เดือนติด', 'มาตรา 39 สิ้นสุด', '#c0392b')),
+ ('quit-job-section39-ends-when', 'w17flood', (-20, 380), lambda: BG('outdoor', 'L') + big(flooded_shop(84) + label(124, 70, 'ขอขยาย 15 วัน', bg='#3d7ea6', fg='#fff', fs=6), 124, 0.95) + sign2(226, 'มีเหตุจำเป็น', 'ขอขยายใน 15 วัน', '#3d7ea6')),
+ ('e-signature-otp-shared-contract-misuse', 'f49otp', (-20, 380), lambda: BG('condo', 'L') + big(teaktable(124, 146, 60) + bigphone2(124, 118, 'OTP 482913'), 124, 1.05) + sign2(226, 'OTP หลุด', 'แจ้งผู้ให้บริการทันที', '#c0392b')),
+ ('e-signature-otp-shared-contract-misuse', 'f49partner', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + lockedfile(240, 118) + label(240, 82, 'ห้ามคนอื่นใช้', bg='#e07f1f', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ต้องระวัง', 'ไม่ให้คนอื่นใช้', '#e07f1f')),
+ ('e-signature-otp-shared-contract-misuse', 'f49proof', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(194, 146, 64) + doc2(180, 92, 'ลายเซ็นอิเล็กฯ', '#3d7ea6') + stamp(214, 116, '#3d7ea6'), 194, 0.9) + sign2(284, 'ต้องระบุตัวได้', 'จึงเป็นลายเซ็น', '#3d7ea6')),
+ ('divorce-grounds-court-one-year', 'o49affair', (-20, 380), lambda: BG('home', 'L') + big(daydial(124, '1', 'ปี', 146, '#c0392b'), 124, 1.1) + sign2(226, 'คู่สมรสมีชู้', 'ฟ้องใน 1 ปีนับแต่รู้', '#c0392b')),
+ ('divorce-grounds-court-one-year', 'o49apart', (-20, 380), lambda: BG('condo', 'R') + big(splithouse(242, 146, 'อยู่คนละที่', '3 ปี+'), 242, 0.95) + sign2(124, 'แยกกันอยู่เกิน 3 ปี', 'ฟ้องหย่าได้', '#7a5ab0')),
+ ('condo-upstairs-leak-who-pays', 'cuclaim', (-20, 380), lambda: BG('kitchen', 'R') + big(leakstain(236, 70) + pail(232) + doc2(262, 96, 'รายงานนิติ', '#3d7ea6'), 244, 1.15) + sign2(124, 'ขอรายงานสาเหตุ', 'จากนิติบุคคล', '#3d7ea6')),
+ ('adverse-possession-10-years', 'n23farm', (-20, 380), lambda: BG('outdoor', 'L') + big(ricefield2(124) + label(124, 92, 'ครบ 10 ปี', bg='#2e8a6a', fg='#fff', fs=6.5), 124, 1.05) + sign2(226, 'ครอบครองโดยสงบ', 'ครบ 10 ปี', '#2e8a6a')),
+ ('adverse-possession-10-years', 'n23relay', (-20, 380), lambda: BG('outdoor', 'R') + big(teaktable(240, 146, 64) + swaparrows(240, 118) + label(240, 84, 'นับเวลารวมได้', bg='#3d7ea6', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ซื้อต่อจากคนเดิม', 'นับเวลารวมได้', '#3d7ea6')),
+ ('romance-scam-online-lover-transfer', 'f48parcel', (-20, 380), lambda: BG('warehouse', 'L') + big(sealedcrates(90) + label(124, 104, 'ภาษีพัสดุปลอม', bg='#c0392b', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'เรียกภาษีพัสดุปลอม', 'ฉ้อโกง', '#c0392b')),
+ ('romance-scam-online-lover-transfer', 'f48profile', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(240, 146, 60) + photoframe_bw(232, 84) + label(258, 100, 'รูปคนอื่น', bg='#c0392b', fg='#fff', fs=6), 240, 1.1) + sign2(124, 'ใช้รูปคนอื่น', 'โทษหนักขึ้น', '#c0392b')),
+ ('romance-scam-online-lover-transfer', 'f48report', (-20, 380), lambda: BG('court', 'L') + big(daydial(194, '3', 'เดือน', 146, '#e07f1f'), 194, 0.9) + sign2(284, 'ความผิดยอมความได้', 'ร้องทุกข์ใน 3 เดือน', '#e07f1f')),
+ ('outsource-equal-benefits', 'w16badge', (-20, 380), lambda: BG('warehouse', 'L') + big(teaktable(124, 146, 60) + hardhat(116, 118) + label(140, 92, 'นายจ้าง = โรงงาน', bg='#3d7ea6', fg='#fff', fs=5.6), 124, 1.15) + sign2(226, 'ทำงานในสายผลิต', 'โรงงานคือนายจ้าง', '#3d7ea6')),
+ ('outsource-equal-benefits', 'w16canteen', (-20, 380), lambda: BG('kitchen', 'R') + big(teaktable(240, 146, 64) + bowls(230, 116, 2) + label(240, 88, 'ได้เท่ากัน', bg='#2e8a6a', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'งานเดียวกัน', 'สวัสดิการต้องเป็นธรรม', '#2e8a6a')),
+ ('landlord-enters-room-no-notice', 'leletter', (-20, 380), lambda: BG('condo', 'R') + big(teaktable(240, 146, 60) + bigphone2(240, 118, 'ภาพกล้อง 14:05'), 240, 1.05) + sign2(124, 'เก็บหลักฐาน', 'ภาพจากกล้อง', '#3d7ea6')),
+ ('engagement-broken-ring-dowry-return', 'o48groom', (-20, 380), lambda: BG('home', 'L') + big(teaktable(124, 146, 60) + jewelbox(112, 118) + rings(142, 118) + label(124, 86, 'ไม่ต้องคืน', bg='#7a5ab0', fg='#fff', fs=6), 124, 1.2) + sign2(226, 'ฝ่ายชายผิดสัญญา', 'ของหมั้นไม่ต้องคืน', '#7a5ab0')),
+ ('co-owned-land-sell-partition', 'n22siblings', (-20, 380), lambda: BG('office', 'L') + big(teaktable(124, 146, 60) + pinkbook(116, 118) + label(142, 92, 'ชื่อ 3 คน', bg='#3d7ea6', fg='#fff', fs=6), 124, 1.15) + sign2(226, 'ชื่อร่วมในโฉนด', 'สันนิษฐานว่าเท่ากัน', '#3d7ea6')),
+ ('co-owned-land-sell-partition', 'n22sell', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(240, 146, 60) + pinkbook(230, 118) + doc2(258, 88, 'ทุกคนยินยอม', '#e07f1f'), 240, 1.1) + sign2(124, 'ขายทั้งแปลง', 'ต้องยินยอมทุกคน', '#e07f1f')),
+ ('co-owned-land-sell-partition', 'n22split', (-20, 380), lambda: BG('shop', 'L') + big(threeplots(194), 194, 0.8) + sign2(284, 'อยากแยกส่วน', 'เรียกให้แบ่งได้', '#2e8a6a')),
+ ('seller-died-before-land-transfer', 'o47heirs', (-20, 380), lambda: BG('court', 'R') + big(teaktable(240, 146, 60) + pinkbook(230, 118) + gavel(258, 118) + label(240, 86, 'บังคับโอน', bg='#3d7ea6', fg='#fff', fs=6), 240, 1.15) + sign2(124, 'ทายาทไม่ยอมโอน', 'ขอศาลบังคับได้', '#3d7ea6')),
+ ('retirement-severance-age60', 'w15cake', (-20, 380), lambda: BG('kitchen', 'L') + big(teaktable(124, 146, 60) + birthdaycake(114, 118, '60') + coinstacks(146, 118), 124, 1.15) + sign2(226, 'เกษียณ', 'ได้ค่าชดเชย', '#2e8a6a')),
+ ('retirement-severance-age60', 'w15letter', (-20, 380), lambda: BG('office', 'R') + big(teaktable(240, 146, 60) + doc2(232, 86, 'ขอเกษียณ', '#3d7ea6') + label(258, 100, 'อายุ 60', bg='#3d7ea6', fg='#fff', fs=6.5), 240, 1.05) + sign2(124, 'อายุครบ 60', 'ขอเกษียณเองได้', '#3d7ea6')),
+ ('retirement-severance-age60', 'w15money', (-20, 380), lambda: BG('home', 'L') + big(teaktable(194, 146, 64) + birthdaycake(186, 118, '60') + label(214, 100, 'ขอได้', bg='#2e8a6a', fg='#fff', fs=6.5), 194, 0.95) + sign2(284, 'กำหนดเกษียณเกิน 60', 'ขอที่ 60 ได้', '#3d7ea6')),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 

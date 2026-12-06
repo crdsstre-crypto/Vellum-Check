@@ -82,8 +82,8 @@
       "panel": {
         "scene": "f49proof",
         "mood": "palm+think+mag+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ต้องระบุตัวได้ **จึงเป็นลายเซ็น**"
       },
       "items": [

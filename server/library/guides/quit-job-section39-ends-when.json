@@ -115,8 +115,8 @@
       "panel": {
         "scene": "w17flood",
         "mood": "fold+alert+phone+stomp",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "เหตุจำเป็น → **ขอขยายใน 15 วัน**"
       },
       "items": [

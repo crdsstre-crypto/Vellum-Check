@@ -77,8 +77,8 @@
       "panel": {
         "scene": "f48report",
         "mood": "palm+think+cal+breathe",
-        "layout": "center",
-        "bubble": "caption",
+        "layout": "left",
+        "bubble": "talk",
         "say": "ยอมความได้ **ร้องทุกข์ใน 3 เดือน**"
       },
       "items": [
