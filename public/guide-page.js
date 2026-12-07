@@ -2424,6 +2424,21 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F2A04A; color: #1b
   body.gd-has-dock:not(.gd-tuck) .gd-prog-say { bottom: calc(80px + env(safe-area-inset-bottom)); }
   .gd-dock::before { content: ''; position: absolute; left: 16px; right: 16px; top: -1px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #f6b26b, #d9731a); transform-origin: left center; transform: scaleX(var(--gd-p, 0)); pointer-events: none; }
 }
+
+/* ปกการ์ดแบบ "ปกติ" บนมือถือ: กรอบโค้งลอยในพื้นพาสเทล มีแสง/เงาให้มีมิติ · น้องม้วนไม่โดนป้ายบัง · ดาว/ป้ายสถานะเล็กลงไม่ทับรูป */
+@media (max-width: 1023.98px) {
+  html body .gd-grid:not(.gd-ed) .gd-lc-img { flex: 0 0 124px; background: radial-gradient(120% 80% at 30% 15%, #fffaf0 0%, #f6ecdd 55%, #ead9c2 100%); }
+  html.gd-dark body .gd-grid:not(.gd-ed) .gd-lc-img { background: radial-gradient(120% 80% at 30% 15%, #2b3d58 0%, #1d2c44 60%, #16233a 100%); }
+  html body .gd-grid:not(.gd-ed) .gd-lc-frame { inset: 10px 10px 34px 10px; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 2.5px rgba(255,255,255,.75), 0 10px 18px -8px rgba(40,20,0,.35); transform: rotate(-1.2deg); }
+  html body .gd-grid:not(.gd-ed) .gd-lc:nth-child(even) .gd-lc-frame { transform: rotate(1.2deg); }
+  html body .gd-grid:not(.gd-ed) .gd-lc-frame > svg { width: 100%; height: 100%; }
+  html body .gd-grid:not(.gd-ed) .gd-lc-frame::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(160deg, rgba(255,255,255,.35), rgba(255,255,255,0) 40%); pointer-events: none; }
+  html body .gd-grid:not(.gd-ed) .gd-lc-mz { left: auto; right: 2px; bottom: 2px; z-index: 3; }
+  html body .gd-grid:not(.gd-ed) .gd-lc-mz svg { width: 58px; height: 58px; }
+  html body .gd-grid:not(.gd-ed) .gd-lcstar { top: 14px; left: 14px; width: 28px; height: 28px; font-size: 15px; background: rgba(255,255,255,.88); color: #8a7a60; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  html.gd-dark body .gd-grid:not(.gd-ed) .gd-lcstar { background: rgba(19,31,50,.82); color: #c8d2e0; }
+  html body .gd-grid:not(.gd-ed) .gd-lc-img ~ .gd-pub, html body .gd-grid:not(.gd-ed) .gd-lc .gd-pub { font-size: 10.5px; padding: 1px 7px; }
+}
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
   })();
