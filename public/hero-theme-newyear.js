@@ -97,6 +97,69 @@
   '<div class="L obj ny-cf" data-k="1.15" data-x="-.28" data-y=".38" data-w="46vmin" data-r="-18" style="z-index:7"><svg viewBox="0 0 220 60"><path d="M5 30c20-24 30 24 50 0s30 24 50 0 30 24 50 0 30 24 55 0" fill="none" stroke="#f2c35a" stroke-width="5" stroke-linecap="round"/><path d="M5 30c20-24 30 24 50 0s30 24 50 0 30 24 50 0 30 24 55 0" fill="none" stroke="#fff6d8" stroke-width="1.5" stroke-linecap="round" opacity=".7" transform="translate(-1 -1.5)"/></svg></div>' +
   '<div class="L obj ny-cf" data-k="1.2" data-x=".3" data-y="-.32" data-w="40vmin" data-r="24" style="z-index:7"><svg viewBox="0 0 220 60"><path d="M5 30c20-24 30 24 50 0s30 24 50 0 30 24 50 0 30 24 55 0" fill="none" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round"/><path d="M5 30c20-24 30 24 50 0s30 24 50 0 30 24 50 0 30 24 55 0" fill="none" stroke="#ffd0d0" stroke-width="1.5" stroke-linecap="round" opacity=".7" transform="translate(-1 -1.5)"/></svg></div>' +
   '<div class="L obj" data-k="1.25" data-x=".27" data-y="-.13" data-w="24vmin" data-r="7" style="z-index:12"><svg class="ny-card" viewBox="0 0 200 140"><defs><linearGradient id="nyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#f6d27a"/><stop offset=".7" stop-color="#d9a441"/><stop offset="1" stop-color="#9c6b1f"/></linearGradient><linearGradient id="nyB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f2547"/><stop offset="1" stop-color="#0b0e22"/></linearGradient><linearGradient id="nyR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8353f"/><stop offset="1" stop-color="#8e1219"/></linearGradient><radialGradient id="nyGl" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ffd77a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd77a" stop-opacity="0"/></radialGradient></defs><rect x="2" y="2" width="196" height="136" rx="10" fill="url(#nyB)"/><rect x="2" y="2" width="196" height="136" rx="10" fill="url(#nyGl)"/><rect x="8" y="8" width="184" height="124" rx="6" fill="none" stroke="url(#nyG)" stroke-width="2"/><rect x="12" y="12" width="176" height="116" rx="4" fill="none" stroke="#d9a441" stroke-width=".7" opacity=".7"/><g fill="none" stroke="#e8c06a" stroke-width=".9" opacity=".85"><path d="M12 30a18 18 0 0 1 18-18M12 38a26 26 0 0 1 26-26M12 46a34 34 0 0 1 34-34"/><path d="M188 30a18 18 0 0 0-18-18M188 38a26 26 0 0 0-26-26M188 46a34 34 0 0 0-34-34"/><path d="M12 110a18 18 0 0 0 18 18M188 110a18 18 0 0 1-18 18"/></g><g fill="#ffe9a8"><path d="M100 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M40 52l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" opacity=".8"/><path d="M160 50l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" opacity=".8"/></g><text x="100" y="78" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-size="44" font-weight="700" fill="#3a2408" opacity=".6" transform="translate(1.5 2)">' + NY + '</text><text x="100" y="78" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-size="44" font-weight="700" fill="url(#nyG)">' + NY + '</text><path d="M14 92h10l-4 8 4 8H14zM186 92h-10l4 8-4 8h10z" fill="#7a0e14"/><path d="M24 90h152v20H24z" fill="url(#nyR)"/><path d="M24 90h152" stroke="#ff8a8f" stroke-width=".8" opacity=".7"/><text x="100" y="104.5" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10" font-weight="700" letter-spacing="3" fill="#fff3d6">HAPPY NEW YEAR</text><g fill="#f2c35a"><circle cx="30" cy="120" r="1.6"/><circle cx="170" cy="120" r="1.6"/><circle cx="100" cy="121" r="1.3"/></g></svg></div>';
-  (window.VCHT = window.VCHT || {}).newyear = { css: css, stage: stage, cam: cam + cam2, tap: tap };
+
+  /* เพลงธีมปีใหม่ "Midnight Sparkle" — กล่องดนตรี/ระฆังแก้ว คีย์ C major จังหวะสบายๆ + เขย่ากระดิ่งเบาๆ + ระฆังประกายตอนผลตรวจ (สร้างด้วยโค้ดทั้งหมด ไม่มีไฟล์เพลง ไม่มีลิขสิทธิ์) */
+  var music = (function () {
+    function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    var NO = [[48, 55, 64, 67], [45, 52, 60, 64], [41, 48, 57, 60], [43, 50, 59, 62]];   /* C · Am · F · G */
+    var BR = [[41, 48, 57, 64], [43, 50, 59, 65], [40, 47, 55, 64], [48, 55, 64, 72]];   /* Fmaj7 · G7 · Em · C */
+    var ML = [76, 79, 77, 76, 74, 72, 74, 79, 81, 79, 77, 76, 74, 76, 72, 72];
+    var MB = [81, 79, 83, 81, 79, 76, 84, 79, 81, 77, 79, 74, 76, 79, 84, 84];
+    var DK = [84, 88, 91, 96];
+    function bell(A, bus, f, t, dur, g) {
+      t = Math.max(t, A.currentTime || 0);
+      [[1, 1], [2.76, .32], [5.4, .1], [2, .18]].forEach(function (h, i) {
+        var o = A.createOscillator(), e = A.createGain(); o.type = 'sine'; o.frequency.value = f * h[0];
+        var d = dur / (1 + i * .9); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(g * h[1], t + .004); e.gain.exponentialRampToValueAtTime(.0003, t + d);
+        o.connect(e); e.connect(bus); o.start(t); o.stop(t + d + .05);
+      });
+    }
+    function pad(A, bus, f, t, dur, g) {
+      t = Math.max(t, A.currentTime || 0);
+      var e = A.createGain(), lp = A.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(3000, f * 5);
+      e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(g, t + .02); e.gain.exponentialRampToValueAtTime(g * .4, t + .4); e.gain.exponentialRampToValueAtTime(.0004, t + dur);
+      lp.connect(e); e.connect(bus);
+      [[1, 1, 'triangle'], [2, .25, 'sine']].forEach(function (h) { var o = A.createOscillator(), gg = A.createGain(); o.type = h[2]; o.frequency.value = f * h[0]; gg.gain.value = h[1]; o.connect(gg); gg.connect(lp); o.start(t); o.stop(t + dur + .05); });
+    }
+    function shk(A, M, t, g) {
+      var s = A.createBufferSource(), hp = A.createBiquadFilter(), e = A.createGain(); s.buffer = M.ny.nb;
+      hp.type = 'highpass'; hp.frequency.value = 7000; e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(g, t + .008); e.gain.exponentialRampToValueAtTime(.0003, t + .09);
+      s.connect(hp); hp.connect(e); e.connect(M.out); s.start(t, Math.random()); s.stop(t + .1);
+    }
+    function sparkle(A, M, t) { for (var i = 0; i < 9; i++) bell(A, M.res, hz(72 + [0, 4, 7, 12, 16, 19, 24, 28, 31][i]), t + i * .07, 2.2, .05); }
+    return {
+      title: 'Midnight Sparkle',
+      build: function (A, M) {
+        var b = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        M.ny = { nb: b, step: 0, next: 0, bellT: 0, beatT: 0, lp: -1 };
+      },
+      sched: function (A, M, u) {
+        var N = M.ny; if (!N) return;
+        var now = u.now != null ? u.now : A.currentTime, x = M.mix;
+        if (!N.next || N.next < now - .5) N.next = now + .05;
+        while (N.next < now + .25) {
+          var t = N.next, br = x.r > x.w, k = N.step % 8, bar = Math.floor(N.step / 8), ch = (br ? BR : NO)[bar % 4];
+          var bus = br ? M.res : M.warm, lvl = br ? x.r : x.w;
+          if (lvl > .02) {
+            if (k === 0) { pad(A, bus, hz(ch[0]), t, 2.4, .11); pad(A, bus, hz(ch[1]), t + .01, 2.2, .06); }
+            if (k === 2 || k === 6) pad(A, bus, hz(ch[2]), t, 1.2, .05);
+            if (k === 4) pad(A, bus, hz(ch[3]), t, 1.2, .05);
+            if (k === 0 || k === 4) { var mel = (br ? MB : ML)[(bar % 8) * 2 + (k === 4 ? 1 : 0)]; bell(A, bus, hz(mel), t + .01, 1.8, k === 0 ? .1 : .08); }
+            if (k === 7 && bar % 2) bell(A, bus, hz((br ? MB : ML)[(bar % 8) * 2 + 1] + 12), t, .9, .03);
+            if (k % 2) shk(A, M, t, .018 * lvl);
+          }
+          N.step++; N.next += br ? .27 : .3;
+        }
+        if (x.d > .05 && now > N.bellT) { N.bellT = now + 1.6 + Math.random() * 1.6; bell(A, M.dark, hz(DK[Math.floor(Math.random() * DK.length)]), now + .05, 3.5, .05); }
+        if (x.t > .05 && now > N.beatT) { var bpm = 62 + x.t * 30; u.kick(M.ten, now + .02, .3); N.beatT = now + 60 / bpm; }
+      },
+      mix: function (A, M, p, now) {
+        var N = M.ny; if (!N) return; var t = now != null ? now : A.currentTime;
+        if (N.lp >= 0 && N.lp < .86 && p >= .86 && p < .95) sparkle(A, M, t + .02);
+        N.lp = p;
+      }
+    };
+  })();
+  (window.VCHT = window.VCHT || {}).newyear = { css: css, stage: stage, cam: cam + cam2, tap: tap, music: music };
   if (window.__vchApply) window.__vchApply();
 })();
