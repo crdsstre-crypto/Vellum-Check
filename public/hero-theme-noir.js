@@ -173,6 +173,25 @@
     .nz-e.mh,.nz-s path.mh{opacity:0;transition:opacity .45s}.nz-e.mh.show,.nz-s path.mh.show{opacity:1}
   }
   @media (prefers-reduced-motion:reduce){.nr-man,.nr-gr,.nr-sc,.nz-sw{animation:none !important}.nr-man,.nr-gr,.nr-sc{display:none}}
+  
+  /* ---------- v4 ฉากสืบสวนโทนอุ่น: บอร์ดไม้ก๊อก กรอบไม้ · กระดาษเหลืองเก่า คราบกาแฟ · โพลารอยด์ซีเปีย · ป้ายเบาะแสสีเหลือง · โพสต์อิท · เทปห้ามผ่าน ---------- */
+  .nz-b{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23c)'/%3E%3C/svg%3E"),radial-gradient(circle at 30% 70%,rgba(0,0,0,.18) 0 2px,transparent 3px) 0 0/23px 29px,radial-gradient(ellipse 70% 40% at 50% 16%,rgba(255,196,120,.2),transparent 70%),linear-gradient(165deg,#86633f,#6a4d31 55%,#4e3822) !important;
+      box-shadow:inset 0 0 0 13px #2b1d12,inset 0 0 0 16px #7a5532,inset 0 0 0 18px #1c130b,inset 0 0 150px rgba(0,0,0,.78) !important}
+  .nz-e{background:linear-gradient(170deg,#f4ecd8,#e4d7b9) !important;box-shadow:4px 10px 16px rgba(0,0,0,.6),inset 0 0 18px rgba(150,110,50,.18) !important}
+  .nz-e .ph{background:radial-gradient(ellipse at 40% 35%,#b89668,#7a5a38 70%,#5a3f26) !important;box-shadow:inset 0 0 14px rgba(40,20,5,.55)}
+  .nz-e .ph svg{filter:sepia(.7) saturate(1.2) brightness(.9) drop-shadow(0 1px 0 rgba(255,235,200,.25))}
+  .nz-e p{color:#3a2a18 !important}
+  .nz-e b{background:#f2c14e !important;color:#1b1206 !important;border-radius:3px 3px 3px 3px;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+  .nz-c{background:radial-gradient(circle at 80% 84%,transparent 15px,rgba(120,72,24,.28) 16px,rgba(120,72,24,.14) 18.5px,transparent 21px),radial-gradient(circle at 74% 88%,transparent 9px,rgba(120,72,24,.16) 10px,transparent 12px),linear-gradient(175deg,#f6eedc,#e8dcc0) !important;color:#2a1d10 !important;box-shadow:5px 12px 20px rgba(0,0,0,.62),inset 0 0 26px rgba(150,105,45,.22) !important}
+  .nz-c i{background:#b4a483 !important}
+  .nz-c u{background:#b3161a !important;outline:1.5px dashed rgba(255,230,220,.55);outline-offset:-4px;letter-spacing:.04em}
+  .nz-np{background:repeating-linear-gradient(90deg,transparent 0 48%,rgba(80,60,30,.18) 48% 49%,transparent 49%),linear-gradient(175deg,#e9dfc4,#d6c7a3) !important;color:#2a1d10 !important}
+  .nz-np small{color:#7a1414 !important}
+  .nz-sn{background:linear-gradient(170deg,#fbe78a,#f1d15a) !important;color:#3a2a10 !important;box-shadow:3px 8px 12px rgba(0,0,0,.5),inset 0 -10px 12px -8px rgba(160,110,10,.35) !important}
+  .nz-mp{background:linear-gradient(170deg,#e6d9b8,#cdbb92) !important;box-shadow:4px 10px 16px rgba(0,0,0,.55),inset 0 0 18px rgba(120,85,30,.3) !important}
+  .nz-tape{position:absolute;display:none;height:26px;align-items:center;overflow:hidden;white-space:nowrap;background:repeating-linear-gradient(-45deg,#f5c518 0 14px,#1b1b1b 14px 22px);box-shadow:0 4px 10px rgba(0,0,0,.55);z-index:-1}
+  .nz-tape span{display:inline-block;padding:3px 10px;margin-left:12%;background:#f5c518;color:#111;font:800 11px/1 'IBM Plex Mono',Prompt,monospace;letter-spacing:.12em;word-spacing:.3em}
+  @media (orientation:portrait){.nz-tape{display:flex;left:-12%;width:78%;top:74%;transform:rotate(-16deg)}}
   `;
   /* เงาคนมองจากด้านหน้า: หมวกเฟดอร่า + โค้ทยาว */
   var man = '<div class="nr-man"><svg viewBox="0 0 42 100" preserveAspectRatio="xMidYMax meet"><g fill="#000">' +
@@ -190,7 +209,7 @@
     EV.forEach(function (e, k) {
       h += '<div class="nz-it nz-e' + (e.mh ? ' mh' : '') + '" data-k="' + k + '" style="--x:' + e.x + '%;--y:' + e.y + '%;--xp:' + e.xp + '%;--yp:' + e.yp + '%;--r:' + e.r + 'deg"><b>#' + (k + 1) + '</b><div class="ph"><svg viewBox="0 0 72 64" fill="none">' + IC[e.ic] + '</svg></div><p>' + esc(e.t) + '</p></div>';
     });
-    h += '<svg class="nz-s"><g class="dc"></g><g class="ev0"></g><g class="ev"></g></svg></div><div class="nz-sw"><div class="nz-pool"></div></div></div><div class="nz-lamp"></div><div class="nz-dim"></div>';
+    h += '<div class="nz-tape"><span>หลักฐาน · ห้ามผ่าน · EVIDENCE · DO NOT CROSS · หลักฐาน · ห้ามผ่าน</span></div><svg class="nz-s"><g class="dc"></g><g class="ev0"></g><g class="ev"></g></svg></div><div class="nz-sw"><div class="nz-pool"></div></div></div><div class="nz-lamp"></div><div class="nz-dim"></div>';
     h += '<div class="nz-spl">' + [[-120, -30, 9], [110, -40, 7], [-70, 40, 6], [150, 20, 10], [30, -60, 5], [-160, 10, 6], [80, 50, 8]].map(function (d) { return '<i style="--x:' + d[0] + 'px;--y:' + d[1] + 'px;--s:' + d[2] + 'px"></i>'; }).join('') + '</div>';
     h += '<div class="nz-cnt">เบาะแส <b class="n">0</b>/5</div>';
     h += '<div class="nz-f"><svg viewBox="0 0 250 200"><path d="M6 24h80l12-16h146v186H6z" fill="#b9b1a0"/><rect x="6" y="34" width="244" height="160" fill="#cdc5b2"/><path d="M6 34h244" stroke="#8e8674" stroke-width="2"/>' +
