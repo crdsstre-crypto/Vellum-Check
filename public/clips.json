@@ -16,46 +16,6 @@
         "href": "/library"
       },
       "yt": "iFMbNUDoud4"
-    },
-    {
-      "id": "one-minute",
-      "title": "หนึ่งนาทีกับสัญญาหนึ่งฉบับ",
-      "desc": "ภาพยนตร์สั้นแนะนำ Vellum Check — ข้อเล็ก ๆ ในสัญญาที่มักมองข้าม และวิธีอ่านให้ทันก่อนเซ็น",
-      "tag": "แนะนำ",
-      "page": "/videos/clip-intro/index.html?v=4",
-      "ratio": "16/11.2",
-      "dur": "1:04",
-      "pl": "แนะนำ Vellum"
-    },
-    {
-      "id": "howto-learn",
-      "title": "ใช้ Vellum เรียนรู้ยังไง?",
-      "desc": "หาเรื่องที่เจอ อ่านทีละขั้น กดดูตัวบทกฎหมายจริงได้ทุกมาตรา",
-      "tag": "วิธีใช้",
-      "src": "/guide-media/intro-howto2.mp4",
-      "poster": "/guide-media/intro-howto2.jpg",
-      "ratio": "9/16",
-      "dur": "0:28",
-      "cta": {
-        "label": "เปิด Vellum เรียนรู้",
-        "href": "/guide"
-      },
-      "pl": "แนะนำ Vellum"
-    },
-    {
-      "id": "howto-library",
-      "title": "ใช้คลังกฎหมายยังไง?",
-      "desc": "ค้นกฎหมายไทยฉบับเต็ม อ่านรายมาตรา บันทึกมาตราที่ใช้บ่อยไว้ดูทีหลัง",
-      "tag": "วิธีใช้",
-      "src": "/guide-media/library-howto3.mp4",
-      "poster": "/guide-media/library-howto3.jpg",
-      "ratio": "9/16",
-      "dur": "0:30",
-      "cta": {
-        "label": "เปิดคลังกฎหมาย",
-        "href": "/library"
-      },
-      "pl": "แนะนำ Vellum"
     }
   ]
 }
