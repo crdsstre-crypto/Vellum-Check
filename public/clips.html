@@ -155,7 +155,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   function empty() {
     document.getElementById('wrap').innerHTML = '<div class="empty"><h1>คลิปแรกกำลังมา</h1><p>ระหว่างนี้อ่านคู่มือหรือค้นกฎหมายก่อนได้</p><div class="acts"><a class="btn p" href="/guide">Vellum เรียนรู้</a><a class="btn" href="/library">คลังกฎหมาย</a></div></div>';
   }
-  fetch('/clips.json?v=10').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+  fetch('/clips.json?v=11').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     clips = (d && d.clips || []).filter(function (x) { return x && x.id && (x.src || x.yt || x.page); });
     if (!clips.length) return empty();
     document.getElementById('cnt').textContent = '· ' + clips.length + ' คลิป';
