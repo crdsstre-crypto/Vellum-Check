@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 FPS=30
 os.makedirs('parts',exist_ok=True)
 with sync_playwright() as p:
-    b=p.chromium.launch();pg=b.new_page(viewport={'width':1280,'height':720})
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':1280,'height':720},device_scale_factor=1.5)
     pg.goto('file:///home/claude/clip3/ep.html');pg.wait_for_timeout(600)
     C=pg.evaluate('CLIP');json.dump(C,open('clip.json','w'))
     sc=C['scenes'];only=sys.argv[1].split(',') if len(sys.argv)>1 else None

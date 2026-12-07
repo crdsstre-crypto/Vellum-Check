@@ -111,9 +111,17 @@ function contractInsert(lt){var q=eo((lt-.8)/1.3);var hx=-286+560*q;
  var o='<defs>'+L('cdesk',['#a8743e','#8a5a2c'])+'</defs><rect width="1280" height="720" fill="url(#cdesk)"/>'+[0,1,2,3,4,5].map(function(i){return '<path d="M0 '+(60+i*130)+'q400 20 1280 -10" stroke="#000" stroke-opacity=".07" stroke-width="4" fill="none"/>'}).join('')+'<rect x="1000" y="80" width="180" height="120" rx="10" fill="#fff3c4" '+IK+' transform="rotate(8 1090 140)"/><text x="1030" y="150" font-size="26" font-weight="700" fill="#2a1d14" font-family="Loma" transform="rotate(8 1090 140)">เช็กข้อ 7!</text>';
  o+='<g transform="translate(640 380) rotate(-4)"><rect x="-322" y="-292" width="660" height="620" rx="6" fill="#000" opacity=".18"/><rect x="-330" y="-300" width="660" height="620" rx="6" fill="#fffdf6" '+IK+'/><text x="-280" y="-230" font-size="34" font-weight="700" fill="#2a1d14" font-family="Loma">สัญญาจ้างบริการ</text>'+
  [0,1,2,3,4,5,6,7,8].map(function(i){var y=-170+i*48;return i===4?'<path d="M-290 '+(y-28)+'h'+(566*q)+'l4 6v28l-4 6h-'+(566*q)+'z" fill="#ffd84d" opacity=".9"/><text x="-280" y="'+y+'" font-size="28" font-weight="700" fill="#2a1d14" font-family="Loma">ข้อ 7 ผู้ว่าจ้างบอกเลิกได้ทันทีโดยไม่คืนเงิน</text>':'<path d="M-280 '+(y-10)+'h'+(i%3==2?380:540)+'" stroke="#d8cfba" stroke-width="12" stroke-linecap="round"/>'}).join('');
- // highlighter + hand (pen grip)
- o+='<g transform="translate('+hx+' 0) rotate(-32)"><path d="M0 0l-22 -12v24z" fill="#e8b020" '+IK+'/><rect x="0" y="-18" width="190" height="36" rx="8" fill="#ffd84d" '+IK+'/><rect x="150" y="-18" width="56" height="36" rx="7" fill="#3a2a12" '+IK+'/><path d="M10 -8h130" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>'+
-  '<path d="M90 30Q70 110 160 170L320 170L300 40Q200 -10 120 10Z" fill="#cfe3f2" '+IK+'/>'+
-  '<path d="M60 26Q60 -30 120 -26Q170 -20 190 30Q200 90 140 110Q70 110 60 26Z" fill="'+SK+'" '+IK+'/>'+
-  finger(110,-14,40,-22,34,1)+finger(150,10,96,30,34,0)+'<path d="M96 40q30 20 60 6M92 64q34 18 64 2" stroke="#c98f66" stroke-width="3" fill="none"/>'+finger(150,-30,96,-30,36,1)+'</g>';
+ // highlighter + realistic writing hand (pen frame: tip at 0,0 pen along +x)
+ var S='fill="'+SK+'" stroke="#2a1d14" stroke-width="3" stroke-linejoin="round"';
+ o+='<g transform="translate('+hx+' 0) rotate(-32) scale(1.15)">'+
+  '<path d="M286 -46L380 -64L404 96L312 112Z" fill="#cfe3f2" stroke="#2a1d14" stroke-width="3" stroke-linejoin="round"/><path d="M290 -40L304 106" stroke="#a9c6dc" stroke-width="8"/>'+
+  '<path d="M150 -62C192 -82 262 -72 300 -40L318 82C280 112 210 110 170 86C150 72 140 52 140 30Z" '+S+'/>'+
+  '<path d="M200 -40C230 -50 262 -44 284 -30" stroke="'+SKD+'" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/>'+
+  '<path d="M96 14C96 42 130 54 152 44C172 36 170 20 160 8Z" '+S+'/><path d="M140 40C140 66 176 78 198 66C212 56 206 36 190 28Z" '+S+'/>'+
+  '<path d="M0 0l-22 -12v24z" fill="#e8b020" stroke="#2a1d14" stroke-width="3" stroke-linejoin="round"/><rect x="0" y="-18" width="200" height="36" rx="8" fill="#ffd84d" stroke="#2a1d14" stroke-width="3"/><rect x="160" y="-18" width="56" height="36" rx="7" fill="#3a2a12" stroke="#2a1d14" stroke-width="3"/><path d="M10 -8h130" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>'+
+  '<path d="M180 -58C150 -50 102 -36 68 -28C50 -24 42 -12 50 -4C56 2 70 -2 86 -6C122 -14 160 -18 188 -22Z" '+S+'/>'+
+  '<ellipse cx="62" cy="-17" rx="10" ry="6.5" fill="'+SKL+'" stroke="#c98f66" stroke-width="2" transform="rotate(-14 62 -17)"/><path d="M118 -34q4 8 0 16M150 -42q5 9 0 18" stroke="#c98f66" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+  '<path d="M196 62C164 58 122 40 94 22C80 14 74 4 82 -2C90 -6 102 0 112 6C142 22 178 30 204 34Z" '+S+'/>'+
+  '<path d="M180 -58L206 -64L210 -18L184 -21Z" fill="'+SK+'"/><path d="M192 30L216 30L216 66L190 63Z" fill="'+SK+'"/>'+'<ellipse cx="88" cy="6" rx="9" ry="6" fill="'+SKL+'" stroke="#c98f66" stroke-width="2" transform="rotate(28 88 6)"/><path d="M150 40q8-6 18-4" stroke="#c98f66" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+  '<path d="M230 0q20 6 40 2M226 24q22 6 44 0" stroke="'+SKD+'" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/></g>';
  return o+'</g>'}
