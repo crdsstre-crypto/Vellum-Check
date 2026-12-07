@@ -1,5 +1,5 @@
 {
-  "_วิธีเพิ่มคลิป": "เพิ่มรายการใน clips (บนสุด = คลิปล่าสุด แสดงก่อน) · เลือกแหล่งคลิป 1 แบบ: yt = รหัสคลิป YouTube (แนะนำ ฟรี ไม่ถ่วงเว็บ เช่น ลิงก์ youtu.be/AbC123 → \"yt\": \"AbC123\") หรือ src = ไฟล์ mp4 16:9 (ลิงก์จากที่เก็บไฟล์ภายนอก หรือ /videos/<โฟลเดอร์>/x.mp4) · poster = รูปปก 16:9 (คลิป YouTube ไม่ใส่ก็ได้ ใช้ปกจาก YouTube) · dur = ความยาว เช่น \"8:30\" · tag = หมวด · guide = slug คู่มือที่เกี่ยวข้อง · id ห้ามซ้ำ ใช้ในลิงก์แชร์ /clips#id · แก้แล้วเปลี่ยน ?v= ของ clips.json ใน clips.html",
+  "_วิธีเพิ่มคลิป": "เพิ่มรายการใน clips (บนสุด = คลิปล่าสุด แสดงก่อน) · เลือกแหล่งคลิป 1 แบบ: yt = รหัสคลิป YouTube (แนะนำ ฟรี ไม่ถ่วงเว็บ เช่น ลิงก์ youtu.be/AbC123 → \"yt\": \"AbC123\") หรือ src = ไฟล์ mp4 16:9 (ลิงก์จากที่เก็บไฟล์ภายนอก หรือ /videos/<โฟลเดอร์>/x.mp4) · poster = รูปปก 16:9 (คลิป YouTube ไม่ใส่ก็ได้ ใช้ปกจาก YouTube) · dur = ความยาว เช่น \"8:30\" · tag = หมวด · guide = slug คู่มือที่เกี่ยวข้อง · id ห้ามซ้ำ ใช้ในลิงก์แชร์ /clips#id · แก้แล้วเปลี่ยน ?v= ของ clips.json ใน clips.html · pl = ชื่อเพลย์ลิสต์ (เช่น \"เส้นทางสู่ทนาย\", \"สัญญาใกล้ตัว\") · ep = ตอนที่ (ตัวเลข ไม่ใส่ก็ได้)",
   "clips": [
     {
       "id": "one-minute",
@@ -8,7 +8,8 @@
       "tag": "แนะนำ",
       "page": "/videos/clip-intro/index.html?v=4",
       "ratio": "16/11.2",
-      "dur": "1:04"
+      "dur": "1:04",
+      "pl": "แนะนำ Vellum"
     },
     {
       "id": "howto-learn",
@@ -19,7 +20,11 @@
       "poster": "/guide-media/intro-howto2.jpg",
       "ratio": "9/16",
       "dur": "0:28",
-      "cta": { "label": "เปิด Vellum เรียนรู้", "href": "/guide" }
+      "cta": {
+        "label": "เปิด Vellum เรียนรู้",
+        "href": "/guide"
+      },
+      "pl": "แนะนำ Vellum"
     },
     {
       "id": "howto-library",
@@ -30,7 +35,11 @@
       "poster": "/guide-media/library-howto3.jpg",
       "ratio": "9/16",
       "dur": "0:30",
-      "cta": { "label": "เปิดคลังกฎหมาย", "href": "/library" }
+      "cta": {
+        "label": "เปิดคลังกฎหมาย",
+        "href": "/library"
+      },
+      "pl": "แนะนำ Vellum"
     }
   ]
 }

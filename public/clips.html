@@ -52,6 +52,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn:active{transform:scale(.97)}
 .note{margin-top:14px;font-size:12.5px;color:rgba(246,239,226,.5)}
 
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,248,235,.07);box-shadow:inset 0 0 0 1px rgba(255,240,215,.16);white-space:nowrap}
+.chip.on{background:#f5c451;color:#231a0c;box-shadow:none}
 .side h2{font-size:15px;font-weight:700;margin-bottom:10px;color:rgba(246,239,226,.85)}
 .list{display:grid;gap:10px}
 .it{display:grid;grid-template-columns:164px minmax(0,1fr);gap:12px;padding:6px;border-radius:12px;text-align:left;width:100%;transition:background .15s}
@@ -84,7 +87,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="player" id="player"></div>
     <div class="meta" id="meta"></div>
   </section>
-  <aside class="side"><h2>คลิปทั้งหมด</h2><div class="list" id="list"></div></aside>
+  <aside class="side"><h2>คลิปทั้งหมด</h2><div class="chips" id="chips" hidden></div><div class="list" id="list"></div></aside>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -127,7 +130,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     cur = x;
     cover(x);
     var cta = x.cta || (x.guide ? { label: 'อ่านคู่มือเรื่องนี้', href: '/guide/' + x.guide } : null);
-    meta.innerHTML = '<h1>' + esc(x.title) + '</h1><div class="sub">' + (x.tag ? '<span class="tag">' + esc(x.tag) + '</span>' : '') + (x.dur ? '<span>' + esc(x.dur) + ' นาที</span>' : '') + '</div>' +
+    meta.innerHTML = '<h1>' + esc(x.title) + '</h1><div class="sub">' + (x.tag ? '<span class="tag">' + esc(x.tag) + '</span>' : '') + (x.pl ? '<span>' + esc(x.pl) + (x.ep ? ' · ตอนที่ ' + esc(x.ep) : '') + '</span>' : '') + (x.dur ? '<span>' + esc(x.dur) + ' นาที</span>' : '') + '</div>' +
       (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') +
       '<div class="acts">' + (cta ? '<a class="btn p" href="' + esc(cta.href) + '"><svg viewBox="0 0 24 24">' + IC.book + '</svg>' + esc(cta.label) + '</a>' : '') +
       '<a class="btn" href="/#checkCard"><svg viewBox="0 0 24 24">' + IC.check + '</svg>ตรวจสัญญาของฉัน</a>' +
@@ -152,13 +155,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   function empty() {
     document.getElementById('wrap').innerHTML = '<div class="empty"><h1>คลิปแรกกำลังมา</h1><p>ระหว่างนี้อ่านคู่มือหรือค้นกฎหมายก่อนได้</p><div class="acts"><a class="btn p" href="/guide">Vellum เรียนรู้</a><a class="btn" href="/library">คลังกฎหมาย</a></div></div>';
   }
-  fetch('/clips.json?v=2').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+  fetch('/clips.json?v=3').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     clips = (d && d.clips || []).filter(function (x) { return x && x.id && (x.src || x.yt || x.page); });
     if (!clips.length) return empty();
     document.getElementById('cnt').textContent = '· ' + clips.length + ' คลิป';
-    listEl.innerHTML = clips.map(function (x) {
-      return '<button class="it" type="button" data-id="' + esc(x.id) + '">' + thumb(x) + '<span><b>' + esc(x.title) + '</b><small>' + esc([x.tag, x.dur && x.dur + ' นาที'].filter(Boolean).join(' · ')) + '</small></span></button>';
-    }).join('');
+    var pls = [], chips = document.getElementById('chips'), pick = '';
+    clips.forEach(function (x) { if (x.pl && pls.indexOf(x.pl) < 0) pls.push(x.pl); });
+    function renderList() {
+      listEl.innerHTML = clips.filter(function (x) { return !pick || x.pl === pick; }).map(function (x) {
+        var sub = [x.pl ? x.pl + (x.ep ? ' · ตอนที่ ' + x.ep : '') : x.tag, x.dur && x.dur + ' นาที'].filter(Boolean).join(' · ');
+        return '<button class="it' + (cur && cur.id === x.id ? ' on' : '') + '" type="button" data-id="' + esc(x.id) + '">' + thumb(x) + '<span><b>' + esc(x.title) + '</b><small>' + esc(sub) + '</small></span></button>';
+      }).join('');
+    }
+    if (pls.length > 1) {
+      chips.hidden = false;
+      chips.innerHTML = ['<button class="chip on" type="button" data-pl="">ทั้งหมด</button>'].concat(pls.map(function (p) { return '<button class="chip" type="button" data-pl="' + esc(p) + '">' + esc(p) + '</button>'; })).join('');
+      chips.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; pick = b.dataset.pl; [].forEach.call(chips.children, function (c) { c.classList.toggle('on', c === b); }); renderList(); });
+    }
+    renderList();
     listEl.addEventListener('click', function (e) { var b = e.target.closest('.it'); if (!b) return; var x = clips.filter(function (c) { return c.id === b.dataset.id; })[0]; if (x && x !== cur) show(x, true); });
     var h = decodeURIComponent(location.hash.slice(1));
     show(clips.filter(function (c) { return c.id === h; })[0] || clips[0], false);
