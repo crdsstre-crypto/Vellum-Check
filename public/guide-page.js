@@ -2490,6 +2490,12 @@ html.gd-dark .gd-lc-img[data-sc]:empty { background: linear-gradient(100deg, rgb
 html body .gd-grid:not(.gd-ed) .gd-lc-img.gd-pop .gd-lc-frame { animation-name: gdPopT; }
 @keyframes gdPopT { from { opacity: 0; transform: translateY(10px) rotate(-4deg) scale(.92); } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .gd-lc-img[data-sc]:empty { animation: none; } .gd-lc-img.gd-pop .gd-lc-frame { animation: none; } }
+
+/* ภาพช่องการ์ตูน: ซูมเข้า 12% จากขอบล่าง (คน/ของใหญ่ขึ้น พื้นหลังรกน้อยลง) · ขอบมืดอ่อนๆ ดึงสายตาเข้ากลาง · จอคอมไม่ใหญ่เกิน 680px */
+html body figure.gd-cm > svg:first-of-type { transform: scale(1.12); transform-origin: 50% 100%; }
+html body figure.gd-cm::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(120% 90% at 50% 45%, rgba(0,0,0,0) 60%, rgba(40,25,10,.16) 100%); }
+html body figure.gd-cm > .gd-cm-m, html body figure.gd-cm > .gd-cm-bub, html body figure.gd-cm > .gd-cm-cap { z-index: 2; }
+@media (min-width: 1024px) { html body figure.gd-cm { max-width: 680px; margin-left: auto; margin-right: auto; } }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
   })();

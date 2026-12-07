@@ -29,10 +29,10 @@
     {
       "title": "ยืมแล้วไม่คืน เป็นเรื่องแพ่ง",
       "panel": {
-        "scene": "fcchat",
-        "mood": "scratch+sad+phone+sway",
+        "scene": "fchero",
+        "mood": "cover+sad+none+spin",
         "layout": "left",
-        "bubble": "talk",
+        "bubble": "think",
         "say": "ยืมไปแล้ว **อ่านแต่ไม่ตอบ**"
       },
       "items": [
