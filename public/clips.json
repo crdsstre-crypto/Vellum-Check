@@ -1,6 +1,15 @@
 {
-  "_วิธีเพิ่มคลิป": "เพิ่มรายการใน clips ด้านล่าง (บนสุด = แสดงก่อน) · src = ไฟล์ mp4 แนวตั้ง 720x1280 ≤ 60 วิ (ลิงก์เต็มจากที่เก็บไฟล์ภายนอก หรือ /videos/<โฟลเดอร์>/clip.mp4) · poster = รูปปก jpg · vtt = ซับไทย (ไม่ใส่ก็ได้) · guide = slug คู่มือที่เกี่ยวข้อง (ไม่ใส่ก็ได้) · id ห้ามซ้ำ ใช้ในลิงก์แชร์ /clips#id · แก้ไฟล์นี้แล้วเปลี่ยน ?v= ของ clips.json ใน clips.html",
+  "_วิธีเพิ่มคลิป": "เพิ่มรายการใน clips (บนสุด = คลิปล่าสุด แสดงก่อน) · เลือกแหล่งคลิป 1 แบบ: yt = รหัสคลิป YouTube (แนะนำ ฟรี ไม่ถ่วงเว็บ เช่น ลิงก์ youtu.be/AbC123 → \"yt\": \"AbC123\") หรือ src = ไฟล์ mp4 16:9 (ลิงก์จากที่เก็บไฟล์ภายนอก หรือ /videos/<โฟลเดอร์>/x.mp4) · poster = รูปปก 16:9 (คลิป YouTube ไม่ใส่ก็ได้ ใช้ปกจาก YouTube) · dur = ความยาว เช่น \"8:30\" · tag = หมวด · guide = slug คู่มือที่เกี่ยวข้อง · id ห้ามซ้ำ ใช้ในลิงก์แชร์ /clips#id · แก้แล้วเปลี่ยน ?v= ของ clips.json ใน clips.html",
   "clips": [
+    {
+      "id": "one-minute",
+      "title": "หนึ่งนาทีกับสัญญาหนึ่งฉบับ",
+      "desc": "ภาพยนตร์สั้นแนะนำ Vellum Check — ข้อเล็ก ๆ ในสัญญาที่มักมองข้าม และวิธีอ่านให้ทันก่อนเซ็น",
+      "tag": "แนะนำ",
+      "page": "/videos/clip-intro/index.html?v=4",
+      "ratio": "16/11.2",
+      "dur": "1:04"
+    },
     {
       "id": "howto-learn",
       "title": "ใช้ Vellum เรียนรู้ยังไง?",
@@ -8,7 +17,8 @@
       "tag": "วิธีใช้",
       "src": "/guide-media/intro-howto2.mp4",
       "poster": "/guide-media/intro-howto2.jpg",
-      "sec": 28,
+      "ratio": "9/16",
+      "dur": "0:28",
       "cta": { "label": "เปิด Vellum เรียนรู้", "href": "/guide" }
     },
     {
@@ -18,7 +28,8 @@
       "tag": "วิธีใช้",
       "src": "/guide-media/library-howto3.mp4",
       "poster": "/guide-media/library-howto3.jpg",
-      "sec": 30,
+      "ratio": "9/16",
+      "dur": "0:30",
       "cta": { "label": "เปิดคลังกฎหมาย", "href": "/library" }
     }
   ]
