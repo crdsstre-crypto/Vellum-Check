@@ -7467,3 +7467,18 @@ html[data-htheme="newyear"][data-htheme="newyear"][data-htheme="newyear"][data-v
     border:1px solid #8a5f1c !important;color:#2b1a08 !important;animation:nyCta 4s ease-in-out infinite}
 }
 @keyframes nyCta{0%,60%{background-position:-150% 0,0 0}100%{background-position:250% 0,0 0}}
+
+/* แถบเมนูล่างธีมปีใหม่: สีกรม ดาวทอง เส้นทองด้านบน เข้าชุดกับแถบบน (เฉพาะธีมปีใหม่) */
+html[data-htheme="newyear"][data-htheme="newyear"][data-htheme="newyear"] body #bottomNav.bottom-nav{
+  background:
+    radial-gradient(1.2px 1.2px at 9% 30%,#ffe9a8 50%,transparent 51%),radial-gradient(1px 1px at 31% 75%,#fff 50%,transparent 51%),
+    radial-gradient(1.4px 1.4px at 52% 18%,#ffd36a 50%,transparent 51%),radial-gradient(1px 1px at 69% 70%,#fff3cf 50%,transparent 51%),
+    radial-gradient(1.3px 1.3px at 90% 35%,#ffe9a8 50%,transparent 51%),
+    radial-gradient(80% 140% at 50% -20%,rgba(255,190,90,.18),transparent 60%),
+    linear-gradient(180deg,#141a3e,#0c1028) !important;
+  border-top:0 !important;box-shadow:inset 0 1px 0 rgba(230,180,80,.75),0 -10px 24px rgba(0,0,0,.45) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html[data-htheme="newyear"][data-htheme="newyear"][data-htheme="newyear"] body #bottomNav.bottom-nav .bn-item{color:#c9c2b0 !important}
+html[data-htheme="newyear"][data-htheme="newyear"][data-htheme="newyear"] body #bottomNav.bottom-nav .bn-item svg{color:#e6cf9a !important}
+html[data-htheme="newyear"][data-htheme="newyear"][data-htheme="newyear"] body #bottomNav.bottom-nav .bn-item.is-on{color:#ffe7a6 !important}
+html[data-htheme="newyear"][data-htheme="newyear"][data-htheme="newyear"] body #bottomNav.bottom-nav .bn-item.is-on svg{color:#ffd36a !important;filter:drop-shadow(0 0 6px rgba(255,200,90,.6))}
+html[data-htheme="newyear"][data-htheme="newyear"][data-htheme="newyear"] body #bottomNav.bottom-nav .nz-hb{display:none !important}
