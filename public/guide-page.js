@@ -298,7 +298,7 @@
   const secHtml = G => `<section class="gd-sec" data-sec="${esc(G.name)}">
             <h2>${G.icon ? `<span class="gd-ic" aria-hidden="true">${esc(G.icon)}</span>` : ''}${esc(G.name)}<span class="gd-sec-n">${toTh(G.count.toLocaleString('en-US'))} เรื่อง</span>${pubInfo ? `<span class="gd-pubcat">👁 ${toTh(pubInfo.byCat[G.name] || 0)}/${toTh(G.count)} <button type="button" data-pubcat="${esc(G.name)}" data-on="1" data-green="1">เผยแพร่เฉพาะ 🟢</button><button type="button" data-pubcat="${esc(G.name)}" data-on="1">เผยแพร่ทั้งหมวด</button><button type="button" data-pubcat="${esc(G.name)}" data-on="0">ซ่อนทั้งหมวด</button></span>` : ''}</h2>
             ${G.note ? `<p class="gd-sec-d">${esc(G.note)}</p>` : ''}
-            <div class="gd-grid${LS.get('gdLayout') === 'plain' ? '' : ' gd-ed'}" data-ed style="--lead:'${G.name === 'ที่ตรงกับปัญหาของคุณ' ? 'ตรงกับปัญหาที่สุด' : 'เรื่องใหม่ล่าสุดในหมวด'}'">${G.items.map(lcard).join('')}</div>${moreBtn(G)}</section>`;
+            <div class="gd-grid${LS.get('gdLayout') === 'ed' ? ' gd-ed' : ''}" data-ed style="--lead:'${G.name === 'ที่ตรงกับปัญหาของคุณ' ? 'ตรงกับปัญหาที่สุด' : 'เรื่องใหม่ล่าสุดในหมวด'}'">${G.items.map(lcard).join('')}</div>${moreBtn(G)}</section>`;
 
   if (!window.__vxSlash) { window.__vxSlash = 1; document.addEventListener('keydown', e => { if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable) return;
     const i = document.querySelector('.gd-side.vx .gd-search input'); if (!i || !i.offsetParent) return; e.preventDefault(); i.focus(); }); }
@@ -2991,7 +2991,7 @@ html body .gd-grid:not(.gd-ed) .gd-lc-img.gd-pop .gd-lc-frame { animation-name: 
       + '<button type="button" role="radio" data-lay="ed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="8" rx="2"/><rect x="3.5" y="14" width="7.5" height="6.5" rx="2"/><rect x="13" y="14" width="7.5" height="6.5" rx="2"/></svg><span>นิตยสาร</span></button>'
       + '<button type="button" role="radio" data-lay="plain"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="4.5" rx="1.6"/><rect x="3.5" y="10" width="17" height="4.5" rx="1.6"/><rect x="3.5" y="16" width="17" height="4.5" rx="1.6"/></svg><span>ปกติ</span></button>' + '<button type="button" class="gd-lay-x" data-lay-x aria-label="ซ่อนตัวสลับมุมมอง" title="ซ่อน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>'
       + '<button type="button" class="gd-lay-mini" data-lay-open aria-label="แสดงตัวสลับมุมมอง" title="มุมมอง"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></button>';
-    const plain = () => LS.get('gdLayout') === 'plain';
+    const plain = () => LS.get('gdLayout') !== 'ed';   // คนมาครั้งแรก = ปกติเสมอ (นิตยสารเฉพาะคนที่กดเลือกเอง)
     const paint = () => { const p = plain(); box.classList.toggle('is-plain', p); box.querySelectorAll('[data-lay]').forEach(x => x.setAttribute('aria-checked', String((x.dataset.lay === 'plain') === p))); };
     const mini = v => { box.classList.toggle('is-mini', v); LS.set('gdLayMini', v ? '1' : ''); };
     box.classList.toggle('is-mini', LS.get('gdLayMini') === '1');
