@@ -7058,6 +7058,57 @@ RECIPES[:0] = [
 ]
 
 
+
+# ชุด o10 (ฉากรุ่นเก่า 7 ธ.ค.)
+RECIPES[:0] = [
+ ('selling-obscene-clips-group-online', 'f52admin', (-20, 380), lambda: BG('home', 'R') + big(teaktable(268, 146, 60) + handcuffs(268, 118), 268, 1.1)),
+ ('sham-contract-hidden-intent', 'o12sham', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + doc2(184, 86, 'สัญญาลวง', '#c0392b'), 196, 1.08) + sign2(124, 'ลวงกันสองฝ่าย', '= โมฆะ', '#c0392b')),
+ ('sham-contract-void', 'ubmask', (-20, 380), lambda: BG('office', 'R') + big(teaktable(196, 146, 60) + doc2(184, 86, 'สัญญาหน้าฉาก', '#5a5f6a') + doc2(196, 90, 'สัญญาที่ซ่อน', '#3d7ea6'), 196, 1.08) + sign2(124, 'อำพรางไว้', 'ใช้สัญญาที่ซ่อน', '#3d7ea6')),
+ ('sham-contract-void', 'ubtable', (-20, 380), lambda: BG('office', 'R') + big(teaktable(268, 146, 60) + cashstack(268, 118, 'คืน'), 268, 1.1)),
+ ('share-circle', 'srcircle', (-20, 380), lambda: BG('home', 'L') + big(teaktable(152, 146, 60) + cashstack(140, 118, 'แชร์') + coinstacks(166, 118), 152, 1.15) + sign2(226, 'บริษัทห้ามเป็นท้าวแชร์', 'คนธรรมดาเป็นได้', '#e07f1f')),
+ ('share-circle', 'srbid', (-20, 380), lambda: BG('court', 'R') + big(teaktable(196, 146, 60) + gavel(184, 118) + doc2(196, 86, 'ทวงเงินแชร์', '#3d7ea6'), 196, 1.08) + sign2(124, 'เปียแล้วไม่ส่งต่อ', 'ทวงและฟ้องได้', '#3d7ea6')),
+ ('share-circle', 'srrun', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + bigphone2(78, 118, 'เก็บหลักฐาน'), 78, 1.0)),
+ ('shared-lottery-win', 'lwdeny', (-20, 380), lambda: BG('home', 'R') + big(teaktable(196, 146, 60) + lotteryticket(196, 118), 196, 1.08) + sign2(124, 'คนถือสลาก', 'สันนิษฐานว่าเป็นเจ้าของ', '#e07f1f')),
+ ('shared-lottery-win', 'lwpool', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + lotteryticket(66, 118) + cashstack(92, 118, 'เท่ากัน'), 78, 1.0)),
+ ('shared-lottery-win', 'lwclaim', (-20, 380), lambda: BG('home', 'L') + big(teaktable(152, 146, 60) + bigphone2(152, 118, 'ตกลงแบ่งรางวัล'), 152, 1.15) + sign2(226, 'ตกลงเป็นข้อความ', 'ก่อนออกรางวัล', '#2e8a6a')),
+ ('shop-cartel-pricing', 'vzmall', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(78, 146, 60) + handshake2(78, 118), 78, 1.0)),
+ ('shop-lease-takeover', 'szlandlord', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(196, 146, 60) + doc2(184, 86, 'สิทธิการเช่า', '#c0392b'), 196, 1.08) + sign2(124, 'โอนสิทธิเอง', 'ถูกเลิกสัญญาได้', '#c0392b')),
+ ('shop-lease-takeover', 'szcheck', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(152, 146, 60) + doc2(140, 86, 'ยินยอมจากเจ้าของ', '#2e8a6a') + certstamp(166, 118), 152, 1.15) + sign2(226, 'ขอหนังสือยินยอม', 'จากเจ้าของตึกก่อน', '#2e8a6a')),
+ ('shop-threat-delete-review', 'stsafe', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(78, 146, 60) + bigphone2(78, 118, 'รีวิวตามจริง'), 78, 1.0)),
+ ('short-delivery', 'sqtruck', (-20, 380), lambda: BG('warehouse', 'L') + big(van(152), 152, 1.15) + sign2(226, 'ของไปอยู่ในมือผู้ซื้อ', '= ส่งมอบแล้ว', '#3d7ea6')),
+ ('short-delivery', 'sqland', (-20, 380), lambda: BG('outdoor', 'L') + big(surveytripod(78), 78, 1.0)),
+ ('short-delivery', 'sqhold', (-20, 380), lambda: BG('court', 'L') + big(teaktable(152, 146, 60) + gavel(140, 118) + doc2(152, 86, 'ฟ้องใน 1 ปี', '#3d7ea6'), 152, 1.15) + sign2(226, 'ของขาดหรือเกิน', 'ฟ้องภายใน 1 ปี', '#e07f1f')),
+ ('sim-swap-forged-id', 'ssguard', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + idcard(78, 107, -3), 78, 1.0)),
+ ('social-security-fund-where-money-goes', 'sfspend', (-20, 380), lambda: BG('office', 'L') + big(teaktable(78, 146, 60) + piggy(66, 118) + cashstack(92, 118, '≤10%'), 78, 1.0)),
+ ('sold-car-not-transferred-fines', 'scnext', (-20, 380), lambda: BG('outdoor', 'L') + big(usedcar(78), 78, 1.0)),
+ ('spouse-gives-away-money', 'mpgift', (-20, 380), lambda: BG('home', 'R') + big(teaktable(196, 146, 60) + cashstack(196, 118, 'สินสมรส'), 196, 1.08) + sign2(124, 'ให้ยืมเงินสินสมรส', 'ต้องได้ความยินยอม', '#c85a8a')),
+ ('spouse-gives-away-money', 'mpclock', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + gavel(66, 118) + doc2(78, 86, 'เพิกถอนใน 1 ปี', '#c85a8a'), 78, 1.0)),
+ ('spouse-joint-annuity-survivor', 'sjdocs', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + filetower(78, 118), 78, 1.0)),
+ ('spouse-support-alimony', 'hsbag', (-20, 380), lambda: BG('court', 'R') + big(teaktable(196, 146, 60) + bigkey(196, 118, 'อยู่ต่างหาก'), 196, 1.08) + sign2(124, 'อยู่ด้วยกันอันตราย', 'ขอศาลอยู่ต่างหาก', '#c85a8a')),
+ ('spouse-support-alimony', 'hscourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + gavel(66, 118) + doc2(78, 86, 'ค่าเลี้ยงชีพ', '#c85a8a'), 78, 1.0)),
+ ('state-allotted-land-baijong', 'salock', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(78, 146, 60) + doc2(66, 86, 'ห้ามโอน', '#c0392b') + certstamp(92, 118), 78, 1.0)),
+ ('state-housing-land-planning-duty', 'n32house', (-20, 380), lambda: BG('gov', 'R') + big(woodhouse(196), 196, 1.08) + sign2(124, 'รัฐพึงจัด', 'ที่อยู่อาศัยเหมาะสม', '#2e8a6a')),
+ ('stolen-phone-bank-transfer', 'splock', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + padlock(78, 104), 78, 1.0)),
+ ('student-dorm-deposit', 'dmoffice', (-20, 380), lambda: BG('home', 'R') + big(teaktable(196, 146, 60) + cashstack(184, 118, '≤3 เดือน') + cashstack(210, 118, 'ประกัน ≤1'), 196, 1.08) + sign2(124, 'ล่วงหน้า ≤ 3 เดือน', 'ประกัน ≤ 1 เดือน', '#3d7ea6')),
+ ('student-dorm-license-standards', 'n25license', (-20, 380), lambda: BG('gov', 'R') + big(teaktable(196, 146, 60) + doc2(184, 86, 'ใบอนุญาตหอพัก', '#2e8a6a') + certstamp(210, 118), 196, 1.08) + sign2(124, 'หอพักใน', 'ต้องขออนุญาต', '#2e8a6a')),
+ ('sue-debtors-debtor', 'owcourt', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + gavel(66, 118) + doc2(78, 86, 'หมายเรียกลูกหนี้', '#3d7ea6'), 78, 1.0)),
+ ('sue-foreign-app-agent-lawyer-thailand', 'f35agent', (-20, 380), lambda: BG('court', 'R') + big(teaktable(196, 146, 60) + govenvelope(196, 118), 196, 1.08) + sign2(124, 'มีตัวแทนในไทย', 'ส่งหมายในไทยได้', '#3d7ea6')),
+ ('supplier-arbitration', 'zraward', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + gavel(66, 118) + doc2(78, 86, 'บังคับใน 3 ปี', '#3d7ea6'), 78, 1.0)),
+ ('swap-trade', 'btmarket', (-20, 380), lambda: BG('shop', 'L') + big(teaktable(152, 146, 60) + swaparrows(152, 118), 152, 1.15) + sign2(226, 'แลกของกัน', 'ใช้กฎซื้อขาย', '#3d7ea6')),
+ ('swap-trade', 'btbroken', (-20, 380), lambda: BG('shop', 'R') + big(teaktable(196, 146, 60) + crackedphones(196, 118), 196, 1.08) + sign2(124, 'แลกมาสองวัน', 'จอดับ', '#c0392b')),
+ ('swap-trade', 'btland', (-20, 380), lambda: BG('gov', 'L') + big(teaktable(152, 146, 60) + doc2(140, 86, 'แลกที่ดิน', '#3d7ea6') + certstamp(166, 118), 152, 1.15) + sign2(226, 'แลกที่ดิน', 'หนังสือ + จดทะเบียน', '#3d7ea6')),
+ ('task-job-like-review-deposit-scam', 'f36after', (-20, 380), lambda: BG('home', 'R') + big(teaktable(268, 146, 60) + bigphone2(268, 118, 'แจ้งธนาคาร'), 268, 1.1)),
+ ('tenant-died-deposit-family', 'tdhandover', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + filetower(78, 118), 78, 1.0)),
+ ('tenant-painted-walls-restore', 'tpask', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + bigphone2(78, 118, 'ขอทาสีห้องนะ'), 78, 1.0)),
+ ('tenant-renovation-fixtures', 'n11hut', (-20, 380), lambda: BG('outdoor', 'R') + big(woodhouse(268), 268, 1.1)),
+ ('third-party-beneficiary', 'tbletter', (-20, 380), lambda: BG('home', 'R') + big(teaktable(196, 146, 60) + envelopes3(196, 118), 196, 1.08) + sign2(124, 'แม่บอกรับแล้ว', 'เปลี่ยนใจไม่ได้', '#c85a8a')),
+ ('third-party-beneficiary', 'tbgarage', (-20, 380), lambda: BG('court', 'L') + big(teaktable(78, 146, 60) + gavel(66, 118) + doc2(78, 86, 'ข้อต่อสู้ตามสัญญา', '#3d7ea6'), 78, 1.0)),
+ ('title-resurvey-area-differs', 'tssurvey', (-20, 380), lambda: BG('outdoor', 'R') + big(surveytripod(196), 196, 1.08) + sign2(124, 'รังวัดเสร็จ', 'ออกโฉนดให้ผู้มีสิทธิ', '#2e8a6a')),
+ ('title-resurvey-area-differs', 'tsproof', (-20, 380), lambda: BG('home', 'L') + big(teaktable(78, 146, 60) + filetower(78, 118), 78, 1.0)),
+ ('tort-damages', 'tdcrash', (-20, 380), lambda: BG('outdoor', 'L') + big(usedcar(152), 152, 1.15) + sign2(226, 'จงใจ/ประมาท', 'ต้องชดใช้', '#c0392b')),
+]
+
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
