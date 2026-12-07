@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vellum คลิป — เรื่องสัญญาและกฎหมาย ดูจบในนาทีเดียว</title>
+<meta name="description" content="คลิปสั้นเรื่องสัญญาและกฎหมายใกล้ตัว ดูจบในนาทีเดียว แล้วกดอ่านคู่มือหรือตรวจสัญญาของคุณต่อได้ทันที">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" type="image/png" href="/guide-icon-192.png">
+<link rel="apple-touch-icon" href="/guide-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Vellum คลิป: หน้าแยกของตัวเอง (ไม่โหลดอะไรจากหน้าแรก) · ข้อมูลคลิปอยู่ใน clips.json
+     คลิปโหลดทีละคลิป: คลิปที่อยู่บนจอโหลดเต็ม · คลิปถัดไปโหลดแค่ข้อมูลหัวไฟล์ · ที่เหลือไม่โหลดเลย -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0d0b09;color:#f6efe2;font-family:"IBM Plex Sans Thai",system-ui,sans-serif;overscroll-behavior:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);pointer-events:none}
+.top>*{pointer-events:auto}
+.back{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(20,16,12,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,240,215,.18)}
+.back svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;letter-spacing:.01em;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.brand img{width:26px;height:26px;border-radius:7px}
+.brand small{font-weight:500;font-size:12px;opacity:.75;margin-left:2px}
+.snd{margin-left:auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(20,16,12,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,240,215,.18)}
+.snd svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.snd .on{display:none}.snd[aria-pressed="true"] .on{display:block}.snd[aria-pressed="true"] .off{display:none}
+
+.feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.cl{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;overflow:hidden;background:#0d0b09}
+.cl .bg{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(28px) brightness(.45) saturate(1.1);transform:scale(1.1)}
+.cl .fr{position:relative;width:100%;height:100%;max-width:calc(100dvh * 9 / 16)}
+.cl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.cl .shade{position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.35) 55%,transparent);pointer-events:none}
+.cl .play{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);opacity:0;transform:scale(.8);transition:.2s;pointer-events:none}
+.cl .play svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+.cl.paused .play{opacity:1;transform:none}
+.cl .load{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#f5c451;animation:sp 0.9s linear infinite;opacity:0;transition:opacity .2s;pointer-events:none}
+.cl.wait .load{opacity:1}
+@keyframes sp{to{transform:rotate(360deg)}}
+.info{position:absolute;left:0;right:64px;bottom:calc(22px + env(safe-area-inset-bottom));padding:0 16px;pointer-events:none}
+.info>*{pointer-events:auto}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(245,196,81,.18);color:#f7d47c;box-shadow:inset 0 0 0 1px rgba(245,196,81,.45);margin-bottom:8px}
+.ttl{font-size:20px;line-height:1.35;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.dsc{margin-top:6px;font-size:14px;line-height:1.55;color:rgba(246,239,226,.86);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(255,248,235,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,240,215,.28)}
+.btn.p{background:#f5c451;color:#231a0c;box-shadow:0 6px 18px -6px rgba(245,196,81,.6)}
+.btn:active{transform:scale(.96)}
+.rail{position:absolute;right:10px;bottom:calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;align-items:center}
+.rb{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.rb i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(20,16,12,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,240,215,.2)}
+.rb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rb:active i{transform:scale(.9)}
+.bar{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom);height:3px;background:rgba(255,255,255,.18)}
+.bar i{display:block;height:100%;width:0;background:#f5c451;border-radius:0 3px 3px 0}
+.hint{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:21;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(20,16,12,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,240,215,.2);transition:opacity .4s;white-space:nowrap}
+.hint[hidden]{display:block;opacity:0;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:22;padding:9px 16px;border-radius:12px;background:rgba(20,16,12,.85);font-size:13.5px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+
+.empty{height:100dvh;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(80% 50% at 50% 30%,rgba(245,196,81,.12),transparent 70%),#0d0b09}
+.empty .card{max-width:360px}
+.empty .reel{width:120px;height:120px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:rgba(245,196,81,.12);box-shadow:inset 0 0 0 2px rgba(245,196,81,.35)}
+.empty .reel svg{width:56px;height:56px;stroke:#f5c451;fill:none;stroke-width:1.6}
+.empty h1{font-size:22px;margin-bottom:8px}
+.empty p{font-size:15px;line-height:1.6;color:rgba(246,239,226,.8)}
+.empty .acts{justify-content:center;margin-top:18px}
+@media (min-width:768px){.info{right:76px}.ttl{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.cl .play,.btn,.rb i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="/" aria-label="กลับหน้าแรก"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div class="brand"><img src="/guide-icon-192.png" alt="" width="26" height="26">Vellum คลิป<small id="cnt"></small></div>
+  <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="เปิดเสียง">
+    <svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+    <svg class="on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  </button>
+</header>
+<div class="hint" id="hint" hidden>แตะปุ่มลำโพงมุมขวาบนเพื่อเปิดเสียง</div>
+<main class="feed" id="feed" aria-label="คลิป"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function () {
+  'use strict';
+  var feed = document.getElementById('feed'), sndBtn = document.getElementById('snd'), hint = document.getElementById('hint'), toastEl = document.getElementById('toast');
+  var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var sound = LS.get('vclipSound') === '1', cards = [], cur = -1, tt = 0;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(t) { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('on'); }, 1800); }
+  var IC = {
+    play: '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',
+    book: '<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
+    check: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14l2 2 4-4"/>',
+    share: '<path d="M12 4v11M7.5 8.5L12 4l4.5 4.5"/><path d="M5 13v6h14v-6"/>'
+  };
+  function setSound(on) {
+    sound = on; LS.set('vclipSound', on ? '1' : '0');
+    sndBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); sndBtn.setAttribute('aria-label', on ? 'ปิดเสียง' : 'เปิดเสียง');
+    cards.forEach(function (c) { if (c.v) c.v.muted = !on; });
+    hint.hidden = true;
+  }
+  sndBtn.addEventListener('click', function () { setSound(!sound); var c = cards[cur]; if (c && sound && c.v.paused) play(c); });
+
+  function build(list) {
+    document.getElementById('cnt').textContent = '· ' + list.length + ' คลิป';
+    feed.innerHTML = list.map(function (x, i) {
+      var cta = x.cta || (x.guide ? { label: 'อ่านคู่มือเรื่องนี้', href: '/guide/' + x.guide } : null);
+      return '<section class="cl paused" id="' + esc(x.id) + '" data-i="' + i + '" aria-label="' + esc(x.title) + '">' +
+        '<div class="bg" style="background-image:url(\'' + esc(x.poster) + '\')"></div>' +
+        '<div class="fr"><video playsinline loop muted preload="none" poster="' + esc(x.poster) + '" data-src="' + esc(x.src) + '" aria-label="' + esc(x.title) + '">' +
+        (x.vtt ? '<track kind="subtitles" srclang="th" label="ไทย" src="' + esc(x.vtt) + '" default>' : '') + '</video>' +
+        '<div class="shade"></div><div class="play" aria-hidden="true">' + IC.play + '</div><div class="load" aria-hidden="true"></div>' +
+        '<div class="info">' + (x.tag ? '<span class="tag">' + esc(x.tag) + '</span>' : '') +
+          '<h2 class="ttl">' + esc(x.title) + '</h2>' + (x.desc ? '<p class="dsc">' + esc(x.desc) + '</p>' : '') +
+          '<div class="acts">' + (cta ? '<a class="btn p" href="' + esc(cta.href) + '">' + esc(cta.label) + ' →</a>' : '') +
+          '<a class="btn" href="/#checkCard">ตรวจสัญญาของฉัน</a></div></div>' +
+        '<div class="rail">' +
+          (x.guide ? '<a class="rb" href="/guide/' + esc(x.guide) + '"><i><svg viewBox="0 0 24 24">' + IC.book + '</svg></i>คู่มือ</a>' : '') +
+          '<a class="rb" href="/#checkCard"><i><svg viewBox="0 0 24 24">' + IC.check + '</svg></i>ตรวจ</a>' +
+          '<button class="rb" type="button" data-share><i><svg viewBox="0 0 24 24">' + IC.share + '</svg></i>แชร์</button></div>' +
+        '<div class="bar" aria-hidden="true"><i></i></div></div></section>';
+    }).join('');
+    cards = [].map.call(feed.querySelectorAll('.cl'), function (el, i) {
+      var v = el.querySelector('video'), bar = el.querySelector('.bar i'), c = { el: el, v: v, x: list[i], loaded: false };
+      v.muted = !sound;
+      v.addEventListener('waiting', function () { el.classList.add('wait'); });
+      v.addEventListener('playing', function () { el.classList.remove('wait', 'paused'); });
+      v.addEventListener('pause', function () { el.classList.add('paused'); });
+      v.addEventListener('timeupdate', function () { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100).toFixed(1) + '%'; });
+      el.querySelector('.fr').addEventListener('click', function (e) {
+        if (e.target.closest('a,button')) return;
+        if (v.paused) play(c); else v.pause();
+      });
+      el.querySelector('[data-share]').addEventListener('click', function () { share(c); });
+      return c;
+    });
+  }
+  function load(c, full) {
+    if (!c) return;
+    if (!c.loaded) { c.v.src = c.v.dataset.src; c.loaded = true; }
+    c.v.preload = full ? 'auto' : 'metadata';
+  }
+  function play(c) {
+    load(c, true); c.v.muted = !sound;
+    var p = c.v.play();
+    if (p && p.catch) p.catch(function () {
+      /* บางเครื่องไม่ยอมเล่นอัตโนมัติ → ให้แตะเล่นเอง */
+      c.el.classList.add('paused'); c.el.classList.remove('wait');
+    });
+  }
+  function activate(i) {
+    if (i === cur) return; cur = i;
+    cards.forEach(function (c, k) {
+      if (k === i) { play(c); }
+      else { if (!c.v.paused) c.v.pause(); if (Math.abs(k - i) > 1 && c.loaded) { c.v.preload = 'none'; } }
+    });
+    load(cards[i + 1], false);   /* คลิปถัดไป: โหลดแค่หัวไฟล์ไว้ก่อน เลื่อนถึงแล้วเล่นได้ทันที */
+    var id = cards[i] && cards[i].x.id; if (id && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    if (!sound && LS.get('vclipHint') !== '1') { hint.hidden = false; LS.set('vclipHint', '1'); setTimeout(function () { hint.hidden = true; }, 3500); }
+  }
+  function share(c) {
+    var url = location.origin + '/clips#' + c.x.id, d = { title: c.x.title + ' · Vellum คลิป', text: c.x.title, url: url };
+    if (navigator.share) { navigator.share(d).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { toast('คัดลอกลิงก์แล้ว'); }, function () { prompt('คัดลอกลิงก์นี้', url); });
+  }
+  function empty() {
+    feed.outerHTML = '<main class="empty"><div class="card"><div class="reel" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="6.5" r="1.6"/><circle cx="12" cy="17.5" r="1.6"/><circle cx="6.5" cy="12" r="1.6"/><circle cx="17.5" cy="12" r="1.6"/></svg></div>' +
+      '<h1>คลิปแรกกำลังมา</h1><p>คลิปสั้นเรื่องสัญญาและกฎหมายใกล้ตัว ดูจบในนาทีเดียว ระหว่างนี้อ่านคู่มือหรือค้นกฎหมายก่อนได้</p>' +
+      '<div class="acts"><a class="btn p" href="/guide">Vellum เรียนรู้ →</a><a class="btn" href="/library">คลังกฎหมาย</a></div></div></main>';
+    sndBtn.hidden = true;
+  }
+  fetch('/clips.json?v=1').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    var list = (d && d.clips || []).filter(function (x) { return x && x.id && x.src; });
+    if (!list.length) return empty();
+    build(list); setSound(sound);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && e.intersectionRatio >= .6) activate(+e.target.dataset.i); });
+    }, { root: feed, threshold: [.6] });
+    cards.forEach(function (c) { io.observe(c.el); });
+    var h = decodeURIComponent(location.hash.slice(1)), t = h && document.getElementById(h);
+    if (t && t.classList.contains('cl')) t.scrollIntoView({ block: 'start' });
+    document.addEventListener('visibilitychange', function () { var c = cards[cur]; if (!c) return; if (document.hidden) c.v.pause(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); var n = cards[cur + (e.key === 'ArrowDown' ? 1 : -1)]; if (n) n.el.scrollIntoView({ behavior: 'smooth' }); }
+      else if (e.key === ' ') { e.preventDefault(); var c = cards[cur]; if (c) { if (c.v.paused) play(c); else c.v.pause(); } }
+      else if (e.key === 'm') setSound(!sound);
+    });
+  }).catch(empty);
+})();
+</script>
+</body>
+</html>

@@ -562,6 +562,11 @@ app.delete('/api/share/:id', async (req, res) => {
     res.status(500).json({ error: 'ยกเลิกลิงก์ไม่สำเร็จ' });
   }
 });
+// Vellum คลิป: หน้าคลิปสั้นแยกของตัวเอง (ข้อมูลคลิปใน public/clips.json)
+app.get('/clips', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
+  res.sendFile(path.join(__dirname, '..', 'public', 'clips.html'));
+});
 // หน้าเปิดลิงก์แชร์
 app.get('/s/:id', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache');
