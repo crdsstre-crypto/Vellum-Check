@@ -4,7 +4,7 @@ FPS=30
 os.makedirs('parts',exist_ok=True)
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1280,'height':720})
-    pg.goto('file:///home/claude/clip1/ep1.html');pg.wait_for_timeout(600)
+    pg.goto('file:///home/claude/clip1/ep1c.html');pg.wait_for_timeout(600)
     C=pg.evaluate('CLIP');json.dump(C,open('clip.json','w'))
     sc=C['scenes'];only=sys.argv[1].split(',') if len(sys.argv)>1 else None
     for i,s in enumerate(sc):
