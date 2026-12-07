@@ -6800,3 +6800,7 @@ html:not([data-htheme="newyear"]):not([data-htheme="paper"]):not([data-vq1]):not
 /* v364 ธีมนักสืบเท่านั้น หน้าช่วยเหลือ: ไอคอนการ์ดหายเหลือกรอบสีเปล่า → ใส่สติกเกอร์ซีเปียบนโพลารอยด์ครีม */
 /* v365 แก้บั๊กแผ่นแจ้งปัญหา (.vts) เลื่อนไม่ได้ ปุ่ม "ปิด/ส่งเรื่อง" อยู่ล่างจอจนกดไม่ถึง: ให้แผ่นเลื่อนในตัวได้ทุกธีม */
 html body .vts.vts.vts .vts-p.vts-p{overflow-x:hidden !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;max-height:calc(100dvh - 24px) !important;padding-bottom:calc(22px + env(safe-area-inset-bottom)) !important}
+/* v366 ประสิทธิภาพ: น้องม้วนมุมขวาล่างขยับด้วย transform บน <g> ใน SVG (คอมโพสิตแยกไม่ได้) → เดิมทำให้เบราว์เซอร์วาดทั้งหน้าใหม่ ~25 ครั้ง/วิ แม้ไม่ได้แตะอะไร
+   แยกปุ่มเป็นเลเยอร์ของตัวเอง ให้วาดใหม่เฉพาะกรอบเล็ก ๆ ของน้องม้วน (หน้าตาเหมือนเดิม) */
+html body .vhp-fab{will-change:transform;isolation:isolate}
+html body .vhp-fab .vhp-fab-m{contain:layout style}

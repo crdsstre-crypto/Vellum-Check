@@ -348,8 +348,8 @@ html.vch-pre:not(.vch-on) body{background:#0a0806}</style>
 <link rel="stylesheet" href="silent-clip.css?v=1" media="(min-width: 1024px)">
 <link rel="preload" as="image" href="tex/a/20a6584db1.webp?v=1" type="image/webp"><link rel="preload" as="image" href="tex/a/8ec3b32371.webp?v=1" type="image/webp">
 <link rel="stylesheet" href="art-crit.css?v=1">
-<link rel="stylesheet" href="art.css?v=b5355753" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="art.css?v=b5355753"></noscript>
+<link rel="stylesheet" href="art.css?v=88127190" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="art.css?v=88127190"></noscript>
 <script>/* art-t: กฎ CSS ของแต่ละธีม แยกไฟล์ โหลดเฉพาะธีมที่ใช้ (สร้างด้วย tools/art-src/build_art.py) · วางต่อจาก art.css ให้ลำดับกฎเหมือนเดิม */(function(){var V=/*ARTT*/{morning:"0fad9fbc",newyear:"2fd49eaf",night:"639a55d0",noir:"9971b35f",paper:"4ecf7010"},t=document.documentElement.getAttribute("data-htheme");if(V[t])document.write('<link rel="stylesheet" href="art-t-'+t+'.css?v='+V[t]+'" media="print" onload="this.media=\'all\'">')})()</script>
 <link rel="stylesheet" href="remind-ui.css?v=3" media="print" onload="this.media=this.dataset.m||'all'">
 <link rel="stylesheet" href="mascot.css?v=3">
@@ -2322,7 +2322,7 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 <!-- v296: สคริปต์ท้ายหน้าโหลดทีหลัง CSS/หน้าปก/ไฟล์ธีม (fetchpriority low) · ลำดับการทำงานเหมือนเดิม -->
-<script src="i18n.js?v=14" fetchpriority="low"></script>
+<script src="i18n.js?v=15" fetchpriority="low"></script>
 <script src="glossary.js?v=5" fetchpriority="low"></script>
 <script src="script.js?v=48" fetchpriority="low"></script>
 <script src="consent-ui.js?v=1" fetchpriority="low"></script>
@@ -2331,12 +2331,7 @@ document.addEventListener('click', function (e) {
 <script src="health.js?v=8" fetchpriority="low"></script>
 <script src="miss-ui.js?v=3" fetchpriority="low"></script>
 <script src="command.js?v=2" fetchpriority="low"></script>
-<script src="compare.js?v=14" fetchpriority="low"></script>
 <script src="tools.js?v=12" fetchpriority="low"></script>
-<script src="negotiate.js?v=5" fetchpriority="low"></script>
-<script src="more-tools.js?v=3" fetchpriority="low"></script>
-<script src="obligations.js?v=5" fetchpriority="low"></script>
-<script src="explain.js?v=4" fetchpriority="low"></script>
 <script src="voice-pick.js?v=10" fetchpriority="low"></script>
 <script src="admin.js?v=4" fetchpriority="low"></script>
 <script src="extras.js?v=6" fetchpriority="low"></script>
@@ -2359,5 +2354,6 @@ document.addEventListener('click', function (e) {
 <script src="read-story.js?v=1" fetchpriority="low"></script>
 <script src="acct-info.js?v=1" fetchpriority="low"></script>
 <script src="acct-lux.js?v=26" fetchpriority="low"></script>
+<script>/* เครื่องมือที่ใช้ตอนกดเท่านั้น (เทียบ 2 ฉบับ · ร่างข้อความต่อรอง · เช็กลิสต์/แชร์ · สิ่งที่ต้องทำ · อธิบายข้อ) โหลดหลังหน้าเว็บขึ้นครบ ตอนเครื่องว่าง → เปิดเว็บเร็วขึ้น · แตะจอครั้งแรกเมื่อไหร่ก็โหลดทันที (ลำดับไฟล์เหมือนเดิม) */(function(){var L=["compare.js?v=14", "negotiate.js?v=5", "more-tools.js?v=3", "obligations.js?v=5", "explain.js?v=4"],done=0;function go(){if(done)return;done=1;L.forEach(function(u){var e=document.createElement("script");e.src=u;e.async=false;document.body.appendChild(e)})}function idle(){(window.requestIdleCallback||function(f){setTimeout(f,300)})(go,{timeout:2500})}addEventListener("pointerdown",go,{once:true,capture:true,passive:true});addEventListener("keydown",go,{once:true,capture:true});if(document.readyState==="complete")idle();else addEventListener("load",idle)})()</script>
 </body>
 </html>
