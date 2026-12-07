@@ -1829,7 +1829,7 @@ window.VCStepPlay = function (v, fps, onEnd) {
      แทรกเป็นลูกแรกของ .auth-doc (ตัวคัดลอกในตราประทับจึงได้ขอบเดียวกัน)
    - มือ: ปากกาเคลื่อนไปตามเส้นลายเซ็น (SVG getPointAtLength) หมึกถูกวาดตามด้วย stroke-dashoffset
      วน: เขียน 3.4 วินาที → ค้าง → จางหาย → พัก แล้วเขียนใหม่ · หยุดเมื่อไม่อยู่ในจอ · ลดการเคลื่อนไหว = ลายเซ็นเสร็จแล้ว มือวางนิ่ง */
-(function () {
+window.VCWhenDesk((function () {
   'use strict';
   function rng(seed) { var s = seed >>> 0 || 1; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
@@ -1981,14 +1981,14 @@ window.VCStepPlay = function (v, fps, onEnd) {
     pile(); extras(); paper(doc); hand(doc);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-})();
+}));   /* v2: ฉากโต๊ะหน้าเข้าสู่ระบบ สร้างเมื่อจะได้เห็นจริง (VCWhenDesk) → ไม่ถ่วงตอนเปิดเว็บ */
 
 
 /* ===== โต๊ะเขียนเอกสาร: ฉากมือเล่นกับกาแฟ (30 ต.ค. 2026 · ฉาก 1-2 เปลี่ยนเป็นมือ 3D 31 ต.ค.) =====
    3 ฉากสลับกันหลังเซ็นชื่อเสร็จ: (1) คนกาแฟแล้วใส่น้ำแข็ง (2) ตักกาแฟกิน (3) ทำแก้วหก → ไปหยิบไดร์เป่าจากกระเป๋า → ผ้าเช็ดโต๊ะ → แก้วใหม่
    แขนสติกเกอร์ตัวที่สอง (.ld-arm) คัดลอกจากแขนที่เขียนลายเซ็น แล้วเปลี่ยนปากกาเป็นช้อน/น้ำแข็ง/ไดร์/ผ้า
    หยุดทันทีเมื่อผู้ใช้โฟกัสช่องกรอก · ไม่ทำงานเมื่อลดการเคลื่อนไหว/มือถือ/ซ่อนฉาก */
-(function () {
+window.VCWhenDesk((function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   var sc, wrap, doc, pose, docSvg, docHand, cup, spoon, swirl, cofs, hdm, bag, spill, arm, G, toolG;
@@ -2253,7 +2253,7 @@ window.VCStepPlay = function (v, fps, onEnd) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 800); }); else setTimeout(init, 800);
   window.addEventListener('load', function () { setTimeout(init, 1200); });
-})();
+}));   /* v2: ฉากโต๊ะหน้าเข้าสู่ระบบ สร้างเมื่อจะได้เห็นจริง (VCWhenDesk) → ไม่ถ่วงตอนเปิดเว็บ */
 
 
 /* ===== ลายเซ็นจากมือ 3D (31 ต.ค. 2026) =====
@@ -2262,7 +2262,7 @@ window.VCStepPlay = function (v, fps, onEnd) {
    ชั้นวิดีโออยู่ข้างเอกสาร (ไม่อยู่ในกลุ่มที่มี filter) จึงผสมกับทั้งกระดาษและโต๊ะ แขนเสื้อจึงต่อออกนอกกระดาษได้
    ชั้นนี้คัดลอกการหมุน/ตำแหน่งของเอกสาร · เล่นครั้งเดียว แล้วมือค่อยๆ ยกออก เหลือลายเซ็นนิ่ง
    ลดการเคลื่อนไหว = แสดงลายเซ็นนิ่งทันที */
-(function () {
+window.VCWhenDesk((function () {
   'use strict';
   var SRC, STILL; window.VCMedia(function (M) { SRC = M.SIG_SRC; STILL = M.SIG_STILL; });   /* อยู่ใน art-media.js */
   var VW = 640, VH = 400, SIGX = 168, SIGB = 192, K = .42, PW = 800, PH = 500, LIFT = 0, BASE = 182.8, RISE = 10; /* BASE = เส้นฐานลายเซ็นในวิดีโอ · RISE = ให้ฐานลายเซ็นอยู่เหนือเส้นลงชื่อเท่านี้ (หน่วยวิดีโอ) */
@@ -2346,14 +2346,14 @@ window.VCStepPlay = function (v, fps, onEnd) {
     } };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 300); }); else setTimeout(init, 300);
-})();
+}));   /* v2: ฉากโต๊ะหน้าเข้าสู่ระบบ สร้างเมื่อจะได้เห็นจริง (VCWhenDesk) → ไม่ถ่วงตอนเปิดเว็บ */
 
 
 /* ===== ฉากเปิด: จุดตะเกียง + กล้องเลื่อนเข้าหาโต๊ะ (3 พ.ย. 2026 · รุ่นลื่น) =====
    ทุกอย่างเป็น CSS animation ของ transform/opacity เท่านั้น (การ์ดจอทำ ไม่วาดใหม่ทั้งจอทุกเฟรม) จึงลื่นแม้เครื่องกำลังโหลดของหนัก
    ชั้นมืด .io-dark กะพริบเปิดให้เห็นตะเกียง → รูแสง .io-hole (วงไล่สีโปร่งใสตรงกลาง) ขยายออกจากตะเกียงเผยทั้งโต๊ะ
    กล้อง: ลูกของ .ld-scene ซูม 1.14→1 · ครั้งแรก 2.8 วิ ครั้งต่อไป 1.4 วิ · แตะเพื่อข้าม · ลดการเคลื่อนไหว = ไม่เล่น */
-(function () {
+window.VCWhenDesk((function () {
   'use strict';
   var busy = false, done = false, endFn = null;
   function reduced() { return (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.hasAttribute('data-calm'); }
@@ -2404,10 +2404,10 @@ window.VCStepPlay = function (v, fps, onEnd) {
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting && !done) play(false); }, { threshold: .2 }).observe(sc);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
-})();
+}));   /* v2: ฉากโต๊ะหน้าเข้าสู่ระบบ สร้างเมื่อจะได้เห็นจริง (VCWhenDesk) → ไม่ถ่วงตอนเปิดเว็บ */
 
 /* ===== บรรยากาศลอย: ฝุ่นในแสงตะเกียง + วงแสงโบเก้ + ไอกาแฟ ===== */
-(function () {
+window.VCWhenDesk((function () {
   function R(a, b) { return a + Math.random() * (b - a); }
   function px(v) { return v.toFixed(1) + 'px'; }
   function el(cls, css) { var e = document.createElement('i'); if (cls) e.className = cls; if (css) e.style.cssText = css; return e; }
@@ -2462,10 +2462,10 @@ window.VCStepPlay = function (v, fps, onEnd) {
   }
   function go() { if (init()) return; var n = 0, t = setInterval(function () { if (init() || ++n > 60) clearInterval(t); }, 400); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
-})();
+}));   /* v2: ฉากโต๊ะหน้าเข้าสู่ระบบ สร้างเมื่อจะได้เห็นจริง (VCWhenDesk) → ไม่ถ่วงตอนเปิดเว็บ */
 
 /* ===== ฉากเปิด: ไฟฉายส่องข้อความเล็ก + แว่นขยายทอง + แผ่นสัญญาลอย 3D ===== */
-(function () {
+window.VCWhenDesk((function () {
   'use strict';
   var CL = [
     ['ข้อ 7.', 'หากผิดนัดชำระแม้เพียงวันเดียว ผู้เช่าตกลงชำระ', 'ค่าปรับร้อยละ 300 ต่อปี', 'ของยอดค้างทั้งหมด'],
@@ -2978,7 +2978,7 @@ window.VCStepPlay = function (v, fps, onEnd) {
     setTimeout(function () { var v = window.VCScene; if (v && (v.tier >= 2 || (v.fps && v.fps < 24))) root.classList.add('hx-lite'); }, 4500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-})();
+}));   /* v2: ฉากโต๊ะหน้าเข้าสู่ระบบ สร้างเมื่อจะได้เห็นจริง (VCWhenDesk) → ไม่ถ่วงตอนเปิดเว็บ */
 
 /* ===== ข้อกำหนดการใช้บริการ + นโยบายความเป็นส่วนตัว: ช่องติ๊กยอมรับบนกระดาษล็อกอิน + พลิกกระดาษอ่านด้านหลัง ===== */
 (function () {
@@ -7678,7 +7678,7 @@ if (window.VCGate3DReady) window.VCGate3DReady();
   function upd() {
     var v = root.getAttribute('data-view'), home = v === null || v === 'home';
     var on = mq.matches && home && past && !document.body.classList.contains('auth-open');
-    b.style.setProperty('--nb', navH() + 'px');
+    if (on) b.style.setProperty('--nb', navH() + 'px');   /* วัดความสูงแถบล่างเฉพาะตอนปุ่มจะโชว์ (การวัดบังคับให้เบราว์เซอร์คำนวณทั้งหน้า) */
     b.classList.toggle('on', on); b.setAttribute('aria-hidden', on ? 'false' : 'true'); b.tabIndex = on ? 0 : -1;
   }
   /* โชว์เมื่อเลื่อนลงมาแล้ว และปุ่ม "เริ่มตรวจสัญญา" ในฉากไม่อยู่ในจอ (หน้าแรกบนมือถือเลื่อนได้แค่ภายในฉากนี้) */
