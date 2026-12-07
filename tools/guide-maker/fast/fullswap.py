@@ -48,7 +48,7 @@ for l in lines:
     r0 = max((r for r in rets if r < semi), default=None)
     if r0 is None: bad.append(sl + ':' + sc); continue
     expr = blk[r0 + 7:semi]
-    ppl = calls(expr)
+    ppl = [c for c in calls(expr) if not re.match(r'[A-Z]+\((-?[\d.]+)', c) or not (float(re.match(r'[A-Z]+\((-?[\d.]+)', c).group(1)) < 50 and os.environ.get('DROPEDGE'))]
     dm = expr.find('</defs>')
     defs = expr[:dm + 7] + "'" if expr.startswith("'<defs>") and dm > 0 else "''"
     new = defs + "+'" + R.esc('<g data-restage="1">' + base(th) + bg + '</g>') + "'" + ''.join('+' + c for c in ppl) + "+'" + R.esc(fg) + "'"
