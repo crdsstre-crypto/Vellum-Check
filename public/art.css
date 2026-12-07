@@ -7424,3 +7424,8 @@ html[data-htheme="morning"][data-htheme="morning"][data-htheme="morning"] body .
   @media (max-height:659px){html.vc-art.vc-art body .ld-scene .auth-doc-wrap{zoom:.73 !important}}
 }
 @media (min-width:768px){html.vc-art body .ld-scene .ld-bag svg{transform:scale(.6);transform-origin:20% 85%}}
+
+/* หน้าเข้าสู่ระบบ (โต๊ะไม้/แดดเช้า): ตะเกียงทองเหลืองวาดเต็มตัว ไม่โดนตัดขอบ · เอาเส้นคั่นหัวแผ่นที่ลอยบนโต๊ะออก */
+#authCard:has(.ld-scene) .alx-hd{display:none !important}
+@media (max-width:767px){html.vc-art body .ld-scene .ld-lamp.ld-lamp{left:2px !important;top:44px !important;width:150px !important;height:auto !important}}
+html.vc-art body .ld-scene .ld-lamp .lp-base{filter:drop-shadow(0 6px 8px rgba(40,20,5,.45))}
