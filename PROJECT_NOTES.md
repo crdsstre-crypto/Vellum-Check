@@ -1866,3 +1866,4 @@ vellum-check/                    ← root ของ repo บน GitHub
 - 7 ธ.ค. 2569: ฉากรุ่นเก่า รอบ o9: restage 47 ฉาก (บล็อก 'ชุด o9') · ข้าม sample-sale (JS พัง)
 - 7 ธ.ค. 2569: ฉากรุ่นเก่า รอบ o10: restage 45 ฉาก (บล็อก 'ชุด o10') · torndoc ลอยเหนือโต๊ะ ใช้ doc2 แทน
 - 7 ธ.ค. 2569: ฉากรุ่นเก่า รอบ o11: restage 44 ฉาก (บล็อก 'ชุด o11') — ครบรายการฉากเก่าที่ restage ได้ · ที่ข้าม: ฉาก JS หลายบรรทัด (adverse-possession, ai-shop-images, booking-noshow-deposit, co-guarantors, house-on-others-land, limited-partnership, sample-sale) และฉากคนยืนกลาง ~25 ฉาก
+- 7 ธ.ค. 2569: ลองรอบ o12 กับฉากที่เหลือ (~250: ชุดร้านค้าวาดคนด้วย PR() + ฉาก JS ซับซ้อน .map() หลายบรรทัด) → restage แล้วแย่กว่าเดิม/JS พัง จึงย้อนทั้งหมด ไม่ commit · ถ้าจะแก้ต้องทำทีละฉาก
