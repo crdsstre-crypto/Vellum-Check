@@ -106,6 +106,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gls-c .df{font-size:16px;line-height:1.65;margin-bottom:14px}
 .gls-x{position:absolute;right:12px;top:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,248,235,.08);font-size:20px;line-height:1}
 .gls-c .acts{margin-top:0}
+.gls-c{max-height:88vh;overflow-y:auto;overscroll-behavior:contain}
+.gls-im{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:8px 0 12px;background:#2a2118}
+.gls-st{list-style:none;margin:4px 0 14px;padding:0;counter-reset:s}
+.gls-st li{position:relative;padding:0 0 14px 40px;font-size:15px;line-height:1.5}
+.gls-st li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:#f5c451;color:#231a0c;font-weight:800;font-size:14px;display:grid;place-items:center}
+.gls-st li::after{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:2px;background:rgba(245,196,81,.35)}
+.gls-st li:last-child::after{display:none}
+.gls-h4{font-size:13px;font-weight:800;color:#f5c451;margin:4px 0 8px;letter-spacing:.2px}
+.gls-mo{margin:0 0 12px;padding-left:20px}.gls-mo li{font-size:15px;line-height:1.6;margin-bottom:4px}
+.gls-nt{font-size:12.5px;color:rgba(246,239,226,.55);background:rgba(255,248,235,.05);border-radius:10px;padding:8px 10px;margin-bottom:12px}
+.gls-rl{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px}
+.gls-rl button{padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(245,196,81,.12);color:#ffe3a0;box-shadow:inset 0 0 0 1px rgba(245,196,81,.3)}
+.gls-c .acts{display:flex;flex-wrap:wrap;gap:8px}
+@media (min-width:700px){.gls-c{width:460px}}
 .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;padding:9px 16px;border-radius:12px;background:rgba(30,24,18,.95);font-size:13.5px;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
 .empty{grid-column:1/-1;text-align:center;padding:60px 10px}
@@ -177,11 +191,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     var g = GL.filter(function (x) { return x.term === term; })[0]; if (!g) return;
     var el = document.getElementById('gls');
     if (!el) { el = document.createElement('div'); el.id = 'gls'; el.className = 'gls'; el.hidden = true; document.body.appendChild(el);
-      el.addEventListener('click', function (e) { if (e.target.closest('.gls-x') || e.target.classList.contains('gls-bd')) glClose(); });
+      el.addEventListener('click', function (e) { if (e.target.closest('.gls-x') || e.target.classList.contains('gls-bd')) return glClose(); var r = e.target.closest('[data-rel]'); if (r) return glOpen(r.dataset.rel); var sk = e.target.closest('[data-seek]'); if (sk) { glClose(); seekTo(cur, +sk.dataset.seek); } });
       addEventListener('keydown', function (e) { if (e.key === 'Escape') glClose(); }); }
+    var ln = -1; if (cur && cur.lines) { var keys = [g.term].concat(g.alias || []); cur.lines.some(function (l, i) { if (keys.some(function (k) { return l.text.indexOf(k) >= 0; })) { ln = i; return true; } }); }
     el.innerHTML = '<div class="gls-bd"></div><div class="gls-c" role="dialog" aria-modal="true" aria-label="ความหมายของ ' + esc(g.term) + '"><button class="gls-x" type="button" aria-label="ปิด">×</button><small>คำศัพท์</small><h3>' + esc(g.term) + '</h3>' +
-      (g.alias && g.alias.length ? '<p class="al">หรือ ' + esc(g.alias[0]) + '</p>' : '') + '<p class="df">' + esc(g.def) + '</p>' +
-      (g.lib ? '<div class="acts"><a class="btn p" href="/library?q=' + encodeURIComponent(g.lib) + '"><svg viewBox="0 0 24 24">' + IC.book + '</svg>อ่าน' + esc(g.lib) + '</a></div>' : '') + '</div>';
+      (g.alias && g.alias.length ? '<p class="al">หรือ ' + esc(g.alias[0]) + '</p>' : '') +
+      (g.img ? '<img class="gls-im" src="' + esc(g.img) + '" alt="ภาพประกอบ ' + esc(g.term) + '">' : '') +
+      '<p class="df">' + esc(g.def) + '</p>' +
+      (g.steps ? '<div class="gls-h4">ขั้นตอน</div><ol class="gls-st">' + g.steps.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') +
+      (g.more ? '<div class="gls-h4">รู้ไว้</div><ul class="gls-mo">' + g.more.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+      (g.note ? '<div class="gls-nt">ตัวเลขและเงื่อนไขอาจเปลี่ยนในแต่ละปี ให้เช็กประกาศล่าสุดของหน่วยงานก่อนสมัคร</div>' : '') +
+      (g.rel && g.rel.length ? '<div class="gls-h4">คำที่เกี่ยวข้อง</div><div class="gls-rl">' + g.rel.map(function (r) { return '<button type="button" data-rel="' + esc(r) + '">' + esc(r) + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="acts">' + (ln >= 0 ? '<button class="btn p" type="button" data-seek="' + cur.lines[ln].t + '"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>ฟังในคลิป ' + mmss(cur.lines[ln].t) + '</button>' : '') +
+      (g.lib ? '<a class="btn' + (ln >= 0 ? '' : ' p') + '" href="/library?q=' + encodeURIComponent(g.lib) + '"><svg viewBox="0 0 24 24">' + IC.book + '</svg>อ่าน' + esc(g.lib) + '</a>' : '') + '</div></div>';
     el.hidden = false; var x = el.querySelector('.gls-x'); if (x) x.focus();
   }
   function glClose() { var el = document.getElementById('gls'); if (el) el.hidden = true; }
@@ -259,7 +281,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   function empty() {
     document.getElementById('wrap').innerHTML = '<div class="empty"><h1>คลิปแรกกำลังมา</h1><p>ระหว่างนี้อ่านคู่มือหรือค้นกฎหมายก่อนได้</p><div class="acts"><a class="btn p" href="/guide">Vellum เรียนรู้</a><a class="btn" href="/library">คลังกฎหมาย</a></div></div>';
   }
-  Promise.all([fetch('/clips.json?v=17').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=1').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) { var d = rr[0]; glLoad(rr[1]);
+  Promise.all([fetch('/clips.json?v=18').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=2').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) { var d = rr[0]; glLoad(rr[1]);
     clips = (d && d.clips || []).filter(function (x) { return x && x.id && (x.src || x.yt || x.page); });
     if (!clips.length) return empty();
     document.getElementById('cnt').textContent = '· ' + clips.length + ' คลิป';
