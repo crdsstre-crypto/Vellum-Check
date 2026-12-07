@@ -58,8 +58,14 @@ def S(k):
     if k=='iris':
         t=tt(.42);f=1100-800*t/.42;return np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*t/.42)*.12
     return np.zeros(10)
+def tw():
+    out=np.zeros(int(.6*SR))
+    for j,f in enumerate([1568,2093,2637]):
+        t=tt(.4);x=np.sin(2*np.pi*f*t)*np.exp(-t*9)*.05;i=int(j*.06*SR);out[i:i+len(x)]+=x
+    return out
 for at,k in C['sfx']:
     add(None,S(k),max(0,at))
+    if k in('pop','drop','flip','pin','thump','swish'):add(None,tw(),max(0,at+.12))
 fade=np.ones(N);fi=int(1*SR);fade[:fi]=np.linspace(0,1,fi);fo=int(2.2*SR);end=int(D*SR);fade[end-fo:end]=np.linspace(1,0,fo);fade[end:]=0
 L*=fade;R*=fade
 m=max(np.abs(L).max(),np.abs(R).max());L/=m/0.85;R/=m/0.85

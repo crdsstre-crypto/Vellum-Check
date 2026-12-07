@@ -47,8 +47,7 @@ var SC=[];
 SC.push({m:{x:230,y:258,s:280,enter:'pop'},tr:'iris',beats:[
  {t:'สวัสดีครับ ผมน้องม้วน!',a:'wave',br:'happy',act:'wave',d:3},
  {t:'วันนี้มาคุยเรื่องอาชีพสายกฎหมายกัน',a:'point',br:'happy'}],html:
- svg('<defs>'+lg('k0','#bfe3ff','#fff1dc')+lg('g0','#a8dd9a','#86cc86')+'</defs><rect width="1280" height="720" fill="url(#k0)"/>'+cloud(120,120,1.1)+cloud(900,80,.8)+'<circle cx="1160" cy="110" r="56" fill="#fff3c4" stroke="'+INK+'" stroke-width="4"/>'+
- '<path d="M0 470q240-90 520-30t480-20t280 40V720H0z" fill="#cdeec0" stroke="'+INK+'" stroke-width="3"/><path d="M0 560q320-40 640 0t640-10V720H0z" fill="url(#g0)" stroke="'+INK+'" stroke-width="3"/>'+tree(90,560,.8)+'<g fill="#f39a8e" stroke="'+INK+'" stroke-width="2">'+[[560,600],[600,612],[1210,604],[460,640]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7"/>'}).join('')+'</g>')+
+ svg(BG.out('o0',560,{sun:[1150,110],c1:[150,110],c2:[560,70]})+fence(140,560,560)+tree(90,560,.8)+flowers(520,610,6,1)+flowers(1180,610,6,3)+bush(1235,568,.6))+
  R(0,.5,'drop',svg(woodsign(640,130,560,300))+'<div class="ab wood" style="left:680px;top:168px;width:480px;text-align:center"><div style="font-size:30px">เส้นทางสู่ทนาย · ตอนที่ 1</div><div style="font-size:60px;line-height:1.25;margin-top:8px">4 อาชีพกฎหมาย<br>ต่างกันยังไง?</div></div>')+
  '<div class="ab" style="left:24px;top:20px;font-size:20px;color:#5a4630">ข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำปรึกษากฎหมาย</div>'
 });
@@ -58,7 +57,7 @@ SC.push({m:{x:300,y:272,s:250},tr:'cut',beats:[
  {t:'ไม่ใช่ครับ!',a:'cheer',br:'happy',e:'happy',act:'hop',d:2.4},
  {t:'มี 4 อาชีพที่คนชอบสับสน',a:'point',br:'happy'},
  {t:'ดูจบแล้ว จะรู้ว่าตัวเองอยากไปทางไหน',a:'thumb',e:'happy'}],html:
- svg(room('r1','#ffe9d6','#ffd9c2','#e9b98a','#d9a070',540)+shelf(60,250,250)+lamp(560,110)+pool('r1',420,630,300)+plant(1200,560,.9)+['law','jud','pro','off'].map(function(k,i){return frameArt(700+i*140,110,k)}).join('')+vig('r1'))+
+ svg(BG.room('r1',{wall:'#ffe9d6',wall2:'#ffd9c2',floor:'#e9b98a',floor2:'#d9a070',fy:540,pat:'dots'})+beam(['120,0','300,0','640,540','250,540'],.3,'r1beam')+shelf(60,250,250)+lamp(560,110)+rug2(430,602,290,44,'#f39a8e','#ffe0d0')+sidetable(1090,560)+plant(1225,560,.8)+['law','jud','pro','off'].map(function(k,i){return frameArt(700+i*140,110,k)}).join('')+vig('r1'))+
  ['law','jud','pro','off'].map(function(k,i){return R(2,.3+i*.35,'write','<span class="tag">'+NAME[k]+'</span>','left:'+(690+i*140)+'px;top:262px;width:130px;text-align:center')}).join('')+
  R(0,.3,'pop','<svg width="90" height="90" viewBox="-45 -45 90 90">'+qmark(0,0,1.1,'#ffd84d')+'</svg>','left:470px;top:200px',1)
 });
@@ -66,13 +65,12 @@ SC.push({m:{x:300,y:272,s:250},tr:'cut',beats:[
 SC.push({m:{x:170,y:300,s:240,cos:'grad'},tr:'iris',beats:[
  {t:'ทั้ง 4 อาชีพ เริ่มเหมือนกัน คือเรียนจบนิติศาสตร์',a:'cheer',e:'happy',br:'happy',act:'hop'},
  {t:'แต่หลังจากนั้น แยกทางกันเลย!',a:'point',br:'firm'}],html:
- svg('<defs>'+lg('k2','#d6ecff','#fff6e6')+lg('g2','#b5e2a4','#94d090')+'</defs><rect width="1280" height="720" fill="url(#k2)"/>'+cloud(300,90,.9)+cloud(1000,140,.7)+'<path d="M0 520q300-60 640-10t640 0V720H0z" fill="url(#g2)" stroke="'+INK+'" stroke-width="3"/>'+tree(1200,560,.9,'#5fb17a')+tree(560,540,.6)+
- '<rect x="882" y="110" width="22" height="460" rx="6" fill="#8a5a32" stroke="'+INK+'" stroke-width="4"/>'+sh(893,572,40)+'<circle cx="893" cy="104" r="14" fill="#f2c14e" stroke="'+INK+'" stroke-width="4"/>')+
+ svg(BG.out('o2',540,{sun:[180,120],c1:[520,90],c2:[1010,150],sky1:'#bfe6ff'})+tree(1200,560,.9,'#5fb17a')+tree(620,545,.55)+flowers(420,585,5,4)+bush(1070,565,.7)+'<rect x="882" y="110" width="22" height="460" rx="6" fill="#8a5a32" stroke="'+INK+'" stroke-width="4"/>'+sh(893,572,40)+'<circle cx="893" cy="104" r="14" fill="#f2c14e" stroke="'+INK+'" stroke-width="4"/>')+
  ['law','jud','pro','off'].map(function(k,i){var L=i%2===1;return R(1,.4+i*.4,'swing'+(L?'L':''),'<div class="arrow'+(L?' l':'')+'" style="background:'+COL[k]+'">'+icon(k,38)+'<span>'+NAME[k]+'</span></div>','left:'+(L?620:893)+'px;top:'+(140+i*92)+'px;transform-origin:'+(L?'100%':'0')+' 50%')}).join('')
 });
 // ---------- plate helper ----------
 function plate(k,tag){return {plate:1,tr:'iris',beats:[{t:'',d:1.9}],html:
- svg('<rect width="1280" height="720" fill="'+COL[k]+'"/><g opacity=".25" fill="#fff">'+[...Array(16)].map(function(_,i){var a=i*Math.PI/8,b=a+Math.PI/16;return '<path d="M640 330L'+(640+1400*Math.cos(a))+' '+(330+1400*Math.sin(a))+'L'+(640+1400*Math.cos(b))+' '+(330+1400*Math.sin(b))+'z"/>'}).join('')+'</g>')+
+ svg('<defs><radialGradient id="pg'+k+'" cx=".5" cy=".46" r=".72"><stop offset="0" stop-color="#fffaf0" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3a2a12" stop-opacity=".25"/></radialGradient></defs><rect width="1280" height="720" fill="'+COL[k]+'"/><g opacity=".22" fill="#fff">'+[...Array(16)].map(function(_,i){var a=i*Math.PI/8,b=a+Math.PI/16;return '<path d="M640 330L'+(640+1400*Math.cos(a))+' '+(330+1400*Math.sin(a))+'L'+(640+1400*Math.cos(b))+' '+(330+1400*Math.sin(b))+'z"/>'}).join('')+'</g><rect width="1280" height="720" fill="url(#pg'+k+')"/>'+confetti(46,k.length*7+3))+
  R(0,.1,'drop','<div class="plate"><span class="med" style="background:#fffaf0">'+icon(k,120)+'</span><b>'+NAME[k]+'</b><em>'+tag+'</em></div>','left:0;top:0;width:1280px')}}
 SC.push(plate('law','อยู่ข้างลูกความ'));
 // ---------- S3 lawyer ----------
@@ -81,9 +79,9 @@ SC.push({m:{x:150,y:252,s:250,cos:'law'},tr:'cut',beats:[
  {t:'ให้คำปรึกษา ร่างสัญญา ร่างคำฟ้อง และว่าความในศาล',a:'point',br:'happy'},
  {t:'จะว่าความในศาลได้ ต้องมีใบอนุญาตจากสภาทนายความ',a:'up',br:'firm'},
  {t:'ที่คนเรียกกันว่า “ตั๋วทนาย”',a:'thumb',e:'happy',br:'happy'}],html:
- svg(room('r3','#f3e4cf','#e9d3b4','#b9875a','#a0714a',520)+'<rect x="0" y="300" width="1280" height="220" fill="#c98a52" opacity=".5"/>'+[0,1,2,3,4,5,6,7].map(function(i){return '<rect x="'+(20+i*160)+'" y="320" width="130" height="180" rx="10" fill="none" stroke="#3a2a12" stroke-opacity=".22" stroke-width="4"/>'}).join('')+'<rect x="0" y="296" width="1280" height="14" fill="#a86a3a" stroke="#3a2a12" stroke-width="4"/>'+scales(640,190,.45)+pool('r3',360,600,300)+easel(800,110,400,340)+vig('r3'))+
+ svg(BG.room('r3',{wall:'#f3e4cf',wall2:'#e9d3b4',floor:'#b9875a',floor2:'#a0714a',fy:520,pat:'diamond',pc:'#c98a52'})+'<path d="M430 300V110a60 60 0 0 1 120 0V300z" fill="#cfe8ff" stroke="'+INK+'" stroke-width="4"/><path d="M490 50V300M430 180H550" stroke="#fffaf0" stroke-width="8"/>'+beam(['430,300','550,300','780,520','400,520'],.38,'r3beam')+'<rect x="0" y="300" width="1280" height="220" fill="#c98a52" opacity=".5"/>'+[0,1,2,3,4,5,6,7].map(function(i){return '<rect x="'+(20+i*160)+'" y="320" width="130" height="170" rx="10" fill="none" stroke="#3a2a12" stroke-opacity=".22" stroke-width="4"/>'}).join('')+'<rect x="0" y="296" width="1280" height="14" fill="#a86a3a" stroke="#3a2a12" stroke-width="4"/>'+scales(660,190,.45)+pool('r3',360,600,300)+easel(800,110,400,340)+vig('r3'))+
  svg(person(500,560,.9,'#9cc7ff','#f7d2b0','#5a3a22',true,false,'worry'))+
- '<div class="ab page1" style="left:820px;top:130px;width:360px">'+[0,1,2,3].map(function(i){return R(1,.4+i*.65,'write','<span class="mk"><u>'+(i+1)+'</u>'+['ให้คำปรึกษา','ร่างสัญญา','ร่างคำฟ้อง','ว่าความในศาล'][i]+'</span>','position:relative;margin:10px 0 14px')}).join('')+'</div>'+
+ '<div class="ab page1" style="left:820px;top:130px;width:360px">'+[0,1,2,3].map(function(i){return R(1,'@'+['ให้คำปรึกษา','ร่างสัญญา','ร่างคำฟ้อง','ว่าความ'][i],'write','<span class="mk"><u>'+(i+1)+'</u>'+['ให้คำปรึกษา','ร่างสัญญา','ร่างคำฟ้อง','ว่าความในศาล'][i]+'</span>','position:relative;margin:10px 0 14px')}).join('')+'</div>'+
  R(2,.2,'flip','<div class="lic"><div class="lic-h">'+icon('law',54)+'<b>ใบอนุญาต<br>ว่าความ</b></div><div style="font-size:24px;margin-top:10px">ออกโดย สภาทนายความ</div><div style="font-size:22px;margin-top:6px;color:#7a5a32">(ต้องจบนิติศาสตร์ + ผ่านการสอบ)</div></div>','left:800px;top:110px;width:400px;height:340px;transform-origin:50% 0')+
  R(3,.3,'stamp','<span class="stamp">ตั๋วทนาย</span>','left:960px;top:330px')
 });
@@ -94,13 +92,12 @@ SC.push({m:{x:555,y:420,s:170},tr:'iris',beats:[
  {t:'ผ่านแล้ว ฝึกงานในสำนักงานทนาย 6 เดือน แล้วสอบภาคปฏิบัติ',a:'up',f:1},
  {t:'ทางที่สอง “ตั๋วปี” ฝึกงานในสำนักงานทนายความครบ 1 ปี แล้วค่อยสอบ',a:'point',f:0,to:[780,360]},
  {t:'รายละเอียดแต่ละทาง เดี๋ยวมีตอนแยกครับ',a:'thumb',e:'happy',to:[555,420]}],html:
- svg('<defs>'+lg('k4','#bfe3ff','#fff1dc')+lg('g4','#a8dd9a','#7fc98a')+'</defs><rect width="1280" height="720" fill="url(#k4)"/>'+cloud(560,70,.8)+'<circle cx="640" cy="330" r="110" fill="#fff3c4" opacity=".8"/>'+
- '<path d="M0 400q200-70 420-20t460-10t400 30V720H0z" fill="#cdeec0" stroke="'+INK+'" stroke-width="3"/><path d="M0 460q300-50 640 0t640-20V720H0z" fill="url(#g4)"/>'+
+ svg(BG.out('o4',460,{sun:[640,330],c1:[200,110],c2:[980,80]})+tree(110,520,.7)+tree(1190,540,.8,'#5fb17a')+flowers(250,560,5,6)+flowers(1050,580,5,8)+
  '<path d="M560 720L620 520Q640 470 600 450L330 360h-60l300 100q30 15 20 60L470 720z" fill="#f3e2c3" stroke="#3a2a12" stroke-width="4" stroke-linejoin="round"/><path d="M720 720L660 520Q640 470 680 450L950 360h60L710 460q-30 15-20 60L810 720z" fill="#f3e2c3" stroke="#3a2a12" stroke-width="4" stroke-linejoin="round"/>'+
  '<rect x="632" y="300" width="16" height="190" fill="#8a5a32" stroke="'+INK+'" stroke-width="4"/>'+sh(640,492,30))+
  '<div class="ab arrow l sm" style="left:470px;top:300px;background:#7fa2ff"><span>ตั๋วรุ่น</span></div><div class="ab arrow sm" style="left:640px;top:350px;background:#5fcaa8"><span>ตั๋วปี</span></div>'+
- [['สอบภาคทฤษฎี',1,0],['ฝึกงาน 6 เดือน',2,0],['สอบภาคปฏิบัติ',2,.7]].map(function(c,i){return R(c[1],.3+c[2],'drop','<div class="board"><u>'+(i+1)+'</u>'+c[0]+'</div>','left:'+(40+i*20)+'px;top:'+(120+i*96)+'px')}).join('')+
- [['ฝึกงานครบ 1 ปี',0],['แล้วค่อยสอบ',.8]].map(function(c,i){return R(3,.6+c[1],'drop','<div class="board g"><u>'+(i+1)+'</u>'+c[0]+'</div>','left:'+(930-i*20)+'px;top:'+(120+i*96)+'px')}).join('')
+ [['สอบภาคทฤษฎี',1,'@สอบภาค'],['ฝึกงาน 6 เดือน',2,'@ฝึกงาน'],['สอบภาคปฏิบัติ',2,'@แล้วสอบ']].map(function(c,i){return R(c[1],c[2],'drop','<div class="board"><u>'+(i+1)+'</u>'+c[0]+'</div>','left:'+(40+i*20)+'px;top:'+(120+i*96)+'px')}).join('')+
+ [['ฝึกงานครบ 1 ปี','@ฝึกงาน'],['แล้วค่อยสอบ','@แล้วค่อย']].map(function(c,i){return R(3,c[1],'drop','<div class="board g"><u>'+(i+1)+'</u>'+c[0]+'</div>','left:'+(930-i*20)+'px;top:'+(120+i*96)+'px')}).join('')
 });
 SC.push(plate('jud','เป็นกลาง ตัดสินคดี'));
 // ---------- S5 judge ----------
@@ -109,9 +106,9 @@ SC.push({m:{x:225,y:216,s:210,cos:'jud'},tr:'iris',beats:[
  {t:'ฟังทั้งสองฝ่าย แล้วตัดสินตามกฎหมาย',a:'open',br:'happy'},
  {t:'เส้นทางนี้ยาวที่สุด ต้องผ่าน 3 ด่าน',a:'point',br:'firm'},
  {t:'สนามสอบแยกตามวุฒิ แต่ละสนามมีเงื่อนไขอายุและประสบการณ์ต่างกัน',a:'up',br:'happy'}],html:
- svg('<defs>'+lg('w5','#e8e0ff','#d7cdf5')+lg('f5','#b98a64','#9a6e4c')+lg('cu','#9b7ad8','#7a5ab8')+'</defs><rect width="1280" height="720" fill="url(#w5)"/>'+
- '<path d="M130 0h400v40q-60 60-60 300h-280q0-240-60-300z" fill="url(#cu)" stroke="#3a2a12" stroke-width="4"/><circle cx="330" cy="150" r="80" fill="#fff" stroke="#3a2a12" stroke-width="4"/>'+scales(330,160,.42)+
- '<rect y="560" width="1280" height="160" fill="url(#f5)"/><rect y="560" width="1280" height="8" fill="#fff" opacity=".3"/>'+chalkboard(730,110,500,330))+
+ svg('<defs>'+lg('w5','#e8e0ff','#d7cdf5')+lg('f5','#b98a64','#9a6e4c')+lg('cu','#9b7ad8','#7a5ab8')+wallpat('p5','#fff','stripe')+'<linearGradient id="b5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e0" stop-opacity=".9"/><stop offset="1" stop-color="#fff8e0" stop-opacity="0"/></linearGradient></defs><rect width="1280" height="720" fill="url(#w5)"/><rect width="1280" height="560" fill="url(#p5)"/><rect y="380" width="1280" height="180" fill="#a8744a" opacity=".6"/>'+[0,1,2,3,4,5,6,7].map(function(i){return '<rect x="'+(20+i*160)+'" y="400" width="130" height="140" rx="8" fill="none" stroke="#3a2a12" stroke-opacity=".22" stroke-width="4"/>'}).join('')+'<rect y="374" width="1280" height="12" fill="#8a5a32" stroke="'+INK+'" stroke-width="3"/>'+beam(['560,0','700,0','920,560','620,560'],.32,'b5')+
+ '<path d="M130 0h400v40q-60 60-60 300h-280q0-240-60-300z" fill="url(#cu)" stroke="#3a2a12" stroke-width="4"/><path d="M190 40v290M260 40v300M400 40v300M470 40v290" stroke="#fff" stroke-opacity=".15" stroke-width="10"/><circle cx="330" cy="150" r="80" fill="#fff" stroke="#3a2a12" stroke-width="4"/>'+scales(330,160,.42)+
+ '<rect y="560" width="1280" height="160" fill="url(#f5)"/><rect y="560" width="1280" height="8" fill="#fff" opacity=".3"/><path d="M250 560h180l70 160H180z" fill="#d9534a" stroke="'+INK+'" stroke-width="3"/><path d="M262 560l-60 160M418 560l60 160" stroke="#f2c14e" stroke-width="5"/>'+chalkboard(730,110,500,330))+
  '<div class="ab" style="left:760px;top:140px;width:450px">'+[['จบ ป.ตรี นิติศาสตร์','#ffe9a8'],['สอบเนติบัณฑิตให้ผ่าน','#bff0dc'],['สอบคัดเลือก<br>ผู้ช่วยผู้พิพากษา','#e3d4ff']].map(function(c,i){return R(2,.4+i*.8,'write','<span class="ck" style="color:'+c[1]+'"><u>'+(i+1)+'</u>'+c[0]+'</span>','position:relative;margin:8px 0 18px')}).join('')+'</div>'+
  R(0,0,'gavel',svg(gavel(0,0,.55,0)).replace('class="bg" viewBox="0 0 1280 720"','width="120" height="120" viewBox="-60 -50 120 120" style="overflow:visible"'),'left:470px;top:330px;transform-origin:60px 110px')+
  R(0,.55,'pop','<svg width="120" height="60" viewBox="0 0 120 60"><path d="M10 50l20-14M60 40V14M110 50l-20-14" stroke="#3a2a12" stroke-width="5" stroke-linecap="round"/></svg>','left:440px;top:356px')+
@@ -124,10 +121,10 @@ SC.push({m:{x:830,y:300,s:230},tr:'iris',beats:[
  {t:'คนชอบเรียกว่า “ทนายของแผ่นดิน”',a:'thumb',e:'happy',br:'happy',act:'hop'},
  {t:'เส้นทางคล้ายผู้พิพากษา ต้องได้เนติบัณฑิตก่อน',a:'point',f:1,br:'happy'},
  {t:'แล้วสอบคัดเลือกอัยการผู้ช่วย',a:'up',f:1,br:'firm'}],html:
- svg('<defs>'+lg('k6','#ffd2b8','#ffeedd')+lg('g6','#bfe2b0','#98d08e')+'</defs><rect width="1280" height="720" fill="url(#k6)"/>'+cloud(120,80,.7)+
- '<path d="M660 160L960 70L1260 160z" fill="#fffaf0" stroke="#3a2a12" stroke-width="5" stroke-linejoin="round"/><circle cx="960" cy="128" r="22" fill="#f2c14e" stroke="#3a2a12" stroke-width="4"/><rect x="660" y="160" width="600" height="24" fill="#fffaf0" stroke="#3a2a12" stroke-width="4"/>'+cols(700,200,500,6,92,52)+'<rect x="660" y="500" width="600" height="24" fill="#fffaf0" stroke="#3a2a12" stroke-width="4"/><path d="M620 524h680v22H620zM590 546h720v22H590z" fill="#efe4cf" stroke="#3a2a12" stroke-width="4"/><path d="M0 568h1280v152H0z" fill="url(#g6)"/>'+
+ svg(BG.out('o6',568,{sky1:'#ffc8a8',sky2:'#fff0dc',sun:[1180,140],c1:[150,70],c2:[560,50],far:'#f3d9c8',tl:'#e8b8a0',mid:'#cfe6b4',near1:'#bfe2b0',near2:'#98d08e'})+flowers(470,610,6,2)+
+ '<path d="M660 160L960 70L1260 160z" fill="#fffaf0" stroke="#3a2a12" stroke-width="5" stroke-linejoin="round"/><circle cx="960" cy="128" r="22" fill="#f2c14e" stroke="#3a2a12" stroke-width="4"/><rect x="660" y="160" width="600" height="24" fill="#fffaf0" stroke="#3a2a12" stroke-width="4"/>'+cols(700,200,500,6,92,52)+'<rect x="660" y="500" width="600" height="24" fill="#fffaf0" stroke="#3a2a12" stroke-width="4"/><path d="M620 524h680v22H620zM590 546h720v22H590z" fill="#efe4cf" stroke="#3a2a12" stroke-width="4"/>'+bush(640,572,.6)+bush(1250,572,.5,'#5fb17a')+lampPost(600,572)+
  corkboard(70,120,500,330)+'<rect x="300" y="462" width="20" height="106" fill="#8a5a32" stroke="'+INK+'" stroke-width="4"/>'+sh(310,570,30))+
- [['จบ ป.ตรี<br>นิติศาสตร์','#fffaf0',2,.3,-3],['สอบ<br>เนติบัณฑิต','#fff3c4',2,1.0,2],['สอบคัดเลือก<br>อัยการผู้ช่วย','#ffe1dc',3,.4,-2]].map(function(c,i){return R(c[2],c[3],'pin',note(0,0,150,150,c[1],'<u>'+(i+1)+'</u>'+c[0],c[4]),'left:'+(95+i*162)+'px;top:'+(170+(i%2)*40)+'px')}).join('')
+ [['จบ ป.ตรี<br>นิติศาสตร์','#fffaf0',2,.3,-3],['สอบ<br>เนติบัณฑิต','#fff3c4',2,'@เนติบัณฑิต',2],['สอบคัดเลือก<br>อัยการผู้ช่วย','#ffe1dc',3,'@สอบคัดเลือก',-2]].map(function(c,i){return R(c[2],c[3],'pin',note(0,0,150,150,c[1],'<u>'+(i+1)+'</u>'+c[0],c[4]),'left:'+(95+i*162)+'px;top:'+(170+(i%2)*40)+'px')}).join('')
 });
 SC.push(plate('off','ฝ่ายกฎหมายในองค์กร'));
 // ---------- S7 legal officer ----------
@@ -136,9 +133,9 @@ SC.push({m:{x:820,y:236,s:200},tr:'iris',beats:[
  {t:'ตรวจสัญญา ร่างระเบียบ ดูเรื่องร้องเรียน',a:'point',f:1,br:'happy'},
  {t:'ส่วนใหญ่ ไม่ต้องว่าความในศาล',a:'palm',br:'happy',e:'happy'},
  {t:'ถ้าเป็นนิติกรของรัฐ ต้องสอบตามที่หน่วยงานประกาศรับ',a:'up',br:'firm'}],html:
- svg(room('r7','#dff3ec','#c8eadf','#c9b49a','#b39c80',540)+plant(1210,560,.8,'#7fa2ff')+pool('r7',900,600,300)+'<rect x="60" y="120" width="560" height="10" rx="5" fill="#fff" opacity=".5"/>')+
- [['ตรวจ<br>สัญญา','#fff0a0',1,.4,-4],['ร่าง<br>ระเบียบ','#ffc8d6',1,1.0,3],['ดูเรื่อง<br>ร้องเรียน','#c8e4ff',1,1.6,-2],['ไม่ค่อย<br>ขึ้นศาล','#c8f0d8',2,.4,4]].map(function(c,i){return R(c[2],c[3],'pin',note(0,0,140,130,c[1],c[0],c[4]),'left:'+(70+i*150)+'px;top:'+(150+(i%2)*30)+'px')}).join('')+
- R(3,.4,'pin','<div class="post"><b>ประกาศรับสมัคร</b><div>ตำแหน่ง นิติกร</div><small>สอบตามที่หน่วยงานกำหนด</small></div>','left:200px;top:340px;rotate:-2deg')+
+ svg(BG.room('r7',{wall:'#dff3ec',wall2:'#c8eadf',floor:'#c9b49a',floor2:'#b39c80',fy:540,pat:'stripe',pc:'#fff'})+'<defs>'+lg('w7','#bfe0ff','#eef7ff')+'</defs><rect x="880" y="40" width="320" height="190" rx="6" fill="url(#w7)" stroke="'+INK+'" stroke-width="4"/><g fill="#9fb8d8" stroke="'+INK+'" stroke-width="2" opacity=".8"><rect x="900" y="150" width="40" height="80"/><rect x="948" y="118" width="50" height="112"/><rect x="1006" y="160" width="36" height="70"/><rect x="1050" y="128" width="54" height="102"/><rect x="1112" y="170" width="40" height="60"/></g>'+[0,1,2,3,4,5].map(function(i){return '<rect x="880" y="'+(48+i*30)+'" width="320" height="9" fill="#fffaf0" opacity=".85"/>'}).join('')+'<rect x="868" y="30" width="344" height="14" rx="6" fill="#fffaf0" stroke="'+INK+'" stroke-width="3"/>'+beam(['880,230','1200,230','1010,540','640,540'],.28,'r7beam')+clock(700,92)+plant(1210,560,.8,'#7fa2ff')+pool('r7',900,600,300))+
+ [['ตรวจ<br>สัญญา','#fff0a0',1,'@ตรวจ',-4],['ร่าง<br>ระเบียบ','#ffc8d6',1,'@ร่าง',3],['ดูเรื่อง<br>ร้องเรียน','#c8e4ff',1,'@ดูเรื่อง',-2],['ไม่ค่อย<br>ขึ้นศาล','#c8f0d8',2,'@ไม่ต้อง',4]].map(function(c,i){return R(c[2],c[3],'pin',note(0,0,140,130,c[1],c[0],c[4]),'left:'+(70+i*150)+'px;top:'+(150+(i%2)*30)+'px')}).join('')+
+ R(3,'@ต้องสอบ','pin','<div class="post"><b>ประกาศรับสมัคร</b><div>ตำแหน่ง นิติกร</div><small>สอบตามที่หน่วยงานกำหนด</small></div>','left:200px;top:340px;rotate:-2deg')+
  svg('<rect x="680" y="440" width="560" height="30" rx="8" fill="#e8a46a" stroke="#3a2a12" stroke-width="4"/><rect x="700" y="470" width="520" height="250" fill="#f2c08a" stroke="#3a2a12" stroke-width="4"/><path d="M1030 440l20-110h150l-20 110z" fill="#5a5f6a" stroke="#3a2a12" stroke-width="4" stroke-linejoin="round"/><path d="M1045 425l16-84h120l-16 84z" fill="#dff1ff"/>'+stack(720,426,5)+'<g transform="translate(990 426)"><rect x="-18" y="-30" width="36" height="30" rx="6" fill="#fff" stroke="#3a2a12" stroke-width="3.5"/><path d="M18-22q12 0 10 10t-10 6" stroke="#3a2a12" stroke-width="3.5" fill="none"/></g>')
 });
 // ---------- S8 recap chalkboard ----------
@@ -150,16 +147,16 @@ SC.push({m:{x:1020,y:300,s:230},tr:'cut',beats:[
  {t:'ผู้พิพากษา ตัดสินคดี',a:'point',f:1},
  {t:'อัยการ ฟ้องคดีแทนรัฐ',a:'point',f:1},
  {t:'นิติกร ดูแลกฎหมายให้องค์กร',a:'thumb',e:'happy',br:'happy',f:0}],html:
- svg(room('r8','#fff0dc','#ffe4c8','#d9b08a','#c89a70',560)+chalkboard(50,50,940,470)+'<g stroke="#f6f2e6" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"><path d="M80 150h880M80 330h880M230 70v430M412 70v430M594 70v430M776 70v430"/></g>')+
+ svg(BG.room('r8',{wall:'#fff0dc',wall2:'#ffe4c8',floor:'#d9b08a',floor2:'#c89a70',fy:560,pat:'dots',pc:'#e9b98a'})+clock(1130,100)+plant(1235,560,.7)+chalkboard(50,50,940,470)+'<g stroke="#f6f2e6" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"><path d="M80 150h880M80 330h880M230 70v430M412 70v430M594 70v430M776 70v430"/></g>')+
  '<div class="ab ck" style="left:80px;top:205px;width:150px;text-align:center;font-size:26px">บทบาท</div><div class="ab ck" style="left:80px;top:385px;width:150px;text-align:center;font-size:26px">ด่านหลัก</div>'+
- ['law','jud','pro','off'].map(function(k,i){var x=232+i*182;return R(i+1,0,'write','<span class="ck" style="color:'+CK[i]+';font-size:30px">'+NAME[k]+'</span>','left:'+x+'px;top:88px;width:180px;text-align:center')+R(i+1,.5,'write','<span class="ck" style="font-size:25px">'+TB[0][i]+'</span>','left:'+x+'px;top:186px;width:180px;text-align:center')+R(i+1,1.1,'write','<span class="ck" style="font-size:25px">'+TB[1][i]+'</span>','left:'+x+'px;top:366px;width:180px;text-align:center')}).join('')
+ ['law','jud','pro','off'].map(function(k,i){var x=232+i*182;return R(i+1,0,'write','<span class="ck" style="color:'+CK[i]+';font-size:30px">'+NAME[k]+'</span>','left:'+x+'px;top:88px;width:180px;text-align:center')+R(i+1,'@'+['อยู่','ตัดสิน','ฟ้อง','ดูแล'][i],'write','<span class="ck" style="font-size:25px">'+TB[0][i]+'</span>','left:'+x+'px;top:186px;width:180px;text-align:center')+R(i+1,1.1,'write','<span class="ck" style="font-size:25px">'+TB[1][i]+'</span>','left:'+x+'px;top:366px;width:180px;text-align:center')}).join('')
 });
 // ---------- S9 outro ----------
 SC.push({m:{x:130,y:262,s:270},tr:'iris',beats:[
  {t:'ตอนหน้า ไปดูกันว่าเรียนนิติศาสตร์ 4 ปี เรียนอะไรบ้าง',a:'point',br:'happy'},
  {t:'ระหว่างนี้ ลองอ่านกฎหมายจริงฟรีที่คลังกฎหมายของ Vellum ลิงก์อยู่ใต้คลิปครับ',a:'open',br:'happy'},
  {t:'แล้วเจอกันตอนหน้านะครับ บ๊ายบาย!',a:'wave',act:'wave',e:'happy',br:'happy',d:3.2}],html:
- svg('<defs>'+lg('k9','#ffd9c2','#fff1dc')+lg('g9','#a8dd9a','#86cc86')+'</defs><rect width="1280" height="720" fill="url(#k9)"/><circle cx="1000" cy="200" r="80" fill="#fff3c4" stroke="'+INK+'" stroke-width="4"/>'+cloud(300,100,.8)+'<path d="M0 560q320-40 640 0t640-10V720H0z" fill="url(#g9)" stroke="'+INK+'" stroke-width="3"/>'+woodsign(520,110,680,330))+
+ svg(BG.out('o9',560,{sky1:'#ffc9b0',sky2:'#fff1dc',sun:[1050,190],far:'#f0d8d0',tl:'#d8b8b0',c1:[300,100],c2:[720,60]})+flowers(420,600,6,5)+bush(80,575,.7)+woodsign(520,110,680,330))+
  R(0,.3,'write','<div class="wood" style="font-size:28px">ตอนหน้า · ตอนที่ 2</div><div class="wood" style="font-size:50px;line-height:1.3">เรียนนิติศาสตร์ 4 ปี<br>เรียนอะไรบ้าง?</div>','left:580px;top:150px;width:560px;text-align:center')+
  R(1,.4,'pop','<div class="libtag">'+icon('book',44)+'<span>Vellum คลังกฎหมาย<br><small>vellumcheck.com/library</small></span></div>','left:640px;top:350px')
 });
@@ -180,6 +177,7 @@ SC.forEach(function(s,i){var el=document.createElement('section');el.className='
   var fgs=[].slice.call(s.cam.children).filter(function(c){return c!==s.mEl});
  }
  s.beats.forEach(function(b,j){var at=s.start+s.bs[j];if(b.act==='hop')SFX.push([at+.05,'boing']);});
+ s.rv.forEach(function(e){var d=e.dataset.d;if(d.charAt(0)==='@'){var P=plain(s.beats[+e.dataset.b].t);var ix=P.indexOf(d.slice(1));e.dataset.d=Math.max(.1,(ix<0?0:ix)/12-.05)}});
  s.rv.forEach(function(e){var b=+e.dataset.b,d=+e.dataset.d,k=e.className.match(/k-(\w+)/)[1];var at=s.start+s.bs[b]+d;SFX.push([at,{write:'chalk',pin:'pin',drop:'drop',stamp:'thump',gavel:'knock',flip:'flip',pop:'pop',swing:'swish',swingL:'swish'}[k]||'pop'])});
  if(s.plate&&i<SC.length-1)SFX.push([s.start+.1,'ding']);
  if(s.tr==='iris')SFX.push([s.end-.42,'iris']);
@@ -189,6 +187,50 @@ SC.forEach(function(s){if(!s.mEl)return;var cam=s.cam;var kids=[].slice.call(cam
  // place mascot after all non-foreground; foreground = svg elements after index 0 that are plain svg (benches/desks/persons)
  var fg=kids.filter(function(c,ix){return ix>0&&c.tagName==='svg'});if(fg.length)cam.insertBefore(s.mEl,fg[0]);});
 function K(x){return x<0?0:x>1?1:x}
+
+// ===== FX: one-shot particles, cursors, dust (no loops) =====
+var FXC=['#ffd84d','#ff8fa3','#7fd4ff','#a0e57a','#ffffff','#ffb26b'];
+function star5(x,y,r,c,rot){var p='';for(var i=0;i<10;i++){var a=(i*36+rot)*Math.PI/180,rr=i%2?r*.45:r;p+=(i?'L':'M')+(x+rr*Math.sin(a)).toFixed(1)+' '+(y-rr*Math.cos(a)).toFixed(1)}return '<path d="'+p+'z" fill="'+c+'" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/>'}
+function eo(x){x=K(x);return 1-Math.pow(1-x,3)}
+function elastic(x){if(x<=0)return 0;if(x>=1)return 1;return 1-Math.exp(-6.5*x)*Math.cos(x*Math.PI*3.4)}
+SC.forEach(function(s,si){
+ var fx=document.createElementNS('http://www.w3.org/2000/svg','svg');fx.setAttribute('class','bg fxl');fx.setAttribute('viewBox','0 0 1280 720');fx.style.pointerEvents='none';s.cam.appendChild(fx);s.fxEl=fx;s.ev=[];
+ var srect=document.getElementById('stage').getBoundingClientRect();
+ s.rv.forEach(function(e,ei){var k=e.className.match(/k-(\w+)/)[1];var at=s.bs[+e.dataset.b]+(+e.dataset.d);
+  var tgt=e.querySelector('.med')||e.querySelector('.ck,.mk,.tag,.board,.note,.post,.stamp,.lic,.arrow,.libtag,.wood')||e.firstElementChild||e;
+  var r=tgt.getBoundingClientRect();var cx=r.left-srect.left+r.width/2,cy=r.top-srect.top+r.height/2,R0=Math.max(r.width,r.height)/2;
+  if(k==='write'){var cur=e.querySelector('.ck')?'chalk':e.querySelector('.mk')?'marker':'pencil';var rr=e.getBoundingClientRect();var tw=tgt.getBoundingClientRect();s.ev.push({k:'cursor',t:at,d:.7,x:tw.left-srect.left,y:tw.top-srect.top,w:tw.width,h:tw.height,c:cur,seed:ei});s.ev.push({k:'burst',t:at+.68,x:tw.left-srect.left+tw.width,y:tw.top-srect.top+tw.height/2,r:10,n:5,sz:.6,seed:ei})}
+  else if(k==='drop'){if(!s.plate)s.ev.push({k:'dust',t:at+.21,x:cx,y:r.bottom-srect.top,w:r.width,seed:ei});s.ev.push({k:'burst',t:at+.3,x:cx,y:cy,r:R0,n:8,sz:.8,seed:ei,glow:1})}
+  else if(k==='swing'||k==='swingL'){s.ev.push({k:'burst',t:at+.3,x:k==='swing'?r.right-srect.left:r.left-srect.left,y:cy,r:18,n:6,sz:.8,seed:ei})}
+  else if(k==='flip'){s.ev.push({k:'burst',t:at+.38,x:cx,y:cy,r:R0*.9,n:10,sz:1,seed:ei,glow:1})}
+  else if(k==='pin'){s.ev.push({k:'burst',t:at+.16,x:cx,y:r.top-srect.top,r:14,n:6,sz:.7,seed:ei});s.ev.push({k:'ring',t:at+.12,x:cx,y:cy,r:R0*.7,seed:ei})}
+  else if(k==='stamp'){s.ev.push({k:'ring',t:at+.24,x:cx,y:cy,r:R0*.8,big:1,seed:ei});s.ev.push({k:'burst',t:at+.25,x:cx,y:cy,r:R0*.9,n:12,sz:1.2,seed:ei,red:1})}
+  else if(k==='gavel'){s.ev.push({k:'ring',t:at+.36,x:cx-20,y:cy+30,r:30,seed:ei});s.ev.push({k:'burst',t:at+.36,x:cx-20,y:cy+30,r:30,n:8,sz:.9,seed:ei})}
+  else {s.ev.push({k:'ring',t:at+.05,x:cx,y:cy,r:R0*.75,seed:ei});s.ev.push({k:'burst',t:at+.1,x:cx,y:cy,r:R0*.85,n:s.plate?14:8,sz:s.plate?1.6:.9,seed:ei,glow:1})}
+ });
+ if(s.m)s.beats.forEach(function(b,j){if(b.act==='hop'){s.ev.push({k:'dust',t:s.bs[j]+.5,mascot:1,seed:j});}});
+});
+function fxDraw(s,lt){var o='';
+ s.ev.forEach(function(v){var dt=lt-v.t;
+  if(v.k==='cursor'){if(dt<0||dt>v.d)return;var q=K(dt/v.d);var x=v.x+v.w*q,y=v.y+v.h*.55+Math.sin(q*26)*v.h*.18;
+   for(var j=0;j<5;j++){var age=((dt*7+j/5)%1);var qb=K((dt-age/7)/v.d);var bx=v.x+v.w*qb+((j*37)%11-5),by=v.y+v.h*.7+age*34;if(v.c==='chalk')o+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(2.6-age*1.6).toFixed(1)+'" fill="#fff" opacity="'+(1-age).toFixed(2)+'"/>'}
+   if(v.c==='chalk')o+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate(-38)"><rect x="-4" y="-7" width="46" height="14" rx="5" fill="#fffdf6" stroke="'+INK+'" stroke-width="2.5"/></g>';
+   else if(v.c==='marker')o+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate(-40)"><path d="M0 0l10-6h8v12h-8z" fill="#24418a" stroke="'+INK+'" stroke-width="2.2"/><rect x="18" y="-8" width="56" height="16" rx="5" fill="#e8eefc" stroke="'+INK+'" stroke-width="2.5"/><rect x="58" y="-8" width="16" height="16" rx="4" fill="#24418a" stroke="'+INK+'" stroke-width="2.5"/></g>';
+   else o+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate(-40)"><path d="M0 0l12-6v12z" fill="#f7d9b3" stroke="'+INK+'" stroke-width="2"/><rect x="12" y="-6" width="52" height="12" fill="#ffd84d" stroke="'+INK+'" stroke-width="2.4"/><rect x="60" y="-6" width="10" height="12" rx="3" fill="#f39a8e" stroke="'+INK+'" stroke-width="2.4"/></g>';
+   return}
+  if(v.k==='burst'){var D=.75;if(dt<0||dt>D)return;var p=dt/D,e=eo(p);
+   if(v.glow)o+='<circle cx="'+v.x+'" cy="'+v.y+'" r="'+(v.r*1.15)+'" fill="url(#fxglow)" opacity="'+(.85*(1-p)).toFixed(2)+'"/>';
+   for(var i=0;i<v.n;i++){var a=(i/v.n)*Math.PI*2+v.seed*.7,dist=v.r+(60+((i*13)%5)*14)*v.sz*e,sz=(13+(i%3)*4)*v.sz*(1-p*.8);var x=v.x+Math.cos(a)*dist,y=v.y+Math.sin(a)*dist+18*p*p;var c=v.red?(i%2?'#ffd84d':'#ff6b5a'):FXC[(i+v.seed)%6];
+    o+=(i%2?'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(sz*.45).toFixed(1)+'" fill="'+c+'" stroke="'+INK+'" stroke-width="1.6" opacity="'+(1-p*p).toFixed(2)+'"/>':'<g opacity="'+(1-p*p).toFixed(2)+'">'+star5(x,y,sz,c,i*20+p*90)+'</g>')}
+   return}
+  if(v.k==='ring'){var D2=v.big?.55:.45;if(dt<0||dt>D2)return;var p2=dt/D2;o+='<circle cx="'+v.x+'" cy="'+v.y+'" r="'+(v.r+(v.big?110:70)*eo(p2)).toFixed(1)+'" fill="none" stroke="#fffdf0" stroke-width="'+((v.big?12:8)*(1-p2)).toFixed(1)+'" opacity="'+(1-p2).toFixed(2)+'"/>';return}
+  if(v.k==='dust'){var D3=.55;if(dt<0||dt>D3)return;var p3=dt/D3,e3=eo(p3);var x0=v.x,y0=v.y,w=v.w||120;if(v.mascot){x0=s.curX;y0=s.m.y+s.m.s*1.07;w=s.m.s*.6}
+   for(var j=0;j<6;j++){var side=j%2?1:-1,kk=1+Math.floor(j/2)*.5;var x=x0+side*(w*.35+60*e3*kk),y=y0-6-14*e3*(j%3)*.5;o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(7+16*e3/kk).toFixed(1)+'" fill="#fffaf0" stroke="'+INK+'" stroke-width="2.4" opacity="'+(1-p3).toFixed(2)+'"/>'}
+   return}
+ });
+ s.fxEl.innerHTML='<defs><radialGradient id="fxglow"><stop offset="0" stop-color="#fff9d8" stop-opacity="1"/><stop offset="1" stop-color="#fff9d8" stop-opacity="0"/></radialGradient></defs>'+o;
+}
+
 function back(x){var c=1.7;x=K(x);return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
 function bounce(x){x=K(x);var n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d)return n*(x-=1.5/d)*x+.75;if(x<2.5/d)return n*(x-=2.25/d)*x+.9375;return n*(x-=2.625/d)*x+.984375}
 function ease(x){x=K(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
@@ -209,12 +251,12 @@ function seek(t0){
   if(B.t)subTxt=B.t;
   s.rv.forEach(function(e){var b=+e.dataset.b,d=+e.dataset.d,k=e.className.match(/k-(\w+)/)[1];var p=(lt-s.bs[b]-d);var on=b<=bi&&p>=0&&!(e.dataset.u&&bi>=+e.dataset.u);
    if(!on){e.style.opacity=0;return}e.style.opacity=1;var tr='',q;
-   if(k==='pop'){q=p/.35;tr='scale('+(back(q))+')';e.style.opacity=K(q*3)}
+   if(k==='pop'){q=p/.7;tr='scale('+elastic(q).toFixed(3)+') rotate('+(-8*(1-elastic(q))).toFixed(2)+'deg)';e.style.opacity=K(q*6)}
    else if(k==='write'){q=K(p/.7);e.style.clipPath='inset(-20px '+(100-100*q)+'% -20px -10px)'}
-   else if(k==='drop'){q=p/.6;tr='translateY('+(-260*(1-bounce(q)))+'px)'}
-   else if(k==='swing'||k==='swingL'){q=p/.55;tr='rotate('+((k==='swing'?-1:1)*85*(1-back(q)))+'deg)'}
-   else if(k==='flip'){q=p/.4;tr='scaleY('+K(back(q))+')'}
-   else if(k==='pin'){q=p/.35;tr='translateY('+(-40*(1-back(q)))+'px) scale('+(1+.2*(1-K(q)))+')';e.style.opacity=K(q*3)}
+   else if(k==='drop'){q=p/.6;var sq=(q>.36&&q<.56)?Math.sin((q-.36)/.2*Math.PI):0;e.style.transformOrigin='50% 100%';tr='translateY('+(-260*(1-bounce(q))).toFixed(1)+'px) scale('+(1+.12*sq).toFixed(3)+','+(1-.16*sq).toFixed(3)+')'}
+   else if(k==='swing'||k==='swingL'){q=p/.9;tr='rotate('+((k==='swing'?-1:1)*85*(1-elastic(q))).toFixed(2)+'deg)'}
+   else if(k==='flip'){q=p/.6;tr='perspective(900px) rotateX('+(-90*(1-elastic(q))).toFixed(2)+'deg)'}
+   else if(k==='pin'){q=p/.5;tr='translateY('+(-50*(1-elastic(q))).toFixed(1)+'px) scale('+(1.25-.25*elastic(q)).toFixed(3)+') rotate('+(10*(1-elastic(q))).toFixed(2)+'deg)';e.style.opacity=K(q*5)}
    else if(k==='stamp'){q=p/.25;tr='rotate(-12deg) scale('+(q<1?2.4-1.4*q:1)+')';e.style.opacity=K(q*2)}
    else if(k==='gavel'){var a=p<.35?-55*(p/.35):p<.55?-55+55*((p-.35)/.2)*1:0;tr='rotate('+(p<.55?(p<.35?-55*ease(p/.35):-55*(1-ease((p-.35)/.2))):0)+'deg)'}
    e.style.transform=tr});
@@ -241,6 +283,7 @@ function seek(t0){
    // camera
    if(B.cam==='c'){var hx=x+s.m.s/2,hy=y+s.m.s*.55;s.cam.style.transformOrigin=hx+'px '+hy+'px';s.cam.style.transform='scale(1.55)'}else s.cam.style.transform='none';
   }
+  fxDraw(s,lt);
  });
  SUB.innerHTML=subTxt?'<span>'+subTxt+'</span>':'';
 }
