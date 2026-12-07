@@ -122,3 +122,16 @@ html[data-htheme="classic"][data-htheme="classic"][data-view="home"] body .site-
   html[data-htheme="classic"][data-htheme="classic"][data-view="home"] body .site-header .dx-nav a *{color:#2b1a08 !important}
   html[data-htheme="classic"][data-htheme="classic"][data-view="home"] body .site-header .dx-nav a::before{display:none !important}
 }
+
+/* หน้าเข้าสู่ระบบ ธีมแดดเช้า: โต๊ะไม้โอ๊คสีน้ำผึ้ง (วาดด้วย CSS ไม่พึ่งรูป) · แสงแดดลอดมู่ลี่เป็นแถบเฉียง · แสงอุ่นมุมขวาบน */
+html[data-htheme="morning"][data-htheme="morning"][data-htheme="morning"] body .ld-scene.ld-scene .ld-desk.ld-desk{
+  background:
+    repeating-linear-gradient(122deg,transparent 0 46px,rgba(255,240,200,.11) 46px 84px,transparent 84px 120px),
+    radial-gradient(70% 55% at 82% 8%,rgba(255,226,160,.45),transparent 70%),
+    radial-gradient(120% 80% at 50% 110%,rgba(60,30,10,.45),transparent 60%),
+    repeating-linear-gradient(90deg,transparent 0 118px,rgba(70,35,10,.22) 118px 121px),
+    repeating-linear-gradient(90deg,rgba(255,240,210,.05) 0 6px,rgba(90,50,20,.05) 6px 13px,rgba(255,240,210,.03) 13px 31px),
+    linear-gradient(180deg,#b88352,#9c6a3e 55%,#7e5230) !important}
+html[data-htheme="morning"][data-htheme="morning"][data-htheme="morning"] body .ld-scene.ld-scene .ld-dark.ld-dark{opacity:.25 !important}
+html[data-htheme="morning"][data-htheme="morning"][data-htheme="morning"] body .ld-scene.ld-scene .ld-wall.ld-wall{filter:brightness(1.35) sepia(.25)}
+html[data-htheme="morning"][data-htheme="morning"][data-htheme="morning"] body .ld-scene.ld-scene .ld-glow.ld-glow{background:radial-gradient(60% 45% at 80% 10%,rgba(255,232,170,.35),transparent 70%) !important;mix-blend-mode:screen}
