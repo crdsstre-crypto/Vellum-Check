@@ -191,13 +191,22 @@
   .nz-mp{background:linear-gradient(170deg,#e6d9b8,#cdbb92) !important;box-shadow:4px 10px 16px rgba(0,0,0,.55),inset 0 0 18px rgba(120,85,30,.3) !important}
   .nz-tape{position:absolute;display:none;height:26px;align-items:center;overflow:hidden;white-space:nowrap;background:repeating-linear-gradient(-45deg,#f5c518 0 14px,#1b1b1b 14px 22px);box-shadow:0 4px 10px rgba(0,0,0,.55);z-index:-1}
   .nz-tape span{display:inline-block;padding:3px 10px;margin-left:12%;background:#f5c518;color:#111;font:800 11px/1 'IBM Plex Mono',Prompt,monospace;letter-spacing:.12em;word-spacing:.3em}
+  /* v5 เงานักสืบยืนบนพื้นจริง: พื้นไม้ด้านล่าง · เงาไม่เบลอ ไม่ลอยขึ้นลง · มีเงาทาบพื้นใต้เท้า */
+  .nr-floor{position:absolute;left:0;right:0;bottom:0;height:11%;z-index:15;pointer-events:none;
+      background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 18%),repeating-linear-gradient(90deg,transparent 0 22%,rgba(0,0,0,.35) 22% 22.5%),linear-gradient(180deg,#3a2818,#24180e 60%,#150e08);
+      box-shadow:0 -3px 0 #4e3520,0 -5px 0 #1a110a,0 -14px 22px rgba(0,0,0,.45)}
+  .nr-man{bottom:calc(11% - 3px) !important;height:52% !important;aspect-ratio:.6 !important}
+  .nr-man svg{filter:blur(.6px) drop-shadow(0 0 10px rgba(0,0,0,.5)) !important;animation:nrsway 1.1s ease-in-out infinite alternate !important;transform-origin:50% 100%}
+  .nr-man::after{content:"";position:absolute;left:-30%;right:-30%;bottom:-6px;height:12px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%)}
+  @keyframes nrsway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+  @media (orientation:landscape){.nr-floor{height:9%}.nr-man{bottom:calc(9% - 3px) !important;height:64% !important}}
   @media (orientation:portrait){.nz-tape{display:flex;left:-12%;width:78%;top:74%;transform:rotate(-16deg)}}
   `;
   /* เงาคนมองจากด้านหน้า: หมวกเฟดอร่า + โค้ทยาว */
-  var man = '<div class="nr-man"><svg viewBox="0 0 42 100" preserveAspectRatio="xMidYMax meet"><g fill="#000">' +
+  var man = '<div class="nr-man"><svg viewBox="0 5 42 70" preserveAspectRatio="xMidYMax meet"><g fill="#000">' +
     '<ellipse cx="21" cy="11" rx="12" ry="2.6"/><path d="M14 11c0-7 14-7 14 0z"/><circle cx="21" cy="15" r="5"/>' +
     '<path d="M15 20h12l8 5 3 30-4 1-2-20v38l-4 0-3-26h-1l-3 26h-4V36l-2 20-4-1 3-30z"/></g></svg></div>';
-  var stage = man + '<div class="nr-in"></div>';
+  var stage = '<div class="nr-floor"></div>' + man + '<div class="nr-in"></div>';
 
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function buildBoard() {
