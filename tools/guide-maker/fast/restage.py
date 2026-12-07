@@ -1818,7 +1818,7 @@ RECIPES[:0] = [
  ('condo-unit-debtfree-ad-copy', 'dfbakery', (96, 300), lambda: BG('bakery', 'L') + big(teaktable(152, 146, 64) + landtitle(132, 88, 'ปลอดหนี้'), 152, 1.22) + sign2(226, 'โอนห้อง', 'ต้องปลอดหนี้', '#2e5a8a')),
  ('condo-unit-debtfree-ad-copy', 'dfaccount', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 64) + calendar6(176, 84).replace('6 เดือน', 'ครบกำหนด') + cashstack(214, 116, '+500'), 196, 1.08) + sign2(124, 'ไม่ออกตามเวลา', 'ปรับรายวัน', '#c0392b')),
  ('condo-unit-debtfree-ad-copy', 'dfbrochure', (96, 300), lambda: BG('office', 'L') + big(teaktable(152, 146, 64) + landtitle(132, 88, 'ปลอดภาระ'), 152, 1.22) + sign2(226, 'โฆษณา', 'เป็นส่วนของสัญญา', '#2e5a8a')),
- ('condo-unit-debtfree-ad-copy', 'dfcases', (40, 296), lambda: BG('office', 'R') + big(teaktable(196, 146, 70) + doc2(170, 86, 'สัญญาซื้อห้อง', '#3d7ea6') + landtitle(212, 88, 'ปลอดหนี้') , 196, 1.08) + sign2(124, 'แต่ละกรณี', 'ทำได้ไม่เท่ากัน', '#3d7ea6')),
+ ('condo-unit-debtfree-ad-copy', 'dfcases', (-20, 380), lambda: BG('office', 'R') + big(teaktable(180, 146, 76) + doc2(160, 86, 'สัญญาซื้อห้อง', '#3d7ea6') + landtitle(198, 88, 'ปลอดหนี้'), 180, 1.08)),
  ('relocation-welfare-order-appeal', 'rlpay', (40, 296), lambda: BG('gov', 'R') + big(daydial(204, '30', 'วัน', 146, '#2e8a6a'), 204, 1.55) + sign2(124, 'สั่งให้จ่าย', 'ภายใน 30 วัน', '#2e8a6a')),
  ('relocation-welfare-order-appeal', 'rlcourt', (96, 300), lambda: BG('court', 'L') + big(judgebench(116, 146, 72), 152, 1.22) + sign2(226, 'ทำตามศาลแล้ว', 'คดีอาญาระงับ', '#5a3a8a')),
 ]
