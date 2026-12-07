@@ -1924,3 +1924,4 @@ vellum-check/                    ← root ของ repo บน GitHub
 - 2026-12-08 ปก EP.1 แบบเฉพาะ (ฝนหน้าใกล้ + 4 อาชีพ + 'จบนิติฯ เป็นทนายอย่างเดียว?') ใช้ทั้งบน YouTube และเป็นภาพปกในหน้า Vellum คลิป · ต้นฉบับ tools/clip-maker/cinematic/thumb.html
 - 2026-12-08 EP.1 ขึ้น YouTube แล้ว (Unlisted) → clips.json ใช้ yt:'iFMbNUDoud4' แทนไฟล์ mp4 (ลบ public/guide-media/ep1-law-careers.mp4 ออก เว็บไม่ต้องส่งวิดีโอเอง) · ปกยังใช้ภาพของเรา
 - 2026-12-08 ลบคลิป 3 อันออกจาก Vellum คลิป (one-minute, howto-learn, howto-library) ตามที่ผู้ใช้สั่ง — ลบแค่ใน clips.json ไฟล์วิดีโอเดิมยังอยู่
+- 2026-12-08 EP.1 กลับมาเล่นจากไฟล์ของเว็บเอง (ไม่มีโลโก้/ชื่อ/ปุ่ม 'ดูใน YouTube') ตามที่ผู้ใช้ต้องการ · เก็บรหัส YouTube ไว้ใน ytId (ถ้าจะกลับไปใช้ YouTube ให้เปลี่ยน ytId→yt และลบ src) · YouTube ยกเลิก modestbranding แล้ว ซ่อนแบรนด์ในตัวเล่นที่ฝังไม่ได้
