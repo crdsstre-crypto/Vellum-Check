@@ -7160,6 +7160,14 @@ RECIPES[:0] = [
 ]
 
 
+RECIPES[:0] = [
+ ('friend-loan-unpaid', 'fccases', (-20, 380), lambda: BG('home', 'L') + big(teaktable(152, 146, 70) + bigphone2(140, 118, 'ยอมรับยอดหนี้') + cashstack(170, 118, '฿'), 152, 1.15) + sign2(236, 'ยืมเงินคืน', 'แยกตามกรณี', '#3d7ea6')),
+ ('lease-notice-renewal', 'ntcases', (-20, 380), lambda: BG('office', 'L') + big(teaktable(152, 146, 70) + doc2(134, 86, 'สัญญาเช่า', '#3d7ea6') + bigkey(172, 118, 'ห้องเช่า'), 152, 1.15) + sign2(232, 'เช่าห้อง', 'แยกตามกรณี', '#3d7ea6')),
+ ('deposit-earnest-money-forfeit', 'o21cases', (-20, 380), lambda: BG('office', 'R') + big(teaktable(180, 146, 76) + doc2(160, 86, 'สัญญาจะซื้อจะขาย', '#2e8a6a') + cashstack(200, 118, 'มัดจำ'), 180, 1.08)),
+ ('landlord-lockout-remove-tenant-items', 'n43cases', (-20, 380), lambda: BG('home', 'L') + big(teaktable(152, 146, 70) + doc2(134, 86, 'ทวงค่าเช่า 15 วัน', '#e07f1f') + bigkey(172, 118, 'ห้องผู้เช่า'), 152, 1.15) + sign2(232, 'ค้างค่าเช่า', 'ต้องฟ้อง ไม่ใช่ล็อก', '#c0392b')),
+ ('domestic-worker-fired-notice-wage', 'w52cases', (-20, 380), lambda: BG('home', 'R') + big(teaktable(180, 146, 76) + doc2(160, 86, 'ใบรับรองการทำงาน', '#2e8a6a') + cashstack(200, 118, 'ค่าจ้าง'), 180, 1.08)),
+]
+
 def esc(s):
     return pk._lit(s)[1:-1]
 
