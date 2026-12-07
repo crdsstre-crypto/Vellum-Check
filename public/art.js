@@ -1267,6 +1267,11 @@ window.VCStepPlay = function (v, fps, onEnd) {
       try { cleanupFx(); window.VCNightLogin(info || {}, { welcome: welcomeCard, name: niceName2, target: accTarget, sndOn: sndOn, ac: ac, reduce: reduce }); return; }
       catch (e) { if (window.console) console.warn('night login fx', e); var nb = document.querySelector('.ntb'); if (nb) nb.remove(); }
     }
+    /* ธีมปีใหม่: นับถอยหลัง + พลุ + บัตรเชิญทอง (hero-theme-newyear.js) */
+    if (document.documentElement.getAttribute('data-htheme') === 'newyear' && typeof window.VCNewYearLogin === 'function') {
+      try { cleanupFx(); window.VCNewYearLogin(info || {}, { welcome: welcomeCard, name: niceName2, target: accTarget, sndOn: sndOn, ac: ac, reduce: reduce }); return; }
+      catch (e) { if (window.console) console.warn('newyear login fx', e); var ny = document.querySelector('.nyl'); if (ny) ny.remove(); }
+    }
     /* ธีมตัดกระดาษ: ฉาก "นกกระเรียนกระดาษ" (hero-theme-paper.js) · ถ้าไฟล์ธีมยังไม่โหลดหรือพัง ใช้ฉากเดิม */
     if (document.documentElement.getAttribute('data-htheme') === 'paper' && typeof window.VCPaperLogin === 'function') {
       try { cleanupFx(); window.VCPaperLogin(info || {}, { welcome: welcomeCard, name: niceName2, target: accTarget, sndOn: sndOn, ac: ac, reduce: reduce }); return; }

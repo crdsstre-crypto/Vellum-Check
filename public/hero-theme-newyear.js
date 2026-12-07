@@ -160,6 +160,77 @@
       }
     };
   })();
+
+  /* ---------- ฉากล็อกอินสำเร็จ ธีมปีใหม่: นับถอยหลัง 3·2·1 → พลุ + ปีใหม่ + ชื่อ → บัตรเชิญทองบินเข้าปุ่มบัญชี ---------- */
+  var LCSS = '.nyl{position:fixed;inset:0;z-index:2147482000;overflow:hidden;font-family:Prompt,"Noto Sans Thai",sans-serif;cursor:pointer}' +
+    '.nyl-bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 110%,rgba(255,170,70,.25),transparent 60%),radial-gradient(90% 60% at 50% 0%,#1c2350,transparent 70%),linear-gradient(180deg,rgba(11,15,42,.96),rgba(20,15,38,.96));opacity:0;transition:opacity .3s}' +
+    '.nyl.on .nyl-bg{opacity:1}.nyl.out{opacity:0;transition:opacity .35s}' +
+    '.nyl-st{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff;animation:nylTw 2.2s ease-in-out infinite}' +
+    '@keyframes nylTw{0%,100%{opacity:.15}50%{opacity:1}}' +
+    '.nyl-n{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);text-align:center;font:700 clamp(110px,34vw,220px)/1 Georgia,"Times New Roman",serif;background:linear-gradient(180deg,#fffaf0 10%,#ffe3a0 45%,#e5ac46 75%,#a8701f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(255,190,90,.6));opacity:0}' +
+    '.nyl-w{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%);text-align:center;opacity:0}' +
+    '.nyl-w small{display:block;font-size:13px;font-weight:600;letter-spacing:.35em;color:#f3dcae;margin-bottom:8px}' +
+    '.nyl-w b{display:block;font:700 clamp(64px,20vw,140px)/1 Georgia,serif;background:linear-gradient(180deg,#fffaf0 10%,#ffe3a0 45%,#e5ac46 75%,#a8701f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(255,190,90,.55))}' +
+    '.nyl-w em{display:inline-block;margin-top:12px;padding:6px 16px;border-radius:4px;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.28em;color:#fff3d6;background:linear-gradient(180deg,#d8353f,#8e1219)}' +
+    '.nyl-w p{margin:14px 0 0;font-size:clamp(18px,5.4vw,26px);font-weight:700;color:#fff3d6}' +
+    '.nyl-tk{position:absolute;left:50%;top:70%;width:min(64vw,260px);aspect-ratio:2.1;margin-left:calc(min(64vw,260px) / -2);border-radius:10px;opacity:0;' +
+      'background:radial-gradient(circle at 0 50%,transparent 9px,transparent 9px),linear-gradient(135deg,#fff0bf,#f2c35a 45%,#c98a2a);box-shadow:0 14px 30px -10px rgba(0,0,0,.7),inset 0 0 0 2px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#3a2408}' +
+    '.nyl-tk::before,.nyl-tk::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#141030}.nyl-tk::before{left:-9px}.nyl-tk::after{right:-9px}' +
+    '.nyl-tk small{font-size:10px;font-weight:700;letter-spacing:.3em;opacity:.75}.nyl-tk b{font:800 18px/1.2 Prompt,sans-serif;margin-top:4px}.nyl-tk i{position:absolute;left:14px;right:14px;top:50%;border-top:1.5px dashed rgba(90,55,10,.35);transform:translateY(22px)}' +
+    '.nyl-fw{position:absolute;width:0;height:0}.nyl-fw i{position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 2px var(--c)}' +
+    '.nyl-skip{position:absolute;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));padding:8px 14px;border-radius:999px;border:1px solid rgba(230,185,90,.6);background:rgba(0,0,0,.35);color:#f3dcae;font:600 12px/1 Prompt,sans-serif}';
+  function fwBurst(R, x, y, c, r) {
+    var d = document.createElement('div'); d.className = 'nyl-fw'; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.setProperty('--c', c); R.appendChild(d);
+    for (var i = 0; i < 18; i++) { var p = document.createElement('i'); d.appendChild(p); var a = i / 18 * 6.283, rr = r * (.75 + (i % 3) * .14);
+      try { p.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + Math.round(Math.cos(a) * rr) + 'px,' + Math.round(Math.sin(a) * rr + 26) + 'px) scale(.4)', opacity: 0 }], { duration: 1200, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'forwards' }); } catch (e) {} }
+    setTimeout(function () { d.remove(); }, 1300);
+  }
+  function boom(api, t0) { try { if (!api.sndOn || !api.sndOn()) return; var A = api.ac && api.ac(); if (!A) return; var t = A.currentTime + (t0 || 0);
+    var b = A.createBuffer(1, A.sampleRate * .6, A.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+    var s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(); s.buffer = b; f.type = 'lowpass'; f.frequency.value = 900; g.gain.value = .35; s.connect(f); f.connect(g); g.connect(A.destination); s.start(t);
+    [84, 88, 91].forEach(function (m, k) { var o = A.createOscillator(), e = A.createGain(); o.type = 'sine'; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12); e.gain.setValueAtTime(0, t + .15 + k * .06); e.gain.linearRampToValueAtTime(.05, t + .16 + k * .06); e.gain.exponentialRampToValueAtTime(.0003, t + 1.4); o.connect(e); e.connect(A.destination); o.start(t + .15 + k * .06); o.stop(t + 1.5); });
+  } catch (e) {} }
+  window.VCNewYearLogin = function (info, api) {
+    var email = (info && info.email) || '', nm = (api.name && api.name(email)) || '';
+    if (!document.getElementById('nyl-css')) { var st = document.createElement('style'); st.id = 'nyl-css'; st.textContent = LCSS; document.head.appendChild(st); }
+    var old = document.querySelector('.nyl'); if (old) old.remove();
+    var R = document.createElement('div'), h = '<i class="nyl-bg"></i>', i;
+    for (i = 0; i < 36; i++) h += '<i class="nyl-st" style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 75).toFixed(1) + '%;animation-delay:-' + (Math.random() * 2).toFixed(2) + 's"></i>';
+    h += '<div class="nyl-n"></div><div class="nyl-w"><small>สวัสดีปีใหม่</small><b>' + NY + '</b><em>HAPPY NEW YEAR</em><p></p></div>' +
+      '<div class="nyl-tk"><small>บัตรเชิญ · VELLUM CHECK</small><b></b><i></i></div><button type="button" class="nyl-skip">ข้าม ›</button>';
+    R.className = 'nyl'; R.innerHTML = h; document.body.appendChild(R);
+    R.querySelector('.nyl-w p').textContent = nm ? 'ยินดีต้อนรับ คุณ ' + nm : 'ยินดีต้อนรับกลับมา';
+    R.querySelector('.nyl-tk b').textContent = nm ? 'คุณ ' + nm : 'สมาชิก';
+    if (window.__vcGinOff) setTimeout(window.__vcGinOff, 60);
+    requestAnimationFrame(function () { R.classList.add('on'); });
+    var alive = true, anims = [], tms = [], guard;
+    function T(f, ms) { tms.push(setTimeout(f, ms)); }
+    function end() {
+      if (!alive) return; alive = false; clearTimeout(guard); tms.forEach(clearTimeout);
+      anims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
+      R.classList.add('out'); setTimeout(function () { R.remove(); }, 380);
+      if (window.__vcGinOff) window.__vcGinOff();
+      window.__vcHold = Date.now() + 7000; api.welcome(email);
+    }
+    R.addEventListener('click', end); guard = setTimeout(end, 7000);
+    var red = (api.reduce && api.reduce()) || !R.animate, w = R.querySelector('.nyl-w'), n = R.querySelector('.nyl-n'), tk = R.querySelector('.nyl-tk');
+    if (red) { w.style.opacity = 1; tk.style.opacity = 1; clearTimeout(guard); guard = setTimeout(end, 1600); return; }
+    var vw = innerWidth, vh = innerHeight;
+    ['3', '2', '1'].forEach(function (c, k) { T(function () { n.textContent = c; anims.push(n.animate([{ opacity: 0, transform: 'translateY(-50%) scale(1.6)' }, { opacity: 1, transform: 'translateY(-50%) scale(1)', offset: .35 }, { opacity: 1, offset: .7 }, { opacity: 0, transform: 'translateY(-50%) scale(.8)' }], { duration: 420, easing: 'ease-out', fill: 'forwards' })); }, 150 + k * 420); });
+    T(function () {
+      boom(api, 0);
+      [[.22, .22, '#ffd36a'], [.8, .18, '#ff8a7a'], [.5, .12, '#fff3cf'], [.3, .55, '#7fe0b0'], [.72, .5, '#ffb347']].forEach(function (f, k) { T(function () { fwBurst(R, vw * f[0], vh * f[1], f[2], Math.min(140, vw * .26)); }, k * 160); });
+      anims.push(w.animate([{ opacity: 0, transform: 'translateY(-50%) scale(.85)' }, { opacity: 1, transform: 'translateY(-50%) scale(1)' }], { duration: 520, easing: 'cubic-bezier(.2,.9,.3,1.2)', fill: 'forwards' }));
+      anims.push(tk.animate([{ opacity: 0, transform: 'translateY(30px) rotate(-6deg)' }, { opacity: 1, transform: 'translateY(0) rotate(-3deg)' }], { duration: 500, delay: 350, easing: 'ease-out', fill: 'forwards' }));
+    }, 150 + 3 * 420);
+    T(function () {
+      var tg = api.target && api.target(), r = tk.getBoundingClientRect(), tx = tg ? tg.r.left + tg.r.width / 2 : vw - 50, ty = tg ? tg.r.top + tg.r.height / 2 : 40;
+      var dx = tx - (r.left + r.width / 2), dy = ty - (r.top + r.height / 2);
+      anims.push(w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }));
+      var a = tk.animate([{ transform: 'translate(0,0) rotate(-3deg) scale(1)', opacity: 1 }, { transform: 'translate(' + dx * .4 + 'px,' + (dy * .4 - 60) + 'px) rotate(12deg) scale(.6)', opacity: 1, offset: .5 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(24deg) scale(.12)', opacity: .2 }], { duration: 750, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+      anims.push(a); a.onfinish = function () { if (tg) fwBurst(R, tx, ty, '#ffd36a', 40); T(end, 260); };
+    }, 150 + 3 * 420 + 2300);
+  };
   (window.VCHT = window.VCHT || {}).newyear = { css: css, stage: stage, cam: cam + cam2, tap: tap, music: music };
   if (window.__vchApply) window.__vchApply();
 })();
