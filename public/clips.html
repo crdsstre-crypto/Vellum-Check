@@ -70,6 +70,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .it b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.45}
 .it small{display:block;margin-top:4px;font-size:12.5px;color:rgba(246,239,226,.6)}
 @media (max-width:420px){.it{grid-template-columns:140px minmax(0,1fr)}}
+.wrap>*{min-width:0}
+.trx{min-width:0;margin-top:14px;border-radius:14px;background:rgba(255,248,235,.04);box-shadow:inset 0 0 0 1px rgba(255,240,215,.1);overflow:hidden}
+.trx-h{display:flex;align-items:center;gap:10px;padding:12px 14px 8px}
+.trx-h b{font-size:15px}.trx-h small{color:rgba(246,239,226,.55);font-size:12.5px}
+.trx-q{margin-left:auto;width:42%;max-width:220px;padding:7px 12px;border-radius:999px;border:0;background:rgba(255,248,235,.08);color:inherit;font:inherit;font-size:13.5px;outline:none}
+.trx-q:focus{box-shadow:0 0 0 1.5px #f5c451}
+.chp{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}.chp::-webkit-scrollbar{display:none}
+.chp button{flex:none;display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,248,235,.07);white-space:nowrap}
+.chp button i{font-style:normal;font-size:11.5px;color:#f5c451;font-variant-numeric:tabular-nums}
+.chp button.on{background:#f5c451;color:#231a0c}.chp button.on i{color:#231a0c}
+.tx{max-height:300px;overflow-y:auto;padding:0 6px 8px;overscroll-behavior:contain}
+.ln{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;width:100%;text-align:left;padding:9px 8px;border-radius:10px;color:rgba(246,239,226,.72);transition:background .15s,color .15s}
+.ln:hover{background:rgba(255,248,235,.05)}
+.ln i{font-style:normal;font-size:12px;font-weight:700;color:#f5c451;padding-top:2px;font-variant-numeric:tabular-nums}
+.ln small{display:block;font-size:11.5px;color:rgba(246,239,226,.45);margin-bottom:1px}
+.ln span{font-size:15px;line-height:1.5}
+.ln.on{background:rgba(245,196,81,.12);color:#fff7e6;box-shadow:inset 3px 0 0 #f5c451}
+.ln[hidden]{display:none}
+.ln mark{background:rgba(245,196,81,.35);color:inherit;border-radius:3px}
+@media (max-width:1023px){body.pl .player{position:sticky;z-index:6}}
 .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;padding:9px 16px;border-radius:12px;background:rgba(30,24,18,.95);font-size:13.5px;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
 .empty{grid-column:1/-1;text-align:center;padding:60px 10px}
@@ -123,20 +143,61 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       player.innerHTML = (p ? '<div class="bg" style="background-image:url(\'' + esc(p) + '\')"></div>' : '') +
         '<video controls playsinline autoplay preload="auto" ' + (p ? 'poster="' + esc(p) + '" ' : '') + 'src="' + esc(x.src) + '">' +
         (x.vtt ? '<track kind="subtitles" srclang="th" label="ไทย" src="' + esc(x.vtt) + '" default>' : '') + '</video>';
-      var v = player.querySelector('video'); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      var v = player.querySelector('video'); bindVideo(v); document.body.classList.add('pl'); var hd = document.querySelector('header.top'); player.style.top = (hd ? hd.offsetHeight : 0) + 'px'; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
     }
+  }
+  function mmss(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+  function trx(x) {
+    if (!x.lines || !x.lines.length || x.yt || x.page) return '';
+    return '<section class="trx" aria-label="บทพูดในคลิป"><div class="trx-h"><b>บทพูด</b><small>แตะประโยคเพื่อฟังตรงนั้น</small><input class="trx-q" id="trxq" type="search" placeholder="ค้นคำในคลิป" aria-label="ค้นคำในบทพูด"></div>' +
+      (x.chapters && x.chapters.length ? '<div class="chp" id="chp">' + x.chapters.map(function (c, i) { return '<button type="button" data-t="' + c.t + '" data-i="' + i + '"><i>' + mmss(c.t) + '</i>' + esc(c.title) + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="tx" id="tx">' + x.lines.map(function (l, i) { return '<button class="ln" type="button" data-t="' + l.t + '" data-i="' + i + '"><i>' + mmss(l.t) + '</i><span><small>' + esc(l.who || '') + '</small><em style="font-style:normal" data-raw="' + esc(l.text) + '">' + esc(l.text) + '</em></span></button>'; }).join('') + '</div></section>';
+  }
+  var touchedAt = 0;
+  function wireTrx(x) {
+    var tx = document.getElementById('tx'); if (!tx) return;
+    var chp = document.getElementById('chp'), q = document.getElementById('trxq');
+    function go(e) { var b = e.target.closest('[data-t]'); if (!b) return; seekTo(x, +b.dataset.t); }
+    tx.addEventListener('click', go); if (chp) chp.addEventListener('click', go);
+    ['touchstart', 'wheel'].forEach(function (ev) { tx.addEventListener(ev, function () { touchedAt = Date.now(); }, { passive: true }); });
+    q.addEventListener('input', function () {
+      var k = q.value.trim().toLowerCase(), n = 0;
+      [].forEach.call(tx.children, function (b) { var em = b.querySelector('em'), raw = em.getAttribute('data-raw'), hit = !k || raw.toLowerCase().indexOf(k) >= 0; b.hidden = !hit; if (hit) n++;
+        em.innerHTML = k && hit ? esc(raw).split(esc(k)).join('<mark>' + esc(k) + '</mark>') : esc(raw); });
+      if (k && !n) toast('ไม่เจอคำนี้ในคลิป');
+    });
+  }
+  function seekTo(x, t) {
+    var v = player.querySelector('video');
+    if (!v) { start(x); v = player.querySelector('video'); }
+    if (!v) return;
+    var set = function () { try { v.currentTime = t; } catch (e) {} var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
+    if (v.readyState >= 1) set(); else v.addEventListener('loadedmetadata', set, { once: true });
+    touchedAt = 0;
+  }
+  function bindVideo(v) {
+    var last = -1, lastC = -1;
+    v.addEventListener('timeupdate', function () {
+      var x = cur; if (!x || !x.lines) return; var ct = v.currentTime + .15, li = -1, ci = -1;
+      x.lines.forEach(function (l, i) { if (l.t <= ct) li = i; });
+      (x.chapters || []).forEach(function (c, i) { if (c.t <= ct) ci = i; });
+      var tx = document.getElementById('tx'), chp = document.getElementById('chp');
+      if (tx && li !== last) { last = li; [].forEach.call(tx.children, function (b, i) { b.classList.toggle('on', i === li); });
+        var el = tx.children[li]; if (el && Date.now() - touchedAt > 4000 && !el.hidden) { var top = el.offsetTop - tx.offsetTop - 60; tx.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } }
+      if (chp && ci !== lastC) { lastC = ci; [].forEach.call(chp.children, function (b, i) { b.classList.toggle('on', i === ci); }); var cb = chp.children[ci]; if (cb) chp.scrollTo({ left: Math.max(0, cb.offsetLeft - chp.offsetLeft - 14), behavior: 'smooth' }); }
+    });
   }
   function show(x, scroll) {
     cur = x;
     cover(x);
     var cta = x.cta || (x.guide ? { label: 'อ่านคู่มือเรื่องนี้', href: '/guide/' + x.guide } : null);
     meta.innerHTML = '<h1>' + esc(x.title) + '</h1><div class="sub">' + (x.tag ? '<span class="tag">' + esc(x.tag) + '</span>' : '') + (x.pl ? '<span>' + esc(x.pl) + (x.ep ? ' · ตอนที่ ' + esc(x.ep) : '') + '</span>' : '') + (x.dur ? '<span>' + esc(x.dur) + ' นาที</span>' : '') + '</div>' +
-      (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') +
+      trx(x) + (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') +
       '<div class="acts">' + (cta ? '<a class="btn p" href="' + esc(cta.href) + '"><svg viewBox="0 0 24 24">' + IC.book + '</svg>' + esc(cta.label) + '</a>' : '') +
       '<a class="btn" href="/#checkCard"><svg viewBox="0 0 24 24">' + IC.check + '</svg>ตรวจสัญญาของฉัน</a>' +
       '<button class="btn" type="button" id="shr"><svg viewBox="0 0 24 24">' + IC.share + '</svg>แชร์</button></div>' +
       '<p class="note">ข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำปรึกษากฎหมาย</p>';
-    document.getElementById('shr').addEventListener('click', function () { share(x); });
+    document.getElementById('shr').addEventListener('click', function () { share(x); }); wireTrx(x);
     [].forEach.call(listEl.children, function (b) { b.classList.toggle('on', b.dataset.id === x.id); });
     if (location.hash !== '#' + x.id) history.replaceState(null, '', '#' + x.id);
     document.title = x.title + ' · Vellum คลิป';
@@ -155,7 +216,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   function empty() {
     document.getElementById('wrap').innerHTML = '<div class="empty"><h1>คลิปแรกกำลังมา</h1><p>ระหว่างนี้อ่านคู่มือหรือค้นกฎหมายก่อนได้</p><div class="acts"><a class="btn p" href="/guide">Vellum เรียนรู้</a><a class="btn" href="/library">คลังกฎหมาย</a></div></div>';
   }
-  fetch('/clips.json?v=15').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+  fetch('/clips.json?v=16').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     clips = (d && d.clips || []).filter(function (x) { return x && x.id && (x.src || x.yt || x.page); });
     if (!clips.length) return empty();
     document.getElementById('cnt').textContent = '· ' + clips.length + ' คลิป';
