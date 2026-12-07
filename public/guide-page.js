@@ -2439,6 +2439,28 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F2A04A; color: #1b
   html.gd-dark body .gd-grid:not(.gd-ed) .gd-lcstar { background: rgba(19,31,50,.82); color: #c8d2e0; }
   html body .gd-grid:not(.gd-ed) .gd-lc-img ~ .gd-pub, html body .gd-grid:not(.gd-ed) .gd-lc .gd-pub { font-size: 10.5px; padding: 1px 7px; }
 }
+
+/* ปกการ์ด (ปกติ/มือถือ) รอบ 2: ภาพเดียวกันเบลอเป็นแสงสีด้านหลัง · เทปวาชิแปะมุมกรอบ (สีตามลำดับการ์ด) · ประกายดาวเล็ก · น้องม้วนมีเงา · กดแล้วกรอบยกขึ้น */
+@media (max-width: 1023.98px) {
+  html body .gd-grid:not(.gd-ed) .gd-lc-amb { display: block; position: absolute; inset: -20px; filter: blur(18px) saturate(1.25); opacity: .7; transform: scale(1.15); pointer-events: none; }
+  html.gd-dark body .gd-grid:not(.gd-ed) .gd-lc-amb { opacity: .42; }
+  html body .gd-grid:not(.gd-ed) .gd-lc-amb * { animation: none !important; }
+  html body .gd-grid:not(.gd-ed) .gd-lc-frame { box-shadow: 0 0 0 3px #fff, 0 0 0 4px rgba(0,0,0,.06), 0 14px 22px -10px rgba(40,20,0,.45); transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+  html.gd-dark body .gd-grid:not(.gd-ed) .gd-lc-frame { box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 14px 24px -10px rgba(0,0,0,.6); }
+  html body .gd-grid:not(.gd-ed) .gd-lc:active .gd-lc-frame { transform: rotate(0deg) translateY(-3px) scale(1.03); }
+  html body .gd-grid:not(.gd-ed) .gd-lc-img::before { content: ''; position: absolute; z-index: 4; top: 4px; left: 50%; width: 46px; height: 14px; margin-left: -23px; transform: rotate(-4deg); background: repeating-linear-gradient(135deg, rgba(255,255,255,.35) 0 4px, rgba(255,255,255,0) 4px 8px), var(--tape, #f7c9d6); opacity: .92; border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,.12); pointer-events: none; }
+  html body .gd-grid:not(.gd-ed) .gd-lc:nth-child(4n+2) .gd-lc-img::before { --tape: #bfe3d4; transform: rotate(3deg); }
+  html body .gd-grid:not(.gd-ed) .gd-lc:nth-child(4n+3) .gd-lc-img::before { --tape: #f9dfa0; transform: rotate(-2deg); }
+  html body .gd-grid:not(.gd-ed) .gd-lc:nth-child(4n+4) .gd-lc-img::before { --tape: #c9d6f5; transform: rotate(5deg); }
+  html body .gd-grid:not(.gd-ed) .gd-lc-img::after { content: '✦'; position: absolute; z-index: 4; right: 8px; top: 12px; font-size: 12px; color: #fff; text-shadow: 0 0 6px rgba(255,220,140,.9); animation: gdTw 2.6s ease-in-out infinite; pointer-events: none; }
+  html body .gd-grid:not(.gd-ed) .gd-lc:nth-child(odd) .gd-lc-img::after { animation-delay: 1.1s; }
+  @keyframes gdTw { 0%,100% { opacity: .25; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+  html body .gd-grid:not(.gd-ed) .gd-lc-mz { filter: drop-shadow(0 4px 4px rgba(40,20,0,.3)); }
+  html body .gd-grid:not(.gd-ed) .gd-lc { box-shadow: 0 10px 24px -14px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06); }
+  html body .gd-grid:not(.gd-ed) .gd-lc.is-off .gd-lc-img::after { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) { html body .gd-grid:not(.gd-ed) .gd-lc-img::after { animation: none; } }
+@media (max-width: 1023.98px) { html body .gd-grid:not(.gd-ed) .gd-lc .gd-pub { top: auto !important; right: auto !important; bottom: 6px !important; left: 10px !important; z-index: 6; } }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
   })();
