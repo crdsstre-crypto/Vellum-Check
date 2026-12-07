@@ -152,6 +152,7 @@
   // เลือกท่าผสมของน้องม้วนให้ไม่ซ้ำ (ชื่อท่าเดิม → ท่าผสมในตระกูลเดียวกัน แบบคงที่ตาม slug)
   const pickMood = (mood, seed, prev) => (window.VCMascot && VCMascot.pick) ? VCMascot.pick(mood || 'curious', seed, prev) : mood;
   const mascot = (mood, size) => (window.VCMascot && typeof VCMascot.svg === 'function') ? VCMascot.svg(mood || 'curious', size) : '';
+  const MOB = () => matchMedia('(max-width: 1023.98px)').matches;
   const scene = (name, key) => (window.VCScenes ? VCScenes.svg(name, key) : '');
   // ภาพช่องการ์ตูนโหลดเฉพาะฉากที่คู่มือเรื่องนี้ใช้ (server/library/comic-split.js) · โหลดไม่ได้ใน 8 วิ ก็แสดงหน้าต่อโดยไม่มีภาพ
   const comicReady = names => new Promise(ok => {
@@ -174,15 +175,21 @@
       if (el.dataset.done) return;
       el.dataset.done = '1';
       const k = el.dataset.k, sc = el.dataset.sc;
-      el.innerHTML = `<div class="gd-lc-amb">${scene(sc, 'a' + k)}</div><div class="gd-lc-frame">${scene(sc, 'c' + k)}<span class="gd-lc-mz">${mascot(el.dataset.mz, 74)}</span></div>`;
+      // มือถือ: ไม่วาดภาพเบลอซ้อนหลัง (หนัก → iPhone เลื่อนเร็วแล้วจอว่าง) ใช้พื้นสีพาสเทลแทน
+      el.innerHTML = (MOB() ? '' : `<div class="gd-lc-amb">${scene(sc, 'a' + k)}</div>`) + `<div class="gd-lc-frame">${scene(sc, 'c' + k)}<span class="gd-lc-mz">${mascot(el.dataset.mz, 74)}</span></div>`;
+      const vis = el.getBoundingClientRect(); if (vis.top < innerHeight && vis.bottom > 0) { el.classList.add('gd-pop'); setTimeout(() => el.classList.remove('gd-pop'), 600); }
     };
     if (!('IntersectionObserver' in window)) { imgs.forEach(draw); return; }
     cardIO?.disconnect();
     cardIO = new IntersectionObserver(es => es.forEach(e => {
       const card = e.target.closest('.gd-lc');
       if (e.isIntersecting) { draw(e.target); card?.classList.remove('is-off'); } else card?.classList.add('is-off');
-    }), { rootMargin: '400px 0px' });
+    }), { rootMargin: '1200px 0px' });
     imgs.forEach(el => cardIO.observe(el));
+    // วาดล่วงหน้าตอนเครื่องว่าง ทีละ 4 ใบ → เลื่อนเร็วแค่ไหนรูปก็พร้อมแล้ว
+    const idle = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 60));
+    const rest = imgs.slice(); const pump = d => { let n = 0; while (rest.length && n < 4 && d.timeRemaining() > 3) { draw(rest.shift()); n++; } if (rest.length) idle(pump); };
+    idle(pump);
   }
 
   // หน้ารวม: ขอการ์ดจากเซิร์ฟเวอร์ทีละ 24 ใบต่อหมวด (ปุ่ม "ดูเพิ่ม") และค้นหาที่เซิร์ฟเวอร์ → คู่มือหลักหมื่นเรื่องก็ไม่หนักเครื่อง
@@ -2461,6 +2468,28 @@ html.gd-dark .gd-subnav a[aria-current="page"] { background: #F2A04A; color: #1b
 }
 @media (prefers-reduced-motion: reduce) { html body .gd-grid:not(.gd-ed) .gd-lc-img::after { animation: none; } }
 @media (max-width: 1023.98px) { html body .gd-grid:not(.gd-ed) .gd-lc .gd-pub { top: auto !important; right: auto !important; bottom: 6px !important; left: 10px !important; z-index: 6; } }
+
+/* หน้ารวม: เลื่อนลื่น ไม่มีจอว่าง — มือถือเลิกใช้ภาพเบลอซ้อน + mask/clip-path รายการ์ด (สร้างเลเยอร์เยอะ iPhone วาดไม่ทันตอนเลื่อนเร็ว)
+   ใช้พื้นพาสเทลไล่สีแทน · ระหว่างรอรูป: โครงกระพริบเงาวิ่ง · รูปมาแล้ว: ค่อยๆ ลอยขึ้น */
+@media (max-width: 1023.98px) {
+  html body .gd-ed > .gd-lc { -webkit-mask-image: none !important; mask-image: none !important; isolation: auto; overflow: hidden; }
+  html body .gd-ed > .gd-lc .gd-lc-img, html body .gd-grid .gd-lc-img { -webkit-clip-path: none !important; clip-path: none !important; transform: none !important; }
+  html body .gd-grid .gd-lc-amb { display: none !important; }
+  html body .gd-grid .gd-lc-img { background: linear-gradient(150deg, #fdf3e4, #f3e3f0); }
+  html body .gd-grid .gd-lc:nth-child(4n+2) .gd-lc-img { background: linear-gradient(150deg, #e6f5ef, #e3ecfa); }
+  html body .gd-grid .gd-lc:nth-child(4n+3) .gd-lc-img { background: linear-gradient(150deg, #fdf6dc, #fbe6dc); }
+  html body .gd-grid .gd-lc:nth-child(4n+4) .gd-lc-img { background: linear-gradient(150deg, #eae8fb, #e2f2fb); }
+  html.gd-dark body .gd-grid .gd-lc-img { background: linear-gradient(150deg, #2a3a55, #1f2c45); }
+  html body .gd-grid .gd-lc-mz { filter: none !important; }
+}
+.gd-lc-img[data-sc]:empty { background: linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 70%) 0 0 / 220% 100%, linear-gradient(150deg, #f6ecdc, #ecdfcc) !important; animation: gdShim 1.2s linear infinite; }
+html.gd-dark .gd-lc-img[data-sc]:empty { background: linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.08) 50%, rgba(255,255,255,0) 70%) 0 0 / 220% 100%, linear-gradient(150deg, #22324c, #1a2740) !important; }
+@keyframes gdShim { from { background-position: 120% 0, 0 0; } to { background-position: -120% 0, 0 0; } }
+.gd-lc-img.gd-pop .gd-lc-frame { animation: gdPop .45s cubic-bezier(.2,1.3,.4,1) both; }
+@keyframes gdPop { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; } }
+html body .gd-grid:not(.gd-ed) .gd-lc-img.gd-pop .gd-lc-frame { animation-name: gdPopT; }
+@keyframes gdPopT { from { opacity: 0; transform: translateY(10px) rotate(-4deg) scale(.92); } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gd-lc-img[data-sc]:empty { animation: none; } .gd-lc-img.gd-pop .gd-lc-frame { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .gd-prog-m { animation: none !important; transition: none !important; } }`;
     document.head.appendChild(st);
   })();
