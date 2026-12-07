@@ -7437,3 +7437,33 @@ html[data-htheme="morning"][data-htheme="morning"][data-htheme="morning"] body .
 #authCard:has(.ld-scene) .alx-hd{display:none !important}
 @media (max-width:767px){html.vc-art body .ld-scene .ld-lamp.ld-lamp{left:2px !important;top:44px !important;width:150px !important;height:auto !important}}
 html.vc-art body .ld-scene .ld-lamp .lp-base{filter:drop-shadow(0 6px 8px rgba(40,20,5,.45))}
+
+/* แถบบนธีมปีใหม่: ฟ้าคืนสีกรม ดาวทองระยิบ แสงทองจางกลางแถบ · ไฟประดับเส้นเล็กห้อยใต้แถบ · ปุ่มขอบทอง พื้นกรม · ตรวจสัญญาทองแชมเปญ (แก้เฉพาะธีมปีใหม่) */
+html[data-htheme="newyear"][data-htheme="newyear"][data-htheme="newyear"][data-view="home"] body .site-header{
+  background:
+    radial-gradient(1.2px 1.2px at 12% 30%,#ffe9a8 50%,transparent 51%),radial-gradient(1px 1px at 27% 70%,#fff 50%,transparent 51%),
+    radial-gradient(1.4px 1.4px at 43% 22%,#ffd36a 50%,transparent 51%),radial-gradient(1px 1px at 58% 62%,#fff3cf 50%,transparent 51%),
+    radial-gradient(1.3px 1.3px at 71% 28%,#ffe9a8 50%,transparent 51%),radial-gradient(1px 1px at 86% 66%,#fff 50%,transparent 51%),
+    radial-gradient(80% 140% at 50% 120%,rgba(255,190,90,.22),transparent 60%),
+    linear-gradient(180deg,#141a3e,#0c1028) !important;
+  box-shadow:inset 0 1px 0 rgba(255,230,170,.12),inset 0 -1px 0 #070a1c,0 1px 0 rgba(230,180,80,.7),0 10px 24px rgba(0,0,0,.55) !important;border-bottom:0 !important;overflow:visible !important}
+html[data-htheme="newyear"][data-htheme="newyear"][data-htheme="newyear"][data-view="home"] body .site-header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:12px;pointer-events:none;z-index:2;
+  background:
+    radial-gradient(3px 4px at 6% 70%,#ffd36a 60%,transparent 70%),radial-gradient(3px 4px at 16% 85%,#ff6b6b 60%,transparent 70%),radial-gradient(3px 4px at 26% 92%,#7fe0b0 60%,transparent 70%),
+    radial-gradient(3px 4px at 36% 96%,#fff3cf 60%,transparent 70%),radial-gradient(3px 4px at 46% 98%,#ffb347 60%,transparent 70%),radial-gradient(3px 4px at 56% 98%,#ff6b6b 60%,transparent 70%),
+    radial-gradient(3px 4px at 66% 96%,#ffd36a 60%,transparent 70%),radial-gradient(3px 4px at 76% 92%,#7fe0b0 60%,transparent 70%),radial-gradient(3px 4px at 86% 85%,#fff3cf 60%,transparent 70%),radial-gradient(3px 4px at 95% 70%,#ffb347 60%,transparent 70%);
+  filter:drop-shadow(0 0 3px rgba(255,210,120,.9));animation:nyHdr 2.4s ease-in-out infinite}
+@keyframes nyHdr{0%,100%{opacity:1}50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){html[data-htheme="newyear"] body .site-header::after{animation:none}}
+html[data-htheme="newyear"][data-htheme="newyear"][data-htheme="newyear"][data-view="home"] body .site-header .vct-mb,
+html[data-htheme="newyear"][data-htheme="newyear"][data-htheme="newyear"][data-view="home"] body .site-header #authToggle,
+html[data-htheme="newyear"][data-htheme="newyear"][data-htheme="newyear"][data-view="home"] body .site-header .vc-lang{
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.2)) !important;border:1px solid rgba(230,185,90,.65) !important;color:#fff3d6 !important;
+  box-shadow:inset 0 1px 0 rgba(255,240,200,.15),0 0 10px -2px rgba(255,200,90,.35) !important}
+html[data-htheme="newyear"][data-htheme="newyear"][data-htheme="newyear"][data-view="home"] body .site-header .brand-name{text-shadow:0 0 12px rgba(255,210,120,.35)}
+@media (max-width:767px){
+  html[data-htheme="newyear"][data-htheme="newyear"][data-htheme="newyear"][data-view="home"] body .site-header .dx-nav a{
+    background:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 65%) -150% 0/250% 100% no-repeat,linear-gradient(180deg,#fff0bf,#f2c35a 55%,#c98a2a) !important;
+    border:1px solid #8a5f1c !important;color:#2b1a08 !important;animation:nyCta 4s ease-in-out infinite}
+}
+@keyframes nyCta{0%,60%{background-position:-150% 0,0 0}100%{background-position:250% 0,0 0}}
