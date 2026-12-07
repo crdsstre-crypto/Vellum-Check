@@ -1865,3 +1865,4 @@ vellum-check/                    ← root ของ repo บน GitHub
 - 7 ธ.ค. 2569: ฉากรุ่นเก่า รอบ o8: restage 51 ฉาก (บล็อก 'ชุด o8') · goat() ลอยในฉากกลางคืน/เมือง ใช้ irongate แทน
 - 7 ธ.ค. 2569: ฉากรุ่นเก่า รอบ o9: restage 47 ฉาก (บล็อก 'ชุด o9') · ข้าม sample-sale (JS พัง)
 - 7 ธ.ค. 2569: ฉากรุ่นเก่า รอบ o10: restage 45 ฉาก (บล็อก 'ชุด o10') · torndoc ลอยเหนือโต๊ะ ใช้ doc2 แทน
+- 7 ธ.ค. 2569: ฉากรุ่นเก่า รอบ o11: restage 44 ฉาก (บล็อก 'ชุด o11') — ครบรายการฉากเก่าที่ restage ได้ · ที่ข้าม: ฉาก JS หลายบรรทัด (adverse-possession, ai-shop-images, booking-noshow-deposit, co-guarantors, house-on-others-land, limited-partnership, sample-sale) และฉากคนยืนกลาง ~25 ฉาก
