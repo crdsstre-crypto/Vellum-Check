@@ -348,8 +348,8 @@ html.vch-pre:not(.vch-on) body{background:#0a0806}</style>
 <link rel="stylesheet" href="silent-clip.css?v=1" media="(min-width: 1024px)">
 <link rel="preload" as="image" href="tex/a/20a6584db1.webp?v=1" type="image/webp"><link rel="preload" as="image" href="tex/a/8ec3b32371.webp?v=1" type="image/webp">
 <link rel="stylesheet" href="art-crit.css?v=1">
-<link rel="stylesheet" href="art.css?v=300" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="art.css?v=300"></noscript>
+<link rel="stylesheet" href="art.css?v=301" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="art.css?v=301"></noscript>
 <link rel="stylesheet" href="remind-ui.css?v=3" media="print" onload="this.media=this.dataset.m||'all'">
 <link rel="stylesheet" href="mascot.css?v=3">
 <link rel="stylesheet" href="help-ui.css?v=5">
@@ -1627,7 +1627,9 @@ html.vch-pre:not(.vch-on) body{background:#0a0806}</style>
   var want = null;
   var lastOpen = body.classList.contains('auth-open');
 
-  function hasNav() { return mq.matches && !loggedIn.hidden; }
+  /* v2: แท็บล่างขึ้นตลอดบนมือถือ แม้ยังไม่ล็อกอิน — ยังไม่ล็อกอินแล้วแตะ ประวัติ/บัญชี = เปิดหน้าเข้าสู่ระบบ */
+  function hasNav() { return mq.matches; }
+  function isIn() { return !loggedIn.hidden; }
   function mark(name) {
     nav.querySelectorAll('[data-nav]').forEach(function (b) {
       var on = b.getAttribute('data-nav') === name;
@@ -1639,9 +1641,11 @@ html.vch-pre:not(.vch-on) body{background:#0a0806}</style>
     var on = hasNav();
     nav.hidden = !on;
     body.classList.toggle('has-nav', on);
+    body.classList.toggle('is-in', isIn());
     if (!on) { body.removeAttribute('data-sheet'); if (title) title.textContent = titleOrig; }
   }
   function apply(mode) {
+    if (!isIn()) { body.setAttribute('data-sheet', 'acct'); mark(mode); if (title) title.textContent = titleOrig; if (sheetBody) sheetBody.scrollTop = 0; return; }
     body.setAttribute('data-sheet', mode);
     mark(mode);
     if (hasNav() && title) title.textContent = mode === 'hist' ? 'ประวัติรายการ' : 'บัญชีของฉัน';
@@ -1673,7 +1677,7 @@ html.vch-pre:not(.vch-on) body{background:#0a0806}</style>
     else {
       body.removeAttribute('data-sheet');
       mark('home');
-      if (title) title.textContent = hasNav() ? 'บัญชีของฉัน' : titleOrig;
+      if (title) title.textContent = hasNav() && isIn() ? 'บัญชีของฉัน' : titleOrig;
     }
   }).observe(body, { attributes: true, attributeFilter: ['class'] });
   new MutationObserver(sync).observe(loggedIn, { attributes: true, attributeFilter: ['hidden'] });

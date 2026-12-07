@@ -3341,10 +3341,10 @@ html.vcp-open,html.vcp-open body{overflow:hidden}
   /* หน้าอื่นที่ยังมีแถบเมนู: ตัดปุ่ม "ตรวจสัญญา" ออกเมื่อมีแถบเมนูล่างแล้ว */
   body.has-nav .site-header .dx-nav a[href="#checkCard"]{display:none}
   /* ปุ่มบัญชี: ล็อกอินแล้วเป็นไอคอนกลม */
-  body.has-nav #authToggle{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:0;display:inline-grid;place-items:center;
+  body.has-nav.is-in #authToggle{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:0;display:inline-grid;place-items:center;
     border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
-  body.has-nav #authToggle .auth-toggle-in{display:none !important}
-  body.has-nav #authToggle::before{content:"";width:20px;height:20px;background:#ededef;
+  body.has-nav.is-in #authToggle .auth-toggle-in{display:none !important}
+  body.has-nav.is-in #authToggle::before{content:"";width:20px;height:20px;background:#ededef;
     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8.5' r='4'/%3E%3Cpath d='M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6'/%3E%3C/svg%3E") center/contain no-repeat;
             mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8.5' r='4'/%3E%3Cpath d='M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6'/%3E%3C/svg%3E") center/contain no-repeat}
 
@@ -7097,7 +7097,7 @@ html body :is(#authClose,.ct-close,.pay-close,.cs-x,.vrh-x,.vdg-x,.vsl-x,.vcp-x,
 html body :is(#authClose,.ct-close,.pay-close,.cs-x,.vrh-x,.vdg-x,.vsl-x,.vcp-x,.vc-tool-x,.vc-rd-x,.vw-close):focus-visible{outline:2px solid #f1d58a !important;outline-offset:3px}
 
 /* ปุ่มบัญชี (วงกลม) บนแถบหัว: สูงเท่าปุ่ม "ตรวจสัญญา" (38px) และกลมพอดี */
-html.vc-art body.has-nav #authToggle{width:38px !important;height:38px !important;min-width:38px !important;min-height:38px !important;max-width:38px;padding:0 !important;border-radius:50% !important;flex:0 0 38px !important;box-sizing:border-box}
+html.vc-art body.has-nav.is-in #authToggle{width:38px !important;height:38px !important;min-width:38px !important;min-height:38px !important;max-width:38px;padding:0 !important;border-radius:50% !important;flex:0 0 38px !important;box-sizing:border-box}
 
 /* ===== v275 เปลี่ยนหน้า: ไม่มีจอดำ (art.js go: View Transitions / Web Animations) ===== */
 @keyframes vtOut{to{opacity:0;transform:translateY(16px)}}
