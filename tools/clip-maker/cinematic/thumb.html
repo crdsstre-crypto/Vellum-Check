@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}body{width:1280px;height:720px;overflow:hidden;font-family:Loma,sans-serif;background:#111}
+.L{position:absolute;inset:0}.bg{filter:blur(5px) saturate(1.25) brightness(.9);inset:-20px}
+.t1,.t2{position:absolute;right:46px;text-align:right;font-weight:700;line-height:1.05;paint-order:stroke fill}
+.t1{top:96px;font-size:132px;color:#ffd84d;-webkit-text-stroke:14px #1a120c}
+.t2{top:252px;font-size:76px;color:#fff;-webkit-text-stroke:11px #1a120c}
+.pill{position:absolute;right:50px;top:24px;background:#d9b45a;color:#1a120c;font-weight:700;font-size:28px;border-radius:999px;padding:4px 20px 8px;border:4px solid #1a120c}
+.tag{position:absolute;font-weight:700;font-size:24px;color:#1a120c;background:#f7efdc;border:3px solid #1a120c;border-radius:10px;padding:2px 10px 5px;transform:translateX(-50%);white-space:nowrap}
+.brand{position:absolute;left:26px;top:22px;display:flex;align-items:center;gap:10px;color:#f7efdc;font-weight:700;font-size:26px;text-shadow:0 2px 4px #000}
+.brand i{width:66px;height:66px;border-radius:50%;background:#f7efdc;border:4px solid #d9b45a;overflow:hidden;display:block}
+</style></head><body>
+<div class="L bg" id="bg"></div><div class="L" id="fg"></div>
+<div class="pill">เส้นทางสู่ทนาย · EP.1</div><div class="t1">จบนิติฯ</div><div class="t2">เป็นทนายอย่างเดียว?</div>
+<div class="brand"><i id="bi"></i>Vellum คลิป</div>
+<div id="tags"></div>
+<script src="mascot.js"></script>
+<script>var INK='#3a2a12';var COL={law:'#7fa2ff',jud:'#b99af2',pro:'#f39a8e',off:'#5fcaa8'};var INKc='#2a1d14';var IK='stroke="#2a1d14" stroke-width="3" stroke-linejoin="round"';
+function L(id,stops){return '<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">'+stops.map(function(s,i){return '<stop offset="'+(i/(stops.length-1))+'" stop-color="'+s+'"/>'}).join('')+'</linearGradient>'}
+function RG(id,c,o){return '<radialGradient id="'+id+'"><stop offset="0" stop-color="'+c+'" stop-opacity="'+o+'"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>'}
+function K(x){return x<0?0:x>1?1:x}function eo(x){x=K(x);return 1-Math.pow(1-x,3)}</script>
+<script src="helpers.js"></script><script src="bg2.js"></script><script src="mtalk.js"></script><script src="chars.js"></script><script src="fx2.js"></script>
+<script>
+var SV=function(x){return '<svg viewBox="0 0 1280 720" width="1280" height="720" style="position:absolute;left:20px;top:20px">'+x+'</svg>'};
+document.getElementById('bg').innerHTML=SV(roomBg(1));
+var g='<defs>'+RG('gl','#ffd27a',.75)+RG('gl2','#7fa2ff',.5)+'<linearGradient id="dk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0a1a" stop-opacity=".1"/><stop offset=".55" stop-color="#0d0a1a" stop-opacity=".55"/><stop offset="1" stop-color="#0d0a1a" stop-opacity=".75"/></linearGradient></defs>';
+g+='<rect width="1280" height="720" fill="url(#dk)"/><ellipse cx="300" cy="420" rx="420" ry="380" fill="url(#gl)"/><ellipse cx="920" cy="560" rx="420" ry="200" fill="url(#gl2)"/>';
+// 4 professions
+var P=[['law',{outfit:'robe',hair:'short',skin:'#e8b890',skinS:'#c98f66',expr:'happy',pose:'talk'}],['jud',{outfit:'judge',hair:'bun',hairC:'#a0a0a0',browC:'#7a7a7a',glasses:1,skin:'#f0c8a0',expr:'firm',lash:1}],['pro',{outfit:'suit',hair:'side',jacket:'#3b3f4a',tie:'#2f5a8a',skin:'#d9a57a',skinS:'#b98258',expr:'happy',pose:'hold',prop:'file'}],['off',{outfit:'office',hair:'pony',hairC:'#4a2a1a',top:'#d6e8f5',expr:'happy',pose:'open',lash:1}]];
+var N={law:'ทนาย',jud:'ผู้พิพากษา',pro:'อัยการ',off:'นิติกร'};var tags='';
+P.forEach(function(p,i){var x=700+i*150;g+='<circle cx="'+x+'" cy="'+(470)+'" r="68" fill="'+COL[p[0]]+'" stroke="#1a120c" stroke-width="5" opacity=".95"/>'+human(Object.assign({x:x,y:740,s:.42},p[1]));tags+='<div class="tag" style="left:'+x+'px;top:640px">'+N[p[0]]+'</div>'});
+// Fon close-up
+g+=human({outfit:'student',hair:'bob',hairC:'#3a2418',lash:1,expr:'surprise',mouth:1,gaze:1,x:310,y:330+1.95*700,s:1.95});
+// question marks
+[[520,190,1.2,'#ffd84d'],[90,170,.8,'#ffd84d']].forEach(function(q){g+='<g transform="translate('+q[0]+' '+q[1]+') scale('+q[2]+') rotate(12)"><text x="0" y="0" font-size="110" font-weight="700" font-family="Loma" fill="'+q[3]+'" stroke="#1a120c" stroke-width="10" paint-order="stroke" text-anchor="middle">?</text></g>'});
+g+=burst(560,110,.35,8,40,1.4,['#ffd84d','#fff','#ff8fa3'],1);
+document.getElementById('fg').innerHTML='<svg viewBox="0 0 1280 720" width="1280" height="720">'+g+'</svg>';
+document.getElementById('tags').innerHTML=tags;
+document.getElementById('bi').innerHTML=mbody('wave','none','',90).replace('<g class="vf"></g>','<g class="vf">'+face('happy',0,'happy')+'</g>');
+</script></body></html>
