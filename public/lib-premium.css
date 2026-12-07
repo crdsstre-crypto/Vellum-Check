@@ -1241,3 +1241,26 @@ html.lb-lib:not(.gd-dark) body p.lb-mine-tip { color: #5A4A30 !important; border
 html.lb-lib body p.lb-mine-tip > i { flex: none; width: 36px; height: 36px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 4a11 11 0 0 0-6.5 19.8c1.4 1 2.2 2.4 2.2 4V29h8.6v-1.2c0-1.6.8-3 2.2-4A11 11 0 0 0 20 4z' fill='%23FFD966' stroke='%23fff' stroke-width='3' paint-order='stroke' stroke-linejoin='round'/%3E%3Cpath d='M20 4a11 11 0 0 0-6.5 19.8c1.4 1 2.2 2.4 2.2 4V29h8.6v-1.2c0-1.6.8-3 2.2-4A11 11 0 0 0 20 4z' fill='none' stroke='%23E0A92E' stroke-width='1.5'/%3E%3Crect x='15' y='29' width='10' height='7' rx='2' fill='%238E9AB5' stroke='%23fff' stroke-width='3' paint-order='stroke' stroke-linejoin='round'/%3E%3Cpath d='M15.5 32.5h9' stroke='%235E6E88' stroke-width='1.4'/%3E%3Cpath d='M14.5 13a6 6 0 0 1 4-4' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M18 21l2-4 2 4' stroke='%23C98410' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); transform: rotate(-8deg); }
 html.lb-lib body p.lb-mine-tip > span b { display: block; margin-bottom: 1px; font-size: 14px; font-weight: 800; color: #F5C451; }
 html.lb-lib:not(.gd-dark) body p.lb-mine-tip > span b { color: #A8700A; }
+
+/* v107 จอคอม/โน้ตบุ๊ก: Bento สมดุล — แถวบน เด่น 2×2 + กลาง 2 ใบ · ล่างเป็นการ์ดเท่ากันแถวละ 4 ใบ มีรูปประกอบมุมขวา · แถวท้ายไม่เต็มก็ขยายเติม */
+@media (min-width: 900px) {
+  html body .lb-tx { grid-auto-rows: minmax(128px, auto); gap: 14px; }
+  html.lb-lib body .lb-tx > a.lb-tc.lb-b-wide, html body .lb-tx > a.lb-tc.lb-b-wide, html.lb-lib body .lb-tx > a.lb-tc.lb-b-wide:last-child, html body .lb-tx > a.lb-tc.lb-b-wide:last-child { grid-column: auto; }
+  html body .lb-tx > a.lb-tc[data-ds="1"] { grid-column: span 1 !important; }
+  html body .lb-tx > a.lb-tc[data-ds="2"] { grid-column: span 2 !important; }
+  html body .lb-tx > a.lb-tc[data-ds="4"] { grid-column: 1 / -1 !important; }
+  html body .lb-tx.lb-tx.lb-tx > a.lb-tc.lb-tc:is(.lb-b-wide, .lb-b-cmp) { flex-direction: column !important; align-items: flex-start !important; justify-content: space-between; gap: 10px; padding: 16px 16px 14px !important; min-height: 128px; border-radius: 18px !important; }
+  html body .lb-tx.lb-tx.lb-tx > a.lb-tc.lb-tc:is(.lb-b-wide, .lb-b-cmp) .lb-tc-ic { width: 38px; height: 38px; border-radius: 12px; flex: none; }
+  html body .lb-tx.lb-tx.lb-tx > a.lb-tc.lb-tc:is(.lb-b-wide, .lb-b-cmp) .lb-topic3-b { padding-right: 64px; }
+  html body .lb-tx.lb-tx.lb-tx > a.lb-tc.lb-tc:is(.lb-b-wide, .lb-b-cmp) .lb-topic3-b b { font-size: 15.5px !important; }
+  html body .lb-tx.lb-tx.lb-tx > a.lb-tc.lb-tc:is(.lb-b-wide, .lb-b-cmp) .lb-topic3-b small { display: none !important; }
+  html body .lb-tx.lb-tx.lb-tx > a.lb-tc.lb-tc:is(.lb-b-wide, .lb-b-cmp)[data-ds="2"] .lb-topic3-b small, html body .lb-tx.lb-tx.lb-tx > a.lb-tc.lb-tc:is(.lb-b-wide, .lb-b-cmp)[data-ds="4"] .lb-topic3-b small { display: block !important; }
+  html body .lb-tx.lb-tx.lb-tx > a.lb-tc.lb-tc:is(.lb-b-wide, .lb-b-cmp) .lb-tc-art { position: absolute; right: 10px; bottom: 8px; top: auto; left: auto; width: 74px; height: 62px; transform: none; opacity: .95; }
+  html body .lb-tx.lb-tx.lb-tx > a.lb-tc.lb-tc:is(.lb-b-wide, .lb-b-cmp) .lb-tc-art svg { width: 100%; height: 100%; }
+  html body .lb-tx.lb-tx.lb-tx > a.lb-tc.lb-tc:is(.lb-b-wide, .lb-b-cmp):hover .lb-tc-art { transform: translateY(-3px) rotate(-3deg); transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
+  html body .lb-tx.lb-tx.lb-tx > a.lb-tc.lb-tc:is(.lb-b-wide, .lb-b-cmp) .lb-tc-chev { top: 16px; right: 14px; bottom: auto; }
+  html body .lb-tx.lb-tx.lb-tx > a.lb-tc.lb-b-feat .lb-tc-go { margin-left: 20px; margin-bottom: 20px; align-self: flex-start; }
+  html body .lb-tx > a.lb-tc.lb-b-med { padding: 20px !important; justify-content: space-between; }
+  html body .lb-tx > a.lb-tc.lb-b-med .lb-tc-art { width: 120px; height: 100px; right: 12px; bottom: 12px; }
+}
+@media (min-width: 900px) and (max-width: 1180px) { html body .lb-tx.lb-tx.lb-tx > a.lb-tc.lb-tc:is(.lb-b-wide, .lb-b-cmp) .lb-tc-art { width: 58px; height: 50px; } }
