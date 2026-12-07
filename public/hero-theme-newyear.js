@@ -45,6 +45,16 @@
   @media (prefers-reduced-motion:reduce){.ny-fw{display:none}}
   /* แสงอุ่นทองจาง ๆ ด้านบน */
   .ny-glow{position:absolute;inset:0;background:radial-gradient(90% 40% at 50% 0%,rgba(255,200,110,.16),transparent 70%)}
+
+  /* v2 หลอดไฟแก้วมีขั้ว แสงสะท้อน · ลูกปาทอง/สายรุ้ง/ป้าย ปีใหม่ บนโต๊ะ · ของขวัญมีมิติ */
+  .ny-b{box-shadow:0 0 8px 2px var(--c),0 0 22px 6px color-mix(in srgb,var(--c) 35%,transparent) !important;background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000) 100%) !important}
+  .ny-b::before{left:2.5px;top:-6px;width:6px;height:7px;border-radius:1.5px 1.5px 0 0;background:linear-gradient(90deg,#4a3a20,#c9a65a 50%,#4a3a20) !important}
+  .ny-b::after{content:"";position:absolute;left:3px;top:3px;width:3px;height:5px;border-radius:50%;background:rgba(255,255,255,.85)}
+  .ny-cf{pointer-events:none}
+  .ny-cf svg{width:100%;height:100%;overflow:visible}
+  .ny-yr{display:grid;place-items:center;width:100%;aspect-ratio:1.5;border-radius:8px;background:linear-gradient(160deg,#1c1a2e,#0e0c18);box-shadow:inset 0 0 0 2px #d9b14e,inset 0 0 0 5px #0e0c18,inset 0 0 0 6px rgba(217,177,78,.5)}
+  .ny-yr b{font:800 clamp(18px,7vmin,44px)/1 Prompt,sans-serif;letter-spacing:.04em;background:linear-gradient(180deg,#fff6d8,#f2c35a 55%,#b9852e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(255,200,90,.5))}
+  .ny-yr small{display:block;margin-top:2px;font:600 clamp(8px,2.4vmin,13px)/1 Prompt,sans-serif;letter-spacing:.3em;color:#f3dcae;text-align:center}
   `;
   /* สายไฟ 2 เส้น: โค้งห้อยแบบโซ่ (คำนวณตำแหน่งหลอดเป็น % ตามเส้นโค้ง) */
   var C = ['#ffd36a', '#ff6b6b', '#fff3cf', '#7fe0b0', '#ffb347'];
@@ -71,7 +81,7 @@
 
   /* กล่องของขวัญมองจากด้านบน */
   function gift(base, dark, rib, rib2) {
-    return '<svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="6" fill="' + base + '"/><rect x="6" y="6" width="108" height="108" rx="6" fill="none" stroke="' + dark + '" stroke-width="3"/>' +
+    return '<svg viewBox="0 0 120 120"><defs><radialGradient id="gS' + base.slice(1) + '" cx=".3" cy=".25" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><rect x="6" y="6" width="108" height="108" rx="6" fill="' + base + '"/><rect x="6" y="6" width="108" height="108" rx="6" fill="url(#gS' + base.slice(1) + ')"/><rect x="6" y="6" width="108" height="108" rx="6" fill="none" stroke="' + dark + '" stroke-width="3"/>' +
       '<path d="M6 6h108v10H6z" fill="#fff" opacity=".12"/><rect x="51" y="6" width="18" height="108" fill="' + rib + '"/><rect x="6" y="51" width="108" height="18" fill="' + rib + '"/>' +
       '<rect x="56" y="6" width="3" height="108" fill="' + rib2 + '" opacity=".6"/><rect x="6" y="56" width="108" height="3" fill="' + rib2 + '" opacity=".6"/>' +
       '<path d="M60 60C44 36 22 40 30 54c5 9 20 8 30 6z" fill="' + rib + '" stroke="' + rib2 + '" stroke-width="1.5"/><path d="M60 60C76 36 98 40 90 54c-5 9-20 8-30 6z" fill="' + rib + '" stroke="' + rib2 + '" stroke-width="1.5"/>' +
@@ -80,6 +90,11 @@
   var cam = '<div class="L obj" data-k="1.2" data-x="-.47" data-y=".22" data-w="19vmin" data-r="-14" style="z-index:12">' + gift('#b3242f', '#7a1219', '#f2c35a', '#a8761f') + '</div>' +
             '<div class="L obj" data-k="1.3" data-x=".47" data-y="-.2" data-w="17vmin" data-r="12" style="z-index:12">' + gift('#14513f', '#0b3328', '#f2c35a', '#a8761f') + '</div>';
 
-  (window.VCHT = window.VCHT || {}).newyear = { css: css, stage: stage, cam: cam, tap: tap };
+  var NY = (function(){ var d=new Date(); return d.getMonth()>=10 ? d.getFullYear()+1 : d.getFullYear(); })();
+  var cam2 = '<div class="L obj ny-cf" data-k="1.05" data-x="0" data-y=".02" data-w="90vmin" style="z-index:6"><svg viewBox="0 0 200 200"><rect x="20" y="30" width="8" height="4" rx="1" fill="#f2c35a" transform="rotate(20 20 30)"/><rect x="60" y="12" width="6" height="6" rx="1" fill="#ff6b6b" transform="rotate(45 60 12)"/><rect x="110" y="40" width="9" height="4" rx="1" fill="#7fe0b0" transform="rotate(-30 110 40)"/><rect x="160" y="20" width="7" height="4" rx="1" fill="#fff3cf" transform="rotate(60 160 20)"/><rect x="40" y="90" width="8" height="4" rx="1" fill="#f2c35a" transform="rotate(-50 40 90)"/><rect x="90" y="110" width="5" height="5" rx="1" fill="#ffb347" transform="rotate(15 90 110)"/><rect x="140" y="80" width="9" height="4" rx="1" fill="#ff6b6b" transform="rotate(75 140 80)"/><rect x="180" y="130" width="6" height="4" rx="1" fill="#f2c35a" transform="rotate(-20 180 130)"/><rect x="30" y="160" width="8" height="4" rx="1" fill="#7fe0b0" transform="rotate(35 30 160)"/><rect x="80" y="170" width="6" height="6" rx="1" fill="#f2c35a" transform="rotate(10 80 170)"/><rect x="130" y="150" width="8" height="4" rx="1" fill="#fff3cf" transform="rotate(-65 130 150)"/><rect x="170" y="180" width="7" height="4" rx="1" fill="#ff6b6b" transform="rotate(40 170 180)"/><circle cx="50" cy="60" r="2.5" fill="#f2c35a"/><circle cx="120" cy="20" r="2" fill="#f2c35a"/><circle cx="150" cy="110" r="2.6" fill="#f2c35a"/><circle cx="70" cy="140" r="2" fill="#f2c35a"/><circle cx="190" cy="70" r="2.2" fill="#f2c35a"/><circle cx="15" cy="120" r="2" fill="#f2c35a"/></svg></div>' +
+  '<div class="L obj ny-cf" data-k="1.15" data-x="-.28" data-y=".38" data-w="46vmin" data-r="-18" style="z-index:7"><svg viewBox="0 0 220 60"><path d="M5 30c20-24 30 24 50 0s30 24 50 0 30 24 50 0 30 24 55 0" fill="none" stroke="#f2c35a" stroke-width="5" stroke-linecap="round"/><path d="M5 30c20-24 30 24 50 0s30 24 50 0 30 24 50 0 30 24 55 0" fill="none" stroke="#fff6d8" stroke-width="1.5" stroke-linecap="round" opacity=".7" transform="translate(-1 -1.5)"/></svg></div>' +
+  '<div class="L obj ny-cf" data-k="1.2" data-x=".3" data-y="-.32" data-w="40vmin" data-r="24" style="z-index:7"><svg viewBox="0 0 220 60"><path d="M5 30c20-24 30 24 50 0s30 24 50 0 30 24 50 0 30 24 55 0" fill="none" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round"/><path d="M5 30c20-24 30 24 50 0s30 24 50 0 30 24 50 0 30 24 55 0" fill="none" stroke="#ffd0d0" stroke-width="1.5" stroke-linecap="round" opacity=".7" transform="translate(-1 -1.5)"/></svg></div>' +
+  '<div class="L obj" data-k="1.25" data-x=".27" data-y="-.13" data-w="20vmin" data-r="7" style="z-index:12"><div class="ny-yr"><div><b>' + NY + '</b><small>HAPPY NEW YEAR</small></div></div></div>';
+  (window.VCHT = window.VCHT || {}).newyear = { css: css, stage: stage, cam: cam + cam2, tap: tap };
   if (window.__vchApply) window.__vchApply();
 })();
