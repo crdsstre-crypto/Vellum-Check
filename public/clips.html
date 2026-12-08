@@ -3,181 +3,353 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vellum คลิป — คลิปความรู้เรื่องสัญญาและกฎหมาย</title>
-<meta name="description" content="คลิปความรู้เรื่องสัญญาและกฎหมายใกล้ตัว ดูจบแล้วกดอ่านคู่มือหรือตรวจสัญญาของคุณต่อได้ทันที">
-<meta name="theme-color" content="#0d0b09">
+<title>Vellum คลิป — เรียนกฎหมายแบบเห็นภาพ</title>
+<meta name="description" content="คลิปความรู้กฎหมายแบบมีบทพูด แบ่งบท คำศัพท์แตะดูความหมาย และเส้นทางเรียนต่อ ดูจบแล้วอ่านกฎหมายจริงหรือตรวจสัญญาของคุณได้ทันที">
+<meta name="theme-color" content="#0B0D12">
 <link rel="icon" type="image/png" href="/guide-icon-192.png">
 <link rel="apple-touch-icon" href="/guide-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- Vellum คลิป (แบบ YouTube 16:9): หน้าแยก ไม่โหลดอะไรจากหน้าแรก · ข้อมูลคลิปใน clips.json
-     ตัวเล่นโหลดคลิปเมื่อกดเล่นเท่านั้น (คลิป YouTube ใส่ iframe ตอนกด · ก่อนกดเห็นแค่รูปปก) -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet">
+<!-- Vellum คลิป v2 (หน้าเรียนรู้): ข้อมูลจาก clips.json + glossary.json · ไม่โหลดอะไรจากหน้าแรก
+     โครง: ตัวเล่น → หัวเรื่อง → แผงเรียน (บท/บทพูด/ที่บันทึก) → อาชีพ+คำศัพท์ → เรียนต่อ → คลิปทั้งหมด
+     ≥1024px แผงเรียนย้ายไปคอลัมน์ขวาแบบติดจอ · บันทึก/ความคืบหน้า/ขนาดตัวอักษรเก็บใน localStorage -->
 <style>
+:root{--bg:#0B0D12;--sf:#151923;--sf2:#1B2030;--gd:#D8B45A;--gd2:#E8CB82;--iv:#F0E9D8;--mu:rgba(240,233,216,.62);--fa:rgba(240,233,216,.42);--ln:rgba(240,233,216,.09);--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{background:#0d0b09}
-body{min-height:100dvh;color:#f6efe2;font-family:"IBM Plex Sans Thai",system-ui,sans-serif;background:radial-gradient(90% 40% at 50% 0,rgba(245,196,81,.08),transparent 70%),#0d0b09}
+html{background:var(--bg)}
+body{min-height:100dvh;color:var(--iv);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;background:var(--bg);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(13,11,9,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,240,215,.08)}
-.back{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,240,215,.18)}
-.back svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gd);outline-offset:2px;border-radius:8px}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.amb{position:absolute;left:0;right:0;top:0;height:640px;z-index:0;pointer-events:none;overflow:hidden}
+.amb i{position:absolute;inset:-60px;background:center/cover no-repeat;filter:blur(60px) saturate(1.2);opacity:.22;transform:scale(1.1)}
+.amb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,18,.2),var(--bg) 92%)}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) clamp(14px,3vw,28px) 10px;background:rgba(11,13,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.back{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--ln);transition:background .2s}
+.back:hover{background:rgba(240,233,216,.06)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16.5px;min-width:0}
 .brand img{width:26px;height:26px;border-radius:7px}
-.brand small{font-weight:500;font-size:12.5px;opacity:.7}
-.wrap{max-width:1240px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom));display:grid;gap:22px}
-@media (min-width:1024px){.wrap{grid-template-columns:minmax(0,1fr) 360px;align-items:start;padding-top:22px}.side{position:sticky;top:76px;max-height:calc(100dvh - 96px);overflow:auto;scrollbar-width:thin}}
+.brand small{font-weight:500;font-size:12.5px;color:var(--fa);white-space:nowrap}
+.top .sp{flex:1}
+.hbtn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:999px;font-size:13.5px;font-weight:600;box-shadow:inset 0 0 0 1px var(--ln);transition:background .2s}
+.hbtn:hover{background:rgba(240,233,216,.06)}
+.hbtn b{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--gd);color:#16120a;font-size:12px;display:grid;place-items:center}
+.hbtn b[hidden]{display:none}
 
-.player{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 18px 40px -18px rgba(0,0,0,.9),0 0 0 1px rgba(255,240,215,.08)}
-@media (max-width:640px){.player{border-radius:10px;margin:0 -4px;width:calc(100% + 8px)}}
-.player .bg{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(24px) brightness(.45);transform:scale(1.1)}
+/* layout */
+.lay{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:16px clamp(14px,3vw,28px) calc(48px + env(safe-area-inset-bottom));display:grid;gap:20px;grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "hero" "panel" "know" "next" "all" "disc"}
+.lay>*{min-width:0}
+.stage{grid-area:stage}.hero{grid-area:hero}.panel{grid-area:panel}.know{grid-area:know}.next{grid-area:next}.all{grid-area:all}.disc{grid-area:disc}
+@media (min-width:768px) and (max-width:1023px){.lay{max-width:820px;gap:24px}}
+@media (min-width:1024px){
+ .lay{grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"stage panel" "hero panel" "know panel" "next panel" "all panel" "disc panel";column-gap:28px;padding-top:22px;align-items:start}
+ .panel{position:sticky;top:78px;height:calc(100dvh - 98px);display:flex;flex-direction:column}
+ .lay.nopanel{grid-template-columns:minmax(0,1fr);max-width:1000px;grid-template-areas:"stage" "hero" "know" "next" "all" "disc"}
+}
+@media (min-width:1440px){.lay{grid-template-columns:minmax(0,8fr) minmax(380px,4fr);column-gap:36px}}
+
+/* player */
+.player{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px var(--ln)}
+@media (max-width:767px){.lay{padding-left:0;padding-right:0;padding-top:0;gap:18px}.lay>*:not(.stage){padding-left:16px;padding-right:16px}.player{border-radius:0;box-shadow:none}}
+.player .bg{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(24px) brightness(.4);transform:scale(1.1)}
 .player .cover{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer}
-.player .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.player .cover .gen{position:absolute;inset:0;display:grid;place-items:end center;padding:8% 8% 9%;text-align:center;font-size:clamp(20px,4vw,34px);font-weight:700;line-height:1.35;background:radial-gradient(70% 70% at 50% 40%,#3a2c1c,#120e0a)}
-.player .pb{position:relative;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.75),0 8px 24px rgba(0,0,0,.5);transition:transform .2s}
-.player .cover:hover .pb{transform:scale(1.07)}
-.player .pb svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+.player .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.player .cover:hover img{transform:scale(1.015)}
+.player .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.player .gen{position:absolute;inset:0;display:grid;place-items:center;padding:8%;text-align:center;font:700 clamp(20px,4vw,34px)/1.35 "Noto Serif Thai",serif;background:radial-gradient(70% 70% at 50% 40%,#232a3c,#0B0D12)}
+.pb{position:relative;z-index:1;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:rgba(11,13,18,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px rgba(240,233,216,.7);transition:transform .25s var(--ease),background .25s}
+.player .cover:hover .pb{transform:scale(1.06);background:rgba(216,180,90,.85)}
+.pb svg{width:28px;height:28px;fill:var(--iv);margin-left:4px}
+.player .cover:hover .pb svg{fill:#16120a}
+.resume{position:absolute;z-index:1;left:14px;bottom:12px;padding:5px 11px;border-radius:999px;background:rgba(11,13,18,.7);font-size:12.5px;font-weight:600}
 .player video,.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.player video{object-fit:contain;background:transparent}
-.meta{margin-top:14px}
+.player video{object-fit:contain}
+@media (max-width:1023px){body.pl .stage{position:sticky;z-index:20}}
 
-.meta h1{font-size:clamp(19px,2.6vw,24px);line-height:1.4;font-weight:700}
-.meta .sub{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13.5px;color:rgba(246,239,226,.65)}
-.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(245,196,81,.16);color:#f7d47c;box-shadow:inset 0 0 0 1px rgba(245,196,81,.4)}
-.meta p{margin-top:10px;font-size:15px;line-height:1.7;color:rgba(246,239,226,.86)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.btn{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border-radius:999px;font-size:14.5px;font-weight:600;background:rgba(255,248,235,.08);box-shadow:inset 0 0 0 1px rgba(255,240,215,.2)}
-.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.btn.p{background:#f5c451;color:#231a0c;box-shadow:0 8px 20px -8px rgba(245,196,81,.6)}
+/* hero */
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;font-weight:600;color:var(--gd)}
+.eyebrow span{color:var(--fa);font-weight:500}
+.hero h1{margin-top:8px;font:700 clamp(23px,3.2vw,34px)/1.35 "Noto Serif Thai",serif;letter-spacing:-.2px;text-wrap:balance}
+.facts{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.fact{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;background:var(--sf);font-size:13px;color:var(--mu)}
+.fact svg.i{width:15px;height:15px}
+.fact.cat{color:var(--gd2);background:rgba(216,180,90,.1)}
+.desc{margin-top:14px;font-size:15.5px;line-height:1.75;color:var(--mu);max-width:68ch}
+.desc.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{margin-top:4px;font-size:13.5px;font-weight:600;color:var(--gd2)}
+.cta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:600;transition:transform .15s var(--ease),background .2s,box-shadow .2s}
 .btn:active{transform:scale(.97)}
-.note{margin-top:14px;font-size:12.5px;color:rgba(246,239,226,.5)}
+.btn.gold{background:var(--gd);color:#16120a}
+.btn.gold:hover{background:var(--gd2)}
+.btn.gold svg{fill:#16120a;stroke:none}
+.btn.ghost{background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln)}
+.btn.ghost:hover{background:var(--sf2)}
+.btn.ghost[aria-pressed="true"]{color:var(--gd2);box-shadow:inset 0 0 0 1px rgba(216,180,90,.45)}
+.btn.ghost[aria-pressed="true"] svg{fill:var(--gd);stroke:var(--gd)}
+@media (max-width:420px){.cta .btn.gold{flex:1 1 100%}.cta .btn.ghost{flex:1}}
+.prog{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--fa)}
+.bar{flex:1;max-width:320px;height:4px;border-radius:4px;background:var(--ln);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gd);border-radius:4px;transition:width .4s var(--ease)}
 
-.chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,248,235,.07);box-shadow:inset 0 0 0 1px rgba(255,240,215,.16);white-space:nowrap}
-.chip.on{background:#f5c451;color:#231a0c;box-shadow:none}
-.side h2{font-size:15px;font-weight:700;margin-bottom:10px;color:rgba(246,239,226,.85)}
-.list{display:grid;gap:10px}
-.it{display:grid;grid-template-columns:164px minmax(0,1fr);gap:12px;padding:6px;border-radius:12px;text-align:left;width:100%;transition:background .15s}
-.it:hover{background:rgba(255,248,235,.05)}
-.it.on{background:rgba(245,196,81,.1);box-shadow:inset 0 0 0 1px rgba(245,196,81,.35)}
-.th{position:relative;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#1b1510 center/cover no-repeat}
-.th .tb{position:absolute;inset:-10px;background:inherit;filter:blur(10px) brightness(.5)}
-.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.th .gen{position:absolute;inset:0;display:grid;place-items:center;padding:8px;text-align:center;font-size:12px;font-weight:700;line-height:1.35;background:radial-gradient(70% 70% at 50% 40%,#3a2c1c,#120e0a)}
-.th .d{position:absolute;right:5px;bottom:5px;padding:1px 6px;border-radius:5px;font-size:11.5px;font-weight:600;background:rgba(0,0,0,.78)}
-.th .now{position:absolute;left:5px;bottom:5px;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:700;background:#f5c451;color:#231a0c;display:none}
-.it.on .th .now{display:block}
-.it b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.45}
-.it small{display:block;margin-top:4px;font-size:12.5px;color:rgba(246,239,226,.6)}
-@media (max-width:420px){.it{grid-template-columns:140px minmax(0,1fr)}}
-.wrap>*{min-width:0}
-.trx{min-width:0;margin-top:14px;border-radius:14px;background:rgba(255,248,235,.04);box-shadow:inset 0 0 0 1px rgba(255,240,215,.1);overflow:hidden}
-.trx-h{display:flex;align-items:center;gap:10px;padding:12px 14px 8px}
-.trx-h b{font-size:15px;white-space:nowrap}.trx-h small{color:rgba(246,239,226,.55);font-size:12.5px}
-.trx-q{margin-left:auto;width:42%;max-width:220px;padding:7px 12px;border-radius:999px;border:0;background:rgba(255,248,235,.08);color:inherit;font:inherit;font-size:13.5px;outline:none}
-.trx-q:focus{box-shadow:0 0 0 1.5px #f5c451}
-.chp{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}.chp::-webkit-scrollbar{display:none}
-.chp button{flex:none;display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,248,235,.07);white-space:nowrap}
-.chp button i{font-style:normal;font-size:11.5px;color:#f5c451;font-variant-numeric:tabular-nums}
-.chp button.on{background:#f5c451;color:#231a0c}.chp button.on i{color:#231a0c}
-.tx{max-height:300px;overflow-y:auto;padding:0 6px 8px;overscroll-behavior:contain}
-.ln{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;width:100%;text-align:left;padding:9px 8px;border-radius:10px;color:rgba(246,239,226,.72);transition:background .15s,color .15s}
-.ln:hover{background:rgba(255,248,235,.05)}
-.ln i{font-style:normal;font-size:12px;font-weight:700;color:#f5c451;padding-top:2px;font-variant-numeric:tabular-nums}
-.ln small{display:block;font-size:11.5px;color:rgba(246,239,226,.45);margin-bottom:1px}
-.ln span{font-size:15px;line-height:1.5}
-.ln.on{background:rgba(245,196,81,.12);color:#fff7e6;box-shadow:inset 3px 0 0 #f5c451}
+/* panel */
+.panel{background:var(--sf);border-radius:18px;box-shadow:0 0 0 1px var(--ln);overflow:hidden}
+.tabs{position:relative;display:flex;gap:2px;padding:6px;border-bottom:1px solid var(--ln)}
+.tab{flex:1;height:40px;border-radius:10px;font-size:14px;font-weight:600;color:var(--mu);transition:color .2s,background .2s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tab:hover{color:var(--iv)}
+.tab[aria-selected="true"]{color:var(--iv);background:var(--sf2)}
+.tab small{font-size:11.5px;color:var(--fa);font-weight:500}
+.pane{overflow-y:auto;overscroll-behavior:contain;max-height:440px;scrollbar-width:thin;scrollbar-color:rgba(240,233,216,.15) transparent}
+@media (min-width:1024px){.pane{max-height:none;flex:1}}
+.pane[hidden]{display:none}
+.ph{display:flex;align-items:center;gap:8px;padding:12px 14px 6px}
+.ph h3{font-size:13.5px;font-weight:600;color:var(--fa)}
+.ph .sp{flex:1}
+/* chapters */
+.chl{list-style:none;padding:4px 8px 10px}
+.chi{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) 22px;gap:10px;align-items:start;width:100%;text-align:left;padding:11px 10px;border-radius:12px;transition:background .2s}
+.chi:hover{background:rgba(240,233,216,.04)}
+.chi .n{font:700 13px/1 "IBM Plex Sans Thai";color:var(--fa);padding-top:5px;font-variant-numeric:tabular-nums}
+.chi b{display:block;font-size:15px;font-weight:600;line-height:1.45}
+.chi small{display:block;margin-top:2px;font-size:12.5px;color:var(--fa);line-height:1.5}
+.chi small em{font-style:normal;color:var(--gd2);font-variant-numeric:tabular-nums;margin-right:4px}
+.chi .st{width:20px;height:20px;margin-top:3px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ln);display:grid;place-items:center}
+.chi.done .st{background:rgba(216,180,90,.18);box-shadow:none}
+.chi.done .st:after{content:"";width:8px;height:4px;border:solid var(--gd);border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.chi.on{background:rgba(216,180,90,.08)}
+.chi.on:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--gd)}
+.chi.on .n,.chi.on b{color:var(--gd2)}
+/* transcript */
+.tool{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--sf);border-bottom:1px solid var(--ln)}
+.srch{position:relative;flex:1;min-width:0}
+.srch input{width:100%;height:38px;padding:0 34px 0 36px;border-radius:10px;border:0;background:var(--bg);font-size:14px;outline:none;box-shadow:inset 0 0 0 1px var(--ln)}
+.srch input:focus{box-shadow:inset 0 0 0 1.5px var(--gd)}
+.srch svg.i{position:absolute;left:11px;top:10px;width:17px;height:17px;color:var(--fa)}
+.srch .clr{position:absolute;right:4px;top:4px;width:30px;height:30px;border-radius:8px;color:var(--fa)}
+.srch .clr[hidden]{display:none}
+.sz{display:flex;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ln);overflow:hidden;flex:none}
+.sz button{width:38px;height:38px;font-weight:700;color:var(--mu);transition:background .2s}
+.sz button:hover{background:rgba(240,233,216,.06);color:var(--iv)}
+.sz button:first-child{font-size:13px}.sz button:last-child{font-size:17px}
+.cc{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 2px;scrollbar-width:none}.cc::-webkit-scrollbar{display:none}
+.cc button{flex:none;display:inline-flex;gap:6px;align-items:center;height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln);white-space:nowrap;transition:background .2s,color .2s}
+.cc button i{font-style:normal;font-size:11.5px;color:var(--gd2);font-variant-numeric:tabular-nums}
+.cc button.on{background:var(--gd);color:#16120a;box-shadow:none}.cc button.on i{color:#16120a}
+.hits{padding:6px 14px 0;font-size:12.5px;color:var(--fa)}
+.hits[hidden]{display:none}
+.tx{padding:6px 6px 12px;--fs:15.5px}
+.ln{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:6px;align-items:start;padding:8px 6px 8px 4px;border-radius:12px;cursor:pointer;transition:background .2s}
+.ln:hover{background:rgba(240,233,216,.035)}
 .ln[hidden]{display:none}
-.ln mark{background:rgba(245,196,81,.35);color:inherit;border-radius:3px}
-@media (max-width:1023px){body.pl .player{position:sticky;z-index:6}}
-@media (max-width:520px){.trx-h{flex-wrap:wrap}.trx-q{margin-left:0;width:100%;max-width:none;order:3}}
-.gl{border-bottom:1.5px dotted #f5c451;color:#ffe3a0;cursor:pointer;padding-bottom:1px}
-.glc{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 14px;align-items:center}
-.glc small{width:100%;color:rgba(246,239,226,.55);font-size:12.5px;margin-bottom:2px}
-.glc button{padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(245,196,81,.12);color:#ffe3a0;box-shadow:inset 0 0 0 1px rgba(245,196,81,.3)}
-.gls{position:fixed;inset:0;z-index:40}.gls[hidden]{display:none}
-.gls-bd{position:absolute;inset:0;background:rgba(0,0,0,.55)}
-.gls-c{position:absolute;left:0;right:0;bottom:0;background:#1d1711;border-radius:18px 18px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.5);animation:glsUp .22s ease-out}
-@media (min-width:700px){.gls-c{left:50%;right:auto;bottom:auto;top:50%;width:420px;border-radius:18px;transform:translate(-50%,-50%);animation:none}}
-@keyframes glsUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
-.gls-c small{font-size:12.5px;color:#f5c451;font-weight:700;letter-spacing:.3px}
-.gls-c h3{font-size:24px;margin:4px 0 2px}
-.gls-c .al{font-size:13.5px;color:rgba(246,239,226,.6);margin-bottom:8px}
-.gls-c .df{font-size:16px;line-height:1.65;margin-bottom:14px}
-.gls-x{position:absolute;right:12px;top:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,248,235,.08);font-size:20px;line-height:1}
-.gls-c .acts{margin-top:0}
-.gls-c{max-height:88vh;overflow-y:auto;overscroll-behavior:contain}
-.gls-im{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:8px 0 12px;background:#2a2118}
-.gls-st{list-style:none;margin:4px 0 14px;padding:0;counter-reset:s}
-.gls-st li{position:relative;padding:0 0 14px 40px;font-size:15px;line-height:1.5}
-.gls-st li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:#f5c451;color:#231a0c;font-weight:800;font-size:14px;display:grid;place-items:center}
-.gls-st li::after{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:2px;background:rgba(245,196,81,.35)}
-.gls-st li:last-child::after{display:none}
-.gls-h4{font-size:13px;font-weight:800;color:#f5c451;margin:4px 0 8px;letter-spacing:.2px}
-.gls-mo{margin:0 0 12px;padding-left:20px}.gls-mo li{font-size:15px;line-height:1.6;margin-bottom:4px}
-.gls-nt{font-size:12.5px;color:rgba(246,239,226,.55);background:rgba(255,248,235,.05);border-radius:10px;padding:8px 10px;margin-bottom:12px}
-.gls-rl{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px}
-.gls-rl button{padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(245,196,81,.12);color:#ffe3a0;box-shadow:inset 0 0 0 1px rgba(245,196,81,.3)}
-.gls-c .acts{display:flex;flex-wrap:wrap;gap:8px}
-@media (min-width:700px){.gls-c{width:460px}}
-.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;padding:9px 16px;border-radius:12px;background:rgba(30,24,18,.95);font-size:13.5px;opacity:0;transition:opacity .25s;pointer-events:none}
-.toast.on{opacity:1}
-.empty{grid-column:1/-1;text-align:center;padding:60px 10px}
-.empty h1{font-size:22px;margin-bottom:8px}.empty p{color:rgba(246,239,226,.75);line-height:1.6}
-.empty .acts{justify-content:center}
+.lt{font-size:12px;font-weight:700;color:var(--gd2);padding:4px 6px;border-radius:7px;font-variant-numeric:tabular-nums;justify-self:start}
+.lt:hover{background:rgba(216,180,90,.12)}
+.lb small{display:block;font-size:11.5px;color:var(--fa);margin-bottom:1px}
+.lb p{font-size:var(--fs);line-height:1.62;color:var(--mu);transition:color .2s}
+.ln.on{background:rgba(216,180,90,.08)}
+.ln.on .lb p{color:var(--iv)}
+.ln.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--gd)}
+.la{display:flex;gap:2px;opacity:.55;transition:opacity .2s}
+.ln:hover .la,.ln.on .la,.la:focus-within{opacity:1}
+.la button{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--fa);transition:background .2s,color .2s}
+.la button:hover{background:rgba(240,233,216,.07);color:var(--iv)}
+.la button svg.i{width:16px;height:16px}
+.la button[aria-pressed="true"]{color:var(--gd)}
+.la button[aria-pressed="true"] svg{fill:var(--gd)}
+.gl{color:var(--gd2);border-bottom:1.5px dotted rgba(216,180,90,.7);cursor:pointer}
+mark{background:rgba(216,180,90,.32);color:var(--iv);border-radius:3px;padding:0 1px}
+.emp{padding:28px 18px;text-align:center;color:var(--fa);font-size:14px;line-height:1.7}
+.emp svg.i{width:26px;height:26px;margin-bottom:8px;color:var(--gd)}
+.sv{list-style:none;padding:6px 8px 12px;display:grid;gap:8px}
+.sv li{padding:12px;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln)}
+.sv p{font-size:15px;line-height:1.6}
+.sv .r{margin-top:8px;display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--fa)}
+.sv .r .sp{flex:1}
+.mini{height:30px;padding:0 10px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--mu);box-shadow:inset 0 0 0 1px var(--ln);display:inline-flex;align-items:center;gap:5px}
+.mini:hover{color:var(--iv);background:rgba(240,233,216,.05)}
+
+/* sections */
+.sec h2{font:700 clamp(19px,2.2vw,23px)/1.4 "Noto Serif Thai",serif}
+.sec .lead{margin-top:4px;font-size:14px;color:var(--fa)}
+.jobs{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:768px){.jobs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1024px) and (max-width:1299px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.job{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r);background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln);text-align:left;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.job:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(216,180,90,.35);background:var(--sf2)}
+.job .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(216,180,90,.1);color:var(--gd)}
+.job .ic svg.i{width:21px;height:21px}
+.job b{font-size:15.5px}
+.job span{font-size:13px;line-height:1.55;color:var(--fa)}
+.job em{margin-top:auto;font-style:normal;font-size:12.5px;font-weight:600;color:var(--gd2)}
+.grp{margin-top:16px}
+.grp h3{font-size:13px;font-weight:600;color:var(--fa);margin-bottom:8px}
+.terms{display:flex;flex-wrap:wrap;gap:8px}
+.term{height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln);transition:background .2s,box-shadow .2s,color .2s}
+.term:hover{color:var(--gd2);box-shadow:inset 0 0 0 1px rgba(216,180,90,.4)}
+.path{margin-top:14px;border-radius:18px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln);overflow:hidden}
+.path-h{display:flex;align-items:center;gap:12px;padding:16px 16px 12px}
+.path-h div{flex:1;min-width:0}
+.path-h b{display:block;font-size:16px}
+.path-h small{font-size:12.5px;color:var(--fa)}
+.ring{width:46px;height:46px;flex:none}
+.eps{list-style:none;padding:0 8px 8px}
+.ep{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:12px;transition:background .2s}
+button.ep:hover{background:rgba(240,233,216,.04)}
+.ep .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--bg);color:var(--fa);box-shadow:inset 0 0 0 1px var(--ln)}
+.ep.cur .n{background:var(--gd);color:#16120a;box-shadow:none}
+.ep b{font-size:14.5px;font-weight:600;line-height:1.45}
+.ep.soon b{color:var(--fa);font-weight:500}
+.ep small{font-size:12px;color:var(--fa)}
+.ep .pill{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--bg);color:var(--fa);white-space:nowrap}
+.ep.cur .pill{background:rgba(216,180,90,.14);color:var(--gd2)}
+.res{margin-top:12px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:600px){.res{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rc{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:var(--r);background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln);transition:transform .25s var(--ease),background .25s}
+.rc:hover{transform:translateY(-2px);background:var(--sf2)}
+.rc .ic{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:rgba(216,180,90,.1);color:var(--gd)}
+.rc b{display:block;font-size:14.5px}
+.rc span{font-size:12.5px;color:var(--fa);line-height:1.5}
+.rc.p{background:linear-gradient(180deg,rgba(216,180,90,.14),rgba(216,180,90,.05));box-shadow:inset 0 0 0 1px rgba(216,180,90,.35)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:12px 0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips[hidden]{display:none}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:999px;font-size:13.5px;font-weight:600;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln);white-space:nowrap}
+.chip.on{background:var(--iv);color:#16120a;box-shadow:none}
+.list{margin-top:12px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:600px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1440px){.list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.it{display:block;text-align:left;width:100%;border-radius:var(--r);transition:transform .25s var(--ease)}
+.it:hover{transform:translateY(-2px)}
+.th{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--sf) center/cover no-repeat;box-shadow:0 0 0 1px var(--ln)}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th .gen{position:absolute;inset:0;display:grid;place-items:center;padding:10px;text-align:center;font:700 14px/1.4 "Noto Serif Thai",serif;background:radial-gradient(70% 70% at 50% 40%,#232a3c,#0B0D12)}
+.th .d{position:absolute;right:7px;bottom:7px;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:600;background:rgba(0,0,0,.78)}
+.th .now{position:absolute;left:7px;bottom:7px;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:700;background:var(--gd);color:#16120a;display:none}
+.th .pg{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(0,0,0,.4)}.th .pg i{display:block;height:100%;background:var(--gd)}
+.it.on .th{box-shadow:0 0 0 2px var(--gd)}
+.it.on .th .now{display:block}
+.it b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:10px;font-size:15px;line-height:1.45}
+.it small{display:block;margin-top:3px;font-size:12.5px;color:var(--fa)}
+.disc{font-size:12.5px;line-height:1.7;color:var(--fa);border-top:1px solid var(--ln);padding-top:16px}
+
+/* sheets */
+.sh{position:fixed;inset:0;z-index:60}.sh[hidden]{display:none}
+.sh-bd{position:absolute;inset:0;background:rgba(5,6,10,.62);animation:fd .2s ease-out}
+.sh-c{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;background:var(--sf);border-radius:20px 20px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px rgba(0,0,0,.5);animation:up .26s var(--ease)}
+@media (min-width:700px){.sh-c{left:50%;right:auto;bottom:auto;top:50%;width:480px;border-radius:20px;transform:translate(-50%,-50%);animation:fd .2s ease-out}}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+.sh-x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.sh-c .ey{font-size:12.5px;font-weight:600;color:var(--gd)}
+.sh-c h3{font:700 25px/1.35 "Noto Serif Thai",serif;margin:4px 40px 2px 0}
+.sh-c .al{font-size:13.5px;color:var(--fa);margin-bottom:6px}
+.sh-im{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:10px 0 12px;background:var(--bg)}
+.sh-c .df{font-size:16px;line-height:1.7;margin-bottom:14px}
+.h4{font-size:12.5px;font-weight:700;color:var(--gd);margin:6px 0 8px;letter-spacing:.3px}
+.st{list-style:none;margin:2px 0 14px;counter-reset:s}
+.st li{position:relative;padding:0 0 14px 40px;font-size:15px;line-height:1.55}
+.st li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--gd);color:#16120a;font-weight:700;font-size:13.5px;display:grid;place-items:center}
+.st li:after{content:"";position:absolute;left:13px;top:31px;bottom:3px;width:2px;background:rgba(216,180,90,.3)}
+.st li:last-child:after{display:none}
+.mo{margin:0 0 12px;padding-left:20px}.mo li{font-size:15px;line-height:1.65;margin-bottom:4px;color:var(--mu)}
+.nt{font-size:12.5px;color:var(--fa);background:var(--bg);border-radius:10px;padding:9px 11px;margin-bottom:12px}
+.rl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.sh-c .acts{display:flex;flex-wrap:wrap;gap:8px}
+.sh-c .btn{min-height:42px;font-size:14px;padding:0 16px}
+.svc{list-style:none;display:grid;gap:8px;margin-top:10px}
+.svc a,.svc button{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:12px;background:var(--bg)}
+.svc .th{border-radius:8px}
+.svc b{font-size:14px;line-height:1.45}
+.svc small{font-size:12px;color:var(--fa)}
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,8px);z-index:70;padding:10px 16px;border-radius:12px;background:#22283a;box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:13.5px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* loading / empty */
+.sk{background:linear-gradient(90deg,var(--sf),var(--sf2),var(--sf));background-size:200% 100%;animation:sk 1.4s linear infinite;border-radius:10px}
+@keyframes sk{to{background-position:-200% 0}}
+.empty{grid-column:1/-1;text-align:center;padding:70px 16px}
+.empty h1{font:700 24px/1.4 "Noto Serif Thai",serif;margin-bottom:8px}.empty p{color:var(--mu);line-height:1.7}
+.empty .cta{justify-content:center}
+/* entrance */
+.rise{animation:rise .5s var(--ease) both}
+.d1{animation-delay:.05s}.d2{animation-delay:.1s}.d3{animation-delay:.15s}.d4{animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.brand{white-space:nowrap}
+@media (max-width:420px){.hbtn span{display:none}.hbtn{padding:0 11px}.brand small{display:none}}
+.hero h1{word-break:keep-all;overflow-wrap:anywhere}
+.toast{width:max-content;max-width:calc(100vw - 32px);text-align:center}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="amb" aria-hidden="true"><i id="amb"></i></div>
 <header class="top">
-  <a class="back" href="/" aria-label="กลับหน้าแรก"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <a class="back" href="/" aria-label="กลับหน้าแรก"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
   <div class="brand"><img src="/guide-icon-192.png" alt="" width="26" height="26">Vellum คลิป <small id="cnt"></small></div>
+  <span class="sp"></span>
+  <button class="hbtn" type="button" id="savedBtn" aria-label="ที่บันทึกไว้"><svg class="i" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>บันทึกไว้</span><b id="savedN" hidden></b></button>
 </header>
-<div class="wrap" id="wrap">
-  <section class="main">
-    <div class="player" id="player"></div>
-    <div class="meta" id="meta"></div>
-  </section>
-  <aside class="side"><h2>คลิปทั้งหมด</h2><div class="chips" id="chips" hidden></div><div class="list" id="list"></div></aside>
-</div>
+<main class="lay" id="lay">
+  <section class="stage"><div class="player" id="player"><div class="sk" style="position:absolute;inset:0;border-radius:0"></div></div></section>
+  <section class="hero" id="hero" aria-live="polite"><div class="sk" style="height:18px;width:40%"></div><div class="sk" style="height:34px;width:85%;margin-top:12px"></div><div class="sk" style="height:16px;width:60%;margin-top:14px"></div></section>
+  <aside class="panel" id="panel" hidden aria-label="แผงเรียน">
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" id="t-ch" aria-controls="p-ch" aria-selected="true" tabindex="0">บทเรียน</button>
+      <button class="tab" role="tab" id="t-tx" aria-controls="p-tx" aria-selected="false" tabindex="-1">บทพูด</button>
+      <button class="tab" role="tab" id="t-sv" aria-controls="p-sv" aria-selected="false" tabindex="-1">ที่บันทึก <small id="svN"></small></button>
+    </div>
+    <div class="pane" role="tabpanel" id="p-ch" aria-labelledby="t-ch"></div>
+    <div class="pane" role="tabpanel" id="p-tx" aria-labelledby="t-tx" hidden></div>
+    <div class="pane" role="tabpanel" id="p-sv" aria-labelledby="t-sv" hidden></div>
+  </aside>
+  <section class="know sec" id="know" hidden></section>
+  <section class="next sec" id="next" hidden></section>
+  <section class="all sec" id="all" hidden><h2>คลิปทั้งหมด</h2><div class="chips" id="chips" hidden></div><div class="list" id="list"></div></section>
+  <p class="disc" id="disc" hidden>ข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำปรึกษากฎหมาย ขั้นตอนและคุณสมบัติให้ตรวจกับประกาศล่าสุดของหน่วยงานที่เกี่ยวข้อง</p>
+</main>
 <div class="toast" id="toast" role="status"></div>
 <script>
 (function () {
   'use strict';
-  var player = document.getElementById('player'), meta = document.getElementById('meta'), listEl = document.getElementById('list'), toastEl = document.getElementById('toast');
-  var clips = [], cur = null, tt = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var player = $('player'), hero = $('hero'), panel = $('panel'), toastEl = $('toast');
+  var clips = [], series = {}, cur = null, tt = 0, GL = [], GLP = [], pendT = null, touchedAt = 0;
+  var ICO = {
+    play: '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',
+    book: '<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
+    check: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14l2 2 4-4"/>',
+    share: '<path d="M12 4v11M7.5 8.5L12 4l4.5 4.5"/><path d="M5 13v6h14v-6"/>',
+    mark: '<path d="M6 4h12v17l-6-4-6 4z"/>',
+    copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+    word: '<path d="M4 19V6a2 2 0 0 1 2-2h12v13H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h12"/><path d="M9 8h5"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    guide: '<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M7 10v5c3 2.5 7 2.5 10 0v-5"/>',
+    law: '<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M4 13h16"/>',
+    jud: '<path d="M14 4l6 6M11 7l6 6M8.5 9.5l6 6M13 10L5 18"/><path d="M3 21h9"/>',
+    pro: '<path d="M3 7h6l2 2h10v10H3z"/><path d="M12 12v4M10 14h4"/>',
+    off: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20M9 9h6M9 12h4"/>'
+  };
+  function ic(k) { return '<svg class="i" viewBox="0 0 24 24">' + ICO[k] + '</svg>'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function toast(t) { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('on'); }, 1800); }
+  function plain(s) { return String(s || '').replace(/[“”"]/g, ''); }
+  function mmss(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+  function durSec(d) { var m = String(d || '').split(':'); return m.length === 2 ? (+m[0]) * 60 + (+m[1]) : 0; }
+  function toast(t) { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('on'); }, 1900); }
   function poster(x) { return x.poster || (x.yt ? 'https://i.ytimg.com/vi/' + encodeURIComponent(x.yt) + '/hqdefault.jpg' : ''); }
-  var PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>';
-  var IC = { book: '<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>', check: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14l2 2 4-4"/>', share: '<path d="M12 4v11M7.5 8.5L12 4l4.5 4.5"/><path d="M5 13v6h14v-6"/>' };
-
-  function cover(x) {
-    var p = poster(x);
-    player.style.aspectRatio = '';
-    player.innerHTML = (p ? '<div class="bg" style="background-image:url(\'' + esc(p) + '\')"></div>' : '') +
-      '<div class="cover" role="button" tabindex="0" aria-label="เล่นคลิป ' + esc(x.title) + '">' +
-      (p ? '<img src="' + esc(p) + '" alt="">' : '<div class="gen">' + esc(x.title) + '</div>') +
-      '<span class="pb" aria-hidden="true">' + PLAY + '</span></div>';
-    var c = player.querySelector('.cover');
-    c.addEventListener('click', function () { start(x); });
-    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(x); } });
-  }
-  function start(x) {
-    if (x.yt) {
-      player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(x.yt) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + esc(x.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-    } else if (x.page) {
-      if (x.ratio) player.style.aspectRatio = x.ratio.replace('/', ' / ');
-      player.innerHTML = '<iframe src="' + esc(x.page) + '" title="' + esc(x.title) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>';
-    } else {
-      var p = poster(x);
-      player.innerHTML = (p ? '<div class="bg" style="background-image:url(\'' + esc(p) + '\')"></div>' : '') +
-        '<video controls playsinline autoplay preload="auto" ' + (p ? 'poster="' + esc(p) + '" ' : '') + 'src="' + esc(x.src) + '">' +
-        (x.vtt ? '<track kind="subtitles" srclang="th" label="ไทย" src="' + esc(x.vtt) + '" default>' : '') + '</video>';
-      var v = player.querySelector('video'); bindVideo(v); document.body.classList.add('pl'); var hd = document.querySelector('header.top'); player.style.top = (hd ? hd.offsetHeight : 0) + 'px'; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
-    }
-  }
-  var GL = [], GLP = [];
+  // ---------- storage (safe) ----------
+  var S = { get: function (k, d) { try { var v = localStorage.getItem('vcClip.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem('vcClip.' + k, JSON.stringify(v)); } catch (e) {} } };
+  var saved = S.get('saved', []), marks = S.get('marks', {}), prog = S.get('prog', {}), fsIdx = S.get('fs', 1);
+  var FS = ['14px', '15.5px', '17px', '19px'];
+  function savedCount() { var n = saved.length; Object.keys(marks).forEach(function (k) { n += (marks[k] || []).length; }); var b = $('savedN'); b.textContent = n; b.hidden = !n; }
+  // ---------- glossary ----------
   function glLoad(d) { GL = (d && d.terms) || []; GLP = []; GL.forEach(function (g) { [g.term].concat(g.alias || []).forEach(function (p) { GLP.push([p, g.term]); }); }); GLP.sort(function (a, b) { return b[0].length - a[0].length; }); }
+  function glGet(t) { return GL.filter(function (g) { return g.term === t; })[0]; }
   function glMark(raw, used, seen) {
     var parts = [{ t: raw }];
     GLP.forEach(function (pp) {
@@ -187,123 +359,257 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     });
     return parts.map(function (pt) { return pt.g ? '<span class="gl" role="button" tabindex="0" data-gl="' + esc(pt.g) + '">' + esc(pt.t) + '</span>' : esc(pt.t); }).join('');
   }
+  function firstLine(term) { var g = glGet(term); if (!g || !cur || !cur.lines) return -1; var keys = [g.term].concat(g.alias || []), r = -1; cur.lines.some(function (l, i) { if (keys.some(function (k) { return l.text.indexOf(k) >= 0; })) { r = i; return true; } }); return r; }
+  function sheet(html, label) {
+    var el = $('sheet');
+    if (!el) { el = document.createElement('div'); el.id = 'sheet'; el.className = 'sh'; el.hidden = true; document.body.appendChild(el);
+      el.addEventListener('click', function (e) {
+        if (e.target.closest('.sh-x') || e.target.classList.contains('sh-bd')) return closeSheet();
+        var r = e.target.closest('[data-rel]'); if (r) return glOpen(r.dataset.rel);
+        var sk = e.target.closest('[data-seek]'); if (sk) { closeSheet(); seekTo(+sk.dataset.seek); return; }
+        var go = e.target.closest('[data-goclip]'); if (go) { closeSheet(); var x = byId(go.dataset.goclip); if (x) { if (go.dataset.t) pendT = +go.dataset.t; show(x, true); if (pendT != null && x === cur && player.querySelector('video')) { seekTo(pendT); pendT = null; } } }
+      });
+      addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); }); }
+    el.innerHTML = '<div class="sh-bd"></div><div class="sh-c" role="dialog" aria-modal="true" aria-label="' + esc(label) + '"><button class="sh-x" type="button" aria-label="ปิด">' + ic('x') + '</button>' + html + '</div>';
+    el.hidden = false; el._ret = document.activeElement; var x = el.querySelector('.sh-x'); if (x) x.focus();
+  }
+  function closeSheet() { var el = $('sheet'); if (el && !el.hidden) { el.hidden = true; if (el._ret && el._ret.focus) el._ret.focus(); } }
   function glOpen(term) {
-    var g = GL.filter(function (x) { return x.term === term; })[0]; if (!g) return;
-    var el = document.getElementById('gls');
-    if (!el) { el = document.createElement('div'); el.id = 'gls'; el.className = 'gls'; el.hidden = true; document.body.appendChild(el);
-      el.addEventListener('click', function (e) { if (e.target.closest('.gls-x') || e.target.classList.contains('gls-bd')) return glClose(); var r = e.target.closest('[data-rel]'); if (r) return glOpen(r.dataset.rel); var sk = e.target.closest('[data-seek]'); if (sk) { glClose(); seekTo(cur, +sk.dataset.seek); } });
-      addEventListener('keydown', function (e) { if (e.key === 'Escape') glClose(); }); }
-    var ln = -1; if (cur && cur.lines) { var keys = [g.term].concat(g.alias || []); cur.lines.some(function (l, i) { if (keys.some(function (k) { return l.text.indexOf(k) >= 0; })) { ln = i; return true; } }); }
-    el.innerHTML = '<div class="gls-bd"></div><div class="gls-c" role="dialog" aria-modal="true" aria-label="ความหมายของ ' + esc(g.term) + '"><button class="gls-x" type="button" aria-label="ปิด">×</button><small>คำศัพท์</small><h3>' + esc(g.term) + '</h3>' +
-      (g.alias && g.alias.length ? '<p class="al">หรือ ' + esc(g.alias[0]) + '</p>' : '') +
-      (g.img ? '<img class="gls-im" src="' + esc(g.img) + '" alt="ภาพประกอบ ' + esc(g.term) + '">' : '') +
-      '<p class="df">' + esc(g.def) + '</p>' +
-      (g.steps ? '<div class="gls-h4">ขั้นตอน</div><ol class="gls-st">' + g.steps.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') +
-      (g.more ? '<div class="gls-h4">รู้ไว้</div><ul class="gls-mo">' + g.more.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
-      (g.note ? '<div class="gls-nt">ตัวเลขและเงื่อนไขอาจเปลี่ยนในแต่ละปี ให้เช็กประกาศล่าสุดของหน่วยงานก่อนสมัคร</div>' : '') +
-      (g.rel && g.rel.length ? '<div class="gls-h4">คำที่เกี่ยวข้อง</div><div class="gls-rl">' + g.rel.map(function (r) { return '<button type="button" data-rel="' + esc(r) + '">' + esc(r) + '</button>'; }).join('') + '</div>' : '') +
-      '<div class="acts">' + (ln >= 0 ? '<button class="btn p" type="button" data-seek="' + cur.lines[ln].t + '"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>ฟังในคลิป ' + mmss(cur.lines[ln].t) + '</button>' : '') +
-      (g.lib ? '<a class="btn' + (ln >= 0 ? '' : ' p') + '" href="/library?q=' + encodeURIComponent(g.lib) + '"><svg viewBox="0 0 24 24">' + IC.book + '</svg>อ่าน' + esc(g.lib) + '</a>' : '') + '</div></div>';
-    el.hidden = false; var x = el.querySelector('.gls-x'); if (x) x.focus();
+    var g = glGet(term); if (!g) return; var ln = firstLine(term);
+    sheet('<div class="ey">คำศัพท์</div><h3>' + esc(g.term) + '</h3>' + (g.alias && g.alias.length ? '<p class="al">หรือ ' + esc(g.alias[0]) + '</p>' : '') +
+      (g.img ? '<img class="sh-im" src="' + esc(g.img) + '" alt="ภาพประกอบ ' + esc(g.term) + '">' : '') + '<p class="df">' + esc(g.def) + '</p>' +
+      (g.steps ? '<div class="h4">ขั้นตอน</div><ol class="st">' + g.steps.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') +
+      (g.more ? '<div class="h4">รู้ไว้</div><ul class="mo">' + g.more.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+      (g.note ? '<div class="nt">ตัวเลขและเงื่อนไขอาจเปลี่ยนในแต่ละปี ให้เช็กประกาศล่าสุดของหน่วยงานก่อนสมัคร</div>' : '') +
+      (g.rel && g.rel.length ? '<div class="h4">คำที่เกี่ยวข้อง</div><div class="rl">' + g.rel.map(function (r) { return '<button class="term" type="button" data-rel="' + esc(r) + '">' + esc(r) + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="acts">' + (ln >= 0 ? '<button class="btn gold" type="button" data-seek="' + cur.lines[ln].t + '">' + ICO.play.replace('<svg', '<svg class="i"') + 'ฟังในคลิป ' + mmss(cur.lines[ln].t) + '</button>' : '') +
+      (g.lib ? '<a class="btn ghost" href="/library?q=' + encodeURIComponent(g.lib) + '">' + ic('book') + 'อ่าน' + esc(g.lib) + '</a>' : '') + '</div>', 'ความหมายของ ' + g.term);
   }
-  function glClose() { var el = document.getElementById('gls'); if (el) el.hidden = true; }
-  function mmss(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
-  function trx(x) {
-    if (!x.lines || !x.lines.length || x.yt || x.page) return '';
-    return '<section class="trx" aria-label="บทพูดในคลิป"><div class="trx-h"><b>บทพูด</b><small>แตะประโยคเพื่อฟังตรงนั้น</small><input class="trx-q" id="trxq" type="search" placeholder="ค้นคำในคลิป" aria-label="ค้นคำในบทพูด"></div>' +
-      (x.chapters && x.chapters.length ? '<div class="chp" id="chp">' + x.chapters.map(function (c, i) { return '<button type="button" data-t="' + c.t + '" data-i="' + i + '"><i>' + mmss(c.t) + '</i>' + esc(c.title) + '</button>'; }).join('') + '</div>' : '') +
-      '<div class="tx" id="tx">' + (function () { var used = {}, seen = []; var h = x.lines.map(function (l, i) { return '<button class="ln" type="button" data-t="' + l.t + '" data-i="' + i + '"><i>' + mmss(l.t) + '</i><span><small>' + esc(l.who || '') + '</small><em style="font-style:normal" data-raw="' + esc(l.text) + '">' + glMark(l.text, used, seen) + '</em></span></button>'; }).join(''); x._gl = seen; return h; })() + '</div>' +
-      (x._gl && x._gl.length ? '<div class="glc" id="glc"><small>คำศัพท์ในคลิปนี้ · แตะเพื่อดูความหมาย</small>' + x._gl.map(function (t) { return '<button type="button" data-gl="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '') + '</section>';
+  // ---------- player ----------
+  function cover(x) {
+    var p = poster(x), at = prog[x.id] || 0, D = durSec(x.dur);
+    player.innerHTML = (p ? '<div class="bg" style="background-image:url(\'' + esc(p) + '\')"></div>' : '') +
+      '<div class="cover" role="button" tabindex="0" aria-label="เล่นคลิป ' + esc(x.title) + '">' + (p ? '<img src="' + esc(p) + '" alt="">' : '<div class="gen">' + esc(x.title) + '</div>') +
+      '<span class="pb" aria-hidden="true">' + ICO.play + '</span></div>' + (pendT != null ? '<span class="resume">เริ่มที่ ' + mmss(pendT) + '</span>' : at > 5 && (!D || at < D - 5) ? '<span class="resume">ดูค้างไว้ที่ ' + mmss(at) + '</span>' : '');
+    var c = player.querySelector('.cover');
+    c.addEventListener('click', function () { start(x); });
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(x); } });
   }
-  var touchedAt = 0;
-  function wireTrx(x) {
-    var tx = document.getElementById('tx'); if (!tx) return;
-    var chp = document.getElementById('chp'), q = document.getElementById('trxq');
-    function go(e) { var g = e.target.closest('[data-gl]'); if (g) { e.stopPropagation(); glOpen(g.dataset.gl); return; } var b = e.target.closest('[data-t]'); if (!b) return; seekTo(x, +b.dataset.t); }
-    var glc = document.getElementById('glc'); if (glc) glc.addEventListener('click', go);
-    tx.addEventListener('keydown', function (e) { var g = e.target.closest('.gl'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); glOpen(g.dataset.gl); } });
-    var orig = [].map.call(tx.querySelectorAll('em'), function (em) { return em.innerHTML; });
-    tx.addEventListener('click', go); if (chp) chp.addEventListener('click', go);
-    ['touchstart', 'wheel'].forEach(function (ev) { tx.addEventListener(ev, function () { touchedAt = Date.now(); }, { passive: true }); });
-    q.addEventListener('input', function () {
-      var k = q.value.trim().toLowerCase(), n = 0;
-      [].forEach.call(tx.children, function (b) { var em = b.querySelector('em'), raw = em.getAttribute('data-raw'), hit = !k || raw.toLowerCase().indexOf(k) >= 0; b.hidden = !hit; if (hit) n++;
-        em.innerHTML = k && hit ? esc(raw).split(esc(k)).join('<mark>' + esc(k) + '</mark>') : orig[[].indexOf.call(tx.children, b)]; });
-      if (k && !n) toast('ไม่เจอคำนี้ในคลิป');
-    });
+  function start(x, t) {
+    if (x.yt) { player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(x.yt) + '?autoplay=1&rel=0&playsinline=1" title="' + esc(x.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; return; }
+    if (x.page) { if (x.ratio) player.style.aspectRatio = x.ratio.replace('/', ' / '); player.innerHTML = '<iframe src="' + esc(x.page) + '" title="' + esc(x.title) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>'; return; }
+    var p = poster(x);
+    player.innerHTML = (p ? '<div class="bg" style="background-image:url(\'' + esc(p) + '\')"></div>' : '') + '<video controls playsinline autoplay preload="auto" ' + (p ? 'poster="' + esc(p) + '" ' : '') + 'src="' + esc(x.src) + '">' + (x.vtt ? '<track kind="subtitles" srclang="th" label="ไทย" src="' + esc(x.vtt) + '" default>' : '') + '</video>';
+    var v = player.querySelector('video'); bindVideo(v);
+    document.body.classList.add('pl'); var hd = document.querySelector('header.top'); document.querySelector('.stage').style.top = (hd ? hd.offsetHeight : 0) + 'px';
+    var want = t != null ? t : pendT != null ? pendT : (prog[x.id] > 5 && prog[x.id] < durSec(x.dur) - 5 ? prog[x.id] : null); pendT = null;
+    if (want != null) { var set = function () { try { v.currentTime = want; } catch (e) {} }; if (v.readyState >= 1) set(); else v.addEventListener('loadedmetadata', set, { once: true }); }
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
   }
-  function seekTo(x, t) {
-    var v = player.querySelector('video');
-    if (!v) { start(x); v = player.querySelector('video'); }
-    if (!v) return;
+  function seekTo(t) {
+    if (!cur) return; var v = player.querySelector('video');
+    if (!v) { start(cur, t); return; }
     var set = function () { try { v.currentTime = t; } catch (e) {} var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
     if (v.readyState >= 1) set(); else v.addEventListener('loadedmetadata', set, { once: true });
     touchedAt = 0;
+    if (innerWidth < 1024) { var st = document.querySelector('.stage'); if (st.getBoundingClientRect().bottom < 0) st.scrollIntoView({ behavior: 'smooth' }); }
   }
   function bindVideo(v) {
-    var last = -1, lastC = -1;
+    var last = -1, lastC = -1, wrote = 0;
     v.addEventListener('timeupdate', function () {
-      var x = cur; if (!x || !x.lines) return; var ct = v.currentTime + .15, li = -1, ci = -1;
-      x.lines.forEach(function (l, i) { if (l.t <= ct) li = i; });
-      (x.chapters || []).forEach(function (c, i) { if (c.t <= ct) ci = i; });
-      var tx = document.getElementById('tx'), chp = document.getElementById('chp');
+      var x = cur; if (!x) return; var ct = v.currentTime;
+      if (ct > (prog[x.id] || 0)) { prog[x.id] = ct; if (Date.now() - wrote > 3000) { wrote = Date.now(); S.set('prog', prog); paintProg(); } }
+      if (!x.lines) return; var t2 = ct + .15, li = -1, ci = -1;
+      x.lines.forEach(function (l, i) { if (l.t <= t2) li = i; });
+      (x.chapters || []).forEach(function (c, i) { if (c.t <= t2) ci = i; });
+      var tx = $('tx');
       if (tx && li !== last) { last = li; [].forEach.call(tx.children, function (b, i) { b.classList.toggle('on', i === li); });
-        var el = tx.children[li]; if (el && Date.now() - touchedAt > 4000 && !el.hidden) { var top = el.offsetTop - tx.offsetTop - 60; tx.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } }
-      if (chp && ci !== lastC) { lastC = ci; [].forEach.call(chp.children, function (b, i) { b.classList.toggle('on', i === ci); }); var cb = chp.children[ci]; if (cb) chp.scrollTo({ left: Math.max(0, cb.offsetLeft - chp.offsetLeft - 14), behavior: 'smooth' }); }
+        var el = tx.children[li], pane = $('p-tx'); if (el && !el.hidden && !pane.hidden && Date.now() - touchedAt > 4000) { pane.scrollTo({ top: Math.max(0, el.offsetTop - 120), behavior: 'smooth' }); } }
+      if (ci !== lastC) { lastC = ci; [].forEach.call(document.querySelectorAll('.chi'), function (b, i) { b.classList.toggle('on', i === ci); b.classList.toggle('done', (prog[x.id] || 0) >= ((x.chapters[i + 1] || {}).t || durSec(x.dur)) - 1); });
+        var cc = $('cc'); if (cc) { [].forEach.call(cc.children, function (b, i) { b.classList.toggle('on', i === ci); }); var cb = cc.children[ci]; if (cb) cc.scrollTo({ left: Math.max(0, cb.offsetLeft - 12), behavior: 'smooth' }); } }
+    });
+    v.addEventListener('ended', function () { if (cur) { prog[cur.id] = durSec(cur.dur) || v.duration; S.set('prog', prog); paintProg(); renderNext(cur); } });
+    v.addEventListener('pause', function () { S.set('prog', prog); });
+  }
+  function pct(x) { var D = durSec(x.dur); return D ? Math.min(100, Math.round((prog[x.id] || 0) / D * 100)) : 0; }
+  function paintProg() { if (!cur) return; var p = pct(cur), el = $('prog'); if (el) { el.hidden = !p; el.querySelector('i').style.width = p + '%'; el.querySelector('span').textContent = p >= 95 ? 'ดูจบแล้ว' : 'ดูแล้ว ' + p + '%'; } var go = $('go'); if (go) go.lastChild.textContent = goLabel(cur); }
+  function goLabel(x) { var at = prog[x.id] || 0, D = durSec(x.dur); return at > 5 && (!D || at < D - 5) ? 'เรียนต่อจาก ' + mmss(at) : at >= D - 5 && D ? 'ดูอีกครั้ง' : 'เริ่มเรียน'; }
+  // ---------- hero ----------
+  function renderHero(x) {
+    var nGl = (x._gl || []).length, ch = (x.chapters || []).length, isSaved = saved.indexOf(x.id) >= 0;
+    hero.innerHTML = '<div class="eyebrow rise">' + (x.pl ? esc(x.pl) + (x.ep ? ' · ตอนที่ ' + esc(x.ep) : '') : 'Vellum คลิป') + (x.pl && series[x.pl] ? '<span>จาก ' + series[x.pl].total + ' ตอน</span>' : '') + '</div>' +
+      '<h1 class="rise d1">' + esc(x.title) + '</h1>' +
+      '<div class="facts rise d2">' + (x.tag ? '<span class="fact cat">' + esc(x.tag) + '</span>' : '') + (x.dur ? '<span class="fact">' + ic('clock') + esc(x.dur) + ' นาที</span>' : '') + (ch ? '<span class="fact">' + ic('list') + ch + ' บท</span>' : '') + (nGl ? '<span class="fact">' + ic('word') + nGl + ' คำศัพท์</span>' : '') + '</div>' +
+      (x.desc ? '<p class="desc clamp rise d3" id="desc">' + esc(x.desc) + '</p><button class="more" type="button" id="more" hidden>อ่านเพิ่ม</button>' : '') +
+      '<div class="cta rise d3"><button class="btn gold" type="button" id="go">' + ICO.play.replace('<svg', '<svg class="i"') + '<span>' + goLabel(x) + '</span></button>' +
+      '<button class="btn ghost" type="button" id="save" aria-pressed="' + isSaved + '">' + ic('mark') + '<span>' + (isSaved ? 'บันทึกแล้ว' : 'บันทึก') + '</span></button>' +
+      '<button class="btn ghost" type="button" id="shr">' + ic('share') + 'แชร์</button></div>' +
+      '<div class="prog rise d4" id="prog" hidden><span></span><div class="bar"><i></i></div></div>';
+    $('go').addEventListener('click', function () { start(x); var st = document.querySelector('.stage'); if (st.getBoundingClientRect().top < 0) st.scrollIntoView({ behavior: 'smooth' }); });
+    $('save').addEventListener('click', function () { var i = saved.indexOf(x.id); if (i >= 0) saved.splice(i, 1); else saved.unshift(x.id); S.set('saved', saved); savedCount(); var on = i < 0; this.setAttribute('aria-pressed', on); this.lastChild.textContent = on ? 'บันทึกแล้ว' : 'บันทึก'; toast(on ? 'บันทึกคลิปไว้ใน "บันทึกไว้" แล้ว' : 'เอาออกจากที่บันทึกแล้ว'); });
+    $('shr').addEventListener('click', function () { share(x); });
+    var d = $('desc'), m = $('more'); if (d && m) { requestAnimationFrame(function () { if (d.scrollHeight > d.clientHeight + 4) m.hidden = false; }); m.addEventListener('click', function () { var c = d.classList.toggle('clamp'); m.textContent = c ? 'อ่านเพิ่ม' : 'ย่อ'; }); }
+    paintProg();
+  }
+  // ---------- panel ----------
+  function renderPanel(x) {
+    var has = x.lines && x.lines.length && !x.yt && !x.page;
+    panel.hidden = !has; $('lay').classList.toggle('nopanel', !has); if (!has) return;
+    // chapters
+    var chs = x.chapters || [];
+    $('p-ch').innerHTML = chs.length ? '<div class="ph"><h3>' + chs.length + ' บทในคลิปนี้ · แตะเพื่อไปที่บทนั้น</h3></div><ol class="chl">' + chs.map(function (c, i) {
+      return '<li><button class="chi" type="button" data-t="' + c.t + '"><span class="n">' + ('0' + (i + 1)).slice(-2) + '</span><span><b>' + esc(c.title) + '</b><small><em>' + mmss(c.t) + '</em>' + esc(c.sub || '') + '</small></span><span class="st" aria-hidden="true"></span></button></li>'; }).join('') + '</ol>' : '<div class="emp">คลิปนี้ยังไม่ได้แบ่งบท</div>';
+    // transcript
+    var used = {}, seen = [], mk = marks[x.id] || [];
+    $('p-tx').innerHTML = '<div class="tool"><label class="srch">' + ic('search') + '<input id="q" type="search" placeholder="ค้นคำในคลิป เช่น ตั๋ว" aria-label="ค้นคำในบทพูด" autocomplete="off"><button class="clr" type="button" id="qx" aria-label="ล้างคำค้น" hidden>' + ic('x') + '</button></label>' +
+      '<div class="sz" role="group" aria-label="ขนาดตัวอักษร"><button type="button" id="fsm" aria-label="ตัวอักษรเล็กลง">ก</button><button type="button" id="fsp" aria-label="ตัวอักษรใหญ่ขึ้น">ก</button></div></div>' + (chs.length ? '<div class="cc" id="cc">' + chs.map(function (c) { return '<button type="button" data-t="' + c.t + '"><i>' + mmss(c.t) + '</i>' + esc(c.title) + '</button>'; }).join('') + '</div>' : '') + '<p class="hits" id="hits" hidden></p>' +
+      '<div class="tx" id="tx" style="--fs:' + FS[fsIdx] + '">' + x.lines.map(function (l, i) { var on = mk.indexOf(i) >= 0;
+        return '<div class="ln" data-i="' + i + '" data-t="' + l.t + '"><button class="lt" type="button" data-t="' + l.t + '" aria-label="ฟังที่ ' + mmss(l.t) + '">' + mmss(l.t) + '</button><div class="lb"><small>' + esc(l.who || '') + '</small><p data-raw="' + esc(l.text) + '">' + glMark(l.text, used, seen) + '</p></div>' +
+          '<div class="la"><button type="button" data-act="copy" aria-label="คัดลอกประโยคนี้">' + ic('copy') + '</button><button type="button" data-act="mark" aria-pressed="' + on + '" aria-label="บันทึกประโยคนี้">' + ic('mark') + '</button></div></div>'; }).join('') + '</div>';
+    x._gl = seen;
+    renderSaved(x);
+    wirePanel(x);
+  }
+  function renderSaved(x) {
+    var mk = (marks[x.id] || []).slice().sort(function (a, b) { return a - b; });
+    $('svN').textContent = mk.length ? mk.length : '';
+    $('p-sv').innerHTML = mk.length ? '<div class="ph"><h3>ประโยคที่เก็บไว้ทบทวน</h3></div><ul class="sv">' + mk.map(function (i) { var l = x.lines[i]; if (!l) return '';
+      return '<li><p>' + esc(l.text) + '</p><div class="r"><span>' + esc(l.who || '') + ' · ' + mmss(l.t) + '</span><span class="sp"></span><button class="mini" type="button" data-seek="' + l.t + '">' + ICO.play.replace('<svg', '<svg class="i" style="width:13px;height:13px;fill:currentColor;stroke:none"') + 'ฟัง</button><button class="mini" type="button" data-copy="' + i + '">' + ic('copy') + 'คัดลอก</button><button class="mini" type="button" data-unmark="' + i + '" aria-label="เอาออก">' + ic('x') + '</button></div></li>'; }).join('') + '</ul>'
+      : '<div class="emp">' + ic('mark') + '<br>ยังไม่มีประโยคที่บันทึก<br>แตะไอคอนบันทึกที่ประโยคในแท็บ “บทพูด” เพื่อเก็บไว้ทบทวน</div>';
+  }
+  function lineText(x, i) { var l = x.lines[i]; return '“' + plain(l.text) + '” — ' + x.title + ' (' + mmss(l.t) + ') ' + location.origin + '/clips?t=' + Math.floor(l.t) + '#' + x.id; }
+  function copy(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('คัดลอกแล้ว'); }, function () { prompt('คัดลอกข้อความนี้', t); }); }
+  function toggleMark(x, i) { var mk = marks[x.id] = marks[x.id] || [], k = mk.indexOf(i); if (k >= 0) mk.splice(k, 1); else mk.push(i); if (!mk.length) delete marks[x.id]; S.set('marks', marks); savedCount(); renderSaved(x); var b = document.querySelector('.ln[data-i="' + i + '"] [data-act="mark"]'); if (b) b.setAttribute('aria-pressed', k < 0); toast(k < 0 ? 'เก็บประโยคไว้ในแท็บ “ที่บันทึก” แล้ว' : 'เอาออกแล้ว'); }
+  var panelWired = false;
+  function wirePanel(x) {
+    var tx = $('tx'), q = $('q'), cc = $('cc');
+    if (cc) cc.addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) seekTo(+b.dataset.t); });
+    var orig = [].map.call(tx.querySelectorAll('.lb p'), function (p) { return p.innerHTML; });
+    tx.addEventListener('click', function (e) {
+      var g = e.target.closest('[data-gl]'); if (g) { glOpen(g.dataset.gl); return; }
+      var a = e.target.closest('[data-act]'); if (a) { var i = +a.closest('.ln').dataset.i; if (a.dataset.act === 'copy') copy(lineText(cur, i)); else toggleMark(cur, i); return; }
+      var ln = e.target.closest('.ln'); if (ln) seekTo(+ln.dataset.t);
+    });
+    tx.addEventListener('keydown', function (e) { var g = e.target.closest('.gl'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); glOpen(g.dataset.gl); } });
+    function find() {
+      var k = q.value.trim().toLowerCase(), n = 0; $('qx').hidden = !k;
+      [].forEach.call(tx.children, function (b, idx) { var p = b.querySelector('.lb p'), raw = p.getAttribute('data-raw'), hit = !k || raw.toLowerCase().indexOf(k) >= 0; b.hidden = !hit; if (hit && k) n++;
+        p.innerHTML = k && hit ? esc(raw).split(esc(k)).join('<mark>' + esc(k) + '</mark>') : orig[idx]; });
+      var h = $('hits'); h.hidden = !k; h.textContent = k ? (n ? 'เจอ ' + n + ' ประโยคที่มีคำว่า “' + q.value.trim() + '”' : 'ไม่เจอคำนี้ในคลิป') : '';
+    }
+    q.addEventListener('input', find);
+    $('qx').addEventListener('click', function () { q.value = ''; find(); q.focus(); });
+    function fs(d) { fsIdx = Math.max(0, Math.min(FS.length - 1, fsIdx + d)); tx.style.setProperty('--fs', FS[fsIdx]); S.set('fs', fsIdx); }
+    $('fsm').addEventListener('click', function () { fs(-1); }); $('fsp').addEventListener('click', function () { fs(1); });
+    $('p-ch').onclick = function (e) { var b = e.target.closest('[data-t]'); if (b) seekTo(+b.dataset.t); };
+    $('p-sv').onclick = function (e) { var s = e.target.closest('[data-seek]'); if (s) return seekTo(+s.dataset.seek); var c = e.target.closest('[data-copy]'); if (c) return copy(lineText(cur, +c.dataset.copy)); var u = e.target.closest('[data-unmark]'); if (u) toggleMark(cur, +u.dataset.unmark); };
+    var pane = $('p-tx'); ['touchstart', 'wheel'].forEach(function (ev) { pane.addEventListener(ev, function () { touchedAt = Date.now(); }, { passive: true }); });
+    if (!panelWired) { panelWired = true; wireTabs(); }
+    selTab($(innerWidth >= 1024 ? 't-tx' : 't-ch'));
+  }
+  var selTab = function () {};
+  function wireTabs() {
+    var tabs = [].slice.call(document.querySelectorAll('.tab'));
+    selTab = sel;
+    function sel(t, focus) { tabs.forEach(function (b) { var on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $(b.getAttribute('aria-controls')).hidden = !on; }); if (focus) t.focus(); }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { sel(t); });
+      t.addEventListener('keydown', function (e) { var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (k) { e.preventDefault(); sel(tabs[(i + k + tabs.length) % tabs.length], true); } });
     });
   }
+  // ---------- knowledge ----------
+  function renderKnow(x) {
+    var el = $('know'), present = x._gl || [];
+    if (!present.length) { el.hidden = true; return; }
+    var jobs = present.filter(function (t) { var g = glGet(t); return g && g.grp === 'job'; });
+    var path = present.filter(function (t) { var g = glGet(t); return g && g.grp === 'path'; }), work = present.filter(function (t) { var g = glGet(t); return g && g.grp === 'work'; });
+    var JI = { 'ทนายความ': 'law', 'ผู้พิพากษา': 'jud', 'อัยการ': 'pro', 'นิติกร': 'off' };
+    el.hidden = false;
+    el.innerHTML = '<h2>ความรู้ที่เชื่อมกัน</h2><p class="lead">แตะอาชีพหรือคำศัพท์เพื่อดูความหมาย ภาพประกอบ และฟังตรงที่คลิปพูดถึง</p>' +
+      (jobs.length ? '<div class="jobs">' + jobs.map(function (t) { var g = glGet(t), ci = -1; (x.chapters || []).forEach(function (c, i) { if (ci < 0 && c.title.indexOf(t) >= 0) ci = i; });
+        return '<button class="job" type="button" data-gl="' + esc(t) + '"><span class="ic">' + ic(JI[t] || 'word') + '</span><b>' + esc(t) + '</b><span>' + esc(g.def) + '</span><em>' + (ci >= 0 ? 'บทที่ ' + (ci + 1) + ' · ' + mmss(x.chapters[ci].t) : 'ดูความหมาย') + '</em></button>'; }).join('') + '</div>' : '') +
+      (path.length ? '<div class="grp"><h3>เส้นทางและคุณสมบัติ</h3><div class="terms">' + path.map(function (t) { return '<button class="term" type="button" data-gl="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div></div>' : '') +
+      (work.length ? '<div class="grp"><h3>งานและคดี</h3><div class="terms">' + work.map(function (t) { return '<button class="term" type="button" data-gl="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div></div>' : '');
+    el.onclick = function (e) { var b = e.target.closest('[data-gl]'); if (b) glOpen(b.dataset.gl); };
+  }
+  // ---------- next ----------
+  function renderNext(x) {
+    var el = $('next'), S0 = x.pl && series[x.pl], cta = x.cta || (x.guide ? { label: 'อ่านคู่มือเรื่องนี้', href: '/guide/' + x.guide } : null), h = '<h2>เรียนต่อ</h2>';
+    if (S0) {
+      var eps = clips.filter(function (c) { return c.pl === x.pl; }).sort(function (a, b) { return (a.ep || 0) - (b.ep || 0); });
+      var done = eps.filter(function (c) { return pct(c) >= 90; }).length, tot = S0.total || eps.length, P = Math.round(done / tot * 100);
+      var have = {}; eps.forEach(function (c) { have[c.ep] = c; });
+      var rows = []; for (var n = 1; n <= tot; n++) { var c = have[n], u = (S0.upcoming || []).filter(function (q) { return q.ep === n; })[0];
+        if (c) rows.push('<li><button class="ep' + (c === x ? ' cur' : '') + '" type="button" data-goclip="' + esc(c.id) + '"><span class="n">' + n + '</span><span><b>' + esc(c.title) + '</b><br><small>' + esc(c.dur || '') + ' นาที</small></span><span class="pill">' + (c === x ? 'กำลังดู' : pct(c) >= 90 ? 'ดูแล้ว' : 'ดู') + '</span></button></li>');
+        else if (u) rows.push('<li><div class="ep soon"><span class="n">' + n + '</span><span><b>' + esc(u.title) + '</b></span><span class="pill">เร็ว ๆ นี้</span></div></li>'); }
+      var R = 18, C = 2 * Math.PI * R;
+      h += '<div class="path"><div class="path-h"><svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="' + R + '" fill="none" stroke="rgba(240,233,216,.1)" stroke-width="4"/><circle cx="23" cy="23" r="' + R + '" fill="none" stroke="#D8B45A" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + (C * P / 100) + ' ' + C + '" transform="rotate(-90 23 23)"/><text x="23" y="27.5" text-anchor="middle" font-size="12" font-weight="700" fill="#F0E9D8" font-family="IBM Plex Sans Thai">' + done + '/' + tot + '</text></svg><div><b>' + esc(S0.full || x.pl) + '</b><small>ดูจบแล้ว ' + done + ' จาก ' + tot + ' ตอน · ตอนใหม่ทยอยลงทุกสัปดาห์</small></div></div><ol class="eps">' + rows.join('') + '</ol></div>';
+    }
+    h += '<div class="res">' + (cta ? '<a class="rc p" href="' + esc(cta.href) + '"><span class="ic">' + ic('book') + '</span><span><b>' + esc(cta.label) + '</b><span>ตัวบทจริงจากคลังกฎหมายของ Vellum</span></span></a>' : '') +
+      '<a class="rc" href="/#checkCard"><span class="ic">' + ic('check') + '</span><span><b>ตรวจสัญญาของฉัน</b><span>วางสัญญาแล้วดูข้อที่ควรระวังก่อนเซ็น</span></span></a>' +
+      '<a class="rc" href="/guide"><span class="ic">' + ic('guide') + '</span><span><b>Vellum เรียนรู้</b><span>คู่มือสัญญาใกล้ตัวแบบอ่านง่าย</span></span></a></div>';
+    el.innerHTML = h; el.hidden = false;
+    el.onclick = function (e) { var b = e.target.closest('[data-goclip]'); if (b) { var c = byId(b.dataset.goclip); if (c && c !== cur) show(c, true); } };
+  }
+  // ---------- list ----------
+  function thumb(x) {
+    var p = poster(x), g = pct(x);
+    return '<span class="th">' + (p ? '<img src="' + esc(p) + '" alt="" loading="lazy">' : '<span class="gen">' + esc(x.title) + '</span>') + (x.dur ? '<span class="d">' + esc(x.dur) + '</span>' : '') + '<span class="now">กำลังดู</span>' + (g ? '<span class="pg"><i style="width:' + g + '%"></i></span>' : '') + '</span>';
+  }
+  var pick = '';
+  function renderList() {
+    var listEl = $('list');
+    listEl.innerHTML = clips.filter(function (x) { return !pick || x.pl === pick; }).map(function (x) {
+      var sub = [x.pl ? x.pl + (x.ep ? ' · ตอนที่ ' + x.ep : '') : x.tag, x.dur && x.dur + ' นาที'].filter(Boolean).join(' · ');
+      return '<button class="it' + (cur && cur.id === x.id ? ' on' : '') + '" type="button" data-id="' + esc(x.id) + '">' + thumb(x) + '<b>' + esc(x.title) + '</b><small>' + esc(sub) + '</small></button>'; }).join('');
+  }
+  function byId(id) { return clips.filter(function (c) { return c.id === id; })[0]; }
+  // ---------- saved library sheet ----------
+  function openSaved() {
+    var items = saved.map(byId).filter(Boolean), ps = [];
+    Object.keys(marks).forEach(function (id) { var x = byId(id); if (!x || !x.lines) return; (marks[id] || []).forEach(function (i) { var l = x.lines[i]; if (l) ps.push({ x: x, l: l }); }); });
+    sheet('<div class="ey">คลังของฉัน</div><h3>บันทึกไว้</h3><p class="al">เก็บไว้ในเครื่องนี้ ไม่ต้องสมัครสมาชิก</p>' +
+      '<div class="h4" style="margin-top:12px">คลิป (' + items.length + ')</div>' + (items.length ? '<ul class="svc">' + items.map(function (x) { return '<li><button type="button" data-goclip="' + esc(x.id) + '">' + thumb(x) + '<span><b>' + esc(x.title) + '</b><br><small>' + esc(x.dur || '') + ' นาที</small></span></button></li>'; }).join('') + '</ul>' : '<p class="al">กด “บันทึก” ใต้ชื่อคลิปเพื่อเก็บไว้ดูทีหลัง</p>') +
+      '<div class="h4" style="margin-top:16px">ประโยค (' + ps.length + ')</div>' + (ps.length ? '<ul class="sv" style="padding:0">' + ps.map(function (p) { return '<li><p>' + esc(p.l.text) + '</p><div class="r"><span>' + esc(p.x.title) + ' · ' + mmss(p.l.t) + '</span><span class="sp"></span><button class="mini" type="button" data-goclip="' + esc(p.x.id) + '" data-t="' + p.l.t + '">ฟัง</button></div></li>'; }).join('') + '</ul>' : '<p class="al">แตะไอคอนบันทึกที่ประโยคในบทพูดเพื่อเก็บไว้ทบทวน</p>'), 'ที่บันทึกไว้');
+  }
+  // ---------- show ----------
   function show(x, scroll) {
-    cur = x;
-    cover(x);
-    var cta = x.cta || (x.guide ? { label: 'อ่านคู่มือเรื่องนี้', href: '/guide/' + x.guide } : null);
-    meta.innerHTML = '<h1>' + esc(x.title) + '</h1><div class="sub">' + (x.tag ? '<span class="tag">' + esc(x.tag) + '</span>' : '') + (x.pl ? '<span>' + esc(x.pl) + (x.ep ? ' · ตอนที่ ' + esc(x.ep) : '') + '</span>' : '') + (x.dur ? '<span>' + esc(x.dur) + ' นาที</span>' : '') + '</div>' +
-      trx(x) + (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') +
-      '<div class="acts">' + (cta ? '<a class="btn p" href="' + esc(cta.href) + '"><svg viewBox="0 0 24 24">' + IC.book + '</svg>' + esc(cta.label) + '</a>' : '') +
-      '<a class="btn" href="/#checkCard"><svg viewBox="0 0 24 24">' + IC.check + '</svg>ตรวจสัญญาของฉัน</a>' +
-      '<button class="btn" type="button" id="shr"><svg viewBox="0 0 24 24">' + IC.share + '</svg>แชร์</button></div>' +
-      '<p class="note">ข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำปรึกษากฎหมาย</p>';
-    document.getElementById('shr').addEventListener('click', function () { share(x); }); wireTrx(x);
-    [].forEach.call(listEl.children, function (b) { b.classList.toggle('on', b.dataset.id === x.id); });
-    if (location.hash !== '#' + x.id) history.replaceState(null, '', '#' + x.id);
+    cur = x; player.style.aspectRatio = ''; document.body.classList.remove('pl');
+    $('amb').style.backgroundImage = poster(x) ? 'url("' + poster(x) + '")' : '';
+    renderPanel(x); cover(x); renderHero(x); renderKnow(x); renderNext(x); renderList();
+    $('all').hidden = false; $('disc').hidden = false;
+    if (location.hash !== '#' + x.id) history.replaceState(null, '', location.pathname + location.search + '#' + x.id);
     document.title = x.title + ' · Vellum คลิป';
     if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function share(x) {
     var url = location.origin + '/clips#' + x.id, d = { title: x.title + ' · Vellum คลิป', text: x.title, url: url };
     if (navigator.share) { navigator.share(d).catch(function () {}); return; }
-    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { toast('คัดลอกลิงก์แล้ว'); }, function () { prompt('คัดลอกลิงก์นี้', url); });
+    copy(url);
   }
-  function thumb(x) {
-    var p = poster(x);
-    return '<span class="th"' + (p ? ' style="background-image:url(\'' + esc(p) + '\')"' : '') + '>' + (p ? '<span class="tb"></span><img src="' + esc(p) + '" alt="" loading="lazy">' : '<span class="gen">' + esc(x.title) + '</span>') +
-      (x.dur ? '<span class="d">' + esc(x.dur) + '</span>' : '') + '<span class="now">กำลังดู</span></span>';
+  function empty(msg) {
+    $('lay').innerHTML = '<div class="empty"><h1>' + (msg || 'คลิปแรกกำลังมา') + '</h1><p>ระหว่างนี้อ่านคู่มือหรือค้นกฎหมายก่อนได้</p><div class="cta"><a class="btn gold" href="/guide">Vellum เรียนรู้</a><a class="btn ghost" href="/library">คลังกฎหมาย</a></div></div>';
   }
-  function empty() {
-    document.getElementById('wrap').innerHTML = '<div class="empty"><h1>คลิปแรกกำลังมา</h1><p>ระหว่างนี้อ่านคู่มือหรือค้นกฎหมายก่อนได้</p><div class="acts"><a class="btn p" href="/guide">Vellum เรียนรู้</a><a class="btn" href="/library">คลังกฎหมาย</a></div></div>';
-  }
-  Promise.all([fetch('/clips.json?v=18').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=6').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) { var d = rr[0]; glLoad(rr[1]);
+  $('savedBtn').addEventListener('click', openSaved);
+  savedCount();
+  var qt = /[?&]t=(\d+)/.exec(location.search); if (qt) pendT = +qt[1];
+  Promise.all([fetch('/clips.json?v=19').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=7').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
+    var d = rr[0]; glLoad(rr[1]); series = d.series || {};
     clips = (d && d.clips || []).filter(function (x) { return x && x.id && (x.src || x.yt || x.page); });
     if (!clips.length) return empty();
-    document.getElementById('cnt').textContent = '· ' + clips.length + ' คลิป';
-    var pls = [], chips = document.getElementById('chips'), pick = '';
+    $('cnt').textContent = '· ' + clips.length + ' คลิป';
+    var pls = [], chips = $('chips');
     clips.forEach(function (x) { if (x.pl && pls.indexOf(x.pl) < 0) pls.push(x.pl); });
-    function renderList() {
-      listEl.innerHTML = clips.filter(function (x) { return !pick || x.pl === pick; }).map(function (x) {
-        var sub = [x.pl ? x.pl + (x.ep ? ' · ตอนที่ ' + x.ep : '') : x.tag, x.dur && x.dur + ' นาที'].filter(Boolean).join(' · ');
-        return '<button class="it' + (cur && cur.id === x.id ? ' on' : '') + '" type="button" data-id="' + esc(x.id) + '">' + thumb(x) + '<span><b>' + esc(x.title) + '</b><small>' + esc(sub) + '</small></span></button>';
-      }).join('');
-    }
     if (pls.length > 1) {
       chips.hidden = false;
       chips.innerHTML = ['<button class="chip on" type="button" data-pl="">ทั้งหมด</button>'].concat(pls.map(function (p) { return '<button class="chip" type="button" data-pl="' + esc(p) + '">' + esc(p) + '</button>'; })).join('');
       chips.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; pick = b.dataset.pl; [].forEach.call(chips.children, function (c) { c.classList.toggle('on', c === b); }); renderList(); });
     }
-    renderList();
-    listEl.addEventListener('click', function (e) { var b = e.target.closest('.it'); if (!b) return; var x = clips.filter(function (c) { return c.id === b.dataset.id; })[0]; if (x && x !== cur) show(x, true); });
+    $('list').addEventListener('click', function (e) { var b = e.target.closest('.it'); if (!b) return; var x = byId(b.dataset.id); if (x && x !== cur) show(x, true); });
     var h = decodeURIComponent(location.hash.slice(1));
-    show(clips.filter(function (c) { return c.id === h; })[0] || clips[0], false);
-    addEventListener('hashchange', function () { var x = clips.filter(function (c) { return c.id === decodeURIComponent(location.hash.slice(1)); })[0]; if (x && x !== cur) show(x, true); });
-  }).catch(empty);
+    show(byId(h) || clips[0], false);
+    addEventListener('hashchange', function () { var x = byId(decodeURIComponent(location.hash.slice(1))); if (x && x !== cur) show(x, true); });
+  }).catch(function () { empty('โหลดคลิปไม่สำเร็จ ลองรีเฟรชอีกครั้ง'); });
 })();
 </script>
 </body>
