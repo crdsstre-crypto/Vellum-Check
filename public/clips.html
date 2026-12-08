@@ -64,7 +64,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .player .gen{position:absolute;inset:0;display:grid;place-items:center;padding:8%;text-align:center;font:700 clamp(20px,4vw,34px)/1.35 "Noto Serif Thai",serif;background:radial-gradient(70% 70% at 50% 40%,#232a3c,#0B0D12)}
 .pb{position:relative;z-index:1;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--gd);box-shadow:0 0 0 8px rgba(216,180,90,.18),0 14px 34px -10px rgba(0,0,0,.75);transition:transform .25s var(--ease),box-shadow .25s}
 .player .cover:hover .pb{transform:scale(1.06);box-shadow:0 0 0 12px rgba(216,180,90,.2),0 14px 34px -10px rgba(0,0,0,.75)}
-.pb svg{width:30px;height:30px;fill:#16120a;margin-left:4px}
+.pb svg{width:30px;height:30px;fill:#16120a;margin-left:2px}
 @media (max-width:400px){.pb{width:62px;height:62px}.pb svg{width:25px;height:25px}}
 .resume{position:absolute;z-index:1;left:14px;bottom:12px;padding:5px 11px;border-radius:999px;background:rgba(11,13,18,.7);font-size:12.5px;font-weight:600}
 .player video,.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
@@ -121,11 +121,18 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .cpb{position:absolute;left:0;bottom:0;height:4px;width:0;border-radius:0 3px 3px 11px;background:var(--gd);transition:width .3s linear;text-decoration:none}
 .chi:not(.on) .cpb{display:none}
 .bdg{position:absolute;left:-7px;top:-7px;z-index:2}
-.bdg i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:12.5px;font-weight:700;color:#2a1d14;background:#fffaf0;border:2.5px solid #2a1d14;box-shadow:2px 2px 0 rgba(0,0,0,.4);transform:rotate(-6deg)}
-.chi.done .bdg i{background:#e2bd5c;font-size:0}
-.chi.done .bdg i:after{content:"";width:9px;height:5px;border:solid #2a1d14;border-width:0 0 2.6px 2.6px;transform:rotate(-45deg) translate(1px,-1px)}
-.chi.on .bdg i{background:#e2bd5c;font-size:0;width:30px;height:30px}
-.chi.on .bdg i:after{content:"";border:0;width:0;height:0;border-left:9px solid #2a1d14;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px;transform:none}
+.bdg i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;color:#2a1d14;background:#fffaf0;border:2.5px solid #2a1d14;box-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.bdg i>*{grid-area:1/1}
+.bdg b{font-size:13px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bdg svg{display:none;width:16px;height:16px}
+.bdg .bk path{fill:none;stroke:#2a1d14;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.bdg .bp path{fill:#2a1d14}
+.chi.done .bdg i,.chi.on .bdg i{background:#e2bd5c}
+.chi.done .bdg b,.chi.on .bdg b{display:none}
+.chi.done:not(.on) .bdg .bk{display:block}
+.chi.on .bdg .bp{display:block}
+.chi.on .bdg i{width:32px;height:32px}
+.chi.on .bdg svg{width:18px;height:18px}
 .chi.on{background:linear-gradient(90deg,rgba(216,180,90,.13),rgba(216,180,90,.02));box-shadow:inset 0 0 0 1px rgba(216,180,90,.28)}
 .chi.on .cth{box-shadow:0 0 0 2px var(--gd),0 8px 16px -10px rgba(0,0,0,.9)}
 .chi.done:not(.on) .cth{filter:saturate(.85) brightness(.92)}
@@ -346,7 +353,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 .vb.big svg{width:28px;height:28px;fill:currentColor;stroke:none}
 .vb.big svg.ln2{fill:none;stroke:currentColor;stroke-width:2.3}
 .vp.paused .vb.big{background:var(--gd);color:#16120a;box-shadow:0 12px 30px -10px rgba(0,0,0,.7)}
-.vp.paused .vb.big svg:not(.ln2){margin-left:3px}
+.vp.paused .vb.big svg:not(.ln2){margin-left:0}
 .vp.wait .vb.big{opacity:0}
 .vmid{transition:opacity .2s}.vp.drag .vmid{opacity:0}
 .vb.sm{width:52px;height:52px}
@@ -773,7 +780,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     // chapters
     var chs = x.chapters || [];
     $('p-ch').innerHTML = chs.length ? '<div class="ph"><h3>' + chs.length + ' บทในคลิปนี้</h3><span class="sp"></span><span class="ph-t">แตะเพื่อไปที่บทนั้น</span></div><ol class="chl">' + chs.map(function (c, i) {
-      return '<li><button class="chi' + (c.img ? '' : ' noimg') + '" type="button" data-t="' + c.t + '" aria-label="บทที่ ' + (i + 1) + ' ' + esc(c.title) + ' เริ่ม ' + mmss(c.t) + '"><span class="cth"' + (c.img ? ' style="background-image:url(\'' + esc(c.img) + '\')"' : '') + '><span class="bdg" aria-hidden="true"><i>' + (i + 1) + '</i></span>' + (c.img ? '<em>' + mmss(c.t) + '</em>' : '') + '<s class="cpb"></s></span><span class="ctx"><b>' + esc(c.title) + '</b><small>' + (c.img ? '' : '<em>' + mmss(c.t) + '</em>') + esc(c.sub || '') + '</small><span class="now">กำลังเล่น</span></span></button></li>'; }).join('') + '</ol>' : '<div class="emp">คลิปนี้ยังไม่ได้แบ่งบท</div>';
+      return '<li><button class="chi' + (c.img ? '' : ' noimg') + '" type="button" data-t="' + c.t + '" aria-label="บทที่ ' + (i + 1) + ' ' + esc(c.title) + ' เริ่ม ' + mmss(c.t) + '"><span class="cth"' + (c.img ? ' style="background-image:url(\'' + esc(c.img) + '\')"' : '') + '><span class="bdg" aria-hidden="true"><i><b>' + (i + 1) + '</b><svg class="bk" viewBox="0 0 20 20"><path d="M5 10.4l3.2 3.2L15 6.8"/></svg><svg class="bp" viewBox="0 0 20 20"><path d="M7.2 5.2v9.6a.8.8 0 0 0 1.2.7l7.6-4.8a.8.8 0 0 0 0-1.4L8.4 4.5a.8.8 0 0 0-1.2.7z"/></svg></i></span>' + (c.img ? '<em>' + mmss(c.t) + '</em>' : '') + '<s class="cpb"></s></span><span class="ctx"><b>' + esc(c.title) + '</b><small>' + (c.img ? '' : '<em>' + mmss(c.t) + '</em>') + esc(c.sub || '') + '</small><span class="now">กำลังเล่น</span></span></button></li>'; }).join('') + '</ol>' : '<div class="emp">คลิปนี้ยังไม่ได้แบ่งบท</div>';
     // transcript
     var used = {}, seen = [], mk = marks[x.id] || [];
     $('p-tx').innerHTML = '<div class="tool"><label class="srch">' + ic('search') + '<input id="q" type="search" placeholder="ค้นคำในคลิป เช่น ตั๋ว" aria-label="ค้นคำในบทพูด" autocomplete="off"><button class="clr" type="button" id="qx" aria-label="ล้างคำค้น" hidden>' + ic('x') + '</button></label>' +
