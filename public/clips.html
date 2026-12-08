@@ -87,11 +87,11 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .btn:active{transform:scale(.97)}
 .btn.gold{background:var(--gd);color:#16120a}
 .btn.gold:hover{background:var(--gd2)}
-.btn.gold svg{fill:#16120a;stroke:none}
+.btn.gold svg.i{fill:#16120a;stroke:none}
 .btn.ghost{background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln)}
 .btn.ghost:hover{background:var(--sf2)}
 .btn.ghost[aria-pressed="true"]{color:var(--gd2);box-shadow:inset 0 0 0 1px rgba(216,180,90,.45)}
-.btn.ghost[aria-pressed="true"] svg{fill:var(--gd);stroke:var(--gd)}
+.btn.ghost[aria-pressed="true"] svg.i{fill:var(--gd);stroke:var(--gd)}
 @media (max-width:420px){.cta .btn.gold{flex:1 1 100%}.cta .btn.ghost{flex:1}}
 .prog{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--fa)}
 .bar{flex:1;max-width:320px;height:4px;border-radius:4px;background:var(--ln);overflow:hidden}
@@ -405,7 +405,12 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 
 /* stickers + patterned boxes */
 svg.stk{display:block;width:40px;height:40px;flex:none;overflow:visible;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
-svg.stk.hdr{width:22px;height:22px;filter:none}
+svg.stk.hdr,svg.stk.sm{filter:none}
+.hbtn svg.stk{width:26px;height:26px}
+.fact svg.stk{width:22px;height:22px}
+.btn svg.stk{width:26px;height:26px;transition:transform .2s var(--ease)}
+.btn:hover svg.stk{transform:rotate(-8deg) scale(1.08)}
+.btn.ghost[aria-pressed="true"] svg.stk{transform:rotate(-8deg) scale(1.1);filter:drop-shadow(0 0 6px rgba(216,180,90,.6))}
 .rc .ic{background:none;width:auto;height:auto}
 .rc .ic svg.stk{width:46px;height:46px;transition:transform .25s var(--ease)}
 .rc:hover .ic svg.stk{transform:rotate(-6deg) scale(1.06)}
@@ -521,6 +526,12 @@ svg.stk.hdr{width:22px;height:22px;filter:none}
     card: stk('<ellipse cx="32" cy="57" rx="24" ry="3.5" fill="#000" opacity=".25"/><rect x="6" y="14" width="52" height="36" rx="5" fill="#fbf3df" ' + SI + '/><rect x="6" y="14" width="52" height="9" rx="4" fill="#9e3b2e" ' + SI + '/><rect x="12" y="28" width="14" height="17" rx="2" fill="#cfe8ff" ' + SI + '/><circle cx="19" cy="34" r="3" fill="#2a1d14"/><path d="M31 31h20M31 37h20M31 43h12" stroke="#c9bba0" stroke-width="2.6" stroke-linecap="round"/><circle cx="50" cy="44" r="5" fill="#d8b45a" ' + SI + '/>'),
     cap: stk('<ellipse cx="32" cy="57" rx="22" ry="3.5" fill="#000" opacity=".25"/><path d="M18 30v12q14 8 28 0v-12" fill="#2f3440" ' + SI + '/><path d="M3 24L32 12l29 12-29 12z" fill="#3b4150" ' + SI + '/><path d="M8 24L32 14" stroke="#5a6070" stroke-width="2.5" stroke-linecap="round"/><path d="M32 24q15 2 18 13" stroke="#d8b45a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32" cy="24" r="3" fill="#d8b45a" ' + SI + '/><path d="M47 36h6l-1 9h-4z" fill="#d8b45a" ' + SI + '/><path d="M12 10l1.5 3 3 .4-2.2 2 .6 3-2.9-1.5-2.8 1.5.5-3-2.2-2 3-.4z" fill="#ffd84d" stroke="#2a1d14" stroke-width="1.6"/>')
   };
+  STK.mark = stk('<path d="M16 5h32v52L32 45 16 57z" fill="#e2bd5c" ' + SI + '/><path d="M16 5h32v8H16z" fill="#c99a3a" ' + SI + '/><path d="M22 18v26" stroke="#fff3c4" stroke-width="3.5" stroke-linecap="round" opacity=".75"/><path d="M33 20l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#fffaf0" stroke="#2a1d14" stroke-width="2.2" stroke-linejoin="round"/><path d="M54 8l1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="#fff3c4" stroke="#2a1d14" stroke-width="1.4"/>', 'sm');
+  STK.clock = stk('<path d="M14 54l6-7M50 54l-6-7" ' + SI + '/><circle cx="18" cy="14" r="8" fill="#e2bd5c" ' + SI + '/><circle cx="46" cy="14" r="8" fill="#e2bd5c" ' + SI + '/><circle cx="32" cy="34" r="21" fill="#c4553f" ' + SI + '/><circle cx="32" cy="34" r="15" fill="#fffaf0" ' + SI + '/><path d="M32 25v9l6 4" stroke="#2a1d14" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="32" cy="34" r="2" fill="#2a1d14"/><path d="M20 24q3-5 8-6" stroke="#ef9a86" stroke-width="3" fill="none" stroke-linecap="round"/>', 'sm');
+  STK.list = stk('<rect x="11" y="9" width="42" height="48" rx="5" fill="#fffaf0" ' + SI + '/><path d="M19 5v9M29 5v9M39 5v9M47 5v9" stroke="#2a1d14" stroke-width="3.4" stroke-linecap="round"/><path d="M18 26l3 3 5-6M18 38l3 3 5-6" stroke="#3f8a5a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 27h15M31 39h15M18 50h28" stroke="#c9bba0" stroke-width="3.2" stroke-linecap="round"/><rect x="47" y="20" width="8" height="10" rx="2" fill="#e2bd5c" ' + SI + '/>', 'sm');
+  STK.dict = stk('<rect x="16" y="8" width="36" height="48" rx="4" fill="#fbf3df" ' + SI + '/><rect x="11" y="6" width="36" height="50" rx="5" fill="#2a4f7a" ' + SI + '/><path d="M17 10v42" stroke="#2a1d14" stroke-width="2" opacity=".5"/><rect x="21" y="16" width="20" height="22" rx="3" fill="#fffaf0" ' + SI + '/><path d="M25.5 33.5v-8.5q0-5.5 5.5-5.5t5.5 5.5v8.5M25.5 24.5q-3.5-.5-2.5-3.2" stroke="#2a1d14" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 45h18" stroke="#e2bd5c" stroke-width="3" stroke-linecap="round"/>', 'sm');
+  STK.play = stk('<circle cx="32" cy="32" r="25" fill="#fffaf0" ' + SI + '/><path d="M26 20.5v23a2 2 0 0 0 3 1.7l18-11.5a2 2 0 0 0 0-3.4l-18-11.5a2 2 0 0 0-3 1.7z" fill="#2a1d14" stroke="#2a1d14" stroke-width="2" stroke-linejoin="round"/><path d="M15 24q3-8 11-11" stroke="#e8dcc4" stroke-width="3.4" fill="none" stroke-linecap="round"/>', 'sm');
+  STK.plane = stk('<path d="M6 30L58 8 46 54 32 40z" fill="#fffaf0" ' + SI + '/><path d="M58 8L22 36l-2 16 12-12" fill="#e8dcc4" ' + SI + '/><path d="M58 8L32 40" ' + SI + '/><path d="M8 46h8M4 54h10M14 38h4" stroke="#e2bd5c" stroke-width="3.4" stroke-linecap="round"/>', 'sm');
   var EPSTK = ['brief', 'books', 'code', 'read', 'gavel', 'card', 'cap'];
   function ic(k) { return '<svg class="i" viewBox="0 0 24 24">' + ICO[k] + '</svg>'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -722,11 +733,11 @@ svg.stk.hdr{width:22px;height:22px;filter:none}
     var nGl = (x._gl || []).length, ch = (x.chapters || []).length, isSaved = saved.indexOf(x.id) >= 0;
     hero.innerHTML = '<div class="eyebrow rise">' + (x.pl ? esc(x.pl) + (x.ep ? ' · ตอนที่ ' + esc(x.ep) : '') : 'Vellum คลิป') + (x.pl && series[x.pl] ? '<span>จาก ' + series[x.pl].total + ' ตอน</span>' : '') + '</div>' +
       '<h1 class="rise d1">' + esc(x.title) + '</h1>' +
-      '<div class="facts rise d2">' + (x.tag ? '<span class="fact cat">' + esc(x.tag) + '</span>' : '') + (x.dur ? '<span class="fact">' + ic('clock') + esc(x.dur) + ' นาที</span>' : '') + (ch ? '<span class="fact">' + ic('list') + ch + ' บท</span>' : '') + (nGl ? '<span class="fact">' + ic('word') + nGl + ' คำศัพท์</span>' : '') + '</div>' +
+      '<div class="facts rise d2">' + (x.tag ? '<span class="fact cat">' + esc(x.tag) + '</span>' : '') + (x.dur ? '<span class="fact">' + STK.clock + esc(x.dur) + ' นาที</span>' : '') + (ch ? '<span class="fact">' + STK.list + ch + ' บท</span>' : '') + (nGl ? '<span class="fact">' + STK.dict + nGl + ' คำศัพท์</span>' : '') + '</div>' +
       (x.desc ? '<p class="desc clamp rise d3" id="desc">' + esc(x.desc) + '</p><button class="more" type="button" id="more" hidden>อ่านเพิ่ม</button>' : '') +
-      '<div class="cta rise d3"><button class="btn gold" type="button" id="go">' + ICO.play.replace('<svg', '<svg class="i"') + '<span>' + goLabel(x) + '</span></button>' +
-      '<button class="btn ghost" type="button" id="save" aria-pressed="' + isSaved + '">' + ic('mark') + '<span>' + (isSaved ? 'บันทึกแล้ว' : 'บันทึก') + '</span></button>' +
-      '<button class="btn ghost" type="button" id="shr">' + ic('share') + 'แชร์</button></div>' +
+      '<div class="cta rise d3"><button class="btn gold" type="button" id="go">' + STK.play + '<span>' + goLabel(x) + '</span></button>' +
+      '<button class="btn ghost" type="button" id="save" aria-pressed="' + isSaved + '">' + STK.mark + '<span>' + (isSaved ? 'บันทึกแล้ว' : 'บันทึก') + '</span></button>' +
+      '<button class="btn ghost" type="button" id="shr">' + STK.plane + 'แชร์</button></div>' +
       '<div class="prog rise d4" id="prog" hidden><span></span><div class="bar"><i></i></div></div>';
     $('go').addEventListener('click', function () { start(x); var st = document.querySelector('.stage'); if (st.getBoundingClientRect().top < 0) st.scrollIntoView({ behavior: 'smooth' }); });
     $('save').addEventListener('click', function () { var i = saved.indexOf(x.id); if (i >= 0) saved.splice(i, 1); else saved.unshift(x.id); S.set('saved', saved); savedCount(); var on = i < 0; this.setAttribute('aria-pressed', on); this.lastChild.textContent = on ? 'บันทึกแล้ว' : 'บันทึก'; toast(on ? 'บันทึกคลิปไว้ใน "บันทึกไว้" แล้ว' : 'เอาออกจากที่บันทึกแล้ว'); });
