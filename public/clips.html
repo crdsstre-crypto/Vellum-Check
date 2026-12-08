@@ -176,18 +176,43 @@ mark{background:rgba(216,180,90,.32);color:var(--iv);border-radius:3px;padding:0
 .sec h2{font:700 clamp(19px,2.2vw,23px)/1.4 "Noto Serif Thai",serif}
 .sec .lead{margin-top:4px;font-size:14px;color:var(--fa)}
 .jobs{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (min-width:768px){.jobs{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (min-width:1024px) and (max-width:1299px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.job{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r);background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln);text-align:left;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
-.job:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(216,180,90,.35);background:var(--sf2)}
-.job .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(216,180,90,.1);color:var(--gd)}
-.job .ic svg.i{width:21px;height:21px}
-.job b{font-size:15.5px}
-.job span{font-size:13px;line-height:1.55;color:var(--fa)}
-.job em{margin-top:auto;font-style:normal;font-size:12.5px;font-weight:600;color:var(--gd2)}
-.grp{margin-top:16px}
-.grp h3{font-size:13px;font-weight:600;color:var(--fa);margin-bottom:8px}
-.terms{display:flex;flex-wrap:wrap;gap:8px}
+.know{container-type:inline-size}
+@container (min-width:640px){.jobs{grid-template-columns:repeat(4,minmax(0,1fr))}.idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.job{position:relative;display:flex;flex-direction:column;border-radius:16px;background:var(--sf);overflow:hidden;box-shadow:0 0 0 1px var(--ln);transition:transform .25s var(--ease),box-shadow .25s}
+.job:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(216,180,90,.35),0 18px 30px -18px rgba(0,0,0,.8)}
+.job-m{display:block;width:100%;text-align:left}
+.job-im{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--bg)}
+.job-im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+.job:hover .job-im img{transform:scale(1.04)}
+.job-im:after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(180deg,transparent,rgba(21,25,35,.9))}
+.job-n{position:absolute;left:10px;top:10px;z-index:1;padding:3px 9px;border-radius:999px;background:rgba(11,13,18,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:11.5px;font-weight:600;color:var(--gd2)}
+.job-b{display:block;padding:10px 14px 2px}
+.job-b b{display:block;font:700 18px/1.35 "Noto Serif Thai",serif}
+.job-b span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font-size:13px;line-height:1.55;color:var(--fa)}
+.job-go{align-self:flex-start;margin:10px 14px 14px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;background:rgba(216,180,90,.12);color:var(--gd2);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;transition:background .2s}
+.job-go:hover{background:rgba(216,180,90,.22)}
+.job-go svg{width:11px;height:11px;fill:currentColor}
+@media (max-width:420px){.job-b{padding:9px 12px 0}.job-b b{font-size:16.5px}.job-go{margin:8px 12px 12px;height:30px;font-size:12px}}
+.idx{margin-top:22px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.ig{border-radius:16px;background:var(--sf);box-shadow:0 0 0 1px var(--ln);padding:4px 6px 6px;align-self:start}
+.ig h3{display:flex;align-items:baseline;gap:8px;padding:12px 10px 6px;font:700 15.5px/1.4 "Noto Serif Thai",serif}
+.ig h3 small{font:500 12px "IBM Plex Sans Thai",sans-serif;color:var(--fa)}
+.ig ul{list-style:none}
+.ig li{position:relative}
+.ig li+li:before{content:"";position:absolute;left:78px;right:10px;top:0;height:1px;background:var(--ln)}
+.ig li[hidden]{display:none}
+.ig li button{display:grid;grid-template-columns:56px minmax(0,1fr) 16px;gap:12px;align-items:center;width:100%;text-align:left;padding:9px 10px;border-radius:12px;transition:background .2s}
+.ig li button:hover{background:rgba(240,233,216,.04)}
+.ig img{width:56px;height:42px;border-radius:9px;object-fit:cover;object-position:62% 70%;background:var(--bg);box-shadow:0 0 0 1px var(--ln)}
+.ig b{display:block;font-size:15px;font-weight:600;line-height:1.4}
+.ig small{display:block;font-size:12.5px;color:var(--fa);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ig li svg{width:16px;height:16px;stroke:var(--fa);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s,stroke .2s}
+.ig li button:hover svg{transform:translateX(2px);stroke:var(--gd2)}
+.ig-more{display:flex;align-items:center;gap:6px;margin:2px 4px 4px;height:36px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--gd2);transition:background .2s}
+.ig-more:hover{background:rgba(216,180,90,.1)}
+.ig-more svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;transition:transform .2s}
+.ig-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+@container (min-width:640px){.idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .term{height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln);transition:background .2s,box-shadow .2s,color .2s}
 .term:hover{color:var(--gd2);box-shadow:inset 0 0 0 1px rgba(216,180,90,.4)}
 .path{margin-top:14px;border-radius:18px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln);overflow:hidden}
@@ -682,16 +707,25 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
   function renderKnow(x) {
     var el = $('know'), present = x._gl || [];
     if (!present.length) { el.hidden = true; return; }
-    var jobs = present.filter(function (t) { var g = glGet(t); return g && g.grp === 'job'; });
-    var path = present.filter(function (t) { var g = glGet(t); return g && g.grp === 'path'; }), work = present.filter(function (t) { var g = glGet(t); return g && g.grp === 'work'; });
-    var JI = { 'ทนายความ': 'law', 'ผู้พิพากษา': 'jud', 'อัยการ': 'pro', 'นิติกร': 'off' };
+    var by = function (g) { return present.filter(function (t) { var o = glGet(t); return o && o.grp === g; }); };
+    var jobs = by('job'), PLAYI = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>', CHEV = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+    function group(g, title) {
+      var ts = by(g); if (!ts.length) return '';
+      return '<section class="ig"><h3>' + title + '<small>' + ts.length + ' คำ</small></h3><ul>' + ts.map(function (t, i) { var o = glGet(t);
+        return '<li' + (i >= 4 ? ' hidden' : '') + '><button type="button" data-gl="' + esc(t) + '">' + (o.img ? '<img src="' + esc(o.img) + '" alt="" loading="lazy">' : '<span></span>') + '<span><b>' + esc(t) + '</b><small>' + esc(o.def) + '</small></span>' + CHEV + '</button></li>'; }).join('') + '</ul>' +
+        (ts.length > 4 ? '<button class="ig-more" type="button" aria-expanded="false" data-n="' + (ts.length - 4) + '"><span>ดูอีก ' + (ts.length - 4) + ' คำ</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>' : '') + '</section>';
+    }
     el.hidden = false;
-    el.innerHTML = '<h2>ความรู้ที่เชื่อมกัน</h2><p class="lead">แตะอาชีพหรือคำศัพท์เพื่อดูความหมาย ภาพประกอบ และฟังตรงที่คลิปพูดถึง</p>' +
-      (jobs.length ? '<div class="jobs">' + jobs.map(function (t) { var g = glGet(t), ci = -1; (x.chapters || []).forEach(function (c, i) { if (ci < 0 && c.title.indexOf(t) >= 0) ci = i; });
-        return '<button class="job" type="button" data-gl="' + esc(t) + '"><span class="ic">' + ic(JI[t] || 'word') + '</span><b>' + esc(t) + '</b><span>' + esc(g.def) + '</span><em>' + (ci >= 0 ? 'บทที่ ' + (ci + 1) + ' · ' + mmss(x.chapters[ci].t) : 'ดูความหมาย') + '</em></button>'; }).join('') + '</div>' : '') +
-      (path.length ? '<div class="grp"><h3>เส้นทางและคุณสมบัติ</h3><div class="terms">' + path.map(function (t) { return '<button class="term" type="button" data-gl="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div></div>' : '') +
-      (work.length ? '<div class="grp"><h3>งานและคดี</h3><div class="terms">' + work.map(function (t) { return '<button class="term" type="button" data-gl="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div></div>' : '');
-    el.onclick = function (e) { var b = e.target.closest('[data-gl]'); if (b) glOpen(b.dataset.gl); };
+    el.innerHTML = '<h2>ความรู้ที่เชื่อมกัน</h2><p class="lead">แตะการ์ดเพื่อดูความหมายและภาพประกอบ หรือกดเวลาเพื่อฟังตรงที่คลิปพูดถึง</p>' +
+      (jobs.length ? '<div class="jobs">' + jobs.map(function (t, k) { var o = glGet(t), ci = -1; (x.chapters || []).forEach(function (c, i) { if (ci < 0 && c.title.indexOf(t) >= 0) ci = i; });
+        return '<article class="job"><button class="job-m" type="button" data-gl="' + esc(t) + '"><span class="job-im"><span class="job-n">แฟ้มที่ ' + (k + 1) + '</span><img src="' + esc(o.av || o.img || poster(x)) + '" alt="' + esc(t) + ' จากในคลิป" loading="lazy"></span><span class="job-b"><b>' + esc(t) + '</b><span>' + esc(o.def) + '</span></span></button>' +
+          (ci >= 0 ? '<button class="job-go" type="button" data-t="' + x.chapters[ci].t + '" aria-label="ฟังเรื่อง' + esc(t) + ' ที่ ' + mmss(x.chapters[ci].t) + '">' + PLAYI + 'ฟังที่ ' + mmss(x.chapters[ci].t) + '</button>' : '') + '</article>'; }).join('') + '</div>' : '') +
+      '<div class="idx">' + group('path', 'เส้นทางและคุณสมบัติ') + group('work', 'งานและคดี') + '</div>';
+    el.onclick = function (e) {
+      var m = e.target.closest('.ig-more'); if (m) { var open = m.getAttribute('aria-expanded') !== 'true'; m.setAttribute('aria-expanded', open); [].forEach.call(m.previousElementSibling.children, function (li, i) { if (i >= 4) li.hidden = !open; }); m.firstChild.textContent = open ? 'ย่อ' : 'ดูอีก ' + m.dataset.n + ' คำ'; return; }
+      var s = e.target.closest('[data-t]'); if (s) return seekTo(+s.dataset.t);
+      var b = e.target.closest('[data-gl]'); if (b) glOpen(b.dataset.gl);
+    };
   }
   // ---------- next ----------
   function renderNext(x) {
@@ -754,7 +788,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
   $('savedBtn').addEventListener('click', openSaved);
   savedCount();
   var qt = /[?&]t=(\d+)/.exec(location.search); if (qt) pendT = +qt[1];
-  Promise.all([fetch('/clips.json?v=19').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=7').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
+  Promise.all([fetch('/clips.json?v=19').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=8').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
     var d = rr[0]; glLoad(rr[1]); series = d.series || {};
     clips = (d && d.clips || []).filter(function (x) { return x && x.id && (x.src || x.yt || x.page); });
     if (!clips.length) return empty();

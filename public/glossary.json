@@ -96,7 +96,8 @@
     "ตั๋วทนาย"
    ],
    "lib": "พระราชบัญญัติทนายความ",
-   "grp": "job"
+   "grp": "job",
+   "av": "/glossary/av-thanai.jpg"
   },
   {
    "term": "ว่าความ",
@@ -197,7 +198,8 @@
     "สนามสอบ",
     "เนติบัณฑิต"
    ],
-   "grp": "job"
+   "grp": "job",
+   "av": "/glossary/av-phuphiphaksa.jpg"
   },
   {
    "term": "ผู้ช่วยผู้พิพากษา",
@@ -247,7 +249,8 @@
     "คดีอาญา",
     "ทนายของแผ่นดิน"
    ],
-   "grp": "job"
+   "grp": "job",
+   "av": "/glossary/av-aiyakan.jpg"
   },
   {
    "term": "อัยการผู้ช่วย",
@@ -300,7 +303,8 @@
    "rel": [
     "ร่างระเบียบ"
    ],
-   "grp": "job"
+   "grp": "job",
+   "av": "/glossary/av-nitikon.jpg"
   },
   {
    "term": "ร่างระเบียบ",
