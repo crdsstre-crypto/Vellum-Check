@@ -133,6 +133,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .chi.on .nd i{background:var(--bg);color:var(--gd2);box-shadow:inset 0 0 0 2px var(--gd),0 0 0 5px rgba(216,180,90,.16);font-size:11.5px}
 .chi.on .nd i:after{display:none}
 .chi.on .ctx b{color:var(--gd2)}
+.chi.noimg{grid-template-columns:36px minmax(0,1fr)!important}
 .chi.on .cth{box-shadow:0 0 0 2px var(--gd),0 6px 14px -8px rgba(0,0,0,.8)}
 @media (max-width:767px){.chi{grid-template-columns:36px 84px minmax(0,1fr);gap:10px}.ctx b{font-size:14.5px}.ctx small{-webkit-line-clamp:1}}
 /* tabs with stickers */
@@ -768,7 +769,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     // chapters
     var chs = x.chapters || [];
     $('p-ch').innerHTML = chs.length ? '<div class="ph"><h3>' + chs.length + ' บทในคลิปนี้</h3><span class="sp"></span><span class="ph-t">แตะเพื่อไปที่บทนั้น</span></div><ol class="chl">' + chs.map(function (c, i) {
-      return '<li><button class="chi" type="button" data-t="' + c.t + '" aria-label="บทที่ ' + (i + 1) + ' ' + esc(c.title) + ' เริ่ม ' + mmss(c.t) + '"><span class="nd" aria-hidden="true"><i>' + (i + 1) + '</i></span>' + (c.img ? '<span class="cth" style="background-image:url(\'' + esc(c.img) + '\')"><em>' + mmss(c.t) + '</em></span>' : '') + '<span class="ctx"><b>' + esc(c.title) + '</b><small>' + (c.img ? '' : '<em>' + mmss(c.t) + '</em>') + esc(c.sub || '') + '</small></span></button></li>'; }).join('') + '</ol>' : '<div class="emp">คลิปนี้ยังไม่ได้แบ่งบท</div>';
+      return '<li><button class="chi' + (c.img ? '' : ' noimg') + '" type="button" data-t="' + c.t + '" aria-label="บทที่ ' + (i + 1) + ' ' + esc(c.title) + ' เริ่ม ' + mmss(c.t) + '"><span class="nd" aria-hidden="true"><i>' + (i + 1) + '</i></span>' + (c.img ? '<span class="cth" style="background-image:url(\'' + esc(c.img) + '\')"><em>' + mmss(c.t) + '</em></span>' : '') + '<span class="ctx"><b>' + esc(c.title) + '</b><small>' + (c.img ? '' : '<em>' + mmss(c.t) + '</em>') + esc(c.sub || '') + '</small></span></button></li>'; }).join('') + '</ol>' : '<div class="emp">คลิปนี้ยังไม่ได้แบ่งบท</div>';
     // transcript
     var used = {}, seen = [], mk = marks[x.id] || [];
     $('p-tx').innerHTML = '<div class="tool"><label class="srch">' + ic('search') + '<input id="q" type="search" placeholder="ค้นคำในคลิป เช่น ตั๋ว" aria-label="ค้นคำในบทพูด" autocomplete="off"><button class="clr" type="button" id="qx" aria-label="ล้างคำค้น" hidden>' + ic('x') + '</button></label>' +
@@ -923,7 +924,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
   $('savedBtn').addEventListener('click', openSaved); [['t-ch', 'list'], ['t-tx', 'bubble'], ['t-sv', 'mark']].forEach(function (q) { var t = $(q[0]); if (t && !t.querySelector('.stk')) t.insertAdjacentHTML('afterbegin', STK[q[1]]); }); $('savedBtn').firstElementChild.outerHTML = STK.mark;
   savedCount();
   var qt = /[?&]t=(\d+)/.exec(location.search); if (qt) pendT = +qt[1];
-  Promise.all([fetch('/clips.json?v=23').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=10').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
+  Promise.all([fetch('/clips.json?v=24').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=10').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
     var d = rr[0]; glLoad(rr[1]); series = d.series || {};
     clips = (d && d.clips || []).filter(function (x) { return x && x.id && (x.src || x.yt || x.page); });
     if (!clips.length) return empty();
