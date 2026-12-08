@@ -371,6 +371,37 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 .player:fullscreen{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
 .player:-webkit-full-screen{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
 .player:fullscreen .vbot{padding:0 28px 20px}
+
+/* ---- compact mobile ---- */
+@media (max-width:767px){
+ .sec h2{font-size:19px}
+ .chi{padding:8px 10px;gap:8px}.chi b{font-size:14.5px}.chi small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .path{margin-top:12px;border-radius:16px}.path-h{padding:14px 14px 10px}.path-h b{font-size:15px}
+ .eps{display:flex;gap:10px;overflow-x:auto;padding:2px 14px 14px;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 14px}.eps::-webkit-scrollbar{display:none}
+ .eps li{flex:0 0 172px;scroll-snap-align:start;display:flex}
+ .ep{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;min-height:128px;padding:12px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln)}
+ .ep.cur{box-shadow:inset 0 0 0 1.5px rgba(216,180,90,.6);background:linear-gradient(180deg,rgba(216,180,90,.1),var(--bg))}
+ .ep .n{width:26px;height:26px;font-size:12px}
+ .ep>span:nth-child(2){display:block;flex:1}
+ .ep b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;line-height:1.45}
+ .ep br,.ep small{display:none}
+ .ep .pill{font-size:11px;padding:2px 8px}
+ .res{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+ .rc{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 6px 10px;border-radius:14px}
+ .rc .ic{width:34px;height:34px;border-radius:10px}
+ .rc b{font-size:12.5px;line-height:1.35}.rc>span:last-child>span{display:none}
+ .chips{margin:10px 0 4px}
+ .list{gap:12px;margin-top:10px}
+ .it{display:grid;grid-template-columns:136px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center}
+ .it .th{grid-row:1/3;border-radius:10px}
+ .it b{margin-top:0;align-self:end;font-size:14px;-webkit-line-clamp:2}
+ .it small{align-self:start;font-size:12px}
+ .th .d{font-size:11px;padding:1px 6px;right:5px;bottom:5px}.th .now{font-size:10.5px;padding:1px 6px;left:5px;bottom:5px}
+ .ig li button{grid-template-columns:48px minmax(0,1fr) 14px;gap:10px;padding:8px}
+ .ig img{width:48px;height:36px}
+ .ig li+li:before{left:66px}
+ .disc{font-size:12px}
+}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -744,6 +775,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
       '<a class="rc" href="/#checkCard"><span class="ic">' + ic('check') + '</span><span><b>ตรวจสัญญาของฉัน</b><span>วางสัญญาแล้วดูข้อที่ควรระวังก่อนเซ็น</span></span></a>' +
       '<a class="rc" href="/guide"><span class="ic">' + ic('guide') + '</span><span><b>Vellum เรียนรู้</b><span>คู่มือสัญญาใกล้ตัวแบบอ่านง่าย</span></span></a></div>';
     el.innerHTML = h; el.hidden = false;
+    var eps = el.querySelector('.eps'), ce = el.querySelector('.ep.cur'); if (eps && ce && eps.scrollWidth > eps.clientWidth) eps.scrollLeft = Math.max(0, ce.parentNode.offsetLeft - 14);
     el.onclick = function (e) { var b = e.target.closest('[data-goclip]'); if (b) { var c = byId(b.dataset.goclip); if (c && c !== cur) show(c, true); } };
   }
   // ---------- list ----------
