@@ -21,11 +21,11 @@ function back(x){var c=1.6;x=x<0?0:x>1?1:x;return 1+(c+1)*Math.pow(x-1,3)+c*Math
 <script src="helpers.js"></script><script src="bg2.js"></script><script src="mtalk.js"></script><script src="chars.js"></script><script src="fx2.js"></script><script src="ep2fx.js"></script>
 <script>
 var SV=function(x){return '<svg viewBox="0 0 1280 720" width="1280" height="720" style="position:absolute;left:20px;top:20px">'+x+'</svg>'};
-document.getElementById('bg').innerHTML=SV(libBg(0));
+document.getElementById('bg').innerHTML=SV(hallBg());
 var g='<defs>'+RG('gl','#ffd27a',.7)+'<linearGradient id="dk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0a1a" stop-opacity=".1"/><stop offset=".55" stop-color="#0d0a1a" stop-opacity=".55"/><stop offset="1" stop-color="#0d0a1a" stop-opacity=".78"/></linearGradient></defs>';
 g+='<rect width="1280" height="720" fill="url(#dk)"/><ellipse cx="300" cy="420" rx="420" ry="380" fill="url(#gl)"/>';
 var Y=[['ปี 1','พื้นฐาน','#b5523b'],['ปี 2','ชีวิตจริง','#2f5a8a'],['ปี 3','ในศาล','#4f7a52'],['ปี 4','มองกว้าง','#7a4a6a']];var tags='';
-Y.forEach(function(y,i){var x=622+i*156,by=700,rot=[-6,3,-3,6][i];g+='<g transform="translate('+(x+70)+' '+by+') rotate('+rot+')"><rect x="-70" y="-230" width="140" height="230" rx="6" fill="'+y[2]+'" stroke="#1a120c" stroke-width="5"/><rect x="-70" y="-230" width="16" height="230" fill="#000" opacity=".2"/><rect x="-54" y="-216" width="112" height="202" rx="4" fill="none" stroke="#f2c14e" stroke-width="3"/><g transform="translate(2 -178)">'+scales(0,0,.28,'#f2c14e')+'</g><text x="2" y="-96" text-anchor="middle" font-family="Loma" font-weight="700" font-size="44" fill="#fff8e8">'+y[0]+'</text><text x="2" y="-52" text-anchor="middle" font-family="Loma" font-weight="700" font-size="24" fill="#f2c14e">'+y[1]+'</text></g>'});
+Y.forEach(function(y,i){var x=690+i*150,rot=[-6,3,-3,6][i];g+='<g transform="translate('+x+' 712) rotate('+rot+') scale(.92)">'+cover2(y[2],[y[0],y[1]])+'</g>'});
 // Fon close-up
 g+=human({outfit:'student',hair:'bob',hairC:'#3a2418',lash:1,expr:'surprise',mouth:2,gaze:1,x:300,y:330+1.95*700,s:1.95});
 // question marks
