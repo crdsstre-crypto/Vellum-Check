@@ -718,9 +718,9 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
     el.hidden = false;
     el.innerHTML = '<h2>ความรู้ที่เชื่อมกัน</h2><p class="lead">แตะการ์ดเพื่อดูความหมายและภาพประกอบ หรือกดเวลาเพื่อฟังตรงที่คลิปพูดถึง</p>' +
       (jobs.length ? '<div class="jobs">' + jobs.map(function (t, k) { var o = glGet(t), ci = -1; (x.chapters || []).forEach(function (c, i) { if (ci < 0 && c.title.indexOf(t) >= 0) ci = i; });
-        return '<article class="job"><button class="job-m" type="button" data-gl="' + esc(t) + '"><span class="job-im"><span class="job-n">แฟ้มที่ ' + (k + 1) + '</span><img src="' + esc(o.av || o.img || poster(x)) + '" alt="' + esc(t) + ' จากในคลิป" loading="lazy"></span><span class="job-b"><b>' + esc(t) + '</b><span>' + esc(o.def) + '</span></span></button>' +
+        return '<article class="job"><button class="job-m" type="button" data-gl="' + esc(t) + '"><span class="job-im">' + (ci >= 0 && /แฟ้มที่ \d/.test(x.chapters[ci].title) ? '<span class="job-n">' + x.chapters[ci].title.match(/แฟ้มที่ \d/)[0] + '</span>' : '') + '<img src="' + esc(o.av || o.img || poster(x)) + '" alt="' + esc(t) + ' จากในคลิป" loading="lazy"></span><span class="job-b"><b>' + esc(t) + '</b><span>' + esc(o.def) + '</span></span></button>' +
           (ci >= 0 ? '<button class="job-go" type="button" data-t="' + x.chapters[ci].t + '" aria-label="ฟังเรื่อง' + esc(t) + ' ที่ ' + mmss(x.chapters[ci].t) + '">' + PLAYI + 'ฟังที่ ' + mmss(x.chapters[ci].t) + '</button>' : '') + '</article>'; }).join('') + '</div>' : '') +
-      '<div class="idx">' + group('path', 'เส้นทางและคุณสมบัติ') + group('work', 'งานและคดี') + '</div>';
+      '<div class="idx">' + group('subj', 'วิชาที่เจอในคลิปนี้') + group('path', 'เส้นทางและคุณสมบัติ') + group('work', 'งานและคดี') + '</div>';
     el.onclick = function (e) {
       var m = e.target.closest('.ig-more'); if (m) { var open = m.getAttribute('aria-expanded') !== 'true'; m.setAttribute('aria-expanded', open); [].forEach.call(m.previousElementSibling.children, function (li, i) { if (i >= 4) li.hidden = !open; }); m.firstChild.textContent = open ? 'ย่อ' : 'ดูอีก ' + m.dataset.n + ' คำ'; return; }
       var s = e.target.closest('[data-t]'); if (s) return seekTo(+s.dataset.t);
@@ -788,7 +788,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
   $('savedBtn').addEventListener('click', openSaved);
   savedCount();
   var qt = /[?&]t=(\d+)/.exec(location.search); if (qt) pendT = +qt[1];
-  Promise.all([fetch('/clips.json?v=23').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=9').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
+  Promise.all([fetch('/clips.json?v=23').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=10').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
     var d = rr[0]; glLoad(rr[1]); series = d.series || {};
     clips = (d && d.clips || []).filter(function (x) { return x && x.id && (x.src || x.yt || x.page); });
     if (!clips.length) return empty();
