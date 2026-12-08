@@ -62,10 +62,10 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .player .cover:hover img{transform:scale(1.015)}
 .player .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
 .player .gen{position:absolute;inset:0;display:grid;place-items:center;padding:8%;text-align:center;font:700 clamp(20px,4vw,34px)/1.35 "Noto Serif Thai",serif;background:radial-gradient(70% 70% at 50% 40%,#232a3c,#0B0D12)}
-.pb{position:relative;z-index:1;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:rgba(11,13,18,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px rgba(240,233,216,.7);transition:transform .25s var(--ease),background .25s}
-.player .cover:hover .pb{transform:scale(1.06);background:rgba(216,180,90,.85)}
-.pb svg{width:28px;height:28px;fill:var(--iv);margin-left:4px}
-.player .cover:hover .pb svg{fill:#16120a}
+.pb{position:relative;z-index:1;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--gd);box-shadow:0 0 0 8px rgba(216,180,90,.18),0 14px 34px -10px rgba(0,0,0,.75);transition:transform .25s var(--ease),box-shadow .25s}
+.player .cover:hover .pb{transform:scale(1.06);box-shadow:0 0 0 12px rgba(216,180,90,.2),0 14px 34px -10px rgba(0,0,0,.75)}
+.pb svg{width:30px;height:30px;fill:#16120a;margin-left:4px}
+@media (max-width:400px){.pb{width:62px;height:62px}.pb svg{width:25px;height:25px}}
 .resume{position:absolute;z-index:1;left:14px;bottom:12px;padding:5px 11px;border-radius:999px;background:rgba(11,13,18,.7);font-size:12.5px;font-weight:600}
 .player video,.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .player video{object-fit:contain}
@@ -281,6 +281,71 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 @media (max-width:420px){.hbtn span{display:none}.hbtn{padding:0 11px}.brand small{display:none}}
 .hero h1{word-break:keep-all;overflow-wrap:anywhere}
 .toast{width:max-content;max-width:calc(100vw - 32px);text-align:center}
+
+/* custom player */
+.vp{outline:none}
+.vp video{pointer-events:none}
+.vt{position:absolute;inset:0;z-index:1;touch-action:manipulation;cursor:pointer}
+.vp.idle,.vp.idle .vt{cursor:none}
+.vc{position:absolute;inset:0;z-index:3;pointer-events:none;transition:opacity .25s var(--ease)}
+.vc:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,10,.28),transparent 26%,transparent 50%,rgba(5,6,10,.82));pointer-events:none}
+.vp.idle .vc{opacity:0}
+.vp.idle .vc *{pointer-events:none!important}
+.vb{pointer-events:auto;position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--iv);transition:background .2s,transform .15s var(--ease),opacity .2s}
+.vb:hover{background:rgba(240,233,216,.12)}
+.vb:active{transform:scale(.9)}
+.vb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vb svg text{fill:currentColor;stroke:none;font:700 7px "IBM Plex Sans Thai",system-ui,sans-serif}
+.vmid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:clamp(22px,8vw,56px)}
+.vb.big{width:68px;height:68px;background:rgba(11,13,18,.42);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1.5px rgba(240,233,216,.5)}
+.vb.big:hover{background:rgba(11,13,18,.6)}
+.vb.big svg{width:28px;height:28px;fill:currentColor;stroke:none}
+.vb.big svg.ln2{fill:none;stroke:currentColor;stroke-width:2.3}
+.vp.paused .vb.big{background:var(--gd);color:#16120a;box-shadow:0 12px 30px -10px rgba(0,0,0,.7)}
+.vp.paused .vb.big svg:not(.ln2){margin-left:3px}
+.vp.wait .vb.big{opacity:0}
+.vmid{transition:opacity .2s}.vp.drag .vmid{opacity:0}
+.vb.sm{width:52px;height:52px}
+.vb.sm svg{width:30px;height:30px;stroke-width:1.7;filter:drop-shadow(0 1px 4px rgba(0,0,0,.55))}
+.vbot{position:absolute;left:0;right:0;bottom:0;padding:0 12px 4px}
+@media (min-width:768px){.vbot{padding:0 18px 10px}.vb.big{width:76px;height:76px}.vb.big svg{width:30px;height:30px}}
+@media (max-width:400px){.vb.big{width:58px;height:58px}.vb.big svg{width:24px;height:24px}.vb.sm{width:46px;height:46px}.vb.sm svg{width:27px;height:27px}}
+.vbar{pointer-events:auto;position:relative;height:24px;display:flex;align-items:center;cursor:pointer;touch-action:none;outline:none}
+.vbar:focus-visible .vtrack{box-shadow:0 0 0 2px var(--gd)}
+.vtrack{position:relative;flex:1;height:4px;border-radius:4px;background:rgba(240,233,216,.24);overflow:hidden;transition:height .18s var(--ease)}
+.vbar:hover .vtrack,.vp.drag .vtrack{height:6px}
+.vbuf,.vpl{position:absolute;left:0;top:0;bottom:0;width:0}
+.vbuf{background:rgba(240,233,216,.26)}
+.vpl{background:var(--gd)}
+.vtk{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:rgba(5,6,10,.9)}
+.vthumb{position:absolute;left:0;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--iv);box-shadow:0 0 0 3px rgba(216,180,90,.35),0 2px 6px rgba(0,0,0,.5);pointer-events:none;transform:scale(.85);transition:transform .18s var(--ease)}
+.vp.drag .vthumb{transform:scale(1.25)}
+.vtip{position:absolute;bottom:28px;transform:translateX(-50%);padding:6px 10px;border-radius:9px;background:rgba(11,13,18,.92);box-shadow:0 6px 20px rgba(0,0,0,.4);font-size:12.5px;font-weight:700;text-align:center;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.vtip small{display:block;font-weight:500;color:var(--gd2);font-size:11.5px}
+.vtip[hidden]{display:none}
+.vrow{display:flex;align-items:center;gap:2px}
+.vtime{font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--mu);padding-left:2px;white-space:nowrap}
+.vtime b{color:var(--iv);font-weight:600}
+.vch{margin-left:10px;padding-left:10px;border-left:1px solid rgba(240,233,216,.25);font-size:12.5px;font-weight:600;color:var(--gd2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vch:empty{display:none}
+.vrow .sp{flex:1}
+.vrow .vb{width:38px;height:38px}
+.vrow .vb svg{width:20px;height:20px}
+.vb.tx{width:auto!important;min-width:38px;padding:0 9px;border-radius:999px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.vload{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
+.vload[hidden]{display:none}
+.vload i{width:46px;height:46px;border-radius:50%;border:3px solid rgba(240,233,216,.18);border-top-color:var(--gd);animation:vspin .8s linear infinite}
+@keyframes vspin{to{transform:rotate(1turn)}}
+.vskip{position:absolute;top:0;bottom:0;width:40%;z-index:2;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.vskip.l{left:0;background:radial-gradient(60% 75% at 0% 50%,rgba(240,233,216,.16),transparent)}
+.vskip.r{right:0;background:radial-gradient(60% 75% at 100% 50%,rgba(240,233,216,.16),transparent)}
+.vskip.on{opacity:1}
+.vskip b{font-size:13px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(11,13,18,.62);font-variant-numeric:tabular-nums}
+.verr{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;text-align:center;font-size:14.5px;background:rgba(11,13,18,.88)}
+.verr[hidden]{display:none}
+.player:fullscreen{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.player:-webkit-full-screen{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.player:fullscreen .vbot{padding:0 28px 20px}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -344,7 +409,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
   function poster(x) { return x.poster || (x.yt ? 'https://i.ytimg.com/vi/' + encodeURIComponent(x.yt) + '/hqdefault.jpg' : ''); }
   // ---------- storage (safe) ----------
   var S = { get: function (k, d) { try { var v = localStorage.getItem('vcClip.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem('vcClip.' + k, JSON.stringify(v)); } catch (e) {} } };
-  var saved = S.get('saved', []), marks = S.get('marks', {}), prog = S.get('prog', {}), fsIdx = S.get('fs', 1);
+  var saved = S.get('saved', []), marks = S.get('marks', {}), prog = S.get('prog', {}), pos = S.get('pos', {}), fsIdx = S.get('fs', 1);
   var FS = ['14px', '15.5px', '17px', '19px'];
   function savedCount() { var n = saved.length; Object.keys(marks).forEach(function (k) { n += (marks[k] || []).length; }); var b = $('savedN'); b.textContent = n; b.hidden = !n; }
   // ---------- glossary ----------
@@ -387,7 +452,8 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
   }
   // ---------- player ----------
   function cover(x) {
-    var p = poster(x), at = prog[x.id] || 0, D = durSec(x.dur);
+    player.className = 'player'; player.removeAttribute('tabindex');
+    var p = poster(x), at = pos[x.id] || 0, D = durSec(x.dur);
     player.innerHTML = (p ? '<div class="bg" style="background-image:url(\'' + esc(p) + '\')"></div>' : '') +
       '<div class="cover" role="button" tabindex="0" aria-label="เล่นคลิป ' + esc(x.title) + '">' + (p ? '<img src="' + esc(p) + '" alt="">' : '<div class="gen">' + esc(x.title) + '</div>') +
       '<span class="pb" aria-hidden="true">' + ICO.play + '</span></div>' + (pendT != null ? '<span class="resume">เริ่มที่ ' + mmss(pendT) + '</span>' : at > 5 && (!D || at < D - 5) ? '<span class="resume">ดูค้างไว้ที่ ' + mmss(at) + '</span>' : '');
@@ -399,12 +465,107 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
     if (x.yt) { player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(x.yt) + '?autoplay=1&rel=0&playsinline=1" title="' + esc(x.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; return; }
     if (x.page) { if (x.ratio) player.style.aspectRatio = x.ratio.replace('/', ' / '); player.innerHTML = '<iframe src="' + esc(x.page) + '" title="' + esc(x.title) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>'; return; }
     var p = poster(x);
-    player.innerHTML = (p ? '<div class="bg" style="background-image:url(\'' + esc(p) + '\')"></div>' : '') + '<video controls playsinline autoplay preload="auto" ' + (p ? 'poster="' + esc(p) + '" ' : '') + 'src="' + esc(x.src) + '">' + (x.vtt ? '<track kind="subtitles" srclang="th" label="ไทย" src="' + esc(x.vtt) + '" default>' : '') + '</video>';
-    var v = player.querySelector('video'); bindVideo(v);
+    player.innerHTML = (p ? '<div class="bg" style="background-image:url(\'' + esc(p) + '\')"></div>' : '') + '<video playsinline webkit-playsinline autoplay preload="auto" ' + (p ? 'poster="' + esc(p) + '" ' : '') + 'src="' + esc(x.src) + '">' + (x.vtt ? '<track kind="subtitles" srclang="th" label="ไทย" src="' + esc(x.vtt) + '" default>' : '') + '</video>';
+    var v = player.querySelector('video'); bindVideo(v); controls(x, v);
     document.body.classList.add('pl'); var hd = document.querySelector('header.top'); document.querySelector('.stage').style.top = (hd ? hd.offsetHeight : 0) + 'px';
-    var want = t != null ? t : pendT != null ? pendT : (prog[x.id] > 5 && prog[x.id] < durSec(x.dur) - 5 ? prog[x.id] : null); pendT = null;
+    var want = t != null ? t : pendT != null ? pendT : (pos[x.id] > 5 && pos[x.id] < durSec(x.dur) - 5 ? pos[x.id] : null); pendT = null;
     if (want != null) { var set = function () { try { v.currentTime = want; } catch (e) {} }; if (v.readyState >= 1) set(); else v.addEventListener('loadedmetadata', set, { once: true }); }
     var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
+
+  // ---------- custom player controls ----------
+  var SV = {
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5.6v12.8a1 1 0 0 0 1.53.85l10.1-6.4a1 1 0 0 0 0-1.7L9.53 4.75A1 1 0 0 0 8 5.6z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24"><rect x="6.2" y="5" width="4.2" height="14" rx="1.3"/><rect x="13.6" y="5" width="4.2" height="14" rx="1.3"/></svg>',
+    replay: '<svg viewBox="0 0 24 24" class="ln2"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>',
+    back: '<svg viewBox="0 0 24 24"><path d="M1.5 4v6h6"/><path d="M3.9 15a9 9 0 1 0 2.13-9.36L1.5 10"/><text x="12.6" y="15.6" text-anchor="middle">10</text></svg>',
+    fwd: '<svg viewBox="0 0 24 24"><path d="M22.5 4v6h-6"/><path d="M20.1 15a9 9 0 1 1-2.13-9.36L22.5 10"/><text x="11.4" y="15.6" text-anchor="middle">10</text></svg>',
+    vol: '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.4a8 8 0 0 1 0 11.2"/></svg>',
+    mute: '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+    fs: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>',
+    fsx: '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>'
+  };
+  var RATES = [1, 1.25, 1.5, 2, 0.75];
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) { document.addEventListener(ev, function () { var b = player.querySelector('[data-k=fs]'); if (b) { b.innerHTML = fsEl() === player ? SV.fsx : SV.fs; b.setAttribute('aria-label', fsEl() ? 'ออกจากเต็มจอ' : 'เต็มจอ'); } }); });
+  function controls(x, v) {
+    var Rt = player, chs = x.chapters || [], dragging = false, hideT = 0, tapT = 0, last = { t: 0, s: '' }, raf = 0, ptype = '';
+    var D = function () { return isFinite(v.duration) && v.duration > 0 ? v.duration : durSec(x.dur) || 1; };
+    function ticks() { return chs.slice(1).map(function (c) { return '<i class="vtk" style="left:' + (c.t / D() * 100) + '%"></i>'; }).join(''); }
+    Rt.classList.add('vp', 'paused'); Rt.tabIndex = -1; Rt.setAttribute('aria-label', 'ตัวเล่นคลิป');
+    Rt.insertAdjacentHTML('beforeend', '<div class="vt"></div><div class="vskip l"><b></b></div><div class="vskip r"><b></b></div><div class="vload" hidden><i></i></div>' +
+      '<div class="vc"><div class="vmid"><button type="button" class="vb sm" data-k="b" aria-label="ย้อน 10 วินาที">' + SV.back + '</button><button type="button" class="vb big" data-k="p" aria-label="เล่น">' + SV.play + '</button><button type="button" class="vb sm" data-k="f" aria-label="ข้าม 10 วินาที">' + SV.fwd + '</button></div>' +
+      '<div class="vbot"><div class="vbar" role="slider" tabindex="0" aria-label="ตำแหน่งในคลิป" aria-valuemin="0"><div class="vtrack"><i class="vbuf"></i><i class="vpl"></i>' + ticks() + '</div><span class="vthumb"></span><span class="vtip" hidden></span></div>' +
+      '<div class="vrow"><span class="vtime"><b>0:00</b> / <span>' + mmss(D()) + '</span></span><span class="vch"></span><span class="sp"></span><button type="button" class="vb tx" data-k="s" aria-label="ความเร็วในการเล่น">1×</button><button type="button" class="vb" data-k="m" aria-label="ปิดเสียง">' + SV.vol + '</button><button type="button" class="vb" data-k="fs" aria-label="เต็มจอ">' + SV.fs + '</button></div></div></div>' +
+      '<div class="verr" hidden><p>เล่นคลิปไม่สำเร็จ ลองเช็กอินเทอร์เน็ตแล้วกดอีกครั้ง</p><button type="button" class="btn gold" data-k="retry">ลองใหม่</button></div>');
+    var q = function (sel) { return Rt.querySelector(sel); };
+    var vt = q('.vt'), big = q('.vb.big'), bar = q('.vbar'), track = q('.vtrack'), pl = q('.vpl'), buf = q('.vbuf'), th = q('.vthumb'), tip = q('.vtip'), tm = q('.vtime b'), td = q('.vtime span'), chEl = q('.vch'), mb = q('[data-k=m]'), sb = q('[data-k=s]'), ld = q('.vload'), er = q('.verr');
+    function chAt(t) { var r = -1; chs.forEach(function (c, i) { if (c.t <= t + .15) r = i; }); return r; }
+    function paint(t) { var p = Math.max(0, Math.min(1, t / D())) * 100; pl.style.width = p + '%'; th.style.left = p + '%'; tm.textContent = mmss(t); var i = chAt(t); chEl.textContent = i >= 0 ? chs[i].title : ''; bar.setAttribute('aria-valuemax', Math.floor(D())); bar.setAttribute('aria-valuenow', Math.floor(t)); bar.setAttribute('aria-valuetext', mmss(t) + ' จาก ' + mmss(D())); }
+    function loop() { if (!dragging) paint(v.currentTime); if (!v.paused) raf = requestAnimationFrame(loop); }
+    function wake(stay) { Rt.classList.remove('idle'); clearTimeout(hideT); if (!stay && !v.paused) hideT = setTimeout(function () { if (!dragging && !v.paused && !Rt.querySelector(':focus-visible')) Rt.classList.add('idle'); }, 2600); }
+    function sleep() { if (!v.paused && !dragging) { clearTimeout(hideT); Rt.classList.add('idle'); } }
+    function state() { var p = v.paused; Rt.classList.toggle('paused', p); big.innerHTML = v.ended ? SV.replay : p ? SV.play : SV.pause; big.setAttribute('aria-label', v.ended ? 'เล่นอีกครั้ง' : p ? 'เล่น' : 'หยุดชั่วคราว'); cancelAnimationFrame(raf); if (p) { paint(v.currentTime); wake(true); } else { raf = requestAnimationFrame(loop); wake(); } }
+    function toggle() { if (v.paused || v.ended) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); }
+    function skip(d) { var t = Math.max(0, Math.min(D() - .2, v.currentTime + d)); try { v.currentTime = t; } catch (e) {} paint(t); touchedAt = 0; }
+    function flash(side, d) { var el = q('.vskip.' + side); el._n = el.classList.contains('on') ? (el._n || 0) + Math.abs(d) : Math.abs(d); el.querySelector('b').textContent = (side === 'l' ? '« ' : '') + el._n + ' วินาที' + (side === 'r' ? ' »' : ''); el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('on'); }, 650); }
+    function fs() {
+      if (document.fullscreenEnabled || document.webkitFullscreenEnabled) {
+        if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        else { var f = Rt.requestFullscreen || Rt.webkitRequestFullscreen; if (f) { var r = f.call(Rt); if (r && r.then) r.then(function () { try { screen.orientation.lock('landscape').catch(function () {}); } catch (e) {} }, function () {}); } }
+      } else if (v.webkitEnterFullscreen) { try { v.webkitEnterFullscreen(); } catch (e) {} }
+    }
+    function rate(r) { v.playbackRate = r; sb.textContent = (r === 1 ? '1' : String(r)) + '×'; sb.setAttribute('aria-label', 'ความเร็ว ' + r + ' เท่า'); }
+    rate(S.get('rate', 1));
+    // taps on the picture
+    vt.addEventListener('pointerdown', function (e) { ptype = e.pointerType; });
+    vt.addEventListener('click', function (e) {
+      if (ptype === 'mouse' || !ptype) { toggle(); return; }
+      var r = Rt.getBoundingClientRect(), px = e.clientX - r.left, side = px < r.width * .36 ? 'l' : px > r.width * .64 ? 'r' : 'c', now = Date.now();
+      if (side !== 'c' && side === last.s && now - last.t < 320) { clearTimeout(tapT); var d = side === 'l' ? -10 : 10; skip(d); flash(side, d); last.t = now; wake(); return; }
+      last = { t: now, s: side }; clearTimeout(tapT);
+      tapT = setTimeout(function () { if (Rt.classList.contains('idle')) wake(); else if (!v.paused) sleep(); }, side === 'c' ? 0 : 280);
+    });
+    vt.addEventListener('dblclick', function () { if (ptype === 'mouse') fs(); });
+    Rt.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') wake(); });
+    Rt.addEventListener('mouseleave', function () { sleep(); tip.hidden = true; });
+    // buttons
+    Rt.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-k]'); if (!b || !Rt.contains(b)) return; var k = b.dataset.k;
+      if (k === 'p') toggle(); else if (k === 'b') skip(-10); else if (k === 'f') skip(10);
+      else if (k === 'm') v.muted = !v.muted; else if (k === 'fs') fs();
+      else if (k === 's') { var r = RATES[(RATES.indexOf(v.playbackRate) + 1) % RATES.length]; rate(r); S.set('rate', r); toast('ความเร็ว ' + r + '×'); }
+      else if (k === 'retry') { er.hidden = true; v.load(); toggle(); }
+      wake();
+    });
+    // scrubbing
+    function ratio(e) { var r = track.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); }
+    function showTip(p) { var t = p * D(), i = chAt(t); tip.innerHTML = (i >= 0 ? '<small>' + esc(chs[i].title) + '</small>' : '') + mmss(t); tip.hidden = false; var w = bar.clientWidth, h = tip.offsetWidth / 2; tip.style.left = Math.max(h, Math.min(w - h, p * w)) + 'px'; }
+    bar.addEventListener('pointerdown', function (e) { dragging = true; Rt.classList.add('drag'); try { bar.setPointerCapture(e.pointerId); } catch (_) {} var p = ratio(e); paint(p * D()); showTip(p); wake(true); e.preventDefault(); });
+    bar.addEventListener('pointermove', function (e) { var p = ratio(e); if (dragging) { paint(p * D()); showTip(p); } else if (e.pointerType === 'mouse') showTip(p); });
+    function endDrag(e, seek) { if (!dragging) return; dragging = false; Rt.classList.remove('drag'); tip.hidden = true; if (seek) { try { v.currentTime = ratio(e) * D(); } catch (_) {} touchedAt = 0; } wake(); }
+    bar.addEventListener('pointerup', function (e) { endDrag(e, true); });
+    bar.addEventListener('pointercancel', function (e) { endDrag(e, false); paint(v.currentTime); });
+    bar.addEventListener('pointerleave', function () { if (!dragging) tip.hidden = true; });
+    // keyboard
+    Rt.addEventListener('keydown', function (e) {
+      var k = e.key, onBtn = e.target.closest && e.target.closest('button');
+      if ((k === ' ' || k === 'Enter') && onBtn) return;
+      var act = { ' ': 'p', k: 'p', K: 'p', j: -10, l: 10, ArrowLeft: -5, ArrowRight: 5, m: 'm', M: 'm', f: 'fs', F: 'fs', Home: 'home', End: 'end' }[k];
+      if (act == null) return; e.preventDefault();
+      if (act === 'p') toggle(); else if (act === 'm') v.muted = !v.muted; else if (act === 'fs') fs();
+      else if (act === 'home') skip(-1e6); else if (act === 'end') skip(1e6); else { skip(act); flash(act < 0 ? 'l' : 'r', act); }
+      wake();
+    });
+    // media state
+    ['play', 'pause', 'ended'].forEach(function (ev) { v.addEventListener(ev, state); });
+    v.addEventListener('waiting', function () { Rt.classList.add('wait'); ld.hidden = false; });
+    ['playing', 'canplay', 'seeked'].forEach(function (ev) { v.addEventListener(ev, function () { Rt.classList.remove('wait'); ld.hidden = true; if (v.paused) paint(v.currentTime); }); });
+    v.addEventListener('progress', function () { try { var b = v.buffered; if (b.length) buf.style.width = Math.min(100, b.end(b.length - 1) / D() * 100) + '%'; } catch (e) {} });
+    v.addEventListener('loadedmetadata', function () { td.textContent = mmss(D()); [].forEach.call(track.querySelectorAll('.vtk'), function (t) { t.remove(); }); track.insertAdjacentHTML('beforeend', ticks()); rate(S.get('rate', 1)); paint(v.currentTime); });
+    v.addEventListener('volumechange', function () { mb.innerHTML = v.muted ? SV.mute : SV.vol; mb.setAttribute('aria-label', v.muted ? 'เปิดเสียง' : 'ปิดเสียง'); });
+    v.addEventListener('error', function () { er.hidden = false; Rt.classList.remove('wait'); ld.hidden = true; });
+    state();
   }
   function seekTo(t) {
     if (!cur) return; var v = player.querySelector('video');
@@ -418,7 +579,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
     var last = -1, lastC = -1, wrote = 0;
     v.addEventListener('timeupdate', function () {
       var x = cur; if (!x) return; var ct = v.currentTime;
-      if (ct > (prog[x.id] || 0)) { prog[x.id] = ct; if (Date.now() - wrote > 3000) { wrote = Date.now(); S.set('prog', prog); paintProg(); } }
+      pos[x.id] = ct; if (ct > (prog[x.id] || 0)) prog[x.id] = ct; if (Date.now() - wrote > 3000) { wrote = Date.now(); S.set('prog', prog); S.set('pos', pos); paintProg(); }
       if (!x.lines) return; var t2 = ct + .15, li = -1, ci = -1;
       x.lines.forEach(function (l, i) { if (l.t <= t2) li = i; });
       (x.chapters || []).forEach(function (c, i) { if (c.t <= t2) ci = i; });
@@ -428,12 +589,12 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
       if (ci !== lastC) { lastC = ci; [].forEach.call(document.querySelectorAll('.chi'), function (b, i) { b.classList.toggle('on', i === ci); b.classList.toggle('done', (prog[x.id] || 0) >= ((x.chapters[i + 1] || {}).t || durSec(x.dur)) - 1); });
         var cc = $('cc'); if (cc) { [].forEach.call(cc.children, function (b, i) { b.classList.toggle('on', i === ci); }); var cb = cc.children[ci]; if (cb) cc.scrollTo({ left: Math.max(0, cb.offsetLeft - 12), behavior: 'smooth' }); } }
     });
-    v.addEventListener('ended', function () { if (cur) { prog[cur.id] = durSec(cur.dur) || v.duration; S.set('prog', prog); paintProg(); renderNext(cur); } });
-    v.addEventListener('pause', function () { S.set('prog', prog); });
+    v.addEventListener('ended', function () { if (cur) { prog[cur.id] = durSec(cur.dur) || v.duration; pos[cur.id] = 0; S.set('prog', prog); S.set('pos', pos); paintProg(); renderNext(cur); } });
+    v.addEventListener('pause', function () { S.set('prog', prog); S.set('pos', pos); paintProg(); });
   }
   function pct(x) { var D = durSec(x.dur); return D ? Math.min(100, Math.round((prog[x.id] || 0) / D * 100)) : 0; }
   function paintProg() { if (!cur) return; var p = pct(cur), el = $('prog'); if (el) { el.hidden = !p; el.querySelector('i').style.width = p + '%'; el.querySelector('span').textContent = p >= 95 ? 'ดูจบแล้ว' : 'ดูแล้ว ' + p + '%'; } var go = $('go'); if (go) go.lastChild.textContent = goLabel(cur); }
-  function goLabel(x) { var at = prog[x.id] || 0, D = durSec(x.dur); return at > 5 && (!D || at < D - 5) ? 'เรียนต่อจาก ' + mmss(at) : at >= D - 5 && D ? 'ดูอีกครั้ง' : 'เริ่มเรียน'; }
+  function goLabel(x) { var at = pos[x.id] || 0, D = durSec(x.dur); return at > 5 && (!D || at < D - 5) ? 'เรียนต่อจาก ' + mmss(at) : D && (prog[x.id] || 0) >= D - 5 ? 'ดูอีกครั้ง' : 'เริ่มเรียน'; }
   // ---------- hero ----------
   function renderHero(x) {
     var nGl = (x._gl || []).length, ch = (x.chapters || []).length, isSaved = saved.indexOf(x.id) >= 0;
