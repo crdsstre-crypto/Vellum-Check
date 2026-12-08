@@ -431,6 +431,24 @@ svg.stk.hdr{width:22px;height:22px;filter:none}
  .ep svg.stk{position:absolute;right:10px;top:10px;width:40px;height:40px}
  .rc .ic svg.stk{width:42px;height:42px}
 }
+
+/* swipe hint for episode cards (mobile only) */
+.eps-nav{display:none}
+@media (max-width:767px){
+ .eps{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 44px),transparent)}
+ .path.at-start .eps{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+ .path.at-end .eps{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px);mask-image:linear-gradient(90deg,transparent 0,#000 16px)}
+ .eps-nav{display:flex;align-items:center;gap:10px;padding:0 12px 12px}
+ .eps-b{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln);color:var(--iv);transition:opacity .2s,background .2s}
+ .eps-b:active{background:var(--sf2)}
+ .eps-b:disabled{opacity:.3}
+ .eps-b svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+ .eps-mid{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+ .eps-tip{font-size:12.5px;color:var(--mu)}
+ .eps-dots{display:flex;gap:6px}
+ .eps-dots i{width:6px;height:6px;border-radius:3px;background:rgba(240,233,216,.2);transition:width .25s var(--ease),background .25s}
+ .eps-dots i.on{width:16px;background:var(--gd)}
+}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -817,13 +835,23 @@ svg.stk.hdr{width:22px;height:22px;filter:none}
         if (c) rows.push('<li><button class="ep pat' + ((n - 1) % 7) + (c === x ? ' cur' : '') + '" type="button" data-goclip="' + esc(c.id) + '"><span class="n">' + n + '</span>' + (STK[EPSTK[(n - 1) % 7]] || '') + '<span><b>' + esc(c.title) + '</b><br><small>' + esc(c.dur || '') + ' นาที</small></span><span class="pill">' + (c === x ? 'กำลังดู' : pct(c) >= 90 ? 'ดูแล้ว' : 'ดู') + '</span></button></li>');
         else if (u) rows.push('<li><div class="ep soon pat' + ((n - 1) % 7) + '"><span class="n">' + n + '</span>' + (STK[EPSTK[(n - 1) % 7]] || '') + '<span><b>' + esc(u.title) + '</b></span><span class="pill">เร็ว ๆ นี้</span></div></li>'); }
       var R = 18, C = 2 * Math.PI * R;
-      h += '<div class="path"><div class="path-h"><svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="' + R + '" fill="none" stroke="rgba(240,233,216,.1)" stroke-width="4"/><circle cx="23" cy="23" r="' + R + '" fill="none" stroke="#D8B45A" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + (C * P / 100) + ' ' + C + '" transform="rotate(-90 23 23)"/><text x="23" y="27.5" text-anchor="middle" font-size="12" font-weight="700" fill="#F0E9D8" font-family="IBM Plex Sans Thai">' + done + '/' + tot + '</text></svg><div><b>' + esc(S0.full || x.pl) + '</b><small>ดูจบแล้ว ' + done + ' จาก ' + tot + ' ตอน · ตอนใหม่ทยอยลงทุกสัปดาห์</small></div></div><ol class="eps">' + rows.join('') + '</ol></div>';
+      h += '<div class="path"><div class="path-h"><svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="' + R + '" fill="none" stroke="rgba(240,233,216,.1)" stroke-width="4"/><circle cx="23" cy="23" r="' + R + '" fill="none" stroke="#D8B45A" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + (C * P / 100) + ' ' + C + '" transform="rotate(-90 23 23)"/><text x="23" y="27.5" text-anchor="middle" font-size="12" font-weight="700" fill="#F0E9D8" font-family="IBM Plex Sans Thai">' + done + '/' + tot + '</text></svg><div><b>' + esc(S0.full || x.pl) + '</b><small>ดูจบแล้ว ' + done + ' จาก ' + tot + ' ตอน · ตอนใหม่ทยอยลงทุกสัปดาห์</small></div></div><ol class="eps">' + rows.join('') + '</ol><div class="eps-nav"><button type="button" class="eps-b" data-d="-1" aria-label="ตอนก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="eps-mid"><span class="eps-tip">ปัดซ้าย-ขวาเพื่อดูตอนอื่น</span><span class="eps-dots">' + rows.map(function () { return '<i></i>'; }).join('') + '</span></div><button type="button" class="eps-b" data-d="1" aria-label="ตอนถัดไป"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>';
     }
     h += '<div class="res">' + (cta ? '<a class="rc p rp0" href="' + esc(cta.href) + '"><span class="ic">' + STK.book + '</span><span><b>' + esc(cta.label) + '</b><span>ตัวบทจริงจากคลังกฎหมายของ Vellum</span></span></a>' : '') +
       '<a class="rc rp1" href="/#checkCard"><span class="ic">' + STK.check + '</span><span><b>ตรวจสัญญาของฉัน</b><span>วางสัญญาแล้วดูข้อที่ควรระวังก่อนเซ็น</span></span></a>' +
       '<a class="rc rp2" href="/guide"><span class="ic">' + STK.learn + '</span><span><b>Vellum เรียนรู้</b><span>คู่มือสัญญาใกล้ตัวแบบอ่านง่าย</span></span></a></div>';
     el.innerHTML = h; el.hidden = false;
     var eps = el.querySelector('.eps'), ce = el.querySelector('.ep.cur'); if (eps && ce && eps.scrollWidth > eps.clientWidth) eps.scrollLeft = Math.max(0, ce.parentNode.offsetLeft - 14);
+    if (eps) {
+      var nav = el.querySelector('.eps-nav'), dots = [].slice.call(el.querySelectorAll('.eps-dots i')), bs = el.querySelectorAll('.eps-b'), tip = el.querySelector('.eps-tip'), path = el.querySelector('.path');
+      var paint = function () { var L0 = eps.scrollLeft, W0 = eps.clientWidth, mx = eps.scrollWidth - W0;
+        [].forEach.call(eps.children, function (li, i) { var a = li.offsetLeft - 14, b = a + li.offsetWidth; if (dots[i]) dots[i].classList.toggle('on', b > L0 + 20 && a < L0 + W0 - 20); });
+        bs[0].disabled = L0 < 4; bs[1].disabled = L0 > mx - 4; path.classList.toggle('at-end', L0 > mx - 4); path.classList.toggle('at-start', L0 < 4); };
+      var moved = S.get('swiped', 0); if (moved && tip) tip.textContent = 'ตอนทั้งหมดในเส้นทางนี้';
+      eps.addEventListener('scroll', function () { paint(); if (!moved && Math.abs(eps.scrollLeft - (ce ? ce.parentNode.offsetLeft - 14 : 0)) > 30) { moved = 1; S.set('swiped', 1); } }, { passive: true });
+      nav.addEventListener('click', function (e) { var b = e.target.closest('.eps-b'); if (!b) return; var w = (eps.children[0] || {}).offsetWidth || 180; eps.scrollBy({ left: (+b.dataset.d) * (w + 10), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+      requestAnimationFrame(paint); addEventListener('resize', paint);
+    }
     el.onclick = function (e) { var b = e.target.closest('[data-goclip]'); if (b) { var c = byId(b.dataset.goclip); if (c && c !== cur) show(c, true); } };
   }
   // ---------- list ----------
