@@ -382,7 +382,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
  .ep{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;min-height:128px;padding:12px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln)}
  .ep.cur{box-shadow:inset 0 0 0 1.5px rgba(216,180,90,.6);background:linear-gradient(180deg,rgba(216,180,90,.1),var(--bg))}
  .ep .n{width:26px;height:26px;font-size:12px}
- .ep>span:nth-child(2){display:block;flex:1}
+ .ep>span:not(.n):not(.pill){display:block;flex:1;padding-top:6px}
  .ep b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;line-height:1.45}
  .ep br,.ep small{display:none}
  .ep .pill{font-size:11px;padding:2px 8px}
@@ -401,6 +401,35 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
  .ig img{width:48px;height:36px}
  .ig li+li:before{left:66px}
  .disc{font-size:12px}
+}
+
+/* stickers + patterned boxes */
+svg.stk{display:block;width:40px;height:40px;flex:none;overflow:visible;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+svg.stk.hdr{width:22px;height:22px;filter:none}
+.rc .ic{background:none;width:auto;height:auto}
+.rc .ic svg.stk{width:46px;height:46px;transition:transform .25s var(--ease)}
+.rc:hover .ic svg.stk{transform:rotate(-6deg) scale(1.06)}
+.rc{position:relative;overflow:hidden;isolation:isolate}
+.rc:before{content:"";position:absolute;inset:0;z-index:-1;opacity:1;pointer-events:none}
+.rp0:before{background:radial-gradient(rgba(216,180,90,.22) 1.3px,transparent 1.8px) 0 0/13px 13px}
+.rp1:before{background:repeating-linear-gradient(180deg,transparent 0 13px,rgba(127,162,255,.12) 13px 14px),linear-gradient(90deg,transparent 18px,rgba(243,154,142,.18) 18px 19.5px,transparent 19.5px)}
+.rp2:before{background:conic-gradient(from 45deg,rgba(185,154,242,.1) 25%,transparent 0 50%,rgba(185,154,242,.1) 0 75%,transparent 0) 0 0/18px 18px}
+.ep{position:relative;overflow:hidden;isolation:isolate}
+.ep:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.ep svg.stk{width:34px;height:34px}
+.pat0:before{background:radial-gradient(rgba(127,162,255,.2) 1.2px,transparent 1.7px) 0 0/12px 12px}
+.pat1:before{background:repeating-linear-gradient(45deg,rgba(95,202,168,.1) 0 5px,transparent 5px 13px)}
+.pat2:before{background:linear-gradient(rgba(216,180,90,.1) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(216,180,90,.1) 1px,transparent 1px) 0 0/14px 14px}
+.pat3:before{background:repeating-radial-gradient(circle at 100% 0,rgba(185,154,242,.14) 0 2px,transparent 2px 13px)}
+.pat4:before{background:conic-gradient(from 45deg,rgba(243,154,142,.1) 25%,transparent 0 50%,rgba(243,154,142,.1) 0 75%,transparent 0) 0 0/16px 16px}
+.pat5:before{background:linear-gradient(135deg,rgba(242,193,78,.12) 25%,transparent 25%) -8px 0/16px 16px,linear-gradient(225deg,rgba(242,193,78,.12) 25%,transparent 25%) -8px 0/16px 16px}
+.pat6:before{background:repeating-radial-gradient(circle at 50% 130%,rgba(127,212,255,.13) 0 2px,transparent 2px 12px)}
+.ep.soon svg.stk{opacity:.55;filter:grayscale(.5)}
+@media (min-width:768px){.eps{display:grid;gap:6px;padding:0 10px 10px}.ep{grid-template-columns:34px 40px minmax(0,1fr) auto;border-radius:12px;box-shadow:inset 0 0 0 1px var(--ln);background:rgba(11,13,18,.35)}.ep:before{opacity:.55}.ep.cur{box-shadow:inset 0 0 0 1.5px rgba(216,180,90,.55);background:rgba(216,180,90,.06)}.ep.cur:before{opacity:1}.ep.soon .stk{opacity:.5}}
+@media (max-width:767px){
+ .ep{padding:12px 12px 12px}
+ .ep svg.stk{position:absolute;right:10px;top:10px;width:40px;height:40px}
+ .rc .ic svg.stk{width:42px;height:42px}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -456,6 +485,25 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
     pro: '<path d="M3 7h6l2 2h10v10H3z"/><path d="M12 12v4M10 14h4"/>',
     off: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20M9 9h6M9 12h4"/>'
   };
+
+  // ---------- hand-drawn stickers (ink outline, flat colour) ----------
+  var SI = 'stroke="#2a1d14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  function stk(inner, cls) { return '<svg class="stk' + (cls ? ' ' + cls : '') + '" viewBox="0 0 64 64" aria-hidden="true">' + inner + '</svg>'; }
+  function scl(x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')" fill="none" stroke="#c99a3a" stroke-width="' + (2.2 / k).toFixed(1) + '" stroke-linecap="round"><path d="M0 -10v20M-9 -6h18M-9 -6l-4 8h8zM9 -6l-4 8h8zM-5 10h10"/></g>'; }
+  var STK = {
+    book: stk('<ellipse cx="32" cy="57" rx="24" ry="3.5" fill="#000" opacity=".25"/><path d="M4 49q14-6 28 3 14-9 28-3v5q-14-5-28 4-14-9-28-4z" fill="#9e3b2e" ' + SI + '/><path d="M7 17q13-6 25 2v32q-12-8-25-2z" fill="#fbf3df" ' + SI + '/><path d="M57 17q-13-6-25 2v32q12-8 25-2z" fill="#fbf3df" ' + SI + '/><path d="M12 25q8-3 15 1M12 31q8-3 15 1M12 37q8-3 15 1" stroke="#c9bba0" stroke-width="2.4" fill="none" stroke-linecap="round"/>' + scl(45, 33, .9) + '<path d="M50 14v12l3-3 3 3V12" fill="#d8b45a" ' + SI + '/>'),
+    check: stk('<ellipse cx="30" cy="58" rx="22" ry="3.5" fill="#000" opacity=".25"/><g transform="rotate(-6 28 30)"><rect x="10" y="8" width="34" height="44" rx="4" fill="#fffaf0" ' + SI + '/><path d="M16 17h22M16 24h22M16 31h14" stroke="#c9bba0" stroke-width="2.6" stroke-linecap="round"/><path d="M16 42q4-5 7 0t7-1" stroke="#2f5a8a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><circle cx="42" cy="38" r="11" fill="#cfe8ff" ' + SI + '/><path d="M38 34l7 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/><path d="M50 46l7 7" stroke="#2a1d14" stroke-width="7" stroke-linecap="round"/><path d="M50 46l7 7" stroke="#b8673f" stroke-width="3.5" stroke-linecap="round"/><circle cx="16" cy="48" r="7" fill="#d8b45a" ' + SI + '/><path d="M13 48l2 2 4-4" stroke="#2a1d14" stroke-width="2.2" fill="none" stroke-linecap="round"/>'),
+    learn: stk('<ellipse cx="32" cy="58" rx="24" ry="3.5" fill="#000" opacity=".25"/><rect x="10" y="40" width="44" height="13" rx="3" fill="#2a4f7a" ' + SI + '/><path d="M14 44h30" stroke="#fbf3df" stroke-width="4" stroke-linecap="round"/><path d="M20 30v8q12 6 24 0v-8" fill="#2f3440" ' + SI + '/><path d="M4 22L32 11l28 11-28 11z" fill="#3b4150" ' + SI + '/><path d="M9 22L32 13" stroke="#5a6070" stroke-width="2.5" stroke-linecap="round"/><path d="M32 22q14 2 17 12" stroke="#d8b45a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32" cy="22" r="3" fill="#d8b45a" ' + SI + '/><path d="M46 33h6l-1 8h-4z" fill="#d8b45a" ' + SI + '/>'),
+    mark: stk('<path d="M18 6h28v50l-14-10-14 10z" fill="#d8b45a" ' + SI + '/><path d="M23 10v34" stroke="#fff3c4" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M38 18l2 4 4.5.6-3.2 3.1.8 4.4-4.1-2.1-4 2.1.8-4.4-3.3-3.1 4.6-.6z" fill="#fffaf0" stroke="#2a1d14" stroke-width="2" stroke-linejoin="round"/>', 'hdr'),
+    brief: stk('<ellipse cx="32" cy="57" rx="24" ry="3.5" fill="#000" opacity=".25"/><path d="M24 18v-5h16v5" fill="none" ' + SI + '/><rect x="8" y="18" width="48" height="34" rx="6" fill="#b8673f" ' + SI + '/><path d="M8 30h48" ' + SI + '/><rect x="27" y="26" width="10" height="8" rx="2" fill="#d8b45a" ' + SI + '/><path d="M13 22h14" stroke="#e8a070" stroke-width="3" stroke-linecap="round"/>'),
+    books: stk('<ellipse cx="32" cy="58" rx="24" ry="3.5" fill="#000" opacity=".25"/><rect x="9" y="42" width="46" height="12" rx="3" fill="#9e3b2e" ' + SI + '/><rect x="13" y="30" width="40" height="12" rx="3" fill="#2a4f7a" ' + SI + '/><rect x="10" y="18" width="42" height="12" rx="3" fill="#3f6b47" ' + SI + '/><path d="M44 18v12M47 30v12M48 42v12" stroke="#d8b45a" stroke-width="3"/><path d="M16 22h18" stroke="#8fc29a" stroke-width="2.5" stroke-linecap="round"/>'),
+    code: stk('<ellipse cx="32" cy="58" rx="22" ry="3.5" fill="#000" opacity=".25"/><rect x="16" y="8" width="32" height="46" rx="4" fill="#fbf3df" ' + SI + '/><rect x="12" y="6" width="32" height="48" rx="4" fill="#3f6b47" ' + SI + '/><path d="M18 12v38" stroke="#2a1d14" stroke-width="2" opacity=".5"/><path d="M22 14h16M22 46h16" stroke="#d8b45a" stroke-width="3"/><rect x="21" y="22" width="18" height="16" rx="2" fill="#fbf3df" ' + SI + '/>' + scl(30, 30, .55)),
+    read: stk('<ellipse cx="32" cy="58" rx="22" ry="3.5" fill="#000" opacity=".25"/><rect x="8" y="8" width="36" height="46" rx="4" fill="#fffaf0" ' + SI + '/><path d="M14 18h24M14 25h24M14 32h18M14 39h22" stroke="#c9bba0" stroke-width="2.6" stroke-linecap="round"/><rect x="13" y="22" width="22" height="6" rx="2" fill="#ffe36b" opacity=".85"/><circle cx="42" cy="36" r="11" fill="#cfe8ff" fill-opacity=".85" ' + SI + '/><path d="M50 44l7 7" stroke="#2a1d14" stroke-width="7" stroke-linecap="round"/><path d="M50 44l7 7" stroke="#6a3f62" stroke-width="3.5" stroke-linecap="round"/>'),
+    gavel: stk('<ellipse cx="32" cy="58" rx="24" ry="3.5" fill="#000" opacity=".25"/><rect x="8" y="46" width="30" height="8" rx="3" fill="#8a5a32" ' + SI + '/><g transform="rotate(-35 32 28)"><rect x="18" y="14" width="26" height="14" rx="4" fill="#a8744a" ' + SI + '/><path d="M24 14v14M38 14v14" stroke="#d8b45a" stroke-width="3"/><path d="M31 28v26" stroke="#2a1d14" stroke-width="8" stroke-linecap="round"/><path d="M31 28v26" stroke="#c08a52" stroke-width="4" stroke-linecap="round"/></g>'),
+    card: stk('<ellipse cx="32" cy="57" rx="24" ry="3.5" fill="#000" opacity=".25"/><rect x="6" y="14" width="52" height="36" rx="5" fill="#fbf3df" ' + SI + '/><rect x="6" y="14" width="52" height="9" rx="4" fill="#9e3b2e" ' + SI + '/><rect x="12" y="28" width="14" height="17" rx="2" fill="#cfe8ff" ' + SI + '/><circle cx="19" cy="34" r="3" fill="#2a1d14"/><path d="M31 31h20M31 37h20M31 43h12" stroke="#c9bba0" stroke-width="2.6" stroke-linecap="round"/><circle cx="50" cy="44" r="5" fill="#d8b45a" ' + SI + '/>'),
+    cap: stk('<ellipse cx="32" cy="57" rx="22" ry="3.5" fill="#000" opacity=".25"/><path d="M18 30v12q14 8 28 0v-12" fill="#2f3440" ' + SI + '/><path d="M3 24L32 12l29 12-29 12z" fill="#3b4150" ' + SI + '/><path d="M8 24L32 14" stroke="#5a6070" stroke-width="2.5" stroke-linecap="round"/><path d="M32 24q15 2 18 13" stroke="#d8b45a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32" cy="24" r="3" fill="#d8b45a" ' + SI + '/><path d="M47 36h6l-1 9h-4z" fill="#d8b45a" ' + SI + '/><path d="M12 10l1.5 3 3 .4-2.2 2 .6 3-2.9-1.5-2.8 1.5.5-3-2.2-2 3-.4z" fill="#ffd84d" stroke="#2a1d14" stroke-width="1.6"/>')
+  };
+  var EPSTK = ['brief', 'books', 'code', 'read', 'gavel', 'card', 'cap'];
   function ic(k) { return '<svg class="i" viewBox="0 0 24 24">' + ICO[k] + '</svg>'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function plain(s) { return String(s || '').replace(/[“”"]/g, ''); }
@@ -766,14 +814,14 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
       var done = eps.filter(function (c) { return pct(c) >= 90; }).length, tot = S0.total || eps.length, P = Math.round(done / tot * 100);
       var have = {}; eps.forEach(function (c) { have[c.ep] = c; });
       var rows = []; for (var n = 1; n <= tot; n++) { var c = have[n], u = (S0.upcoming || []).filter(function (q) { return q.ep === n; })[0];
-        if (c) rows.push('<li><button class="ep' + (c === x ? ' cur' : '') + '" type="button" data-goclip="' + esc(c.id) + '"><span class="n">' + n + '</span><span><b>' + esc(c.title) + '</b><br><small>' + esc(c.dur || '') + ' นาที</small></span><span class="pill">' + (c === x ? 'กำลังดู' : pct(c) >= 90 ? 'ดูแล้ว' : 'ดู') + '</span></button></li>');
-        else if (u) rows.push('<li><div class="ep soon"><span class="n">' + n + '</span><span><b>' + esc(u.title) + '</b></span><span class="pill">เร็ว ๆ นี้</span></div></li>'); }
+        if (c) rows.push('<li><button class="ep pat' + ((n - 1) % 7) + (c === x ? ' cur' : '') + '" type="button" data-goclip="' + esc(c.id) + '"><span class="n">' + n + '</span>' + (STK[EPSTK[(n - 1) % 7]] || '') + '<span><b>' + esc(c.title) + '</b><br><small>' + esc(c.dur || '') + ' นาที</small></span><span class="pill">' + (c === x ? 'กำลังดู' : pct(c) >= 90 ? 'ดูแล้ว' : 'ดู') + '</span></button></li>');
+        else if (u) rows.push('<li><div class="ep soon pat' + ((n - 1) % 7) + '"><span class="n">' + n + '</span>' + (STK[EPSTK[(n - 1) % 7]] || '') + '<span><b>' + esc(u.title) + '</b></span><span class="pill">เร็ว ๆ นี้</span></div></li>'); }
       var R = 18, C = 2 * Math.PI * R;
       h += '<div class="path"><div class="path-h"><svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="' + R + '" fill="none" stroke="rgba(240,233,216,.1)" stroke-width="4"/><circle cx="23" cy="23" r="' + R + '" fill="none" stroke="#D8B45A" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + (C * P / 100) + ' ' + C + '" transform="rotate(-90 23 23)"/><text x="23" y="27.5" text-anchor="middle" font-size="12" font-weight="700" fill="#F0E9D8" font-family="IBM Plex Sans Thai">' + done + '/' + tot + '</text></svg><div><b>' + esc(S0.full || x.pl) + '</b><small>ดูจบแล้ว ' + done + ' จาก ' + tot + ' ตอน · ตอนใหม่ทยอยลงทุกสัปดาห์</small></div></div><ol class="eps">' + rows.join('') + '</ol></div>';
     }
-    h += '<div class="res">' + (cta ? '<a class="rc p" href="' + esc(cta.href) + '"><span class="ic">' + ic('book') + '</span><span><b>' + esc(cta.label) + '</b><span>ตัวบทจริงจากคลังกฎหมายของ Vellum</span></span></a>' : '') +
-      '<a class="rc" href="/#checkCard"><span class="ic">' + ic('check') + '</span><span><b>ตรวจสัญญาของฉัน</b><span>วางสัญญาแล้วดูข้อที่ควรระวังก่อนเซ็น</span></span></a>' +
-      '<a class="rc" href="/guide"><span class="ic">' + ic('guide') + '</span><span><b>Vellum เรียนรู้</b><span>คู่มือสัญญาใกล้ตัวแบบอ่านง่าย</span></span></a></div>';
+    h += '<div class="res">' + (cta ? '<a class="rc p rp0" href="' + esc(cta.href) + '"><span class="ic">' + STK.book + '</span><span><b>' + esc(cta.label) + '</b><span>ตัวบทจริงจากคลังกฎหมายของ Vellum</span></span></a>' : '') +
+      '<a class="rc rp1" href="/#checkCard"><span class="ic">' + STK.check + '</span><span><b>ตรวจสัญญาของฉัน</b><span>วางสัญญาแล้วดูข้อที่ควรระวังก่อนเซ็น</span></span></a>' +
+      '<a class="rc rp2" href="/guide"><span class="ic">' + STK.learn + '</span><span><b>Vellum เรียนรู้</b><span>คู่มือสัญญาใกล้ตัวแบบอ่านง่าย</span></span></a></div>';
     el.innerHTML = h; el.hidden = false;
     var eps = el.querySelector('.eps'), ce = el.querySelector('.ep.cur'); if (eps && ce && eps.scrollWidth > eps.clientWidth) eps.scrollLeft = Math.max(0, ce.parentNode.offsetLeft - 14);
     el.onclick = function (e) { var b = e.target.closest('[data-goclip]'); if (b) { var c = byId(b.dataset.goclip); if (c && c !== cur) show(c, true); } };
@@ -817,7 +865,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
   function empty(msg) {
     $('lay').innerHTML = '<div class="empty"><h1>' + (msg || 'คลิปแรกกำลังมา') + '</h1><p>ระหว่างนี้อ่านคู่มือหรือค้นกฎหมายก่อนได้</p><div class="cta"><a class="btn gold" href="/guide">Vellum เรียนรู้</a><a class="btn ghost" href="/library">คลังกฎหมาย</a></div></div>';
   }
-  $('savedBtn').addEventListener('click', openSaved);
+  $('savedBtn').addEventListener('click', openSaved); $('savedBtn').firstElementChild.outerHTML = STK.mark;
   savedCount();
   var qt = /[?&]t=(\d+)/.exec(location.search); if (qt) pendT = +qt[1];
   Promise.all([fetch('/clips.json?v=23').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=10').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
