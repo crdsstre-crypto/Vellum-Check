@@ -281,7 +281,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   function empty() {
     document.getElementById('wrap').innerHTML = '<div class="empty"><h1>คลิปแรกกำลังมา</h1><p>ระหว่างนี้อ่านคู่มือหรือค้นกฎหมายก่อนได้</p><div class="acts"><a class="btn p" href="/guide">Vellum เรียนรู้</a><a class="btn" href="/library">คลังกฎหมาย</a></div></div>';
   }
-  Promise.all([fetch('/clips.json?v=18').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=5').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) { var d = rr[0]; glLoad(rr[1]);
+  Promise.all([fetch('/clips.json?v=18').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=6').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) { var d = rr[0]; glLoad(rr[1]);
     clips = (d && d.clips || []).filter(function (x) { return x && x.id && (x.src || x.yt || x.page); });
     if (!clips.length) return empty();
     document.getElementById('cnt').textContent = '· ' + clips.length + ' คลิป';
