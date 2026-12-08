@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}body{width:1280px;height:720px;overflow:hidden;font-family:Loma,sans-serif;background:#111}
+.L{position:absolute;inset:0}.bg{filter:blur(5px) saturate(1.25) brightness(.9);inset:-20px}
+.t1,.t2{position:absolute;right:46px;text-align:right;font-weight:700;line-height:1.05;paint-order:stroke fill}
+.t1{top:70px;font-size:124px;color:#ffd84d;-webkit-text-stroke:14px #1a120c}
+.t2{top:228px;font-size:74px;color:#fff;-webkit-text-stroke:11px #1a120c}
+.pill{position:absolute;right:50px;top:24px;background:#d9b45a;color:#1a120c;font-weight:700;font-size:28px;border-radius:999px;padding:4px 20px 8px;border:4px solid #1a120c}
+.tag{position:absolute;font-weight:700;font-size:24px;color:#1a120c;background:#f7efdc;border:3px solid #1a120c;border-radius:10px;padding:2px 10px 5px;transform:translateX(-50%);white-space:nowrap}
+.brand{position:absolute;left:26px;top:22px;display:flex;align-items:center;gap:10px;color:#f7efdc;font-weight:700;font-size:26px;text-shadow:0 2px 4px #000}
+.brand i{width:66px;height:66px;border-radius:50%;background:#f7efdc;border:4px solid #d9b45a;overflow:hidden;display:block}
+</style></head><body>
+<div class="L bg" id="bg"></div><div class="L" id="fg"></div>
+<div class="pill">เส้นทางสู่ทนาย · EP.2</div><div class="t1">เรียนนิติฯ 4 ปี</div><div class="t2">เรียนอะไรบ้าง?</div>
+<div class="brand"><i id="bi"></i>Vellum คลิป</div>
+<div id="tags"></div>
+<script src="mascot.js"></script>
+<script>var INK='#3a2a12';var COL={law:'#7fa2ff',jud:'#b99af2',pro:'#f39a8e',off:'#5fcaa8'};var INKc='#2a1d14';var IK='stroke="#2a1d14" stroke-width="3" stroke-linejoin="round"';
+function L(id,stops){return '<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">'+stops.map(function(s,i){return '<stop offset="'+(i/(stops.length-1))+'" stop-color="'+s+'"/>'}).join('')+'</linearGradient>'}
+function RG(id,c,o){return '<radialGradient id="'+id+'"><stop offset="0" stop-color="'+c+'" stop-opacity="'+o+'"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>'}
+function back(x){var c=1.6;x=x<0?0:x>1?1:x;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}function K(x){return x<0?0:x>1?1:x}function eo(x){x=K(x);return 1-Math.pow(1-x,3)}</script>
+<script src="helpers.js"></script><script src="bg2.js"></script><script src="mtalk.js"></script><script src="chars.js"></script><script src="fx2.js"></script><script src="ep2fx.js"></script>
+<script>
+var SV=function(x){return '<svg viewBox="0 0 1280 720" width="1280" height="720" style="position:absolute;left:20px;top:20px">'+x+'</svg>'};
+document.getElementById('bg').innerHTML=SV(hallBg());
+var g='<defs>'+RG('gl','#ffd27a',.8)+RG('gl3','#fff2b8',1)+'<linearGradient id="dk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0a1a" stop-opacity=".05"/><stop offset=".5" stop-color="#0d0a1a" stop-opacity=".45"/><stop offset="1" stop-color="#0d0a1a" stop-opacity=".7"/></linearGradient><linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".5"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs>';
+g+='<rect width="1280" height="720" fill="url(#dk)"/><ellipse cx="300" cy="430" rx="430" ry="380" fill="url(#gl)"/>';
+// light rays from the goal
+for(var r=0;r<9;r++){var a0=Math.PI*(.62+r*.075);g+='<path d="M1130 330L'+(1130+Math.cos(a0)*1200).toFixed(0)+' '+(330+Math.sin(a0)*1200).toFixed(0)+'L'+(1130+Math.cos(a0+.035)*1200).toFixed(0)+' '+(330+Math.sin(a0+.035)*1200).toFixed(0)+'Z" fill="url(#ray)" opacity=".55"/>'}
+g+='<circle cx="1130" cy="340" r="190" fill="url(#gl3)"/>';
+// book staircase ปี 1 → ปี 4
+var Y=[['ปี 1','#9e3b2e'],['ปี 2','#2a4f7a'],['ปี 3','#3f6b47'],['ปี 4','#6a3f62']];var SUB=['พื้นฐาน','ชีวิตจริง','ในศาล','มองกว้าง'];
+g+='<ellipse cx="900" cy="712" rx="420" ry="22" fill="#000" opacity=".35"/>';
+var SW=172;for(var col=0;col<4;col++){for(var lvl=0;lvl<=col;lvl++){var bx=548+col*SW,bh=66,by=702-(lvl+1)*bh,isTop=lvl===col;g+=book2(bx,by,SW+4,bh,isTop?Y[col][1]:shade(Y[col][1],-.12),isTop?Y[col][0]:'')}}
+// graduation cap + diploma on top step
+SUB.forEach(function(s,i){g+='<text x="'+(548+i*172+88)+'" y="'+(702-(i+1)*66-14)+'" text-anchor="middle" font-family="Loma" font-weight="700" font-size="26" fill="#fff3c4" stroke="#1a120c" stroke-width="7" paint-order="stroke">'+s+'</text>'});
+var cx=1158,cy=356;g+='<g transform="translate('+cx+' '+cy+') rotate(-8) scale(.82)"><ellipse cx="0" cy="22" rx="80" ry="12" fill="#000" opacity=".3"/><path d="M-46 -6v26q46 22 92 0v-26z" fill="#2a1d14" stroke="#1a120c" stroke-width="4"/><path d="M-96 -18L0 -58L96 -18L0 22Z" fill="#2f3440" stroke="#1a120c" stroke-width="4"/><path d="M-80 -20L0 -52" stroke="#5a6070" stroke-width="5"/><circle cx="0" cy="-18" r="7" fill="#e6c46a" stroke="#1a120c" stroke-width="3"/><path d="M0 -18Q60 -6 70 30" stroke="#e6c46a" stroke-width="6" fill="none"/><path d="M62 30h16l-2 30h-12z" fill="#e6c46a" stroke="#1a120c" stroke-width="3"/></g>';
+
+[[1232,300,20],[1060,300,14],[1250,420,11],[1075,395,10]].forEach(function(s,j){g+=star5(s[0],s[1],s[2],j%2?'#fff':'#ffd84d',j*15)});
+g+=human({outfit:'student',hair:'bob',hairC:'#3a2418',lash:1,expr:'happy',mouth:2,gaze:1,pose:'open',x:280,y:1150,s:1.25});
+[].forEach(function(q){g+='<g transform="translate('+q[0]+' '+q[1]+') scale('+q[2]+') rotate(12)"><text x="0" y="0" font-size="110" font-weight="700" font-family="Loma" fill="'+q[3]+'" stroke="#1a120c" stroke-width="10" paint-order="stroke" text-anchor="middle">?</text></g>'});
+document.getElementById('fg').innerHTML='<svg viewBox="0 0 1280 720" width="1280" height="720">'+g+'</svg>';
+document.getElementById('tags').innerHTML='';var mm=document.createElement('div');mm.style.cssText='position:absolute;left:742px;top:368px;transform:rotate(-6deg)';mm.innerHTML=mbody('cheer','none','',140).replace('<g class="vf"></g>','<g class="vf">'+face('happy',1,'happy')+'</g>');document.body.appendChild(mm);
+document.getElementById('bi').innerHTML=mbody('wave','none','',90).replace('<g class="vf"></g>','<g class="vf">'+face('happy',0,'happy')+'</g>');
+</script></body></html>

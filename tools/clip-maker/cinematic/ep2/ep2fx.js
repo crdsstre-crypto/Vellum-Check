@@ -79,7 +79,7 @@ function book2(x,y,w,h,c,title,id){var d=shade(c,-.35),l=shade(c,.18),pg=Math.ro
   '<rect x="'+x+'" y="'+y+'" width="'+(w*.2)+'" height="'+(h-pg+2)+'" rx="5" fill="'+d+'" stroke="#2a1d14" stroke-width="2.5"/>'+
   '<rect x="'+(x+w*.2-2)+'" y="'+y+'" width="'+(w*.8-6)+'" height="'+(h-pg)+'" rx="3" fill="'+c+'" stroke="#2a1d14" stroke-width="2.5"/><rect x="'+(x+w*.2+2)+'" y="'+(y+3)+'" width="'+(w*.8-14)+'" height="'+((h-pg)*.32)+'" fill="'+l+'" opacity=".55"/>'+
   '<path d="M'+(x+w*.06)+' '+(y+4)+'V'+(y+h-pg-2)+'M'+(x+w*.14)+' '+(y+4)+'V'+(y+h-pg-2)+'" stroke="#e6c46a" stroke-width="3"/>'+
-  '<rect x="'+(x+w*.36)+'" y="'+(y+(h-pg)*.18)+'" width="'+(w*.5)+'" height="'+((h-pg)*.64)+'" rx="3" fill="#f7efdc" stroke="#e6c46a" stroke-width="2"/>'+
+  (title===''?'':'<rect x="'+(x+w*.36)+'" y="'+(y+(h-pg)*.18)+'" width="'+(w*.5)+'" height="'+((h-pg)*.64)+'" rx="3" fill="#f7efdc" stroke="#e6c46a" stroke-width="2"/>')+
   (title?'<text x="'+(x+w*.61)+'" y="'+(y+(h-pg)*.5+h*.14)+'" text-anchor="middle" '+TX+' font-size="'+Math.round(h*.36)+'" fill="#2a1d14">'+title+'</text>':'')+'</g>'}
 function bookStack(x,y,n,seed,sc){sc=sc||1;var o='<ellipse cx="'+x+'" cy="'+(y+4)+'" rx="'+(130*sc)+'" ry="'+(10*sc)+'" fill="#000" opacity=".22"/>',ti=['ประมวลแพ่ง','ประมวลอาญา','รัฐธรรมนูญ','วิ.แพ่ง','วิ.อาญา','ที่ดิน','ภาษีอากร','ครอบครัว'],yy=y;
  for(var i=0;i<n;i++){var k=i+seed,w=(232-(k*19)%44)*sc,h=(44+(k*7)%12)*sc,xx=x-w/2+(((k*23)%22)-11)*sc;yy-=h;o+=book2(xx,yy,w,h,BKC[k%BKC.length],ti[k%ti.length])}

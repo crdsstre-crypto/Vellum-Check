@@ -788,7 +788,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
   $('savedBtn').addEventListener('click', openSaved);
   savedCount();
   var qt = /[?&]t=(\d+)/.exec(location.search); if (qt) pendT = +qt[1];
-  Promise.all([fetch('/clips.json?v=21').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=8').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
+  Promise.all([fetch('/clips.json?v=22').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=8').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
     var d = rr[0]; glLoad(rr[1]); series = d.series || {};
     clips = (d && d.clips || []).filter(function (x) { return x && x.id && (x.src || x.yt || x.page); });
     if (!clips.length) return empty();
