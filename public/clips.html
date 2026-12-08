@@ -411,21 +411,21 @@ svg.stk.hdr{width:22px;height:22px;filter:none}
 .rc:hover .ic svg.stk{transform:rotate(-6deg) scale(1.06)}
 .rc{position:relative;overflow:hidden;isolation:isolate}
 .rc:before{content:"";position:absolute;inset:0;z-index:-1;opacity:1;pointer-events:none}
-.rp0:before{background:radial-gradient(rgba(216,180,90,.22) 1.3px,transparent 1.8px) 0 0/13px 13px}
-.rp1:before{background:repeating-linear-gradient(180deg,transparent 0 13px,rgba(127,162,255,.12) 13px 14px),linear-gradient(90deg,transparent 18px,rgba(243,154,142,.18) 18px 19.5px,transparent 19.5px)}
-.rp2:before{background:conic-gradient(from 45deg,rgba(185,154,242,.1) 25%,transparent 0 50%,rgba(185,154,242,.1) 0 75%,transparent 0) 0 0/18px 18px}
+.rp0:before{background:radial-gradient(120% 90% at 0% 0%,rgba(216,180,90,.16),transparent 60%)}
+.rp1:before{background:radial-gradient(120% 90% at 0% 0%,rgba(127,162,255,.13),transparent 60%)}
+.rp2:before{background:radial-gradient(120% 90% at 0% 0%,rgba(185,154,242,.13),transparent 60%)}
 .ep{position:relative;overflow:hidden;isolation:isolate}
 .ep:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 .ep svg.stk{width:34px;height:34px}
-.pat0:before{background:radial-gradient(rgba(127,162,255,.2) 1.2px,transparent 1.7px) 0 0/12px 12px}
-.pat1:before{background:repeating-linear-gradient(45deg,rgba(95,202,168,.1) 0 5px,transparent 5px 13px)}
-.pat2:before{background:linear-gradient(rgba(216,180,90,.1) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(216,180,90,.1) 1px,transparent 1px) 0 0/14px 14px}
-.pat3:before{background:repeating-radial-gradient(circle at 100% 0,rgba(185,154,242,.14) 0 2px,transparent 2px 13px)}
-.pat4:before{background:conic-gradient(from 45deg,rgba(243,154,142,.1) 25%,transparent 0 50%,rgba(243,154,142,.1) 0 75%,transparent 0) 0 0/16px 16px}
-.pat5:before{background:linear-gradient(135deg,rgba(242,193,78,.12) 25%,transparent 25%) -8px 0/16px 16px,linear-gradient(225deg,rgba(242,193,78,.12) 25%,transparent 25%) -8px 0/16px 16px}
-.pat6:before{background:repeating-radial-gradient(circle at 50% 130%,rgba(127,212,255,.13) 0 2px,transparent 2px 12px)}
+.pat0:before{background:radial-gradient(110% 80% at 100% 0%,rgba(184,103,63,.16),transparent 62%)}
+.pat1:before{background:radial-gradient(110% 80% at 100% 0%,rgba(95,202,168,.13),transparent 62%)}
+.pat2:before{background:radial-gradient(110% 80% at 100% 0%,rgba(216,180,90,.13),transparent 62%)}
+.pat3:before{background:radial-gradient(110% 80% at 100% 0%,rgba(185,154,242,.13),transparent 62%)}
+.pat4:before{background:radial-gradient(110% 80% at 100% 0%,rgba(243,154,142,.13),transparent 62%)}
+.pat5:before{background:radial-gradient(110% 80% at 100% 0%,rgba(242,193,78,.12),transparent 62%)}
+.pat6:before{background:radial-gradient(110% 80% at 100% 0%,rgba(127,212,255,.12),transparent 62%)}
 .ep.soon svg.stk{opacity:.55;filter:grayscale(.5)}
-@media (min-width:768px){.eps{display:grid;gap:6px;padding:0 10px 10px}.ep{grid-template-columns:34px 40px minmax(0,1fr) auto;border-radius:12px;box-shadow:inset 0 0 0 1px var(--ln);background:rgba(11,13,18,.35)}.ep:before{opacity:.55}.ep.cur{box-shadow:inset 0 0 0 1.5px rgba(216,180,90,.55);background:rgba(216,180,90,.06)}.ep.cur:before{opacity:1}.ep.soon .stk{opacity:.5}}
+@media (min-width:768px){.eps{display:grid;gap:6px;padding:0 10px 10px}.ep{grid-template-columns:34px 40px minmax(0,1fr) auto;border-radius:12px;box-shadow:inset 0 0 0 1px var(--ln);background:rgba(11,13,18,.35)}.ep:before{opacity:1}.ep.cur{box-shadow:inset 0 0 0 1.5px rgba(216,180,90,.55);background:rgba(216,180,90,.06)}.ep.cur:before{opacity:1}.ep.soon .stk{opacity:.5}}
 @media (max-width:767px){
  .ep{padding:12px 12px 12px}
  .ep svg.stk{position:absolute;right:10px;top:10px;width:40px;height:40px}
