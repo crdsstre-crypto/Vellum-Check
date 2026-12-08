@@ -322,8 +322,8 @@
       "tag": "ความรู้",
       "pl": "เส้นทางสู่ทนาย",
       "ep": 3,
-      "src": "/guide-media/ep3-law-codes.mp4?v=2",
-      "poster": "/guide-media/ep3-law-codes.jpg?v=2",
+      "src": "/guide-media/ep3-law-codes.mp4?v=3",
+      "poster": "/guide-media/ep3-law-codes.jpg?v=3",
       "ratio": "16/9",
       "dur": "2:33",
       "cta": {
@@ -335,37 +335,37 @@
           "t": 0,
           "title": "เปิดเรื่อง",
           "sub": "ฝนปีหนึ่งไปซื้อประมวลกฎหมาย",
-          "img": "/guide-media/chap/ep3-law-codes-0.jpg?v=2"
+          "img": "/guide-media/chap/ep3-law-codes-0.jpg?v=3"
         },
         {
           "t": 19.8,
           "title": "ฉบับพิเศษ · รัฐธรรมนูญ",
           "sub": "กฎหมายสูงสุด อื่น ๆ ขัดหรือแย้งไม่ได้",
-          "img": "/guide-media/chap/ep3-law-codes-1.jpg?v=2"
+          "img": "/guide-media/chap/ep3-law-codes-1.jpg?v=3"
         },
         {
           "t": 31.0,
           "title": "เล่ม 1 · ป.พ.พ.",
           "sub": "6 บรรพ เรื่องระหว่างคนกับคน",
-          "img": "/guide-media/chap/ep3-law-codes-2.jpg?v=2"
+          "img": "/guide-media/chap/ep3-law-codes-2.jpg?v=3"
         },
         {
           "t": 57.1,
           "title": "เล่ม 2 · ป.อ.",
           "sub": "3 ภาค และลหุโทษตามมาตรา 102",
-          "img": "/guide-media/chap/ep3-law-codes-3.jpg?v=2"
+          "img": "/guide-media/chap/ep3-law-codes-3.jpg?v=3"
         },
         {
           "t": 89.4,
           "title": "เล่ม 3–4 · ป.วิ.แพ่ง ป.วิ.อาญา",
           "sub": "ขั้นตอนในศาล ฟ้อง สืบพยาน พิพากษา",
-          "img": "/guide-media/chap/ep3-law-codes-4.jpg?v=2"
+          "img": "/guide-media/chap/ep3-law-codes-4.jpg?v=3"
         },
         {
           "t": 111.1,
           "title": "จำง่าย + เคล็ดลับ",
           "sub": "จับคู่ 4 เล่ม และวิธีเริ่มอ่าน",
-          "img": "/guide-media/chap/ep3-law-codes-5.jpg?v=2"
+          "img": "/guide-media/chap/ep3-law-codes-5.jpg?v=3"
         }
       ],
       "lines": [
