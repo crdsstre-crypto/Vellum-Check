@@ -51,7 +51,7 @@ function steps(title,arr,ts){return '<div class="steps"'+(ts?' data-ts="'+ts.joi
 var SUM3=[[BK3.con,'★','รัฐธรรมนูญ','กฎหมายสูงสุด'],[BK3.civ,'1','ป.พ.พ.','คนกับคน · 6 บรรพ'],[BK3.cri,'2','ป.อ.','ความผิดและโทษ · 3 ภาค'],[BK3.cpr,'3·4','ป.วิ.แพ่ง · ป.วิ.อาญา','ขั้นตอนในศาล']];
 function fade(lt,a,b){return lt<a?1:1-K((lt-a)/(b||.3))}
 var SH=[
- {d:5,bg:copyBg(),blur:.4,grade:'morning',ch:[['fon',{x:760,y:700,s:.52,pose:'hold',prop:'paper',expr:'neutral',gaze:-1}]],fg:copyFg(),caps:[{vo:'v1',parts:['สัปดาห์แรกของปีหนึ่ง…','อาจารย์สั่งให้ทุกคนไปซื้อ “ประมวลกฎหมาย”'],at:.6}],cards:[[data('เส้นทางสู่ทนาย · EP.3','ฝน','ปี 1 · สัปดาห์แรก'),1,'up','left:0;top:-470px']],tr:'fade'},
+ {d:5,bg:copyBg(),blur:.4,grade:'morning',ch:[['fon',{x:760,y:700,s:.52,pose:'hold',prop:'paper',expr:'neutral',gaze:-1}]],fg:copyFg(),caps:[{vo:'v1',parts:['สัปดาห์แรกของปีหนึ่ง…','อาจารย์สั่งให้ทุกคนไปซื้อ “ประมวลกฎหมาย”'],at:.6}],cards:[[data('เส้นทางสู่ทนาย · EP.3','ฝน','ปี 1 · สัปดาห์แรก'),1,'up','']],tr:'fade'},
  {d:4,bg:copyBg(),blur:6,grade:'warm',ch:[['fon',{x:640,y:2190,s:2.6,expr:'surprise',gaze:1}]],fg:copyFg(),fgBlur:7,caps:[{vo:'v2',who:'fon',parts:['“ประมวลกฎหมายมีกี่เล่มกันแน่…”','“แล้วต้องรู้เล่มไหนก่อน?”'],at:.3}],tr:'fade'},
  {d:8,bg:copyBg(),blur:4,grade:'warm',m:{x:90,y:250,s:230,at:.3},caps:[{vo:'v3',who:'m',parts:['“เริ่มจาก 4 ประมวลหลัก…”','“กับอีก 1 ฉบับพิเศษครับ!”','“ส่วน พ.ร.บ. อื่น ๆ ยังมีอีกเยอะ”','“ค่อย ๆ เรียนทีหลัง”'],at:.7}],
   ins:function(lt,s){var c=s.caps[0].st;return fourPlusOne(lt,[c+.1,c+1.75,c+3.95])},sfx:[[.3,'pop'],['c0+0.1','tick'],['c0+0.38','tick'],['c0+0.66','tick'],['c0+0.94','tick'],['c0+1.75','thump'],['c0+3.95','paper']]},
@@ -67,12 +67,12 @@ var SH=[
  {d:14,bg:audBg(),blur:.5,grade:'warm',fg:audFg(),fgBlur:1.5,caps:[{vo:'v9',parts:['เล่มที่สอง…','ประมวลกฎหมายอาญา หรือ ป.อ.'],at:.6},{vo:'v10',parts:['บอกว่าการกระทำแบบไหนเป็นความผิด และมีโทษอะไร','แบ่งเป็น 3 ภาค…','บทบัญญัติทั่วไป · ความผิด · ลหุโทษ']}],
   cards:[[booktab(2,'ป.อ.','ประมวลกฎหมายอาญา',BK3.cri),'c0+0.0','slide'],[steps('ป.อ. แบ่งเป็น 3 ภาค',['ภาค 1 · บทบัญญัติทั่วไป','ภาค 2 · ความผิด','ภาค 3 · ลหุโทษ'],[1.65,3.25,4.15]),'c1+3.8','steps','left:650px;top:96px;width:500px']],
   ins:function(lt,s){var c0=s.caps[0].st,c1=s.caps[1].st,o=screenBook(lt,c0+1.35,BK3.cri,['ป.อ.'],'',470);var f=fade(lt,c1+3.6);
-   [['การกระทำแบบไหนผิด?',c1+.1,190],['มีโทษอะไร?',c1+2.45,270]].forEach(function(q){var p=lt-q[1];if(p<0||f<=0)return;var a=popS(p,.4);o+='<g opacity="'+(K(p/.15)*f).toFixed(2)+'" transform="translate(800 '+q[2]+') scale('+Math.max(.02,a).toFixed(3)+')"><rect x="-150" y="-34" width="300" height="56" rx="14" fill="#fff8e8" '+IKs+'/>'+txt(0,6,q[0],28,BK3.cri)+'</g>'});return o},
+   o+=qCard(lt,c1+.1,850,200,'การกระทำแบบไหนผิด?',crimeIcon(),-6,f)+qCard(lt,c1+2.45,850,340,'มีโทษอะไร?',penaltyIcon(),5,f);return o},
   sfx:[['c0+1.35','thump'],['c1+0.1','pop'],['c1+2.45','pop']],tr:'fade'},
  {d:4,bg:audBg(),blur:4,grade:'warm',ch:[['fon',{x:760,y:1060,s:1.05,pose:'talk',expr:'worry',gaze:-1}]],fg:audFg(),fgBlur:8,caps:[{vo:'v11',who:'fon',parts:['“ลหุโทษ…”','“คือความผิดเล็ก ๆ ใช่ไหมคะ?”'],at:.4}],tr:'fade'},
  {d:14,bg:audBg(),blur:4.5,grade:'warm',ch:[['prof',{x:330,y:1960,s:2.3,pose:'talk',expr:'neutral',gaze:1}]],caps:[{vo:'v12',who:'prof',parts:['“เป็นความผิดที่โทษเบาครับ…”','“คือจำคุกไม่เกินหนึ่งเดือน”','“หรือปรับไม่เกินหนึ่งหมื่นบาท”','“หรือทั้งจำทั้งปรับ…”','“เบาก็จริง แต่ยังเป็นความผิดอาญานะครับ”'],at:.4}],
   cards:[[steps('ป.อ. มาตรา 102 · ลหุโทษ',['จำคุกไม่เกิน 1 เดือน','หรือ ปรับไม่เกิน 10,000 บาท','หรือ ทั้งจำทั้งปรับ'],[.45,2.6,4.65]),'c0+1.9','steps','left:690px;top:100px;width:520px']],
-  ins:function(lt,s){var c=s.caps[0].st;return stamp(lt,c+10.7,950,450,'ยังเป็นความผิดอาญา','#b5523b',-5)},sfx:[['c0+10.7','thump']]},
+  ins:function(lt,s){var c=s.caps[0].st;return seal(lt,c+10.6,890,452,'ยังเป็นความผิดอาญา','#b5523b','warn',-4)},sfx:[['c0+10.7','thump']]},
  {d:7,bg:procBg(),blur:0,grade:'none',caps:[{vo:'v13',parts:['เล่มที่สามและสี่…','ประมวลกฎหมายวิธีพิจารณาความแพ่ง','และวิธีพิจารณาความอาญา'],at:.6}],cards:[[booktab('3·4','ป.วิ.แพ่ง · ป.วิ.อาญา','วิธีพิจารณาความแพ่ง / ความอาญา',BK3.cpr),'c0+0.0','slide']],
   ins:function(lt,s){var c=s.caps[0].st;return twoBooks(lt,c+1.8,c+4.5)},sfx:[['c0+1.8','thump'],['c0+4.5','thump']],tr:'fade'},
  {d:14,bg:procBg(),blur:0,grade:'none',caps:[{vo:'v14',parts:['สองเล่มนี้ไม่ได้บอกว่าใครผิด…','แต่บอกขั้นตอนในศาล','ตั้งแต่ฟ้อง สืบพยาน จนถึงพิพากษา…','และคดีอาญาส่วนใหญ่','ตำรวจจะสอบสวนก่อน แล้วอัยการจึงฟ้องศาล'],at:.4}],

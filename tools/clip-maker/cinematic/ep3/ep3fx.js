@@ -194,3 +194,150 @@ function nightBg(){var o='<defs>'+L('ngs',['#1e2a54','#3a3f78','#7a6aa8','#e8a8a
  o+='<g fill="#24304e"><rect x="120" y="360" width="160" height="110"/><path d="M110 360L200 300 290 360z"/><rect x="860" y="330" width="220" height="140"/><path d="M850 330L970 270 1090 330z"/></g>';
  [[150,400],[200,400],[250,400],[890,370],[950,370],[1010,370],[890,420],[1010,420]].forEach(function(w){o+='<rect x="'+w[0]+'" y="'+w[1]+'" width="22" height="26" fill="#ffd88a" opacity=".85"/>'});
  o+='<rect y="560" width="1280" height="160" fill="#3a4a3a"/><path d="M0 560h1280" stroke="#2a1d14" stroke-width="3" opacity=".5"/>'+lampPost(380,600)+lampPost(1180,600)+'<circle cx="380" cy="350" r="70" fill="#fff3c4" opacity=".25"/><circle cx="1180" cy="350" r="70" fill="#fff3c4" opacity=".25"/>';return o}
+
+// ================= v2 (ตามที่ผู้ใช้ทัก 8 ฉาก) =================
+// ---- ต้นไม้พุ่มแน่น: เส้นขอบเฉพาะด้านนอก ----
+function lushTree(x,y,s,c1,c2,c3){c1=c1||'#7cbf6a';c2=c2||'#5c9e52';c3=c3||'#a9dc8c';var C=[[0,-150,66],[-56,-118,50],[56,-116,52],[-30,-192,48],[34,-188,46],[0,-96,44]];
+ var o='<g transform="translate('+x+' '+y+') scale('+s+')"><ellipse cx="0" cy="4" rx="80" ry="12" fill="#000" opacity=".18"/><path d="M-14 4Q-9 -50 -8 -100L8 -100Q10 -50 14 4Z" fill="#9a6a44" '+IKs+'/><path d="M-6 -86Q-26 -104 -40 -110M6 -92Q24 -106 38 -112" stroke="#2a1d14" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M-6 -86Q-26 -104 -40 -110M6 -92Q24 -106 38 -112" stroke="#9a6a44" stroke-width="3.5" stroke-linecap="round" fill="none"/>';
+ C.forEach(function(c){o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="none" stroke="#2a1d14" stroke-width="7"/>'});
+ C.forEach(function(c){o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="'+c1+'"/>'});
+ o+='<path d="M-100 -110Q-60 -70 0 -66Q60 -70 104 -112Q100 -60 50 -56Q0 -40 -50 -56Q-96 -64 -100 -110Z" fill="'+c2+'" opacity=".7"/>';
+ [[-14,-178,22],[-62,-132,16],[40,-206,15],[44,-136,17]].forEach(function(h){o+='<circle cx="'+h[0]+'" cy="'+h[1]+'" r="'+h[2]+'" fill="'+c3+'" opacity=".85"/>'});
+ [[-40,-150],[20,-120],[60,-160],[-10,-210]].forEach(function(q){o+='<path d="M'+q[0]+' '+q[1]+'q6 -8 12 0" fill="none" stroke="#2a1d14" stroke-width="2.5" opacity=".45"/>'});
+ return o+'</g>'}
+function bushRow(x0,x1,y,c1,c2){var o='',x=x0,k=0;var ink='';var fills='';while(x<x1){var r=26+((k*13)%12);ink+='<circle cx="'+x+'" cy="'+(y-r*.6)+'" r="'+r+'" fill="none" stroke="#2a1d14" stroke-width="6"/>';fills+='<circle cx="'+x+'" cy="'+(y-r*.6)+'" r="'+r+'" fill="'+(k%2?c1:c2)+'"/>';x+=r*1.25;k++}
+ o=ink+fills+'<rect x="'+(x0-30)+'" y="'+(y-8)+'" width="'+(x1-x0+60)+'" height="30" fill="'+c2+'"/>';return o}
+function campusHall(x,y){var o='<g transform="translate('+x+' '+y+')"><rect x="-120" y="-96" width="240" height="96" fill="#fbf1e2" '+IKs+'/><path d="M-138 -96L0 -150L138 -96Z" fill="#e48a6a" '+IKs+'/><path d="M-110 -100L0 -142L110 -100" fill="none" stroke="#fff3e0" stroke-width="3" opacity=".7"/><circle cx="0" cy="-116" r="12" fill="#f2c14e" '+IKs+'/>';
+ for(var i=0;i<6;i++)o+='<rect x="'+(-100+i*38)+'" y="-86" width="14" height="80" fill="#ffffff" stroke="#2a1d14" stroke-width="2"/>';
+ return o+'<rect x="-134" y="-6" width="268" height="10" fill="#e8dcc6" stroke="#2a1d14" stroke-width="2"/></g>'}
+function uniGate(){var o='';
+ [[86,'L'],[334,'R']].forEach(function(q){var x=q[0];o+='<rect x="'+(x-22)+'" y="236" width="44" height="214" fill="#fdf3e4" '+IKs+'/><rect x="'+(x-22)+'" y="236" width="12" height="214" fill="#efdcc0"/><rect x="'+(x-30)+'" y="222" width="60" height="18" rx="4" fill="#f2c14e" '+IKs+'/><rect x="'+(x-30)+'" y="440" width="60" height="14" rx="3" fill="#e8d4b4" '+IKs+'/><path d="M'+(x-10)+' 222v-18h20v18" fill="#2a1d14"/><circle cx="'+x+'" cy="194" r="14" fill="#fff6c8" '+IKs+'/><circle cx="'+(x-4)+'" cy="190" r="4" fill="#fff"/>'});
+ o+='<path d="M64 250Q210 150 356 250" fill="none" stroke="#2a1d14" stroke-width="30" stroke-linecap="round"/><path d="M64 250Q210 150 356 250" fill="none" stroke="#c8603f" stroke-width="24" stroke-linecap="round"/><path d="M70 246Q210 154 350 246" fill="none" stroke="#f2c14e" stroke-width="4"/>';
+ o+='<path d="M210 158l10-26 10 26" fill="#f2c14e" '+IKs+'/><rect x="146" y="184" width="128" height="40" rx="8" fill="#fff8e8" '+IKs+'/><rect x="152" y="190" width="116" height="28" rx="5" fill="none" stroke="#c8603f" stroke-width="2"/>'+txt(210,211,'มหาวิทยาลัย',18,'#9a412e');
+ return o}
+function copyBg(){var o='<defs>'+L('cpw',['#fbe9d6','#f3d6bd'])+L('cps',['#8fcff2','#d4eefb','#fff1d6'])+RG('cpl','#fff6d8',.7)+RG('cpsun','#fff4c0',.95)+L('cpro',['#efe2cc','#d9c6a8'])+'</defs><rect width="1280" height="720" fill="url(#cpw)"/>';
+ o+='<clipPath id="cpwin"><rect x="30" y="70" width="380" height="440" rx="10"/></clipPath><g clip-path="url(#cpwin)"><rect x="30" y="70" width="380" height="440" fill="url(#cps)"/><circle cx="340" cy="120" r="90" fill="url(#cpsun)"/>';
+ o+='<g transform="translate(120 112) scale(.45)">'+cloud2(0,0,1)+'</g><g transform="translate(300 160) scale(.32)">'+cloud2(0,0,1)+'</g>';
+ o+=hillsFar(360,'#c6e4b8')+campusHall(210,392)+lushTree(52,430,.62,'#86c472','#5f9f55','#b4e096')+lushTree(372,436,.7);
+ o+='<path d="M150 450L270 450 330 510 90 510Z" fill="url(#cpro)" stroke="#2a1d14" stroke-width="2.5"/><path d="M210 452v56" stroke="#fff8ea" stroke-width="4" stroke-dasharray="10 10"/>';
+ o+=bushRow(30,140,470,'#7cbf6a','#5f9f55')+bushRow(290,420,470,'#7cbf6a','#5f9f55');
+ [[50,452,'#ff8fb0'],[96,446,'#ffd84d'],[316,450,'#fff'],[380,444,'#ff8fb0'],[120,456,'#fff']].forEach(function(f){o+='<circle cx="'+f[0]+'" cy="'+f[1]+'" r="6" fill="'+f[2]+'" stroke="#2a1d14" stroke-width="2"/>'});
+ o+=uniGate()+'<path d="M40 80l110 0-110 160z" fill="#fff" opacity=".22"/><path d="M180 80l40 0-110 160h-40z" fill="#fff" opacity=".14"/></g><rect x="30" y="70" width="380" height="440" rx="10" fill="none" stroke="#2a1d14" stroke-width="5"/><rect x="22" y="506" width="396" height="16" rx="5" fill="#e8d4b4" '+IKs+'/>';
+ o+='<path d="M30 520L410 520 640 720 0 720z" fill="#fff6d8" opacity=".4"/>';
+ o+='<path d="M560 0v20M1100 0v20" stroke="#2a1d14" stroke-width="3"/><rect x="510" y="18" width="640" height="58" rx="12" fill="#2f5a8a" '+IKs+'/>'+txt(830,58,'ถ่ายเอกสาร · เข้าเล่ม · ชีทสรุป',30,'#fff3c4');
+ o+=copier(560,520,1)+copier(790,520,.92);
+ o+='<rect x="930" y="110" width="320" height="410" rx="6" fill="#d9b48a" '+IKs+'/>';
+ [210,320,430].forEach(function(y){o+='<rect x="940" y="'+(y-96)+'" width="300" height="94" fill="#b98f66"/><rect x="930" y="'+y+'" width="320" height="12" fill="#c49a6c" '+IKs+'/>'});
+ var cs=[BK3.civ,BK3.cri,BK3.cpr,BK3.crp];
+ for(var j=0;j<4;j++)o+='<g transform="translate('+(980+j*66)+' 210)"><rect x="-26" y="-88" width="52" height="88" rx="3" fill="'+cs[j]+'" '+IKs+'/><rect x="-18" y="-70" width="36" height="16" rx="2" fill="#f7efdc"/><path d="M-26 -30h52" stroke="#e6c46a" stroke-width="3"/></g>';
+ o+=coilBook(960,320,'#f39a8e','ชีท ปี 1')+coilBook(1070,320,'#7fa2ff','สรุปแพ่ง')+'<rect x="1170" y="236" width="56" height="28" rx="5" fill="#ffd84d" '+IKs+'/>'+txt(1198,256,'ใหม่!',16);
+ o+=sheetPile(960,430,6,'#fbd7a0')+sheetPile(1100,430,4,'#c7e3f6');
+ o+='<circle cx="700" cy="200" r="420" fill="url(#cpl)"/><rect y="520" width="1280" height="200" fill="#d8c3a4"/><rect y="516" width="1280" height="8" fill="#2a1d14" opacity=".45"/>';
+ return o}
+
+// ---- ฉบับพิเศษ: เปิดตัวแบบอลังการ ----
+function confetti3(cx,cy,p,n,seed){var o='',r=seed||7,cs=['#ffd84d','#fff3c4','#f39a8e','#7fa2ff','#5fcaa8','#e6b33a'];if(p<0||p>2)return '';
+ for(var i=0;i<n;i++){r=(r*9301+49297)%233280;var a=r/233280*Math.PI*2;r=(r*9301+49297)%233280;var v=260+r/233280*260;var x=cx+Math.cos(a)*v*p,y=cy+Math.sin(a)*v*p*.8+300*p*p;var f=1-K((p-1.2)/.8);if(f<=0)continue;var c=cs[i%6],rot=(i*47+p*360*(i%2?1:-1))%360;
+  o+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+rot.toFixed(0)+')" opacity="'+f.toFixed(2)+'">'+(i%3===0?'<rect x="-6" y="-3" width="12" height="6" rx="1" fill="'+c+'" stroke="#2a1d14" stroke-width="1.5"/>':i%3===1?'<circle r="4.5" fill="'+c+'" stroke="#2a1d14" stroke-width="1.5"/>':star5(0,0,7,c,0))+'</g>'}return o}
+function ribbon(x,y,w,txt0,c,p){var a=eo(K(p/.35)),ww=w*a;return '<g transform="translate('+x+' '+y+')" opacity="'+K(p/.12).toFixed(2)+'"><path d="M'+(-ww/2-26)+' 6l18 -16v34l-18 -2z" fill="'+shade(c,-.3)+'" '+IKs+'/><path d="M'+(ww/2+26)+' 6l-18 -16v34l18 -2z" fill="'+shade(c,-.3)+'" '+IKs+'/><rect x="'+(-ww/2)+'" y="-22" width="'+ww.toFixed(1)+'" height="44" rx="6" fill="'+c+'" '+IKs+'/>'+(a>.7?txt(0,8,txt0,22,'#2a1d14','middle','opacity="'+K((a-.7)/.3).toFixed(2)+'"'):'')+'</g>'}
+function fourPlusOne0(lt,t){var o='<defs>'+RG('fpg','#ffe9a8',.9)+'<linearGradient id="fpb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c0" stop-opacity=".0"/><stop offset=".35" stop-color="#fff2c0" stop-opacity=".7"/><stop offset="1" stop-color="#fff2c0" stop-opacity=".15"/></linearGradient><linearGradient id="fpr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d0" stop-opacity=".75"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></linearGradient></defs>';
+ o+='<path d="M520 470h740v16H520z" fill="#6a4a2e" '+IKs+'/><path d="M520 486h740v8H520z" fill="#3a2418"/>';
+ var B=[[BK3.civ,['ป.พ.พ.']],[BK3.cri,['ป.อ.']],[BK3.cpr,['ป.วิ.','แพ่ง']],[BK3.crp,['ป.วิ.','อาญา']]];
+ B.forEach(function(b,i){var p=lt-(t[0]+i*.28);if(p<0)return;var x=590+i*124,sc=popS(p);o+='<ellipse cx="'+x+'" cy="474" rx="'+(60*eo(p/.4))+'" ry="7" fill="#000" opacity=".25"/>'+bk(x,470+14*(1-eo(p/.4)),.72*Math.max(.02,sc),b[0],b[1]);
+  if(p<.6)o+=txt(x,250-40*eo(p/.5),String(i+1),44,'#fff8e8','middle','stroke="#2a1d14" stroke-width="6" paint-order="stroke" opacity="'+(1-K(p/.6)).toFixed(2)+'"')});
+ var p=lt-t[1];if(p>=0){var x=1130,cy=340;var dim=K(p/.25)*(1-K((p-2.2)/.6));
+  o+='<rect x="-60" y="-60" width="1400" height="900" fill="#140c08" opacity="'+(.5*dim).toFixed(2)+'"/>';
+  var bm=K(p/.3)*(1-K((p-1.8)/.8));if(bm>0)o+='<path d="M'+(x-50)+' -60H'+(x+50)+'L'+(x+140)+' 480H'+(x-140)+'Z" fill="url(#fpb)" opacity="'+bm.toFixed(2)+'"/>';
+  var rf=K((p-.35)/.3)*(1-K((p-1.4)/1.2));if(rf>0){var rot=12*eo(K((p-.35)/2.4));for(var r=0;r<16;r++){var a=(r/16*360+rot)*Math.PI/180,w=.06,L1=90,L2=520*eo(K((p-.35)/.6));o+='<path d="M'+(x+Math.cos(a-w)*L1).toFixed(1)+' '+(cy+Math.sin(a-w)*L1).toFixed(1)+'L'+(x+Math.cos(a)*L2).toFixed(1)+' '+(cy+Math.sin(a)*L2).toFixed(1)+'L'+(x+Math.cos(a+w)*L1).toFixed(1)+' '+(cy+Math.sin(a+w)*L1).toFixed(1)+'Z" fill="url(#fpr)" opacity="'+(rf*(r%2?.55:.9)).toFixed(2)+'"/>'}}
+  o+='<circle cx="'+x+'" cy="'+cy+'" r="'+(90+120*eo(K(p/1)))+'" fill="url(#fpg)" opacity="'+(.55+.45*(1-K((p-1)/1.2))).toFixed(2)+'"/>';
+  var q=K((p-.15)/.75),dy=200*(1-eo(q)),sc=.92*Math.max(.02,back(q)),rt=-14*(1-back(K((p-.15)/.9)));
+  if(p>=.15){o+='<ellipse cx="'+x+'" cy="474" rx="'+(78*eo(q))+'" ry="8" fill="#000" opacity=".3"/><g transform="rotate('+rt.toFixed(2)+' '+x+' 470)">'+bk(x,470+dy,sc,BK3.con,['รัฐ','ธรรมนูญ'])+'</g>';
+   var sh=K((p-.5)/.7);if(sh>0&&sh<1){var sx2=x-120+260*eo(sh);o+='<clipPath id="fpcl"><rect x="'+(x-78)+'" y="250" width="144" height="222" rx="6"/></clipPath><g clip-path="url(#fpcl)"><path d="M'+(sx2-30)+' 240L'+(sx2+10)+' 240L'+(sx2-60)+' 480L'+(sx2-100)+' 480Z" fill="#fff" opacity=".55"/></g>'}}
+  var w1=p-.85;if(w1>0&&w1<.9){var e1=eo(w1/.9);o+='<ellipse cx="'+x+'" cy="470" rx="'+(60+260*e1)+'" ry="'+(10+40*e1)+'" fill="none" stroke="#ffd84d" stroke-width="'+(8*(1-e1)+1)+'" opacity="'+(1-e1).toFixed(2)+'"/>'}
+  o+=confetti3(x,cy,p-.8,26,11)+sparks(x,cy-20,p-.6,190);
+  if(p>.95)o+=ribbon(x-20,206,190,'+1 ฉบับพิเศษ','#ffd84d',p-.95)}
+ var q2=lt-t[2];if(q2>=0){var a=eo(q2/.5);o+='<g opacity="'+a.toFixed(2)+'" transform="translate(0 '+(20*(1-a)).toFixed(1)+')"><rect x="560" y="506" width="650" height="44" rx="10" fill="#f7efdc" opacity=".95" '+IKs+'/>';
+  for(var k2=0;k2<9;k2++)o+='<rect x="'+(576+k2*22)+'" y="514" width="16" height="28" rx="2" fill="'+['#9a8f80','#b5ab9c','#8a8072'][k2%3]+'" stroke="#2a1d14" stroke-width="1.6"/>';
+  o+=txt(990,537,'+ พ.ร.บ. อื่น ๆ อีกมาก (เรียนทีหลัง)',22,'#5a4630')+'</g>'}
+ return o}
+
+// ---- ตราประทับแบบใหม่ ----
+function sealIcon(kind){if(kind==='no')return '<circle r="22" fill="none" stroke="#fff8ec" stroke-width="7"/><path d="M-15 -15L15 15" stroke="#fff8ec" stroke-width="7" stroke-linecap="round"/>';
+ return '<path d="M0 -24L24 18H-24Z" fill="none" stroke="#fff8ec" stroke-width="6" stroke-linejoin="round"/><path d="M0 -8v12" stroke="#fff8ec" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="12" r="3.6" fill="#fff8ec"/>'}
+function seal(lt,t0,x,y,t,col,kind,rot){var p=lt-t0;if(p<0)return '';var w=pw(t)*31+150,h=100,o='';
+ var d=K(p/.26),sIn=2.3-1.3*d*d,imp=p>.26?p-.26:-1,sx=1,sy=1;if(imp>=0){var b=Math.exp(-imp*9)*Math.cos(imp*28);sx=1+.07*b;sy=1-.09*b;sIn=1}
+ if(imp>=0&&imp<.7){var e=eo(imp/.7);o+='<g transform="translate('+x+' '+y+') rotate('+rot+')"><rect x="'+(-w/2-60*e)+'" y="'+(-h/2-40*e)+'" width="'+(w+120*e)+'" height="'+(h+80*e)+'" rx="'+(24+20*e)+'" fill="none" stroke="'+col+'" stroke-width="'+(6*(1-e)+1)+'" opacity="'+(1-e).toFixed(2)+'"/>';
+  for(var k=0;k<10;k++){var a=k/10*Math.PI*2,r1=w*.42+30*e,r2=r1+40*e;o+='<path d="M'+(Math.cos(a)*r1).toFixed(1)+' '+(Math.sin(a)*r1*.45).toFixed(1)+'L'+(Math.cos(a)*r2).toFixed(1)+' '+(Math.sin(a)*r2*.45).toFixed(1)+'" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" opacity="'+(1-e).toFixed(2)+'"/>'}o+='</g>'}
+ o+='<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+(sIn*sx).toFixed(3)+' '+(sIn*sy).toFixed(3)+')" opacity="'+K(p/.1).toFixed(2)+'">';
+ o+='<rect x="'+(-w/2+6)+'" y="'+(-h/2+8)+'" width="'+w+'" height="'+h+'" rx="20" fill="#000" opacity=".22"/><rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="20" fill="#fff8ec" stroke="'+col+'" stroke-width="7"/><rect x="'+(-w/2+10)+'" y="'+(-h/2+10)+'" width="'+(w-20)+'" height="'+(h-20)+'" rx="13" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-dasharray="7 6"/>';
+ o+='<g transform="translate('+(-w/2+60)+' 0)"><circle r="36" fill="'+col+'" stroke="#2a1d14" stroke-width="3"/>'+sealIcon(kind)+'</g>'+txt(32,17,t,46,col)+'</g>';
+ if(imp>=0){[[-.55,-.7,6],[.6,-.75,5],[.58,.8,7],[-.5,.85,4],[.15,-.95,4]].forEach(function(s){var a=K(imp/.15);o+='<circle cx="'+(x+s[0]*w*.62).toFixed(1)+'" cy="'+(y+s[1]*h*.9).toFixed(1)+'" r="'+(s[2]*a).toFixed(1)+'" fill="'+col+'" opacity=".75"/>'})}
+ return o}
+function pyramid(lt,ts){var o='',T=[['รัฐธรรมนูญ','กฎหมายสูงสุด',BK3.con,'#fff8e8'],['พ.ร.บ. · ประมวลกฎหมาย','',BK3.civ,'#fff8e8'],['พ.ร.ฎ. · กฎกระทรวง','',"#6f8a7a",'#fff8e8']];
+ var cx=520,y0=96,h=136;
+ T.forEach(function(t,i){var p=lt-ts[i];if(p<0)return;var a=eo(p/.45),top=y0+i*h,wt=i===0?0:(i*h)*1.15,wb=((i+1)*h)*1.15,dy=-24*(1-a);
+  var path=i===0?'M'+cx+' '+top+'L'+(cx+wb)+' '+(top+h)+'H'+(cx-wb)+'Z':'M'+(cx-wt)+' '+top+'H'+(cx+wt)+'L'+(cx+wb)+' '+(top+h)+'H'+(cx-wb)+'Z';
+  o+='<g transform="translate(0 '+dy.toFixed(1)+')" opacity="'+K(p/.2).toFixed(2)+'"><path d="'+path+'" fill="'+t[2]+'" '+IKs+'/>';
+  o+=i===0?txt(cx,top+h-34,t[0],30,t[3]):txt(cx,top+h/2+14,t[0],34,t[3]);o+='</g>';
+  if(i===0&&p<1.1)o+=sparks(cx,top+70,p,110)});
+ var p0=lt-ts[0];if(p0>=0){var a0=eo(p0/.4);o+='<g opacity="'+a0.toFixed(2)+'"><path d="M'+(cx+150)+' 150h120" stroke="#f2c14e" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>'+txt(cx+290,160,'สูงสุด',34,'#f2c14e','start')+'</g>'}
+ var p3=lt-ts[3];if(p3>=0){var f=K(p3/.3);o+='<path d="M'+(cx-150)+' 430Q'+(cx-210)+' 330 '+(cx-118)+' 236" fill="none" stroke="#fff3c4" stroke-width="6" stroke-dasharray="3 14" stroke-linecap="round" opacity="'+(.85*f).toFixed(2)+'"/>';
+  var hit=K((p3-.2)/.2);if(hit>0)o+='<g transform="translate('+(cx-118)+' 236)" opacity="'+hit.toFixed(2)+'"><circle r="26" fill="#d0453b" stroke="#2a1d14" stroke-width="3"/><path d="M-10 -10L10 10M10 -10L-10 10" stroke="#fff8ec" stroke-width="6" stroke-linecap="round"/></g>';
+  o+=seal(lt,ts[3]+.3,1000,330,'ขัดไม่ได้','#d0453b','no',-7)}
+ return o}
+
+// ---- 6 บรรพ: แอนิเมชันใหม่ + ไอคอนวาดมือ ----
+function bIcon(i){var I=IKs;if(i===0)return '<circle cx="0" cy="-8" r="9" fill="#f2c9a4" '+I+'/><path d="M-14 14q2-14 14-14t14 14z" fill="#fff8e8" '+I+'/>';
+ if(i===1)return '<ellipse cx="0" cy="8" rx="15" ry="6" fill="#e6b33a" '+I+'/><ellipse cx="0" cy="1" rx="15" ry="6" fill="#f2c14e" '+I+'/><ellipse cx="0" cy="-6" rx="15" ry="6" fill="#ffd84d" '+I+'/>'+txt(0,-2,'฿',11,'#8a5a1a');
+ if(i===2)return '<rect x="-12" y="-15" width="24" height="30" rx="3" fill="#fffdf6" '+I+'/><path d="M-6 -6h12M-6 1h12M-6 8h7" stroke="#b9ad96" stroke-width="2.5"/>';
+ if(i===3)return '<path d="M-15 0L0 -14L15 0V14H-15Z" fill="#fff8e8" '+I+'/><rect x="-4" y="4" width="8" height="10" fill="#b5523b" stroke="#2a1d14" stroke-width="2"/>';
+ if(i===4)return '<path d="M0 14C-22 0 -16 -16 -6 -14C-2 -13 0 -9 0 -8C0 -9 2 -13 6 -14C16 -16 22 0 0 14Z" fill="#ff8fb0" '+I+'/>';
+ return '<rect x="-11" y="-14" width="22" height="28" rx="3" fill="#fffdf6" '+I+'/><path d="M-11 -14q-6 0-6 5t6 5M11 14q6 0 6-5t-6-5" fill="#efe2cf" stroke="#2a1d14" stroke-width="2.5"/>'}
+function sixTabs(lt,ts,hdr){var o='',x0=150,y0=90,W=360,H=440;
+ var a=eo(lt/.55);o+='<g transform="translate('+(-60*(1-a)).toFixed(1)+' 0) rotate('+(-5*(1-a)).toFixed(2)+' 330 300)" opacity="'+K(lt/.25).toFixed(2)+'">';
+ o+='<ellipse cx="'+(x0+W/2)+'" cy="'+(y0+H+18)+'" rx="230" ry="18" fill="#000" opacity=".22"/>';
+ BANP.forEach(function(n,i){var p=lt-ts[i];if(p<0)return;var e=back(K(p/.5)),y=y0+28+i*68+(-14*(1-eo(K(p/.35)))),w=40+520*e,X=x0+W-20;
+  var gl=1-K((p-.2)/1.1);o+='<g>';
+  if(gl>0)o+='<rect x="'+(X-6)+'" y="'+(y-6)+'" width="'+(w+12).toFixed(1)+'" height="68" rx="14" fill="none" stroke="#fff8e0" stroke-width="7" opacity="'+gl.toFixed(2)+'"/>';
+  o+='<rect x="'+X+'" y="'+y+'" width="'+w.toFixed(1)+'" height="56" rx="12" fill="'+BPC[i]+'" '+IKs+'/><rect x="'+(X+8)+'" y="'+(y+5)+'" width="'+Math.max(0,w-16).toFixed(1)+'" height="12" rx="6" fill="#fff" opacity=".35"/>';
+  var nb=popS(p-.1,.35);o+='<g transform="translate('+(X+54)+' '+(y+28)+') scale('+Math.max(.02,nb).toFixed(3)+')"><circle r="19" fill="#fff8e8" stroke="#2a1d14" stroke-width="3"/>'+txt(0,8,String(i+1),22,'#2a1d14')+'</g>';
+  var lw=K((p-.15)/.45);o+='<clipPath id="stc'+i+'"><rect x="'+(X+80)+'" y="'+(y-4)+'" width="'+(330*eo(lw)).toFixed(1)+'" height="64"/></clipPath><g clip-path="url(#stc'+i+')">'+txt(X+86,y+40,n,32,'#2a1d14','start')+'</g>';
+  var ic=popS(p-.3,.4);o+='<g transform="translate('+(X+w-34).toFixed(1)+' '+(y+28)+') scale('+Math.max(.02,ic*1.15).toFixed(3)+')"><circle r="23" fill="#fff8e8" opacity=".9" stroke="#2a1d14" stroke-width="2.5"/>'+bIcon(i)+'</g>';
+  if(p<.7)o+=sparks(X+w,y+28,p-.1,64);o+='</g>'});
+ o+='<rect x="'+(x0+10)+'" y="'+(y0+10)+'" width="'+W+'" height="'+H+'" rx="8" fill="#fbf3df" '+IKs+'/>';
+ o+='<rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" rx="10" fill="'+BK3.civ+'" '+IKs+'/><rect x="'+x0+'" y="'+y0+'" width="44" height="'+H+'" rx="10" fill="'+shade(BK3.civ,-.3)+'"/><rect x="'+(x0+70)+'" y="'+(y0+24)+'" width="'+(W-96)+'" height="'+(H-48)+'" rx="6" fill="none" stroke="#e6c46a" stroke-width="3"/>';
+ o+='<g transform="translate('+(x0+W/2+22)+' '+(y0+110)+')">'+scales(0,0,.45,'#e6c46a')+'</g><rect x="'+(x0+90)+'" y="'+(y0+200)+'" width="'+(W-140)+'" height="120" rx="8" fill="#f7efdc" '+IKs+'/>'+txt(x0+W/2+20,y0+258,'ป.พ.พ.',50)+txt(x0+W/2+20,y0+298,'6 บรรพ',26,'#6a5236');
+ var cnt=BANP.filter(function(_,i){return lt>=ts[i]}).length;if(cnt>0){var pc=lt-ts[cnt-1];var sc=1+.25*Math.exp(-pc*8);o+='<g transform="translate('+(x0+W-8)+' '+(y0+16)+') scale('+sc.toFixed(3)+')"><circle r="26" fill="#ffd84d" stroke="#2a1d14" stroke-width="3"/>'+txt(0,9,cnt+'/6',20,'#2a1d14')+'</g>'}
+ o+='</g>';
+ if(hdr!=null&&lt>=hdr){var q=eo((lt-hdr)/.45);o+='<g opacity="'+q.toFixed(2)+'" transform="translate(0 '+(-12*(1-q)).toFixed(1)+')"><rect x="470" y="22" width="440" height="52" rx="26" fill="#2a1d14"/>'+txt(690,58,'เรื่องระหว่าง “คน” กับ “คน”',27,'#f2c14e')+'</g>'}
+ return o}
+
+// ---- ป.อ.: การ์ดคำถามพร้อมภาพวาด ----
+function crimeIcon(){var I=IKs;return '<circle cx="-6" cy="-26" r="15" fill="#f2c9a4" '+I+'/><path d="M-22 -32q16-16 32 0" fill="#2a1d14"/><rect x="-21" y="-30" width="30" height="7" rx="3" fill="#2a1d14"/><path d="M-26 30q0-34 20-38q20 4 20 38z" fill="#3b3f4a" '+I+'/><path d="M10 -8q34 -6 30 26q-4 22 -30 16z" fill="#c9a77e" '+I+'/><path d="M14 2q8 -4 16 0" stroke="#2a1d14" stroke-width="2.5" fill="none"/>'+txt(26,22,'฿',16,'#6a4a2e')+'<path d="M-38 -38q-6 -10 2 -16M-44 -24q-10 -4 -10 -12" stroke="#2a1d14" stroke-width="3" fill="none" stroke-linecap="round"/>'}
+function penaltyIcon(){var I=IKs;return '<circle cx="-18" cy="-6" r="15" fill="none" stroke="#2a1d14" stroke-width="10"/><circle cx="-18" cy="-6" r="15" fill="none" stroke="#c4ccd6" stroke-width="6"/><circle cx="14" cy="-6" r="15" fill="none" stroke="#2a1d14" stroke-width="10"/><circle cx="14" cy="-6" r="15" fill="none" stroke="#c4ccd6" stroke-width="6"/><path d="M-3 -6h4" stroke="#2a1d14" stroke-width="5"/>'+
+ [0,1,2].map(function(k){return '<ellipse cx="'+(28)+'" cy="'+(28-k*8)+'" rx="16" ry="6" fill="'+['#e6b33a','#f2c14e','#ffd84d'][k]+'" '+I+'/>'}).join('')+txt(28,26,'฿',10,'#8a5a1a')}
+function qCard(lt,t0,x,y,t,ic,rot,f){var p=lt-t0;if(p<0||f<=0)return '';var a=popS(p,.45);return '<g opacity="'+(K(p/.15)*f).toFixed(2)+'" transform="translate('+x+' '+y+') rotate('+(rot*(2-a)).toFixed(2)+') scale('+Math.max(.02,a).toFixed(3)+')"><rect x="-206" y="-56" width="420" height="118" rx="20" fill="#000" opacity=".18" transform="translate(6 8)"/><rect x="-210" y="-60" width="420" height="118" rx="20" fill="#fff8e8" '+IKs+'/><rect x="-198" y="-48" width="96" height="94" rx="14" fill="#f9e3dc" stroke="#2a1d14" stroke-width="2.5"/><g transform="translate(-150 2)">'+ic+'</g>'+txt(52,10,t,25,BK3.cri)+'</g>'}
+
+// ---- ป.วิ. 2 เล่ม: เข้าฉากแบบใหม่ ----
+function puff(x,y,p){if(p<0||p>.7)return '';var e=eo(p/.7),o='';[[-1,0],[1,0],[-.6,-.4],[.6,-.4]].forEach(function(d){o+='<circle cx="'+(x+d[0]*60*e).toFixed(1)+'" cy="'+(y+d[1]*40*e-6).toFixed(1)+'" r="'+(10+10*e).toFixed(1)+'" fill="#fff" stroke="#2a1d14" stroke-width="2" opacity="'+(1-e).toFixed(2)+'"/>'});return o}
+function twoBooks(lt,t0,t1){var o='<defs>'+RG('tbg','#fff6d8',.85)+'</defs><circle cx="640" cy="380" r="'+(200+80*eo(K((lt-t0)/1)))+'" fill="url(#tbg)" opacity="'+K((lt-t0)/.4).toFixed(2)+'"/><path d="M360 520h560v16H360z" fill="#6a4a2e" '+IKs+'/><path d="M360 536h560v8H360z" fill="#3a2418"/>';
+ [[540,BK3.cpr,['ป.วิ.','แพ่ง'],t0,'คดีแพ่ง',-1],[740,BK3.crp,['ป.วิ.','อาญา'],t1,'คดีอาญา',1]].forEach(function(b){var p=lt-b[3];if(p<0)return;var q=K(p/.6),e=eo(q),x=b[0]+b[5]*420*(1-e),y=520-120*Math.sin(Math.PI*q)*(1-q*.3),rt=b[5]*28*(1-back(K(p/.75)));
+  var land=p-.6,sq=land>=0?1-.08*Math.exp(-land*10)*Math.cos(land*30):1;
+  o+='<ellipse cx="'+b[0]+'" cy="524" rx="'+(84*e)+'" ry="9" fill="#000" opacity="'+(.28*e).toFixed(2)+'"/>';
+  o+='<g transform="translate('+x.toFixed(1)+' '+(land>=0?520:y).toFixed(1)+') rotate('+rt.toFixed(2)+') scale('+(2-sq).toFixed(3)+' '+sq.toFixed(3)+') translate('+(-b[0])+' -520)">'+bk(b[0],520,1.15,b[1],b[2])+'</g>';
+  o+=puff(b[0],522,land);
+  var tg=popS(p-.75,.4);if(tg>0)o+='<g transform="translate('+b[0]+' 212) scale('+tg.toFixed(3)+')"><rect x="-70" y="-20" width="140" height="40" rx="20" fill="'+b[1]+'" '+IKs+'/>'+txt(0,9,b[4],22,'#fff8e8')+'</g>';
+  if(land>=0)o+=sparks(b[0],300,land,140)});
+ var pl=lt-t1-.9;if(pl>=0){var a=eo(K(pl/.4));o+='<g opacity="'+a.toFixed(2)+'" transform="translate(640 '+(158-12*(1-a)).toFixed(1)+')"><rect x="-120" y="-24" width="240" height="48" rx="24" fill="#2a1d14"/>'+txt(0,9,'ขั้นตอนในศาล',24,'#f2c14e')+'</g>'}
+ return o}
+
+// ---- ไอคอนขั้นตอนในศาล (วาดใหม่) ----
+PIC={sue:'<path d="M-24 -34h34l14 14v52h-48z" fill="#fffdf6" '+IKs+'/><path d="M10 -34v14h14" fill="#efe2cf" '+IKs+'/><path d="M-14 -16h18M-14 -6h26M-14 4h26M-14 14h16" stroke="#b9ad96" stroke-width="3" stroke-linecap="round"/><circle cx="-2" cy="24" r="0" /><g transform="translate(20 10) rotate(35)"><rect x="-6" y="-30" width="12" height="44" rx="3" fill="#2f5a8a" '+IKs+'/><path d="M-6 14l6 12 6-12z" fill="#f2c14e" '+IKs+'/></g><circle cx="-12" cy="-30" r="0"/>',
+ wit:'<rect x="-30" y="12" width="60" height="26" rx="4" fill="#a8743f" '+IKs+'/><path d="M-30 18h60" stroke="#e6c46a" stroke-width="3"/><circle cx="0" cy="-16" r="14" fill="#f2c9a4" '+IKs+'/><path d="M-14 -22q14-14 28 0" fill="#3a2418"/><path d="M-20 14q2-16 20-16t20 16" fill="#5fcaa8" '+IKs+'/><path d="M16 4l10-30" stroke="#2a1d14" stroke-width="10" stroke-linecap="round"/><path d="M16 4l10-30" stroke="#f2c9a4" stroke-width="6" stroke-linecap="round"/><path d="M-26 -10q-10 -6 -6 -16M-34 -2q-12 0 -14 -8" stroke="#2a1d14" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ jud:'<ellipse cx="-4" cy="26" rx="26" ry="8" fill="#6a4a2e" '+IKs+'/><g transform="translate(4 -6) rotate(-35)"><rect x="-26" y="-14" width="40" height="26" rx="6" fill="#a8743f" '+IKs+'/><rect x="-30" y="-14" width="8" height="26" rx="3" fill="#e6c46a" '+IKs+'/><rect x="10" y="-14" width="8" height="26" rx="3" fill="#e6c46a" '+IKs+'/><rect x="-4" y="10" width="8" height="34" rx="3" fill="#8a5a32" '+IKs+'/></g><path d="M-36 6q-6 -8 0 -16M30 -30q8 -2 12 6" stroke="#2a1d14" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ inv:'<path d="M-30 -10q30 -26 60 0v8h-60z" fill="#2f3f66" '+IKs+'/><rect x="-32" y="-4" width="64" height="9" rx="3" fill="#1f2a48" '+IKs+'/><path d="M0 -24l6 6-6 6-6-6z" fill="#f2c14e" '+IKs+'/><circle cx="-4" cy="20" r="14" fill="#dff1ff" stroke="#2a1d14" stroke-width="4"/><path d="M6 30l12 12" stroke="#2a1d14" stroke-width="8" stroke-linecap="round"/><path d="M6 30l12 12" stroke="#8a5a32" stroke-width="4" stroke-linecap="round"/><path d="M-10 16q4 -6 10 -4" stroke="#fff" stroke-width="3" fill="none"/>',
+ pro:'<circle cx="-4" cy="-20" r="13" fill="#e8b890" '+IKs+'/><path d="M-17 -24q13 -14 26 0" fill="#2b1d14"/><path d="M-26 24q0-30 22-30t22 30z" fill="#3b3f4a" '+IKs+'/><path d="M-4 -6l-6 10 6 18 6-18z" fill="#fff" stroke="#2a1d14" stroke-width="2"/><path d="M-4 0v16" stroke="#8a2f2f" stroke-width="4"/><g transform="translate(20 14) rotate(-8)"><rect x="-12" y="-14" width="26" height="30" rx="3" fill="#e8c27a" '+IKs+'/><path d="M-6 -6h14M-6 2h14" stroke="#9a7a3a" stroke-width="2.5"/></g>'};
+function node(x,y,ic,lab,c,p,small){var s=popS(p,.5);var o='';
+ if(p>0&&p<.8){var e=eo(p/.8);o+='<circle cx="'+x+'" cy="'+y+'" r="'+(62+50*e)+'" fill="none" stroke="'+c+'" stroke-width="'+(8*(1-e)+1)+'" opacity="'+(1-e).toFixed(2)+'"/>'}
+ o+='<g transform="translate('+x+' '+y+') scale('+Math.max(.02,s).toFixed(3)+')"><circle r="66" fill="#000" opacity=".15" transform="translate(4 6)"/><circle r="66" fill="'+c+'" '+IKs+'/><circle r="54" fill="#fff8e8" stroke="#2a1d14" stroke-width="2.5"/><path d="M-40 -26a50 50 0 0 1 44 -26" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/><g transform="scale(1.05)">'+ic+'</g><rect x="-86" y="76" width="172" height="44" rx="14" fill="#2a1d14"/>'+txt(0,107,lab,small?22:26,'#fff8e8')+'</g>';
+ if(p<.6)o+=sparks(x,y,p,90);return o}
