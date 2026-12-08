@@ -4710,3 +4710,13 @@ html body .rk-ach li.is-lock .rk-ai::before { filter: grayscale(.7) drop-shadow(
   body:has(.gd-lay-t.is-mini) .sr-top-btn { right: 29px !important; width: 52px; height: 52px; }
   body:has(.gd-lay-t.is-mini.on) .sr-top-btn { bottom: 92px; }
 }
+
+/* ===== มือถือ: เลื่อนลื่น ไม่จอดำ (2026-12-08) =====
+   การ์ดในหน้ารวมเป็นฉาก SVG ที่ขยับตลอด รวมกันหลายร้อยอนิเมชัน → iPhone Safari หน่วยความจำวาดภาพไม่พอ
+   เลื่อนเร็วแล้วเห็นจอดำ เลื่อนกลับก็หายอีก · มือถือให้ภาพการ์ดนิ่ง และไม่ใส่ filter ที่สร้างเลเยอร์เพิ่ม */
+@media (max-width: 1023.98px) {
+  .gd-lc-img *, .gd-lc-img *::before, .gd-lc-img *::after { animation: none !important; transition: none !important; }
+  html.gd-dark .gd-lc-img, .gd-lc:has(.gd-lcread.done) .gd-lc-img { filter: none !important; }
+  .gd-lc-img.gd-pop { animation: none !important; }
+  .gd-lc { transition: none !important; }
+}

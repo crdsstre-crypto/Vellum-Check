@@ -189,7 +189,7 @@
     // วาดล่วงหน้าตอนเครื่องว่าง ทีละ 4 ใบ → เลื่อนเร็วแค่ไหนรูปก็พร้อมแล้ว
     const idle = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 60));
     const rest = imgs.slice(); const pump = d => { let n = 0; while (rest.length && n < 4 && d.timeRemaining() > 3) { draw(rest.shift()); n++; } if (rest.length) idle(pump); };
-    idle(pump);
+    if (!MOB()) idle(pump);   // มือถือ: ไม่วาดล่วงหน้าทั้งหมด (DOM/หน่วยความจำหนัก → iPhone เลื่อนแล้วจอดำ) วาดเมื่อใกล้จอพอ
   }
 
   // หน้ารวม: ขอการ์ดจากเซิร์ฟเวอร์ทีละ 24 ใบต่อหมวด (ปุ่ม "ดูเพิ่ม") และค้นหาที่เซิร์ฟเวอร์ → คู่มือหลักหมื่นเรื่องก็ไม่หนักเครื่อง
