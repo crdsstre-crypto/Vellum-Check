@@ -890,7 +890,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
       '<div class="gn-st"><div>' + STK.newc + '<b>' + nw.length + '</b><span>คำศัพท์ใหม่</span></div><div>' + STK.dict + '<b>' + present.length + '</b><span>คำศัพท์ทั้งหมด</span></div><div>' + STK.sect + '<b>' + (x.laws || []).length + '</b><span>กฎหมายที่อ้างอิง</span></div></div>' +
       (x.learn ? '<p class="gn-h">' + STK.check + 'ดูจบแล้วจะรู้</p><ul class="gn-l">' + x.learn.map(function (l) { return '<li>' + CK + '<span>' + esc(l) + '</span></li>'; }).join('') + '</ul>' : '') +
       (nw.length ? '<p class="gn-h">' + STK.newc + 'คำศัพท์ที่เพิ่มในตอนนี้</p><div class="gn-new">' + nw.map(function (t) { return '<button type="button" data-gl="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '') +
-      (x.laws ? '<p class="gn-h">' + STK.code + 'ตัวบทที่อ้างอิง (สำนักงานคณะกรรมการกฤษฎีกา)</p><div class="gn-law">' + x.laws.map(function (l) { return '<span>' + STK.sect + esc(l) + '</span>'; }).join('') + '</div>' : '') +
+      (x.laws ? '<p class="gn-h">' + STK.code + (x.laws.some(function (l) { return l.indexOf('ฎีกา') >= 0; }) ? 'ตัวบทและฎีกาที่อ้างอิง (กฤษฎีกา · ศาลฎีกา)' : 'ตัวบทที่อ้างอิง (สำนักงานคณะกรรมการกฤษฎีกา)') + '</p><div class="gn-law">' + x.laws.map(function (l) { return '<span>' + STK.sect + esc(l) + '</span>'; }).join('') + '</div>' : '') +
       (log.length ? '<p class="gn-h">' + STK.clock + 'บันทึกการอัปเดต</p><ul class="gn-log">' + log.map(function (l, i) { return '<li' + (i >= 2 ? ' hidden' : '') + '><time>' + thDate(l[0]) + '</time>' + esc(l[1]) + '</li>'; }).join('') + '</ul>' + (log.length > 2 ? '<button class="gn-more" type="button">ดูทั้งหมด ' + log.length + ' รายการ</button>' : '') : '') +
       '</div>';
   }
@@ -931,7 +931,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
       var R = 18, C = 2 * Math.PI * R;
       h += '<div class="path"><div class="path-h"><svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="' + R + '" fill="none" stroke="rgba(240,233,216,.1)" stroke-width="4"/><circle cx="23" cy="23" r="' + R + '" fill="none" stroke="#D8B45A" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + (C * P / 100) + ' ' + C + '" transform="rotate(-90 23 23)"/><text x="23" y="27.5" text-anchor="middle" font-size="12" font-weight="700" fill="#F0E9D8" font-family="IBM Plex Sans Thai">' + done + '/' + tot + '</text></svg><div><b>' + esc(S0.full || x.pl) + '</b><small>ดูจบแล้ว ' + done + ' จาก ' + tot + ' ตอน · ตอนใหม่ทยอยลงทุกสัปดาห์</small></div></div><ol class="eps">' + rows.join('') + '</ol><div class="eps-nav"><button type="button" class="eps-b" data-d="-1" aria-label="ตอนก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="eps-mid"><span class="eps-tip">ปัดซ้าย-ขวาเพื่อดูตอนอื่น</span><span class="eps-dots">' + rows.map(function () { return '<i></i>'; }).join('') + '</span></div><button type="button" class="eps-b" data-d="1" aria-label="ตอนถัดไป"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>';
     }
-    h += '<div class="res">' + (cta ? '<a class="rc p rp0" href="' + esc(cta.href) + '"><span class="ic">' + STK.book + '</span><span><b>' + esc(cta.label) + '</b><span>ตัวบทจริงจากคลังกฎหมายของ Vellum</span></span></a>' : '') +
+    h += '<div class="res">' + (cta ? '<a class="rc p rp0" href="' + esc(cta.href) + '"' + (/^https?:/.test(cta.href) ? ' target="_blank" rel="noopener"' : '') + '><span class="ic">' + STK.book + '</span><span><b>' + esc(cta.label) + '</b><span>' + esc(cta.sub || 'ตัวบทจริงจากคลังกฎหมายของ Vellum') + '</span></span></a>' : '') +
       '<a class="rc rp1" href="/#checkCard"><span class="ic">' + STK.check + '</span><span><b>ตรวจสัญญาของฉัน</b><span>วางสัญญาแล้วดูข้อที่ควรระวังก่อนเซ็น</span></span></a>' +
       '<a class="rc rp2" href="/guide"><span class="ic">' + STK.learn + '</span><span><b>Vellum เรียนรู้</b><span>คู่มือสัญญาใกล้ตัวแบบอ่านง่าย</span></span></a></div>';
     el.innerHTML = h; el.hidden = false;
@@ -990,7 +990,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
   $('savedBtn').addEventListener('click', openSaved); [['t-ch', 'list'], ['t-tx', 'bubble'], ['t-sv', 'mark']].forEach(function (q) { var t = $(q[0]); if (t && !t.querySelector('.stk')) t.insertAdjacentHTML('afterbegin', STK[q[1]]); }); $('savedBtn').firstElementChild.outerHTML = STK.mark;
   savedCount();
   var qt = /[?&]t=(\d+)/.exec(location.search); if (qt) pendT = +qt[1];
-  Promise.all([fetch('/clips.json?v=37').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=19').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
+  Promise.all([fetch('/clips.json?v=38').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=20').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
     var d = rr[0]; glLoad(rr[1]); series = d.series || {};
     clips = (d && d.clips || []).filter(function (x) { return x && x.id && (x.src || x.yt || x.page); });
     if (!clips.length) return empty();
