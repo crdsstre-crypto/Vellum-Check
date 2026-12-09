@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}body{width:1280px;height:720px;overflow:hidden;font-family:Loma,sans-serif;background:#111}
+.L{position:absolute;inset:0}.bg{filter:blur(6px) saturate(1.2) brightness(.95);inset:-20px}
+.t1,.t2,.t3{position:absolute;left:46px;font-weight:700;line-height:1.05;paint-order:stroke fill}
+.t1{top:118px;font-size:112px;color:#fff;-webkit-text-stroke:13px #1a120c}
+.t2{top:250px;font-size:96px;color:#ffd84d;-webkit-text-stroke:13px #1a120c}
+.t3{top:372px;font-size:52px;color:#fff;-webkit-text-stroke:9px #1a120c}
+.pill{position:absolute;left:50px;top:30px;background:#d9b45a;color:#1a120c;font-weight:700;font-size:28px;border-radius:999px;padding:4px 20px 8px;border:4px solid #1a120c}
+.brand{position:absolute;right:26px;top:22px;display:flex;align-items:center;gap:10px;color:#f7efdc;font-weight:700;font-size:26px;text-shadow:0 2px 4px #000}
+.brand i{width:66px;height:66px;border-radius:50%;background:#f7efdc;border:4px solid #d9b45a;overflow:hidden;display:block}
+.sc{position:absolute;left:0;top:0;width:1280px;height:720px;overflow:hidden}.sc>div{position:absolute;inset:-30px}</style></head><body><script src="mascot.js"></script>
+<script>var INK='#3a2a12';var COL={law:'#7fa2ff',jud:'#b99af2',pro:'#f39a8e',off:'#5fcaa8'};var INKc='#2a1d14';var IK='stroke="#2a1d14" stroke-width="3" stroke-linejoin="round"';
+function L(id,stops){return '<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">'+stops.map(function(s,i){return '<stop offset="'+(i/(stops.length-1))+'" stop-color="'+s+'"/>'}).join('')+'</linearGradient>'}
+function RG(id,c,o){return '<radialGradient id="'+id+'"><stop offset="0" stop-color="'+c+'" stop-opacity="'+o+'"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>'}
+function back(x){var c=1.6;x=x<0?0:x>1?1:x;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}function K(x){return x<0?0:x>1?1:x}function eo(x){x=K(x);return 1-Math.pow(1-x,3)}</script>
+<script src="helpers.js"></script><script src="bg2.js"></script><script src="mtalk.js"></script><script src="chars.js"></script><script src="fx2.js"></script><script src="ep2fx.js"></script><script src="ep3fx.js"></script><script src="ep4fx.js"></script>
+<div id="root"></div>
+<script>
+function sc(bg,blur,fg){return '<div class="sc"><div style="filter:blur('+blur+'px) saturate(1.15)"><svg viewBox="0 0 1280 720" width="1280" height="720" style="position:absolute;left:30px;top:30px">'+bg+'</svg></div><svg viewBox="0 0 1280 720" width="1280" height="720" style="position:absolute;left:0;top:0">'+fg+'</svg></div>'}
+var CH={fon:{outfit:'student',hair:'bob',hairC:'#3a2418',lash:1},off:{outfit:'office',hair:'pony',hairC:'#4a2a1a',top:'#d6e8f5',lash:1}};
+var coins='<g transform="translate(470 470)">'+[0,1,2,3,4].map(function(k){return '<ellipse cx="0" cy="'+(-k*22)+'" rx="70" ry="24" fill="'+['#e6b33a','#f2c14e','#ffd84d','#f2c14e','#ffd84d'][k]+'" '+IKs+'/>'}).join('')+txt(0,-82,'฿',30,'#8a5a1a')+'</g>';
+var glasses='<g transform="translate(800 380) rotate(-12) scale(2.4)"><circle cx="-14" cy="0" r="13" fill="#dff1ff" stroke="#2a1d14" stroke-width="3"/><circle cx="14" cy="0" r="13" fill="#dff1ff" stroke="#2a1d14" stroke-width="3"/><path d="M-1 0h2M-27 -2l-8 -4M27 -2l8 -4" stroke="#2a1d14" stroke-width="3"/><path d="M8 -8l6 6-4 4 6 6" stroke="#2a1d14" stroke-width="2" fill="none"/></g>';
+var S={
+ sinmai:sc(formBg(),0,'<g transform="translate(-280 -230) scale(1.45)">'+coins+glasses+'<g transform="translate(640 560)">'+arrowP(-120,-200,40,-200,1,'#2a1d14')+'</g></g>'+seal(2,0,640,560,'ต้องชดใช้','#2f8a5a','ok',-4)),
+ yao:sc(wordBg(),0,human(Object.assign({x:420,y:900,s:.95,expr:'happy',gaze:1},CH.fon))+'<g transform="translate(860 300) rotate(3)"><rect x="-260" y="-130" width="520" height="260" rx="24" fill="#000" opacity=".18" transform="translate(6 8)"/><rect x="-260" y="-130" width="520" height="260" rx="24" fill="#fff4d6" '+IKs+'/>'+txt(0,-50,'ผู้เยาว์',56,'#2a1d14')+txt(0,10,'ยังไม่บรรลุนิติภาวะ',34,'#2a1d14')+txt(0,64,'ปกติคืออายุยังไม่ถึง 20 ปีบริบูรณ์',24,'#6a5236')+'</g>'),
+ phutan:sc(corridorBg(),6,human(Object.assign({x:430,y:820,s:.78,expr:'happy',gaze:1},CH.off))+human(Object.assign({x:640,y:860,s:.6,expr:'happy',gaze:-1},CH.fon))+'<g transform="translate(960 330) rotate(4)"><rect x="-150" y="-180" width="300" height="360" rx="14" fill="#000" opacity=".18" transform="translate(6 8)"/><rect x="-150" y="-180" width="300" height="360" rx="14" fill="#fffdf6" '+IKs+'/>'+txt(0,-120,'หนังสือให้ความยินยอม',22,'#2a1d14')+'<path d="M-110 -70h220M-110 -30h220M-110 10h160" stroke="#e2d6bc" stroke-width="10" stroke-linecap="round"/><path d="M-90 90q30 -40 50 0t50 -10 40 10" stroke="#2f5a8a" stroke-width="5" fill="none" stroke-linecap="round"/><g transform="translate(90 130)"><circle r="30" fill="#3fae6a" stroke="#2a1d14" stroke-width="3"/><path d="M-13 0l9 10 18 -18" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>')
+};
+var k=location.hash.slice(1);document.getElementById('root').innerHTML=S[k];
+</script></body></html>
