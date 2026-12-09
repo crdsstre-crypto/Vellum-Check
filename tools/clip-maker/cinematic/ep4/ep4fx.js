@@ -137,7 +137,7 @@ function heldBook(x,y,s){var by=y-462*s+30*s;return openBook(x,by,.62*s,-3)+[-1,
 function floatWords(lt,t0){var W=[['ผู้ใด',-430,-200,'#fff4c2'],['จงใจ',420,-220,'#dff1ff'],['ประมาทเลินเล่อ',-420,40,'#ffe1dc'],['ท่านว่า',440,30,'#e4f6e0'],['ก็ดี… ก็ดี…',-250,-300,'#efe6ff'],['ค่าสินไหมทดแทน',250,-300,'#fff0d8']],o='';
  W.forEach(function(w,i){var p=lt-t0-i*.22;if(p<0)return;var e=eo(K(p/1.0)),x=640+w[1]*(.7+.3*e),y=360+w[2]*e,wd=pw(w[0])*26+44,rt=(i%2?7:-7)*e;
   o+='<g opacity="'+K(p/.25).toFixed(2)+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+rt.toFixed(1)+') scale('+(.6+.4*back(K(p/.5))).toFixed(3)+')"><rect x="'+(-wd/2+5)+'" y="-24" width="'+wd+'" height="52" rx="8" fill="#000" opacity=".2"/><path d="M'+(-wd/2)+' -28h'+wd+'l-6 26 6 26h-'+wd+'l6 -26z" fill="'+w[3]+'" '+IKs+'/><rect x="-18" y="-36" width="36" height="14" rx="2" fill="#f2d9a0" opacity=".85" stroke="#2a1d14" stroke-width="1.5"/>'+txt(0,9,w[0],26,'#4a3826')+'</g>'});
- var q=lt-t0-1.6;if(q>0){[[330,230,-12],[950,250,12],[640,140,0]].forEach(function(m,k){var s=popS(q-k*.18,.4);o+='<g transform="translate('+m[0]+' '+m[1]+') rotate('+m[2]+') scale('+Math.max(.02,s).toFixed(3)+')"><circle r="34" fill="#ffd84d" stroke="#2a1d14" stroke-width="4"/>'+txt(0,16,'?',44,'#2a1d14')+'</g>'})}
+ var q=lt-t0-1.6;if(q>0){[[330,230,-12],[950,250,12],[612,62,0]].forEach(function(m,k){var s=popS(q-k*.18,.4);o+='<g transform="translate('+m[0]+' '+m[1]+') rotate('+m[2]+') scale('+Math.max(.02,s).toFixed(3)+')"><circle r="34" fill="#ffd84d" stroke="#2a1d14" stroke-width="4"/>'+txt(0,16,'?',44,'#2a1d14')+'</g>'})}
  return o}
 
 // ---- ถ้า / แล้ว เป็นจิ๊กซอว์ต่อกัน ----
