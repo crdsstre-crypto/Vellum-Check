@@ -474,8 +474,8 @@
       "tag": "ความรู้",
       "pl": "เส้นทางสู่ทนาย",
       "ep": 4,
-      "src": "/guide-media/ep4-read-statutes.mp4?v=2",
-      "poster": "/guide-media/ep4-read-statutes.jpg?v=1",
+      "src": "/guide-media/ep4-read-statutes.mp4?v=3",
+      "poster": "/guide-media/ep4-read-statutes.jpg?v=2",
       "ratio": "16/9",
       "dur": "2:16",
       "cta": {
@@ -487,37 +487,37 @@
           "t": 0,
           "title": "เปิดเรื่อง",
           "sub": "คืนแรกที่ฝนอ่านประมวลเอง",
-          "img": "/guide-media/chap/ep4-read-statutes-0.jpg?v=2"
+          "img": "/guide-media/chap/ep4-read-statutes-0.jpg?v=3"
         },
         {
           "t": 19.8,
           "title": "สูตร ถ้า… แล้ว…",
           "sub": "องค์ประกอบ กับ ผลทางกฎหมาย",
-          "img": "/guide-media/chap/ep4-read-statutes-1.jpg?v=2"
+          "img": "/guide-media/chap/ep4-read-statutes-1.jpg?v=3"
         },
         {
           "t": 35.4,
           "title": "แกะ ป.พ.พ. มาตรา 420",
           "sub": "ใคร · ทำยังไง · เกิดอะไร · ผล",
-          "img": "/guide-media/chap/ep4-read-statutes-2.jpg?v=2"
+          "img": "/guide-media/chap/ep4-read-statutes-2.jpg?v=3"
         },
         {
           "t": 60.8,
           "title": "ลองใช้กับเรื่องจริง",
           "sub": "เพื่อนเดินชนจนแว่นแตก เช็กทีละข้อ",
-          "img": "/guide-media/chap/ep4-read-statutes-3.jpg?v=2"
+          "img": "/guide-media/chap/ep4-read-statutes-3.jpg?v=3"
         },
         {
           "t": 75.1,
           "title": "คำเล็กที่มีน้ำหนักมาก",
           "sub": "ต้อง · อาจ · เว้นแต่ (ม.21–22)",
-          "img": "/guide-media/chap/ep4-read-statutes-4.jpg?v=2"
+          "img": "/guide-media/chap/ep4-read-statutes-4.jpg?v=3"
         },
         {
           "t": 108.1,
           "title": "เคล็ดลับ + สรุป",
           "sub": "อ่านมาตราข้าง ๆ เสมอ",
-          "img": "/guide-media/chap/ep4-read-statutes-5.jpg?v=2"
+          "img": "/guide-media/chap/ep4-read-statutes-5.jpg?v=3"
         }
       ],
       "lines": [
