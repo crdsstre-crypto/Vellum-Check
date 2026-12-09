@@ -220,6 +220,30 @@ mark{background:rgba(216,180,90,.32);color:var(--iv);border-radius:3px;padding:0
 .job-go svg{width:11px;height:11px;fill:currentColor}
 @media (max-width:420px){.job-b{padding:9px 12px 0}.job-b b{font-size:16.5px}.job-go{margin:8px 12px 12px;height:30px;font-size:12px}}
 .idx{margin-top:22px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.gain{margin:14px 0 18px;border-radius:18px;background:linear-gradient(160deg,rgba(217,180,90,.10),rgba(217,180,90,.02) 55%),var(--sf);box-shadow:0 0 0 1px rgba(217,180,90,.25);padding:16px 16px 12px}
+.gain h3{display:flex;align-items:center;gap:8px;font:700 16px/1.4 "Noto Serif Thai",serif}
+.gain h3 svg{width:22px;height:22px;flex:none}
+.gn-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.gn-st div{border-radius:12px;background:rgba(240,233,216,.05);padding:10px 8px;text-align:center}
+.gn-st b{display:block;font:700 22px/1.1 "IBM Plex Sans Thai",sans-serif;color:var(--gd2)}
+.gn-st span{display:block;margin-top:3px;font-size:12px;color:var(--fa)}
+.gn-h{margin:14px 2px 6px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--gd2)}
+.gn-l{list-style:none}
+.gn-l li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;padding:5px 2px;font-size:14px;line-height:1.55}
+.gn-l li svg{width:20px;height:20px;margin-top:1px}
+.gn-new{display:flex;flex-wrap:wrap;gap:6px}
+.gn-new button{border-radius:999px;padding:5px 12px;font-size:13px;background:rgba(217,180,90,.12);box-shadow:0 0 0 1px rgba(217,180,90,.3);color:var(--tx)}
+.gn-law{display:flex;flex-wrap:wrap;gap:6px}
+.gn-law span{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:5px 10px;font-size:12.5px;background:rgba(240,233,216,.05);box-shadow:0 0 0 1px var(--ln)}
+.gn-law span:before{content:"§";font-weight:700;color:var(--gd2)}
+.gn-log{list-style:none;position:relative;margin-left:4px}
+.gn-log li{position:relative;padding:4px 0 8px 18px;font-size:13.5px;line-height:1.55}
+.gn-log li:before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--gd2)}
+.gn-log li+li:after{content:"";position:absolute;left:3.5px;top:-12px;height:20px;width:1px;background:var(--ln)}
+.gn-log time{display:block;font-size:12px;color:var(--fa)}
+.gn-log li[hidden]{display:none}
+.gn-more{margin-top:2px;font-size:13px;color:var(--gd2);padding:4px 2px}
+.ig .nw{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font:600 10.5px/1.6 "IBM Plex Sans Thai",sans-serif;background:var(--gd2);color:#1a120c;vertical-align:2px}
 .ig{border-radius:16px;background:var(--sf);box-shadow:0 0 0 1px var(--ln);padding:4px 6px 6px;align-self:start}
 .ig h3{display:flex;align-items:baseline;gap:8px;padding:12px 10px 6px;font:700 15.5px/1.4 "Noto Serif Thai",serif}
 .ig h3 small{font:500 12px "IBM Plex Sans Thai",sans-serif;color:var(--fa)}
@@ -840,6 +864,20 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     });
   }
   // ---------- knowledge ----------
+  function thDate(iso) { var M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'], p = String(iso).split('-'); return (+p[2]) + ' ' + M[+p[1] - 1] + ' ' + (+p[0] + 543); }
+  function gainHtml(x, present) {
+    if (!x.learn && !x.laws && !x.log) return '';
+    var nw = present.filter(function (t) { var o = glGet(t); return o && o.ep === x.id; }), log = (x.log || []).slice().reverse();
+    var CK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#d9b45a"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#1a120c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var GI = '<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2.5" fill="#d9b45a" stroke="#1a120c" stroke-width="1.4"/><rect x="2" y="5" width="20" height="5" rx="1.6" fill="#f2d07a" stroke="#1a120c" stroke-width="1.4"/><path d="M12 5v16" stroke="#b5523b" stroke-width="2.4"/><path d="M12 5c-2-3-6-3-5 0M12 5c2-3 6-3 5 0" fill="none" stroke="#b5523b" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    return '<div class="gain"><h3>' + GI + 'ตอนนี้คุณได้อะไรบ้าง</h3>' +
+      '<div class="gn-st"><div><b>' + nw.length + '</b><span>คำศัพท์ใหม่</span></div><div><b>' + present.length + '</b><span>คำศัพท์ทั้งหมด</span></div><div><b>' + (x.laws || []).length + '</b><span>กฎหมายที่อ้างอิง</span></div></div>' +
+      (x.learn ? '<p class="gn-h">ดูจบแล้วจะรู้</p><ul class="gn-l">' + x.learn.map(function (l) { return '<li>' + CK + '<span>' + esc(l) + '</span></li>'; }).join('') + '</ul>' : '') +
+      (nw.length ? '<p class="gn-h">คำศัพท์ที่เพิ่มในตอนนี้</p><div class="gn-new">' + nw.map(function (t) { return '<button type="button" data-gl="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '') +
+      (x.laws ? '<p class="gn-h">ตัวบทที่อ้างอิง (สำนักงานคณะกรรมการกฤษฎีกา)</p><div class="gn-law">' + x.laws.map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</div>' : '') +
+      (log.length ? '<p class="gn-h">บันทึกการอัปเดต</p><ul class="gn-log">' + log.map(function (l, i) { return '<li' + (i >= 2 ? ' hidden' : '') + '><time>' + thDate(l[0]) + '</time>' + esc(l[1]) + '</li>'; }).join('') + '</ul>' + (log.length > 2 ? '<button class="gn-more" type="button">ดูทั้งหมด ' + log.length + ' รายการ</button>' : '') : '') +
+      '</div>';
+  }
   function renderKnow(x) {
     var el = $('know'), present = x._gl || [];
     if (!present.length) { el.hidden = true; return; }
@@ -848,7 +886,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     function group(g, title) {
       var ts = by(g); if (!ts.length) return '';
       return '<section class="ig"><h3>' + title + '<small>' + ts.length + ' คำ</small></h3><ul>' + ts.map(function (t, i) { var o = glGet(t);
-        return '<li' + (i >= 4 ? ' hidden' : '') + '><button type="button" data-gl="' + esc(t) + '">' + (o.img ? '<img src="' + esc(o.img) + '" alt="" loading="lazy">' : '<span></span>') + '<span><b>' + esc(t) + '</b><small>' + esc(o.def) + '</small></span>' + CHEV + '</button></li>'; }).join('') + '</ul>' +
+        return '<li' + (i >= 4 ? ' hidden' : '') + '><button type="button" data-gl="' + esc(t) + '">' + (o.img ? '<img src="' + esc(o.img) + '" alt="" loading="lazy">' : '<span></span>') + '<span><b>' + esc(t) + (o.ep === x.id ? '<i class="nw">ใหม่</i>' : '') + '</b><small>' + esc(o.def) + '</small></span>' + CHEV + '</button></li>'; }).join('') + '</ul>' +
         (ts.length > 4 ? '<button class="ig-more" type="button" aria-expanded="false" data-n="' + (ts.length - 4) + '"><span>ดูอีก ' + (ts.length - 4) + ' คำ</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>' : '') + '</section>';
     }
     el.hidden = false;
@@ -856,9 +894,10 @@ svg.stk.hdr,svg.stk.sm{filter:none}
       (jobs.length ? '<div class="jobs">' + jobs.map(function (t, k) { var o = glGet(t), ci = -1; (x.chapters || []).forEach(function (c, i) { if (ci < 0 && c.title.indexOf(t) >= 0) ci = i; });
         return '<article class="job"><button class="job-m" type="button" data-gl="' + esc(t) + '"><span class="job-im">' + (ci >= 0 && /แฟ้มที่ \d/.test(x.chapters[ci].title) ? '<span class="job-n">' + x.chapters[ci].title.match(/แฟ้มที่ \d/)[0] + '</span>' : '') + '<img src="' + esc(o.av || o.img || poster(x)) + '" alt="' + esc(t) + ' จากในคลิป" loading="lazy"></span><span class="job-b"><b>' + esc(t) + '</b><span>' + esc(o.def) + '</span></span></button>' +
           (ci >= 0 ? '<button class="job-go" type="button" data-t="' + x.chapters[ci].t + '" aria-label="ฟังเรื่อง' + esc(t) + ' ที่ ' + mmss(x.chapters[ci].t) + '">' + PLAYI + 'ฟังที่ ' + mmss(x.chapters[ci].t) + '</button>' : '') + '</article>'; }).join('') + '</div>' : '') +
-      '<div class="idx">' + group('subj', 'วิชาที่เจอในคลิปนี้') + group('path', 'เส้นทางและคุณสมบัติ') + group('work', 'งานและคดี') + '</div>';
+      gainHtml(x, present) + '<div class="idx">' + group('subj', 'วิชาที่เจอในคลิปนี้') + group('path', 'เส้นทางและคุณสมบัติ') + group('work', 'งานและคดี') + '</div>';
     el.onclick = function (e) {
       var m = e.target.closest('.ig-more'); if (m) { var open = m.getAttribute('aria-expanded') !== 'true'; m.setAttribute('aria-expanded', open); [].forEach.call(m.previousElementSibling.children, function (li, i) { if (i >= 4) li.hidden = !open; }); m.firstChild.textContent = open ? 'ย่อ' : 'ดูอีก ' + m.dataset.n + ' คำ'; return; }
+      var gm = e.target.closest('.gn-more'); if (gm) { var ul = gm.previousElementSibling, op = gm.dataset.open !== '1'; gm.dataset.open = op ? '1' : ''; [].forEach.call(ul.children, function (li, i) { if (i >= 2) li.hidden = !op; }); gm.textContent = op ? 'ย่อ' : 'ดูทั้งหมด ' + ul.children.length + ' รายการ'; return; }
       var s = e.target.closest('[data-t]'); if (s) return seekTo(+s.dataset.t);
       var b = e.target.closest('[data-gl]'); if (b) glOpen(b.dataset.gl);
     };
@@ -935,7 +974,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
   $('savedBtn').addEventListener('click', openSaved); [['t-ch', 'list'], ['t-tx', 'bubble'], ['t-sv', 'mark']].forEach(function (q) { var t = $(q[0]); if (t && !t.querySelector('.stk')) t.insertAdjacentHTML('afterbegin', STK[q[1]]); }); $('savedBtn').firstElementChild.outerHTML = STK.mark;
   savedCount();
   var qt = /[?&]t=(\d+)/.exec(location.search); if (qt) pendT = +qt[1];
-  Promise.all([fetch('/clips.json?v=36').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=18').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
+  Promise.all([fetch('/clips.json?v=37').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=19').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
     var d = rr[0]; glLoad(rr[1]); series = d.series || {};
     clips = (d && d.clips || []).filter(function (x) { return x && x.id && (x.src || x.yt || x.page); });
     if (!clips.length) return empty();
