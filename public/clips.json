@@ -716,7 +716,7 @@
       "tag": "ความรู้",
       "pl": "เส้นทางสู่ทนาย",
       "ep": 5,
-      "src": "/guide-media/ep5-read-deka.mp4?v=1",
+      "src": "/guide-media/ep5-read-deka.mp4?v=2",
       "poster": "/guide-media/ep5-read-deka.jpg?v=1",
       "ratio": "16/9",
       "dur": "2:26",
@@ -730,37 +730,37 @@
           "t": 5.7,
           "title": "เปิดเรื่อง",
           "sub": "การบ้านอ่านฎีกาเรื่องจริง",
-          "img": "/guide-media/chap/ep5-read-deka-0.jpg?v=1"
+          "img": "/guide-media/chap/ep5-read-deka-0.jpg?v=2"
         },
         {
           "t": 16.5,
           "title": "ศาลยุติธรรม 3 ชั้น",
           "sub": "ชั้นต้น · อุทธรณ์ · ฎีกา",
-          "img": "/guide-media/chap/ep5-read-deka-1.jpg?v=1"
+          "img": "/guide-media/chap/ep5-read-deka-1.jpg?v=2"
         },
         {
           "t": 32.1,
           "title": "เลขฎีกา + ย่อสั้น",
           "sub": "อ่านเลขยังไง อ่านฉบับไหนก่อน",
-          "img": "/guide-media/chap/ep5-read-deka-2.jpg?v=1"
+          "img": "/guide-media/chap/ep5-read-deka-2.jpg?v=2"
         },
         {
           "t": 60.7,
           "title": "ฎีกาเรื่องจริง 12725/2555",
           "sub": "รถพ่วงพลิกคว่ำ ฟ้องนายจ้าง",
-          "img": "/guide-media/chap/ep5-read-deka-3.jpg?v=1"
+          "img": "/guide-media/chap/ep5-read-deka-3.jpg?v=2"
         },
         {
           "t": 94.2,
           "title": "ศาลฎีกาว่ายังไง",
           "sub": "ม.420 กับ ม.437 ใช้หลักต่างกัน",
-          "img": "/guide-media/chap/ep5-read-deka-4.jpg?v=1"
+          "img": "/guide-media/chap/ep5-read-deka-4.jpg?v=2"
         },
         {
           "t": 124.9,
           "title": "เคล็ดลับอ่านฎีกา",
           "sub": "หา 3 อย่าง",
-          "img": "/guide-media/chap/ep5-read-deka-5.jpg?v=1"
+          "img": "/guide-media/chap/ep5-read-deka-5.jpg?v=2"
         }
       ],
       "lines": [
@@ -875,6 +875,10 @@
         [
           "2026-12-09",
           "ลงคลิปครั้งแรก พร้อมคำศัพท์ 7 คำ อ้างอิงตัวบทและฎีกา"
+        ],
+        [
+          "2026-12-09",
+          "ปรับฉากให้สวยขึ้น: จอฎีกามีข้อความจริงเลื่อนลง, บันไดศาล 3 มิติ, รถลากจูงมีคนขับ พลิกคว่ำสมจริง สินค้ากระเด็นเสียหาย, ป้ายมาตรา 420/425 ใหม่"
         ]
       ]
     }

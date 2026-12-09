@@ -30,7 +30,7 @@ var S={
  uthon:sc(courtSkyBg(),0,courtLadder(99,[0,0,0],{mark:1,glow:0})+'<g transform="translate(400 210)"><path d="M-160 60Q-60 -40 80 10" stroke="#2a1d14" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-160 60Q-60 -40 80 10" stroke="#ffd84d" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M64 -8l20 20-26 10" stroke="#2a1d14" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+txt(-40,-40,'ไม่เห็นด้วย → ขอศาลสูงตรวจ',24,'#2a1d14')+'</g>'),
  joht:sc(parties(0),0,''),
  jamloei:sc(parties(1),0,''),
- naijang:sc(mountBg(),0,truck(99,0,1e9)+claimTags(99,0)),
+ naijang:sc(mountBg(),0,truck(5,0,1e9,1e9)+'<g transform="translate(330 -40)">'+claimTags(99,0,0)+'</g>'),
  yosan:sc(formBg(),0,'<g transform="translate(-210 20)">'+twoDocs(99,0,0)+'</g>')
 };
 var k=location.hash.slice(1);document.getElementById('root').innerHTML=S[k];
