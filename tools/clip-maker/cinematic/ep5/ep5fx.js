@@ -26,12 +26,6 @@ function dekaPage(lt,t0){var p=lt-t0;if(p<0)return '';var e=eo(K(p/.6)),x=640+50
 
 // ---------- ถนนบนเขา + รถพ่วงพลิก ----------
 // ---------- ตาชั่ง 420 / 437 ----------
-function scalePans(lt,t1,t2){var o='',a=eo(K(lt/.5));var tilt=0;o+='<g transform="translate(880 380) scale(.92)" opacity="'+K(lt/.2).toFixed(2)+'"><rect x="-10" y="-150" width="20" height="300" fill="#a8743f" '+IKs+'/><rect x="-90" y="140" width="180" height="26" rx="8" fill="#8a5a32" '+IKs+'/><circle cy="-160" r="16" fill="#f2c14e" '+IKs+'/><path d="M-240 -140H240" stroke="#2a1d14" stroke-width="12" stroke-linecap="round"/><path d="M-240 -140H240" stroke="#c9a24a" stroke-width="6" stroke-linecap="round"/>';
- [[-240,'ม.420','ต้องจงใจ','หรือประมาทเลินเล่อ',H4.how,t1],[240,'ม.437','กฎหมายสันนิษฐาน','ไม่ต้องดูว่าประมาทไหม',H4.exc,t2]].forEach(function(s){var p=lt-s[5],sh=p>=0?popS(p,.45):0;o+='<path d="M'+s[0]+' -140l-60 110M'+s[0]+' -140l60 110" stroke="#2a1d14" stroke-width="3"/><path d="M'+(s[0]-90)+' -30h180q-10 40 -90 40t-90 -40z" fill="#e6c46a" '+IKs+'/>';
-  if(sh>0)o+='<g transform="translate('+s[0]+' -110) scale('+sh.toFixed(3)+')"><rect x="-130" y="-120" width="260" height="110" rx="18" fill="#fffdf6" '+IKs+'/><rect x="-130" y="-120" width="260" height="38" rx="18" fill="'+s[4]+'" '+IKs+'/>'+txt(0,-92,s[1],26,'#2a1d14')+txt(0,-54,s[2],22,'#2a1d14')+txt(0,-26,s[3],18,'#6a5236')+'</g>'});
- o+='</g>';var q=lt-t2-.6;if(q>0){var b=eo(K(q/.4));o+='<g opacity="'+b.toFixed(2)+'" transform="translate(880 90)"><rect x="-200" y="-26" width="400" height="52" rx="26" fill="#2a1d14"/>'+txt(0,9,'ใช้หลักต่างกัน',26,'#f2c14e')+'</g>'}
- return o}
-
 // ---------- เช็กลิสต์อ่านฎีกา ----------
 function dekaCheck(lt,ts){var o='',I=[['ข้อเท็จจริง','เกิดอะไรขึ้น ใครฟ้องใคร',H4.who],['ประเด็น','ศาลต้องตัดสินเรื่องอะไร',H4.how],['เหตุผลของศาล','ทำไมศาลตัดสินแบบนั้น',H4.eff]],a=eo(K(lt/.45));
  o+='<g opacity="'+K(lt/.25).toFixed(2)+'" transform="translate('+(60*(1-a)).toFixed(1)+' 0)"><rect x="568" y="104" width="652" height="400" rx="26" fill="#000" opacity=".16"/><rect x="560" y="96" width="660" height="400" rx="26" fill="#fffdf6" '+IKs+' stroke-width="4"/><rect x="584" y="74" width="300" height="44" rx="22" fill="#2a1d14"/>'+txt(734,103,'อ่านฎีกา หา 3 อย่าง',22,'#f2c14e');
@@ -103,12 +97,12 @@ function twoDocs(lt,t1,t2){var o='',D=[[700,'ย่อสั้น',5,'อ่า
   for(var i=0;i<d[2];i++)o+='<path d="M-100 '+(-h/2+70+i*20)+'h'+(170+((i*37)%30))+'" stroke="#d9cdb8" stroke-width="8" stroke-linecap="round"/>';
   var nb=popS(p-.15,.4);if(nb>0)o+='<g transform="translate(-122 '+(-h/2+6)+') scale('+nb.toFixed(3)+') rotate(-8)"><circle r="30" fill="#2a1d14" opacity=".2" transform="translate(3 4)"/><circle r="30" fill="'+d[4]+'" '+IKs+'/><circle r="22" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" opacity=".75"/>'+txt(0,13,d[7],36,'#fff8e8')+'</g>';
   var b=popS(p-.4,.4);o+='<g transform="translate(0 '+(h/2+6)+') scale('+Math.max(.02,b).toFixed(3)+')"><rect x="-80" y="-22" width="160" height="44" rx="22" fill="'+d[4]+'" '+IKs+'/>'+txt(0,8,d[3],22,'#fff8e8')+'</g></g>'});
- var q=lt-t1-.5;if(q>0){var a=eo(K(q/.7)),L0=290,pth='M742 200Q842 70 936 132',g=uid('arg');
+ var q=lt-t1-.5;if(q>0){var a=eo(K(q/.7)),L0=330,P0=[772,212],C=[872,52],P1=[982,120],pth='M'+P0+'Q'+C+' '+P1,g=uid('arg'),ang=Math.atan2(P1[1]-C[1],P1[0]-C[0])*57.3;
   o+='<defs><linearGradient id="'+g+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fd39a"/><stop offset="1" stop-color="#7fb8ff"/></linearGradient></defs>';
-  o+='<path d="'+pth+'" stroke="#2a1d14" stroke-opacity=".18" stroke-width="26" fill="none" stroke-linecap="round" transform="translate(4 6)" stroke-dasharray="'+L0+'" stroke-dashoffset="'+(L0*(1-a)).toFixed(1)+'"/>';
-  o+='<path d="'+pth+'" stroke="#2a1d14" stroke-width="24" fill="none" stroke-linecap="round" stroke-dasharray="'+L0+'" stroke-dashoffset="'+(L0*(1-a)).toFixed(1)+'"/><path d="'+pth+'" stroke="url(#'+g+')" stroke-width="15" fill="none" stroke-linecap="round" stroke-dasharray="'+L0+'" stroke-dashoffset="'+(L0*(1-a)).toFixed(1)+'"/><path d="M752 186Q840 78 922 126" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55" stroke-dasharray="230" stroke-dashoffset="'+(230*(1-a)).toFixed(1)+'"/>';
-  var hs=popS(q-.6,.35);if(hs>0)o+='<g transform="translate(940 136) rotate(32) scale('+hs.toFixed(3)+')"><path d="M-6 -24L28 0 -6 24 0 0z" fill="#7fb8ff" stroke="#2a1d14" stroke-width="5" stroke-linejoin="round"/></g>';
-  var ps=popS(q-.8,.4);if(ps>0)o+='<g transform="translate(838 64) rotate(-4) scale('+ps.toFixed(3)+')"><rect x="-84" y="-22" width="168" height="44" rx="22" fill="#2a1d14" opacity=".2" transform="translate(3 5)"/><rect x="-84" y="-22" width="168" height="44" rx="22" fill="#fff8e8" '+IKs+'/>'+txt(0,8,'อ่านตามลำดับ',22,'#2a1d14')+'</g>'+star5(930,52,10,'#ffd84d',10)}
+  var da=' stroke-dasharray="'+L0+'" stroke-dashoffset="'+(L0*(1-a)).toFixed(1)+'"';
+  o+='<path d="'+pth+'" stroke="#2a1d14" stroke-opacity=".18" stroke-width="24" fill="none" stroke-linecap="round" transform="translate(4 6)"'+da+'/><path d="'+pth+'" stroke="#2a1d14" stroke-width="22" fill="none" stroke-linecap="round"'+da+'/><path d="'+pth+'" stroke="url(#'+g+')" stroke-width="13" fill="none" stroke-linecap="round"'+da+'/>';
+  var hs=popS(q-.62,.3);if(hs>0)o+='<g transform="translate('+P1+') rotate('+ang.toFixed(1)+') scale('+hs.toFixed(3)+')"><path d="M-6 -24L30 0 -6 24Z" fill="#2a1d14" opacity=".18" transform="translate(3 6)"/><path d="M-6 -24L30 0 -6 24Z" fill="#7fb8ff" stroke="#2a1d14" stroke-width="5" stroke-linejoin="round"/></g>';
+  var ps=popS(q-.8,.4);if(ps>0)o+='<g transform="translate(838 50) rotate(-4) scale('+ps.toFixed(3)+')"><rect x="-84" y="-22" width="168" height="44" rx="22" fill="#2a1d14" opacity=".2" transform="translate(3 5)"/><rect x="-84" y="-22" width="168" height="44" rx="22" fill="#fff8e8" '+IKs+'/>'+txt(0,8,'อ่านตามลำดับ',22,'#2a1d14')+'</g>'+star5(934,40,10,'#ffd84d',10)}
  return o}
 
 // ---------- ถนนบนเขา (สวยขึ้น) ----------
@@ -127,7 +121,7 @@ function mountBg(){var o='<defs>'+L('mtb',['#86c6ff','#cbe8ff','#fff0d8'])+RG('m
  o+=lushTree(90,470,.62)+lushTree(1205,458,.5,'#86c472','#5f9f55','#b4e096');
  for(var i=0;i<11;i++){var x=40+i*124,y=468-Math.sin((x+80)/1380*Math.PI)*12;o+='<rect x="'+(x-4)+'" y="'+(y-26)+'" width="8" height="28" fill="#c9ced6" stroke="#2a1d14" stroke-width="2"/>'}
  o+='<path d="M-20 450Q640 424 1300 444" stroke="#2a1d14" stroke-width="14" fill="none"/><path d="M-20 450Q640 424 1300 444" stroke="#e8ecf2" stroke-width="9" fill="none"/>';
- o+='<g transform="translate(1110 440)"><rect x="-4" y="-70" width="8" height="70" fill="#9aa1ab" stroke="#2a1d14" stroke-width="2.5"/><g transform="translate(0 -88) rotate(45)"><rect x="-28" y="-28" width="56" height="56" rx="6" fill="#ffd84d" stroke="#2a1d14" stroke-width="3"/></g><path d="M-12 -84q4 -16 14 -12t8 -12" stroke="#2a1d14" stroke-width="5" fill="none" stroke-linecap="round"/></g>';
+ o+='<g transform="translate(1110 440)"><rect x="-4" y="-70" width="8" height="70" fill="#9aa1ab" stroke="#2a1d14" stroke-width="2.5"/><g transform="translate(0 -88) rotate(45)"><rect x="-28" y="-28" width="56" height="56" rx="6" fill="#ffd84d" stroke="#2a1d14" stroke-width="3"/></g><path d="M-6 -70V-88q0-12 12-12h2" stroke="#2a1d14" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M6 -110l14 10-14 10z" fill="#2a1d14" stroke="#2a1d14" stroke-width="2" stroke-linejoin="round"/></g>';
  o+='<path d="M-20 462Q640 440 1300 458L1300 556Q640 536 -20 560Z" fill="url(#mtr)" '+IKs+'/><path d="M-20 470Q640 448 1300 466" stroke="#f4f0e6" stroke-width="4" fill="none"/><path d="M-20 550Q640 530 1300 548" stroke="#f4f0e6" stroke-width="4" fill="none"/><path d="M-20 510Q640 490 1300 507" stroke="#ffe08a" stroke-width="5" stroke-dasharray="34 26" fill="none"/>';
  o+='<path d="M-20 556Q640 534 1300 552V800H-20Z" fill="url(#mtg)" '+IKs+'/></g>'+flowers(70,640,6,2)+flowers(1080,650,6,5)+flowers(540,700,4,4);
  return o}
@@ -218,3 +212,42 @@ function claimTags(lt,t1,t2){var o='',T=[['420','ทำละเมิด','จ�
   var ss=p-.5;if(ss>0&&ss<.6)o+=sparks(x+220,y-40,ss,90)});
  var q=lt-t2-.35;if(q>0){var s=popS(q,.4);o+='<g transform="translate(170 216) scale('+Math.max(.02,s).toFixed(3)+')"><rect x="-74" y="-22" width="148" height="44" rx="22" fill="#2a1d14"/><g transform="translate(-44 0)" fill="none" stroke="#f2c14e" stroke-width="4"><rect x="-14" y="-7" width="16" height="14" rx="7"/><rect x="-2" y="-7" width="16" height="14" rx="7"/></g>'+txt(14,8,'ประกอบ',22,'#f2c14e')+'</g>'}
  return o}
+
+// ===== EP5 v3 =====
+function springTo(u,A){return u<0?0:A*(1-Math.exp(-5*u)*Math.cos(8*u))}
+function lawMini(num,t1,t2,c1,c2,ic){var o='<rect x="-101" y="-55" width="210" height="116" rx="16" fill="#2a1d14" opacity=".2" transform="translate(4 6)"/><path d="M-105 -45q0-14 14-14h182q14 0 14 14v74l-28 28h-168q-14 0-14-14z" fill="#fffdf6" '+IKs+'/><path d="M105 29l-28 0 0 28" fill="#efe2cf" stroke="#2a1d14" stroke-width="3" stroke-linejoin="round"/>';
+ o+='<path d="M-105 -45q0-14 14-14h182q14 0 14 14v14h-210z" fill="'+c1+'" '+IKs+'/><path d="M-96 -52h120" stroke="#fff" stroke-width="4" opacity=".45" stroke-linecap="round"/>'+txt(-16,-35,'มาตรา '+num,24,'#2a1d14')+'<g transform="translate(78 -44)">'+ic+'</g>';
+ o+=txt(0,4,t1,22,'#2a1d14')+txt(0,32,t2,17,'#5a4630');return o}
+var IC_MAG='<circle cx="-2" cy="-2" r="9" fill="#dff1ff" stroke="#2a1d14" stroke-width="2.5"/><path d="M5 5l7 7" stroke="#2a1d14" stroke-width="4" stroke-linecap="round"/>';
+var IC_CAR='<path d="M-14 4v-6l5-7h18l5 7v6z" fill="#e8746a" stroke="#2a1d14" stroke-width="2.2" stroke-linejoin="round"/><rect x="-6" y="-8" width="12" height="5" rx="1.5" fill="#dff1ff"/><circle cx="-8" cy="5" r="3.5" fill="#2a1d14"/><circle cx="8" cy="5" r="3.5" fill="#2a1d14"/>';
+function ribbon(lt,t0,x,y,label){var p=lt-t0;if(p<0)return '';var sx=back(K(p/.5)),o='<g transform="translate('+x+' '+y+')" opacity="'+K(p/.15).toFixed(2)+'">';
+ var tl=eo(K((p-.25)/.3));o+='<g opacity="'+tl.toFixed(2)+'"><path d="M-200 -14h-56l18 26-18 26h56z" fill="#c9922e" '+IKs+' transform="translate('+(30*(1-tl)).toFixed(1)+' 0)"/><path d="M200 -14h56l-18 26 18 26h-56z" fill="#c9922e" '+IKs+' transform="translate('+(-30*(1-tl)).toFixed(1)+' 0)"/><path d="M-200 38l22 -14v14zM200 38l-22 -14v14z" fill="#8a5a1a" stroke="#2a1d14" stroke-width="2.5" stroke-linejoin="round"/></g>';
+ o+='<g transform="scale('+Math.max(.02,sx).toFixed(3)+' 1)"><rect x="-204" y="-32" width="408" height="64" rx="10" fill="#2a1d14" opacity=".2" transform="translate(5 7)"/><rect x="-204" y="-32" width="408" height="64" rx="10" fill="#f6cc5e" '+IKs+'/><path d="M-192 -20h384M-192 20h384" stroke="#fff6d6" stroke-width="2.5" stroke-dasharray="6 6" opacity=".8"/>'+txt(22,12,label,32,'#2a1d14')+'</g>';
+ var b=popS(p-.35,.4);if(b>0)o+='<g transform="translate(-150 0) scale('+b.toFixed(3)+') rotate(-8)"><circle r="30" fill="#d0453b" '+IKs+'/><path d="M-13 -6h26M-13 6h26M7 -16l-14 32" stroke="#fff8e8" stroke-width="5" stroke-linecap="round"/></g>';
+ o+='</g>';if(p>.4&&p<1)o+=sparks(x+180,y-20,p-.4,90)+sparks(x-170,y+10,p-.45,70);return o}
+function scalePans(lt,t1,t2,tb){var o=ribbon(lt,tb,880,92,'ใช้หลักต่างกัน');
+ var tilt=springTo(lt-t1-.35,-7)+springTo(lt-t2-.35,7),a0=eo(K(lt/.5)),PY=-150;
+ o+='<g transform="translate(880 '+(372+30*(1-a0)).toFixed(1)+') scale(.92)" opacity="'+K(lt/.25).toFixed(2)+'">';
+ o+='<ellipse cx="0" cy="166" rx="150" ry="13" fill="#2a1d14" opacity=".16"/><path d="M-122 160h244l-20 -26h-204z" fill="#a8703a" '+IKs+'/><path d="M-110 152h220" stroke="#c98e50" stroke-width="3"/><path d="M-72 134h144l-16 -24h-112z" fill="#c9924e" '+IKs+'/>';
+ o+='<rect x="-12" y="'+PY+'" width="24" height="262" fill="#d9a85a" '+IKs+'/><rect x="-3" y="'+(PY+6)+'" width="6" height="250" fill="#f6d690" opacity=".85"/>';
+ [-92,-6,74].forEach(function(y){o+='<rect x="-19" y="'+y+'" width="38" height="12" rx="5" fill="#c9924e" stroke="#2a1d14" stroke-width="2.5"/>'});
+ o+='<path d="M-11 '+(PY-8)+'h22l-5 -10h-12z" fill="#c9924e" stroke="#2a1d14" stroke-width="2.5"/><circle cy="'+(PY-34)+'" r="17" fill="#f2c14e" '+IKs+'/><circle cx="-5" cy="'+(PY-39)+'" r="5" fill="#fff6d0"/>';
+ var r=tilt*Math.PI/180,L=236;
+ [[-1,'420','ต้องจงใจ','หรือประมาทเลินเล่อ','#8cc4ff',IC_MAG,t1],[1,'437','กฎหมายสันนิษฐาน','ไม่ต้องดูว่าประมาทไหม','#f6cc5e',IC_CAR,t2]].forEach(function(s){var ex=s[0]*L*Math.cos(r),ey=PY+s[0]*L*Math.sin(r);
+  o+='<g transform="translate('+ex.toFixed(1)+' '+ey.toFixed(1)+')">';
+  [[-86,150],[86,150]].forEach(function(c){o+='<path d="M0 0L'+c[0]+' '+c[1]+'" stroke="#8a6a3e" stroke-width="3"/>';for(var k=1;k<5;k++)o+='<circle cx="'+(c[0]*k/5).toFixed(1)+'" cy="'+(c[1]*k/5).toFixed(1)+'" r="3" fill="#c9a24a" stroke="#2a1d14" stroke-width="1.5"/>'});
+  o+='<circle r="8" fill="#c9924e" stroke="#2a1d14" stroke-width="2.5"/>';
+  var p=lt-s[6];if(p>=0){var f=K(p/.35),dy=-320*(1-f*f),sq=p>.35?1-.12*Math.exp(-(p-.35)*10)*Math.cos((p-.35)*26):1;o+='<g transform="translate(0 '+(84+dy).toFixed(1)+') scale('+(1.12*(2-sq)).toFixed(3)+' '+(1.12*sq).toFixed(3)+')" opacity="'+K(p/.12).toFixed(2)+'">'+lawMini(s[1],s[2],s[3],s[4],'',s[5])+'</g>'}
+  o+='<path d="M-104 150h208q-12 46 -104 46t-104 -46z" fill="#e6c46a" '+IKs+'/><path d="M-84 160q30 18 60 18" stroke="#fff6d0" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"/>';
+  if(p>.35&&p<1)o+=sparks(0,90,p-.35,100);o+='</g>'});
+ o+='<g transform="translate(0 '+PY+') rotate('+tilt.toFixed(2)+')"><rect x="-250" y="-8" width="500" height="16" rx="8" fill="#d9a85a" '+IKs+'/><path d="M-238 -2h476" stroke="#f6d690" stroke-width="4" stroke-linecap="round"/><circle cx="-244" r="11" fill="#c9924e" '+IKs+'/><circle cx="244" r="11" fill="#c9924e" '+IKs+'/></g><circle cy="'+PY+'" r="13" fill="#f2c14e" '+IKs+'/>';
+ return o+'</g>'}
+function tag437(lt,t0){var p=lt-t0;if(p<0)return '';var e=K(p/.5),sl=back(e),x=470+560*(1-sl),rot=3+(1-eo(e))*18,c=uid('t4'),o='';
+ var a=K((p-.8)/.5);if(a>0){var L0=150;o+='<path d="M440 214Q440 262 520 290" stroke="#2a1d14" stroke-width="5" fill="none" stroke-dasharray="10 9" stroke-linecap="round" opacity=".85" clip-path="none" stroke-dashoffset="0" style="stroke-dasharray:10 9"/>'.replace('opacity=".85"','opacity="'+(.85*a).toFixed(2)+'"')+(a>.6?'<path d="M508 296l18 -2-8 -16" stroke="#2a1d14" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')}
+ o+='<g transform="translate('+x.toFixed(1)+' 150) rotate('+rot.toFixed(2)+')" opacity="'+K(p/.15).toFixed(2)+'"><rect x="-216" y="-52" width="432" height="104" rx="22" fill="#2a1d14" opacity=".2" transform="translate(7 9)"/><clipPath id="'+c+'"><rect x="-216" y="-52" width="432" height="104" rx="22"/></clipPath><rect x="-216" y="-52" width="432" height="104" rx="22" fill="#fffdf6" '+IKs+'/>';
+ o+='<g clip-path="url(#'+c+')"><rect x="-216" y="-52" width="150" height="104" fill="#f6cc5e"/><rect x="-216" y="-52" width="150" height="28" fill="#d39b22"/><circle cx="190" cy="40" r="60" fill="#f6cc5e" opacity=".22"/>';
+ var sh=K((p-.45)/.6);if(sh>0&&sh<1)o+='<rect x="'+(-300+600*sh).toFixed(0)+'" y="-70" width="46" height="150" fill="#fff" opacity=".55" transform="skewX(-20)"/>';
+ o+='</g><path d="M-66 -52V52" stroke="#2a1d14" stroke-width="3"/><rect x="-216" y="-52" width="432" height="104" rx="22" fill="none" '+IKs+'/>'+txt(-141,-32,'ป.พ.พ. มาตรา',16,'#fff8e8')+txt(-141,30,'437',50,'#2a1d14');
+ o+='<g transform="translate(-38 -10)">'+'<g transform="scale(1.3)">'+IC_CAR+'</g></g>'+txt(-10,-2,'คนขับ = ผู้ควบคุมรถ',26,'#2a1d14','start')+txt(-50,30,'โจทก์ยกขึ้นตอนอุทธรณ์',18,'#5a4630','start');
+ var st=popS(p-.55,.35);if(st>0)o+='<g transform="translate(176 -50) rotate(12) scale('+(st*(1+.6*(1-K((p-.55)/.2)))).toFixed(3)+')"><path d="M-52 -18h104l-8 18 8 18h-104l8 -18z" fill="#d0453b" '+IKs+'/>'+txt(0,9,'เหตุใหม่',22,'#fff8e8')+'</g>';
+ o+='</g>';if(p>.55&&p<1.1)o+=sparks(x+176,100,p-.55,90);return o}
