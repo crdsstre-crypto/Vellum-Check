@@ -935,7 +935,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
   $('savedBtn').addEventListener('click', openSaved); [['t-ch', 'list'], ['t-tx', 'bubble'], ['t-sv', 'mark']].forEach(function (q) { var t = $(q[0]); if (t && !t.querySelector('.stk')) t.insertAdjacentHTML('afterbegin', STK[q[1]]); }); $('savedBtn').firstElementChild.outerHTML = STK.mark;
   savedCount();
   var qt = /[?&]t=(\d+)/.exec(location.search); if (qt) pendT = +qt[1];
-  Promise.all([fetch('/clips.json?v=30').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=14').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
+  Promise.all([fetch('/clips.json?v=31').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=14').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
     var d = rr[0]; glLoad(rr[1]); series = d.series || {};
     clips = (d && d.clips || []).filter(function (x) { return x && x.id && (x.src || x.yt || x.page); });
     if (!clips.length) return empty();
