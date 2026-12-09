@@ -103,8 +103,8 @@ var CAP=document.getElementById('cap'),BLK=document.getElementById('blk');
 function mascotSvg(s,mo,eye){var b=mbody(s.armM||'wave','none','',s.m.s);return b.replace('<g class="vf"></g>','<g class="vf">'+face(eye,mo,'happy')+'</g>')}
 function voMouth(s,who,lt){var m=0;(s.capsC||[]).forEach(function(cp){if(cp[3]===who&&lt>=cp[5]){var V=VO[cp[4]],i=Math.floor((lt-cp[5])*12);if(i<V.env.length){var lv=V.env[i];m=lv>.6?2:lv>.22?1:0}}});return m}
 function seek(t0){var t=Math.floor(t0*12+1e-6)/12;var capT='',capO=0,blk=0;
- SH.forEach(function(s,i){var vis=t0>=s.start&&t0<s.end;s.el.style.visibility=vis?'visible':'hidden';if(!vis)return;var lt=t-s.start,lt0=t0-s.start;
-  var nx=SH[i+1];if(nx&&nx.tr==='fade'&&s.end-t0<.3)blk=Math.max(blk,1-(s.end-t0)/.3);if(s.tr==='fade'&&lt0<.35&&i>0)blk=Math.max(blk,1-lt0/.35);if(i===0&&lt0<.6)blk=Math.max(blk,1-lt0/.6);
+ SH.forEach(function(s,i){var nx=SH[i+1],XF=.4,ext=nx&&nx.tr==='fade'&&!nx.fin&&!s.fin,vis=t0>=s.start&&(t0<s.end||(ext&&t0<s.end+XF));s.el.style.visibility=vis?'visible':'hidden';if(!vis)return;var tt=Math.min(t0,s.end-1/30),lt=Math.floor(tt*12+1e-6)/12-s.start,lt0=tt-s.start;
+  s.el.style.opacity=(s.tr==='fade'&&i>0&&!s.fin&&!SH[i-1].fin)?K((t0-s.start)/XF).toFixed(3):1;if(nx&&nx.fin&&nx.tr==='fade'&&s.end-t0<.3)blk=Math.max(blk,1-(s.end-t0)/.3);if(s.fin&&s.tr==='fade'&&lt0<.35)blk=Math.max(blk,1-lt0/.35);if(i===0&&lt0<.6)blk=Math.max(blk,1-lt0/.6);
   if(i===SH.length-1&&s.end-t0<1)blk=Math.max(blk,1-(s.end-t0));
   // captions
   (s.capsC||[]).forEach(function(c){if(lt0>=c[1]&&lt0<c[1]+c[2]){capT=c[0];capO=Math.min(K((lt0-c[1])/.15),K((c[1]+c[2]-lt0)/.15))}});
