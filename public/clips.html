@@ -244,6 +244,14 @@ mark{background:rgba(216,180,90,.32);color:var(--iv);border-radius:3px;padding:0
 .gn-log li[hidden]{display:none}
 .gn-more{margin-top:2px;font-size:13px;color:var(--gd2);padding:4px 2px}
 .gn-st div{display:flex;flex-direction:column;align-items:center}
+.gn-st div{position:relative;overflow:hidden;isolation:isolate;box-shadow:inset 0 2px 0 var(--ac)}
+.gn-st div:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 100% 0%,var(--tn),transparent 60%)}
+.gn-st div:after{content:"";position:absolute;z-index:-1;width:62px;height:62px;right:-18px;bottom:-22px;background:var(--mo) center/contain no-repeat;opacity:.13;transform:rotate(-12deg)}
+.gn-st div:nth-child(1){--ac:rgba(242,193,78,.55);--tn:rgba(242,193,78,.16);--mo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%204l11%2033%2035%201-28%2021%2010%2034-28-20-28%2020%2010-34L4%2038l35-1z%22%20fill%3D%22none%22%20stroke%3D%22%23f2c14e%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E")}
+.gn-st div:nth-child(2){--ac:rgba(143,184,255,.5);--tn:rgba(143,184,255,.14);--mo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%2018q-22-10-44%200v70q22-10%2044%200q22-10%2044%200V18q-22-10-44%200zM50%2018v70%22%20fill%3D%22none%22%20stroke%3D%22%238fb8ff%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E")}
+.gn-st div:nth-child(2):after{left:-20px;right:auto;transform:rotate(10deg)}
+.gn-st div:nth-child(3){--ac:rgba(127,214,160,.5);--tn:rgba(127,214,160,.13);--mo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%2010v76M22%2024h56M28%2024l-14%2030h28zM72%2024l-14%2030h28zM34%2086h32%22%20fill%3D%22none%22%20stroke%3D%22%237fd6a0%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M14%2054q14%2012%2028%200M58%2054q14%2012%2028%200%22%20fill%3D%22none%22%20stroke%3D%22%237fd6a0%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E")}
+.gn-st div:nth-child(1) b{color:#f2c14e}.gn-st div:nth-child(2) b{color:#a9c8ff}.gn-st div:nth-child(3) b{color:#8fe0b0}
 .gn-st svg.stk{width:34px;height:34px;margin-bottom:4px}
 .gn-st div:nth-child(1) svg.stk{transform:rotate(-6deg)}.gn-st div:nth-child(3) svg.stk{transform:rotate(5deg)}
 .gain h3 svg.stk{width:30px;height:30px;transform:rotate(-8deg)}
