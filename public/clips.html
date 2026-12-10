@@ -1050,6 +1050,28 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
 .fc-end{text-align:center;padding:10px 0}.fc-end svg.stk{width:64px;height:64px}.fc-end h4{margin-top:6px;font:700 20px/1.4 "Noto Serif Thai",serif}.fc-end p{margin-top:4px;font-size:14px;color:var(--mu)}
 @media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
 .vw{align-items:stretch}.vw-k{justify-content:center}
+/* ===== v11 one summary card ===== */
+.sum{margin-top:16px;padding:16px;border-radius:22px;background:radial-gradient(100% 80% at 0% 0%,rgba(221,185,86,.11),transparent 60%),var(--sf);box-shadow:0 0 0 1px rgba(221,185,86,.24)}
+.sum-h{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}
+.sum-h>svg.stk{width:40px;height:40px;transform:rotate(-6deg)}
+.sum-h h3{font:700 17px/1.35 "Noto Serif Thai",serif}.sum-h p{margin-top:2px;font-size:12.5px;color:var(--mu)}
+.sm-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:14px}
+.sm-t{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px 10px;border-radius:16px;text-align:center;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln);transition:transform .15s var(--ease),box-shadow .2s}
+button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
+.sm-t svg.stk{width:30px;height:30px}
+.sm-t b{font:700 20px/1.1 "IBM Plex Sans Thai";color:var(--gd2);font-variant-numeric:tabular-nums}.sm-t b i{font-style:normal;font-size:12px;color:var(--fa)}
+.sm-t small{font-size:11.5px;color:var(--mu)}
+.sm-b{display:block;width:80%;height:4px;margin-top:4px;border-radius:4px;background:rgba(233,229,220,.08);overflow:hidden}.sm-b i{display:block;height:100%;background:var(--gd);transition:width .5s var(--ease)}
+.sm-l{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
+.sm-l p{font-size:12.5px;font-weight:600;color:var(--mu)}
+.sm-l ul{list-style:none;display:grid;gap:8px;margin-top:8px}
+.sm-l li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-size:14px;line-height:1.6}
+.sm-l li i{width:24px;height:24px;margin-top:1px;border-radius:50%;display:grid;place-items:center;font:700 12px "IBM Plex Sans Thai";font-style:normal;color:var(--mu);box-shadow:inset 0 0 0 1.5px rgba(233,229,220,.25)}
+.sm-l li.ok i{color:#16120a;background:var(--gd);box-shadow:none}
+.voc-h{grid-template-columns:40px minmax(0,1fr) auto}
+.voc-h .vk-go{align-self:center}
+.ep-pg{display:block;width:100%;height:3px;margin-top:auto;border-radius:3px;background:rgba(233,229,220,.08);overflow:hidden}.ep-pg i{display:block;height:100%;background:var(--gd)}
+@media (min-width:768px){.ep-pg{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -1422,9 +1444,7 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
     var GI = '<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2.5" fill="#d9b45a" stroke="#1a120c" stroke-width="1.4"/><rect x="2" y="5" width="20" height="5" rx="1.6" fill="#f2d07a" stroke="#1a120c" stroke-width="1.4"/><path d="M12 5v16" stroke="#b5523b" stroke-width="2.4"/><path d="M12 5c-2-3-6-3-5 0M12 5c2-3 6-3 5 0" fill="none" stroke="#b5523b" stroke-width="1.8" stroke-linecap="round"/></svg>';
     var CHV = '<svg class="acc-c" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>', NCH = 8;
     var isDeka = (x.laws || []).some(function (l) { return l.indexOf('ฎีกา') >= 0; });
-    return '<div class="gain"><h3>' + STK.learn + 'สรุปสิ่งที่ได้เรียนรู้</h3>' +
-      '<div class="gn-st"><div>' + STK.newc + '<b>' + nw.length + '</b><span>คำศัพท์ใหม่</span></div><div>' + STK.dict + '<b>' + present.length + '</b><span>คำศัพท์ทั้งหมด</span></div><div>' + STK.sect + '<b>' + (x.laws || []).length + '</b><span>กฎหมายอ้างอิง</span></div></div>' +
-      (x.learn ? '<p class="gn-h">' + STK.check + 'ดูจบแล้วจะรู้</p><ul class="gn-l">' + x.learn.map(function (l) { return '<li>' + CK + '<span>' + esc(l) + '</span></li>'; }).join('') + '</ul>' : '') + '</div>' +
+    return sumHtml(x, present) +
       vocHtml(x, present, nw) +
       hubHtml(x, present, nw, log);
   }
@@ -1444,7 +1464,7 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
     sug = sug.filter(function (v, i) { return i % 2 === 0; }).concat(sug.filter(function (v, i) { return i % 2 === 1; })); x._sug = sug;
     function acc(id, ic, title, sub, body, open) { return '<details class="acc" id="' + id + '"' + (open ? ' open' : '') + '><summary>' + ic + '<span><b>' + title + '</b><small>' + sub + '</small></span>' + CHV + '</summary><div class="acc-b">' + body + '</div></details>'; }
     var qn = Math.min(5, present.filter(function (t) { var o = glGet(t); return o && o.def; }).length), best = S.get('quiz', {})[x.id];
-    return progHtml(x, present) + '<div class="hub"><div class="hub-h"><h3>' + STK.learn + 'ศูนย์การเรียน</h3><small>ถาม ทบทวน และค้นต่อจากคลิปนี้</small></div>' +
+    return '<div class="hub"><div class="hub-h"><h3>' + STK.learn + 'ศูนย์การเรียน</h3><small>ถาม ทบทวน และค้นต่อจากคลิปนี้</small></div>' +
       '<div class="hub-q">' + (has && (x.chapters || []).length ? '<button type="button" data-jump="t-ch">' + STK.pin + 'จุดสำคัญ ' + x.chapters.length + ' จุด</button>' : '') + (has ? '<button type="button" data-jump="t-tx">' + STK.bubble + 'บทพูดเต็ม</button>' : '') + '<button type="button" data-jump="next">' + STK.go + 'เรียนต่อ</button></div>' +
       askHero(x, present, sug) +
       '<div class="accs">' +
@@ -1537,7 +1557,7 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
   }
   function quizRender(x, Q, i, score) {
     var el = $('quiz'); if (!el) return; var L = 'ABCD';
-    if (i >= Q.length) { var all = S.get('quiz', {}), prev = all[x.id]; all[x.id] = score; S.set('quiz', all); var sm = $('a-quiz') && $('a-quiz').querySelector('summary small'); if (sm) sm.textContent = Q.length + ' ข้อ จากคำศัพท์ในคลิป · ครั้งล่าสุด ' + score + '/' + Q.length;
+    if (i >= Q.length) { var all = S.get('quiz', {}), prev = all[x.id]; all[x.id] = score; S.set('quiz', all); refreshSum(); var sm = $('a-quiz') && $('a-quiz').querySelector('summary small'); if (sm) sm.textContent = Q.length + ' ข้อ จากคำศัพท์ในคลิป · ครั้งล่าสุด ' + score + '/' + Q.length;
       var R = 44, C = 2 * Math.PI * R, pc = score / Q.length;
       el.innerHTML = '<div class="qz-end"><div class="qz-ring"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="' + R + '" class="lp-bg"/><circle cx="52" cy="52" r="' + R + '" class="lp-fg" style="--c:' + C.toFixed(1) + ';--o:' + (C * (1 - pc)).toFixed(1) + '" transform="rotate(-90 52 52)"/></svg><div><b data-count="' + score + '">0</b><small>/' + Q.length + '</small></div></div>' +
         '<h4>' + (score === Q.length ? 'ครบทุกข้อ เยี่ยมมาก' : pc >= .6 ? 'ดีมาก เหลืออีกนิดเดียว' : 'ลองทวนคลิปอีกรอบแล้วทำใหม่') + '</h4>' + (prev != null ? '<p>ครั้งก่อน ' + prev + '/' + Q.length + (score > prev ? ' · ดีขึ้น ' + (score - prev) + ' ข้อ' : '') + '</p>' : '<p>ทำครบ ' + Q.length + ' ข้อแล้ว</p>') +
@@ -1592,8 +1612,7 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
     var cnt = function (g) { return present.filter(function (t) { return (glGet(t) || {}).grp === g; }).length; };
     var fs = [['', 'ทั้งหมด', present.length]].concat(nw.length && nw.length < present.length * .7 ? [['new', 'คำใหม่', nw.length]] : []).concat(['job', 'path', 'subj', 'work'].filter(cnt).map(function (g) { return [g, GLBL[g], cnt(g)]; }));
     var kn = S.get('known', {}), nk = present.filter(function (t) { return kn[t]; }).length;
-    return '<div class="voc"><div class="voc-h">' + STK.dict + '<div><h3>คำศัพท์ในตอนนี้</h3><p>' + present.length + ' คำ' + (nw.length ? ' · ใหม่ในตอนนี้ ' + nw.length + ' คำ' : '') + '</p></div></div>' +
-      '<div class="vk"><div class="vk-t"><span>จำได้แล้ว <b id="vkN">' + nk + '</b> / ' + present.length + ' คำ</span><button type="button" class="vk-go" data-fc="start">' + STK.card + 'ฝึกจำแบบการ์ด</button></div><div class="vk-bar"><i id="vkB" style="width:' + (nk / Math.max(1, present.length) * 100) + '%"></i></div></div>' +
+    return '<div class="voc" id="vocBox"><div class="voc-h">' + STK.dict + '<div><h3>คำศัพท์ในตอนนี้</h3><p>' + present.length + ' คำ · แตะการ์ดดูความหมาย</p></div><button type="button" class="vk-go" data-fc="start" aria-label="ฝึกจำคำศัพท์แบบการ์ด">' + STK.card + 'ฝึกจำ</button></div>' +
       '<label class="vs">' + ic('search') + '<input id="vocQ" type="search" placeholder="ค้นคำศัพท์หรือความหมาย" aria-label="ค้นคำศัพท์" autocomplete="off"></label>' +
       '<div class="vf" role="tablist" aria-label="หมวดคำศัพท์">' + fs.map(function (f, i) { return '<button type="button" role="tab" data-vf="' + f[0] + '" aria-pressed="' + (i === 0) + '">' + f[1] + '<small>' + f[2] + '</small></button>'; }).join('') + '</div>' +
       '<div class="vgrid">' + present.map(function (t, i) { var g = glGet(t) || {}, isN = nw.indexOf(t) >= 0, k = !!kn[t];
@@ -1601,11 +1620,30 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
           '<button type="button" class="vw-k" data-known="' + esc(t) + '" aria-pressed="' + k + '" aria-label="' + (k ? 'จำได้แล้ว แตะเพื่อยกเลิก' : 'ทำเครื่องหมายว่าจำได้แล้ว') + '"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg><span>' + (k ? 'จำได้แล้ว' : 'จำได้') + '</span></button></article>'; }).join('') + '</div>' +
       (present.length > VN ? '<button type="button" class="voc-more" aria-expanded="false" data-n="' + present.length + '">ดูทั้งหมด ' + present.length + ' คำ<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>' : '') + '<p class="vocE" id="vocE" hidden></p></div>';
   }
+  function sumData(x, present) {
+    var chs = x.chapters || [], P0 = prog[x.id] || 0, D0 = durSec(x.dur), kn = S.get('known', {});
+    var qn = Math.min(5, present.filter(function (t) { var o = glGet(t); return o && o.def; }).length);
+    return { cd: chs.filter(function (c, i) { return P0 >= ((chs[i + 1] || {}).t || D0) - 1; }).length, ct: chs.length, nk: present.filter(function (t) { return kn[t]; }).length, nt: present.length, best: S.get('quiz', {})[x.id], qn: qn, p: pct(x) };
+  }
+  function sumHtml(x, present) {
+    var d = sumData(x, present), done = d.p >= 95, hasP = !panel.hidden && d.ct;
+    function tile(id, ic, val, lbl, frac, act) { return '<' + (act ? 'button type="button" ' + act : 'div') + ' class="sm-t" id="' + id + '">' + ic + '<b>' + val + '</b><small>' + lbl + '</small><i class="sm-b"><i style="width:' + Math.round(frac * 100) + '%"></i></i></' + (act ? 'button' : 'div') + '>'; }
+    return '<div class="sum"><div class="sum-h">' + STK.learn + '<div><h3>บทเรียนนี้ของคุณ</h3><p>' + (done ? 'ดูจบแล้ว เหลือจำคำศัพท์และทบทวน' : 'ดู · จำ · ทบทวน ให้ครบ 3 อย่าง') + '</p></div></div>' +
+      '<div class="sm-g">' + (d.ct ? tile('smC', STK.list, d.cd + '<i>/' + d.ct + '</i>', 'บทที่ดูแล้ว', d.cd / d.ct, hasP ? 'data-jump="t-ch"' : '') : '') +
+        tile('smV', STK.card, d.nk + '<i>/' + d.nt + '</i>', 'คำที่จำได้', d.nk / Math.max(1, d.nt), 'data-go="voc"') +
+        (d.qn >= 2 ? tile('smQ', STK.check, d.best != null ? d.best + '<i>/' + d.qn + '</i>' : 'เริ่ม', d.best != null ? 'คะแนนทบทวน' : 'ยังไม่ทบทวน', d.best != null ? d.best / d.qn : 0, 'data-open="a-quiz"') : '') + '</div>' +
+      (x.learn ? '<div class="sm-l"><p>ดูจบแล้วจะรู้</p><ul>' + x.learn.map(function (l, i) { return '<li class="' + (done ? 'ok' : '') + '"><i>' + (done ? '✓' : i + 1) + '</i><span>' + esc(l) + '</span></li>'; }).join('') + '</ul></div>' : '') + '</div>';
+  }
+  function refreshSum() {
+    if (!cur) return; var d = sumData(cur, cur._gl || []);
+    var v = $('smV'); if (v) { v.querySelector('b').innerHTML = d.nk + '<i>/' + d.nt + '</i>'; v.querySelector('.sm-b i').style.width = (d.nk / Math.max(1, d.nt) * 100) + '%'; }
+    var q = $('smQ'); if (q && d.best != null) { q.querySelector('b').innerHTML = d.best + '<i>/' + d.qn + '</i>'; q.querySelector('small').textContent = 'คะแนนทบทวน'; q.querySelector('.sm-b i').style.width = (d.best / d.qn * 100) + '%'; }
+  }
   function setKnown(t, on, root) {
     var kn = S.get('known', {}); if (on) kn[t] = 1; else delete kn[t]; S.set('known', kn);
     root = root || $('know'); if (!root) return;
     [].forEach.call(root.querySelectorAll('.vw'), function (a) { if (a.dataset.term !== t) return; a.classList.toggle('known', on); var b = a.querySelector('.vw-k'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'จำได้แล้ว แตะเพื่อยกเลิก' : 'ทำเครื่องหมายว่าจำได้แล้ว'); b.lastChild.textContent = on ? 'จำได้แล้ว' : 'จำได้'; if (on) { a.classList.remove('pop2'); void a.offsetWidth; a.classList.add('pop2'); } });
-    var pr = (cur && cur._gl) || [], n = pr.filter(function (z) { return kn[z]; }).length, N = $('vkN'), B = $('vkB'); if (N) N.textContent = n; if (B) B.style.width = (n / Math.max(1, pr.length) * 100) + '%';
+    refreshSum();
   }
   function flash(x, present) {
     var kn = S.get('known', {}), Q = present.filter(function (t) { return !kn[t]; }).concat(present.filter(function (t) { return kn[t]; })), i = 0, got = 0, again = {}, total = Q.length;
@@ -1649,6 +1687,7 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
   }
   function hubClick(e, el, x) {
     var j = e.target.closest('[data-jump]'); if (j) { if (j.dataset.jump === 'next') $('next').scrollIntoView({ behavior: 'smooth' }); else { selTab($(j.dataset.jump)); panel.scrollIntoView({ behavior: 'smooth', block: innerWidth >= 1024 ? 'nearest' : 'start' }); } return true; }
+    var gv = e.target.closest('[data-go="voc"]'); if (gv) { $('vocBox').scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
     var kb = e.target.closest('[data-known]'); if (kb) { setKnown(kb.dataset.known, kb.getAttribute('aria-pressed') !== 'true', el); return true; }
     var fcb = e.target.closest('[data-fc="start"]'); if (fcb) { flash(x, x._gl || []); return true; }
     var lpb = e.target.closest('[data-lp]'); if (lpb) { start(x); var stg = document.querySelector('.stage'); if (stg.getBoundingClientRect().top < 0) stg.scrollIntoView({ behavior: 'smooth' }); return true; }
@@ -1699,7 +1738,7 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
       var done = eps.filter(function (c) { return pct(c) >= 90; }).length, tot = S0.total || eps.length, P = Math.round(done / tot * 100);
       var have = {}; eps.forEach(function (c) { have[c.ep] = c; });
       var rows = []; for (var n = 1; n <= tot; n++) { var c = have[n], u = (S0.upcoming || []).filter(function (q) { return q.ep === n; })[0];
-        if (c) rows.push('<li><button class="ep pat' + ((n - 1) % 7) + (c === x ? ' cur' : '') + '" type="button" data-goclip="' + esc(c.id) + '"><span class="n">' + n + '</span>' + (STK[EPSTK[(n - 1) % 7]] || '') + '<span><b>' + esc(c.title) + '</b><br><small>' + esc(c.dur || '') + ' นาที</small></span><span class="pill">' + (c === x ? 'กำลังดู' : pct(c) >= 90 ? 'ดูแล้ว' : 'ดู') + '</span></button></li>');
+        if (c) rows.push('<li><button class="ep pat' + ((n - 1) % 7) + (c === x ? ' cur' : '') + '" type="button" data-goclip="' + esc(c.id) + '"><span class="n">' + n + '</span>' + (STK[EPSTK[(n - 1) % 7]] || '') + '<span><b>' + esc(c.title) + '</b><br><small>' + esc(c.dur || '') + ' นาที</small></span><span class="pill">' + (c === x ? 'กำลังดู' : pct(c) >= 90 ? 'ดูจบแล้ว ✓' : pct(c) ? 'ดูแล้ว ' + pct(c) + '%' : 'ยังไม่ดู') + '</span><i class="ep-pg"><i style="width:' + pct(c) + '%"></i></i></button></li>');
         else if (u) rows.push('<li><div class="ep soon pat' + ((n - 1) % 7) + '"><span class="n">' + n + '</span>' + (STK[EPSTK[(n - 1) % 7]] || '') + '<span><b>' + esc(u.title) + '</b></span><span class="pill">เร็ว ๆ นี้</span></div></li>'); }
       var R = 18, C = 2 * Math.PI * R;
       h += '<div class="path"><div class="path-h"><svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="' + R + '" fill="none" stroke="rgba(240,233,216,.1)" stroke-width="4"/><circle cx="23" cy="23" r="' + R + '" fill="none" stroke="#D8B45A" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + (C * P / 100) + ' ' + C + '" transform="rotate(-90 23 23)"/><text x="23" y="27.5" text-anchor="middle" font-size="12" font-weight="700" fill="#F0E9D8" font-family="IBM Plex Sans Thai">' + done + '/' + tot + '</text></svg><div><b>' + esc(S0.full || x.pl) + '</b><small>ดูจบแล้ว ' + done + ' จาก ' + tot + ' ตอน · ตอนใหม่ทยอยลงทุกสัปดาห์</small></div></div><ol class="eps">' + rows.join('') + '</ol><div class="eps-nav"><button type="button" class="eps-b" data-d="-1" aria-label="ตอนก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="eps-mid"><span class="eps-tip">ปัดซ้าย-ขวาเพื่อดูตอนอื่น</span><span class="eps-dots">' + rows.map(function () { return '<i></i>'; }).join('') + '</span></div><button type="button" class="eps-b" data-d="1" aria-label="ตอนถัดไป"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>';
@@ -1728,7 +1767,8 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
   }
   var pick = '', listAll = false, LMAX = 6;
   function renderList() {
-    var listEl = $('list'), arr = clips.filter(function (x) { return !pick || x.pl === pick; });
+    var listEl = $('list'), inSeries = cur && cur.pl && series[cur.pl] ? cur.pl : '', arr = clips.filter(function (x) { return (!pick || x.pl === pick) && (!inSeries || pick || x.pl !== inSeries); });
+    $('all').hidden = !arr.length && !pick;
     var lm = $('listMore'); if (!lm) { lm = document.createElement('button'); lm.id = 'listMore'; lm.type = 'button'; lm.className = 'list-more'; listEl.after(lm); lm.addEventListener('click', function () { listAll = !listAll; renderList(); }); }
     lm.hidden = arr.length <= LMAX; lm.textContent = listAll ? 'ย่อรายการ' : 'ดูทั้งหมด ' + arr.length + ' คลิป';
     if (!listAll) arr = arr.slice(0, LMAX);
@@ -1750,7 +1790,7 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
     cur = x; player.style.aspectRatio = ''; document.body.classList.remove('pl');
     $('amb').style.backgroundImage = poster(x) ? 'url("' + poster(x) + '")' : '';
     renderPanel(x); cover(x); renderHero(x); renderKnow(x); renderNext(x); renderList();
-    $('all').hidden = false; $('disc').hidden = false;
+    $('disc').hidden = false;
     if (location.hash !== '#' + x.id) history.replaceState(null, '', location.pathname + location.search + '#' + x.id);
     document.title = x.title + ' · Vellum คลิป';
     if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
