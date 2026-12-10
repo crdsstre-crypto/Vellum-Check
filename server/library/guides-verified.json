@@ -3,6 +3,12 @@
  "lockdown": true,
  "verified": {
   "fired-severance": "2026-12-11",
-  "domestic-worker-fired-notice-wage": "2026-12-11"
+  "domestic-worker-fired-notice-wage": "2026-12-11",
+  "deposit-forfeit": "2026-12-11",
+  "deposit-earnest-money-forfeit": "2026-12-11",
+  "booking-noshow-deposit": "2026-12-11",
+  "dorm-money-fines-settle": "2026-12-11",
+  "student-dorm-deposit": "2026-12-11",
+  "rent-condo": "2026-12-11"
  }
 }
