@@ -930,6 +930,25 @@ svg.stk.hdr,svg.stk.sm{filter:none}
 .ask-a:not(:empty){padding:16px}
 .ask-l{box-shadow:none;background:rgba(233,229,220,.035)}
 .ask-src{border-top:1px solid var(--ln);padding-top:10px}
+
+/* ===== v8 single-term answer ===== */
+.one-h{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.one-h img,.one-st{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:var(--sf);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--gd)}
+.one-st{display:grid;place-items:center}.one-st svg.stk{width:38px;height:38px}
+.one-h small{display:block;font-size:11.5px;letter-spacing:.06em;color:var(--fa)}
+.one-h h4{margin-top:2px;font:700 20px/1.3 "Noto Serif Thai",serif;color:var(--iv)}
+.one-d{margin-top:12px;font-size:15.5px;line-height:1.7;color:var(--iv);text-wrap:pretty}
+.one-s{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
+.one-k{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--mu)}
+.one-k svg.stk,.ask-st svg.stk{width:22px;height:22px;flex:none}
+.one .vs2-q{margin-top:6px}
+.one mark,.vs2-q mark{background:none;color:var(--gd2);font-weight:600}
+.one-r{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.one-r button{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:0 10px 0 14px;border-radius:12px;font-size:13.5px;color:var(--iv);background:rgba(233,229,220,.05);transition:background .2s,transform .15s var(--ease)}
+.one-r button:active{transform:scale(.96);background:rgba(221,185,86,.12)}
+.one-r svg{width:14px;height:14px;fill:none;stroke:var(--gd2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ask-st{display:flex;align-items:center;gap:8px}
+.ask-go svg.stk,.lw-a svg.stk{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -1339,7 +1358,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
         return '<li><div class="lw-h"><span class="lw-k">' + esc(L.kind) + '</span>' + (L.full !== L.doc ? '<small>' + esc(L.doc) + '</small>' : '') + '</div><b>' + esc(L.full) + (L.full !== L.doc && /พ\.ศ\./.test(L.doc) ? '' : '') + '</b>' +
           (L.secs.length ? '<div class="lw-s">' + L.secs.map(function (s) { return '<span>ม. ' + esc(s) + '</span>'; }).join('') + '</div>' : '') +
           '<dl>' + (L.by ? '<div><dt>ออกโดย</dt><dd>' + esc(L.by) + '</dd></div>' : '') + '<div><dt>วันตรวจตัวบท</dt><dd class="wn">ยังไม่ได้บันทึก · เช็กฉบับแก้ไขล่าสุดก่อนใช้</dd></div></dl>' +
-          '<a class="lw-a" href="/library?q=' + encodeURIComponent(L.full === 'พระราชบัญญัติ' ? L.doc : L.doc.replace(/\s*พ\.ศ\..*$/, '')) + '">' + ic('book') + 'ค้นในคลังกฎหมาย Vellum</a></li>'; }).join('') + '</ul><p class="ask-n">ชื่อและเลขมาตราตามที่อ้างในคลิป ยังไม่ได้ระบุว่าเป็นฉบับปัจจุบันหรือฉบับก่อนแก้ไข</p>') : '') +
+          '<a class="lw-a" href="/library?q=' + encodeURIComponent(L.full === 'พระราชบัญญัติ' ? L.doc : L.doc.replace(/\s*พ\.ศ\..*$/, '')) + '">' + STK.sect + 'ค้นในคลังกฎหมาย Vellum</a></li>'; }).join('') + '</ul><p class="ask-n">ชื่อและเลขมาตราตามที่อ้างในคลิป ยังไม่ได้ระบุว่าเป็นฉบับปัจจุบันหรือฉบับก่อนแก้ไข</p>') : '') +
       (log.length ? acc('a-log', STK.clock, 'บันทึกการอัปเดต', 'ล่าสุด ' + thDate(log[0][0]) + ' · ' + log.length + ' รายการ', '<ul class="gn-log">' + log.map(function (l) { return '<li><time>' + thDate(l[0]) + '</time>' + esc(l[1]) + '</li>'; }).join('') + '</ul>') : '') +
       '</div></div>';
   }
@@ -1392,17 +1411,19 @@ svg.stk.hdr,svg.stk.sm{filter:none}
       src.push('คำศัพท์ Vellum', 'บทพูดในคลิป');
     } else if (terms.length === 1) {
       var g = glGet(terms[0]), ls = linesFor(termKeys(terms[0]), 2);
-      h = '<p class="ask-t">' + ic('word') + '<b>' + esc(g.term) + '</b></p><p>' + esc(g.def) + '</p>' + (ls.length ? '<div class="ask-ls"><small>ในคลิปพูดถึงตรงนี้</small>' + ls.map(function (l) { return lineHtml(l, termKeys(terms[0])); }).join('') + '</div>' : '') +
-        (g.rel && g.rel.length ? '<div class="ask-r"><small>ดูต่อ</small>' + g.rel.slice(0, 4).map(function (r) { return '<button type="button" class="term" data-gl="' + esc(r) + '">' + esc(r) + '</button>'; }).join('') + '</div>' : '');
+      var im1 = g.av || g.img, kq = termKeys(terms[0]);
+      h = '<div class="one"><div class="one-h">' + (im1 ? '<img src="' + esc(im1) + '" alt="" loading="lazy">' : '<span class="one-st">' + STK.dict + '</span>') + '<div><small>คำศัพท์ในคลิปนี้</small><h4>' + esc(g.term) + '</h4></div></div><p class="one-d">' + esc(g.def) + '</p>' +
+        (ls.length ? '<div class="one-s"><p class="one-k">' + STK.bubble + 'ในคลิปพูดถึงตรงนี้</p>' + ls.map(function (l) { var tx = esc(plain(l.text)); kq.forEach(function (k) { tx = tx.split(esc(k)).join('<mark>' + esc(k) + '</mark>'); }); return '<button type="button" class="vs2-q" data-seek="' + l.t + '"><b>▶ ' + mmss(l.t) + '</b><span>“' + tx + '”</span></button>'; }).join('') + '</div>' : '') +
+        (g.rel && g.rel.length ? '<div class="one-s"><p class="one-k">' + STK.go + 'ดูต่อ</p><div class="one-r">' + g.rel.slice(0, 4).map(function (r) { return '<button type="button" data-gl="' + esc(r) + '">' + esc(r) + '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>'; }).join('') + '</div></div>' : '') + '</div>';
       src.push('คำศัพท์ Vellum'); if (ls.length) src.push('บทพูดในคลิป');
     } else if (/กฎหมาย|มาตรา|พ\.ร\.บ|ข้อบังคับ|ประมวล|ฎีกา|ตัวบท/.test(q) && x.laws && x.laws.length) {
-      h = '<p class="ask-t">กฎหมายที่คลิปนี้อ้างถึง</p><ul class="ask-lw">' + x.laws.map(function (l) { var L = lawInfo(l); return '<li><b>' + esc(L.full) + '</b>' + (L.secs.length ? ' <small>มาตรา ' + esc(L.secs.join(', ')) + '</small>' : '') + '</li>'; }).join('') + '</ul><button type="button" class="ask-go" data-open="a-law">ดูรายละเอียดกฎหมายอ้างอิง</button>';
+      h = '<p class="ask-t ask-st">' + STK.sect + 'กฎหมายที่คลิปนี้อ้างถึง</p><ul class="ask-lw">' + x.laws.map(function (l) { var L = lawInfo(l); return '<li><b>' + esc(L.full) + '</b>' + (L.secs.length ? ' <small>มาตรา ' + esc(L.secs.join(', ')) + '</small>' : '') + '</li>'; }).join('') + '</ul><button type="button" class="ask-go" data-open="a-law">ดูรายละเอียดกฎหมายอ้างอิง</button>';
       src.push('รายการอ้างอิงของคลิป');
     } else {
       var gq = grams(q), sc = (x.lines || []).map(function (l) { var n = 0; gq.forEach(function (k) { if (l.text.indexOf(k) >= 0) n++; }); return { l: l, n: n }; }).filter(function (r) { return r.n >= Math.max(2, gq.length * .3); }).sort(function (a, b) { return b.n - a.n; }).slice(0, 2);
-      if (sc.length) { h = '<p class="ask-t">ช่วงที่คลิปพูดถึงเรื่องนี้</p>' + sc.map(function (r) { return lineHtml(r.l); }).join(''); src.push('บทพูดในคลิป'); }
+      if (sc.length) { h = '<p class="ask-t ask-st">' + STK.bubble + 'ช่วงที่คลิปพูดถึงเรื่องนี้</p>' + sc.map(function (r) { return lineHtml(r.l); }).join(''); src.push('บทพูดในคลิป'); }
     }
-    if (!h) return '<p class="ask-t">ไม่เจอเรื่องนี้ในคลิปนี้</p><p>ผมไม่เดาคำตอบทางกฎหมายครับ ลองถามด้วยคำในคลิป หรือค้นตัวบทจริงในคลังกฎหมาย</p><a class="ask-go" href="/library?q=' + encodeURIComponent(q) + '">' + ic('book') + 'ค้น “' + esc(q) + '” ในคลังกฎหมาย</a>';
+    if (!h) return '<p class="ask-t ask-st">' + STK.read + 'ไม่เจอเรื่องนี้ในคลิปนี้</p><p>ผมไม่เดาคำตอบทางกฎหมายครับ ลองถามด้วยคำในคลิป หรือค้นตัวบทจริงในคลังกฎหมาย</p><a class="ask-go" href="/library?q=' + encodeURIComponent(q) + '">' + STK.sect + 'ค้น “' + esc(q) + '” ในคลังกฎหมาย</a>';
     if (extra && terms.length) h += '<p class="ask-x">คำตอบนี้มาจากความหมายของคำในคลิปเท่านั้น ส่วนที่ถามเพิ่มยังไม่มีในคลิปนี้ ลอง<a href="/library?q=' + encodeURIComponent(q) + '">ค้นในคลังกฎหมาย</a></p>';
     return h + '<p class="ask-src">ที่มา: ' + src.join(' · ') + '</p>';
   }
