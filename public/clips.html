@@ -1138,6 +1138,35 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
 .qz-lk button:active{color:var(--gd2);background:rgba(221,185,86,.08)}
 .qz-lk svg.stk{width:22px;height:22px}
 .qz-f>.qz-v,.qz-def,.qz-lk{display:block;width:100%}.qz-lk{display:flex;flex-wrap:nowrap}.qz-lk button{white-space:nowrap;padding:0 8px;font-size:12.5px}
+/* ===== v14 career map ===== */
+.mp-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}.mp-tabs::-webkit-scrollbar{display:none}
+.mp-tabs button{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 5px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--mu);background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln);transition:background .2s,color .2s,box-shadow .2s}
+.mp-tabs img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 30%}
+.mp-tabs button[aria-selected="true"]{color:#16120a;background:var(--gd);box-shadow:none}
+.mp-tabs button[aria-selected="true"] img{box-shadow:0 0 0 2px #16120a}
+.mp-c{margin-top:10px;padding:14px;border-radius:18px;background:var(--bg);box-shadow:inset 0 0 0 1px rgba(221,185,86,.22);animation:accIn .3s var(--ease)}
+.mp-h{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center}
+.mp-h img,.mp-ph{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 28%;background:var(--sf);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--gd)}
+.mp-ph{display:grid;place-items:center}.mp-ph svg.stk{width:36px;height:36px}
+.mp-h small{font-size:11.5px;color:var(--fa)}
+.mp-h h4{font:700 20px/1.3 "Noto Serif Thai",serif;color:var(--iv)}
+.mp-h p{margin-top:2px;font-size:13.5px;line-height:1.55;color:var(--mu)}
+.mp-g{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
+.mp-gh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--gd2)}
+.mp-gh svg.stk{width:24px;height:24px}
+.mp-l{display:grid;gap:8px;margin-top:8px}
+.mp-i{display:grid;grid-template-columns:48px minmax(0,1fr) 16px;gap:12px;align-items:center;width:100%;padding:8px 10px 8px 8px;border-radius:14px;text-align:left;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln);transition:transform .15s var(--ease),box-shadow .2s}
+.mp-i:active{transform:scale(.98);box-shadow:inset 0 0 0 1.5px var(--gd)}
+.mp-i img,.mp-ph.sm{width:48px;height:48px;border-radius:12px;object-fit:cover;object-position:50% 40%}
+.mp-ph.sm{box-shadow:none}.mp-ph.sm svg.stk{width:28px;height:28px}
+.mp-i b{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14.5px;color:var(--iv)}
+.mp-i b i{font-style:normal;font-size:10.5px;font-weight:600;padding:0 7px;border-radius:999px;color:var(--mu);box-shadow:inset 0 0 0 1px var(--ln)}
+.mp-i small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:12px;line-height:1.5;color:var(--mu)}
+.mp-i>svg{width:16px;height:16px;fill:none;stroke:var(--fa);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mp-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mp-a button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 12px;border-radius:12px;font-size:13px;font-weight:600;color:var(--gd2);box-shadow:inset 0 0 0 1px rgba(221,185,86,.35);transition:background .2s}
+.mp-a button:active{background:rgba(221,185,86,.1)}
+.mp-a svg.stk{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -1535,7 +1564,7 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
       askHero(x, present, sug) +
       '<div class="accs">' +
       (qn >= 2 ? acc('a-quiz', STK.check, 'ทบทวนความรู้', qn + ' ข้อ จากคำศัพท์ในคลิป' + (best != null ? ' · ครั้งล่าสุด ' + best + '/' + qn : ''), '<div id="quiz"></div>') : '') +
-      acc('a-map', STK.read, 'แผนที่ความรู้', 'คำศัพท์ อาชีพ และเส้นทางที่โยงกันในตอนนี้', '<div id="kmap"></div>') +
+      acc('a-map', STK.read, mapAnchors(present).jobs ? 'แผนที่อาชีพ' : 'คำที่โยงกัน', mapAnchors(present).jobs ? 'เลือกอาชีพ ดูว่าเกี่ยวกับเส้นทางและงานอะไร' : 'เลือกคำหลัก ดูว่าโยงกับคำไหนบ้าง', '<div id="kmap"></div>') +
       (x.laws && x.laws.length ? acc('a-law', STK.code, isDeka ? 'ตัวบทและฎีกาที่อ้างอิง' : 'กฎหมายที่อ้างอิง', x.laws.length + ' รายการ · ' + (isDeka ? 'กฤษฎีกา · ศาลฎีกา' : 'สำนักงานคณะกรรมการกฤษฎีกา'), '<ul class="lawc">' + x.laws.map(function (l) { var L = lawInfo(l);
         return '<li><div class="lw-h"><span class="lw-k">' + esc(L.kind) + '</span>' + (L.full !== L.doc ? '<small>' + esc(L.doc) + '</small>' : '') + '</div><b>' + esc(L.full) + (L.full !== L.doc && /พ\.ศ\./.test(L.doc) ? '' : '') + '</b>' +
           (L.secs.length ? '<div class="lw-s">' + L.secs.map(function (s) { return '<span>ม. ' + esc(s) + '</span>'; }).join('') + '</div>' : '') +
@@ -1630,7 +1659,7 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
       var R = 44, C = 2 * Math.PI * R, pc = score / Q.length;
       el.innerHTML = '<div class="qz-end"><div class="qz-ring"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="' + R + '" class="lp-bg"/><circle cx="52" cy="52" r="' + R + '" class="lp-fg" style="--c:' + C.toFixed(1) + ';--o:' + (C * (1 - pc)).toFixed(1) + '" transform="rotate(-90 52 52)"/></svg><div><b data-count="' + score + '">0</b><small>/' + Q.length + '</small></div></div>' +
         '<h4>' + (score === Q.length ? 'ครบทุกข้อ เยี่ยมมาก' : pc >= .6 ? 'ดีมาก เหลืออีกนิดเดียว' : 'ลองทวนคลิปอีกรอบแล้วทำใหม่') + '</h4>' + (prev != null ? '<p>ครั้งก่อน ' + prev + '/' + Q.length + (score > prev ? ' · ดีขึ้น ' + (score - prev) + ' ข้อ' : '') + '</p>' : '<p>ทำครบ ' + Q.length + ' ข้อแล้ว</p>') +
-        '<div class="qz-end-a"><button type="button" class="btn gold sm" data-qz="again">ทำอีกครั้ง</button><button type="button" class="btn ghost sm" data-open="a-map">ดูแผนที่ความรู้</button></div></div>';
+        '<div class="qz-end-a"><button type="button" class="btn gold sm" data-qz="again">ทำอีกครั้ง</button><button type="button" class="btn ghost sm" data-open="a-map">ดูความเชื่อมโยง</button></div></div>';
       countUp(el.querySelector('[data-count]')); return; }
     var q = Q[i];
     var gi = glGet(q.t) || {};
@@ -1654,30 +1683,25 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
   }
   function countUp(el) { if (!el) return; var to = +el.dataset.count, t0 = 0, rm = matchMedia('(prefers-reduced-motion: reduce)').matches; if (rm || !to) { el.textContent = to; return; } requestAnimationFrame(function st(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 700); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(st); }); }
   var GCOL = { job: '#E8CB82', path: '#8FB8FF', subj: '#8FE0B0', work: '#F2A07B' };
-  function mapRender(x, present) {
-    var el = $('kmap'); if (!el) return;
-    var rank = function (t) { var o = glGet(t) || {}, n = (o.rel || []).filter(function (r) { return present.indexOf(r) >= 0; }).length; return (o.grp === 'job' ? 100 : 0) + n; };
-    var ord = { job: 0, path: 1, subj: 2, work: 3 }, N = present.slice().sort(function (a, b) { return rank(b) - rank(a); }).slice(0, 12).sort(function (a, b) { return (ord[(glGet(a) || {}).grp] || 4) - (ord[(glGet(b) || {}).grp] || 4); });
-    var W = 360, H = 300, cx = 180, cy = 150, P = {};
-    N.forEach(function (t, i) { var a = -Math.PI / 2 + i / N.length * Math.PI * 2; P[t] = [cx + Math.cos(a) * 112, cy + Math.sin(a) * 104, a]; });
-    var E = []; N.forEach(function (t) { ((glGet(t) || {}).rel || []).forEach(function (r) { if (P[r] && t < r) E.push([t, r]); else if (P[r] && !((glGet(r) || {}).rel || []).some(function (z) { return z === t; })) E.push([t, r]); }); });
-    var svg = '<svg viewBox="-30 0 ' + (W + 60) + ' ' + H + '" class="km" role="img" aria-label="แผนที่ความเชื่อมโยงของคำศัพท์ในคลิปนี้">' +
-      N.map(function (t) { return '<line class="km-c" data-a="' + esc(t) + '" x1="' + cx + '" y1="' + cy + '" x2="' + P[t][0].toFixed(1) + '" y2="' + P[t][1].toFixed(1) + '"/>'; }).join('') +
-      E.map(function (e) { var a = P[e[0]], b = P[e[1]], mx = (a[0] + b[0]) / 2 * .6 + cx * .4, my = (a[1] + b[1]) / 2 * .6 + cy * .4; return '<path class="km-e" data-a="' + esc(e[0]) + '" data-b="' + esc(e[1]) + '" d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + '"/>'; }).join('') +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="26" class="km-o"/><text x="' + cx + '" y="' + (cy + 4) + '" class="km-ot">ตอนนี้</text>' +
-      N.map(function (t) { var p = P[t], c = GCOL[(glGet(t) || {}).grp] || '#cfc6b3', cs = Math.cos(p[2]), lx = p[0] + (Math.abs(cs) < .25 ? 0 : cs > 0 ? 10 : -10), ly = p[1] + (Math.abs(cs) < .25 ? (Math.sin(p[2]) > 0 ? 20 : -12) : 4), an = Math.abs(cs) < .25 ? 'middle' : cs > 0 ? 'start' : 'end';
-        return '<g class="km-n" data-n="' + esc(t) + '" tabindex="0" role="button" aria-label="' + esc(t) + '"><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="16" fill="transparent"/><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="6.5" fill="' + c + '"/><text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + an + '">' + esc(t) + '</text></g>'; }).join('') + '</svg>';
-    el.innerHTML = '<div class="km-lg"><span><i style="background:' + GCOL.job + '"></i>อาชีพ</span><span><i style="background:' + GCOL.path + '"></i>เส้นทาง</span><span><i style="background:' + GCOL.subj + '"></i>วิชา</span><span><i style="background:' + GCOL.work + '"></i>งานและคดี</span></div>' + svg + '<div class="km-i" id="kmI">แตะจุดเพื่อดูว่าคำนั้นโยงกับอะไร</div>';
-    function pick(t) {
-      var g = glGet(t); if (!g) return; var rel = (g.rel || []), lk = {};
-      [].forEach.call(el.querySelectorAll('.km-e'), function (p) { var on = p.dataset.a === t || p.dataset.b === t; p.classList.toggle('on', on); if (on) lk[p.dataset.a === t ? p.dataset.b : p.dataset.a] = 1; });
-      [].forEach.call(el.querySelectorAll('.km-c'), function (p) { p.classList.toggle('on', p.dataset.a === t); });
-      [].forEach.call(el.querySelectorAll('.km-n'), function (n) { n.classList.toggle('sel', n.dataset.n === t); n.classList.toggle('dim', n.dataset.n !== t && !lk[n.dataset.n]); });
-      var ln = firstLine(t);
-      $('kmI').innerHTML = '<b>' + esc(t) + '</b><p>' + esc(g.def) + '</p><div class="km-a">' + rel.slice(0, 4).map(function (r) { return '<button type="button" class="term" data-' + (P[r] ? 'kn' : 'gl') + '="' + esc(r) + '">' + esc(r) + '</button>'; }).join('') + '</div><div class="km-a">' + (ln >= 0 ? '<button type="button" class="mini" data-seek="' + x.lines[ln].t + '">ฟังในคลิป ' + mmss(x.lines[ln].t) + '</button>' : '') + '<button type="button" class="mini" data-gl="' + esc(t) + '">ดูความหมายเต็ม</button></div>';
-    }
-    el.onclick = function (e) { var n = e.target.closest('[data-n],[data-kn]'); if (n) { e.stopPropagation(); pick(n.dataset.n || n.dataset.kn); } };
-    el.onkeydown = function (e) { var n = e.target.closest('[data-n]'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(n.dataset.n); } };
+  function mapAnchors(present) {
+    var rc = function (t) { return ((glGet(t) || {}).rel || []).length; };
+    var jobs = present.filter(function (t) { var o = glGet(t); return o && o.grp === 'job' && rc(t); });
+    if (jobs.length >= 2) return { jobs: 1, list: jobs.slice(0, 5) };
+    var rest = present.filter(function (t) { return jobs.indexOf(t) < 0 && rc(t); }).sort(function (a, b) { var f = function (t) { return ((glGet(t) || {}).rel || []).filter(function (r) { return present.indexOf(r) >= 0; }).length; }; return f(b) - f(a); });
+    return { jobs: 0, list: jobs.concat(rest).slice(0, 4) };
+  }
+  function mapRender(x, present, pickI) {
+    var el = $('kmap'); if (!el) return; var A = mapAnchors(present), L = A.list; if (!L.length) { el.innerHTML = '<p class="vocE">ตอนนี้ยังไม่มีคำที่โยงกัน</p>'; return; }
+    var k = Math.max(0, Math.min(L.length - 1, pickI || 0)), t = L[k], g = glGet(t) || {}, ln = firstLine(t);
+    var GRP = [['path', A.jobs ? 'เส้นทางที่เกี่ยวข้อง' : 'เส้นทาง', STK.go], ['work', A.jobs ? 'งานที่ทำ' : 'งานและคดี', STK.brief], ['subj', 'วิชาและหลักที่เกี่ยวข้อง', STK.book], ['job', 'อาชีพที่เกี่ยวข้อง', STK.cap], ['x', 'คำที่โยงกัน', STK.dict]];
+    var by = {}; (g.rel || []).forEach(function (r) { var o = glGet(r); if (!o) return; var gk = GRP.some(function (q) { return q[0] === o.grp; }) ? o.grp : 'x'; (by[gk] = by[gk] || []).push(r); });
+    var other = L.filter(function (z) { return z !== t; })[0];
+    el.innerHTML = '<div class="mp-tabs" role="tablist">' + L.map(function (z, i) { var o = glGet(z) || {}; return '<button type="button" role="tab" aria-selected="' + (i === k) + '" data-mp="' + i + '">' + (o.img ? '<img src="' + esc(o.img) + '" alt="">' : '') + '<span>' + esc(z) + '</span></button>'; }).join('') + '</div>' +
+      '<div class="mp-c"><div class="mp-h">' + (g.img ? '<img src="' + esc(g.img) + '" alt="">' : '<span class="mp-ph">' + STK.dict + '</span>') + '<div><small>' + (GLBL[g.grp] || 'คำศัพท์') + '</small><h4>' + esc(t) + '</h4><p>' + esc(g.def || '') + '</p></div></div>' +
+      GRP.filter(function (q) { return by[q[0]]; }).map(function (q) { return '<div class="mp-g"><p class="mp-gh">' + q[2] + q[1] + '</p><div class="mp-l">' + by[q[0]].map(function (r) { var o = glGet(r) || {}, inC = present.indexOf(r) >= 0;
+          return '<button type="button" class="mp-i" data-gl="' + esc(r) + '">' + (o.img ? '<img src="' + esc(o.img) + '" alt="" loading="lazy">' : '<span class="mp-ph sm">' + STK.dict + '</span>') + '<span><b>' + esc(r) + (inC ? '' : '<i>คำเสริม</i>') + '</b><small>' + esc(o.def || '') + '</small></span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>'; }).join('') + '</div></div>'; }).join('') +
+      '<div class="mp-a">' + (ln >= 0 ? '<button type="button" data-seek="' + x.lines[ln].t + '">' + STK.play + 'ฟังตอนที่พูดถึง ' + mmss(x.lines[ln].t) + '</button>' : '') + (other ? '<button type="button" data-askx="' + esc(t + ' ต่างจาก ' + other + ' อย่างไร') + '">' + STK.scale + 'เทียบกับ' + esc(other) + '</button>' : '') + '</div></div>';
+    el.onclick = function (e) { var m = e.target.closest('[data-mp]'); if (m) { e.stopPropagation(); mapRender(x, present, +m.dataset.mp); var c = el.querySelector('.mp-c'); if (c) { c.classList.add('in'); } return; } };
   }
   var GLBL = { job: 'อาชีพ', path: 'เส้นทาง', subj: 'วิชา', work: 'งานและคดี' }, VN = 4;
   function vocHtml(x, present, nw) {
@@ -1759,6 +1783,7 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
   }
   function hubClick(e, el, x) {
     var j = e.target.closest('[data-jump]'); if (j) { if (j.dataset.jump === 'next') $('next').scrollIntoView({ behavior: 'smooth' }); else { selTab($(j.dataset.jump)); panel.scrollIntoView({ behavior: 'smooth', block: innerWidth >= 1024 ? 'nearest' : 'start' }); } return true; }
+    var ax = e.target.closest('[data-askx]'); if (ax) { var bx = $('askBox'); if (bx) { bx.open = true; bx.scrollIntoView({ behavior: 'smooth', block: 'start' }); } runAsk(x, ax.dataset.askx); return true; }
     var gv = e.target.closest('[data-go="voc"]'); if (gv) { $('vocBox').scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
     var kb = e.target.closest('[data-known]'); if (kb) { setKnown(kb.dataset.known, kb.getAttribute('aria-pressed') !== 'true', el); return true; }
     var fcb = e.target.closest('[data-fc="start"]'); if (fcb) { flash(x, x._gl || []); return true; }
