@@ -1072,6 +1072,40 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
 .voc-h .vk-go{align-self:center}
 .ep-pg{display:block;width:100%;height:3px;margin-top:auto;border-radius:3px;background:rgba(233,229,220,.08);overflow:hidden}.ep-pg i{display:block;height:100%;background:var(--gd)}
 @media (min-width:768px){.ep-pg{grid-column:1/-1}}
+/* ===== v12 quiz polish + compact vocab ===== */
+.qz-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qz-steps{display:flex;gap:6px;flex:1;max-width:220px}
+.qz-steps i{flex:1;height:8px;border-radius:8px;background:rgba(233,229,220,.1);transition:background .3s,transform .3s var(--ease)}
+.qz-steps i.c{background:var(--gd);box-shadow:0 0 0 3px rgba(221,185,86,.18)}
+.qz-steps i.ok{background:#6fd29a}.qz-steps i.no{background:#e0705e}
+.qz-sc{display:inline-flex;align-items:baseline;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(221,185,86,.1);box-shadow:inset 0 0 0 1px rgba(221,185,86,.3);text-align:left}
+.qz-sc span{color:var(--gd);font-size:14px}
+.qz-sc b{display:inline;font:700 18px/1 "IBM Plex Sans Thai";color:var(--gd2)}
+.qz-sc small{font-size:11.5px;color:var(--mu)}
+.qz-sc.up b{color:#8FE0B0}
+.qz-card{margin-top:14px;border-radius:18px;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 0 1px rgba(221,185,86,.22)}
+.qz-im{position:relative;height:128px;overflow:hidden}
+.qz-im img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
+.qz-im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--bg))}
+.qz-im span{position:absolute;left:12px;top:10px;z-index:1;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;color:#16120a;background:var(--gd)}
+.qz-card .qz-q{margin:0;padding:6px 16px 16px;font:600 17px/1.5 "IBM Plex Sans Thai",sans-serif;color:var(--iv)}
+.qz-card .qz-q b{font:700 20px/1.4 "Noto Serif Thai",serif;color:var(--gd2)}
+.qz-im+.qz-q{margin-top:-28px;position:relative;z-index:1}
+.qz-o{gap:10px;margin-top:12px}
+.qz-o button{grid-template-columns:32px minmax(0,1fr);gap:12px;min-height:0;padding:12px 14px 12px 12px;border-radius:16px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln);font-size:14px;line-height:1.55;color:var(--iv)}
+.qz-o button i{width:32px;height:32px;border-radius:50%;font-size:13px;background:transparent;color:var(--mu);box-shadow:inset 0 0 0 1.5px rgba(233,229,220,.22)}
+@media (hover:hover){.qz-o button:not([disabled]):hover{box-shadow:inset 0 0 0 1px rgba(221,185,86,.45)}.qz-o button:not([disabled]):hover i{color:var(--gd2);box-shadow:inset 0 0 0 1.5px var(--gd)}}
+.qz-o button.ok{background:rgba(111,210,154,.08);box-shadow:inset 0 0 0 1.5px #6fd29a;animation:none}
+.qz-o button.ok i{background:#6fd29a;color:#0d2a1a;box-shadow:none}
+.qz-o button.no{background:rgba(224,112,94,.08);box-shadow:inset 0 0 0 1.5px #e0705e}
+.qz-o button.no i{background:#e0705e;color:#fff;box-shadow:none}
+.qz-o button.dim{opacity:.4}
+.qz-v{border-radius:16px}
+/* compact vocab button */
+.vw-k{min-height:30px;margin:4px 10px 10px;border-radius:999px;font-size:11.5px;box-shadow:inset 0 0 0 1px var(--ln)}
+.vw.known .vw-k{color:var(--gd2);background:rgba(221,185,86,.1);box-shadow:inset 0 0 0 1px rgba(221,185,86,.35)}
+.vw .vw-t{padding:9px 12px 2px}
+.vw-im{aspect-ratio:16/9}
 </style>
 </head>
 <body>
@@ -1564,14 +1598,14 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
         '<div class="qz-end-a"><button type="button" class="btn gold sm" data-qz="again">ทำอีกครั้ง</button><button type="button" class="btn ghost sm" data-open="a-map">ดูแผนที่ความรู้</button></div></div>';
       countUp(el.querySelector('[data-count]')); return; }
     var q = Q[i];
-    el.innerHTML = '<div class="qz-hd"><div><b class="qz-no">' + (i + 1) + '<small> / ' + Q.length + '</small></b><span>คำถามที่ ' + (i + 1) + ' จาก ' + Q.length + ' ข้อ</span></div><div class="qz-sc"><b>' + score + '</b><span>คะแนน</span></div></div><div class="qz-bar"><i style="width:' + (i / Q.length * 100) + '%"></i></div>' +
-      '<p class="qz-q">“' + esc(q.t) + '” หมายถึงข้อใด</p><div class="qz-o">' +
+    var gi = glGet(q.t) || {};
+    el.innerHTML = '<div class="qz-top"><div class="qz-steps" aria-label="ข้อ ' + (i + 1) + ' จาก ' + Q.length + '">' + Q.map(function (z, k) { return '<i class="' + (k === i ? 'c' : z.res === 1 ? 'ok' : z.res === -1 ? 'no' : '') + '"></i>'; }).join('') + '</div><div class="qz-sc"><span aria-hidden="true">★</span><b>' + score + '</b><small>คะแนน</small></div></div>' +
+      '<div class="qz-card">' + (gi.img ? '<div class="qz-im"><img src="' + esc(gi.img) + '" alt=""><span>ข้อ ' + (i + 1) + ' / ' + Q.length + '</span></div>' : '') + '<p class="qz-q">“<b>' + esc(q.t) + '</b>” หมายถึงข้อใด</p></div><div class="qz-o">' +
       q.opts.map(function (o, k) { return '<button type="button" data-qo="' + k + '"><i>' + L[k] + '</i><span>' + esc(o.d) + '</span></button>'; }).join('') + '</div><div class="qz-f" hidden></div>';
-    requestAnimationFrame(function () { var bi = el.querySelector('.qz-bar i'); if (bi) bi.style.width = ((i + .02) / Q.length * 100) + '%'; });
     el.onclick = function (e) {
-      var a = e.target.closest('[data-qz]'); if (a) { quizRender(x, Q, 0, 0); return; }
+      var a = e.target.closest('[data-qz]'); if (a) { Q.forEach(function (z) { delete z.res; }); quizRender(x, Q, 0, 0); return; }
       var b = e.target.closest('[data-qo]'); if (!b || el.querySelector('.qz-o').dataset.done) return;
-      var pick = q.opts[+b.dataset.qo], ok = pick.t === q.t; el.querySelector('.qz-o').dataset.done = 1;
+      var pick = q.opts[+b.dataset.qo], ok = pick.t === q.t; q.res = ok ? 1 : -1; var stp = el.querySelector('.qz-steps .c'); if (stp) stp.className = ok ? 'ok' : 'no'; el.querySelector('.qz-o').dataset.done = 1;
       var qa = S.get('quizN', {}); qa[x.id] = (qa[x.id] || 0) + 1; S.set('quizN', qa); var lq = $('lpQ'); if (lq) lq.textContent = +lq.textContent + 1;
       [].forEach.call(el.querySelectorAll('[data-qo]'), function (o) { var r = q.opts[+o.dataset.qo].t === q.t; o.classList.add(r ? 'ok' : o === b ? 'no' : 'dim'); o.disabled = true; });
       if (ok) { var sc = el.querySelector('.qz-sc b'); sc.textContent = score + 1; sc.parentNode.classList.add('up'); }
@@ -1607,7 +1641,7 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
     el.onclick = function (e) { var n = e.target.closest('[data-n],[data-kn]'); if (n) { e.stopPropagation(); pick(n.dataset.n || n.dataset.kn); } };
     el.onkeydown = function (e) { var n = e.target.closest('[data-n]'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(n.dataset.n); } };
   }
-  var GLBL = { job: 'อาชีพ', path: 'เส้นทาง', subj: 'วิชา', work: 'งานและคดี' }, VN = 6;
+  var GLBL = { job: 'อาชีพ', path: 'เส้นทาง', subj: 'วิชา', work: 'งานและคดี' }, VN = 4;
   function vocHtml(x, present, nw) {
     var cnt = function (g) { return present.filter(function (t) { return (glGet(t) || {}).grp === g; }).length; };
     var fs = [['', 'ทั้งหมด', present.length]].concat(nw.length && nw.length < present.length * .7 ? [['new', 'คำใหม่', nw.length]] : []).concat(['job', 'path', 'subj', 'work'].filter(cnt).map(function (g) { return [g, GLBL[g], cnt(g)]; }));
