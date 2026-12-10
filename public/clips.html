@@ -1106,6 +1106,38 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
 .vw.known .vw-k{color:var(--gd2);background:rgba(221,185,86,.1);box-shadow:inset 0 0 0 1px rgba(221,185,86,.35)}
 .vw .vw-t{padding:9px 12px 2px}
 .vw-im{aspect-ratio:16/9}
+/* ===== v13 quiz feedback polish ===== */
+.qz-sc{gap:4px;padding:4px 12px 4px 6px;align-items:center}
+.qz-sc svg.stk{width:28px;height:28px}
+.qz-sc small{font-size:12px}
+.qz-sc.up svg.stk{animation:pop .5s var(--ease)}
+.qz-o button{position:relative}
+.qz-o button.ok i,.qz-o button.no i{font-size:15px;font-weight:800}
+.qz-o button.ok{background:linear-gradient(90deg,rgba(111,210,154,.14),rgba(111,210,154,.04));animation:okGlow .6s var(--ease)}
+.qz-o button.no{background:linear-gradient(90deg,rgba(224,112,94,.14),rgba(224,112,94,.04))}
+.qz-tg{position:absolute;right:12px;top:-9px;padding:1px 9px;border-radius:999px;font-style:normal;font-size:10.5px;font-weight:700;line-height:1.6}
+.qz-o button.ok .qz-tg{color:#0d2a1a;background:#6fd29a}.qz-o button.no .qz-tg{color:#fff;background:#e0705e}
+.qz-f{margin-top:14px}
+.qz-v{padding:0;background:none!important;box-shadow:none!important;border-radius:0}
+.qz-vh{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:16px}
+.qz-v.ok .qz-vh{background:rgba(111,210,154,.1);box-shadow:inset 0 0 0 1px rgba(111,210,154,.3)}
+.qz-v.no .qz-vh{background:rgba(242,160,123,.1);box-shadow:inset 0 0 0 1px rgba(242,160,123,.3)}
+.qz-vh svg.stk{width:48px;height:48px;animation:pop .5s var(--ease)}
+.qz-vh b{display:block;font:700 17px/1.35 "Noto Serif Thai",serif;color:var(--iv)}
+.qz-vh small{display:block;margin-top:2px;font-size:12.5px;color:var(--mu)}
+.qz-v.ok .qz-vh small{color:#8FE0B0}
+.qz-def{margin-top:10px;padding:12px 14px 12px 16px;border-radius:16px;background:var(--bg);box-shadow:inset 3px 0 0 var(--gd),inset 0 0 0 1px var(--ln)}
+.qz-def small{display:block;font-size:11.5px;color:var(--fa)}
+.qz-def b{display:block;margin-top:1px;font:700 17px/1.4 "Noto Serif Thai",serif;color:var(--gd2)}
+.qz-def p{margin-top:4px;font-size:14.5px;line-height:1.65;color:var(--iv)}
+.qz-next{display:flex;width:100%;min-height:52px;margin-top:12px;border-radius:16px;font-size:16px;gap:8px}
+.qz-next svg{width:20px;height:20px;fill:none;stroke:#16120a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease)}
+.qz-next:active svg{transform:translateX(3px)}
+.qz-lk{display:flex;justify-content:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.qz-lk button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mu);transition:color .2s,background .2s}
+.qz-lk button:active{color:var(--gd2);background:rgba(221,185,86,.08)}
+.qz-lk svg.stk{width:22px;height:22px}
+.qz-f>.qz-v,.qz-def,.qz-lk{display:block;width:100%}.qz-lk{display:flex;flex-wrap:nowrap}.qz-lk button{white-space:nowrap;padding:0 8px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -1517,6 +1549,9 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
   STK.pin = stk('<rect x="10" y="10" width="44" height="46" rx="6" fill="#fffaf0" ' + SI + '/><rect x="22" y="5" width="20" height="10" rx="3" fill="#c4553f" ' + SI + '/><circle cx="20" cy="28" r="4.5" fill="#e2bd5c" ' + SI + '/><circle cx="20" cy="43" r="4.5" fill="#7fb8ff" ' + SI + '/><path d="M30 28h16M30 43h12" stroke="#c9bba0" stroke-width="3.4" stroke-linecap="round"/>', 'sm');
   STK.go = stk('<path d="M8 50L32 10l24 40z" fill="#3f6b47" ' + SI + '/><path d="M24 23l8-13 8 13-4 3-4-4-4 4z" fill="#fffaf0" ' + SI + '/><path d="M32 10V2" ' + SI + '/><path d="M32 3h12l-3 4 3 4H32" fill="#e2bd5c" ' + SI + '/><path d="M18 50l10-14" stroke="#8fc29a" stroke-width="3" stroke-linecap="round"/>', 'sm');
   STK.card = stk('<rect x="14" y="12" width="36" height="46" rx="6" fill="#7fb8ff" transform="rotate(-12 32 35)" ' + SI + '/><rect x="16" y="8" width="36" height="46" rx="6" fill="#fffaf0" transform="rotate(8 34 31)" ' + SI + '/><path d="M26 22l12 2M25 30l14 2" stroke="#c9bba0" stroke-width="3" stroke-linecap="round" transform="rotate(8 34 31)"/><circle cx="40" cy="44" r="7" fill="#e2bd5c" ' + SI + '/><path d="M37 44l2 2 4-4" stroke="#2a1d14" stroke-width="2" fill="none" stroke-linecap="round"/>', 'sm');
+  STK.yay = stk('<path d="M32 4l8 16 18 3-13 12 3 18-16-9-16 9 3-18L6 23l18-3z" fill="#ffd84d" ' + SI + '/><circle cx="26" cy="28" r="2.6" fill="#2a1d14"/><circle cx="38" cy="28" r="2.6" fill="#2a1d14"/><path d="M25 35q7 7 14 0" fill="none" stroke="#2a1d14" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="34" r="2.6" fill="#f2a07b"/><circle cx="43" cy="34" r="2.6" fill="#f2a07b"/><path d="M54 6l1.6 3.4 3.4 1.6-3.4 1.6L54 16l-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff3c4" stroke="#2a1d14" stroke-width="1.4"/>', 'sm');
+  STK.oops = stk('<circle cx="30" cy="34" r="24" fill="#f2a07b" ' + SI + '/><circle cx="22" cy="31" r="2.8" fill="#2a1d14"/><circle cx="38" cy="31" r="2.8" fill="#2a1d14"/><path d="M22 43q4-4 8 0t8 0" fill="none" stroke="#2a1d14" stroke-width="3" stroke-linecap="round"/><path d="M50 10q6 8 0 12q-6-4 0-12z" fill="#7fb8ff" ' + SI + '/><path d="M17 25l7-4M43 25l-7-4" stroke="#2a1d14" stroke-width="2.6" stroke-linecap="round"/>', 'sm');
+  STK.medal = stk('<path d="M20 4h10l6 18H26zM44 4H34l-6 18h10z" fill="#7fb8ff" ' + SI + '/><path d="M24 4l6 18M40 4l-6 18" stroke="#c4553f" stroke-width="3"/><circle cx="32" cy="40" r="18" fill="#e2bd5c" ' + SI + '/><circle cx="32" cy="40" r="12" fill="#ffd84d" stroke="#c99a3a" stroke-width="2.5"/><path d="M32 32l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#fff3c4" stroke="#c99a3a" stroke-width="1.6"/>', 'sm');
   var LENS = stk('<ellipse cx="30" cy="58" rx="24" ry="3.5" fill="#000" opacity=".25"/><path d="M4 48q13-6 26 2 13-8 26-2v5q-13-5-26 3-13-8-26-3z" fill="#9e3b2e" ' + SI + '/><path d="M6 18q12-6 24 2v30q-12-8-24-2z" fill="#fbf3df" ' + SI + '/><path d="M54 18q-12-6-24 2v30q12-8 24-2z" fill="#fbf3df" ' + SI + '/><path d="M11 26q7-3 14 1M11 32q7-3 14 1M11 38q7-3 12 1" stroke="#c9bba0" stroke-width="2.3" fill="none" stroke-linecap="round"/><circle cx="44" cy="30" r="11" fill="#cfe8ff" fill-opacity=".9" ' + SI + '/><path d="M39 26q3-3 7-2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M52 38l8 8" stroke="#2a1d14" stroke-width="7.5" stroke-linecap="round"/><path d="M52 38l8 8" stroke="#d8b45a" stroke-width="3.6" stroke-linecap="round"/><path d="M57 6l1.4 3.2 3.2 1.4-3.2 1.4L57 15.2l-1.4-3.2-3.2-1.4 3.2-1.4z" fill="#ffd84d" stroke="#2a1d14" stroke-width="1.4"/><path d="M6 8l1 2.3 2.3 1-2.3 1L6 14.6l-1-2.3-2.3-1 2.3-1z" fill="#fff3c4" stroke="#2a1d14" stroke-width="1.2"/>', 'lens');
   function askIcon(q) { return /ต่างจาก|เทียบ/.test(q) ? 'scale' : /กฎหมาย|มาตรา/.test(q) ? 'sect' : /ทำงาน/.test(q) ? 'brief' : 'dict'; }
   function askHero(x, present, sug) {
@@ -1599,7 +1634,7 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
       countUp(el.querySelector('[data-count]')); return; }
     var q = Q[i];
     var gi = glGet(q.t) || {};
-    el.innerHTML = '<div class="qz-top"><div class="qz-steps" aria-label="ข้อ ' + (i + 1) + ' จาก ' + Q.length + '">' + Q.map(function (z, k) { return '<i class="' + (k === i ? 'c' : z.res === 1 ? 'ok' : z.res === -1 ? 'no' : '') + '"></i>'; }).join('') + '</div><div class="qz-sc"><span aria-hidden="true">★</span><b>' + score + '</b><small>คะแนน</small></div></div>' +
+    el.innerHTML = '<div class="qz-top"><div class="qz-steps" aria-label="ข้อ ' + (i + 1) + ' จาก ' + Q.length + '">' + Q.map(function (z, k) { return '<i class="' + (k === i ? 'c' : z.res === 1 ? 'ok' : z.res === -1 ? 'no' : '') + '"></i>'; }).join('') + '</div><div class="qz-sc">' + STK.medal + '<b>' + score + '</b><small>/ ' + Q.length + '</small></div></div>' +
       '<div class="qz-card">' + (gi.img ? '<div class="qz-im"><img src="' + esc(gi.img) + '" alt=""><span>ข้อ ' + (i + 1) + ' / ' + Q.length + '</span></div>' : '') + '<p class="qz-q">“<b>' + esc(q.t) + '</b>” หมายถึงข้อใด</p></div><div class="qz-o">' +
       q.opts.map(function (o, k) { return '<button type="button" data-qo="' + k + '"><i>' + L[k] + '</i><span>' + esc(o.d) + '</span></button>'; }).join('') + '</div><div class="qz-f" hidden></div>';
     el.onclick = function (e) {
@@ -1607,10 +1642,13 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
       var b = e.target.closest('[data-qo]'); if (!b || el.querySelector('.qz-o').dataset.done) return;
       var pick = q.opts[+b.dataset.qo], ok = pick.t === q.t; q.res = ok ? 1 : -1; var stp = el.querySelector('.qz-steps .c'); if (stp) stp.className = ok ? 'ok' : 'no'; el.querySelector('.qz-o').dataset.done = 1;
       var qa = S.get('quizN', {}); qa[x.id] = (qa[x.id] || 0) + 1; S.set('quizN', qa); var lq = $('lpQ'); if (lq) lq.textContent = +lq.textContent + 1;
-      [].forEach.call(el.querySelectorAll('[data-qo]'), function (o) { var r = q.opts[+o.dataset.qo].t === q.t; o.classList.add(r ? 'ok' : o === b ? 'no' : 'dim'); o.disabled = true; });
+      [].forEach.call(el.querySelectorAll('[data-qo]'), function (o) { var r = q.opts[+o.dataset.qo].t === q.t; o.classList.add(r ? 'ok' : o === b ? 'no' : 'dim'); o.disabled = true; if (r) { o.querySelector('i').textContent = '✓'; o.insertAdjacentHTML('beforeend', '<em class="qz-tg">คำตอบที่ถูก</em>'); } else if (o === b) { o.querySelector('i').textContent = '✕'; o.insertAdjacentHTML('beforeend', '<em class="qz-tg">ที่คุณเลือก</em>'); } });
       if (ok) { var sc = el.querySelector('.qz-sc b'); sc.textContent = score + 1; sc.parentNode.classList.add('up'); }
       var g = glGet(q.t), ln = firstLine(q.t), f = el.querySelector('.qz-f'); f.hidden = false;
-      f.innerHTML = '<div class="qz-v ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '✓ ถูกต้อง' : '✗ ยังไม่ใช่') + '</b>' + (ok ? '' : '<p>ข้อที่เลือกเป็นความหมายของคำว่า “' + esc(pick.t) + '”</p>') + '<p><b>' + esc(q.t) + '</b> คือ ' + esc(g.def) + '</p></div><div class="qz-a">' + (ln >= 0 ? '<button type="button" class="mini" data-seek="' + x.lines[ln].t + '">▶ ดูช่วงนี้ในคลิป ' + mmss(x.lines[ln].t) + '</button>' : '') + '<button type="button" class="mini" data-gl="' + esc(q.t) + '">ความหมายเต็ม</button><span class="sp"></span><button type="button" class="btn gold sm" data-qn="1">' + (i + 1 < Q.length ? 'ข้อต่อไป →' : 'ดูผลคะแนน') + '</button></div>';
+      f.innerHTML = '<div class="qz-v ' + (ok ? 'ok' : 'no') + '"><div class="qz-vh">' + (ok ? STK.yay : STK.oops) + '<div><b>' + (ok ? 'ถูกต้อง เก่งมาก!' : 'ยังไม่ใช่ ไม่เป็นไร') + '</b><small>' + (ok ? '+1 คะแนน' : 'ข้อที่เลือกคือความหมายของ “' + esc(pick.t) + '”') + '</small></div></div>' +
+        '<div class="qz-def"><small>ความหมายของ</small><b>' + esc(q.t) + '</b><p>' + esc(g.def) + '</p></div></div>' +
+        '<button type="button" class="btn gold qz-next" data-qn="1">' + (i + 1 < Q.length ? 'ข้อต่อไป' : 'ดูผลคะแนน') + '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
+        '<div class="qz-lk">' + (ln >= 0 ? '<button type="button" data-seek="' + x.lines[ln].t + '">' + STK.play + 'ดูช่วงนี้ในคลิป ' + mmss(x.lines[ln].t) + '</button>' : '') + '<button type="button" data-gl="' + esc(q.t) + '">' + STK.dict + 'ความหมายเต็ม</button></div>';
       f.querySelector('[data-qn]').onclick = function () { quizRender(x, Q, i + 1, score + (ok ? 1 : 0)); };
     };
   }
