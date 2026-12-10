@@ -9,6 +9,10 @@
   "booking-noshow-deposit": "2026-12-11",
   "dorm-money-fines-settle": "2026-12-11",
   "student-dorm-deposit": "2026-12-11",
-  "rent-condo": "2026-12-11"
+  "rent-condo": "2026-12-11",
+  "landlord-lockout-remove-tenant-items": "2026-12-11",
+  "landlord-enters-room-no-notice": "2026-12-11",
+  "landlord-enter-rental-inspect-repair": "2026-12-11",
+  "tenant-painted-walls-restore": "2026-12-11"
  }
 }
