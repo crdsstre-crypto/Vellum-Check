@@ -1003,6 +1003,7 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
 .lp-s em{display:block;margin-top:2px;font-style:normal;font-size:10.5px;color:var(--gd2)}
 .lp-todo summary{gap:10px}
 .lp-todo summary>svg.stk{width:26px;height:26px;flex:none}
+.vw b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -1683,7 +1684,7 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
   $('savedBtn').addEventListener('click', openSaved); [['t-ch', 'list'], ['t-tx', 'bubble'], ['t-sv', 'mark']].forEach(function (q) { var t = $(q[0]); if (t && !t.querySelector('.stk')) t.insertAdjacentHTML('afterbegin', STK[q[1]]); }); $('savedBtn').firstElementChild.outerHTML = STK.mark;
   savedCount();
   var qt = /[?&]t=(\d+)/.exec(location.search); if (qt) pendT = +qt[1];
-  Promise.all([fetch('/clips.json?v=42').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=22').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
+  Promise.all([fetch('/clips.json?v=42').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('/glossary.json?v=23').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (rr) {
     var d = rr[0]; glLoad(rr[1]); series = d.series || {};
     clips = (d && d.clips || []).filter(function (x) { return x && x.id && (x.src || x.yt || x.page); });
     if (!clips.length) return empty();
