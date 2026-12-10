@@ -847,6 +847,46 @@ svg.stk.hdr,svg.stk.sm{filter:none}
 .qz-end-a{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .mini{display:inline-flex;align-items:center;gap:5px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--gd2);box-shadow:inset 0 0 0 1px rgba(221,185,86,.35)}
 @media (prefers-reduced-motion:reduce){.ask button:after{display:none}.lp-fg{animation:none}}
+
+/* ===== v5 ask hero (10 ธ.ค. 2569) ===== */
+.axh{position:relative;margin:4px 0 12px;padding:18px 16px 14px;border-radius:22px;overflow:hidden;isolation:isolate;background:radial-gradient(90% 70% at 100% 0%,rgba(221,185,86,.14),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(143,184,255,.06),transparent 60%),var(--bg);box-shadow:inset 0 0 0 1px rgba(221,185,86,.3),0 18px 40px -26px rgba(0,0,0,.9)}
+.axh:before{content:"";position:absolute;right:-30px;top:-40px;width:160px;height:160px;z-index:-1;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10v76M22 24h56M28 24l-14 30h28zM72 24l-14 30h28zM34 86h32' fill='none' stroke='%23DDB956' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(12deg)}
+.axh-h{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}
+.axh-h svg.lens{width:56px;height:56px;transform:rotate(-6deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.axh-h h3{font:700 18px/1.35 "Noto Serif Thai",serif;color:var(--iv)}
+.axh-h p{margin-top:3px;font-size:13px;line-height:1.5;color:var(--mu)}
+.axh .ask{margin-top:14px;height:58px;padding:0 6px 0 46px;background:rgba(23,27,38,.9)}
+.axh .ask input{height:56px;-webkit-appearance:none;appearance:none}
+.axh .ask input::-webkit-search-cancel-button{-webkit-appearance:none}
+.axh .ask button{width:46px;height:46px;flex:none}
+.axh-kb{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:10px 4px 0;font-size:12px;color:var(--fa)}
+.axh-kb b{color:var(--gd2);font-weight:700;font-variant-numeric:tabular-nums}
+.axh-kb i{width:3px;height:3px;border-radius:50%;background:var(--fa)}
+.axh-rc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.axh-rc small{width:100%;font-size:12px;color:var(--fa)}
+.axh-rc button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;font-size:12.5px;color:var(--mu);background:rgba(233,229,220,.05)}
+.axh-rc svg.i{width:13px;height:13px}
+.axh .ask-sh{margin:16px 4px 8px;color:var(--mu);font-weight:600}
+.ask-sw{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;box-shadow:inset 0 0 0 1px var(--ln)}
+.ask-sw svg.i{width:14px;height:14px;transition:transform .4s var(--ease)}.ask-sw:active svg.i{transform:rotate(-200deg)}
+.axh .ask-s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.axh .ask-s button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;min-height:56px;padding:9px 12px 9px 10px;border-radius:16px;text-align:left;font-size:13px;line-height:1.4;color:var(--iv);background:rgba(23,27,38,.85);box-shadow:inset 0 0 0 1px rgba(233,229,220,.1)}
+.axh .ask-s button:active{transform:scale(.97);box-shadow:inset 0 0 0 1.5px var(--gd)}
+@media (hover:hover){.axh .ask-s button:hover{box-shadow:inset 0 0 0 1px rgba(221,185,86,.5);transform:translateY(-1px)}}
+.sg-i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(221,185,86,.12);color:var(--gd2)}
+.sg-i svg.i{width:16px;height:16px}
+@media (max-width:359px){.axh .ask-s{grid-template-columns:1fr}}
+.axh .ask-s button.wide{grid-column:1/-1;min-height:50px}
+.axh .ask-a:not(:empty){background:rgba(23,27,38,.92)}
+.ask-sk{display:grid;gap:8px}
+.ask-sk i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,rgba(233,229,220,.06),rgba(221,185,86,.18),rgba(233,229,220,.06));background-size:200% 100%;animation:skel 1s linear infinite}
+.ask-sk i:nth-child(2){width:80%}.ask-sk i:nth-child(3){width:55%}
+.ask-sk span{font-size:12px;color:var(--fa)}
+@keyframes skel{to{background-position:-200% 0}}
+.axh-n{display:flex;gap:8px;align-items:flex-start;margin-top:14px;padding-top:12px;border-top:1px solid var(--ln);font-size:12px;line-height:1.55;color:var(--fa)}
+.axh-n svg.i{width:18px;height:18px;flex:none;color:var(--gd2);margin-top:1px}
+.axh-n b{color:var(--gd2);margin-right:4px}
+@media (prefers-reduced-motion:reduce){.ask-sk i{animation:none}}
 </style>
 </head>
 <body>
@@ -898,6 +938,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     law: '<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M4 13h16"/>',
     jud: '<path d="M14 4l6 6M11 7l6 6M8.5 9.5l6 6M13 10L5 18"/><path d="M3 21h9"/>',
     pro: '<path d="M3 7h6l2 2h10v10H3z"/><path d="M12 12v4M10 14h4"/>',
+    replay2: '<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/>',
     off: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20M9 9h6M9 12h4"/>'
   };
 
@@ -1241,15 +1282,14 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     var CHV = '<svg class="acc-c" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>', has = !panel.hidden;
     var isDeka = (x.laws || []).some(function (l) { return l.indexOf('ฎีกา') >= 0; });
     var jobs = present.filter(function (t) { var o = glGet(t); return o && o.grp === 'job'; });
-    var sug = []; jobs.forEach(function (j) { sug.push(j + ' ทำงานอะไร'); }); for (var si = 0; si + 1 < jobs.length; si++) sug.push(jobs[si] + ' ต่างจาก' + jobs[si + 1] + 'อย่างไร'); if (x.laws && x.laws.length) sug.push('มีกฎหมายอะไรเกี่ยวข้อง'); present.filter(function (t) { return jobs.indexOf(t) < 0; }).slice(0, 4).forEach(function (t) { sug.push(t + ' หมายถึงอะไร'); });
+    var sug = []; jobs.forEach(function (j) { sug.push(j + ' ทำงานอะไร'); }); for (var si = 0; si + 1 < jobs.length; si++) sug.push(jobs[si] + ' ต่างจาก ' + jobs[si + 1] + ' อย่างไร'); if (x.laws && x.laws.length) sug.push('มีกฎหมายอะไรเกี่ยวข้อง'); present.filter(function (t) { return jobs.indexOf(t) < 0; }).slice(0, 4).forEach(function (t) { sug.push(t + ' หมายถึงอะไร'); });
     sug = sug.filter(function (v, i) { return i % 2 === 0; }).concat(sug.filter(function (v, i) { return i % 2 === 1; })); x._sug = sug;
     function acc(id, ic, title, sub, body, open) { return '<details class="acc" id="' + id + '"' + (open ? ' open' : '') + '><summary>' + ic + '<span><b>' + title + '</b><small>' + sub + '</small></span>' + CHV + '</summary><div class="acc-b">' + body + '</div></details>'; }
     var qn = Math.min(5, present.filter(function (t) { var o = glGet(t); return o && o.def; }).length), best = S.get('quiz', {})[x.id];
     return progHtml(x, present) + '<div class="hub"><div class="hub-h"><h3>' + STK.learn + 'ศูนย์การเรียน</h3><small>ถาม ทบทวน และค้นต่อจากคลิปนี้</small></div>' +
       '<div class="hub-q">' + (has && (x.chapters || []).length ? '<button type="button" data-jump="t-ch">' + ic('list') + 'จุดสำคัญ ' + x.chapters.length + ' จุด</button>' : '') + (has ? '<button type="button" data-jump="t-tx">' + ic('word') + 'บทพูดเต็ม</button>' : '') + '<button type="button" data-jump="next">' + ic('guide') + 'เรียนต่อ</button></div>' +
+      askHero(x, present, sug) +
       '<div class="accs">' +
-      acc('a-ask', STK.bubble, 'ถามเกี่ยวกับบทเรียนนี้', 'ค้นคำตอบจากบทพูดและคำศัพท์ในคลิป พร้อมบอกที่มา', '<form class="ask" id="askF"><span class="ask-ic">' + ic('search') + '</span><input id="askQ" type="text" enterkeyhint="search" placeholder="เช่น ' + esc(sug[0] || 'คำนี้หมายถึงอะไร') + '" aria-label="พิมพ์คำถามเกี่ยวกับคลิปนี้" autocomplete="off"><button type="submit" aria-label="ค้นหาคำตอบ">' + ic('search') + '</button></form>' +
-        '<div class="ask-sh"><span>★ ลองถาม</span>' + (sug.length > 4 ? '<button type="button" class="ask-sw" data-sw="0">เปลี่ยนชุดคำถาม ↻</button>' : '') + '</div><div class="ask-s" id="askS">' + sugHtml(sug, 0) + '</div><div class="ask-a" id="askA" aria-live="polite"></div><p class="ask-n"><b>ไม่ใช่ AI</b> ระบบค้นจากเนื้อหาในคลิปนี้เท่านั้น และไม่เดาคำตอบ ถ้าไม่เจอจะบอกตรง ๆ</p>', true) +
       (qn >= 2 ? acc('a-quiz', STK.check, 'ทบทวนความรู้', qn + ' ข้อ จากคำศัพท์ในคลิป' + (best != null ? ' · ครั้งล่าสุด ' + best + '/' + qn : ''), '<div id="quiz"></div>') : '') +
       acc('a-map', STK.read, 'แผนที่ความรู้', 'คำศัพท์ อาชีพ และเส้นทางที่โยงกันในตอนนี้', '<div id="kmap"></div>') +
       (x.laws && x.laws.length ? acc('a-law', STK.code, isDeka ? 'ตัวบทและฎีกาที่อ้างอิง' : 'กฎหมายที่อ้างอิง', x.laws.length + ' รายการ · ' + (isDeka ? 'กฤษฎีกา · ศาลฎีกา' : 'สำนักงานคณะกรรมการกฤษฎีกา'), '<ul class="lawc">' + x.laws.map(function (l) { var L = lawInfo(l);
@@ -1260,7 +1300,27 @@ svg.stk.hdr,svg.stk.sm{filter:none}
       (log.length ? acc('a-log', STK.clock, 'บันทึกการอัปเดต', 'ล่าสุด ' + thDate(log[0][0]) + ' · ' + log.length + ' รายการ', '<ul class="gn-log">' + log.map(function (l) { return '<li><time>' + thDate(l[0]) + '</time>' + esc(l[1]) + '</li>'; }).join('') + '</ul>') : '') +
       '</div></div>';
   }
-  function sugHtml(sug, k) { var n = sug.length, out = []; for (var i = 0; i < Math.min(4, n); i++) out.push(sug[(k * 4 + i) % n]); return out.filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (q) { return '<button type="button" data-ask="' + esc(q) + '">' + esc(q) + '</button>'; }).join(''); }
+  var LENS = stk('<ellipse cx="30" cy="58" rx="24" ry="3.5" fill="#000" opacity=".25"/><path d="M4 48q13-6 26 2 13-8 26-2v5q-13-5-26 3-13-8-26-3z" fill="#9e3b2e" ' + SI + '/><path d="M6 18q12-6 24 2v30q-12-8-24-2z" fill="#fbf3df" ' + SI + '/><path d="M54 18q-12-6-24 2v30q12-8 24-2z" fill="#fbf3df" ' + SI + '/><path d="M11 26q7-3 14 1M11 32q7-3 14 1M11 38q7-3 12 1" stroke="#c9bba0" stroke-width="2.3" fill="none" stroke-linecap="round"/><circle cx="44" cy="30" r="11" fill="#cfe8ff" fill-opacity=".9" ' + SI + '/><path d="M39 26q3-3 7-2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M52 38l8 8" stroke="#2a1d14" stroke-width="7.5" stroke-linecap="round"/><path d="M52 38l8 8" stroke="#d8b45a" stroke-width="3.6" stroke-linecap="round"/><path d="M57 6l1.4 3.2 3.2 1.4-3.2 1.4L57 15.2l-1.4-3.2-3.2-1.4 3.2-1.4z" fill="#ffd84d" stroke="#2a1d14" stroke-width="1.4"/><path d="M6 8l1 2.3 2.3 1-2.3 1L6 14.6l-1-2.3-2.3-1 2.3-1z" fill="#fff3c4" stroke="#2a1d14" stroke-width="1.2"/>', 'lens');
+  function askIcon(q) { return /ต่างจาก|เทียบ/.test(q) ? 'jud' : /กฎหมาย|มาตรา/.test(q) ? 'book' : /ทำงาน/.test(q) ? 'law' : 'word'; }
+  function askHero(x, present, sug) {
+    var rec = (S.get('askR', {})[x.id] || []);
+    return '<section class="axh" aria-labelledby="axhT"><div class="axh-h">' + LENS + '<div><h3 id="axhT">ถามเกี่ยวกับบทเรียนนี้</h3><p>ค้นคำตอบจากบทพูดและคำศัพท์ในคลิป พร้อมบอกที่มาและเวลา</p></div></div>' +
+      '<form class="ask" id="askF" role="search"><span class="ask-ic">' + ic('search') + '</span><input id="askQ" type="search" enterkeyhint="search" placeholder="เช่น ' + esc(sug[0] || 'คำนี้หมายถึงอะไร') + '" aria-label="พิมพ์คำถามเกี่ยวกับคลิปนี้" autocomplete="off"><button type="submit" aria-label="ค้นหาคำตอบ">' + ic('search') + '</button></form>' +
+      '<div class="axh-kb"><span><b>' + (x.lines || []).length + '</b> ประโยคในคลิป</span><i></i><span><b>' + present.length + '</b> คำศัพท์</span>' + (x.laws && x.laws.length ? '<i></i><span><b>' + x.laws.length + '</b> กฎหมายอ้างอิง</span>' : '') + '</div>' +
+      '<div class="ask-a" id="askA" aria-live="polite"></div>' +
+      (rec.length ? '<div class="axh-rc"><small>ถามล่าสุด</small>' + rec.map(function (q) { return '<button type="button" data-ask="' + esc(q) + '">' + ic('clock') + esc(q) + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="ask-sh"><span>ลองถาม</span>' + (sug.length > 4 ? '<button type="button" class="ask-sw" data-sw="0">' + ic('replay2') + 'เปลี่ยนชุด</button>' : '') + '</div><div class="ask-s" id="askS">' + sugHtml(sug, 0) + '</div>' +
+      '<p class="axh-n"><svg viewBox="0 0 24 24" class="i"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>ไม่ใช่ AI</b> ค้นจากเนื้อหาในคลิปนี้เท่านั้น ไม่เดาคำตอบ ถ้าไม่เจอจะบอกตรง ๆ</span></p></section>';
+  }
+  function runAsk(x, q) {
+    q = String(q || '').trim(); var A = $('askA'); if (!q || !A) return;
+    $('askQ').value = q; $('askQ').blur();
+    var r = S.get('askR', {}), l = (r[x.id] || []).filter(function (v) { return v !== q; }); l.unshift(q); r[x.id] = l.slice(0, 3); S.set('askR', r);
+    A.innerHTML = '<div class="ask-sk"><i></i><i></i><i></i><span>กำลังค้นในบทพูดและคำศัพท์…</span></div>';
+    var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(function () { A.innerHTML = askAnswer(x, q); var bx = A.getBoundingClientRect(); if (bx.top > innerHeight - 120) A.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center' }); }, rm ? 0 : 280);
+  }
+  function sugHtml(sug, k) { var n = sug.length, out = []; for (var i = 0; i < Math.min(4, n); i++) out.push(sug[(k * 4 + i) % n]); return out.filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (q) { return '<button type="button" data-ask="' + esc(q) + '"' + (askIcon(q) === 'jud' ? ' class="wide"' : '') + '><span class="sg-i">' + ic(askIcon(q)) + '</span><span>' + esc(q) + '</span></button>'; }).join(''); }
   function progHtml(x, present) {
     var chs = x.chapters || [], P0 = prog[x.id] || 0, D0 = durSec(x.dur), cd = chs.filter(function (c, i) { return P0 >= ((chs[i + 1] || {}).t || D0) - 1; }).length, p = pct(x), qa = S.get('quizN', {}), qn = 0; Object.keys(qa).forEach(function (k) { qn += qa[k] || 0; });
     var R = 34, C = 2 * Math.PI * R, todo = clips.filter(function (c) { return c !== x && pct(c) < 90; }).sort(function (a, b) { return (b.pl === x.pl) - (a.pl === x.pl) || pct(b) - pct(a); }).slice(0, 3);
@@ -1369,7 +1429,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     var Q = quizBuild(x, present), qd = $('a-quiz'), md = $('a-map');
     if (qd) qd.addEventListener('toggle', function () { if (qd.open && !$('quiz').innerHTML) quizRender(x, Q, 0, 0); });
     if (md) md.addEventListener('toggle', function () { if (md.open && !$('kmap').innerHTML) mapRender(x, present); });
-    var f = $('askF'); if (f) f.addEventListener('submit', function (e) { e.preventDefault(); $('askA').innerHTML = askAnswer(x, $('askQ').value); $('askQ').blur(); });
+    var f = $('askF'); if (f) f.addEventListener('submit', function (e) { e.preventDefault(); runAsk(x, $('askQ').value); });
     countUp(el.querySelector('.lp-pc [data-count]'));
     var vq = $('vocQ'); if (vq) vq.addEventListener('input', function () { vocFilter(el); });
   }
@@ -1377,7 +1437,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     var j = e.target.closest('[data-jump]'); if (j) { if (j.dataset.jump === 'next') $('next').scrollIntoView({ behavior: 'smooth' }); else { selTab($(j.dataset.jump)); panel.scrollIntoView({ behavior: 'smooth', block: innerWidth >= 1024 ? 'nearest' : 'start' }); } return true; }
     var sw = e.target.closest('[data-sw]'); if (sw) { var k = +sw.dataset.sw + 1; sw.dataset.sw = k; var as = $('askS'); as.innerHTML = sugHtml(x._sug || [], k); as.classList.remove('fl'); void as.offsetWidth; as.classList.add('fl'); return true; }
     var gc = e.target.closest('[data-goclip]'); if (gc) { var c = byId(gc.dataset.goclip); if (c && c !== cur) show(c, true); return true; }
-    var a = e.target.closest('[data-ask]'); if (a) { $('askQ').value = a.dataset.ask; $('askA').innerHTML = askAnswer(x, a.dataset.ask); return true; }
+    var a = e.target.closest('[data-ask]'); if (a) { runAsk(x, a.dataset.ask); return true; }
     var o = e.target.closest('[data-open]'); if (o) { var d = $(o.dataset.open); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
     var vf = e.target.closest('[data-vf]'); if (vf) { var on = vf.getAttribute('aria-pressed') !== 'true'; [].forEach.call(el.querySelectorAll('[data-vf]'), function (b) { b.setAttribute('aria-pressed', b === vf && on); }); vocFilter(el); return true; }
     var sk = e.target.closest('[data-seek]'); if (sk) { seekTo(+sk.dataset.seek); return true; }
