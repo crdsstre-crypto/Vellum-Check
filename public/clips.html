@@ -1004,6 +1004,52 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
 .lp-todo summary{gap:10px}
 .lp-todo summary>svg.stk{width:26px;height:26px;flex:none}
 .vw b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13.5px}
+/* ===== v10 vocabulary: picture cards + remembered + flashcards ===== */
+.vk{margin:0 0 12px;padding:12px 14px;border-radius:16px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln)}
+.vk-t{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--mu)}
+.vk-t b{color:var(--gd2);font-size:15px;font-variant-numeric:tabular-nums}
+.vk-go{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px 0 8px;border-radius:999px;font-size:13px;font-weight:700;color:#16120a;background:var(--gd);transition:transform .15s var(--ease)}
+.vk-go:active{transform:scale(.95)}.vk-go svg.stk{width:24px;height:24px}
+.vk-bar{margin-top:10px;height:6px;border-radius:9px;background:rgba(233,229,220,.08);overflow:hidden}.vk-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#C99A3A,#F3DC94);transition:width .5s var(--ease)}
+.vgrid{gap:10px}
+.vw{position:relative;display:flex;flex-direction:column;min-height:0;padding:0;border-radius:18px;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln);--gc:#cfc6b3}
+.vw.g-job{--gc:#E9CF85}.vw.g-path{--gc:#9DBEF5}.vw.g-subj{--gc:#8FE0B0}.vw.g-work{--gc:#F2A07B}
+.vw[hidden]{display:none}
+.vw-o{display:flex;flex-direction:column;width:100%;text-align:left;flex:1}
+.vw-im{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--sf)}
+.vw-im img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;border-radius:0;transition:transform .5s var(--ease)}
+.vw-o:active .vw-im img{transform:scale(1.04)}
+@media (hover:hover){.vw:hover .vw-im img{transform:scale(1.05)}}
+.vw-im svg.stk{width:40px;height:40px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.vw-g{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;font-style:normal;color:#16120a;background:var(--gc);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.vw-t{display:block;padding:10px 12px 4px}
+.vw .vw-t b{font-size:14.5px;-webkit-line-clamp:1}
+.vw .vw-t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:12px;line-height:1.5;color:var(--mu)}
+.vw-k{display:flex;align-items:center;gap:6px;margin:6px 10px 10px;min-height:34px;padding:0 10px;border-radius:10px;font-size:12px;font-weight:600;color:var(--fa);box-shadow:inset 0 0 0 1px var(--ln);transition:background .2s,color .2s,box-shadow .2s}
+.vw-k svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.vw.known .vw-k{color:#16120a;background:var(--gd);box-shadow:none}
+.vw.known .vw-im:after{content:"✓";position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;color:#16120a;background:var(--gd);box-shadow:0 0 0 3px rgba(11,13,19,.6)}
+.vw.pop2 .vw-k{animation:pop .45s var(--ease)}
+.vw.nwc .vw-n{display:none}
+/* flashcards */
+.fc{margin-top:12px}
+.fc-p{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mu)}.fc-p .bar{flex:1;height:5px;border-radius:9px;background:rgba(233,229,220,.08);overflow:hidden}.fc-p .bar i{display:block;height:100%;background:var(--gd);transition:width .4s var(--ease)}
+.fc-c{display:block;width:100%;margin-top:12px;height:320px;perspective:1200px;-webkit-perspective:1200px}
+.fc-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.fc-c.on .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--sf);box-shadow:inset 0 0 0 1px rgba(221,185,86,.3),0 14px 30px -18px rgba(0,0,0,.9);text-align:center}
+.fc-f img{width:100%;height:190px;object-fit:cover;border-radius:14px}
+.fc-f b{font:700 24px/1.3 "Noto Serif Thai",serif;color:var(--iv)}
+.fc-f small{font-size:12px;color:var(--fa)}
+.fc-b{transform:rotateY(180deg);background:radial-gradient(100% 80% at 50% 0%,rgba(221,185,86,.12),transparent 60%),var(--sf)}
+.fc-b small{font-size:13px;font-weight:600;color:var(--gd2)}
+.fc-b b{font-size:18px;line-height:1.7;font-weight:600;color:var(--iv)}
+.fc-b em{margin-top:6px;padding:6px 12px;border-radius:999px;font-style:normal;font-size:13px;font-weight:600;color:var(--gd2);box-shadow:inset 0 0 0 1px rgba(221,185,86,.4)}
+.fc-a{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fc-a .btn{width:100%;min-height:50px;border-radius:14px}
+.fc-end{text-align:center;padding:10px 0}.fc-end svg.stk{width:64px;height:64px}.fc-end h4{margin-top:6px;font:700 20px/1.4 "Noto Serif Thai",serif}.fc-end p{margin-top:4px;font-size:14px;color:var(--mu)}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+.vw{align-items:stretch}.vw-k{justify-content:center}
 </style>
 </head>
 <body>
@@ -1416,6 +1462,7 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
   STK.refresh = stk('<path d="M50 26A19 19 0 0 0 15 21" fill="none" stroke="#2a1d14" stroke-width="9" stroke-linecap="round"/><path d="M50 26A19 19 0 0 0 15 21" fill="none" stroke="#e2bd5c" stroke-width="4.5" stroke-linecap="round"/><path d="M8 13l9 1 -2 10z" fill="#e2bd5c" ' + SI + '/><path d="M14 38a19 19 0 0 0 35 5" fill="none" stroke="#2a1d14" stroke-width="9" stroke-linecap="round"/><path d="M14 38a19 19 0 0 0 35 5" fill="none" stroke="#7fb8ff" stroke-width="4.5" stroke-linecap="round"/><path d="M56 51l-9-1 2-10z" fill="#7fb8ff" ' + SI + '/>', 'sm');
   STK.pin = stk('<rect x="10" y="10" width="44" height="46" rx="6" fill="#fffaf0" ' + SI + '/><rect x="22" y="5" width="20" height="10" rx="3" fill="#c4553f" ' + SI + '/><circle cx="20" cy="28" r="4.5" fill="#e2bd5c" ' + SI + '/><circle cx="20" cy="43" r="4.5" fill="#7fb8ff" ' + SI + '/><path d="M30 28h16M30 43h12" stroke="#c9bba0" stroke-width="3.4" stroke-linecap="round"/>', 'sm');
   STK.go = stk('<path d="M8 50L32 10l24 40z" fill="#3f6b47" ' + SI + '/><path d="M24 23l8-13 8 13-4 3-4-4-4 4z" fill="#fffaf0" ' + SI + '/><path d="M32 10V2" ' + SI + '/><path d="M32 3h12l-3 4 3 4H32" fill="#e2bd5c" ' + SI + '/><path d="M18 50l10-14" stroke="#8fc29a" stroke-width="3" stroke-linecap="round"/>', 'sm');
+  STK.card = stk('<rect x="14" y="12" width="36" height="46" rx="6" fill="#7fb8ff" transform="rotate(-12 32 35)" ' + SI + '/><rect x="16" y="8" width="36" height="46" rx="6" fill="#fffaf0" transform="rotate(8 34 31)" ' + SI + '/><path d="M26 22l12 2M25 30l14 2" stroke="#c9bba0" stroke-width="3" stroke-linecap="round" transform="rotate(8 34 31)"/><circle cx="40" cy="44" r="7" fill="#e2bd5c" ' + SI + '/><path d="M37 44l2 2 4-4" stroke="#2a1d14" stroke-width="2" fill="none" stroke-linecap="round"/>', 'sm');
   var LENS = stk('<ellipse cx="30" cy="58" rx="24" ry="3.5" fill="#000" opacity=".25"/><path d="M4 48q13-6 26 2 13-8 26-2v5q-13-5-26 3-13-8-26-3z" fill="#9e3b2e" ' + SI + '/><path d="M6 18q12-6 24 2v30q-12-8-24-2z" fill="#fbf3df" ' + SI + '/><path d="M54 18q-12-6-24 2v30q12-8 24-2z" fill="#fbf3df" ' + SI + '/><path d="M11 26q7-3 14 1M11 32q7-3 14 1M11 38q7-3 12 1" stroke="#c9bba0" stroke-width="2.3" fill="none" stroke-linecap="round"/><circle cx="44" cy="30" r="11" fill="#cfe8ff" fill-opacity=".9" ' + SI + '/><path d="M39 26q3-3 7-2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M52 38l8 8" stroke="#2a1d14" stroke-width="7.5" stroke-linecap="round"/><path d="M52 38l8 8" stroke="#d8b45a" stroke-width="3.6" stroke-linecap="round"/><path d="M57 6l1.4 3.2 3.2 1.4-3.2 1.4L57 15.2l-1.4-3.2-3.2-1.4 3.2-1.4z" fill="#ffd84d" stroke="#2a1d14" stroke-width="1.4"/><path d="M6 8l1 2.3 2.3 1-2.3 1L6 14.6l-1-2.3-2.3-1 2.3-1z" fill="#fff3c4" stroke="#2a1d14" stroke-width="1.2"/>', 'lens');
   function askIcon(q) { return /ต่างจาก|เทียบ/.test(q) ? 'scale' : /กฎหมาย|มาตรา/.test(q) ? 'sect' : /ทำงาน/.test(q) ? 'brief' : 'dict'; }
   function askHero(x, present, sug) {
@@ -1544,17 +1591,50 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
   function vocHtml(x, present, nw) {
     var cnt = function (g) { return present.filter(function (t) { return (glGet(t) || {}).grp === g; }).length; };
     var fs = [['', 'ทั้งหมด', present.length]].concat(nw.length && nw.length < present.length * .7 ? [['new', 'คำใหม่', nw.length]] : []).concat(['job', 'path', 'subj', 'work'].filter(cnt).map(function (g) { return [g, GLBL[g], cnt(g)]; }));
+    var kn = S.get('known', {}), nk = present.filter(function (t) { return kn[t]; }).length;
     return '<div class="voc"><div class="voc-h">' + STK.dict + '<div><h3>คำศัพท์ในตอนนี้</h3><p>' + present.length + ' คำ' + (nw.length ? ' · ใหม่ในตอนนี้ ' + nw.length + ' คำ' : '') + '</p></div></div>' +
+      '<div class="vk"><div class="vk-t"><span>จำได้แล้ว <b id="vkN">' + nk + '</b> / ' + present.length + ' คำ</span><button type="button" class="vk-go" data-fc="start">' + STK.card + 'ฝึกจำแบบการ์ด</button></div><div class="vk-bar"><i id="vkB" style="width:' + (nk / Math.max(1, present.length) * 100) + '%"></i></div></div>' +
       '<label class="vs">' + ic('search') + '<input id="vocQ" type="search" placeholder="ค้นคำศัพท์หรือความหมาย" aria-label="ค้นคำศัพท์" autocomplete="off"></label>' +
       '<div class="vf" role="tablist" aria-label="หมวดคำศัพท์">' + fs.map(function (f, i) { return '<button type="button" role="tab" data-vf="' + f[0] + '" aria-pressed="' + (i === 0) + '">' + f[1] + '<small>' + f[2] + '</small></button>'; }).join('') + '</div>' +
-      '<div class="vgrid">' + present.map(function (t, i) { var g = glGet(t) || {}, isN = nw.indexOf(t) >= 0;
-        return '<button type="button" class="vw' + (isN ? ' nwc' : '') + '" data-gl="' + esc(t) + '"' + (i >= VN ? ' hidden' : '') + '>' + (g.img ? '<img src="' + esc(g.img) + '" alt="" loading="lazy">' : '<span class="vw-ph">' + STK.dict + '</span>') + '<span class="vw-t"><b>' + esc(t) + '</b><small>' + (GLBL[g.grp] || 'คำศัพท์') + '</small></span>' + (isN && fs.some(function (f) { return f[0] === 'new'; }) ? '<i class="vw-n">ใหม่</i>' : '') + '</button>'; }).join('') + '</div>' +
+      '<div class="vgrid">' + present.map(function (t, i) { var g = glGet(t) || {}, isN = nw.indexOf(t) >= 0, k = !!kn[t];
+        return '<article class="vw g-' + (g.grp || 'x') + (isN ? ' nwc' : '') + (k ? ' known' : '') + '" data-term="' + esc(t) + '"' + (i >= VN ? ' hidden' : '') + '><button type="button" class="vw-o" data-gl="' + esc(t) + '"><span class="vw-im">' + (g.img ? '<img src="' + esc(g.img) + '" alt="" loading="lazy">' : STK.dict) + '<i class="vw-g">' + (GLBL[g.grp] || 'คำศัพท์') + '</i></span><span class="vw-t"><b>' + esc(t) + '</b><small>' + esc(g.def || '') + '</small></span></button>' +
+          '<button type="button" class="vw-k" data-known="' + esc(t) + '" aria-pressed="' + k + '" aria-label="' + (k ? 'จำได้แล้ว แตะเพื่อยกเลิก' : 'ทำเครื่องหมายว่าจำได้แล้ว') + '"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg><span>' + (k ? 'จำได้แล้ว' : 'จำได้') + '</span></button></article>'; }).join('') + '</div>' +
       (present.length > VN ? '<button type="button" class="voc-more" aria-expanded="false" data-n="' + present.length + '">ดูทั้งหมด ' + present.length + ' คำ<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>' : '') + '<p class="vocE" id="vocE" hidden></p></div>';
   }
+  function setKnown(t, on, root) {
+    var kn = S.get('known', {}); if (on) kn[t] = 1; else delete kn[t]; S.set('known', kn);
+    root = root || $('know'); if (!root) return;
+    [].forEach.call(root.querySelectorAll('.vw'), function (a) { if (a.dataset.term !== t) return; a.classList.toggle('known', on); var b = a.querySelector('.vw-k'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'จำได้แล้ว แตะเพื่อยกเลิก' : 'ทำเครื่องหมายว่าจำได้แล้ว'); b.lastChild.textContent = on ? 'จำได้แล้ว' : 'จำได้'; if (on) { a.classList.remove('pop2'); void a.offsetWidth; a.classList.add('pop2'); } });
+    var pr = (cur && cur._gl) || [], n = pr.filter(function (z) { return kn[z]; }).length, N = $('vkN'), B = $('vkB'); if (N) N.textContent = n; if (B) B.style.width = (n / Math.max(1, pr.length) * 100) + '%';
+  }
+  function flash(x, present) {
+    var kn = S.get('known', {}), Q = present.filter(function (t) { return !kn[t]; }).concat(present.filter(function (t) { return kn[t]; })), i = 0, got = 0, again = {}, total = Q.length;
+    if (!total) return;
+    function card() {
+      var el = $('sheet'), box = el && el.querySelector('.fc'); if (!box) return;
+      if (i >= Q.length) { box.innerHTML = '<div class="fc-end">' + STK.learn + '<h4>ฝึกครบแล้ว</h4><p>รอบนี้จำได้ ' + got + ' คำ · รวมจำได้ ' + present.filter(function (t) { return S.get('known', {})[t]; }).length + ' จาก ' + present.length + ' คำ</p><div class="fc-a"><button type="button" class="btn ghost sm" data-fc="again">ฝึกอีกรอบ</button><button type="button" class="btn gold sm" data-fc="close">เสร็จแล้ว</button></div></div>'; return; }
+      var t = Q[i], g = glGet(t) || {}, ln = firstLine(t);
+      box.innerHTML = '<div class="fc-p"><span>' + Math.min(i + 1, Q.length) + ' / ' + Q.length + '</span><div class="bar"><i style="width:' + (i / Q.length * 100) + '%"></i></div></div>' +
+        '<button type="button" class="fc-c" data-fc="flip" aria-label="พลิกการ์ดดูความหมาย"><span class="fc-in"><span class="fc-f">' + (g.img ? '<img src="' + esc(g.img) + '" alt="">' : '') + '<b>' + esc(t) + '</b><small>แตะเพื่อดูความหมาย</small></span><span class="fc-b"><small>' + esc(t) + '</small><b>' + esc(g.def || '') + '</b>' + (ln >= 0 ? '<em data-fc="seek" data-t="' + x.lines[ln].t + '">▶ ฟังในคลิป ' + mmss(x.lines[ln].t) + '</em>' : '') + '</span></span></button>' +
+        '<div class="fc-a"><button type="button" class="btn ghost" data-fc="no">ยังไม่แม่น</button><button type="button" class="btn gold" data-fc="yes">จำได้แล้ว ✓</button></div>';
+    }
+    sheet('<div class="ey">ฝึกจำคำศัพท์</div><h3>' + esc(x.title.split(/[?!]/)[0]) + '</h3><div class="fc"></div>', 'ฝึกจำคำศัพท์');
+    var root = $('sheet').querySelector('.fc');
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-fc]'); if (!b) return; var a = b.dataset.fc; e.stopPropagation();
+      if (a === 'seek') { closeSheet(); seekTo(+b.dataset.t); return; }
+      if (a === 'flip') { b.classList.toggle('on'); return; }
+      if (a === 'yes') { setKnown(Q[i], true); got++; i++; card(); return; }
+      if (a === 'no') { if (!again[Q[i]]) { again[Q[i]] = 1; Q.push(Q[i]); } setKnown(Q[i], false); i++; card(); return; }
+      if (a === 'again') { kn = S.get('known', {}); Q = present.slice(); i = 0; got = 0; again = {}; card(); return; }
+      if (a === 'close') closeSheet();
+    });
+    card();
+  }
   function vocFilter(el) {
-    var q = ($('vocQ') || {}).value || '', f = (el.querySelector('[data-vf][aria-pressed="true"]') || {}).dataset, fv = f ? f.vf : '', btns = el.querySelectorAll('.vgrid [data-gl]'), vm = el.querySelector('.voc-more'), open = vm && vm.getAttribute('aria-expanded') === 'true', n = 0, plainMode = !q.trim() && !fv;
+    var q = ($('vocQ') || {}).value || '', f = (el.querySelector('[data-vf][aria-pressed="true"]') || {}).dataset, fv = f ? f.vf : '', btns = el.querySelectorAll('.vgrid .vw'), vm = el.querySelector('.voc-more'), open = vm && vm.getAttribute('aria-expanded') === 'true', n = 0, plainMode = !q.trim() && !fv;
     q = q.trim();
-    [].forEach.call(btns, function (b, i) { var t = b.dataset.gl, g = glGet(t) || {}, hit = (!fv || (fv === 'new' ? b.classList.contains('nwc') : g.grp === fv)) && (!q || t.indexOf(q) >= 0 || (g.def || '').indexOf(q) >= 0 || (g.alias || []).some(function (a) { return a.indexOf(q) >= 0; }));
+    [].forEach.call(btns, function (b, i) { var t = b.dataset.term, g = glGet(t) || {}, hit = (!fv || (fv === 'new' ? b.classList.contains('nwc') : g.grp === fv)) && (!q || t.indexOf(q) >= 0 || (g.def || '').indexOf(q) >= 0 || (g.alias || []).some(function (a) { return a.indexOf(q) >= 0; }));
       b.hidden = !hit || (plainMode && !open && i >= VN); if (hit) n++; });
     if (vm) vm.hidden = !plainMode; var e0 = $('vocE'); if (e0) { e0.hidden = !!n; e0.textContent = 'ไม่เจอคำว่า “' + q + '” ในตอนนี้'; }
   }
@@ -1569,6 +1649,8 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
   }
   function hubClick(e, el, x) {
     var j = e.target.closest('[data-jump]'); if (j) { if (j.dataset.jump === 'next') $('next').scrollIntoView({ behavior: 'smooth' }); else { selTab($(j.dataset.jump)); panel.scrollIntoView({ behavior: 'smooth', block: innerWidth >= 1024 ? 'nearest' : 'start' }); } return true; }
+    var kb = e.target.closest('[data-known]'); if (kb) { setKnown(kb.dataset.known, kb.getAttribute('aria-pressed') !== 'true', el); return true; }
+    var fcb = e.target.closest('[data-fc="start"]'); if (fcb) { flash(x, x._gl || []); return true; }
     var lpb = e.target.closest('[data-lp]'); if (lpb) { start(x); var stg = document.querySelector('.stage'); if (stg.getBoundingClientRect().top < 0) stg.scrollIntoView({ behavior: 'smooth' }); return true; }
     var sw = e.target.closest('[data-sw]'); if (sw) { var k = +sw.dataset.sw + 1; sw.dataset.sw = k; var as = $('askS'); as.innerHTML = sugHtml(x._sug || [], k); as.classList.remove('fl'); void as.offsetWidth; as.classList.add('fl'); return true; }
     var gc = e.target.closest('[data-goclip]'); if (gc) { var c = byId(gc.dataset.goclip); if (c && c !== cur) show(c, true); return true; }
@@ -1601,7 +1683,7 @@ button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
     wireHub(el, x, present);
     el.onclick = function (e) {
       var m = e.target.closest('.ig-more'); if (m) { var open = m.getAttribute('aria-expanded') !== 'true'; m.setAttribute('aria-expanded', open); [].forEach.call(m.previousElementSibling.children, function (li, i) { if (i >= 4) li.hidden = !open; }); m.firstChild.textContent = open ? 'ย่อ' : 'ดูอีก ' + m.dataset.n + ' คำ'; return; }
-      var vm = e.target.closest('.voc-more'); if (vm) { var vo = vm.getAttribute('aria-expanded') !== 'true'; vm.setAttribute('aria-expanded', vo); vocFilter(el); if (vo) [].forEach.call(el.querySelectorAll('.vgrid [data-gl]'), function (b, i) { if (i >= VN) b.classList.add('pop'); }); vm.firstChild.textContent = vo ? 'ย่อ' : 'ดูทั้งหมด ' + vm.dataset.n + ' คำ'; return; }
+      var vm = e.target.closest('.voc-more'); if (vm) { var vo = vm.getAttribute('aria-expanded') !== 'true'; vm.setAttribute('aria-expanded', vo); vocFilter(el); if (vo) [].forEach.call(el.querySelectorAll('.vgrid .vw'), function (b, i) { if (i >= VN) b.classList.add('pop'); }); vm.firstChild.textContent = vo ? 'ย่อ' : 'ดูทั้งหมด ' + vm.dataset.n + ' คำ'; return; }
       if (hubClick(e, el, x)) return;
       var sg = e.target.closest('[data-seg]'); if (sg) { [].forEach.call(el.querySelectorAll('[data-seg]'), function (b) { b.setAttribute('aria-selected', b === sg); }); [].forEach.call(el.querySelectorAll('.ig[data-g]'), function (g) { g.hidden = g.dataset.g !== sg.dataset.seg; }); return; }
       var gm = e.target.closest('.gn-more'); if (gm) { var ul = gm.previousElementSibling, op = gm.dataset.open !== '1'; gm.dataset.open = op ? '1' : ''; [].forEach.call(ul.children, function (li, i) { if (i >= 2) li.hidden = !op; }); gm.textContent = op ? 'ย่อ' : 'ดูทั้งหมด ' + ul.children.length + ' รายการ'; return; }
