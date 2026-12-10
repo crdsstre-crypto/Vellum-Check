@@ -208,7 +208,12 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
       } catch (e) { console.error(`[guides] อ่านสถานะเผยแพร่ไม่ได้ (${i}/5):`, e.message); await new Promise(r => setTimeout(r, i * 4000)); }
     }
   })();
-  const visible = c => !!c && (c.reviewed || pub.has(c.slug));
+  // ช่วงตรวจข้อมูลใหม่ทีละเรื่อง (11 ธ.ค. 2569): ถ้า lockdown เปิดอยู่ คนทั่วไปเห็นเฉพาะเรื่องที่อยู่ใน guides-verified.json
+  // (เทียบตัวบทแล้ว) · แอดมินยังเห็นทุกเรื่อง · ปุ่มเผยแพร่ในหน้าเว็บไม่มีผลจนกว่าจะปิด lockdown
+  let VER = { lockdown: false, verified: {} };
+  try { VER = JSON.parse(fs.readFileSync(path.join(__dirname, 'guides-verified.json'), 'utf8')); VER.verified = VER.verified || {}; console.log(`[guides] lockdown=${!!VER.lockdown} เทียบตัวบทแล้ว ${Object.keys(VER.verified).length} เรื่อง`); } catch (e) { console.error('[guides] อ่าน guides-verified.json ไม่ได้:', e.message); }
+  const shown = { has: slug => VER.lockdown ? !!VER.verified[slug] : pub.has(slug) };
+  const visible = c => !!c && (c.reviewed || shown.has(c.slug));
   // 👍👎 ช่วยได้ไหม — กันกดมั่ว: 1 เครื่อง 1 เสียงต่อเรื่อง (เปลี่ยนใจได้), จำกัดต่อ IP, ต้องอยู่ในหน้าอย่างน้อย 20 วิ,
   // เก็บแค่รหัสแฮช (ไม่เก็บ IP จริง) · แสดงผลต่อสาธารณะเมื่อมีอย่างน้อย 10 เสียง
   const votes = new Map();   // slug → { up, down, why: {reason: n} }
@@ -308,7 +313,7 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
     res.setHeader('Cache-Control', 'no-store');
     const admin = await viewerIsAdmin(req);
     const qs = req.query || {};
-    const opt = { q: str(qs.q, 80), cat: str(qs.cat, 80), offset: int(qs.offset, 0, 0, 1e7), limit: int(qs.limit, 24, 1, 60), admin, pub, votesOf: s => votes.get(s), lvOf, lv: ['red', 'yellow', 'green'].includes(qs.lv) ? qs.lv : '' };
+    const opt = { q: str(qs.q, 80), cat: str(qs.cat, 80), offset: int(qs.offset, 0, 0, 1e7), limit: int(qs.limit, 24, 1, 60), admin, pub: shown, votesOf: s => votes.get(s), lvOf, lv: ['red', 'yellow', 'green'].includes(qs.lv) ? qs.lv : '' };
     let out = searchGuides(index, opt);
     if (!out.total && /\s/.test(opt.q.trim())) { out = searchGuides(index, { ...opt, loose: true }); out.loose = true; }
     if (!out.total && opt.q.trim().length >= 4 && !opt.cat) {   // พิมพ์เป็นประโยคติดกัน → ใช้การจับคำแบบถามด้วยภาษาคน
@@ -465,6 +470,7 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
     let user = null; try { user = await getUserFromRequest(req); } catch {}
     if (!user) return res.status(401).json({ error: 'ยังไม่ได้เข้าสู่ระบบ' });
     if (!isAdmin(user)) return res.status(403).json({ error: 'บัญชีนี้ไม่มีสิทธิ์แอดมิน' });
+    if (VER.lockdown) return res.status(409).json({ error: 'ช่วงตรวจข้อมูลใหม่: เรื่องจะเผยแพร่เมื่อเทียบตัวบทแล้วเท่านั้น (ดู guides-verified.json)' });
     if (!pool || !pubReady) return res.status(503).json({ error: 'ฐานข้อมูลยังไม่พร้อม ลองใหม่อีกสักครู่' });
     const b = req.body || {}, on = b.on === true;
     let slugs = Array.isArray(b.slugs) ? b.slugs.map(x => str(x, 60)).filter(x => index.bySlug.has(x)) : [];
