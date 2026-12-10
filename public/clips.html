@@ -519,6 +519,107 @@ svg.stk.hdr,svg.stk.sm{filter:none}
  .eps-dots i.on{width:16px;background:var(--gd)}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== v2 premium mobile redesign (10 ธ.ค. 2569) ===== */
+:root{--glass:linear-gradient(180deg,rgba(240,233,216,.045),rgba(240,233,216,.015));--gline:rgba(216,180,90,.22);--gg:linear-gradient(135deg,#F2D68A,#D8B45A 55%,#B8923F)}
+.top{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gline),transparent)}
+/* hero */
+.hero .facts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:10px}.hero .facts::-webkit-scrollbar{display:none}
+.fact{flex:none;height:28px;font-size:12.5px;background:rgba(240,233,216,.05);box-shadow:inset 0 0 0 1px var(--ln)}
+.fact svg.stk{width:19px;height:19px}
+.prog2{margin-top:14px}
+.pg-h{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--mu)}
+.pg-h b{font-size:14px;color:var(--iv);font-variant-numeric:tabular-nums}
+.prog2 .bar{position:relative;margin-top:7px;height:6px;border-radius:99px;background:rgba(240,233,216,.08);overflow:hidden}
+.prog2 .bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;background:var(--gg);box-shadow:0 0 12px rgba(216,180,90,.45);transition:width .9s var(--ease)}
+.prog2.done .pg-h b{color:#8fe0b0}
+.desc{font-size:14.5px;line-height:1.7;margin-top:12px}
+.desc.clamp{-webkit-line-clamp:2}
+.cta2{flex-wrap:nowrap;margin-top:14px}
+.cta2 .btn.gold{flex:1 1 auto;min-height:52px;border-radius:16px;font-size:16px;background:var(--gg);box-shadow:0 10px 24px -12px rgba(216,180,90,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.cta2 .btn.gold:hover{filter:brightness(1.06)}
+.cta2 .btn.sq{flex:none;min-height:52px;padding:0 16px;border-radius:16px;background:var(--glass),var(--sf)}
+@media (max-width:767px){.cta2 .btn.sq{width:52px;padding:0}.cta2 .btn.sq span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media (max-width:420px){.cta2 .btn.gold{flex:1 1 auto}.cta2 .btn.ghost{flex:none}}
+/* lesson panel */
+.panel{background:var(--glass),var(--sf);border-radius:20px}
+@media (max-width:767px){.lay>.panel{margin:0 16px;padding:0}.pane{max-height:360px}.chi{grid-template-columns:88px minmax(0,1fr);padding:6px 8px}.cth{border-radius:9px}.chl{gap:2px}}
+.chi.done .ctx b{color:var(--mu)}
+.chi.done .bdg i{animation:chDone .5s var(--ease)}
+@keyframes chDone{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+/* section shell */
+.kh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.kh-s{font-size:12px;color:var(--fa);white-space:nowrap}
+.sec h2{position:relative;padding-left:12px}
+.sec h2:before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:3px;border-radius:3px;background:var(--gg)}
+/* related knowledge carousel */
+.jobs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(66%,230px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px;padding:2px 2px 6px;margin-top:12px}
+.jobs::-webkit-scrollbar{display:none}
+.job{scroll-snap-align:start}
+.job-im{aspect-ratio:16/10}
+.job-b b{font-size:16.5px}
+@media (max-width:767px){.know .jobs{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-padding:0 16px}}
+@media (min-width:1024px){.jobs{grid-auto-columns:calc((100% - 30px)/4)}}
+/* learning summary */
+.gain{margin:16px 0 0;padding:14px 14px 10px;border-radius:20px}
+.gn-st{gap:8px;margin:10px 0 2px}
+.gn-st div{padding:8px 6px;border-radius:14px}
+.gn-st svg.stk{width:26px;height:26px;margin-bottom:2px}
+.gn-st b{font-size:20px}
+.gn-st span{font-size:11.5px}
+/* vocabulary chips */
+.voc{margin-top:12px;padding:14px;border-radius:20px;background:var(--glass),var(--sf);box-shadow:0 0 0 1px var(--ln)}
+.voc-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.voc-h h3{display:flex;align-items:center;gap:8px;font:700 15.5px/1.4 "Noto Serif Thai",serif}
+.voc-h h3 svg.stk{width:24px;height:24px}
+.voc-h small{font-size:12px;color:var(--fa)}
+.gn-new button{min-height:34px;padding:5px 13px;background:rgba(240,233,216,.05);box-shadow:inset 0 0 0 1px var(--ln);color:var(--iv);transition:background .2s,box-shadow .2s,transform .15s var(--ease)}
+.gn-new button:active{transform:scale(.95)}
+.gn-new button.nwc{background:rgba(216,180,90,.12);box-shadow:inset 0 0 0 1px rgba(216,180,90,.4);color:var(--gd2)}
+.voc-h small i{display:inline-block;width:8px;height:8px;margin:0 4px 0 2px;border-radius:50%;background:var(--gd);vertical-align:1px}
+.gn-new button[hidden]{display:none}
+.gn-new button.pop{animation:chipIn .3s var(--ease) both}
+@keyframes chipIn{from{opacity:0;transform:translateY(4px) scale(.96)}to{opacity:1;transform:none}}
+.gn-new .voc-more{background:none;box-shadow:inset 0 0 0 1px rgba(216,180,90,.35);color:var(--gd2);font-weight:600}
+/* accordions */
+.accs{margin-top:12px;border-radius:20px;background:var(--glass),var(--sf);box-shadow:0 0 0 1px var(--ln);overflow:hidden}
+.acc+.acc{border-top:1px solid var(--ln)}
+.acc summary{list-style:none;display:grid;grid-template-columns:26px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;transition:background .2s}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:active{background:rgba(240,233,216,.04)}
+.acc summary svg.stk{width:26px;height:26px}
+.acc summary b{display:block;font-size:14.5px;font-weight:600}
+.acc summary small{display:block;margin-top:1px;font-size:12px;color:var(--fa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-c{width:18px;height:18px;fill:none;stroke:var(--fa);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease),stroke .2s}
+.acc[open] .acc-c{transform:rotate(180deg);stroke:var(--gd2)}
+.acc-b{padding:0 16px 14px 54px}
+.acc[open] .acc-b{animation:accIn .32s var(--ease)}
+@keyframes accIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.acc .gn-law{flex-direction:column;align-items:stretch}
+.acc .gn-law span{border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5}
+@media (max-width:420px){.acc-b{padding-left:16px}}
+/* subjects & pathways */
+.idx{margin-top:22px;gap:10px}
+.idx-h{font:700 clamp(17px,2vw,20px)/1.4 "Noto Serif Thai",serif;position:relative;padding-left:12px}
+.idx-h:before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:3px;border-radius:3px;background:var(--gg)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln);overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--mu);white-space:nowrap;transition:background .25s var(--ease),color .2s}
+.seg button small{font-size:11px;color:var(--fa)}
+.seg button[aria-selected="true"]{background:rgba(216,180,90,.14);color:var(--gd2);box-shadow:inset 0 0 0 1px rgba(216,180,90,.35)}
+.seg~.ig h3{display:none}
+.seg~.ig{padding-top:6px}
+.ig[hidden]{display:none}
+.idx .ig:not([hidden]){animation:accIn .3s var(--ease)}
+/* continue learning: upcoming = locked */
+.ep.soon{opacity:.62}
+.ep.soon .pill:before{content:"🔒 ";font-size:10px}
+.ep.cur .pill{background:var(--gd);color:#16120a}
+/* all videos */
+.list-more{display:block;width:100%;margin-top:12px;height:44px;border-radius:14px;font-size:14px;font-weight:600;color:var(--gd2);background:var(--glass),var(--sf);box-shadow:inset 0 0 0 1px var(--ln)}
+.list-more[hidden]{display:none}
+@media (hover:hover){.chi:hover,.ig li button:hover,.acc summary:hover{background:rgba(240,233,216,.04)}}
 </style>
 </head>
 <body>
@@ -794,7 +895,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     v.addEventListener('pause', function () { S.set('prog', prog); S.set('pos', pos); paintProg(); });
   }
   function pct(x) { var D = durSec(x.dur); return D ? Math.min(100, Math.round((prog[x.id] || 0) / D * 100)) : 0; }
-  function paintProg() { if (!cur) return; var p = pct(cur), el = $('prog'); if (el) { el.hidden = !p; el.querySelector('i').style.width = p + '%'; el.querySelector('span').textContent = p >= 95 ? 'ดูจบแล้ว' : 'ดูแล้ว ' + p + '%'; } var go = $('go'); if (go) go.lastChild.textContent = goLabel(cur); }
+  function paintProg() { if (!cur) return; var p = pct(cur), el = $('prog'); if (el) { el.classList.toggle('done', p >= 95); el.querySelector('i').style.width = p + '%'; el.querySelector('b').textContent = p >= 95 ? 'ดูจบแล้ว ✓' : p ? p + '%' : 'ยังไม่เริ่ม'; } var go = $('go'); if (go) go.lastChild.textContent = goLabel(cur); }
   function goLabel(x) { var at = pos[x.id] || 0, D = durSec(x.dur); return at > 5 && (!D || at < D - 5) ? 'เรียนต่อจาก ' + mmss(at) : D && (prog[x.id] || 0) >= D - 5 ? 'ดูอีกครั้ง' : 'เริ่มเรียน'; }
   // ---------- hero ----------
   function renderHero(x) {
@@ -802,11 +903,11 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     hero.innerHTML = '<div class="eyebrow rise">' + (x.pl ? esc(x.pl) + (x.ep ? ' · ตอนที่ ' + esc(x.ep) : '') : 'Vellum คลิป') + (x.pl && series[x.pl] ? '<span>จาก ' + series[x.pl].total + ' ตอน</span>' : '') + '</div>' +
       '<h1 class="rise d1">' + esc(x.title) + '</h1>' +
       '<div class="facts rise d2">' + (x.tag ? '<span class="fact cat">' + esc(x.tag) + '</span>' : '') + (x.dur ? '<span class="fact">' + STK.clock + esc(x.dur) + ' นาที</span>' : '') + (ch ? '<span class="fact">' + STK.list + ch + ' บท</span>' : '') + (nGl ? '<span class="fact">' + STK.dict + nGl + ' คำศัพท์</span>' : '') + '</div>' +
+      '<div class="prog2 rise d2" id="prog"><div class="pg-h"><span>ความก้าวหน้าของคุณ</span><b></b></div><div class="bar"><i></i></div></div>' +
       (x.desc ? '<p class="desc clamp rise d3" id="desc">' + esc(x.desc) + '</p><button class="more" type="button" id="more" hidden>อ่านเพิ่ม</button>' : '') +
-      '<div class="cta rise d3"><button class="btn gold" type="button" id="go">' + STK.play + '<span>' + goLabel(x) + '</span></button>' +
-      '<button class="btn ghost" type="button" id="save" aria-pressed="' + isSaved + '">' + STK.mark + '<span>' + (isSaved ? 'บันทึกแล้ว' : 'บันทึก') + '</span></button>' +
-      '<button class="btn ghost" type="button" id="shr">' + STK.plane + 'แชร์</button></div>' +
-      '<div class="prog rise d4" id="prog" hidden><span></span><div class="bar"><i></i></div></div>';
+      '<div class="cta cta2 rise d3"><button class="btn gold" type="button" id="go">' + STK.play + '<span>' + goLabel(x) + '</span></button>' +
+      '<button class="btn ghost sq" type="button" id="save" aria-pressed="' + isSaved + '" aria-label="บันทึกคลิปนี้">' + STK.mark + '<span>' + (isSaved ? 'บันทึกแล้ว' : 'บันทึก') + '</span></button>' +
+      '<button class="btn ghost sq" type="button" id="shr" aria-label="แชร์คลิปนี้">' + STK.plane + '<span>แชร์</span></button></div>';
     $('go').addEventListener('click', function () { start(x); var st = document.querySelector('.stage'); if (st.getBoundingClientRect().top < 0) st.scrollIntoView({ behavior: 'smooth' }); });
     $('save').addEventListener('click', function () { var i = saved.indexOf(x.id); if (i >= 0) saved.splice(i, 1); else saved.unshift(x.id); S.set('saved', saved); savedCount(); var on = i < 0; this.setAttribute('aria-pressed', on); this.lastChild.textContent = on ? 'บันทึกแล้ว' : 'บันทึก'; toast(on ? 'บันทึกคลิปไว้ใน "บันทึกไว้" แล้ว' : 'เอาออกจากที่บันทึกแล้ว'); });
     $('shr').addEventListener('click', function () { share(x); });
@@ -882,17 +983,21 @@ svg.stk.hdr,svg.stk.sm{filter:none}
   // ---------- knowledge ----------
   function thDate(iso) { var M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'], p = String(iso).split('-'); return (+p[2]) + ' ' + M[+p[1] - 1] + ' ' + (+p[0] + 543); }
   function gainHtml(x, present) {
-    if (!x.learn && !x.laws && !x.log) return '';
     var nw = present.filter(function (t) { var o = glGet(t); return o && o.ep === x.id; }), log = (x.log || []).slice().reverse();
     var CK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#d9b45a"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#1a120c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var GI = '<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2.5" fill="#d9b45a" stroke="#1a120c" stroke-width="1.4"/><rect x="2" y="5" width="20" height="5" rx="1.6" fill="#f2d07a" stroke="#1a120c" stroke-width="1.4"/><path d="M12 5v16" stroke="#b5523b" stroke-width="2.4"/><path d="M12 5c-2-3-6-3-5 0M12 5c2-3 6-3 5 0" fill="none" stroke="#b5523b" stroke-width="1.8" stroke-linecap="round"/></svg>';
-    return '<div class="gain"><h3>' + STK.learn + 'ตอนนี้คุณได้อะไรบ้าง</h3>' +
-      '<div class="gn-st"><div>' + STK.newc + '<b>' + nw.length + '</b><span>คำศัพท์ใหม่</span></div><div>' + STK.dict + '<b>' + present.length + '</b><span>คำศัพท์ทั้งหมด</span></div><div>' + STK.sect + '<b>' + (x.laws || []).length + '</b><span>กฎหมายที่อ้างอิง</span></div></div>' +
-      (x.learn ? '<p class="gn-h">' + STK.check + 'ดูจบแล้วจะรู้</p><ul class="gn-l">' + x.learn.map(function (l) { return '<li>' + CK + '<span>' + esc(l) + '</span></li>'; }).join('') + '</ul>' : '') +
-      (nw.length ? '<p class="gn-h">' + STK.newc + 'คำศัพท์ที่เพิ่มในตอนนี้</p><div class="gn-new">' + nw.map(function (t) { return '<button type="button" data-gl="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '') +
-      (x.laws ? '<p class="gn-h">' + STK.code + (x.laws.some(function (l) { return l.indexOf('ฎีกา') >= 0; }) ? 'ตัวบทและฎีกาที่อ้างอิง (กฤษฎีกา · ศาลฎีกา)' : 'ตัวบทที่อ้างอิง (สำนักงานคณะกรรมการกฤษฎีกา)') + '</p><div class="gn-law">' + x.laws.map(function (l) { return '<span>' + STK.sect + esc(l) + '</span>'; }).join('') + '</div>' : '') +
-      (log.length ? '<p class="gn-h">' + STK.clock + 'บันทึกการอัปเดต</p><ul class="gn-log">' + log.map(function (l, i) { return '<li' + (i >= 2 ? ' hidden' : '') + '><time>' + thDate(l[0]) + '</time>' + esc(l[1]) + '</li>'; }).join('') + '</ul>' + (log.length > 2 ? '<button class="gn-more" type="button">ดูทั้งหมด ' + log.length + ' รายการ</button>' : '') : '') +
-      '</div>';
+    var CHV = '<svg class="acc-c" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>', NCH = 8;
+    var isDeka = (x.laws || []).some(function (l) { return l.indexOf('ฎีกา') >= 0; });
+    return '<div class="gain"><h3>' + STK.learn + 'สรุปสิ่งที่ได้เรียนรู้</h3>' +
+      '<div class="gn-st"><div>' + STK.newc + '<b>' + nw.length + '</b><span>คำศัพท์ใหม่</span></div><div>' + STK.dict + '<b>' + present.length + '</b><span>คำศัพท์ทั้งหมด</span></div><div>' + STK.sect + '<b>' + (x.laws || []).length + '</b><span>กฎหมายอ้างอิง</span></div></div>' +
+      (x.learn ? '<p class="gn-h">' + STK.check + 'ดูจบแล้วจะรู้</p><ul class="gn-l">' + x.learn.map(function (l) { return '<li>' + CK + '<span>' + esc(l) + '</span></li>'; }).join('') + '</ul>' : '') + '</div>' +
+      '<div class="voc"><div class="voc-h"><h3>' + STK.dict + 'คำศัพท์ในตอนนี้</h3><small>' + present.length + ' คำ' + (nw.length ? ' · <i></i>ใหม่ ' + nw.length : '') + '</small></div><div class="gn-new">' +
+        present.map(function (t, i) { return '<button type="button" data-gl="' + esc(t) + '"' + (nw.indexOf(t) >= 0 ? ' class="nwc"' : '') + (i >= NCH ? ' hidden' : '') + '>' + esc(t) + '</button>'; }).join('') +
+        (present.length > NCH ? '<button type="button" class="voc-more" aria-expanded="false" data-n="' + (present.length - NCH) + '">+ อีก ' + (present.length - NCH) + ' คำ</button>' : '') + '</div></div>' +
+      ((x.laws && x.laws.length) || log.length ? '<div class="accs">' +
+        (x.laws && x.laws.length ? '<details class="acc"><summary>' + STK.code + '<span><b>' + (isDeka ? 'ตัวบทและฎีกาที่อ้างอิง' : 'กฎหมายที่อ้างอิง') + '</b><small>' + x.laws.length + ' รายการ · ' + (isDeka ? 'กฤษฎีกา · ศาลฎีกา' : 'สำนักงานคณะกรรมการกฤษฎีกา') + '</small></span>' + CHV + '</summary><div class="acc-b"><div class="gn-law">' + x.laws.map(function (l) { return '<span>' + STK.sect + esc(l) + '</span>'; }).join('') + '</div></div></details>' : '') +
+        (log.length ? '<details class="acc"><summary>' + STK.clock + '<span><b>บันทึกการอัปเดต</b><small>ล่าสุด ' + thDate(log[0][0]) + ' · ' + log.length + ' รายการ</small></span>' + CHV + '</summary><div class="acc-b"><ul class="gn-log">' + log.map(function (l) { return '<li><time>' + thDate(l[0]) + '</time>' + esc(l[1]) + '</li>'; }).join('') + '</ul></div></details>' : '') +
+      '</div>' : '');
   }
   function renderKnow(x) {
     var el = $('know'), present = x._gl || [];
@@ -906,13 +1011,18 @@ svg.stk.hdr,svg.stk.sm{filter:none}
         (ts.length > 4 ? '<button class="ig-more" type="button" aria-expanded="false" data-n="' + (ts.length - 4) + '"><span>ดูอีก ' + (ts.length - 4) + ' คำ</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>' : '') + '</section>';
     }
     el.hidden = false;
-    el.innerHTML = '<h2>ความรู้ที่เชื่อมกัน</h2><p class="lead">แตะการ์ดเพื่อดูความหมายและภาพประกอบ หรือกดเวลาเพื่อฟังตรงที่คลิปพูดถึง</p>' +
+    var GR = [['subj', 'วิชาที่เจอ'], ['path', 'เส้นทางและคุณสมบัติ'], ['work', 'งานและคดี']].filter(function (g) { return by(g[0]).length; });
+    el.innerHTML = '<div class="kh"><h2>ความรู้ที่เชื่อมกัน</h2>' + (jobs.length > 1 ? '<span class="kh-s">ปัดดู ' + jobs.length + ' อาชีพ</span>' : '') + '</div><p class="lead">แตะการ์ดดูความหมาย หรือกดเวลาเพื่อฟังตรงที่คลิปพูดถึง</p>' +
       (jobs.length ? '<div class="jobs">' + jobs.map(function (t, k) { var o = glGet(t), ci = -1; (x.chapters || []).forEach(function (c, i) { if (ci < 0 && c.title.indexOf(t) >= 0) ci = i; });
         return '<article class="job"><button class="job-m" type="button" data-gl="' + esc(t) + '"><span class="job-im">' + (ci >= 0 && /แฟ้มที่ \d/.test(x.chapters[ci].title) ? '<span class="job-n">' + x.chapters[ci].title.match(/แฟ้มที่ \d/)[0] + '</span>' : '') + '<img src="' + esc(o.av || o.img || poster(x)) + '" alt="' + esc(t) + ' จากในคลิป" loading="lazy"></span><span class="job-b"><b>' + esc(t) + '</b><span>' + esc(o.def) + '</span></span></button>' +
           (ci >= 0 ? '<button class="job-go" type="button" data-t="' + x.chapters[ci].t + '" aria-label="ฟังเรื่อง' + esc(t) + ' ที่ ' + mmss(x.chapters[ci].t) + '">' + PLAYI + 'ฟังที่ ' + mmss(x.chapters[ci].t) + '</button>' : '') + '</article>'; }).join('') + '</div>' : '') +
-      gainHtml(x, present) + '<div class="idx">' + group('subj', 'วิชาที่เจอในคลิปนี้') + group('path', 'เส้นทางและคุณสมบัติ') + group('work', 'งานและคดี') + '</div>';
+      gainHtml(x, present) +
+      (GR.length ? '<div class="idx"><h2 class="idx-h">วิชาและเส้นทางอาชีพ</h2>' + (GR.length > 1 ? '<div class="seg" role="tablist" aria-label="หมวดความรู้">' + GR.map(function (g, i) { return '<button type="button" role="tab" aria-selected="' + (i === 0) + '" data-seg="' + g[0] + '">' + g[1] + '<small>' + by(g[0]).length + '</small></button>'; }).join('') + '</div>' : '') +
+        GR.map(function (g, i) { return group(g[0], g[1]).replace('<section class="ig">', '<section class="ig" data-g="' + g[0] + '"' + (i ? ' hidden' : '') + '>'); }).join('') + '</div>' : '');
     el.onclick = function (e) {
       var m = e.target.closest('.ig-more'); if (m) { var open = m.getAttribute('aria-expanded') !== 'true'; m.setAttribute('aria-expanded', open); [].forEach.call(m.previousElementSibling.children, function (li, i) { if (i >= 4) li.hidden = !open; }); m.firstChild.textContent = open ? 'ย่อ' : 'ดูอีก ' + m.dataset.n + ' คำ'; return; }
+      var vm = e.target.closest('.voc-more'); if (vm) { var vo = vm.getAttribute('aria-expanded') !== 'true'; vm.setAttribute('aria-expanded', vo); [].forEach.call(vm.parentNode.querySelectorAll('[data-gl]'), function (b, i) { if (i >= 8) { b.hidden = !vo; if (vo) b.classList.add('pop'); } }); vm.textContent = vo ? 'ย่อ' : '+ อีก ' + vm.dataset.n + ' คำ'; return; }
+      var sg = e.target.closest('[data-seg]'); if (sg) { [].forEach.call(el.querySelectorAll('[data-seg]'), function (b) { b.setAttribute('aria-selected', b === sg); }); [].forEach.call(el.querySelectorAll('.ig[data-g]'), function (g) { g.hidden = g.dataset.g !== sg.dataset.seg; }); return; }
       var gm = e.target.closest('.gn-more'); if (gm) { var ul = gm.previousElementSibling, op = gm.dataset.open !== '1'; gm.dataset.open = op ? '1' : ''; [].forEach.call(ul.children, function (li, i) { if (i >= 2) li.hidden = !op; }); gm.textContent = op ? 'ย่อ' : 'ดูทั้งหมด ' + ul.children.length + ' รายการ'; return; }
       var s = e.target.closest('[data-t]'); if (s) return seekTo(+s.dataset.t);
       var b = e.target.closest('[data-gl]'); if (b) glOpen(b.dataset.gl);
@@ -953,10 +1063,13 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     var p = poster(x), g = pct(x);
     return '<span class="th">' + (p ? '<img src="' + esc(p) + '" alt="" loading="lazy">' : '<span class="gen">' + esc(x.title) + '</span>') + (x.dur ? '<span class="d">' + esc(x.dur) + '</span>' : '') + '<span class="now">กำลังดู</span>' + (g ? '<span class="pg"><i style="width:' + g + '%"></i></span>' : '') + '</span>';
   }
-  var pick = '';
+  var pick = '', listAll = false, LMAX = 6;
   function renderList() {
-    var listEl = $('list');
-    listEl.innerHTML = clips.filter(function (x) { return !pick || x.pl === pick; }).map(function (x) {
+    var listEl = $('list'), arr = clips.filter(function (x) { return !pick || x.pl === pick; });
+    var lm = $('listMore'); if (!lm) { lm = document.createElement('button'); lm.id = 'listMore'; lm.type = 'button'; lm.className = 'list-more'; listEl.after(lm); lm.addEventListener('click', function () { listAll = !listAll; renderList(); }); }
+    lm.hidden = arr.length <= LMAX; lm.textContent = listAll ? 'ย่อรายการ' : 'ดูทั้งหมด ' + arr.length + ' คลิป';
+    if (!listAll) arr = arr.slice(0, LMAX);
+    listEl.innerHTML = arr.map(function (x) {
       var sub = [x.pl ? x.pl + (x.ep ? ' · ตอนที่ ' + x.ep : '') : x.tag, x.dur && x.dur + ' นาที'].filter(Boolean).join(' · ');
       return '<button class="it' + (cur && cur.id === x.id ? ' on' : '') + '" type="button" data-id="' + esc(x.id) + '">' + thumb(x) + '<b>' + esc(x.title) + '</b><small>' + esc(sub) + '</small></button>'; }).join('');
   }
