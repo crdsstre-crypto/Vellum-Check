@@ -909,6 +909,27 @@ svg.stk.hdr,svg.stk.sm{filter:none}
 .hub-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible}
 .hub-q button{flex-direction:column;justify-content:center;gap:4px;height:auto;min-height:72px;padding:10px 4px;border-radius:16px;font-size:12.5px;text-align:center;white-space:nowrap}
 .hub-q svg.stk{width:30px;height:30px}
+
+/* ===== v7 calm comparison ===== */
+.vs2-e{text-align:center;font-size:11.5px;letter-spacing:.12em;color:var(--fa)}
+.vs2-h{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:10px 0 6px}
+.vs2-h figure{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0}
+.vs2-h img,.vs2-ph{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:var(--sf);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--rc,var(--gd))}
+.vs2-ph{display:grid;place-items:center;font:700 26px "Noto Serif Thai",serif;color:var(--gd2)}
+.vs2-h .c0{--rc:#9DBEF5}.vs2-h .c1{--rc:var(--gd)}
+.vs2-h figcaption{font:700 15px/1.3 "Noto Serif Thai",serif;color:var(--iv);text-align:center}
+.vs2-x{font:700 12px/1 "IBM Plex Sans Thai";letter-spacing:.06em;color:var(--fa)}
+.vs2-r{padding:14px 2px 2px;border-top:1px solid var(--ln);margin-top:12px}
+.vs2-r h5{display:flex;align-items:center;gap:8px;font:600 13px/1.4 "IBM Plex Sans Thai";color:var(--mu)}
+.vs2-r h5 i{width:8px;height:8px;border-radius:50%;background:var(--gd)}.vs2-r.c0 h5 i{background:#9DBEF5}
+.vs2-r p{margin-top:4px;font-size:15px;line-height:1.7;color:var(--iv);text-wrap:pretty}
+.vs2-q{display:flex;gap:10px;align-items:baseline;width:100%;margin-top:8px;padding:6px 0;text-align:left;font-size:13.5px;line-height:1.6;color:var(--mu)}
+.vs2-q b{flex:none;font-size:12.5px;font-weight:700;color:var(--gd2);font-variant-numeric:tabular-nums}
+.vs2-q:active span{color:var(--iv)}
+@media (min-width:700px){.vs2{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}.vs2-e,.vs2-h{grid-column:1/-1}}
+.ask-a:not(:empty){padding:16px}
+.ask-l{box-shadow:none;background:rgba(233,229,220,.035)}
+.ask-src{border-top:1px solid var(--ln);padding-top:10px}
 </style>
 </head>
 <body>
@@ -1365,8 +1386,9 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     function termKeys(t) { var g = glGet(t); return [t].concat((g && g.alias) || []); }
     var h = '', src = [];
     if (terms.length === 2) {
-      h = '<p class="ask-t">' + ic('list') + 'เทียบ <b>' + esc(terms[0]) + '</b> กับ <b>' + esc(terms[1]) + '</b></p><div class="cmp">' + terms.map(function (t, k) { var g = glGet(t), ls = linesFor(termKeys(t), 1), im = g.av || g.img;
-        return (k ? '<div class="cmp-vs" aria-hidden="true"><span>VS</span></div>' : '') + '<article class="cmp-c c' + k + '">' + (im ? '<img src="' + esc(im) + '" alt="" loading="lazy">' : '') + '<div class="cmp-b"><span class="cmp-n">' + esc(t) + '</span><p>' + esc(g.def) + '</p></div>' + ls.map(function (l) { return lineHtml(l, termKeys(t)); }).join('') + '</article>'; }).join('') + '</div>';
+      var G2 = terms.map(function (t) { var g = glGet(t); return { t: t, g: g, im: g.av || g.img, l: linesFor(termKeys(t), 1)[0] }; });
+      h = '<div class="vs2"><p class="vs2-e">เปรียบเทียบ</p><div class="vs2-h">' + G2.map(function (o, k) { return (k ? '<span class="vs2-x">VS</span>' : '') + '<figure class="c' + k + '">' + (o.im ? '<img src="' + esc(o.im) + '" alt="" loading="lazy">' : '<span class="vs2-ph">' + esc(o.t.slice(0, 1)) + '</span>') + '<figcaption>' + esc(o.t) + '</figcaption></figure>'; }).join('') + '</div>' +
+        G2.map(function (o, k) { return '<section class="vs2-r c' + k + '"><h5><i></i>' + esc(o.t) + '</h5><p>' + esc(o.g.def) + '</p>' + (o.l ? '<button type="button" class="vs2-q" data-seek="' + o.l.t + '"><b>▶ ' + mmss(o.l.t) + '</b><span>“' + esc(plain(o.l.text)) + '”</span></button>' : '') + '</section>'; }).join('') + '</div>';
       src.push('คำศัพท์ Vellum', 'บทพูดในคลิป');
     } else if (terms.length === 1) {
       var g = glGet(terms[0]), ls = linesFor(termKeys(terms[0]), 2);
