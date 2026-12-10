@@ -1189,6 +1189,43 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
 .lw2-go{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--ln);font-size:12.5px;font-weight:600;color:var(--gd2)}
 .lw2-go svg.stk{width:20px;height:20px}
 .lw2-go>svg:last-child{width:16px;height:16px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* ===== v16 law bookshelf ===== */
+.lb-s{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:22px 8px 0;scroll-snap-type:x proximity;position:relative;z-index:1}
+.lb-s::-webkit-scrollbar{display:none}
+.lb-pl{height:16px;margin:-2px 0 0;border-radius:4px;background:linear-gradient(180deg,#6b4a2c,#4a3220 60%,#2e1f14);box-shadow:0 10px 18px -8px rgba(0,0,0,.9),inset 0 2px 0 rgba(255,220,160,.25)}
+.bk3{position:relative;flex:none;width:112px;height:160px;scroll-snap-align:start;perspective:600px;transition:transform .35s var(--ease)}
+.bk3-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:14px 10px 12px 16px;border-radius:4px 10px 10px 4px;text-align:center;color:#ecd08a;background:linear-gradient(90deg,rgba(0,0,0,.35) 0 9px,rgba(255,255,255,.08) 9px 11px,transparent 11px),linear-gradient(160deg,var(--c2),var(--c1));box-shadow:6px 0 0 -2px #efe6d2,7px 0 0 -2px #b9ac90,10px 2px 0 -3px #efe6d2,0 14px 20px -10px rgba(0,0,0,.9);transform-origin:left center;transition:transform .35s var(--ease),box-shadow .35s}
+.bk3-f{position:absolute;inset:7px 7px 7px 15px;border:1.5px solid rgba(236,208,138,.55);border-radius:3px 7px 7px 3px;pointer-events:none}
+.bk3-f:after{content:"";position:absolute;inset:3px;border:1px solid rgba(236,208,138,.25);border-radius:2px 5px 5px 2px}
+.bk3 small{position:relative;font-size:8.5px;font-weight:700;letter-spacing:.06em;line-height:1.3;opacity:.85;max-width:84px}
+.bk3-e{position:relative;width:28px;height:28px;margin:6px 0 4px;color:#ecd08a;filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.bk3 b{position:relative;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:700 13.5px/1.3 "Noto Serif Thai",serif;color:#f6dd9c;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.bk3 em{position:relative;margin-top:auto;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;color:#ecd08a;opacity:.9}
+.bk3-r{position:absolute;right:16px;top:-4px;width:9px;height:26px;background:#c4553f;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);opacity:0;transition:opacity .3s}
+.bk3-n{position:absolute;left:-4px;top:-8px;z-index:2;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px "IBM Plex Sans Thai";color:#16120a;background:#e9cf85;box-shadow:0 2px 6px rgba(0,0,0,.5);opacity:.75}
+.bk3.on{transform:translateY(-12px)}
+.bk3.on .bk3-c{transform:rotateY(-14deg);box-shadow:6px 0 0 -2px #efe6d2,7px 0 0 -2px #b9ac90,10px 2px 0 -3px #efe6d2,0 0 0 2px rgba(233,207,133,.7),0 18px 30px -10px rgba(221,185,86,.45)}
+.bk3.on .bk3-r{opacity:1}.bk3.on .bk3-n{opacity:1}
+.bk3:not(.on):active .bk3-c{transform:translateY(-4px)}
+@media (hover:hover){.bk3:not(.on):hover{transform:translateY(-6px)}}
+.lb-p{margin-top:14px}
+.lb-pg{position:relative;padding:18px 16px 16px;border-radius:6px 18px 18px 6px;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 14px),linear-gradient(180deg,#fbf6ea,#f1e7d2);color:#2a1d14;box-shadow:inset 4px 0 0 var(--c2),0 16px 30px -18px rgba(0,0,0,.9)}
+.lb-pg.in{animation:accIn .35s var(--ease)}
+.lb-pg:before{content:"";position:absolute;right:18px;top:0;width:12px;height:30px;background:#c4553f;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.lb-pt{display:flex;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#8a6a3a}
+.lb-pt span+span:before{content:"·";margin-right:10px;color:#c9b48e}
+.lb-pg h4{margin-top:6px;padding-right:26px;font:700 19px/1.45 "Noto Serif Thai",serif;color:#2a1d14}
+.lb-m{margin-top:10px;display:grid;gap:4px;font-size:13px}
+.lb-m div{display:flex;gap:10px}.lb-m dt{flex:none;width:92px;color:#8a7a62}.lb-m dd{color:#3a2a1c;font-weight:600}
+.lb-sh{margin-top:14px;font-size:12px;font-weight:700;color:#8a6a3a}
+.lb-sc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lb-sc span{display:inline-flex;align-items:baseline;gap:4px;padding:4px 10px;border-radius:8px;font:700 15px "IBM Plex Sans Thai";font-variant-numeric:tabular-nums;color:#2a1d14;background:#fffaf0;box-shadow:inset 0 0 0 1.5px #d9c49a,0 2px 0 #e6d7b6}
+.lb-sc small{font-size:10.5px;font-weight:600;color:#8a7a62}
+.lb-go{display:flex;width:100%;min-height:50px;margin-top:16px;border-radius:14px;gap:8px;background:#2a1d14;color:#f6dd9c}
+.lb-go:hover{background:#3a2a1c}
+.lb-go svg.stk{width:24px;height:24px}
+.lb-nt{margin-top:10px;font-size:11.5px;line-height:1.55;color:#8a7a62}
+.lb-s{padding:26px 12px 0 14px}.bk3.on .bk3-c{transform:rotateY(-9deg)}
 </style>
 </head>
 <body>
@@ -1573,6 +1610,29 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
     if (/ฎีกา/.test(doc)) { kind = 'คำพิพากษา'; by = 'ศาลฎีกา'; } else if (/^ข้อบังคับ/.test(doc)) { kind = 'ข้อบังคับ'; var o = doc.match(/^ข้อบังคับ(สภา\S+)/); if (o) by = o[1]; } else if (/^รัฐธรรมนูญ/.test(doc)) kind = 'รัฐธรรมนูญ'; else if (/^ป\./.test(doc)) kind = 'ประมวลกฎหมาย'; else if (/^พ\.ร\.บ\./.test(doc)) kind = 'พระราชบัญญัติ';
     return { doc: doc, full: full, secs: secs, kind: kind, by: by };
   }
+  var LKC = { 'พระราชบัญญัติ': ['#1f3a63', '#2c5288'], 'ข้อบังคับ': ['#1f4a3a', '#2d6b52'], 'ประมวลกฎหมาย': ['#5a1f24', '#7e2d33'], 'รัฐธรรมนูญ': ['#4a3410', '#6e4e18'], 'คำพิพากษา': ['#33204f', '#4b2f72'] };
+  function coverText(L) {
+    var y = (L.doc.match(/พ\.ศ\.\s*(\d{4})/) || [])[1] || '', d = L.doc, main = d, top = L.kind, sub = y;
+    if (L.kind === 'ประมวลกฎหมาย') { main = d.replace(/\s.*$/, ''); top = 'ประมวลกฎหมาย'; sub = L.secs.length ? L.secs.length + ' มาตรา' : ''; }
+    else if (L.kind === 'พระราชบัญญัติ') { main = d.replace(/^พ\.ร\.บ\.\s*/, '').replace(/\s*พ\.ศ\..*$/, ''); top = 'พระราชบัญญัติ'; }
+    else if (L.kind === 'ข้อบังคับ') { main = (d.split('ว่าด้วย')[1] || d).replace(/\s*พ\.ศ\..*$/, '').replace(/^การ/, '').trim(); top = 'ข้อบังคับ' + (L.by ? L.by : ''); }
+    else if (L.kind === 'คำพิพากษา') { main = 'ฎีกา'; sub = (d.match(/\d+\/\d+/) || [''])[0]; top = 'คำพิพากษาศาลฎีกา'; }
+    else if (L.kind === 'รัฐธรรมนูญ') { main = 'รัฐธรรมนูญ'; top = 'กฎหมายสูงสุด'; sub = L.secs.length ? L.secs.length + ' มาตรา' : ''; }
+    if (main.length > 22) main = main.slice(0, 20) + '…';
+    return { top: top, main: main, sub: sub };
+  }
+  function shelfHtml(x) {
+    return '<div class="lb-s" role="tablist" aria-label="กฎหมายที่อ้างอิง">' + x.laws.map(function (l, n) { var L = lawInfo(l), c = LKC[L.kind] || ['#2b2f3a', '#3d4352'], T = coverText(L);
+      return '<button type="button" class="bk3' + (n === 0 ? ' on' : '') + '" role="tab" aria-selected="' + (n === 0) + '" data-bk="' + n + '" style="--c1:' + c[0] + ';--c2:' + c[1] + '" aria-label="' + esc(L.full) + '"><span class="bk3-c"><i class="bk3-f"></i><small>' + esc(T.top) + '</small><svg class="bk3-e" viewBox="0 0 40 40"><path d="M20 6v26M8 12h24M8 12l-5 10h10zM32 12l-5 10h10zM13 32h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>' + esc(T.main) + '</b>' + (T.sub ? '<em>' + esc(T.sub) + '</em>' : '') + '<i class="bk3-r"></i></span><span class="bk3-n">' + (n + 1) + '</span></button>'; }).join('') + '</div><div class="lb-pl" aria-hidden="true"></div>';
+  }
+  function bookPage(x, n) {
+    var L = lawInfo(x.laws[n]), q = L.full === 'พระราชบัญญัติ' ? L.doc : L.doc.replace(/\s*พ\.ศ\..*$/, ''), c = LKC[L.kind] || ['#2b2f3a', '#3d4352'];
+    return '<div class="lb-pg" style="--c2:' + c[1] + '"><div class="lb-pt"><span>เล่มที่ ' + (n + 1) + ' / ' + x.laws.length + '</span><span>' + esc(L.kind) + '</span></div><h4>' + esc(L.full) + '</h4>' +
+      '<dl class="lb-m">' + (L.by ? '<div><dt>ออกโดย</dt><dd>' + esc(L.by) + '</dd></div>' : '') + (L.full !== L.doc ? '<div><dt>ในคลิปเรียกว่า</dt><dd>' + esc(L.doc) + '</dd></div>' : '') + '</dl>' +
+      (L.secs.length ? '<p class="lb-sh">มาตราที่คลิปพูดถึง</p><div class="lb-sc">' + L.secs.map(function (s) { return '<span><small>มาตรา</small>' + esc(s) + '</span>'; }).join('') + '</div>' : '') +
+      '<a class="btn gold lb-go" href="/library?q=' + encodeURIComponent(q) + '">' + STK.sect + 'เปิดในคลังกฎหมาย Vellum</a>' +
+      '<p class="lb-nt">ชื่อและเลขมาตราตามที่อ้างในคลิป ยังไม่ได้บันทึกวันตรวจตัวบท ควรเช็กฉบับล่าสุดก่อนนำไปใช้</p></div>';
+  }
   function hubHtml(x, present, nw, log) {
     var CHV = '<svg class="acc-c" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>', has = !panel.hidden;
     var isDeka = (x.laws || []).some(function (l) { return l.indexOf('ฎีกา') >= 0; });
@@ -1587,10 +1647,7 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
       '<div class="accs">' +
       (qn >= 2 ? acc('a-quiz', STK.check, 'ทบทวนความรู้', qn + ' ข้อ จากคำศัพท์ในคลิป' + (best != null ? ' · ครั้งล่าสุด ' + best + '/' + qn : ''), '<div id="quiz"></div>') : '') +
       acc('a-map', STK.read, mapAnchors(present).jobs ? 'แผนที่อาชีพ' : 'คำที่โยงกัน', mapAnchors(present).jobs ? 'เลือกอาชีพ ดูว่าเกี่ยวกับเส้นทางและงานอะไร' : 'เลือกคำหลัก ดูว่าโยงกับคำไหนบ้าง', '<div id="kmap"></div>') +
-      (x.laws && x.laws.length ? acc('a-law', STK.code, isDeka ? 'ตัวบทและฎีกาที่อ้างอิง' : 'กฎหมายที่อ้างอิง', x.laws.length + ' รายการ · ' + (isDeka ? 'กฤษฎีกา · ศาลฎีกา' : 'สำนักงานคณะกรรมการกฤษฎีกา'), '<p class="lw-note"><svg viewBox="0 0 24 24" class="i"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M12 8v5M12 16h.01"/></svg><span>ชื่อและเลขมาตราตามที่อ้างในคลิป ยังไม่ได้บันทึกวันตรวจตัวบท และยังไม่ได้ระบุว่าเป็นฉบับปัจจุบันหรือก่อนแก้ไข ควรเช็กฉบับล่าสุดก่อนนำไปใช้</span></p><ol class="lawc2">' + x.laws.map(function (l, n) { var L = lawInfo(l), q = L.full === 'พระราชบัญญัติ' ? L.doc : L.doc.replace(/\s*พ\.ศ\..*$/, '');
-        var kc = { 'พระราชบัญญัติ': 'k-act', 'ข้อบังคับ': 'k-reg', 'ประมวลกฎหมาย': 'k-code', 'รัฐธรรมนูญ': 'k-con', 'คำพิพากษา': 'k-deka' }[L.kind] || 'k-x';
-        return '<li><a class="lw2 ' + kc + '" href="/library?q=' + encodeURIComponent(q) + '"><span class="lw2-sp"><span>' + (n + 1) + '</span></span><span class="lw2-b"><span class="lw2-k">' + esc(L.kind) + (L.by ? '<i>ออกโดย' + esc(L.by) + '</i>' : '') + '</span><b>' + esc(L.full) + '</b>' + (L.full !== L.doc ? '<small>อ้างในคลิปว่า ' + esc(L.doc) + '</small>' : '') +
-          (L.secs.length ? '<span class="lw2-s">' + L.secs.map(function (s) { return '<em>ม. ' + esc(s) + '</em>'; }).join('') + '</span>' : '') + '<span class="lw2-go">' + STK.sect + 'ค้นในคลังกฎหมาย Vellum<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></span></a></li>'; }).join('') + '</ol>') : '') +
+      (x.laws && x.laws.length ? acc('a-law', STK.code, isDeka ? 'ตัวบทและฎีกาที่อ้างอิง' : 'กฎหมายที่อ้างอิง', x.laws.length + ' รายการ · ' + (isDeka ? 'กฤษฎีกา · ศาลฎีกา' : 'สำนักงานคณะกรรมการกฤษฎีกา'), shelfHtml(x) + '<div class="lb-p" id="lbP">' + bookPage(x, 0) + '</div>') : '') +
       (log.length ? acc('a-log', STK.clock, 'บันทึกการอัปเดต', 'ล่าสุด ' + thDate(log[0][0]) + ' · ' + log.length + ' รายการ', '<ul class="gn-log">' + log.map(function (l) { return '<li><time>' + thDate(l[0]) + '</time>' + esc(l[1]) + '</li>'; }).join('') + '</ul>') : '') +
       '</div></div>';
   }
@@ -1804,6 +1861,7 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
   }
   function hubClick(e, el, x) {
     var j = e.target.closest('[data-jump]'); if (j) { if (j.dataset.jump === 'next') $('next').scrollIntoView({ behavior: 'smooth' }); else { selTab($(j.dataset.jump)); panel.scrollIntoView({ behavior: 'smooth', block: innerWidth >= 1024 ? 'nearest' : 'start' }); } return true; }
+    var bkb = e.target.closest('[data-bk]'); if (bkb) { var n = +bkb.dataset.bk; [].forEach.call(el.querySelectorAll('.bk3'), function (b) { var on = b === bkb; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); var lp = $('lbP'); lp.innerHTML = bookPage(x, n); lp.firstChild.classList.add('in'); return true; }
     var ax = e.target.closest('[data-askx]'); if (ax) { var bx = $('askBox'); if (bx) { bx.open = true; bx.scrollIntoView({ behavior: 'smooth', block: 'start' }); } runAsk(x, ax.dataset.askx); return true; }
     var gv = e.target.closest('[data-go="voc"]'); if (gv) { $('vocBox').scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
     var kb = e.target.closest('[data-known]'); if (kb) { setKnown(kb.dataset.known, kb.getAttribute('aria-pressed') !== 'true', el); return true; }
