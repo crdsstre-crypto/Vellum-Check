@@ -61,7 +61,7 @@
 .vmx .vmx-puff{animation:vmxPuff 2.6s ease-out infinite}
 .vmx .vmx-ring{animation:vmTwinkle .8s ease-in-out infinite}
 .vmx .vmx-steam path{animation:vmZ 2.4s ease-in-out infinite}.vmx .vmx-steam path:nth-child(2){animation-delay:1.2s}
-@keyframes vmxSpin{0%,70%,100%{transform:scaleX(1)}80%{transform:scaleX(-1) translateY(-4px)}90%{transform:scaleX(1)}}
+@keyframes vmxSpin{0%,70%,100%{transform:none}76%{transform:rotate(-9deg) translateY(-5px)}84%{transform:rotate(9deg) translateY(-5px)}92%{transform:rotate(0) translateY(0)}}
 @keyframes vmxPeek{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(3px) rotate(5deg)}}
 @keyframes vmxLean{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-3deg)}}
 @keyframes vmxPoint{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
