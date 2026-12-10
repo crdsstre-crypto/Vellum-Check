@@ -949,6 +949,60 @@ svg.stk.hdr,svg.stk.sm{filter:none}
 .one-r svg{width:14px;height:14px;fill:none;stroke:var(--gd2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ask-st{display:flex;align-items:center;gap:8px}
 .ask-go svg.stk,.lw-a svg.stk{width:22px;height:22px}
+/* ===== v9 vocabulary cards + progress ===== */
+.voc{padding:16px;border-radius:22px;background:radial-gradient(90% 60% at 100% 0%,rgba(143,184,255,.06),transparent 60%),var(--sf)}
+.voc-h{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
+.voc-h>svg.stk{width:40px;height:40px;transform:rotate(-6deg)}
+.voc-h h3{font:700 17px/1.35 "Noto Serif Thai",serif}
+.voc-h p{margin-top:2px;font-size:12.5px;color:var(--mu)}
+.voc .vs{height:46px;border-radius:14px;background:var(--bg)}
+.voc .vf{gap:4px;margin:10px 0 12px;padding:4px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln)}
+.voc .vf button{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--mu);box-shadow:none;transition:background .2s,color .2s}
+.voc .vf button small{font-size:11px;font-weight:500;color:var(--fa)}
+.voc .vf button[aria-pressed="true"]{background:rgba(221,185,86,.16);color:var(--gd2)}
+.voc .vf button[aria-pressed="true"] small{color:var(--gd2)}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:700px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vw{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;min-height:60px;padding:7px 8px;border-radius:14px;text-align:left;background:rgba(233,229,220,.04);box-shadow:inset 0 0 0 1px var(--ln);transition:background .2s,box-shadow .2s,transform .15s var(--ease)}
+.vw[hidden]{display:none}
+.vw:active{transform:scale(.97);box-shadow:inset 0 0 0 1.5px var(--gd)}
+@media (hover:hover){.vw:hover{background:rgba(221,185,86,.06);box-shadow:inset 0 0 0 1px rgba(221,185,86,.4)}}
+.vw img,.vw-ph{width:46px;height:46px;border-radius:10px;object-fit:cover;object-position:62% 60%;background:var(--bg)}
+.vw-ph{display:grid;place-items:center}.vw-ph svg.stk{width:28px;height:28px}
+.vw-t{min-width:0}
+.vw b{display:block;font-size:14px;font-weight:600;line-height:1.35;color:var(--iv);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw small{display:block;margin-top:1px;font-size:11.5px;color:var(--fa)}
+.vw-n{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--gd);font-size:0;box-shadow:0 0 0 3px rgba(221,185,86,.18)}
+.vw.pop,.vgrid.fl .vw:not([hidden]){animation:chipIn .28s var(--ease) both}
+.voc .voc-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:44px;margin-top:10px;border-radius:14px;font-size:13.5px;font-weight:600;color:var(--gd2);background:none;box-shadow:inset 0 0 0 1px rgba(221,185,86,.3)}
+.voc .voc-more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;transition:transform .25s var(--ease)}
+.voc .voc-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.voc .voc-more[hidden]{display:none}
+/* progress */
+.lp{padding:18px 16px 14px;border-radius:22px;background:radial-gradient(100% 80% at 0% 0%,rgba(221,185,86,.12),transparent 60%),var(--sf);box-shadow:0 0 0 1px rgba(221,185,86,.24)}
+.lp-top{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
+.lp-rw{position:relative;width:96px;height:96px}
+.lp-ring{width:96px;height:96px}
+.lp .lp-bg{stroke:rgba(233,229,220,.07);stroke-width:8}
+.lp .lp-fg{stroke-width:8;filter:none}
+.voc .vf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.lp-pc{left:0;top:0;width:96px;height:96px;align-items:center;padding-top:0}
+.lp-pc b{font-size:26px}
+.lp-h small{display:block;font-size:11.5px;letter-spacing:.06em;color:var(--fa)}
+.lp-h h3{margin-top:2px;font:700 16.5px/1.4 "Noto Serif Thai",serif;color:var(--iv)}
+.lp-go{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:40px;padding:0 14px 0 8px;border-radius:999px;font-size:13.5px;font-weight:700;color:#16120a;background:var(--gd);box-shadow:0 8px 18px -10px rgba(221,185,86,.9);transition:transform .15s var(--ease)}
+.lp-go:active{transform:scale(.96)}
+.lp-go svg.stk{width:26px;height:26px}
+.lp-st{gap:8px;margin-top:16px}
+.lp-s{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:16px;text-align:center;background:rgba(11,13,19,.45);box-shadow:inset 0 0 0 1px var(--ln);transition:transform .15s var(--ease),box-shadow .2s}
+button.lp-s:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
+.lp-s svg.stk{width:30px;height:30px}
+.lp-s b{display:block;font:700 20px/1.1 "IBM Plex Sans Thai";color:var(--gd2);font-variant-numeric:tabular-nums}
+.lp-s b i{font-style:normal;font-size:12px;color:var(--fa)}
+.lp-s small{display:block;margin-top:2px;font-size:11.5px;color:var(--mu)}
+.lp-s em{display:block;margin-top:2px;font-style:normal;font-size:10.5px;color:var(--gd2)}
+.lp-todo summary{gap:10px}
+.lp-todo summary>svg.stk{width:26px;height:26px;flex:none}
 </style>
 </head>
 <body>
@@ -1324,12 +1378,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     return '<div class="gain"><h3>' + STK.learn + 'สรุปสิ่งที่ได้เรียนรู้</h3>' +
       '<div class="gn-st"><div>' + STK.newc + '<b>' + nw.length + '</b><span>คำศัพท์ใหม่</span></div><div>' + STK.dict + '<b>' + present.length + '</b><span>คำศัพท์ทั้งหมด</span></div><div>' + STK.sect + '<b>' + (x.laws || []).length + '</b><span>กฎหมายอ้างอิง</span></div></div>' +
       (x.learn ? '<p class="gn-h">' + STK.check + 'ดูจบแล้วจะรู้</p><ul class="gn-l">' + x.learn.map(function (l) { return '<li>' + CK + '<span>' + esc(l) + '</span></li>'; }).join('') + '</ul>' : '') + '</div>' +
-      '<div class="voc"><div class="voc-h"><h3>' + STK.dict + 'คำศัพท์ในตอนนี้</h3><small>' + present.length + ' คำ' + (nw.length ? ' · <i></i>ใหม่ ' + nw.length : '') + '</small></div>' +
-        '<label class="vs">' + ic('search') + '<input id="vocQ" type="search" placeholder="ค้นคำศัพท์หรือความหมาย" aria-label="ค้นคำศัพท์" autocomplete="off"></label>' +
-        '<div class="vf">' + [['new', 'คำใหม่'], ['job', 'อาชีพ'], ['path', 'เส้นทาง'], ['subj', 'วิชา'], ['work', 'งานและคดี']].filter(function (f) { return f[0] === 'new' ? nw.length : present.some(function (t) { return (glGet(t) || {}).grp === f[0]; }); }).map(function (f) { return '<button type="button" data-vf="' + f[0] + '" aria-pressed="false">' + f[1] + '</button>'; }).join('') + '</div>' +
-        '<div class="gn-new">' +
-        present.map(function (t, i) { return '<button type="button" data-gl="' + esc(t) + '"' + (nw.indexOf(t) >= 0 ? ' class="nwc"' : '') + (i >= NCH ? ' hidden' : '') + '>' + esc(t) + '</button>'; }).join('') +
-        (present.length > NCH ? '<button type="button" class="voc-more" aria-expanded="false" data-n="' + (present.length - NCH) + '">+ อีก ' + (present.length - NCH) + ' คำ</button>' : '') + '</div><p class="vocE" id="vocE" hidden></p></div>' +
+      vocHtml(x, present, nw) +
       hubHtml(x, present, nw, log);
   }
   // ---------- learning hub (v3) ----------
@@ -1388,12 +1437,15 @@ svg.stk.hdr,svg.stk.sm{filter:none}
   }
   function sugHtml(sug, k) { var n = sug.length, out = []; for (var i = 0; i < Math.min(4, n); i++) out.push(sug[(k * 4 + i) % n]); return out.filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (q) { return '<button type="button" data-ask="' + esc(q) + '"' + (askIcon(q) === 'scale' ? ' class="wide"' : '') + '><span class="sg-i">' + STK[askIcon(q)] + '</span><span>' + esc(q) + '</span></button>'; }).join(''); }
   function progHtml(x, present) {
-    var chs = x.chapters || [], P0 = prog[x.id] || 0, D0 = durSec(x.dur), cd = chs.filter(function (c, i) { return P0 >= ((chs[i + 1] || {}).t || D0) - 1; }).length, p = pct(x), qa = S.get('quizN', {}), qn = 0; Object.keys(qa).forEach(function (k) { qn += qa[k] || 0; });
-    var R = 34, C = 2 * Math.PI * R, todo = clips.filter(function (c) { return c !== x && pct(c) < 90; }).sort(function (a, b) { return (b.pl === x.pl) - (a.pl === x.pl) || pct(b) - pct(a); }).slice(0, 3);
-    return '<div class="lp"><div class="lp-top"><svg class="lp-ring" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="' + R + '" class="lp-bg"/><circle cx="42" cy="42" r="' + R + '" class="lp-fg" style="--c:' + C.toFixed(1) + ';--o:' + (C * (1 - p / 100)).toFixed(1) + '" transform="rotate(-90 42 42)"/></svg><div class="lp-pc"><b data-count="' + p + '">' + p + '</b><small>%</small></div>' +
-      '<div class="lp-h"><h3>ความก้าวหน้าตอนนี้</h3><p>' + (p >= 95 ? 'ดูจบแล้ว ทบทวนต่อได้เลย' : p ? 'ดูไปแล้ว ' + p + '% ไปต่ออีกนิด' : 'ยังไม่เริ่มดู กดเริ่มเรียนด้านบน') + '</p></div></div>' +
-      '<div class="lp-st"><div><b>' + cd + '<small>/' + chs.length + '</small></b><span>บทที่ดูแล้ว</span></div><div><b>' + present.length + '</b><span>คำศัพท์ที่พบ</span></div><div><b id="lpQ">' + qn + '</b><span>คำถามที่ทบทวน</span></div></div>' +
-      (todo.length ? '<details class="lp-todo"><summary>บทเรียนที่ยังไม่เสร็จ <small>' + todo.length + ' ตอน</small><svg class="acc-c" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><ul>' + todo.map(function (c) { var q = pct(c); return '<li><button type="button" data-goclip="' + esc(c.id) + '">' + thumb(c) + '<span><b>' + esc(c.title) + '</b><small>' + (q ? 'ดูแล้ว ' + q + '%' : 'ยังไม่เริ่ม') + (c.dur ? ' · ' + esc(c.dur) + ' นาที' : '') + '</small><i class="lp-b"><i style="width:' + q + '%"></i></i></span></button></li>'; }).join('') + '</ul></details>' : '') + '</div>';
+    var chs = x.chapters || [], P0 = prog[x.id] || 0, D0 = durSec(x.dur), cd = chs.filter(function (c, i) { return P0 >= ((chs[i + 1] || {}).t || D0) - 1; }).length, p = pct(x), qa = S.get('quizN', {}), qn = qa[x.id] || 0, best = S.get('quiz', {})[x.id], at = pos[x.id] || 0;
+    var R = 36, C = 2 * Math.PI * R, todo = clips.filter(function (c) { return c !== x && pct(c) < 90; }).sort(function (a, b) { return (b.pl === x.pl) - (a.pl === x.pl) || pct(b) - pct(a); }).slice(0, 3);
+    var msg = p >= 95 ? 'ดูจบแล้ว เหลือทบทวนให้แม่น' : p ? 'ดูไปแล้วเกินครึ่งทาง' : 'ยังไม่เริ่ม เริ่มจากต้นคลิปได้เลย'; if (p && p < 50) msg = 'เพิ่งเริ่ม ไปต่ออีกนิด'; 
+    var next = p < 95 ? '<button type="button" class="lp-go" data-lp="play">' + STK.play + '<span>' + (at > 5 ? 'เรียนต่อจาก ' + mmss(at) : 'เริ่มดูคลิป') + '</span></button>' : '<button type="button" class="lp-go" data-open="a-quiz">' + STK.check + '<span>ทำแบบทบทวน 5 ข้อ</span></button>';
+    function st(ic, val, lbl, sub, act) { return '<' + (act ? 'button type="button" ' + act : 'div') + ' class="lp-s">' + ic + '<span><b>' + val + '</b><small>' + lbl + '</small>' + (sub ? '<em>' + sub + '</em>' : '') + '</span></' + (act ? 'button' : 'div') + '>'; }
+    return '<div class="lp"><div class="lp-top"><div class="lp-rw"><svg class="lp-ring" viewBox="0 0 88 88" aria-hidden="true"><defs><linearGradient id="lpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DC94"/><stop offset="1" stop-color="#C99A3A"/></linearGradient></defs><circle cx="44" cy="44" r="' + R + '" class="lp-bg"/><circle cx="44" cy="44" r="' + R + '" class="lp-fg" stroke="url(#lpg)" style="--c:' + C.toFixed(1) + ';--o:' + (C * (1 - p / 100)).toFixed(1) + '" transform="rotate(-90 44 44)"/></svg><div class="lp-pc"><b data-count="' + p + '">' + p + '</b><small>%</small></div></div>' +
+      '<div class="lp-h"><small>ความก้าวหน้าตอนนี้</small><h3>' + msg + '</h3>' + next + '</div></div>' +
+      '<div class="lp-st">' + st(STK.list, cd + '<i>/' + chs.length + '</i>', 'บทที่ดูแล้ว', '', 'data-jump="t-ch"') + st(STK.dict, present.length, 'คำศัพท์ที่พบ', '', '') + st(STK.check, qn ? (best != null ? best + '<i>/5</i>' : qn) : '–', qn ? (best != null ? 'คะแนนทบทวน' : 'ข้อที่ทบทวน') : 'ยังไม่ทบทวน', qn ? '' : 'แตะเพื่อเริ่ม', 'data-open="a-quiz"') + '</div>' +
+      (todo.length ? '<details class="lp-todo"><summary>' + STK.go + '<span>บทเรียนที่ยังไม่เสร็จ</span><small>' + todo.length + ' ตอน</small><svg class="acc-c" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><ul>' + todo.map(function (c) { var q = pct(c); return '<li><button type="button" data-goclip="' + esc(c.id) + '">' + thumb(c) + '<span><b>' + esc(c.title) + '</b><small>' + (q ? 'ดูแล้ว ' + q + '%' : 'ยังไม่เริ่ม') + (c.dur ? ' · ' + esc(c.dur) + ' นาที' : '') + '</small><i class="lp-b"><i style="width:' + q + '%"></i></i></span></button></li>'; }).join('') + '</ul></details>' : '') + '</div>';
   }
   function grams(s) { s = String(s).replace(/\s+/g, '').replace(/(คือ|อะไร|อย่างไร|ยังไง|ไหม|หรือ|บ้าง|ทำไม|เท่าไร|หมายถึง|ครับ|ค่ะ|คะ|นะ)/g, ' '); var g = {}; s.split(' ').forEach(function (w) { for (var i = 0; i + 3 <= w.length; i++) g[w.substr(i, 3)] = 1; }); return Object.keys(g); }
   function askAnswer(x, q) {
@@ -1487,11 +1539,22 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     el.onclick = function (e) { var n = e.target.closest('[data-n],[data-kn]'); if (n) { e.stopPropagation(); pick(n.dataset.n || n.dataset.kn); } };
     el.onkeydown = function (e) { var n = e.target.closest('[data-n]'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(n.dataset.n); } };
   }
+  var GLBL = { job: 'อาชีพ', path: 'เส้นทาง', subj: 'วิชา', work: 'งานและคดี' }, VN = 6;
+  function vocHtml(x, present, nw) {
+    var cnt = function (g) { return present.filter(function (t) { return (glGet(t) || {}).grp === g; }).length; };
+    var fs = [['', 'ทั้งหมด', present.length]].concat(nw.length && nw.length < present.length * .7 ? [['new', 'คำใหม่', nw.length]] : []).concat(['job', 'path', 'subj', 'work'].filter(cnt).map(function (g) { return [g, GLBL[g], cnt(g)]; }));
+    return '<div class="voc"><div class="voc-h">' + STK.dict + '<div><h3>คำศัพท์ในตอนนี้</h3><p>' + present.length + ' คำ' + (nw.length ? ' · ใหม่ในตอนนี้ ' + nw.length + ' คำ' : '') + '</p></div></div>' +
+      '<label class="vs">' + ic('search') + '<input id="vocQ" type="search" placeholder="ค้นคำศัพท์หรือความหมาย" aria-label="ค้นคำศัพท์" autocomplete="off"></label>' +
+      '<div class="vf" role="tablist" aria-label="หมวดคำศัพท์">' + fs.map(function (f, i) { return '<button type="button" role="tab" data-vf="' + f[0] + '" aria-pressed="' + (i === 0) + '">' + f[1] + '<small>' + f[2] + '</small></button>'; }).join('') + '</div>' +
+      '<div class="vgrid">' + present.map(function (t, i) { var g = glGet(t) || {}, isN = nw.indexOf(t) >= 0;
+        return '<button type="button" class="vw' + (isN ? ' nwc' : '') + '" data-gl="' + esc(t) + '"' + (i >= VN ? ' hidden' : '') + '>' + (g.img ? '<img src="' + esc(g.img) + '" alt="" loading="lazy">' : '<span class="vw-ph">' + STK.dict + '</span>') + '<span class="vw-t"><b>' + esc(t) + '</b><small>' + (GLBL[g.grp] || 'คำศัพท์') + '</small></span>' + (isN && fs.some(function (f) { return f[0] === 'new'; }) ? '<i class="vw-n">ใหม่</i>' : '') + '</button>'; }).join('') + '</div>' +
+      (present.length > VN ? '<button type="button" class="voc-more" aria-expanded="false" data-n="' + present.length + '">ดูทั้งหมด ' + present.length + ' คำ<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>' : '') + '<p class="vocE" id="vocE" hidden></p></div>';
+  }
   function vocFilter(el) {
-    var q = ($('vocQ') || {}).value || '', f = (el.querySelector('[data-vf][aria-pressed="true"]') || {}).dataset, fv = f ? f.vf : '', btns = el.querySelectorAll('.gn-new [data-gl]'), vm = el.querySelector('.voc-more'), open = vm && vm.getAttribute('aria-expanded') === 'true', n = 0, plainMode = !q.trim() && !fv;
+    var q = ($('vocQ') || {}).value || '', f = (el.querySelector('[data-vf][aria-pressed="true"]') || {}).dataset, fv = f ? f.vf : '', btns = el.querySelectorAll('.vgrid [data-gl]'), vm = el.querySelector('.voc-more'), open = vm && vm.getAttribute('aria-expanded') === 'true', n = 0, plainMode = !q.trim() && !fv;
     q = q.trim();
     [].forEach.call(btns, function (b, i) { var t = b.dataset.gl, g = glGet(t) || {}, hit = (!fv || (fv === 'new' ? b.classList.contains('nwc') : g.grp === fv)) && (!q || t.indexOf(q) >= 0 || (g.def || '').indexOf(q) >= 0 || (g.alias || []).some(function (a) { return a.indexOf(q) >= 0; }));
-      b.hidden = !hit || (plainMode && !open && i >= 8); if (hit) n++; });
+      b.hidden = !hit || (plainMode && !open && i >= VN); if (hit) n++; });
     if (vm) vm.hidden = !plainMode; var e0 = $('vocE'); if (e0) { e0.hidden = !!n; e0.textContent = 'ไม่เจอคำว่า “' + q + '” ในตอนนี้'; }
   }
   function wireHub(el, x, present) {
@@ -1505,11 +1568,12 @@ svg.stk.hdr,svg.stk.sm{filter:none}
   }
   function hubClick(e, el, x) {
     var j = e.target.closest('[data-jump]'); if (j) { if (j.dataset.jump === 'next') $('next').scrollIntoView({ behavior: 'smooth' }); else { selTab($(j.dataset.jump)); panel.scrollIntoView({ behavior: 'smooth', block: innerWidth >= 1024 ? 'nearest' : 'start' }); } return true; }
+    var lpb = e.target.closest('[data-lp]'); if (lpb) { start(x); var stg = document.querySelector('.stage'); if (stg.getBoundingClientRect().top < 0) stg.scrollIntoView({ behavior: 'smooth' }); return true; }
     var sw = e.target.closest('[data-sw]'); if (sw) { var k = +sw.dataset.sw + 1; sw.dataset.sw = k; var as = $('askS'); as.innerHTML = sugHtml(x._sug || [], k); as.classList.remove('fl'); void as.offsetWidth; as.classList.add('fl'); return true; }
     var gc = e.target.closest('[data-goclip]'); if (gc) { var c = byId(gc.dataset.goclip); if (c && c !== cur) show(c, true); return true; }
     var a = e.target.closest('[data-ask]'); if (a) { runAsk(x, a.dataset.ask); return true; }
     var o = e.target.closest('[data-open]'); if (o) { var d = $(o.dataset.open); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
-    var vf = e.target.closest('[data-vf]'); if (vf) { var on = vf.getAttribute('aria-pressed') !== 'true'; [].forEach.call(el.querySelectorAll('[data-vf]'), function (b) { b.setAttribute('aria-pressed', b === vf && on); }); vocFilter(el); return true; }
+    var vf = e.target.closest('[data-vf]'); if (vf) { var on = vf.getAttribute('aria-pressed') !== 'true' || !vf.dataset.vf; [].forEach.call(el.querySelectorAll('[data-vf]'), function (b) { b.setAttribute('aria-pressed', on ? b === vf : !b.dataset.vf); }); vocFilter(el); var vg = el.querySelector('.vgrid'); if (vg) { vg.classList.remove('fl'); void vg.offsetWidth; vg.classList.add('fl'); } return true; }
     var sk = e.target.closest('[data-seek]'); if (sk) { seekTo(+sk.dataset.seek); return true; }
     return false;
   }
@@ -1536,7 +1600,7 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     wireHub(el, x, present);
     el.onclick = function (e) {
       var m = e.target.closest('.ig-more'); if (m) { var open = m.getAttribute('aria-expanded') !== 'true'; m.setAttribute('aria-expanded', open); [].forEach.call(m.previousElementSibling.children, function (li, i) { if (i >= 4) li.hidden = !open; }); m.firstChild.textContent = open ? 'ย่อ' : 'ดูอีก ' + m.dataset.n + ' คำ'; return; }
-      var vm = e.target.closest('.voc-more'); if (vm) { var vo = vm.getAttribute('aria-expanded') !== 'true'; vm.setAttribute('aria-expanded', vo); vocFilter(el); if (vo) [].forEach.call(vm.parentNode.querySelectorAll('[data-gl]'), function (b, i) { if (i >= 8) b.classList.add('pop'); }); vm.textContent = vo ? 'ย่อ' : '+ อีก ' + vm.dataset.n + ' คำ'; return; }
+      var vm = e.target.closest('.voc-more'); if (vm) { var vo = vm.getAttribute('aria-expanded') !== 'true'; vm.setAttribute('aria-expanded', vo); vocFilter(el); if (vo) [].forEach.call(el.querySelectorAll('.vgrid [data-gl]'), function (b, i) { if (i >= VN) b.classList.add('pop'); }); vm.firstChild.textContent = vo ? 'ย่อ' : 'ดูทั้งหมด ' + vm.dataset.n + ' คำ'; return; }
       if (hubClick(e, el, x)) return;
       var sg = e.target.closest('[data-seg]'); if (sg) { [].forEach.call(el.querySelectorAll('[data-seg]'), function (b) { b.setAttribute('aria-selected', b === sg); }); [].forEach.call(el.querySelectorAll('.ig[data-g]'), function (g) { g.hidden = g.dataset.g !== sg.dataset.seg; }); return; }
       var gm = e.target.closest('.gn-more'); if (gm) { var ul = gm.previousElementSibling, op = gm.dataset.open !== '1'; gm.dataset.open = op ? '1' : ''; [].forEach.call(ul.children, function (li, i) { if (i >= 2) li.hidden = !op; }); gm.textContent = op ? 'ย่อ' : 'ดูทั้งหมด ' + ul.children.length + ' รายการ'; return; }
