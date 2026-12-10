@@ -15,7 +15,7 @@
      โครง: ตัวเล่น → หัวเรื่อง → แผงเรียน (บท/บทพูด/ที่บันทึก) → อาชีพ+คำศัพท์ → เรียนต่อ → คลิปทั้งหมด
      ≥1024px แผงเรียนย้ายไปคอลัมน์ขวาแบบติดจอ · บันทึก/ความคืบหน้า/ขนาดตัวอักษรเก็บใน localStorage -->
 <style>
-:root{--bg:#0B0D12;--sf:#151923;--sf2:#1B2030;--gd:#D8B45A;--gd2:#E8CB82;--iv:#F0E9D8;--mu:rgba(240,233,216,.7);--fa:rgba(240,233,216,.54);--ln:rgba(240,233,216,.09);--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--bg:#0B0D13;--sf:#171B26;--sf2:#1E2332;--gd:#DDB956;--gd2:#E9CF85;--iv:#E9E5DC;--mu:rgba(240,233,216,.7);--fa:rgba(240,233,216,.54);--ln:rgba(240,233,216,.09);--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 body{min-height:100dvh;color:var(--iv);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;background:var(--bg);overflow-x:hidden}
@@ -747,6 +747,106 @@ svg.stk.hdr,svg.stk.sm{filter:none}
 .ig-more{height:40px}.seg button{height:40px}.gn-new button{min-height:36px}
 .ig small,.ctx small,.it small{color:var(--fa)}
 @media (prefers-reduced-motion:reduce){.pb:before,.chl li:after{animation:none!important}}
+
+/* ===== v4 luxury learning (10 ธ.ค. 2569 ดึก) ===== */
+.hub .acc[open]>summary{background:linear-gradient(90deg,rgba(221,185,86,.08),transparent 70%)}
+@supports (interpolate-size:allow-keywords){.accs,.lp{interpolate-size:allow-keywords}.acc::details-content,.lp-todo::details-content{height:0;overflow:clip;transition:height .28s var(--ease),content-visibility .28s allow-discrete}.acc[open]::details-content,.lp-todo[open]::details-content{height:auto}}
+/* progress */
+.lp{margin-top:12px;padding:16px;border-radius:20px;background:radial-gradient(120% 90% at 0% 0%,rgba(221,185,86,.09),transparent 55%),var(--sf);box-shadow:0 0 0 1px rgba(221,185,86,.2)}
+.lp-top{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;position:relative}
+.lp-ring{width:84px;height:84px}
+.lp-bg{fill:none;stroke:rgba(233,229,220,.08);stroke-width:7}
+.lp-fg{fill:none;stroke:var(--gd);stroke-width:7;stroke-linecap:round;stroke-dasharray:var(--c);stroke-dashoffset:var(--o);filter:drop-shadow(0 0 5px rgba(221,185,86,.45));animation:ringIn 1s var(--ease) both}
+@keyframes ringIn{from{stroke-dashoffset:var(--c)}}
+.lp-pc{position:absolute;left:0;top:0;width:84px;height:84px;display:flex;align-items:baseline;justify-content:center;padding-top:28px}
+.lp-pc b{font:700 22px/1 "IBM Plex Sans Thai";font-variant-numeric:tabular-nums}.lp-pc small{font-size:12px;color:var(--mu)}
+.lp-h h3{font:700 16px/1.4 "Noto Serif Thai",serif}.lp-h p{margin-top:2px;font-size:13px;color:var(--mu)}
+.lp-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.lp-st div{padding:10px 6px;border-radius:14px;text-align:center;background:rgba(233,229,220,.04);box-shadow:inset 0 0 0 1px var(--ln)}
+.lp-st b{display:block;font:700 20px/1.2 "IBM Plex Sans Thai";color:var(--gd2);font-variant-numeric:tabular-nums}.lp-st b small{font-size:12px;color:var(--fa)}
+.lp-st span{display:block;margin-top:2px;font-size:11.5px;color:var(--mu)}
+.lp-todo{margin-top:12px;border-top:1px solid var(--ln)}
+.lp-todo summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:46px;cursor:pointer;font-size:14px;font-weight:600}
+.lp-todo summary::-webkit-details-marker{display:none}.lp-todo summary small{color:var(--fa);font-weight:500;font-size:12px}.lp-todo summary .acc-c{margin-left:auto}
+.lp-todo[open] .acc-c{transform:rotate(180deg)}
+.lp-todo ul{list-style:none;display:grid;gap:8px;padding-bottom:2px}
+.lp-todo button{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;padding:6px;border-radius:14px;transition:background .2s,transform .15s var(--ease)}
+.lp-todo button:active{transform:scale(.98)}.lp-todo .th{border-radius:9px}.lp-todo .th .now{display:none}
+.lp-todo b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;line-height:1.45}
+.lp-todo small{display:block;margin-top:2px;font-size:12px;color:var(--fa)}
+.lp-b{display:block;height:3px;margin-top:6px;border-radius:3px;background:rgba(233,229,220,.08);overflow:hidden}.lp-b i{display:block;height:100%;background:var(--gd)}
+/* ask: research console */
+#a-ask{background:radial-gradient(110% 80% at 100% 0%,rgba(221,185,86,.08),transparent 60%)}
+#a-ask summary svg.stk{width:30px;height:30px}
+.ask{position:relative;display:flex;gap:0;align-items:center;height:56px;padding:0 6px 0 46px;border-radius:18px;background:var(--bg);box-shadow:inset 0 0 0 1px rgba(233,229,220,.12);transition:box-shadow .25s}
+.ask:focus-within{box-shadow:inset 0 0 0 1.5px var(--gd),0 0 0 4px rgba(221,185,86,.12),0 0 22px -6px rgba(221,185,86,.45)}
+.ask-ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--gd2);display:flex}
+.ask input{height:54px;padding:0;background:none;box-shadow:none!important;font-size:16px}
+.ask button{position:relative;overflow:hidden;width:46px;height:46px;border-radius:14px;background:var(--gd);box-shadow:0 6px 16px -8px rgba(221,185,86,.8);transition:transform .15s var(--ease)}
+.ask button:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.ask button:active{transform:scale(.92)}
+.ask-sh{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 8px;font-size:12.5px;font-weight:600;color:var(--gd2)}
+.ask-sw{min-height:32px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;color:var(--mu)}
+.ask-sw:active{color:var(--gd2)}
+.ask-s{margin-top:0}
+.ask-s.fl button{animation:chipIn .3s var(--ease) both}.ask-s.fl button:nth-child(2){animation-delay:.04s}.ask-s.fl button:nth-child(3){animation-delay:.08s}.ask-s.fl button:nth-child(4){animation-delay:.12s}
+.ask-s button{min-height:38px;padding:7px 14px;font-size:13px;transition:background .2s,transform .15s var(--ease),box-shadow .2s}
+.ask-s button:active{transform:scale(.96);background:rgba(221,185,86,.18)}
+.ask-a:not(:empty){margin-top:14px;padding:14px;border-radius:18px;background:var(--bg);box-shadow:inset 0 0 0 1px rgba(221,185,86,.28),0 12px 28px -18px rgba(0,0,0,.9);animation:ansIn .32s var(--ease)}
+@keyframes ansIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ask-t{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14.5px;margin-bottom:6px}.ask-t svg.i{width:16px;height:16px}
+.ask-l{grid-template-columns:auto minmax(0,1fr);align-items:start;padding:10px 12px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--ln);transition:background .2s}
+.ask-l:active{background:rgba(221,185,86,.08)}
+.ask-l i{white-space:nowrap}
+.ask-a mark,.ask-l mark{background:none;color:var(--gd2);font-weight:600}
+.ask-n{display:flex;gap:6px;align-items:baseline}.ask-n b{flex:none;padding:0 6px;border-radius:5px;font-size:10.5px;color:var(--gd2);box-shadow:inset 0 0 0 1px rgba(221,185,86,.4)}
+/* comparison */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:8px}
+.cmp-c{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px;border-radius:16px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln);transition:transform .2s var(--ease),box-shadow .2s}
+.cmp-c.c0{box-shadow:inset 3px 0 0 #8FB8FF,inset 0 0 0 1px var(--ln)}.cmp-c.c1{box-shadow:inset 3px 0 0 var(--gd),inset 0 0 0 1px var(--ln)}
+.cmp-c img{width:76px;height:96px;border-radius:12px;object-fit:cover;object-position:50% 20%;background:var(--bg)}
+.cmp-n{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#16120a;background:var(--gd2)}
+.cmp-c.c0 .cmp-n{background:#B9D1FF}
+.cmp-b p{margin-top:6px;font-size:14px;line-height:1.6}
+.cmp-c>.ask-l{grid-column:1/-1;margin-top:0;font-size:13px}
+.cmp-c img{height:84px!important}@media (min-width:700px){.cmp-c img{height:150px!important}}
+.cmp-vs{display:flex;align-items:center;justify-content:center;height:30px;position:relative}
+.cmp-vs:before{content:"";position:absolute;left:12%;right:12%;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(221,185,86,.5),transparent)}
+.cmp-vs span{position:relative;padding:2px 10px;border-radius:999px;font:700 11px/1.6 "IBM Plex Sans Thai";letter-spacing:.08em;color:var(--gd2);background:var(--bg);box-shadow:inset 0 0 0 1px rgba(221,185,86,.45)}
+@media (min-width:700px){.cmp{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:stretch}.cmp-c{grid-template-columns:1fr}.cmp-c img{width:100%;height:150px}.cmp-vs{height:auto}.cmp-vs:before{left:50%;right:auto;top:10%;bottom:10%;width:1px;height:auto;background:linear-gradient(180deg,transparent,rgba(221,185,86,.5),transparent)}}
+@media (hover:hover){.cmp-c:hover{transform:translateY(-2px)}}
+/* quiz: game */
+.qz-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.qz-no{display:block;font:700 30px/1 "IBM Plex Sans Thai";color:var(--gd2)}.qz-no small{font-size:16px;color:var(--mu)}
+.qz-hd span{display:block;margin-top:4px;font-size:12px;color:var(--mu)}
+.qz-sc{text-align:right}.qz-sc b{display:block;font:700 24px/1 "IBM Plex Sans Thai";transition:transform .3s var(--ease),color .3s}
+.qz-sc.up b{animation:pop .45s var(--ease);color:#8FE0B0}
+@keyframes pop{40%{transform:scale(1.35)}}
+.qz-bar{margin-top:12px;height:6px;border-radius:9px;background:rgba(233,229,220,.08);overflow:hidden}.qz-bar i{display:block;height:100%;background:var(--gd);border-radius:9px;transition:width .5s var(--ease)}
+.qz-q{margin:16px 0 12px;font-size:17px}
+.qz-o button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;min-height:58px;padding:10px 12px;border-radius:16px;font-size:14px}
+.qz-o button i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:700 15px "IBM Plex Sans Thai";font-style:normal;background:rgba(233,229,220,.07);color:var(--iv);transition:background .2s,color .2s}
+.qz-o button.ok i{background:var(--gd);color:#16120a}.qz-o button.no i{background:#e0705e;color:#fff}
+.qz-o button.ok{animation:okGlow .6s var(--ease)}
+@keyframes okGlow{0%{box-shadow:inset 0 0 0 1.5px var(--gd),0 0 0 0 rgba(221,185,86,.5)}100%{box-shadow:inset 0 0 0 1.5px var(--gd),0 0 0 10px rgba(221,185,86,0)}}
+.qz-o button.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.qz-v{padding:12px;border-radius:14px;font-size:13.5px;line-height:1.6}
+.qz-v.ok{background:rgba(143,224,176,.08);box-shadow:inset 0 0 0 1px rgba(143,224,176,.3)}.qz-v.no{background:rgba(224,112,94,.08);box-shadow:inset 0 0 0 1px rgba(224,112,94,.3)}
+.qz-v>b{font-size:15px}.qz-v.ok>b{color:#8FE0B0}.qz-v.no>b{color:#f2a08f}
+.qz-v p{margin-top:4px}.qz-v p b{color:var(--gd2)}
+.qz-a{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.qz-a .mini{min-height:36px}
+.qz-end{padding:10px 0 4px}
+.qz-ring{position:relative;width:104px;height:104px;margin:0 auto}.qz-ring svg{width:104px;height:104px}
+.qz-ring div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.qz-ring b{display:inline;font:700 32px/1 "IBM Plex Sans Thai";color:var(--gd2)}.qz-ring small{font-size:15px;color:var(--mu)}
+.qz-end h4{margin-top:12px;font:700 17px/1.4 "Noto Serif Thai",serif}
+.qz-end p{margin:4px 0 14px}
+.qz-end-a{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.mini{display:inline-flex;align-items:center;gap:5px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--gd2);box-shadow:inset 0 0 0 1px rgba(221,185,86,.35)}
+@media (prefers-reduced-motion:reduce){.ask button:after{display:none}.lp-fg{animation:none}}
 </style>
 </head>
 <body>
@@ -1141,13 +1241,15 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     var CHV = '<svg class="acc-c" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>', has = !panel.hidden;
     var isDeka = (x.laws || []).some(function (l) { return l.indexOf('ฎีกา') >= 0; });
     var jobs = present.filter(function (t) { var o = glGet(t); return o && o.grp === 'job'; });
-    var sug = []; if (jobs[0]) sug.push(jobs[0] + ' ทำงานอะไร'); if (jobs[1]) sug.push(jobs[0] + ' ต่างจาก' + jobs[1] + 'อย่างไร'); if (x.laws && x.laws.length) sug.push('มีกฎหมายอะไรเกี่ยวข้อง'); var vt = present.filter(function (t) { return jobs.indexOf(t) < 0; })[0]; if (vt) sug.push(vt + ' หมายถึงอะไร');
+    var sug = []; jobs.forEach(function (j) { sug.push(j + ' ทำงานอะไร'); }); for (var si = 0; si + 1 < jobs.length; si++) sug.push(jobs[si] + ' ต่างจาก' + jobs[si + 1] + 'อย่างไร'); if (x.laws && x.laws.length) sug.push('มีกฎหมายอะไรเกี่ยวข้อง'); present.filter(function (t) { return jobs.indexOf(t) < 0; }).slice(0, 4).forEach(function (t) { sug.push(t + ' หมายถึงอะไร'); });
+    sug = sug.filter(function (v, i) { return i % 2 === 0; }).concat(sug.filter(function (v, i) { return i % 2 === 1; })); x._sug = sug;
     function acc(id, ic, title, sub, body, open) { return '<details class="acc" id="' + id + '"' + (open ? ' open' : '') + '><summary>' + ic + '<span><b>' + title + '</b><small>' + sub + '</small></span>' + CHV + '</summary><div class="acc-b">' + body + '</div></details>'; }
     var qn = Math.min(5, present.filter(function (t) { var o = glGet(t); return o && o.def; }).length), best = S.get('quiz', {})[x.id];
-    return '<div class="hub"><div class="hub-h"><h3>' + STK.learn + 'ศูนย์การเรียน</h3><small>ถาม ทบทวน และค้นต่อจากคลิปนี้</small></div>' +
+    return progHtml(x, present) + '<div class="hub"><div class="hub-h"><h3>' + STK.learn + 'ศูนย์การเรียน</h3><small>ถาม ทบทวน และค้นต่อจากคลิปนี้</small></div>' +
       '<div class="hub-q">' + (has && (x.chapters || []).length ? '<button type="button" data-jump="t-ch">' + ic('list') + 'จุดสำคัญ ' + x.chapters.length + ' จุด</button>' : '') + (has ? '<button type="button" data-jump="t-tx">' + ic('word') + 'บทพูดเต็ม</button>' : '') + '<button type="button" data-jump="next">' + ic('guide') + 'เรียนต่อ</button></div>' +
       '<div class="accs">' +
-      acc('a-ask', STK.bubble, 'ถามเกี่ยวกับบทเรียนนี้', 'ตอบจากบทพูดและคำศัพท์ในคลิป พร้อมบอกที่มา', '<form class="ask" id="askF"><input id="askQ" type="text" enterkeyhint="send" placeholder="เช่น ' + esc(sug[0] || 'คำนี้หมายถึงอะไร') + '" aria-label="พิมพ์คำถามเกี่ยวกับคลิปนี้" autocomplete="off"><button type="submit" aria-label="ถาม">' + ic('search') + '</button></form><div class="ask-s">' + sug.map(function (s) { return '<button type="button" data-ask="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div><div class="ask-a" id="askA" aria-live="polite"></div><p class="ask-n">ระบบค้นจากเนื้อหาในคลิปนี้เท่านั้น ไม่ใช่ AI และไม่เดาคำตอบ ถ้าไม่เจอจะบอกตรง ๆ</p>') +
+      acc('a-ask', STK.bubble, 'ถามเกี่ยวกับบทเรียนนี้', 'ค้นคำตอบจากบทพูดและคำศัพท์ในคลิป พร้อมบอกที่มา', '<form class="ask" id="askF"><span class="ask-ic">' + ic('search') + '</span><input id="askQ" type="text" enterkeyhint="search" placeholder="เช่น ' + esc(sug[0] || 'คำนี้หมายถึงอะไร') + '" aria-label="พิมพ์คำถามเกี่ยวกับคลิปนี้" autocomplete="off"><button type="submit" aria-label="ค้นหาคำตอบ">' + ic('search') + '</button></form>' +
+        '<div class="ask-sh"><span>★ ลองถาม</span>' + (sug.length > 4 ? '<button type="button" class="ask-sw" data-sw="0">เปลี่ยนชุดคำถาม ↻</button>' : '') + '</div><div class="ask-s" id="askS">' + sugHtml(sug, 0) + '</div><div class="ask-a" id="askA" aria-live="polite"></div><p class="ask-n"><b>ไม่ใช่ AI</b> ระบบค้นจากเนื้อหาในคลิปนี้เท่านั้น และไม่เดาคำตอบ ถ้าไม่เจอจะบอกตรง ๆ</p>', true) +
       (qn >= 2 ? acc('a-quiz', STK.check, 'ทบทวนความรู้', qn + ' ข้อ จากคำศัพท์ในคลิป' + (best != null ? ' · ครั้งล่าสุด ' + best + '/' + qn : ''), '<div id="quiz"></div>') : '') +
       acc('a-map', STK.read, 'แผนที่ความรู้', 'คำศัพท์ อาชีพ และเส้นทางที่โยงกันในตอนนี้', '<div id="kmap"></div>') +
       (x.laws && x.laws.length ? acc('a-law', STK.code, isDeka ? 'ตัวบทและฎีกาที่อ้างอิง' : 'กฎหมายที่อ้างอิง', x.laws.length + ' รายการ · ' + (isDeka ? 'กฤษฎีกา · ศาลฎีกา' : 'สำนักงานคณะกรรมการกฤษฎีกา'), '<ul class="lawc">' + x.laws.map(function (l) { var L = lawInfo(l);
@@ -1158,21 +1260,31 @@ svg.stk.hdr,svg.stk.sm{filter:none}
       (log.length ? acc('a-log', STK.clock, 'บันทึกการอัปเดต', 'ล่าสุด ' + thDate(log[0][0]) + ' · ' + log.length + ' รายการ', '<ul class="gn-log">' + log.map(function (l) { return '<li><time>' + thDate(l[0]) + '</time>' + esc(l[1]) + '</li>'; }).join('') + '</ul>') : '') +
       '</div></div>';
   }
+  function sugHtml(sug, k) { var n = sug.length, out = []; for (var i = 0; i < Math.min(4, n); i++) out.push(sug[(k * 4 + i) % n]); return out.filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (q) { return '<button type="button" data-ask="' + esc(q) + '">' + esc(q) + '</button>'; }).join(''); }
+  function progHtml(x, present) {
+    var chs = x.chapters || [], P0 = prog[x.id] || 0, D0 = durSec(x.dur), cd = chs.filter(function (c, i) { return P0 >= ((chs[i + 1] || {}).t || D0) - 1; }).length, p = pct(x), qa = S.get('quizN', {}), qn = 0; Object.keys(qa).forEach(function (k) { qn += qa[k] || 0; });
+    var R = 34, C = 2 * Math.PI * R, todo = clips.filter(function (c) { return c !== x && pct(c) < 90; }).sort(function (a, b) { return (b.pl === x.pl) - (a.pl === x.pl) || pct(b) - pct(a); }).slice(0, 3);
+    return '<div class="lp"><div class="lp-top"><svg class="lp-ring" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="' + R + '" class="lp-bg"/><circle cx="42" cy="42" r="' + R + '" class="lp-fg" style="--c:' + C.toFixed(1) + ';--o:' + (C * (1 - p / 100)).toFixed(1) + '" transform="rotate(-90 42 42)"/></svg><div class="lp-pc"><b data-count="' + p + '">' + p + '</b><small>%</small></div>' +
+      '<div class="lp-h"><h3>ความก้าวหน้าตอนนี้</h3><p>' + (p >= 95 ? 'ดูจบแล้ว ทบทวนต่อได้เลย' : p ? 'ดูไปแล้ว ' + p + '% ไปต่ออีกนิด' : 'ยังไม่เริ่มดู กดเริ่มเรียนด้านบน') + '</p></div></div>' +
+      '<div class="lp-st"><div><b>' + cd + '<small>/' + chs.length + '</small></b><span>บทที่ดูแล้ว</span></div><div><b>' + present.length + '</b><span>คำศัพท์ที่พบ</span></div><div><b id="lpQ">' + qn + '</b><span>คำถามที่ทบทวน</span></div></div>' +
+      (todo.length ? '<details class="lp-todo"><summary>บทเรียนที่ยังไม่เสร็จ <small>' + todo.length + ' ตอน</small><svg class="acc-c" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><ul>' + todo.map(function (c) { var q = pct(c); return '<li><button type="button" data-goclip="' + esc(c.id) + '">' + thumb(c) + '<span><b>' + esc(c.title) + '</b><small>' + (q ? 'ดูแล้ว ' + q + '%' : 'ยังไม่เริ่ม') + (c.dur ? ' · ' + esc(c.dur) + ' นาที' : '') + '</small><i class="lp-b"><i style="width:' + q + '%"></i></i></span></button></li>'; }).join('') + '</ul></details>' : '') + '</div>';
+  }
   function grams(s) { s = String(s).replace(/\s+/g, '').replace(/(คือ|อะไร|อย่างไร|ยังไง|ไหม|หรือ|บ้าง|ทำไม|เท่าไร|หมายถึง|ครับ|ค่ะ|คะ|นะ)/g, ' '); var g = {}; s.split(' ').forEach(function (w) { for (var i = 0; i + 3 <= w.length; i++) g[w.substr(i, 3)] = 1; }); return Object.keys(g); }
   function askAnswer(x, q) {
     q = String(q || '').trim(); if (!q) return '';
     var rest = q, terms = [], inClip = x._gl || []; GLP.forEach(function (pp) { if (terms.length < 2 && inClip.indexOf(pp[1]) >= 0 && rest.indexOf(pp[0]) >= 0 && terms.indexOf(pp[1]) < 0) { terms.push(pp[1]); rest = rest.split(pp[0]).join(' '); } });
     var extra = grams(rest.replace(/ต่างจาก|กับ|ทำงาน|คำว่า/g, ' ')).length > 2;
     function linesFor(keys, n) { var out = []; (x.lines || []).forEach(function (l) { if (out.length < n && keys.some(function (k) { return l.text.indexOf(k) >= 0; })) out.push(l); }); return out; }
-    function lineHtml(l) { return '<button type="button" class="ask-l" data-seek="' + l.t + '"><i>' + mmss(l.t) + '</i><span>“' + esc(plain(l.text)) + '”</span></button>'; }
+    function lineHtml(l, keys) { var tx = esc(plain(l.text)); (keys || []).forEach(function (k) { if (k) tx = tx.split(esc(k)).join('<mark>' + esc(k) + '</mark>'); }); return '<button type="button" class="ask-l" data-seek="' + l.t + '"><i>▶ ' + mmss(l.t) + '</i><span>“' + tx + '”</span></button>'; }
     function termKeys(t) { var g = glGet(t); return [t].concat((g && g.alias) || []); }
     var h = '', src = [];
     if (terms.length === 2) {
-      h = '<p class="ask-t">เทียบ <b>' + esc(terms[0]) + '</b> กับ <b>' + esc(terms[1]) + '</b></p><div class="ask-cmp">' + terms.map(function (t) { var g = glGet(t), ls = linesFor(termKeys(t), 1); return '<div><b>' + esc(t) + '</b><p>' + esc(g.def) + '</p>' + ls.map(lineHtml).join('') + '</div>'; }).join('') + '</div>';
+      h = '<p class="ask-t">' + ic('list') + 'เทียบ <b>' + esc(terms[0]) + '</b> กับ <b>' + esc(terms[1]) + '</b></p><div class="cmp">' + terms.map(function (t, k) { var g = glGet(t), ls = linesFor(termKeys(t), 1), im = g.av || g.img;
+        return (k ? '<div class="cmp-vs" aria-hidden="true"><span>VS</span></div>' : '') + '<article class="cmp-c c' + k + '">' + (im ? '<img src="' + esc(im) + '" alt="" loading="lazy">' : '') + '<div class="cmp-b"><span class="cmp-n">' + esc(t) + '</span><p>' + esc(g.def) + '</p></div>' + ls.map(function (l) { return lineHtml(l, termKeys(t)); }).join('') + '</article>'; }).join('') + '</div>';
       src.push('คำศัพท์ Vellum', 'บทพูดในคลิป');
     } else if (terms.length === 1) {
       var g = glGet(terms[0]), ls = linesFor(termKeys(terms[0]), 2);
-      h = '<p class="ask-t"><b>' + esc(g.term) + '</b></p><p>' + esc(g.def) + '</p>' + (ls.length ? '<div class="ask-ls"><small>ในคลิปพูดถึงตรงนี้</small>' + ls.map(lineHtml).join('') + '</div>' : '') +
+      h = '<p class="ask-t">' + ic('word') + '<b>' + esc(g.term) + '</b></p><p>' + esc(g.def) + '</p>' + (ls.length ? '<div class="ask-ls"><small>ในคลิปพูดถึงตรงนี้</small>' + ls.map(function (l) { return lineHtml(l, termKeys(terms[0])); }).join('') + '</div>' : '') +
         (g.rel && g.rel.length ? '<div class="ask-r"><small>ดูต่อ</small>' + g.rel.slice(0, 4).map(function (r) { return '<button type="button" class="term" data-gl="' + esc(r) + '">' + esc(r) + '</button>'; }).join('') + '</div>' : '');
       src.push('คำศัพท์ Vellum'); if (ls.length) src.push('บทพูดในคลิป');
     } else if (/กฎหมาย|มาตรา|พ\.ร\.บ|ข้อบังคับ|ประมวล|ฎีกา|ตัวบท/.test(q) && x.laws && x.laws.length) {
@@ -1191,26 +1303,35 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     var R = seeded(x.id), pool = present.filter(function (t) { var o = glGet(t); return o && o.def; });
     var mask = function (t, d) { var keys = [t].concat((glGet(t) || {}).alias || []); keys.forEach(function (k) { d = d.split(k).join('…'); }); return d.length > 90 ? d.slice(0, 88) + '…' : d; };
     var order = pool.slice().sort(function () { return R() - .5; }).slice(0, 5);
-    return order.map(function (t) { var wrong = pool.filter(function (o) { return o !== t; }).sort(function () { return R() - .5; }).slice(0, 2), opts = [t].concat(wrong).sort(function () { return R() - .5; });
+    return order.map(function (t) { var wrong = pool.filter(function (o) { return o !== t; }).sort(function () { return R() - .5; }).slice(0, 3), opts = [t].concat(wrong).sort(function () { return R() - .5; });
       return { t: t, opts: opts.map(function (o) { return { t: o, d: mask(o, glGet(o).def) }; }) }; });
   }
   function quizRender(x, Q, i, score) {
-    var el = $('quiz'); if (!el) return;
-    if (i >= Q.length) { var all = S.get('quiz', {}); all[x.id] = score; S.set('quiz', all);
-      el.innerHTML = '<div class="qz-end"><b>' + score + '/' + Q.length + '</b><p>' + (score === Q.length ? 'ครบทุกข้อ เก่งมาก' : score >= Q.length / 2 ? 'ดีแล้ว ลองทวนคำที่พลาดอีกนิด' : 'ลองดูคลิปช่วงที่เกี่ยวข้องแล้วทำใหม่') + '</p><button type="button" class="btn ghost" data-qz="again">ทำอีกครั้ง</button></div>'; return; }
+    var el = $('quiz'); if (!el) return; var L = 'ABCD';
+    if (i >= Q.length) { var all = S.get('quiz', {}), prev = all[x.id]; all[x.id] = score; S.set('quiz', all); var sm = $('a-quiz') && $('a-quiz').querySelector('summary small'); if (sm) sm.textContent = Q.length + ' ข้อ จากคำศัพท์ในคลิป · ครั้งล่าสุด ' + score + '/' + Q.length;
+      var R = 44, C = 2 * Math.PI * R, pc = score / Q.length;
+      el.innerHTML = '<div class="qz-end"><div class="qz-ring"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="' + R + '" class="lp-bg"/><circle cx="52" cy="52" r="' + R + '" class="lp-fg" style="--c:' + C.toFixed(1) + ';--o:' + (C * (1 - pc)).toFixed(1) + '" transform="rotate(-90 52 52)"/></svg><div><b data-count="' + score + '">0</b><small>/' + Q.length + '</small></div></div>' +
+        '<h4>' + (score === Q.length ? 'ครบทุกข้อ เยี่ยมมาก' : pc >= .6 ? 'ดีมาก เหลืออีกนิดเดียว' : 'ลองทวนคลิปอีกรอบแล้วทำใหม่') + '</h4>' + (prev != null ? '<p>ครั้งก่อน ' + prev + '/' + Q.length + (score > prev ? ' · ดีขึ้น ' + (score - prev) + ' ข้อ' : '') + '</p>' : '<p>ทำครบ ' + Q.length + ' ข้อแล้ว</p>') +
+        '<div class="qz-end-a"><button type="button" class="btn gold sm" data-qz="again">ทำอีกครั้ง</button><button type="button" class="btn ghost sm" data-open="a-map">ดูแผนที่ความรู้</button></div></div>';
+      countUp(el.querySelector('[data-count]')); return; }
     var q = Q[i];
-    el.innerHTML = '<div class="qz-p"><span>ข้อ ' + (i + 1) + '/' + Q.length + '</span><div class="bar"><i style="width:' + (i / Q.length * 100) + '%"></i></div><span>ถูก ' + score + '</span></div><p class="qz-q">“' + esc(q.t) + '” หมายถึงข้อใด</p><div class="qz-o">' +
-      q.opts.map(function (o, k) { return '<button type="button" data-qo="' + k + '">' + esc(o.d) + '</button>'; }).join('') + '</div><div class="qz-f" hidden></div>';
+    el.innerHTML = '<div class="qz-hd"><div><b class="qz-no">' + (i + 1) + '<small> / ' + Q.length + '</small></b><span>คำถามที่ ' + (i + 1) + ' จาก ' + Q.length + ' ข้อ</span></div><div class="qz-sc"><b>' + score + '</b><span>คะแนน</span></div></div><div class="qz-bar"><i style="width:' + (i / Q.length * 100) + '%"></i></div>' +
+      '<p class="qz-q">“' + esc(q.t) + '” หมายถึงข้อใด</p><div class="qz-o">' +
+      q.opts.map(function (o, k) { return '<button type="button" data-qo="' + k + '"><i>' + L[k] + '</i><span>' + esc(o.d) + '</span></button>'; }).join('') + '</div><div class="qz-f" hidden></div>';
+    requestAnimationFrame(function () { var bi = el.querySelector('.qz-bar i'); if (bi) bi.style.width = ((i + .02) / Q.length * 100) + '%'; });
     el.onclick = function (e) {
       var a = e.target.closest('[data-qz]'); if (a) { quizRender(x, Q, 0, 0); return; }
       var b = e.target.closest('[data-qo]'); if (!b || el.querySelector('.qz-o').dataset.done) return;
-      var ok = q.opts[+b.dataset.qo].t === q.t; el.querySelector('.qz-o').dataset.done = 1;
+      var pick = q.opts[+b.dataset.qo], ok = pick.t === q.t; el.querySelector('.qz-o').dataset.done = 1;
+      var qa = S.get('quizN', {}); qa[x.id] = (qa[x.id] || 0) + 1; S.set('quizN', qa); var lq = $('lpQ'); if (lq) lq.textContent = +lq.textContent + 1;
       [].forEach.call(el.querySelectorAll('[data-qo]'), function (o) { var r = q.opts[+o.dataset.qo].t === q.t; o.classList.add(r ? 'ok' : o === b ? 'no' : 'dim'); o.disabled = true; });
-      var ln = firstLine(q.t), f = el.querySelector('.qz-f'); f.hidden = false;
-      f.innerHTML = '<p>' + (ok ? '✓ ถูกต้อง' : '✗ ยังไม่ใช่ คำตอบคือข้อที่เป็นสีทอง') + '</p><div>' + (ln >= 0 ? '<button type="button" class="mini" data-seek="' + x.lines[ln].t + '">ฟังในคลิป ' + mmss(x.lines[ln].t) + '</button>' : '') + '<button type="button" class="mini" data-gl="' + esc(q.t) + '">ดูความหมายเต็ม</button><span class="sp"></span><button type="button" class="btn gold sm" data-qn="1">' + (i + 1 < Q.length ? 'ข้อต่อไป' : 'ดูผล') + '</button></div>';
+      if (ok) { var sc = el.querySelector('.qz-sc b'); sc.textContent = score + 1; sc.parentNode.classList.add('up'); }
+      var g = glGet(q.t), ln = firstLine(q.t), f = el.querySelector('.qz-f'); f.hidden = false;
+      f.innerHTML = '<div class="qz-v ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '✓ ถูกต้อง' : '✗ ยังไม่ใช่') + '</b>' + (ok ? '' : '<p>ข้อที่เลือกเป็นความหมายของคำว่า “' + esc(pick.t) + '”</p>') + '<p><b>' + esc(q.t) + '</b> คือ ' + esc(g.def) + '</p></div><div class="qz-a">' + (ln >= 0 ? '<button type="button" class="mini" data-seek="' + x.lines[ln].t + '">▶ ดูช่วงนี้ในคลิป ' + mmss(x.lines[ln].t) + '</button>' : '') + '<button type="button" class="mini" data-gl="' + esc(q.t) + '">ความหมายเต็ม</button><span class="sp"></span><button type="button" class="btn gold sm" data-qn="1">' + (i + 1 < Q.length ? 'ข้อต่อไป →' : 'ดูผลคะแนน') + '</button></div>';
       f.querySelector('[data-qn]').onclick = function () { quizRender(x, Q, i + 1, score + (ok ? 1 : 0)); };
     };
   }
+  function countUp(el) { if (!el) return; var to = +el.dataset.count, t0 = 0, rm = matchMedia('(prefers-reduced-motion: reduce)').matches; if (rm || !to) { el.textContent = to; return; } requestAnimationFrame(function st(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 700); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(st); }); }
   var GCOL = { job: '#E8CB82', path: '#8FB8FF', subj: '#8FE0B0', work: '#F2A07B' };
   function mapRender(x, present) {
     var el = $('kmap'); if (!el) return;
@@ -1248,11 +1369,14 @@ svg.stk.hdr,svg.stk.sm{filter:none}
     var Q = quizBuild(x, present), qd = $('a-quiz'), md = $('a-map');
     if (qd) qd.addEventListener('toggle', function () { if (qd.open && !$('quiz').innerHTML) quizRender(x, Q, 0, 0); });
     if (md) md.addEventListener('toggle', function () { if (md.open && !$('kmap').innerHTML) mapRender(x, present); });
-    var f = $('askF'); if (f) f.addEventListener('submit', function (e) { e.preventDefault(); $('askA').innerHTML = askAnswer(x, $('askQ').value); });
+    var f = $('askF'); if (f) f.addEventListener('submit', function (e) { e.preventDefault(); $('askA').innerHTML = askAnswer(x, $('askQ').value); $('askQ').blur(); });
+    countUp(el.querySelector('.lp-pc [data-count]'));
     var vq = $('vocQ'); if (vq) vq.addEventListener('input', function () { vocFilter(el); });
   }
   function hubClick(e, el, x) {
     var j = e.target.closest('[data-jump]'); if (j) { if (j.dataset.jump === 'next') $('next').scrollIntoView({ behavior: 'smooth' }); else { selTab($(j.dataset.jump)); panel.scrollIntoView({ behavior: 'smooth', block: innerWidth >= 1024 ? 'nearest' : 'start' }); } return true; }
+    var sw = e.target.closest('[data-sw]'); if (sw) { var k = +sw.dataset.sw + 1; sw.dataset.sw = k; var as = $('askS'); as.innerHTML = sugHtml(x._sug || [], k); as.classList.remove('fl'); void as.offsetWidth; as.classList.add('fl'); return true; }
+    var gc = e.target.closest('[data-goclip]'); if (gc) { var c = byId(gc.dataset.goclip); if (c && c !== cur) show(c, true); return true; }
     var a = e.target.closest('[data-ask]'); if (a) { $('askQ').value = a.dataset.ask; $('askA').innerHTML = askAnswer(x, a.dataset.ask); return true; }
     var o = e.target.closest('[data-open]'); if (o) { var d = $(o.dataset.open); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
     var vf = e.target.closest('[data-vf]'); if (vf) { var on = vf.getAttribute('aria-pressed') !== 'true'; [].forEach.call(el.querySelectorAll('[data-vf]'), function (b) { b.setAttribute('aria-pressed', b === vf && on); }); vocFilter(el); return true; }
