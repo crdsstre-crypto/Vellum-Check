@@ -1167,6 +1167,28 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
 .mp-a button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 12px;border-radius:12px;font-size:13px;font-weight:600;color:var(--gd2);box-shadow:inset 0 0 0 1px rgba(221,185,86,.35);transition:background .2s}
 .mp-a button:active{background:rgba(221,185,86,.1)}
 .mp-a svg.stk{width:22px;height:22px}
+/* ===== v15 law reference cards ===== */
+.lw-note{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;padding:10px 12px;border-radius:14px;font-size:12.5px;line-height:1.6;color:#f2d9a8;background:rgba(242,201,138,.07);box-shadow:inset 0 0 0 1px rgba(242,201,138,.22)}
+.lw-note svg.i{width:18px;height:18px;flex:none;margin-top:2px;color:#f2c98a}
+.lawc2{list-style:none;display:grid;gap:10px}
+.lw2{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);border-radius:16px;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ln);transition:transform .15s var(--ease),box-shadow .2s;--kc:#9DBEF5;--kd:#2a4f7a}
+.lw2.k-reg{--kc:#8FE0B0;--kd:#2f5d4a}.lw2.k-code{--kc:#b9c6ff;--kd:#2f3a6a}.lw2.k-con{--kc:#E9CF85;--kd:#6a4d16}.lw2.k-deka{--kc:#c9a8f5;--kd:#4a2f6a}
+.lw2:active{transform:scale(.985);box-shadow:inset 0 0 0 1.5px var(--kc)}
+@media (hover:hover){.lw2:hover{box-shadow:inset 0 0 0 1px var(--kc)}}
+.lw2-sp{position:relative;display:flex;justify-content:center;padding-top:14px;background:linear-gradient(90deg,var(--kd),color-mix(in srgb,var(--kd) 70%,#000));box-shadow:inset -3px 0 0 rgba(0,0,0,.25)}
+.lw2-sp:before,.lw2-sp:after{content:"";position:absolute;left:8px;right:8px;height:2px;background:var(--kc);opacity:.55}
+.lw2-sp:before{top:52px}.lw2-sp:after{bottom:14px}
+.lw2-sp span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px "IBM Plex Sans Thai";color:var(--kd);background:var(--kc)}
+.lw2-b{display:block;padding:12px 14px 12px 14px;min-width:0}
+.lw2-k{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--kc)}
+.lw2-k i{font-style:normal;font-weight:500;color:var(--fa)}
+.lw2 b{display:block;margin-top:4px;font-size:15px;line-height:1.5;font-weight:700;color:var(--iv)}
+.lw2 small{display:block;margin-top:2px;font-size:12px;color:var(--fa)}
+.lw2-s{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.lw2-s em{padding:2px 8px;border-radius:7px;font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;color:var(--kc);background:color-mix(in srgb,var(--kc) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kc) 30%,transparent)}
+.lw2-go{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--ln);font-size:12.5px;font-weight:600;color:var(--gd2)}
+.lw2-go svg.stk{width:20px;height:20px}
+.lw2-go>svg:last-child{width:16px;height:16px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -1565,11 +1587,10 @@ button.sm-t:active{transform:scale(.96);box-shadow:inset 0 0 0 1.5px var(--gd)}
       '<div class="accs">' +
       (qn >= 2 ? acc('a-quiz', STK.check, 'ทบทวนความรู้', qn + ' ข้อ จากคำศัพท์ในคลิป' + (best != null ? ' · ครั้งล่าสุด ' + best + '/' + qn : ''), '<div id="quiz"></div>') : '') +
       acc('a-map', STK.read, mapAnchors(present).jobs ? 'แผนที่อาชีพ' : 'คำที่โยงกัน', mapAnchors(present).jobs ? 'เลือกอาชีพ ดูว่าเกี่ยวกับเส้นทางและงานอะไร' : 'เลือกคำหลัก ดูว่าโยงกับคำไหนบ้าง', '<div id="kmap"></div>') +
-      (x.laws && x.laws.length ? acc('a-law', STK.code, isDeka ? 'ตัวบทและฎีกาที่อ้างอิง' : 'กฎหมายที่อ้างอิง', x.laws.length + ' รายการ · ' + (isDeka ? 'กฤษฎีกา · ศาลฎีกา' : 'สำนักงานคณะกรรมการกฤษฎีกา'), '<ul class="lawc">' + x.laws.map(function (l) { var L = lawInfo(l);
-        return '<li><div class="lw-h"><span class="lw-k">' + esc(L.kind) + '</span>' + (L.full !== L.doc ? '<small>' + esc(L.doc) + '</small>' : '') + '</div><b>' + esc(L.full) + (L.full !== L.doc && /พ\.ศ\./.test(L.doc) ? '' : '') + '</b>' +
-          (L.secs.length ? '<div class="lw-s">' + L.secs.map(function (s) { return '<span>ม. ' + esc(s) + '</span>'; }).join('') + '</div>' : '') +
-          '<dl>' + (L.by ? '<div><dt>ออกโดย</dt><dd>' + esc(L.by) + '</dd></div>' : '') + '<div><dt>วันตรวจตัวบท</dt><dd class="wn">ยังไม่ได้บันทึก · เช็กฉบับแก้ไขล่าสุดก่อนใช้</dd></div></dl>' +
-          '<a class="lw-a" href="/library?q=' + encodeURIComponent(L.full === 'พระราชบัญญัติ' ? L.doc : L.doc.replace(/\s*พ\.ศ\..*$/, '')) + '">' + STK.sect + 'ค้นในคลังกฎหมาย Vellum</a></li>'; }).join('') + '</ul><p class="ask-n">ชื่อและเลขมาตราตามที่อ้างในคลิป ยังไม่ได้ระบุว่าเป็นฉบับปัจจุบันหรือฉบับก่อนแก้ไข</p>') : '') +
+      (x.laws && x.laws.length ? acc('a-law', STK.code, isDeka ? 'ตัวบทและฎีกาที่อ้างอิง' : 'กฎหมายที่อ้างอิง', x.laws.length + ' รายการ · ' + (isDeka ? 'กฤษฎีกา · ศาลฎีกา' : 'สำนักงานคณะกรรมการกฤษฎีกา'), '<p class="lw-note"><svg viewBox="0 0 24 24" class="i"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M12 8v5M12 16h.01"/></svg><span>ชื่อและเลขมาตราตามที่อ้างในคลิป ยังไม่ได้บันทึกวันตรวจตัวบท และยังไม่ได้ระบุว่าเป็นฉบับปัจจุบันหรือก่อนแก้ไข ควรเช็กฉบับล่าสุดก่อนนำไปใช้</span></p><ol class="lawc2">' + x.laws.map(function (l, n) { var L = lawInfo(l), q = L.full === 'พระราชบัญญัติ' ? L.doc : L.doc.replace(/\s*พ\.ศ\..*$/, '');
+        var kc = { 'พระราชบัญญัติ': 'k-act', 'ข้อบังคับ': 'k-reg', 'ประมวลกฎหมาย': 'k-code', 'รัฐธรรมนูญ': 'k-con', 'คำพิพากษา': 'k-deka' }[L.kind] || 'k-x';
+        return '<li><a class="lw2 ' + kc + '" href="/library?q=' + encodeURIComponent(q) + '"><span class="lw2-sp"><span>' + (n + 1) + '</span></span><span class="lw2-b"><span class="lw2-k">' + esc(L.kind) + (L.by ? '<i>ออกโดย' + esc(L.by) + '</i>' : '') + '</span><b>' + esc(L.full) + '</b>' + (L.full !== L.doc ? '<small>อ้างในคลิปว่า ' + esc(L.doc) + '</small>' : '') +
+          (L.secs.length ? '<span class="lw2-s">' + L.secs.map(function (s) { return '<em>ม. ' + esc(s) + '</em>'; }).join('') + '</span>' : '') + '<span class="lw2-go">' + STK.sect + 'ค้นในคลังกฎหมาย Vellum<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></span></a></li>'; }).join('') + '</ol>') : '') +
       (log.length ? acc('a-log', STK.clock, 'บันทึกการอัปเดต', 'ล่าสุด ' + thDate(log[0][0]) + ' · ' + log.length + ' รายการ', '<ul class="gn-log">' + log.map(function (l) { return '<li><time>' + thDate(l[0]) + '</time>' + esc(l[1]) + '</li>'; }).join('') + '</ul>') : '') +
       '</div></div>';
   }
