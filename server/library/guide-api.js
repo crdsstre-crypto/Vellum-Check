@@ -459,7 +459,7 @@ export function mountGuides(app, { getUserFromRequest, isAdmin, pool }) {
     const g = readGuide(index, String(req.params.slug));
     const admin = await viewerIsAdmin(req);
     if (!g || (!visible(g) && !admin)) return sendJson(req, res, { error: 'ไม่พบคู่มือนี้' }, 404);
-    sendJson(req, res, { ...g, published: visible(g), votes: voteOut(g.slug, admin), lawChanged: audit.guides?.[g.slug]?.lawChanged || null, ...(admin ? { audit: audit.guides?.[g.slug] || null, auditAt: audit.at } : {}), isAdmin: admin });
+    sendJson(req, res, { ...g, published: visible(g), votes: voteOut(g.slug, admin), lawChanged: audit.guides?.[g.slug]?.lawChanged || null, checkedAt: VER.verified?.[g.slug] || null, ...(admin ? { audit: audit.guides?.[g.slug] || null, auditAt: audit.at } : {}), isAdmin: admin });
   });
 
   // แอดมิน: เปิด/ปิดให้คนทั่วไปอ่าน · body { slugs:[...] } หรือ { category:"..." } และ { on:true|false }
