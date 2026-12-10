@@ -13,6 +13,10 @@
   "landlord-lockout-remove-tenant-items": "2026-12-11",
   "landlord-enters-room-no-notice": "2026-12-11",
   "landlord-enter-rental-inspect-repair": "2026-12-11",
-  "tenant-painted-walls-restore": "2026-12-11"
+  "tenant-painted-walls-restore": "2026-12-11",
+  "rented-house-sold-new-owner": "2026-12-11",
+  "landlord-died-lease-heirs": "2026-12-11",
+  "roommate-rent-joint-liability": "2026-12-11",
+  "tenant-died-deposit-family": "2026-12-11"
  }
 }
