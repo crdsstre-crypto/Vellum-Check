@@ -100,8 +100,12 @@
     var d = E.run('severance', DEMO), amt = d && d.ok !== false ? E.baht(d.amount).split('.')[0] : '108,000';
     return '<section class="cx-hero"><h1>คำนวณสิทธิ<wbr>ตามกฎหมาย</h1><p>ดูว่าได้เท่าไร คิดอย่างไร และมาตราไหนรองรับ</p>' +
       '<ul class="cx-prom"><li class="is-ok">' + svg(CHECK) + 'วิธีคิดทีละขั้น</li><li>อ้างมาตราทางการ</li><li>ใช้ฟรี</li></ul></section>' +
-      '<a class="cx-fx" href="#severance" data-demo aria-label="ดูวิธีคิดตัวอย่างค่าชดเชย 108,000 บาท"><span class="cx-fx-k">' + stk('calc') + 'ตัวอย่างการคำนวณ</span>' +
-      '<span class="cx-fx-eq">18,000 ÷ 30 × 180</span><span class="cx-fx-amt">' + amt + ' <small>บาท</small></span><span class="cx-fx-n">เงินเดือน 18,000 · 4 ปี · ถูกเลิกจ้าง — แตะดูวิธีคิด</span><span class="cx-fx-sec" aria-hidden="true">ม.118</span></a>';
+      '<a class="cx-fx" href="#severance" data-demo aria-label="ตัวอย่าง ค่าชดเชยเลิกจ้าง เงินเดือน 18,000 บาท ทำงาน 4 ปี ได้อย่างน้อย ' + amt + ' บาท แตะเพื่อดูวิธีคิด">' +
+      '<span class="cx-fx-top"><span class="cx-fx-k">' + stk('calc') + '<span><b>ตัวอย่างการคำนวณ</b><small>ค่าชดเชยเมื่อถูกเลิกจ้าง · ทำงาน 4 ปี</small></span></span></span>' +
+      '<span class="cx-fx-eq" aria-hidden="true"><span class="cx-tk"><b>18,000</b><small>เงินเดือน</small></span><i>÷</i><span class="cx-tk"><b>30</b><small>วันต่อเดือน</small></span><i>×</i><span class="cx-tk is-hl"><b>180</b><small>วันตามอายุงาน</small></span></span>' +
+      '<span class="cx-fx-tot"><small>ได้อย่างน้อย</small><span class="cx-fx-amt">' + amt + '<em>บาท</em></span></span>' +
+      '<span class="cx-fx-go">ดูวิธีคิดทีละขั้น' + svg('<path d="M9.5 6 15.5 12l-6 6"/>') + '</span>' +
+      '<span class="cx-fx-sec" aria-hidden="true"><small>มาตรา</small><b>118</b></span></a>';
   }
   function home() {
     document.title = 'คำนวณสิทธิตามกฎหมาย · Vellum';
