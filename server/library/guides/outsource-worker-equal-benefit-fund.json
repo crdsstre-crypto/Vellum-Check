@@ -27,7 +27,7 @@
     "mood": "pinch+firm+shirt+shake",
     "layout": "right",
     "bubble": "talk",
-    "say": "ไม่เท่าเทียม → **ปรับ ≤ 1 แสน**"
+    "say": "ไม่เท่าเทียม → **ค่าปรับพินัย ≤ 1 แสน**"
    },
    "items": [
     {
