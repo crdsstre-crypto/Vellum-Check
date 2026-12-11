@@ -99,7 +99,11 @@
   function heroHtml() {
     var d = E.run('severance', DEMO), amt = d && d.ok !== false ? E.baht(d.amount).split('.')[0] : '108,000';
     return '<section class="cx-hero"><h1>คำนวณสิทธิ<wbr>ตามกฎหมาย</h1><p>ดูว่าได้เท่าไร คิดอย่างไร และมาตราไหนรองรับ</p>' +
-      '<ul class="cx-prom"><li class="is-ok">' + svg(CHECK) + 'วิธีคิดทีละขั้น</li><li>อ้างมาตราทางการ</li><li>ใช้ฟรี</li></ul></section>' +
+      '<ul class="cx-prom"><li class="is-ok">' + svg(CHECK) + 'วิธีคิดทีละขั้น</li><li>อ้างมาตราทางการ</li><li>ใช้ฟรี</li></ul></section>';
+  }
+  function fxHtml() {
+    var d = E.run('severance', DEMO), amt = d && d.ok !== false ? E.baht(d.amount).split('.')[0] : '108,000';
+    return '' +
       '<a class="cx-fx" href="#severance" data-demo aria-label="ตัวอย่าง ค่าชดเชยเลิกจ้าง เงินเดือน 18,000 บาท ทำงาน 4 ปี ได้อย่างน้อย ' + amt + ' บาท แตะเพื่อดูวิธีคิด">' +
       '<span class="cx-fx-top"><span class="cx-fx-k">' + stk('calc') + '<span><b>ตัวอย่างการคำนวณ</b><small>ค่าชดเชยเมื่อถูกเลิกจ้าง · ทำงาน 4 ปี</small></span></span></span>' +
       '<span class="cx-fx-eq" aria-hidden="true"><span class="cx-tk"><b>18,000</b><small>เงินเดือน</small></span><i>÷</i><span class="cx-tk"><b>30</b><small>วันต่อเดือน</small></span><i>×</i><span class="cx-tk is-hl"><b>180</b><small>วันตามอายุงาน</small></span></span>' +
@@ -109,7 +113,8 @@
   }
   function home() {
     document.title = 'คำนวณสิทธิตามกฎหมาย · Vellum';
-    app.innerHTML = '<div class="cx-home' + (homeSeen ? '' : ' is-intro') + '">' + heroHtml() + aiBoxHtml() +
+    journey = null;
+    app.innerHTML = '<div class="cx-home' + (homeSeen ? '' : ' is-intro') + '">' + heroHtml() + sitHtml() + aiBoxHtml() + fxHtml() +
       '<div class="cx-browse"><form class="cx-search" role="search" novalidate><label class="cx-sr" for="cxQ">ค้นหาเครื่องมือ</label>' + svg('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>') +
       '<input id="cxQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="ค้นหา เช่น เงินเดือน ถูกเลิกจ้าง ดอกเบี้ย" value="' + esc(q) + '"><button type="button" class="cx-q-x" aria-label="ล้างคำค้น"' + (q ? '' : ' hidden') + '>×</button></form>' +
       '<div class="cx-browse-b"></div></div>' +
@@ -132,10 +137,100 @@
     inp.addEventListener('input', function () { q = inp.value; x.hidden = !q; paint(false); });
     app.querySelector('.cx-search').addEventListener('submit', function (e) { e.preventDefault(); inp.blur(); });
     x.onclick = function () { q = ''; inp.value = ''; x.hidden = true; paint(false); inp.focus(); };
+    app.querySelectorAll('[data-sit]').forEach(function (a) {
+      a.onclick = function (e) { e.preventDefault(); startJourney(a.dataset.sit); };
+    });
     var demo = app.querySelector('[data-demo]');
     if (demo) demo.onclick = function (e) { e.preventDefault(); history.pushState(null, '', '#severance'); open('severance', DEMO, true); };
     bindAiBox();
     window.scrollTo(0, 0);
+  }
+
+  /* ---------- เกิดอะไรขึ้นกับคุณ → เส้นทางหลายเครื่องมือ ---------- */
+  var journey = null;
+  function sit(id) { for (var i = 0; i < R.situations.length; i++) if (R.situations[i].id === id) return R.situations[i]; return null; }
+  function sitHtml() {
+    return '<section class="cx-sit" aria-labelledby="cxSitH"><h2 class="cx-sh" id="cxSitH">เกิดอะไรขึ้นกับคุณ?</h2><div class="cx-sit-g">' + R.situations.map(function (x) {
+      return '<a class="cx-st" href="#' + x.tools[0] + '" data-sit="' + x.id + '">' + stk(x.stk) + '<span><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></span></a>';
+    }).join('') + '</div></section>';
+  }
+  function startJourney(id) {
+    var x = sit(id); if (!x) return;
+    journey = { sid: id, tools: x.tools.slice(), i: 0 };
+    history.pushState(null, '', '#' + x.tools[0]);
+    open(x.tools[0], x.preset || null);
+  }
+  function optOk(f, v) { return !f.opts || f.opts.some(function (o) { return o[0] === v; }); }
+  // ส่งค่าที่กรอกแล้วไปเครื่องมือถัดไป (เฉพาะช่องที่มีความหมายเดียวกัน)
+  function carry(fromId, toId, inp, res) {
+    var to = tool(toId), out = {}, x = journey && sit(journey.sid);
+    if (x && x.preset) Object.keys(x.preset).forEach(function (k) { out[k] = x.preset[k]; });
+    to.fields.forEach(function (f) {
+      if (f.type === 'rows' || inp[f.k] == null || inp[f.k] === '') return;
+      if (f.k === 'wage' && fromId === 'severance' && inp.wageType !== 'monthly') return;
+      if (optOk(f, inp[f.k])) out[f.k] = inp[f.k];
+    });
+    if (fromId === 'notice' && toId === 'severance' && inp.wage) out.wageType = 'monthly';
+    if (toId === 'courtFee' && res && !res.blocked && res.amount > 0) {
+      var claim = fromId === 'interest' ? (Number(String(inp.principal || 0).replace(/,/g, '')) + res.amount) : res.amount;
+      out.court = 'civil'; out.kind = 'money'; out.claim = String(Math.round(claim * 100) / 100);
+    }
+    return out;
+  }
+  function goJourney(i) {
+    if (!journey || i < 0 || i >= journey.tools.length) return;
+    var from = state.id, to = journey.tools[i], inp = state.resInp || visibleInp();
+    var pre = carry(from, to, inp, state.res);
+    journey.i = i;
+    history.pushState(null, '', '#' + to);
+    open(to, pre);
+  }
+  function journeyHtml() {
+    if (!journey) return '';
+    var x = sit(journey.sid);
+    return '<nav class="cx-jr" aria-label="ขั้นตอนในเรื่องนี้"><div class="cx-jr-h"><small>เรื่องของคุณ</small><b>' + esc(x.t) + '</b><button type="button" class="cx-jr-x" aria-label="ออกจากเส้นทางนี้">×</button></div><ol>' +
+      journey.tools.map(function (id, i) { var t = tool(id); return '<li class="' + (i === journey.i ? 'is-on' : i < journey.i ? 'is-done' : '') + '"><button type="button" data-jr="' + i + '"' + (i === journey.i ? ' aria-current="step"' : '') + '><i>' + (i < journey.i ? '✓' : i + 1) + '</i><span>' + esc(t.short) + '</span></button></li>'; }).join('') + '</ol></nav>';
+  }
+  function bindJourney() {
+    var n = app.querySelector('.cx-jr'); if (!n) return;
+    n.querySelector('.cx-jr-x').onclick = function () { journey = null; n.remove(); var j = app.querySelector('.cx-jnext'); if (j) j.remove(); };
+    n.querySelectorAll('[data-jr]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.jr; if (i !== journey.i) goJourney(i); }; });
+  }
+
+  /* ---------- ทำอะไรต่อ (ขั้นตอน · เอกสาร · หน่วยงาน) ---------- */
+  var RELATED = { severance: ['notice'], notice: ['severance'], interest: ['debt', 'courtFee'], debt: ['courtFee', 'interest'] };
+  var DOCS = 'vcCalcDocs1';
+  function getDocs() { try { return JSON.parse(localStorage.getItem(DOCS) || '{}'); } catch (e) { return {}; } }
+  function libQ(s) { return '/library?q=' + encodeURIComponent((s.law.replace(/ พ\.ศ\. \d+/, '')) + (s.no !== '—' && !/^ตาราง/.test(s.no) ? ' มาตรา ' + s.no.split(' ')[0].split('–')[0] : '')); }
+  function nextHtml(t, r) {
+    var n = R.next[t.id], out = '';
+    if (journey && journey.i < journey.tools.length - 1) {
+      var nt = tool(journey.tools[journey.i + 1]);
+      out += '<button type="button" class="cx-jnext" data-jnext>' + stk(nt.id) + '<span><small>ขั้นต่อไปในเรื่องนี้ (' + (journey.i + 2) + '/' + journey.tools.length + ')</small><b>' + esc(nt.name) + '</b><em>ใช้ข้อมูลที่กรอกไว้ให้ ไม่ต้องกรอกซ้ำ</em></span>' + svg('<path d="M9.5 6 15.5 12l-6 6"/>') + '</button>';
+    } else if (!journey && RELATED[t.id]) {
+      out += '<div class="cx-rel"><span>คำนวณต่อ</span>' + RELATED[t.id].map(function (id) { var x = tool(id); return '<button type="button" data-rel="' + id + '">' + stk(id) + esc(x.short) + '</button>'; }).join('') + '</div>';
+    }
+    if (!n) return out;
+    var srcs = [], seen = {};
+    n.steps.forEach(function (st) { (st.src || []).concat((st.sec || []).reduce(function (a, k) { return a.concat(R.SEC[k] ? R.SEC[k].src || [] : []); }, [])).forEach(function (x) { if (!seen[x]) { seen[x] = 1; srcs.push(R.SRC[x]); } }); });
+    var done = getDocs()[t.id] || [];
+    out += '<section class="cx-blk cx-next" aria-labelledby="cxNextH"><h3 id="cxNextH">' + stk('spark') + 'ทำอะไรต่อ</h3><p class="cx-blkh">ขั้นตอนตามกฎหมายและหน่วยงานที่ช่วยได้</p>' +
+      '<ol class="cx-nx">' + n.steps.map(function (st) {
+        return '<li><b>' + esc(st.t) + '</b><p>' + esc(st.d) + '</p>' + ((st.sec || []).length ? '<span class="cx-nsec">' + st.sec.map(function (k) { var s = R.SEC[k]; return s ? '<a href="' + esc(libQ(s)) + '">' + (s.no === '—' ? esc(s.law) : 'ม.' + esc(s.no)) + ' <small>' + esc(s.law.replace(/ พ\.ศ\. \d+/, '').replace('พระราชบัญญัติ', 'พ.ร.บ.')) + '</small></a>' : ''; }).join('') + '</span>' : '') + '</li>';
+      }).join('') + '</ol>' +
+      (n.docs && n.docs.length ? '<div class="cx-docs"><h4>เอกสารที่ควรเตรียม <small data-docn></small></h4><ul>' + n.docs.map(function (d, i) { return '<li><label><input type="checkbox" data-doc="' + i + '"' + (done[i] ? ' checked' : '') + '><span>' + esc(d) + '</span></label></li>'; }).join('') + '</ul></div>' : '') +
+      '<div class="cx-calls"><h4>ติดต่อขอความช่วยเหลือ</h4><div>' + n.call.map(function (k) { var c = R.CALL[k]; return c.tel ? '<a class="cx-call" href="tel:' + c.tel + '"><b>' + c.tel + '</b><span>' + esc(c.n) + '</span></a>' : '<a class="cx-call is-web" href="' + esc(c.url) + '" target="_blank" rel="noopener"><b>' + esc(c.label) + '</b><span>' + esc(c.n) + '</span></a>'; }).join('') + '</div></div>' +
+      '<details class="cx-nsrc"><summary>ที่มาของข้อมูลส่วนนี้ · ตรวจล่าสุด ' + thDateISO(R.nextVerified) + '</summary><ul>' + srcs.map(function (o) { return '<li><a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + esc(o.name) + ' ↗</a></li>'; }).join('') + '</ul></details></section>';
+    return out;
+  }
+  function bindNext(out, t) {
+    var j = out.querySelector('[data-jnext]'); if (j) j.onclick = function () { goJourney(journey.i + 1); };
+    out.querySelectorAll('[data-rel]').forEach(function (b) { b.onclick = function () { var to = b.dataset.rel, pre = carry(state.id, to, state.resInp || visibleInp(), state.res); history.pushState(null, '', '#' + to); open(to, pre); }; });
+    var box = out.querySelector('.cx-docs'); if (!box) return;
+    var cnt = box.querySelector('[data-docn]');
+    function paint() { var c = box.querySelectorAll('[data-doc]'), k = 0; c.forEach(function (x) { if (x.checked) k++; }); cnt.textContent = k + '/' + c.length; }
+    box.querySelectorAll('[data-doc]').forEach(function (c) { c.onchange = function () { var all = getDocs(), a = all[t.id] || []; a[+c.dataset.doc] = c.checked; all[t.id] = a; try { localStorage.setItem(DOCS, JSON.stringify(all)); } catch (e) {} paint(); }; });
+    paint();
   }
 
   /* ---------- AI: เล่าสถานการณ์ → กรอกช่องให้ (ฟรีจำกัดครั้งต่อวัน · AI ไม่คำนวณ) ---------- */
@@ -285,10 +380,11 @@
     t.fields.forEach(function (f) { if (f.def != null) inp[f.k] = f.def; });
     if (preset) Object.keys(preset).forEach(function (k) { inp[k] = Array.isArray(preset[k]) ? preset[k].map(function (r) { return { date: r.date, amount: r.amount }; }) : preset[k]; });
     state = { id: id, inp: inp, res: null, ai: ai || null };
+    if (journey) { var ji = journey.tools.indexOf(id); if (ji < 0) journey = null; else journey.i = ji; }
     if (cmp && cmp.tool !== id) cmp = null;
     var cat = R.cats.filter(function (c) { return c.id === t.cat; })[0];
     app.innerHTML =
-      '<a class="cx-back" href="#">' + svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>') + 'เครื่องมือทั้งหมด</a>' +
+      '<a class="cx-back" href="#">' + svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>') + 'เครื่องมือทั้งหมด</a>' + journeyHtml() +
       '<section class="cx-head"><span class="cx-ic big is-stk">' + stk(id) + '</span><div><small>' + esc(cat.name) + '</small><h1>' + esc(t.name) + '</h1><p>' + esc(t.desc) + '</p></div></section>' +
       (ai ? aiBannerHtml(t, ai) : '') + cmpBarHtml() +
       '<form class="cx-form" novalidate><div class="cx-form-fields"></div><button type="submit" class="cx-calc">คำนวณ</button><p class="cx-formnote">ข้อมูลที่กรอกอยู่ในเครื่องนี้เท่านั้น</p></form>' +
@@ -296,7 +392,7 @@
     renderForm();
     app.querySelector('.cx-form').addEventListener('submit', function (e) { e.preventDefault(); calc(true); });
     window.scrollTo(0, 0);
-    bindCmpBar();
+    bindCmpBar(); bindJourney();
     if (presetRes) calc(false);
     else if (ai) {   // ช่องที่ยังขาด ทำเครื่องหมายให้เห็นเลย (ไม่คำนวณจนกว่าผู้ใช้จะตรวจและกด)
       var miss = E.run(id, visibleInp()); if (miss.ask) flagAsk(miss.ask, 'ยังไม่พบในข้อความ กรอกเพิ่ม');
@@ -370,7 +466,7 @@
     return '<section class="cx-res" tabindex="-1">' +
       '<div class="cx-sum"><small>' + esc(r.headline) + '</small><p class="cx-amt"><span class="cx-cur">฿</span>' + amt[0] + '<span class="cx-dec">.' + amt[1] + '</span></p><p class="cx-sub">' + esc(r.sub) + '</p>' + parts +
       '<div class="cx-acts"><button type="button" class="cx-act" data-act="copy">' + svg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>') + 'คัดลอกผล</button><button type="button" class="cx-act" data-act="save">' + svg('<path d="M6 4h12v16l-6-4-6 4z"/>') + '<span>บันทึก</span></button><button type="button" class="cx-act" data-act="cmp">' + svg('<path d="M7 4v16M17 4v16M3.5 8H10.5M13.5 16h7"/>') + '<span>เทียบกรณี</span></button></div></div>' +
-      whatIfHtml(t) +
+      nextHtml(t, r) + whatIfHtml(t) +
       (r.used && r.used.length ? '<div class="cx-blk"><h3>ข้อมูลที่ใช้คำนวณ</h3><dl class="cx-used">' + r.used.map(function (u) { return '<div><dt>' + esc(u[0]) + '</dt><dd>' + esc(u[1]) + '</dd></div>'; }).join('') + '</dl></div>' : '') +
       '<div class="cx-blk"><h3>สูตรที่ใช้</h3><p class="cx-formula">' + esc(r.formula) + '</p></div>' +
       '<div class="cx-blk"><h3>วิธีคิดทีละขั้น</h3>' + stepsHtml(r.steps) + '</div>' + table +
@@ -380,7 +476,7 @@
       askHtml() + '</section>';
   }
   function blockedHtml(r, t) {
-    return '<section class="cx-res is-block" tabindex="-1"><div class="cx-sum"><small>ผลตามเงื่อนไขกฎหมาย</small><p class="cx-blk-t">ยังคำนวณเป็นจำนวนเงินไม่ได้</p><p class="cx-why">' + esc(r.reason) + '</p></div>' +
+    return '<section class="cx-res is-block" tabindex="-1"><div class="cx-sum"><small>ผลตามเงื่อนไขกฎหมาย</small><p class="cx-blk-t">ยังคำนวณเป็นจำนวนเงินไม่ได้</p><p class="cx-why">' + esc(r.reason) + '</p></div>' + nextHtml(t, r) +
       '<div class="cx-blk"><h3>มาตราที่เกี่ยวข้อง</h3>' + secHtml(r.sec) + '</div>' +
       '<div class="cx-blk cx-ref"><h3>แหล่งอ้างอิง</h3><ul>' + srcList(r.sec) + '</ul><p class="cx-ver">ตรวจหลักเกณฑ์กับแหล่งทางการล่าสุด ' + thDateISO(t.verified) + '</p></div>' + askHtml() + '</section>';
   }
@@ -390,6 +486,7 @@
     L.push('สูตร: ' + r.formula, '', 'วิธีคิด');
     r.steps.forEach(function (s, i) { L.push((i + 1) + '. ' + s.t + ': ' + s.d.replace(/\n/g, ' / ')); });
     L.push('', 'มาตราที่เกี่ยวข้อง: ' + r.sec.map(function (k) { var s = R.SEC[k]; return s ? (s.no !== '—' ? 'ม.' + s.no + ' ' : '') + s.law : ''; }).join(' · '));
+    var nx = R.next[t.id]; if (nx) { L.push('', 'ทำอะไรต่อ'); nx.steps.forEach(function (st, i) { L.push((i + 1) + '. ' + st.t); }); L.push('ติดต่อ: ' + nx.call.map(function (k) { var c = R.CALL[k]; return c.tel ? c.n + ' ' + c.tel : c.label; }).join(' · ')); }
     L.push('ผลคำนวณเบื้องต้น ไม่ใช่คำปรึกษาทางกฎหมาย · ' + location.origin + '/calc/#' + t.id);
     return L.join('\n');
   }
@@ -409,7 +506,7 @@
       app.querySelector('.cx-cmpbar').scrollIntoView({ behavior: 'smooth', block: 'center' });
       toast('ตั้งเป็นกรณี A แล้ว แก้ตัวเลขแล้วกดคำนวณเพื่อเทียบ');
     };
-    bindWhatIf(out, r, t); bindAsk(out, r, t);
+    bindWhatIf(out, r, t); bindAsk(out, r, t); bindNext(out, t);
     if (save) { paintSave(); save.onclick = function () { var h = getH(); h.forEach(function (x) { if (x.id === state.hid) x.saved = !x.saved; }); setH(h); paintSave(); toast(save.classList.contains('is-on') ? 'บันทึกไว้ในประวัติแล้ว' : 'เอาออกจากรายการที่บันทึกแล้ว'); }; }
   }
 
