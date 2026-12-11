@@ -36,25 +36,60 @@
   function updHistN() { var n = getH().length, b = document.getElementById('cxHistN'); b.hidden = !n; b.textContent = n; }
 
   /* ---------- หน้าแรก: รายการเครื่องมือ ---------- */
-  var curCat = 'all';
+  var curCat = 'all', homeSeen = false, homeInd = null, homeResize = false;
+  var DEMO = { reason: 'dismissed', wageType: 'monthly', wage: '18000', tMode: 'length', years: '4', months: '0' };
+  function cardHtml(t, i) {
+    return '<a class="cx-card" href="#' + t.id + '" data-tool="' + t.id + '" style="--i:' + i + '"><span class="cx-ic">' + svg(ICON[t.id]) + '</span><span class="cx-ct"><b>' + esc(t.name) + '</b><span>' + esc(t.desc) + '</span><em>' + svg('<path d="M5 12.5l4 4L19 7"/>') + 'ตรวจหลักเกณฑ์ ' + thDateISO(t.verified) + '</em></span><span class="cx-go" aria-hidden="true">' + svg('<path d="M9.5 6 15.5 12l-6 6"/>') + '</span></a>';
+  }
+  function groupsHtml() {
+    var n = 0;
+    return R.cats.filter(function (c) { return curCat === 'all' || curCat === c.id; }).map(function (c) {
+      var list = R.tools.filter(function (t) { return t.cat === c.id; });
+      return '<section class="cx-grp"><header class="cx-grp-h"><h2>' + esc(c.name) + '</h2><small>อ้างอิง ' + esc(c.law) + '</small></header><div class="cx-list">' +
+        list.map(function (t) { return cardHtml(t, n++); }).join('') + '</div></section>';
+    }).join('');
+  }
+  function heroHtml() {
+    var d = E.run('severance', DEMO), amt = d && d.ok !== false ? E.baht(d.amount).split('.')[0] : '108,000';
+    return '<section class="cx-hero"><svg class="cx-hero-mark" viewBox="0 0 120 160" aria-hidden="true"><path d="M78 30c-6-9-16-13-28-13-17 0-28 9-28 22 0 30 62 22 62 52 0 9-6 16-15 20M42 130c6 9 16 13 28 13 17 0 28-9 28-22 0-30-62-22-62-52 0-9 6-16 15-20"/></svg>' +
+      '<h1>คำนวณสิทธิ<br><span>ตามกฎหมาย</span></h1><p>กรอกตัวเลขของคุณ แล้วดูว่าได้เท่าไร คิดอย่างไร และมาตราไหนรองรับ</p>' +
+      '<a class="cx-slip" href="#severance" data-demo><span class="cx-slip-k">ตัวอย่าง · เงินเดือน 18,000 ทำงาน 4 ปี ถูกเลิกจ้าง</span><span class="cx-slip-eq"><span>18,000 ÷ 30 × 180 วัน</span><b>= ฿' + amt + '</b></span><span class="cx-slip-sec">ม.118</span></a>' +
+      '<ul class="cx-prom"><li>' + svg('<path d="M5 12l4.5 4.5L19 7"/>') + 'วิธีคิดทีละขั้น</li><li>' + svg('<path d="M5 12l4.5 4.5L19 7"/>') + 'อ้างมาตราและแหล่งทางการ</li><li>' + svg('<path d="M5 12l4.5 4.5L19 7"/>') + 'ฟรี ไม่ต้องเข้าสู่ระบบ</li></ul></section>';
+  }
   function home() {
     document.title = 'คำนวณสิทธิตามกฎหมาย · Vellum';
-    var chips = '<button type="button" class="cx-chip' + (curCat === 'all' ? ' is-on' : '') + '" data-cat="all">ทั้งหมด</button>' +
-      R.cats.map(function (c) { return '<button type="button" class="cx-chip' + (curCat === c.id ? ' is-on' : '') + '" data-cat="' + c.id + '">' + svg(CAT_IC[c.id]) + esc(c.name) + '</button>'; }).join('');
-    var groups = R.cats.filter(function (c) { return curCat === 'all' || curCat === c.id; }).map(function (c) {
-      var list = R.tools.filter(function (t) { return t.cat === c.id; });
-      return '<section class="cx-grp"><h2 class="cx-grp-h"><span>' + esc(c.name) + '</span><small>อ้างอิง ' + esc(c.law) + '</small></h2><div class="cx-list">' +
-        list.map(function (t) {
-          return '<a class="cx-card" href="#' + t.id + '" data-tool="' + t.id + '"><span class="cx-ic">' + svg(ICON[t.id]) + '</span><span class="cx-ct"><b>' + esc(t.name) + '</b><span>' + esc(t.desc) + '</span><em>ตรวจหลักเกณฑ์ล่าสุด ' + thDateISO(t.verified) + '</em></span><span class="cx-go" aria-hidden="true">›</span></a>';
-        }).join('') + '</div></section>';
-    }).join('');
-    app.innerHTML =
-      '<section class="cx-hero"><h1>คำนวณสิทธิ<br>ตามกฎหมาย</h1><p>กรอกตัวเลขของคุณ แล้วดูว่าได้เท่าไร คิดมาอย่างไร และมาตราไหนรองรับ</p>' +
-      '<ul class="cx-prom"><li>' + svg('<path d="M5 12l4.5 4.5L19 7"/>') + 'แสดงวิธีคิดทีละขั้น</li><li>' + svg('<path d="M5 12l4.5 4.5L19 7"/>') + 'อ้างมาตราและแหล่งทางการ</li><li>' + svg('<path d="M5 12l4.5 4.5L19 7"/>') + 'ฟรี ไม่ต้องเข้าสู่ระบบ</li></ul></section>' +
-      aiBoxHtml() +
-      '<nav class="cx-chips" aria-label="หมวดกฎหมาย">' + chips + '</nav>' + groups +
-      '<p class="cx-soon">เครื่องมือจะเพิ่มทีละเรื่อง เฉพาะเรื่องที่ตรวจสูตรกับแหล่งทางการแล้ว</p>';
-    app.querySelectorAll('[data-cat]').forEach(function (b) { b.onclick = function () { curCat = b.dataset.cat; home(); }; });
+    var all = R.tools.length;
+    var chips = '<button type="button" class="cx-chip' + (curCat === 'all' ? ' is-on' : '') + '" data-cat="all" aria-pressed="' + (curCat === 'all') + '"><span>ทั้งหมด</span><i>' + all + '</i></button>' +
+      R.cats.map(function (c) { var k = R.tools.filter(function (t) { return t.cat === c.id; }).length; return '<button type="button" class="cx-chip' + (curCat === c.id ? ' is-on' : '') + '" data-cat="' + c.id + '" aria-pressed="' + (curCat === c.id) + '">' + svg(CAT_IC[c.id]) + '<span>' + esc(c.name) + '</span><i>' + k + '</i></button>'; }).join('');
+    app.innerHTML = '<div class="cx-home' + (homeSeen ? '' : ' is-intro') + '">' + heroHtml() + aiBoxHtml() +
+      '<nav class="cx-chips" aria-label="หมวดกฎหมาย"><div class="cx-chips-in"><span class="cx-chip-ind" aria-hidden="true"></span>' + chips + '</div></nav>' +
+      '<div class="cx-groups">' + groupsHtml() + '</div>' +
+      '<p class="cx-soon">เครื่องมือจะเพิ่มทีละเรื่อง เฉพาะเรื่องที่ตรวจสูตรกับแหล่งทางการแล้ว</p></div>';
+    homeSeen = true;
+    var track = app.querySelector('.cx-chips-in'), ind = app.querySelector('.cx-chip-ind');
+    function moveInd(anim) {
+      var on = track.querySelector('.is-on'); if (!on) return;
+      if (!anim) ind.style.transition = 'none';
+      ind.style.width = on.offsetWidth + 'px'; ind.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+      if (!anim) { ind.offsetWidth; ind.style.transition = ''; }
+    }
+    moveInd(false); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveInd(false); });
+    homeInd = moveInd;
+    if (!homeResize) { homeResize = true; window.addEventListener('resize', function () { var i = app.querySelector('.cx-chip-ind'); if (i && homeInd) homeInd(false); }); }
+    app.querySelectorAll('[data-cat]').forEach(function (b) {
+      b.onclick = function () {
+        if (curCat === b.dataset.cat) return;
+        curCat = b.dataset.cat;
+        track.querySelectorAll('.cx-chip').forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+        moveInd(true);
+        var nav = app.querySelector('.cx-chips'), sx = b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2;
+        nav.scrollTo({ left: sx, behavior: 'smooth' });
+        var g = app.querySelector('.cx-groups'); g.innerHTML = groupsHtml(); g.classList.remove('is-swap'); g.offsetWidth; g.classList.add('is-swap');
+        var top = nav.getBoundingClientRect().top; if (top < 0 || top > innerHeight * .6) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+    });
+    var demo = app.querySelector('[data-demo]');
+    if (demo) demo.onclick = function (e) { e.preventDefault(); history.pushState(null, '', '#severance'); open('severance', DEMO, true); };
     bindAiBox();
     window.scrollTo(0, 0);
   }
@@ -67,16 +102,29 @@
   }
   function leftTxt() { return aiLeft == null ? '' : aiLeft > 0 ? 'วันนี้ใช้ได้อีก ' + aiLeft + ' ครั้ง' : 'วันนี้ใช้ครบแล้ว พรุ่งนี้ใช้ได้อีก'; }
   function paintLeft() { app.querySelectorAll('[data-ai-left]').forEach(function (x) { x.textContent = leftTxt(); }); }
+  var AI_EX = [
+    ['ถูกเลิกจ้าง', 'ได้เงินเดือน 18,000 บาท ทำงานมา 4 ปี เพิ่งถูกเลิกจ้างโดยไม่มีความผิด ได้ค่าชดเชยเท่าไร'],
+    ['ค่าโอที', 'เงินเดือน 15,000 บาท เดือนนี้ทำโอทีวันทำงาน 10 ชั่วโมง ต้องได้ค่าล่วงเวลาเท่าไร'],
+    ['ภาษีเงินเดือน', 'เงินเดือน 50,000 บาท ทั้งปีไม่มีรายได้อื่น ต้องเสียภาษีเงินได้ปีละเท่าไร'],
+    ['ค่าขึ้นศาล', 'จะฟ้องเรียกเงินคืน 1,000,000 บาท ต้องเสียค่าขึ้นศาลเท่าไร']
+  ];
   function aiBoxHtml() {
-    return '<section class="cx-ai" aria-labelledby="cxAiH"><div class="cx-ai-h"><span class="cx-ai-ic">' + svg('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9h7M8.5 12h4.5"/>') + '</span><div><h2 id="cxAiH">ไม่รู้จะใช้เครื่องมือไหน เล่ามาได้เลย</h2><p>AI จะเลือกเครื่องมือและกรอกตัวเลขที่คุณพิมพ์ให้ ส่วนการคำนวณทำด้วยสูตรตามกฎหมายเหมือนเดิม</p></div></div>' +
-      '<form class="cx-ai-f" novalidate><label class="cx-sr" for="cxAiT">เล่าสถานการณ์ของคุณ</label><textarea id="cxAiT" maxlength="600" rows="3" placeholder="เช่น ได้เงินเดือน 18,000 บาท ทำงานมา 4 ปี เพิ่งถูกเลิกจ้างโดยไม่มีความผิด">' + esc(aiDraft) + '</textarea>' +
-      '<div class="cx-ai-row"><span class="cx-ai-n"><b>' + aiDraft.length + '</b>/600</span><button type="submit" class="cx-ai-go">' + svg('<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/>') + '<span>ให้ AI ช่วยกรอก</span></button></div>' +
-      '<p class="cx-ai-note">AI ดึงเฉพาะข้อมูลที่คุณพิมพ์ ไม่เดาและไม่คำนวณ · ไม่ใช่คำปรึกษาทางกฎหมาย · <span data-ai-left>' + leftTxt() + '</span></p><div class="cx-ai-out" aria-live="polite"></div></form></section>';
+    return '<section class="cx-ai" aria-labelledby="cxAiH"><div class="cx-ai-glow" aria-hidden="true"></div>' +
+      '<div class="cx-ai-h"><span class="cx-ai-ic" aria-hidden="true"><b>§</b>' + svg('<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/>', 'cx-ai-spark') + '</span><div><h2 id="cxAiH">เล่าสถานการณ์ แล้วให้ AI กรอกให้</h2><p>ไม่รู้ว่าต้องใช้เครื่องมือไหนก็เล่ามาได้ AI ดึงตัวเลขจากข้อความ แล้วคำนวณด้วยสูตรตามกฎหมาย</p></div></div>' +
+      '<form class="cx-ai-f" novalidate><div class="cx-ai-box"><label class="cx-sr" for="cxAiT">เล่าสถานการณ์ของคุณ</label><textarea id="cxAiT" maxlength="600" rows="3" placeholder="เช่น ได้เงินเดือน 18,000 บาท ทำงานมา 4 ปี เพิ่งถูกเลิกจ้างโดยไม่มีความผิด">' + esc(aiDraft) + '</textarea>' +
+      '<div class="cx-ai-row"><span class="cx-ai-n" aria-label="จำนวนตัวอักษร"><b>' + aiDraft.length + '</b>/600</span><button type="submit" class="cx-ai-go">' + svg('<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/>') + '<span>ให้ AI ช่วยกรอก</span></button></div></div>' +
+      '<div class="cx-ai-ex"><span>ลองตัวอย่าง</span><div>' + AI_EX.map(function (x, i) { return '<button type="button" data-ex="' + i + '">' + esc(x[0]) + '</button>'; }).join('') + '</div></div>' +
+      '<p class="cx-ai-note">' + svg('<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>') + '<span>AI ดึงเฉพาะข้อมูลที่คุณพิมพ์ ไม่เดาและไม่คำนวณ · ไม่ใช่คำปรึกษาทางกฎหมาย<em data-ai-left>' + leftTxt() + '</em></span></p><div class="cx-ai-out" aria-live="polite"></div></form></section>';
   }
   function bindAiBox() {
     var f = app.querySelector('.cx-ai-f'); if (!f) return;
     var ta = f.querySelector('textarea'), n = f.querySelector('.cx-ai-n b'), out = f.querySelector('.cx-ai-out'), go = f.querySelector('.cx-ai-go');
     ta.addEventListener('input', function () { aiDraft = ta.value; n.textContent = ta.value.length; out.innerHTML = ''; });
+    f.querySelectorAll('[data-ex]').forEach(function (b) { b.onclick = function () {
+      ta.value = aiDraft = AI_EX[+b.dataset.ex][1]; n.textContent = ta.value.length; out.innerHTML = '';
+      var box = f.querySelector('.cx-ai-box'); box.classList.remove('is-fill'); box.offsetWidth; box.classList.add('is-fill');
+      ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length);
+    }; });
     if (aiLeft == null) api('quota').then(function (j) { aiLeft = j.left; paintLeft(); }, function () {});
     f.addEventListener('submit', function (e) {
       e.preventDefault();
