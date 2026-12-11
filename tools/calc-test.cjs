@@ -1,0 +1,65 @@
+// ชุดทดสอบ Vellum Legal Calculator: node tools/calc-test.cjs
+// ตัวเลขคาดหวังคิดด้วยมือจากตัวบท (พ.ร.บ.คุ้มครองแรงงาน, ประมวลรัษฎากร, ป.พ.พ.) และตัวอย่างของกรมสรรพากร
+const E = require('../public/calc/engine.js');
+let pass = 0, fail = 0;
+function eq(name, got, want) {
+  const ok = typeof want === 'number' ? Math.abs(got - want) < 0.005 : got === want;
+  if (ok) pass++; else { fail++; console.log('✗', name, 'got', got, 'want', want); }
+}
+const run = (id, x) => E.run(id, x);
+
+// --- อายุงาน ---
+const T = E._t;
+let t = T.tenure(T.d('2025-01-01'), T.d('2025-04-30')); eq('tenure 120 days', t.days, 120);
+t = T.tenure(T.d('2021-03-15'), T.d('2024-03-14')); eq('tenure exactly 3y', t.y, 3);
+t = T.tenure(T.d('2021-03-15'), T.d('2024-03-13')); eq('tenure 1 day short of 3y', t.y, 2);
+
+// --- ค่าชดเชย ---
+eq('sev 18000 x 4y = 180d', run('severance', { reason: 'dismissed', wageType: 'monthly', wage: '18000', start: '2021-01-01', last: '2025-01-01' }).amount, 108000);
+eq('sev 119 days none', run('severance', { reason: 'dismissed', wageType: 'monthly', wage: '15000', start: '2025-01-01', last: '2025-04-29' }).blocked, true);
+eq('sev 120 days = 30d', run('severance', { reason: 'dismissed', wageType: 'monthly', wage: '15000', start: '2025-01-01', last: '2025-04-30' }).amount, 15000);
+eq('sev 20y = 400d daily', run('severance', { reason: 'retire', wageType: 'daily', wage: '400', start: '2000-06-01', last: '2020-05-31' }).amount, 160000);
+eq('sev 19y364d = 300d', run('severance', { reason: 'dismissed', wageType: 'daily', wage: '400', start: '2000-06-01', last: '2020-05-30' }).amount, 120000);
+eq('sev resign blocked', run('severance', { reason: 'resign', wageType: 'monthly', wage: '20000', start: '2015-01-01', last: '2025-01-01' }).blocked, true);
+eq('sev missing asks', run('severance', { reason: 'dismissed' }).ask.join(','), 'wage,start,last');
+
+// --- ค่าบอกกล่าว: เงินเดือน 30,000 จ่ายสิ้นเดือน ให้ออก 15 พ.ค. ไม่บอก → มีผล 30 มิ.ย.
+let n = run('notice', { reason: 'dismissed', wage: '30000', payDay: 'end', leave: '2025-05-15', gave: 'no' });
+// 15–31 พ.ค. = 17 วัน × 1000 = 17,000 + มิ.ย. เต็ม 30,000
+eq('notice mid-month', n.amount, 47000);
+// ให้ออกวันที่ 1 มิ.ย. → กำหนดจ่ายแรก 30 มิ.ย. มีผล 31 ก.ค. → มิ.ย. เต็ม + ก.ค. เต็ม
+eq('notice day1', run('notice', { reason: 'dismissed', wage: '30000', payDay: 'end', leave: '2025-06-01', gave: 'no' }).amount, 60000);
+// บอกเป็นหนังสือ 31 พ.ค. (วันจ่าย) มีผล 30 มิ.ย. ให้ออก 1 ก.ค. → 0
+eq('notice proper', run('notice', { reason: 'dismissed', wage: '30000', payDay: 'end', leave: '2025-07-01', gave: 'yes', noticeDate: '2025-05-31' }).amount, 0);
+// บอก 31 พ.ค. แต่ให้ออก 16 มิ.ย. → 16–30 มิ.ย. = 15 วัน × 1000
+eq('notice partial', run('notice', { reason: 'dismissed', wage: '30000', payDay: 'end', leave: '2025-06-16', gave: 'yes', noticeDate: '2025-05-31' }).amount, 15000);
+// จ่ายทุกวันที่ 25: ให้ออก 26 พ.ค. → จ่ายแรก 25 มิ.ย. มีผล 25 ก.ค. → 26 พ.ค.–25 มิ.ย. เต็ม + 26 มิ.ย.–25 ก.ค. เต็ม
+eq('notice payday 25', run('notice', { reason: 'dismissed', wage: '30000', payDay: '25', leave: '2025-05-26', gave: 'no' }).amount, 60000);
+eq('notice misconduct blocked', run('notice', { reason: 'misconduct', wage: '30000', payDay: 'end', leave: '2025-05-15', gave: 'no' }).blocked, true);
+
+// --- OT: เงินเดือน 15,000, 8 ชม. → 62.5/ชม.; OT 10 ชม. = 937.50
+eq('ot monthly', run('overtime', { wageType: 'monthly', wage: '15000', hoursPerDay: '8', otWorkday: '10' }).amount, 937.5);
+// รายวัน 400/8 = 50; วันหยุดไม่ได้ค่าจ้าง 8 ชม. ×2 = 800; OT วันหยุด 2 ชม. ×3 = 300
+eq('ot daily holiday', run('overtime', { wageType: 'daily', wage: '400', hoursPerDay: '8', holidayHours: '8', holidayPaid: 'no', otHoliday: '2' }).amount, 1100);
+eq('ot holiday paid 1x', run('overtime', { wageType: 'monthly', wage: '24000', hoursPerDay: '8', holidayHours: '8', holidayPaid: 'yes' }).amount, 800);
+eq('ot needs holidayPaid', run('overtime', { wageType: 'monthly', wage: '24000', hoursPerDay: '8', holidayHours: '8' }).ask.join(), 'holidayPaid');
+
+// --- ภาษี: ตัวอย่างไทยรัฐ/สรรพากร เงินเดือน 50,000 → สุทธิ 440,000 → 21,500
+eq('tax 50k', run('incomeTax', { mode: 'salary', monthly: '50000', months: '12' }).amount, 21500);
+eq('tax net 150000', run('incomeTax', { mode: 'net', net: '150000' }).amount, 0);
+eq('tax net 1,000,000', run('incomeTax', { mode: 'net', net: '1000000' }).amount, 115000);
+eq('tax net 6,000,000', run('incomeTax', { mode: 'net', net: '6000000' }).amount, 1615000);
+eq('tax low salary', run('incomeTax', { mode: 'salary', monthly: '15000', months: '12' }).amount, 0);
+
+// --- ดอกเบี้ย ---
+// ผิดนัด 100,000 ตั้งแต่ 1 ม.ค. 2025 ถึง 1 ม.ค. 2026 (365 วัน) 5% = 5,000
+eq('int default new', run('interest', { mode: 'default', principal: '100000', from: '2025-01-01', to: '2026-01-01' }).amount, 5000);
+// คร่อมวันเปลี่ยน: 1 เม.ย. 2564 – 11 เม.ย. 2564 = 10 วัน @7.5% ; 11 เม.ย. – 21 เม.ย. = 10 วัน @5%
+eq('int default split', run('interest', { mode: 'default', principal: '365000', from: '2021-04-01', to: '2021-04-21' }).amount, 365000 * 0.075 * 10 / 365 + 365000 * 0.05 * 10 / 365);
+eq('int contract cap 15', run('interest', { mode: 'contract', principal: '100000', rate: '24', lender: 'person', from: '2025-01-01', to: '2026-01-01' }).amount, 15000);
+eq('int contract bank', run('interest', { mode: 'contract', principal: '100000', rate: '24', lender: 'bank', from: '2025-01-01', to: '2026-01-01' }).amount, 24000);
+eq('int unspecified 3%', run('interest', { mode: 'unspecified', principal: '100000', from: '2025-01-01', to: '2026-01-01' }).amount, 3000);
+eq('int bad dates', run('interest', { mode: 'default', principal: '100', from: '2025-02-30', to: '2026-01-01' }).ask.join(), 'from');
+
+console.log(`\n${pass} ผ่าน · ${fail} ไม่ผ่าน`);
+process.exit(fail ? 1 : 0);

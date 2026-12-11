@@ -6804,3 +6804,4 @@ html body .vts.vts.vts .vts-p.vts-p{overflow-x:hidden !important;overflow-y:auto
    แยกปุ่มเป็นเลเยอร์ของตัวเอง ให้วาดใหม่เฉพาะกรอบเล็ก ๆ ของน้องม้วน (หน้าตาเหมือนเดิม) */
 html body .vhp-fab{will-change:transform;isolation:isolate}
 html body .vhp-fab .vhp-fab-m{contain:layout style}
+/* แผ่นเครื่องมือ: สติกเกอร์การ์ด "คำนวณสิทธิตามกฎหมาย" ในธีมปีใหม่ (เครื่องคิดเลขกรมดาวทอง) และธีมฝนตก (เครื่องคิดเลขหยดน้ำ) */

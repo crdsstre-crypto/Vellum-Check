@@ -88,6 +88,13 @@
       acts: function () { return [[loggedIn() ? 'เปิดภาพรวม' : 'เข้าสู่ระบบเพื่อดู', 'p', openHistory]]; }
     },
     {
+      id: 'calc', c: '#ff8b3d', ic: '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8 11h2M12 11h2M8 14.5h2M12 14.5h2M8 18h2M12 18h2M16 11v7"/>',
+      name: 'คำนวณสิทธิตามกฎหมาย', tag: 'ฟรี · ไม่ต้องเข้าสู่ระบบ',
+      desc: 'คำนวณค่าชดเชยเลิกจ้าง ค่าบอกกล่าวล่วงหน้า OT ภาษีเงินเดือน และดอกเบี้ย พร้อมวิธีคิดทีละขั้นและมาตราที่รองรับ',
+      pts: ['แสดงสูตรและวิธีคิดทีละขั้น', 'อ้างมาตราและแหล่งทางการทุกเครื่องมือ', 'บันทึกผลไว้ดูทีหลังในเครื่องนี้'],
+      acts: [['เปิดเครื่องคำนวณ', 'p', function () { location.href = '/calc/'; }]]
+    },
+    {
       id: 'library', c: '#f0a35c', ic: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5"/>',
       name: 'คลังกฎหมาย', tag: 'ฟรี · ไม่ต้องเข้าสู่ระบบ',
       desc: 'อ่านกฎหมายไทยฉบับเต็มทีละมาตรา เช่น ป.พ.พ. คุ้มครองผู้บริโภค คุ้มครองแรงงาน พร้อมสารบัญและแหล่งที่มาของทุกฉบับ',
@@ -192,7 +199,7 @@
     var GH = { th: ['ใช้ได้เลย', 'ใช้กับผลตรวจของคุณ'], en: ['Use right away', 'Works with your results'], zh: ['立即可用', '配合你的检查结果'] }[L] || ['ใช้ได้เลย', 'ใช้กับผลตรวจของคุณ'];
     var html = '<div class="vct-gh" data-g="1">' + esc(GH[0]) + '</div><div class="vct-gh" data-g="2">' + esc(GH[1]) + '</div>' + TOOLS.map(function (t) {
       var A = typeof t.acts === 'function' ? t.acts() : t.acts;
-      return '<section class="vct-it' + (L === 'th' && t.ben ? ' has-x2' : '') + '" style="--c:' + t.c + '" data-tool="' + t.id + '" data-g="' + (t.id === 'compare' || t.id === 'checklist' || t.id === 'library' ? 1 : 2) + '"><div class="vct-ih"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + t.ic + '</svg></span><div><b>' + esc(t.name) + '</b><em>' + esc(typeof t.tag === 'function' ? t.tag() : t.tag) + '</em></div></div>' +
+      return '<section class="vct-it' + (L === 'th' && t.ben ? ' has-x2' : '') + '" style="--c:' + t.c + '" data-tool="' + t.id + '" data-g="' + (t.id === 'compare' || t.id === 'checklist' || t.id === 'library' || t.id === 'calc' ? 1 : 2) + '"><div class="vct-ih"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + t.ic + '</svg></span><div><b>' + esc(t.name) + '</b><em>' + esc(typeof t.tag === 'function' ? t.tag() : t.tag) + '</em></div></div>' +
         '<p>' + esc(t.desc) + '</p>' +
         (t.pts ? '<div class="vct-pts">' + t.pts.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
         (t.steps ? '<ol class="vct-stp">' + t.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') +

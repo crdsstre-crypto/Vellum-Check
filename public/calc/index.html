@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คำนวณสิทธิตามกฎหมาย · Vellum</title>
+<meta name="description" content="คำนวณค่าชดเชยเลิกจ้าง ค่าล่วงเวลา ภาษีเงินได้ และดอกเบี้ยตามกฎหมายไทย พร้อมวิธีคิดทีละขั้นและมาตราที่รองรับ">
+<meta name="theme-color" content="#0d1530">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Taviraj:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/calc/calc.css?v=1">
+</head>
+<body>
+<header class="cx-top">
+  <a class="cx-brand" href="/" aria-label="กลับหน้าแรก Vellum"><span class="cx-v">V</span><span>Vellum</span></a>
+  <button type="button" class="cx-hist-b" id="cxHistBtn" aria-label="ประวัติการคำนวณ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></svg><span>ประวัติ</span><i id="cxHistN" hidden></i></button>
+</header>
+<main id="cxApp" class="cx-app" aria-live="polite"></main>
+<footer class="cx-foot">ผลคำนวณเป็นการประมาณเบื้องต้นตามตัวบทกฎหมาย ไม่ใช่คำปรึกษาทางกฎหมาย · กรณีมีข้อพิพาท ปรึกษาพนักงานตรวจแรงงาน กรมสรรพากร หรือทนายความ</footer>
+<div class="cx-sheet" id="cxSheet" hidden><div class="cx-sheet-bg" data-close></div><section class="cx-sheet-p" role="dialog" aria-modal="true" aria-labelledby="cxSheetT"><header><h2 id="cxSheetT">ประวัติการคำนวณ</h2><button type="button" class="cx-x" data-close aria-label="ปิด">×</button></header><div id="cxSheetB"></div></section></div>
+<div class="cx-toast" id="cxToast" role="status" hidden></div>
+<script src="/calc/rules.js?v=1"></script>
+<script src="/calc/engine.js?v=1"></script>
+<script src="/calc/calc.js?v=1"></script>
+</body>
+</html>
