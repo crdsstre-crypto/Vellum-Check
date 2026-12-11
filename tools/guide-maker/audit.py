@@ -150,7 +150,7 @@ for g in guides:
                 if not L.get('current') and (any(k[1] == sec and k[0] in c['law'] for k in KNOWN_SHORT) or all(len(re.sub(r'\s+', '', b)) < 60 for b in cand)):
                     issues.append({'lv': 'yellow', 'k': 'seed', 'q': qid, 'm': f'ตัวบท {c["law"][:30]} มาตรา {c["sec"]} ในสำเนาอาจไม่ครบ ควรเทียบกับฉบับกฤษฎีกา'})
             # (6) ตัวบทเปลี่ยนเป็นความผิดทางพินัย (พ.ร.บ.ว่าด้วยการปรับเป็นพินัย 2565) แต่คำตอบยังเรียกโทษปรับ
-            if any('พินัย' in bd for _, bd in bodies) and 'พินัย' not in a and re.search(r'ปรับ(?!ปรุง|ตัว|ใช้|เปลี่ยน|เข้า|โครงสร้าง)|โทษ', a):
+            if any(re.search(r'พินัย(?!กรรม)', bd) for _, bd in bodies) and not re.search(r'พินัย(?!กรรม)', a) and re.search(r'ปรับ(?!ปรุง|ตัว|ใช้|เปลี่ยน|เข้า|โครงสร้าง)|โทษ', a):
                 issues.append({'lv': 'yellow', 'k': 'pinai', 'q': qid, 'm': 'มาตราที่อ้างเปลี่ยนเป็นความผิดทางพินัยแล้ว (ค่าปรับเป็นพินัย ไม่ใช่โทษอาญา) แต่คำตอบยังไม่ได้บอก'})
             for c, bd in bodies:
                 LAWHASH[g['slug']][f"{c['law']}|{str(c['sec']).translate(TH).strip()}"] = hashlib.sha1(re.sub(r'\[[^\]]{0,300}\]|\*|\s+', '', bd).encode()).hexdigest()[:12]
