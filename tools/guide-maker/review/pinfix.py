@@ -10,7 +10,7 @@ def fixclause(t):
     else: out.append(PAT.sub('พินัย',p.replace('ปรับไม่เกิน','ค่าปรับเป็นพินัยไม่เกิน')))
   return ''.join(out)
 dry='-n' in sys.argv
-for s in [a for a in sys.argv[1:] if a!='-n']:
+for s in [a for a in sys.argv[1:] if not a.startswith('-')]:
   g=G(s); d=g.g; ch=[]
   def f(t):
     n=fixclause(t)
@@ -21,6 +21,9 @@ for s in [a for a in sys.argv[1:] if a!='-n']:
   for r in d['redFlags']: r['text']=f(r['text']); r['note']=f(r['note'])
   for se in d['sections']:
     if se.get('panel',{}).get('say'): se['panel']['say']=f(se['panel']['say'])
+    if '--items' in sys.argv:
+      for it in se['items']:
+        if 'พินัย' not in it['a']: it['a']=f(it['a'])
   pf=f'/home/claude/vellum-check/public/guide-panels/{s}.panels.js'
   if os.path.exists(pf):
     t=open(pf).read()
