@@ -55,30 +55,33 @@
   function severance(inp) {
     var rule = R.labor.severance, ask = [];
     var wageType = inp.wageType === 'daily' ? 'daily' : 'monthly';
-    var wage = num(inp.wage), start = d(inp.start), last = d(inp.last), reason = inp.reason;
+    var wage = num(inp.wage), start = d(inp.start), last = d(inp.last), reason = inp.reason, byLen = inp.tMode === 'length';
+    var ys = num(inp.years) || 0, ms = num(inp.months) || 0;
     if (!(wage > 0)) ask.push('wage');
-    if (!start) ask.push('start');
-    if (!last) ask.push('last');
+    if (byLen) { if (!(ys > 0 || ms > 0)) ask.push('years'); }
+    else { if (!start) ask.push('start'); if (!last) ask.push('last'); }
     if (!reason) ask.push('reason');
     if (ask.length) return need(ask);
-    if (last < start) return { ok: false, error: 'วันทำงานวันสุดท้ายต้องไม่ก่อนวันเริ่มงาน' };
+    if (!byLen && last < start) return { ok: false, error: 'วันทำงานวันสุดท้ายต้องไม่ก่อนวันเริ่มงาน' };
+    if (byLen && (ys < 0 || ms < 0 || ms >= 12 || ys > 70 || ys % 1 || ms % 1)) return { ok: false, error: 'กรอกปีเป็นจำนวนเต็ม และเดือนเป็น 0–11' };
 
     var block = rule.blocks[reason];
     if (block) return stop(block.why, block.sec);
 
-    var t = tenure(start, last), tier = null;
+    var t = byLen ? { y: ys, m: ms, d: 0, days: ys * 365 + ms * 30, approx: true } : tenure(start, last), tier = null;
     for (var i = rule.tiers.length - 1; i >= 0; i--) {
       var tr = rule.tiers[i];
       if (tr.minYears ? t.y >= tr.minYears : t.days >= tr.minDays) { tier = tr; break; }
     }
-    var tStr = t.y + ' ปี ' + t.m + ' เดือน ' + t.d + ' วัน (รวม ' + fmt(t.days) + ' วัน)';
+    var tStr = t.approx ? t.y + ' ปี ' + t.m + ' เดือน (ตามที่กรอก)' : t.y + ' ปี ' + t.m + ' เดือน ' + t.d + ' วัน (รวม ' + fmt(t.days) + ' วัน)';
     if (!tier) {
       return stop('อายุงาน ' + tStr + ' ยังไม่ถึง 120 วัน ซึ่งเป็นเกณฑ์ขั้นต่ำของค่าชดเชยตามมาตรา 118 (1)', ['labor-118']);
     }
     var daily = wageType === 'monthly' ? wage / 30 : wage;
     var amount = daily * tier.days;
     var steps = [
-      { t: 'นับอายุงาน', d: 'ตั้งแต่ ' + thDate(start) + ' ถึง ' + thDate(last) + ' นับวันแรกเป็นวันที่ 1 ได้ ' + tStr },
+      t.approx ? { t: 'อายุงาน', d: tStr + ' · ถ้าอายุงานใกล้เกณฑ์ขั้นถัดไป (ขาดไม่กี่วัน) ให้กรอกวันเริ่มงานและวันสุดท้ายจริงเพื่อนับให้แม่น' }
+        : { t: 'นับอายุงาน', d: 'ตั้งแต่ ' + thDate(start) + ' ถึง ' + thDate(last) + ' นับวันแรกเป็นวันที่ 1 ได้ ' + tStr },
       { t: 'เทียบขั้นอายุงานตามมาตรา 118', d: 'อายุงาน' + tier.label + ' → ได้ค่าชดเชยไม่น้อยกว่าค่าจ้างอัตราสุดท้าย ' + tier.days + ' วัน (อนุมาตรา ' + tier.clause + ')' },
       wageType === 'monthly'
         ? { t: 'แปลงเงินเดือนเป็นค่าจ้างต่อวัน', d: fmt(wage, 2) + ' ÷ 30 = ' + baht(daily) + ' บาท/วัน', f: 'ค่าจ้างต่อวัน = ค่าจ้างรายเดือนอัตราสุดท้าย ÷ 30' }
@@ -88,7 +91,7 @@
     return {
       ok: true, amount: r2(amount), unit: 'บาท', headline: 'ค่าชดเชยขั้นต่ำตามกฎหมาย',
       sub: 'ค่าจ้างอัตราสุดท้าย ' + tier.days + ' วัน · อายุงาน ' + t.y + ' ปี ' + t.m + ' เดือน',
-      used: [['ค่าจ้างอัตราสุดท้าย', fmt(wage, 2) + (wageType === 'monthly' ? ' บาท/เดือน' : ' บาท/วัน')], ['วันเริ่มงาน', thDate(start)], ['วันทำงานวันสุดท้าย', thDate(last)], ['เหตุที่สิ้นสุดการจ้าง', rule.reasonLabel[reason]]],
+      used: [['ค่าจ้างอัตราสุดท้าย', fmt(wage, 2) + (wageType === 'monthly' ? ' บาท/เดือน' : ' บาท/วัน')]].concat(t.approx ? [['อายุงาน', t.y + ' ปี ' + t.m + ' เดือน']] : [['วันเริ่มงาน', thDate(start)], ['วันทำงานวันสุดท้าย', thDate(last)]]).concat([['เหตุที่สิ้นสุดการจ้าง', rule.reasonLabel[reason]]]),
       formula: 'ค่าชดเชย = ค่าจ้างต่อวัน × จำนวนวันตามขั้นอายุงาน',
       steps: steps, sec: ['labor-118', 'labor-118-1', 'labor-119', 'labor-9'], notes: rule.notes,
       whatif: { tier: tier.days, next: rule.tiers[rule.tiers.indexOf(tier) + 1] || null, tenure: t }

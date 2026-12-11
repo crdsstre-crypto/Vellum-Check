@@ -90,5 +90,8 @@ eq('court labor exempt', run('courtFee', { court: 'labor' }).blocked, true);
 eq('court rounding down', run('courtFee', { court: 'civil', kind: 'money', claim: '300050.49' }).amount, 6001);
 eq('tax monthly avg', run('incomeTax', { mode: 'salary', monthly: '50000', months: '12' }).parts[1][1], 1791.67);
 
+eq('sev by length 4y', run('severance', { reason: 'dismissed', wageType: 'monthly', wage: '18000', tMode: 'length', years: '4', months: '0' }).amount, 108000);
+eq('sev by length 3 months none', run('severance', { reason: 'dismissed', wageType: 'monthly', wage: '18000', tMode: 'length', years: '0', months: '3' }).blocked, true);
+eq('sev by length bad month', run('severance', { reason: 'dismissed', wageType: 'monthly', wage: '18000', tMode: 'length', years: '1', months: '14' }).ok, false);
 console.log(`\n${pass} ผ่าน · ${fail} ไม่ผ่าน`);
 process.exit(fail ? 1 : 0);

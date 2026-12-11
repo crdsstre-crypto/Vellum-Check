@@ -51,10 +51,69 @@
     app.innerHTML =
       '<section class="cx-hero"><h1>คำนวณสิทธิ<br>ตามกฎหมาย</h1><p>กรอกตัวเลขของคุณ แล้วดูว่าได้เท่าไร คิดมาอย่างไร และมาตราไหนรองรับ</p>' +
       '<ul class="cx-prom"><li>' + svg('<path d="M5 12l4.5 4.5L19 7"/>') + 'แสดงวิธีคิดทีละขั้น</li><li>' + svg('<path d="M5 12l4.5 4.5L19 7"/>') + 'อ้างมาตราและแหล่งทางการ</li><li>' + svg('<path d="M5 12l4.5 4.5L19 7"/>') + 'ฟรี ไม่ต้องเข้าสู่ระบบ</li></ul></section>' +
+      aiBoxHtml() +
       '<nav class="cx-chips" aria-label="หมวดกฎหมาย">' + chips + '</nav>' + groups +
       '<p class="cx-soon">เครื่องมือจะเพิ่มทีละเรื่อง เฉพาะเรื่องที่ตรวจสูตรกับแหล่งทางการแล้ว</p>';
     app.querySelectorAll('[data-cat]').forEach(function (b) { b.onclick = function () { curCat = b.dataset.cat; home(); }; });
+    bindAiBox();
     window.scrollTo(0, 0);
+  }
+
+  /* ---------- AI: เล่าสถานการณ์ → กรอกช่องให้ (ฟรีจำกัดครั้งต่อวัน · AI ไม่คำนวณ) ---------- */
+  var aiLeft = null, aiDraft = '';
+  function api(path, body) {
+    return fetch('/api/calc/' + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) } : { credentials: 'same-origin' })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.error || 'ระบบ AI ไม่พร้อมในตอนนี้ ลองใหม่ภายหลัง'); e.left = j.left; throw e; } return j; }); });
+  }
+  function leftTxt() { return aiLeft == null ? '' : aiLeft > 0 ? 'วันนี้ใช้ได้อีก ' + aiLeft + ' ครั้ง' : 'วันนี้ใช้ครบแล้ว พรุ่งนี้ใช้ได้อีก'; }
+  function paintLeft() { app.querySelectorAll('[data-ai-left]').forEach(function (x) { x.textContent = leftTxt(); }); }
+  function aiBoxHtml() {
+    return '<section class="cx-ai" aria-labelledby="cxAiH"><div class="cx-ai-h"><span class="cx-ai-ic">' + svg('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9h7M8.5 12h4.5"/>') + '</span><div><h2 id="cxAiH">ไม่รู้จะใช้เครื่องมือไหน เล่ามาได้เลย</h2><p>AI จะเลือกเครื่องมือและกรอกตัวเลขที่คุณพิมพ์ให้ ส่วนการคำนวณทำด้วยสูตรตามกฎหมายเหมือนเดิม</p></div></div>' +
+      '<form class="cx-ai-f" novalidate><label class="cx-sr" for="cxAiT">เล่าสถานการณ์ของคุณ</label><textarea id="cxAiT" maxlength="600" rows="3" placeholder="เช่น ได้เงินเดือน 18,000 บาท ทำงานมา 4 ปี เพิ่งถูกเลิกจ้างโดยไม่มีความผิด">' + esc(aiDraft) + '</textarea>' +
+      '<div class="cx-ai-row"><span class="cx-ai-n"><b>' + aiDraft.length + '</b>/600</span><button type="submit" class="cx-ai-go">' + svg('<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/>') + '<span>ให้ AI ช่วยกรอก</span></button></div>' +
+      '<p class="cx-ai-note">AI ดึงเฉพาะข้อมูลที่คุณพิมพ์ ไม่เดาและไม่คำนวณ · ไม่ใช่คำปรึกษาทางกฎหมาย · <span data-ai-left>' + leftTxt() + '</span></p><div class="cx-ai-out" aria-live="polite"></div></form></section>';
+  }
+  function bindAiBox() {
+    var f = app.querySelector('.cx-ai-f'); if (!f) return;
+    var ta = f.querySelector('textarea'), n = f.querySelector('.cx-ai-n b'), out = f.querySelector('.cx-ai-out'), go = f.querySelector('.cx-ai-go');
+    ta.addEventListener('input', function () { aiDraft = ta.value; n.textContent = ta.value.length; out.innerHTML = ''; });
+    if (aiLeft == null) api('quota').then(function (j) { aiLeft = j.left; paintLeft(); }, function () {});
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = ta.value.trim();
+      if (text.length < 8) { out.innerHTML = '<p class="cx-ai-msg">เล่าให้ละเอียดขึ้นอีกนิด เช่น เงินเดือน ระยะเวลาทำงาน และเกิดอะไรขึ้น</p>'; ta.focus(); return; }
+      go.disabled = true; go.classList.add('is-busy'); go.querySelector('span').textContent = 'กำลังอ่านข้อความ…'; out.innerHTML = '';
+      api('parse', { text: text }).then(function (j) {
+        aiLeft = j.left; paintLeft();
+        if (!j.tool) {
+          out.innerHTML = '<p class="cx-ai-msg">ยังไม่มีเครื่องมือที่ตรงกับเรื่องนี้' + (j.unsupported ? ' (' + esc(j.unsupported) + ')' : '') + ' ลองเลือกจากรายการด้านล่าง หรือเล่าใหม่ให้ชัดว่าต้องการคำนวณอะไร</p>';
+          return;
+        }
+        var t = tool(j.tool), preset = {}, keys = Object.keys(j.fields || {});
+        keys.forEach(function (k) { preset[k] = j.fields[k]; });
+        // ช่องที่ AI กรอก ถ้าแสดงเฉพาะบางโหมด ให้เปิดโหมดนั้น (เช่น ใส่ "ทำงานมา 4 ปี" → โหมดจำนวนปี)
+        keys.forEach(function (k) { var fd = t.fields.filter(function (x) { return x.k === k; })[0]; if (fd && fd.showIf && !(fd.showIf[0] in j.fields)) preset[fd.showIf[0]] = fd.showIf[1]; });
+        history.pushState(null, '', '#' + t.id);
+        open(t.id, preset, false, { quotes: j.quotes || {}, question: j.question || '', keys: keys });
+      }, function (err) {
+        if (err.left != null) { aiLeft = err.left; paintLeft(); }
+        out.innerHTML = '<p class="cx-ai-msg is-err">' + esc(err.message) + '</p>';
+      }).then(function () { go.disabled = false; go.classList.remove('is-busy'); go.querySelector('span').textContent = 'ให้ AI ช่วยกรอก'; });
+    });
+  }
+  function labelOf(t, k) { var f = t.fields.filter(function (x) { return x.k === k; })[0]; return f ? f.label : k; }
+  function valOf(t, k, v) {
+    var f = t.fields.filter(function (x) { return x.k === k; })[0]; if (!f) return v;
+    if (f.opts) { var o = f.opts.filter(function (x) { return x[0] === v; })[0]; return o ? o[1] : v; }
+    if (f.type === 'date') return thDateISO(v);
+    var u = unitOf(f, state.inp); return Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 }) + (u ? ' ' + u : '');
+  }
+  function aiBannerHtml(t, ai) {
+    var rows = ai.keys.filter(function (k) { return ai.quotes[k]; }).map(function (k) {
+      return '<li><span>' + esc(labelOf(t, k)) + '</span><b>' + esc(valOf(t, k, state.inp[k])) + '</b><q>' + esc(ai.quotes[k]) + '</q></li>';
+    }).join('');
+    return '<section class="cx-aib"><div class="cx-aib-h">' + svg('<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/>') + '<p><b>' + (rows ? 'AI กรอกให้ ' + ai.keys.length + ' ช่องจากข้อความของคุณ' : 'AI เลือกเครื่องมือนี้ให้ แต่ยังไม่พบตัวเลขในข้อความ') + '</b>ตรวจให้ถูกก่อน ช่องไหนผิดแก้ได้เลย แล้วกด "คำนวณ"</p></div>' +
+      (rows ? '<ul class="cx-aib-l">' + rows + '</ul>' : '') + (ai.question ? '<p class="cx-aib-q">' + svg('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.4M12 16.6v.01"/>') + '<span>' + esc(ai.question) + '</span></p>' : '') + '</section>';
   }
 
   /* ---------- หน้าคำนวณ ---------- */
@@ -127,46 +186,62 @@
   }
   function markStale() { var r = app.querySelector('.cx-res'); if (r && !r.classList.contains('is-stale')) { r.classList.add('is-stale'); var s = document.createElement('p'); s.className = 'cx-stale'; s.textContent = 'คุณแก้ตัวเลขแล้ว กด "คำนวณ" อีกครั้งเพื่ออัปเดตผล'; r.prepend(s); } }
 
-  function open(id, preset, presetRes) {
+  function open(id, preset, presetRes, ai) {
     var t = tool(id); if (!t) return home();
     document.title = t.name + ' · คำนวณสิทธิตามกฎหมาย · Vellum';
     var inp = {};
     t.fields.forEach(function (f) { if (f.def != null) inp[f.k] = f.def; });
     if (preset) Object.keys(preset).forEach(function (k) { inp[k] = Array.isArray(preset[k]) ? preset[k].map(function (r) { return { date: r.date, amount: r.amount }; }) : preset[k]; });
-    state = { id: id, inp: inp, res: null };
+    state = { id: id, inp: inp, res: null, ai: ai || null };
+    if (cmp && cmp.tool !== id) cmp = null;
     var cat = R.cats.filter(function (c) { return c.id === t.cat; })[0];
     app.innerHTML =
       '<a class="cx-back" href="#">' + svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>') + 'เครื่องมือทั้งหมด</a>' +
       '<section class="cx-head"><span class="cx-ic big">' + svg(ICON[id]) + '</span><div><small>' + esc(cat.name) + '</small><h1>' + esc(t.name) + '</h1><p>' + esc(t.desc) + '</p></div></section>' +
+      (ai ? aiBannerHtml(t, ai) : '') + cmpBarHtml() +
       '<form class="cx-form" novalidate><div class="cx-form-fields"></div><button type="submit" class="cx-calc">คำนวณ</button><p class="cx-formnote">ข้อมูลที่กรอกอยู่ในเครื่องนี้เท่านั้น</p></form>' +
       '<div class="cx-out"></div>';
     renderForm();
     app.querySelector('.cx-form').addEventListener('submit', function (e) { e.preventDefault(); calc(true); });
     window.scrollTo(0, 0);
+    bindCmpBar();
     if (presetRes) calc(false);
+    else if (ai) {   // ช่องที่ยังขาด ทำเครื่องหมายให้เห็นเลย (ไม่คำนวณจนกว่าผู้ใช้จะตรวจและกด)
+      var miss = E.run(id, visibleInp()); if (miss.ask) flagAsk(miss.ask, 'ยังไม่พบในข้อความ กรอกเพิ่ม');
+      app.querySelectorAll('.cx-f').forEach(function (w) { if (ai.keys.indexOf(w.dataset.k) > -1) w.classList.add('is-ai'); });
+    }
+  }
+  function visibleInp() {
+    var t = tool(state.id), inp = {};
+    t.fields.forEach(function (f) { if (fieldVisible(f, state.inp) && state.inp[f.k] != null) inp[f.k] = Array.isArray(state.inp[f.k]) ? state.inp[f.k].map(function (r) { return { date: r.date, amount: r.amount }; }) : state.inp[f.k]; });
+    return inp;
+  }
+  function flagAsk(keys, msg) {
+    var t = tool(state.id), first = null;
+    keys.forEach(function (k) {
+      var w = app.querySelector('.cx-f[data-k="' + k + '"]'); if (!w) return;
+      w.classList.add('is-bad'); var er = w.querySelector('.cx-err'); er.hidden = false;
+      var f = t.fields.filter(function (x) { return x.k === k; })[0];
+      er.textContent = msg || (f.type === 'rows' ? 'ใส่ทั้งวันที่และจำนวนเงินให้ครบทุกงวด หรือลบงวดที่ว่างออก' : (state.id === 'overtime' && k === 'otWorkday') ? 'กรอกจำนวนชั่วโมงอย่างน้อย 1 ช่อง (ล่วงเวลา หรือทำงานวันหยุด)' : f.type === 'date' ? 'เลือกวันที่' : f.type === 'choice' || f.type === 'seg' ? 'เลือกหนึ่งข้อ' : 'กรอกตัวเลขที่มากกว่า 0');
+      if (!first) first = w;
+    });
+    return first;
   }
 
   function calc(record) {
-    var t = tool(state.id), inp = {}, vis = {};
-    t.fields.forEach(function (f) { if (fieldVisible(f, state.inp)) { vis[f.k] = 1; if (state.inp[f.k] != null) inp[f.k] = Array.isArray(state.inp[f.k]) ? state.inp[f.k].map(function (r) { return { date: r.date, amount: r.amount }; }) : state.inp[f.k]; } });
+    var t = tool(state.id), inp = visibleInp();
     var res = E.run(state.id, inp), out = app.querySelector('.cx-out');
     app.querySelectorAll('.cx-f.is-bad').forEach(function (x) { x.classList.remove('is-bad'); var er = x.querySelector('.cx-err'); if (er) er.hidden = true; });
     if (res.ask) {
-      var first = null;
-      res.ask.forEach(function (k) {
-        var w = app.querySelector('.cx-f[data-k="' + k + '"]'); if (!w) return;
-        w.classList.add('is-bad'); var er = w.querySelector('.cx-err'); er.hidden = false;
-        var f = t.fields.filter(function (x) { return x.k === k; })[0];
-        er.textContent = f.type === 'rows' ? 'ใส่ทั้งวันที่และจำนวนเงินให้ครบทุกงวด หรือลบงวดที่ว่างออก' : (state.id === 'overtime' && k === 'otWorkday') ? 'กรอกจำนวนชั่วโมงอย่างน้อย 1 ช่อง (ล่วงเวลา หรือทำงานวันหยุด)' : f.type === 'date' ? 'เลือกวันที่' : f.type === 'choice' || f.type === 'seg' ? 'เลือกหนึ่งข้อ' : 'กรอกตัวเลขที่มากกว่า 0';
-        if (!first) first = w;
-      });
+      var first = flagAsk(res.ask);
       out.innerHTML = '<div class="cx-need">' + svg('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>') + '<p><b>ยังขาดข้อมูล ' + res.ask.length + ' ช่อง</b>ระบบไม่เดาตัวเลขแทนคุณ กรอกช่องที่ทำเครื่องหมายไว้ก่อน</p></div>';
       if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); var inEl = first.querySelector('input,select'); if (inEl && inEl.type !== 'radio') setTimeout(function () { inEl.focus({ preventScroll: true }); }, 350); }
       return;
     }
     if (res.error) { out.innerHTML = '<div class="cx-need is-err">' + svg('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>') + '<p><b>ตรวจข้อมูลอีกครั้ง</b>' + esc(res.error) + '</p></div>'; return; }
-    state.res = res;
-    out.innerHTML = res.blocked ? blockedHtml(res, t) : resultHtml(res, t);
+    state.res = res; state.resInp = inp;
+    out.innerHTML = (res.blocked ? blockedHtml(res, t) : resultHtml(res, t));
+    if (cmp && JSON.stringify(cmp.inp) !== JSON.stringify(inp)) { var cs = out.querySelector('.cx-sum'); cs.insertAdjacentHTML('afterend', cmpHtml(cmp, res, inp, t)); }
     bindResult(out, res, t);
     if (record) {
       var h = getH().filter(function (x) { return !(x.tool === state.id && JSON.stringify(x.inp) === JSON.stringify(inp)); });
@@ -202,19 +277,20 @@
       r.table.map(function (x) { return '<tr><td>' + esc(x.range) + '</td><td>' + (x.rate * 100) + '%</td><td>' + E.baht(x.tax) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '';
     return '<section class="cx-res" tabindex="-1">' +
       '<div class="cx-sum"><small>' + esc(r.headline) + '</small><p class="cx-amt"><span class="cx-cur">฿</span>' + amt[0] + '<span class="cx-dec">.' + amt[1] + '</span></p><p class="cx-sub">' + esc(r.sub) + '</p>' + parts +
-      '<div class="cx-acts"><button type="button" class="cx-act" data-act="copy">' + svg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>') + 'คัดลอกผล</button><button type="button" class="cx-act" data-act="save">' + svg('<path d="M6 4h12v16l-6-4-6 4z"/>') + '<span>บันทึก</span></button></div></div>' +
+      '<div class="cx-acts"><button type="button" class="cx-act" data-act="copy">' + svg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>') + 'คัดลอกผล</button><button type="button" class="cx-act" data-act="save">' + svg('<path d="M6 4h12v16l-6-4-6 4z"/>') + '<span>บันทึก</span></button><button type="button" class="cx-act" data-act="cmp">' + svg('<path d="M7 4v16M17 4v16M3.5 8H10.5M13.5 16h7"/>') + '<span>เทียบกรณี</span></button></div></div>' +
+      whatIfHtml(t) +
       (r.used && r.used.length ? '<div class="cx-blk"><h3>ข้อมูลที่ใช้คำนวณ</h3><dl class="cx-used">' + r.used.map(function (u) { return '<div><dt>' + esc(u[0]) + '</dt><dd>' + esc(u[1]) + '</dd></div>'; }).join('') + '</dl></div>' : '') +
       '<div class="cx-blk"><h3>สูตรที่ใช้</h3><p class="cx-formula">' + esc(r.formula) + '</p></div>' +
       '<div class="cx-blk"><h3>วิธีคิดทีละขั้น</h3>' + stepsHtml(r.steps) + '</div>' + table +
       (r.notes && r.notes.length ? '<div class="cx-blk"><h3>เงื่อนไขและข้อควรรู้</h3><ul class="cx-notes">' + r.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>' : '') +
       '<div class="cx-blk"><h3>มาตราที่เกี่ยวข้อง</h3><p class="cx-blkh">แตะเพื่ออ่านสาระของมาตราและเปิดตัวบท</p>' + secHtml(r.sec) + '</div>' +
       '<div class="cx-blk cx-ref"><h3>แหล่งอ้างอิง</h3><ul>' + srcList(r.sec) + '</ul><p class="cx-ver">ตรวจหลักเกณฑ์กับแหล่งทางการล่าสุด ' + thDateISO(t.verified) + '</p></div>' +
-      '</section>';
+      askHtml() + '</section>';
   }
   function blockedHtml(r, t) {
     return '<section class="cx-res is-block" tabindex="-1"><div class="cx-sum"><small>ผลตามเงื่อนไขกฎหมาย</small><p class="cx-blk-t">ยังคำนวณเป็นจำนวนเงินไม่ได้</p><p class="cx-why">' + esc(r.reason) + '</p></div>' +
       '<div class="cx-blk"><h3>มาตราที่เกี่ยวข้อง</h3>' + secHtml(r.sec) + '</div>' +
-      '<div class="cx-blk cx-ref"><h3>แหล่งอ้างอิง</h3><ul>' + srcList(r.sec) + '</ul><p class="cx-ver">ตรวจหลักเกณฑ์กับแหล่งทางการล่าสุด ' + thDateISO(t.verified) + '</p></div></section>';
+      '<div class="cx-blk cx-ref"><h3>แหล่งอ้างอิง</h3><ul>' + srcList(r.sec) + '</ul><p class="cx-ver">ตรวจหลักเกณฑ์กับแหล่งทางการล่าสุด ' + thDateISO(t.verified) + '</p></div>' + askHtml() + '</section>';
   }
   function plainText(r, t) {
     var L = ['Vellum · ' + t.name, r.headline + ': ' + E.baht(r.amount) + ' ' + r.unit, r.sub, ''];
@@ -234,7 +310,108 @@
         var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('คัดลอกผลแล้ว'); } catch (e) { toast('คัดลอกไม่สำเร็จ'); } ta.remove();
       });
     };
+    var cb = out.querySelector('[data-act="cmp"]');
+    if (cb) cb.onclick = function () {
+      cmp = { tool: state.id, inp: JSON.parse(JSON.stringify(state.resInp)), res: r };
+      var bar = app.querySelector('.cx-cmpbar'); bar.outerHTML = cmpBarHtml(); bindCmpBar();
+      app.querySelector('.cx-cmpbar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast('ตั้งเป็นกรณี A แล้ว แก้ตัวเลขแล้วกดคำนวณเพื่อเทียบ');
+    };
+    bindWhatIf(out, r, t); bindAsk(out, r, t);
     if (save) { paintSave(); save.onclick = function () { var h = getH(); h.forEach(function (x) { if (x.id === state.hid) x.saved = !x.saved; }); setH(h); paintSave(); toast(save.classList.contains('is-on') ? 'บันทึกไว้ในประวัติแล้ว' : 'เอาออกจากรายการที่บันทึกแล้ว'); }; }
+  }
+
+  /* ---------- ลองเปลี่ยนตัวเลข (คำนวณสดด้วยสูตรเดิม) ---------- */
+  function numFields(t) { return t.fields.filter(function (f) { return (f.type === 'money' || f.type === 'num') && fieldVisible(f, state.inp) && state.resInp && state.resInp[f.k] != null && state.resInp[f.k] !== ''; }); }
+  function toN(v) { var n = Number(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(n) ? n : NaN; }
+  function niceStep(f, v) { if (f.type === 'num') return v >= 100 ? 10 : 1; var s = Math.abs(v) * 0.05; if (!(s > 0)) return 100; var p = Math.pow(10, Math.floor(Math.log10(s))); return Math.max(1, Math.round(s / p) * p); }
+  function whatIfHtml(t) {
+    var fs = numFields(t); if (!fs.length) return '';
+    return '<details class="cx-blk cx-wi"><summary><span class="cx-wi-ic">' + svg('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>') + '</span><span><b>ลองเปลี่ยนตัวเลข</b><small>ดูว่าถ้าตัวเลขต่างไป ผลจะเปลี่ยนเท่าไร</small></span><i aria-hidden="true"></i></summary><div class="cx-wi-b">' +
+      fs.map(function (f) {
+        var v = toN(state.resInp[f.k]);
+        return '<div class="cx-wi-r" data-k="' + f.k + '"><label for="cxWi_' + f.k + '">' + esc(f.label) + '</label><div class="cx-wi-c"><button type="button" data-d="-1" aria-label="ลด' + esc(f.label) + '">−</button><div class="cx-in"><input id="cxWi_' + f.k + '" type="text" inputmode="decimal" value="' + v.toLocaleString('en-US', { maximumFractionDigits: 2 }) + '" data-step="' + niceStep(f, v) + '"><span class="cx-u">' + esc(unitOf(f, state.inp)) + '</span></div><button type="button" data-d="1" aria-label="เพิ่ม' + esc(f.label) + '">+</button></div></div>';
+      }).join('') +
+      '<div class="cx-wi-o" aria-live="polite"></div><div class="cx-wi-a"><button type="button" class="cx-act" data-wi="reset">กลับเป็นค่าเดิม</button><button type="button" class="cx-act is-pri" data-wi="use">ใช้ตัวเลขนี้</button></div></div></details>';
+  }
+  function bindWhatIf(out, r, t) {
+    var box = out.querySelector('.cx-wi'); if (!box) return;
+    var o = box.querySelector('.cx-wi-o');
+    function cur() { var inp = JSON.parse(JSON.stringify(state.resInp)); box.querySelectorAll('.cx-wi-r').forEach(function (w) { inp[w.dataset.k] = w.querySelector('input').value.replace(/,/g, ''); }); return inp; }
+    function paint() {
+      var inp = cur(), changed = JSON.stringify(inp) !== JSON.stringify(state.resInp);
+      box.querySelectorAll('.cx-wi-r').forEach(function (w) { w.classList.toggle('is-ch', String(toN(w.querySelector('input').value)) !== String(toN(state.resInp[w.dataset.k]))); });
+      if (!changed) { o.innerHTML = '<p class="cx-wi-h">แตะ + / − หรือพิมพ์ตัวเลขใหม่ ผลจะคำนวณให้ทันที</p>'; return; }
+      var x = E.run(state.id, inp);
+      if (x.ask || x.error) { o.innerHTML = '<p class="cx-wi-h is-bad">' + esc(x.error || 'ตัวเลขยังไม่ครบหรือไม่ถูกต้อง') + '</p>'; return; }
+      if (x.blocked) { o.innerHTML = '<p class="cx-wi-h is-bad">กรณีนี้ไม่เข้าเงื่อนไขที่จะได้เงิน: ' + esc(x.reason) + '</p>'; return; }
+      var base = r.blocked ? 0 : r.amount, d = Math.round((x.amount - base) * 100) / 100;
+      o.innerHTML = '<div class="cx-wi-res"><small>' + esc(x.headline) + '</small><b>฿' + E.baht(x.amount) + '</b><span class="cx-diff ' + (d > 0 ? 'is-up' : d < 0 ? 'is-dn' : '') + '">' + (d > 0 ? '+' : d < 0 ? '−' : '±') + E.baht(Math.abs(d)) + '</span><em>' + esc(x.sub) + '</em></div>';
+    }
+    box.querySelectorAll('.cx-wi-r').forEach(function (w) {
+      var el = w.querySelector('input');
+      el.addEventListener('input', paint);
+      w.querySelectorAll('[data-d]').forEach(function (b) { b.onclick = function () { var v = toN(el.value) || 0, st = +el.dataset.step; v = Math.max(0, Math.round((v + st * +b.dataset.d) / st) * st); el.value = v.toLocaleString('en-US', { maximumFractionDigits: 2 }); paint(); }; });
+    });
+    box.querySelector('[data-wi="reset"]').onclick = function () { box.querySelectorAll('.cx-wi-r').forEach(function (w) { w.querySelector('input').value = toN(state.resInp[w.dataset.k]).toLocaleString('en-US', { maximumFractionDigits: 2 }); }); paint(); };
+    box.querySelector('[data-wi="use"]').onclick = function () {
+      var inp = cur(); if (JSON.stringify(inp) === JSON.stringify(state.resInp)) { toast('ยังไม่ได้เปลี่ยนตัวเลข'); return; }
+      if (!cmp) cmp = { tool: state.id, inp: JSON.parse(JSON.stringify(state.resInp)), res: r };   // เก็บผลเดิมไว้เป็นกรณี A ให้อัตโนมัติ
+      box.querySelectorAll('.cx-wi-r').forEach(function (w) { state.inp[w.dataset.k] = w.querySelector('input').value; });
+      renderForm(); var bar = app.querySelector('.cx-cmpbar'); bar.outerHTML = cmpBarHtml(); bindCmpBar(); calc(true);
+    };
+    paint();
+  }
+
+  /* ---------- เทียบ 2 กรณี ---------- */
+  var cmp = null;
+  function cmpBarHtml() {
+    if (!cmp) return '<div class="cx-cmpbar" hidden></div>';
+    return '<div class="cx-cmpbar"><span class="cx-cmp-tag">A</span><p><b>กรณี A: ' + (cmp.res.blocked ? 'ไม่เข้าเงื่อนไข' : '฿' + E.baht(cmp.res.amount)) + '</b>แก้ตัวเลขด้านล่างแล้วกด "คำนวณ" เพื่อเทียบเป็นกรณี B</p><button type="button" class="cx-cmp-x" aria-label="เลิกเทียบ">×</button></div>';
+  }
+  function bindCmpBar() { var x = app.querySelector('.cx-cmp-x'); if (x) x.onclick = function () { cmp = null; var bar = app.querySelector('.cx-cmpbar'); bar.outerHTML = cmpBarHtml(); var c = app.querySelector('.cx-cmp'); if (c) c.remove(); toast('เลิกเทียบแล้ว'); }; }
+  function usedMap(r) { var m = {}; (r.used || []).forEach(function (u) { m[u[0]] = u[1]; }); return m; }
+  function cmpHtml(c, b, inp, t) {
+    var a = c.res, av = a.blocked ? 0 : a.amount, bv = b.blocked ? 0 : b.amount, d = Math.round((bv - av) * 100) / 100;
+    var ma = usedMap(a), mb = usedMap(b), keys = [];
+    Object.keys(ma).concat(Object.keys(mb)).forEach(function (k) { if (keys.indexOf(k) < 0 && ma[k] !== mb[k]) keys.push(k); });
+    if (!keys.length) t.fields.forEach(function (f) { if (String(c.inp[f.k] || '') !== String(inp[f.k] || '') && !Array.isArray(inp[f.k])) keys.push(f.label); });
+    var rows = keys.slice(0, 6).map(function (k) { return '<tr><th>' + esc(k) + '</th><td>' + esc(ma[k] != null ? ma[k] : '—') + '</td><td>' + esc(mb[k] != null ? mb[k] : '—') + '</td></tr>'; }).join('');
+    var amt = function (r) { return r.blocked ? 'ไม่เข้าเงื่อนไข' : '฿' + E.baht(r.amount); };
+    return '<section class="cx-blk cx-cmp"><h3>เทียบ 2 กรณี</h3><div class="cx-cmp-g"><div><span class="cx-cmp-tag">A</span><b>' + amt(a) + '</b></div><div class="is-b"><span class="cx-cmp-tag">B</span><b>' + amt(b) + '</b></div></div>' +
+      '<p class="cx-cmp-d">กรณี B ' + (d > 0 ? 'มากกว่า' : d < 0 ? 'น้อยกว่า' : 'เท่ากับ') + ' กรณี A' + (d ? ' <b class="cx-diff ' + (d > 0 ? 'is-up' : 'is-dn') + '">' + E.baht(Math.abs(d)) + ' บาท</b>' : '') + '</p>' +
+      (rows ? '<table class="cx-tbl cx-cmp-t"><thead><tr><th>สิ่งที่ต่างกัน</th><th>A</th><th>B</th></tr></thead><tbody>' + rows + '</tbody></table>' : '') + '</section>';
+  }
+
+  /* ---------- ถาม AI เกี่ยวกับผลนี้ (อธิบายจากผลที่คำนวณแล้วเท่านั้น) ---------- */
+  function askHtml() {
+    return '<div class="cx-blk cx-ask"><h3>' + svg('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/>') + 'ถาม AI เกี่ยวกับผลนี้</h3><p class="cx-blkh">AI อธิบายจากตัวเลข สูตร และมาตราข้างบนเท่านั้น ไม่สร้างตัวเลขใหม่ · <span data-ai-left>' + leftTxt() + '</span></p>' +
+      '<div class="cx-ask-s"><button type="button" data-q="อธิบายผลนี้แบบภาษาง่าย ๆ">อธิบายแบบง่าย ๆ</button><button type="button" data-q="ทำไมได้ผลเท่านี้ ขั้นไหนสำคัญที่สุด">ทำไมได้เท่านี้</button><button type="button" data-q="ถ้าไม่ได้รับตามนี้ ควรติดต่อใครหรือทำอะไรต่อ">ถ้าไม่ได้ตามนี้ทำไง</button></div>' +
+      '<form class="cx-ask-f" novalidate><label class="cx-sr" for="cxAskT">คำถามของคุณ</label><input id="cxAskT" type="text" maxlength="300" placeholder="พิมพ์คำถาม เช่น ต้องได้รับเงินนี้ภายในกี่วัน"><button type="submit" aria-label="ส่งคำถาม">' + svg('<path d="M5 12h13M13 6.5 18.5 12 13 17.5"/>') + '</button></form><div class="cx-ask-o" aria-live="polite"></div></div>';
+  }
+  function askContext(r, t) {
+    var L = ['เครื่องมือ: ' + t.name];
+    if (r.blocked) { L.push('ผล: คำนวณเป็นเงินไม่ได้ เพราะ ' + r.reason); }
+    else { L.push(plainText(r, t).split('\n').slice(1, -1).join('\n')); if (r.notes && r.notes.length) L.push('เงื่อนไข: ' + r.notes.join(' / ')); }
+    L.push('สาระของมาตรา:'); r.sec.forEach(function (k) { var s = R.SEC[k]; if (s) L.push('- ' + (s.no !== '—' ? 'ม.' + s.no + ' ' : '') + s.law + ': ' + s.gist + ' — ' + s.text); });
+    return L.join('\n').slice(0, 6000);
+  }
+  function bindAsk(out, r, t) {
+    var box = out.querySelector('.cx-ask'); if (!box) return;
+    var f = box.querySelector('form'), inp = f.querySelector('input'), o = box.querySelector('.cx-ask-o'), btn = f.querySelector('button');
+    function send(q) {
+      q = q.trim(); if (q.length < 3) { inp.focus(); return; }
+      btn.disabled = true; o.innerHTML = '<div class="cx-ask-a is-wait"><p class="cx-ask-q">' + esc(q) + '</p><p>กำลังอ่านผลคำนวณ…</p></div>';
+      api('ask', { question: q, context: askContext(r, t) }).then(function (j) {
+        aiLeft = j.left; paintLeft();
+        o.innerHTML = '<div class="cx-ask-a"><p class="cx-ask-q">' + esc(q) + '</p><div class="cx-ask-t">' + esc(j.answer).replace(/\n+/g, '<br>') + '</div><small>คำตอบจาก AI เป็นข้อมูลเบื้องต้น ตรวจกับมาตราข้างบนเสมอ ไม่ใช่คำปรึกษาทางกฎหมาย</small></div>';
+        inp.value = '';
+      }, function (err) { if (err.left != null) { aiLeft = err.left; paintLeft(); } o.innerHTML = '<p class="cx-ai-msg is-err">' + esc(err.message) + '</p>'; })
+        .then(function () { btn.disabled = false; });
+    }
+    f.addEventListener('submit', function (e) { e.preventDefault(); send(inp.value); });
+    box.querySelectorAll('[data-q]').forEach(function (b) { b.onclick = function () { send(b.dataset.q); }; });
+    if (aiLeft == null) api('quota').then(function (j) { aiLeft = j.left; paintLeft(); }, function () {});
   }
 
   /* ---------- ประวัติ ---------- */

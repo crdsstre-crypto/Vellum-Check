@@ -216,3 +216,109 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   .cx-out .cx-res,.cx-out .cx-need{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== เฟส 3: AI ช่วยกรอก · ลองเปลี่ยนตัวเลข · เทียบ 2 กรณี · ถาม AI ===== */
+.cx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cx-ai{position:relative;margin:20px 0 4px;padding:16px 15px 14px;border-radius:20px;border:1px solid rgba(255,176,103,.32);
+  background:radial-gradient(420px 160px at 100% 0,rgba(255,139,61,.16),transparent 70%),linear-gradient(170deg,#1c2855,#121a3c);box-shadow:0 10px 30px rgba(3,6,20,.35)}
+.cx-ai-h{display:flex;gap:12px;align-items:flex-start}
+.cx-ai-ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(160deg,#ffc58a,var(--or));color:#2a1604;box-shadow:0 3px 12px rgba(255,139,61,.35)}
+.cx-ai-h h2{margin:0 0 3px;font:600 19px/1.3 var(--serif)}
+.cx-ai-h p{margin:0;color:var(--tx2);font-size:14px;line-height:1.5}
+.cx-ai-f textarea{display:block;width:100%;margin-top:13px;min-height:92px;padding:12px 13px;border-radius:14px;border:1px solid var(--line2);background:rgba(6,11,30,.65);color:var(--tx);font:400 16px/1.55 var(--ui);resize:vertical;outline:none;transition:border-color .15s,box-shadow .15s}
+.cx-ai-f textarea::placeholder{color:#5f6b93}
+.cx-ai-f textarea:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,139,61,.18)}
+.cx-ai-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+.cx-ai-n{color:var(--mu);font-size:12.5px;font-variant-numeric:tabular-nums}.cx-ai-n b{font-weight:500;color:var(--tx2)}
+.cx-ai-go{display:flex;align-items:center;gap:7px;height:44px;padding:0 18px;border:0;border-radius:12px;font-weight:600;font-size:15px;color:#1c1003;background:linear-gradient(170deg,#ffb067,var(--or));box-shadow:0 4px 14px rgba(255,139,61,.3)}
+.cx-ai-go svg{width:18px;height:18px}
+.cx-ai-go:disabled{opacity:.7}
+.cx-ai-go.is-busy svg{animation:cxSpin 1.1s linear infinite}
+@keyframes cxSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cx-ai-go.is-busy svg{animation:none}}
+.cx-ai-note{margin:10px 0 0;color:var(--mu);font-size:12.5px;line-height:1.5}
+.cx-ai-note [data-ai-left]{color:var(--or2)}
+.cx-ai-msg{margin:10px 0 0;padding:10px 12px;border-radius:11px;background:rgba(255,176,103,.08);border:1px solid rgba(255,176,103,.3);color:var(--tx2);font-size:14px}
+.cx-ai-msg.is-err{background:rgba(255,122,107,.08);border-color:rgba(255,122,107,.38)}
+
+/* แถบผลจาก AI บนหน้าเครื่องมือ */
+.cx-aib{margin:0 0 12px;padding:13px 14px;border-radius:var(--r1);background:linear-gradient(170deg,rgba(255,139,61,.12),rgba(255,139,61,.04));border:1px solid rgba(255,176,103,.35)}
+.cx-aib-h{display:flex;gap:10px;align-items:flex-start}
+.cx-aib-h svg{color:var(--or2);margin-top:2px}
+.cx-aib-h p{margin:0;color:var(--tx2);font-size:13.5px}.cx-aib-h b{display:block;color:var(--tx);font-size:15px;font-weight:600}
+.cx-aib-l{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.cx-aib-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:8px 10px;border-radius:10px;background:rgba(6,11,30,.45)}
+.cx-aib-l span{color:var(--mu);font-size:13px}
+.cx-aib-l b{font-weight:600;font-size:14.5px;text-align:right}
+.cx-aib-l q{grid-column:1/-1;color:var(--tx2);font-size:12.5px;quotes:"“" "”"}
+.cx-aib-l q::before{content:"จากข้อความ: “"}
+.cx-aib-q{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;padding-top:10px;border-top:1px dashed rgba(255,176,103,.3);font-size:14px;color:var(--tx)}
+.cx-aib-q svg{width:18px;height:18px;color:var(--or2);margin-top:2px}
+.cx-f.is-ai .cx-in,.cx-f.is-ai .cx-seg{border-color:rgba(255,176,103,.6);box-shadow:inset 3px 0 0 var(--or)}
+
+/* เทียบกรณี */
+.cx-cmpbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 10px 10px 12px;border-radius:14px;background:var(--s2);border:1px solid var(--line2)}
+.cx-cmpbar p{flex:1;margin:0;color:var(--mu);font-size:13px;line-height:1.45}.cx-cmpbar b{display:block;color:var(--tx);font-size:14.5px}
+.cx-cmp-tag{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:8px;font:700 14px/1 var(--serif);background:#2b3a72;color:#cfd8ff}
+.is-b .cx-cmp-tag{background:var(--or);color:#241204}
+.cx-cmp-x{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);background:transparent;font-size:20px;line-height:1;color:var(--mu)}
+.cx-cmp{border-color:rgba(255,176,103,.3)}
+.cx-cmp-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cx-cmp-g>div{display:flex;flex-direction:column;gap:6px;padding:11px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.cx-cmp-g>div.is-b{border-color:rgba(255,139,61,.45)}
+.cx-cmp-g b{font:700 clamp(19px,5.4vw,24px)/1.15 var(--serif);font-variant-numeric:tabular-nums;word-break:break-word}
+.cx-cmp-d{margin:10px 0 0;color:var(--tx2);font-size:14px}
+.cx-cmp-t{margin-top:10px}
+.cx-cmp-t th:first-child{color:var(--mu);font-weight:500}
+.cx-diff{display:inline-block;padding:1px 8px;border-radius:999px;font:600 13px/1.6 var(--ui);background:rgba(150,170,225,.14);color:var(--tx2);font-variant-numeric:tabular-nums}
+.cx-diff.is-up{background:rgba(98,214,163,.14);color:var(--ok)}
+.cx-diff.is-dn{background:rgba(255,122,107,.13);color:var(--bad)}
+.cx-act.is-pri{color:#1c1003;border-color:transparent;background:linear-gradient(170deg,#ffb067,var(--or));font-weight:600}
+
+/* ลองเปลี่ยนตัวเลข */
+.cx-wi{padding:0}
+.cx-wi>summary{display:flex;align-items:center;gap:11px;padding:13px 14px;list-style:none;cursor:pointer}
+.cx-wi>summary::-webkit-details-marker{display:none}
+.cx-wi-ic{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:var(--orsoft);color:var(--or2)}
+.cx-wi>summary>span:nth-child(2){flex:1}.cx-wi summary b{display:block;font-size:15px;font-weight:600}.cx-wi summary small{color:var(--mu);font-size:13px}
+.cx-wi>summary i{width:9px;height:9px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+.cx-wi[open]>summary i{transform:rotate(225deg);margin-top:4px}
+.cx-wi-b{padding:0 14px 14px}
+.cx-wi-r{margin-top:10px}.cx-wi-r label{display:block;margin-bottom:5px;font-size:13.5px;color:var(--tx2)}
+.cx-wi-c{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}
+.cx-wi-c>button{height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--s2);font-size:22px;line-height:1;color:var(--tx)}
+.cx-wi-c>button:active{background:var(--s3)}
+.cx-wi-c .cx-in{height:46px}
+.cx-wi-r.is-ch .cx-in{border-color:rgba(255,139,61,.6)}
+.cx-wi-o{margin-top:12px}
+.cx-wi-h{margin:0;padding:10px 12px;border-radius:11px;background:var(--bg);color:var(--mu);font-size:13.5px}
+.cx-wi-h.is-bad{color:var(--tx2);border:1px solid rgba(255,122,107,.35)}
+.cx-wi-res{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:12px 13px;border-radius:12px;background:linear-gradient(170deg,#202d5c,#141d40);border:1px solid rgba(255,139,61,.35)}
+.cx-wi-res small{grid-column:1/-1;color:var(--tx2);font-size:13px}
+.cx-wi-res b{font:700 clamp(26px,7.6vw,32px)/1.1 var(--serif);font-variant-numeric:tabular-nums;word-break:break-word}
+.cx-wi-res em{grid-column:1/-1;font-style:normal;color:var(--mu);font-size:12.5px}
+.cx-wi-a{display:flex;gap:8px;margin-top:10px}
+
+/* ถาม AI */
+.cx-ask h3{display:flex;align-items:center;gap:8px}.cx-ask h3 svg{width:19px;height:19px;color:var(--or2)}
+.cx-ask [data-ai-left]{color:var(--or2)}
+.cx-ask-s{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cx-ask-s button{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);font-size:13.5px;color:var(--tx2)}
+.cx-ask-f{display:flex;gap:6px}
+.cx-ask-f input{flex:1;min-width:0;height:46px;padding:0 13px;border-radius:12px;border:1px solid var(--line2);background:var(--bg);color:var(--tx);font:400 16px var(--ui);outline:none}
+.cx-ask-f input:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,139,61,.18)}
+.cx-ask-f button{flex:none;width:46px;height:46px;border:0;border-radius:12px;display:grid;place-items:center;color:#1c1003;background:linear-gradient(170deg,#ffb067,var(--or))}
+.cx-ask-f button:disabled{opacity:.6}
+.cx-ask-a{margin-top:12px;padding:12px 13px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.cx-ask-a.is-wait p:last-child{color:var(--mu);margin:0}
+.cx-ask-q{margin:0 0 7px;font-weight:600;font-size:14px;color:var(--or2)}
+.cx-ask-t{font-size:15px;line-height:1.7;color:var(--tx)}
+.cx-ask-a small{display:block;margin-top:9px;color:var(--mu);font-size:12px}
+@media (min-width:1024px){.cx-ai{margin-top:26px}}
+.cx-cmpbar[hidden]{display:none}
+@media (min-width:1024px){.cx-aib,.cx-cmpbar{grid-column:1/-1}.cx-aib-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cx-aib-l li{display:block;padding:7px 10px;line-height:1.45}
+.cx-aib-l span::after{content:" "}
+.cx-aib-l b{text-align:left}
+.cx-aib-l q{display:block;margin-top:1px}
+.cx-aib-l q::after{content:"”"}

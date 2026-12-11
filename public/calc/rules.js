@@ -205,8 +205,11 @@
         { k: 'reason', type: 'choice', label: 'การจ้างงานสิ้นสุดเพราะอะไร', help: 'สิทธิได้ค่าชดเชยขึ้นกับเหตุที่สิ้นสุด', opts: [['dismissed', 'นายจ้างเลิกจ้าง ให้ออก หรือปิดกิจการ'], ['retire', 'เกษียณอายุ'], ['fixedterm', 'สัญญามีกำหนดเวลาและครบกำหนด'], ['misconduct', 'ถูกเลิกจ้างเพราะทำผิดร้ายแรง'], ['resign', 'ลาออกเอง']] },
         { k: 'wageType', type: 'seg', label: 'รับค่าจ้างแบบไหน', opts: [['monthly', 'รายเดือน'], ['daily', 'รายวัน']], def: 'monthly' },
         { k: 'wage', type: 'money', label: 'ค่าจ้างอัตราสุดท้าย', help: 'ค่าจ้างประจำ ณ วันเลิกจ้าง ไม่รวมค่าล่วงเวลา', unit: { monthly: 'บาท/เดือน', daily: 'บาท/วัน' }, unitBy: 'wageType' },
-        { k: 'start', type: 'date', label: 'วันเริ่มทำงาน' },
-        { k: 'last', type: 'date', label: 'วันทำงานวันสุดท้าย', help: 'วันสุดท้ายก่อนการจ้างสิ้นสุด' }
+        { k: 'tMode', type: 'seg', label: 'อายุงาน', opts: [['dates', 'ใส่วันที่'], ['length', 'ใส่จำนวนปี/เดือน']], def: 'dates' },
+        { k: 'start', type: 'date', label: 'วันเริ่มทำงาน', showIf: ['tMode', 'dates'] },
+        { k: 'last', type: 'date', label: 'วันทำงานวันสุดท้าย', help: 'วันสุดท้ายก่อนการจ้างสิ้นสุด', showIf: ['tMode', 'dates'] },
+        { k: 'years', type: 'num', label: 'ทำงานมาแล้ว', unit: 'ปี', showIf: ['tMode', 'length'] },
+        { k: 'months', type: 'num', label: 'และอีก', unit: 'เดือน', opt: true, showIf: ['tMode', 'length'] }
       ] },
     { id: 'notice', cat: 'labor', name: 'ค่าจ้างแทนการบอกกล่าวล่วงหน้า', short: 'ค่าบอกกล่าวล่วงหน้า', desc: 'ถูกให้ออกทันทีโดยไม่บอกล่วงหน้า นายจ้างต้องจ่ายค่าจ้างถึงวันไหน', verified: '2026-12-11',
       fields: [

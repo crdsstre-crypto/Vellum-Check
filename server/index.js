@@ -43,6 +43,7 @@ import { TERMS_VERSION, hasConsent, recordConsent } from './consent.js';
 import { CASES as EVAL_CASES, startEval, getJob, lastJob } from './eval.js';
 import { listReminders, addReminders, updateReminder, deleteReminder, cleanReminder, buildIcs, MAX_BATCH, MAX_REMINDERS } from './reminders.js';
 import { mountLibrary, initLibrary } from './library/routes.js';   // Vellum Legal Library (คลังกฎหมาย) — แยกโฟลเดอร์ ไม่แตะระบบเดิม
+import { mountCalc } from './calc.js';   // Vellum Legal Calculator: AI แยกข้อมูลจากข้อความ + อธิบายผล (/api/calc/*) · คำนวณจริงอยู่ที่ public/calc/engine.js
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -1239,6 +1240,9 @@ app.post('/api/ics', express.urlencoded({ extended: false, limit: '40kb' }), (re
 
 // ---------- คลังกฎหมาย (/api/lib/*, /library) ----------
 mountLibrary(app, { pool, getUserFromRequest, isAdmin });
+
+// ---------- เครื่องคำนวณสิทธิตามกฎหมาย (/api/calc/*) — AI ฟรีจำกัดครั้งต่อวัน ----------
+mountCalc(app, { getUserFromRequest });
 
 // ---------- หน้าเว็บ ----------
 // ไฟล์หน้าเว็บให้เบราว์เซอร์ตรวจกับเซิร์ฟเวอร์ทุกครั้ง เพื่อไม่ให้ค้างเวอร์ชันเก่าในมือถือ
