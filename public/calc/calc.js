@@ -24,6 +24,8 @@
   };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // สติกเกอร์วาดมือ (public/calc/stk) แทนไอคอนเส้น
+  function stk(n, cls) { return '<img class="cx-stk' + (cls ? ' ' + cls : '') + '" src="/calc/stk/' + n + '.svg?v=2" alt="" draggable="false">'; }
   function svg(p, cls) { return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>'; }
   function tool(id) { for (var i = 0; i < R.tools.length; i++) if (R.tools[i].id === id) return R.tools[i]; return null; }
   function thDateISO(s) { var p = s.split('-'); return E.thDate(Date.UTC(+p[0], p[1] - 1, +p[2])); }
@@ -52,7 +54,7 @@
   var CHECK = '<path d="M5 12.5l4 4L19 7"/>';
   function catShort(c) { return c.name.replace(/^กฎหมาย/, ''); }
   function cardHtml(t, i) {
-    return '<a class="cx-card" href="#' + t.id + '" data-tool="' + t.id + '" style="--i:' + i + '"><span class="cx-ic">' + svg(ICON[t.id]) + '</span><span class="cx-ct"><b>' + esc(t.name) + '</b><span>' + esc(t.desc) + '</span><em><i>' + svg(CHECK) + 'ตรวจหลักเกณฑ์แล้ว</i>' + thDateISO(t.verified) + '</em></span><span class="cx-go" aria-hidden="true">' + svg('<path d="M9.5 6 15.5 12l-6 6"/>') + '</span></a>';
+    return '<a class="cx-card" href="#' + t.id + '" data-tool="' + t.id + '" style="--i:' + i + '"><span class="cx-ic is-stk">' + stk(t.id) + '</span><span class="cx-ct"><b>' + esc(t.name) + '</b><span>' + esc(t.desc) + '</span><em><i>' + svg(CHECK) + 'ตรวจหลักเกณฑ์แล้ว</i>' + thDateISO(t.verified) + '</em></span><span class="cx-go" aria-hidden="true">' + svg('<path d="M9.5 6 15.5 12l-6 6"/>') + '</span></a>';
   }
   function groupsHtml() {
     var n = 0;
@@ -83,7 +85,7 @@
     if (!list.length) return '';
     return '<section class="cx-recent" aria-labelledby="cxRecH"><h2 class="cx-sh" id="cxRecH">ใช้ล่าสุด</h2><div class="cx-rec-row">' + list.slice(0, 4).map(function (x) {
       var t = tool(x.tool);
-      return '<a class="cx-rec" href="#' + t.id + '"><span class="cx-ic sm">' + svg(ICON[t.id]) + '</span><span><b>' + esc(t.short) + '</b><small>' + (x.amount == null ? 'ไม่เข้าเงื่อนไข' : 'ล่าสุด ฿' + E.baht(x.amount).split('.')[0]) + '</small></span></a>';
+      return '<a class="cx-rec" href="#' + t.id + '"><span class="cx-ic sm is-stk">' + stk(t.id) + '</span><span><b>' + esc(t.short) + '</b><small>' + (x.amount == null ? 'ไม่เข้าเงื่อนไข' : 'ล่าสุด ฿' + E.baht(x.amount).split('.')[0]) + '</small></span></a>';
     }).join('') + '</div></section>';
   }
   function catsHtml() {
@@ -91,14 +93,14 @@
       .concat(R.cats.map(function (c) { return { id: c.id, name: catShort(c), full: c.name, n: R.tools.filter(function (t) { return t.cat === c.id; }).length, ic: CAT_IC[c.id] }; }));
     var odd = tiles.length % 2 === 1;
     return '<section class="cx-cats" aria-labelledby="cxCatH"><h2 class="cx-sh" id="cxCatH">หมวดกฎหมาย</h2><div class="cx-cat-g">' + tiles.map(function (x, i) {
-      return '<button type="button" class="cx-cat' + (curCat === x.id ? ' is-on' : '') + (odd && i === 0 ? ' is-wide' : '') + '" data-cat="' + x.id + '" aria-pressed="' + (curCat === x.id) + '" aria-label="' + esc(x.full) + ' ' + x.n + ' เครื่องมือ"><span class="cx-cat-ic">' + svg(x.ic) + '</span><span class="cx-cat-t"><b>' + esc(x.name) + '</b><small>' + x.n + ' เครื่องมือ</small></span></button>';
+      return '<button type="button" class="cx-cat' + (curCat === x.id ? ' is-on' : '') + (odd && i === 0 ? ' is-wide' : '') + '" data-cat="' + x.id + '" aria-pressed="' + (curCat === x.id) + '" aria-label="' + esc(x.full) + ' ' + x.n + ' เครื่องมือ"><span class="cx-cat-ic">' + stk(x.id === 'all' ? 'cat-all' : x.id) + '</span><span class="cx-cat-t"><b>' + esc(x.name) + '</b><small>' + x.n + ' เครื่องมือ</small></span></button>';
     }).join('') + '</div></section>';
   }
   function heroHtml() {
     var d = E.run('severance', DEMO), amt = d && d.ok !== false ? E.baht(d.amount).split('.')[0] : '108,000';
     return '<section class="cx-hero"><h1>คำนวณสิทธิ<wbr>ตามกฎหมาย</h1><p>ดูว่าได้เท่าไร คิดอย่างไร และมาตราไหนรองรับ</p>' +
       '<ul class="cx-prom"><li class="is-ok">' + svg(CHECK) + 'วิธีคิดทีละขั้น</li><li>อ้างมาตราทางการ</li><li>ใช้ฟรี</li></ul></section>' +
-      '<a class="cx-fx" href="#severance" data-demo aria-label="ดูวิธีคิดตัวอย่างค่าชดเชย 108,000 บาท"><span class="cx-fx-k">' + svg('<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/>') + 'ตัวอย่างการคำนวณ</span>' +
+      '<a class="cx-fx" href="#severance" data-demo aria-label="ดูวิธีคิดตัวอย่างค่าชดเชย 108,000 บาท"><span class="cx-fx-k">' + stk('calc') + 'ตัวอย่างการคำนวณ</span>' +
       '<span class="cx-fx-eq">18,000 ÷ 30 × 180</span><span class="cx-fx-amt">' + amt + ' <small>บาท</small></span><span class="cx-fx-n">เงินเดือน 18,000 · 4 ปี · ถูกเลิกจ้าง — แตะดูวิธีคิด</span><span class="cx-fx-sec" aria-hidden="true">ม.118</span></a>';
   }
   function home() {
@@ -148,9 +150,9 @@
   ];
   function aiBoxHtml() {
     return '<section class="cx-ai" aria-labelledby="cxAiH"><div class="cx-ai-glow" aria-hidden="true"></div>' +
-      '<div class="cx-ai-h"><span class="cx-ai-ic" aria-hidden="true"><b>§</b>' + svg('<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/>', 'cx-ai-spark') + '</span><div><h2 id="cxAiH">ผู้ช่วย AI กรอกให้</h2><p>เล่าสถานการณ์ AI เลือกเครื่องมือและดึงตัวเลขให้</p></div></div>' +
+      '<div class="cx-ai-h"><span class="cx-ai-ic" aria-hidden="true">' + stk('ai') + '</span><div><h2 id="cxAiH">ผู้ช่วย AI กรอกให้</h2><p>เล่าสถานการณ์ AI เลือกเครื่องมือและดึงตัวเลขให้</p></div></div>' +
       '<form class="cx-ai-f" novalidate><div class="cx-ai-box"><label class="cx-sr" for="cxAiT">เล่าสถานการณ์ของคุณ</label><textarea id="cxAiT" maxlength="600" rows="2" placeholder="เช่น เงินเดือน 18,000 บาท ทำงานมา 4 ปี เพิ่งถูกเลิกจ้าง">' + esc(aiDraft) + '</textarea>' +
-      '<div class="cx-ai-row"><span class="cx-ai-n" aria-label="จำนวนตัวอักษร"><b>' + aiDraft.length + '</b>/600</span><button type="submit" class="cx-ai-go">' + svg('<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/>') + '<span>ให้ AI ช่วยกรอก</span></button></div></div>' +
+      '<div class="cx-ai-row"><span class="cx-ai-n" aria-label="จำนวนตัวอักษร"><b>' + aiDraft.length + '</b>/600</span><button type="submit" class="cx-ai-go">' + stk('spark') + '<span>ให้ AI ช่วยกรอก</span></button></div></div>' +
       '<div class="cx-ai-ex"><span>ลองตัวอย่าง</span><div>' + AI_EX.map(function (x, i) { return '<button type="button" data-ex="' + i + '">' + esc(x[0]) + '</button>'; }).join('') + '</div></div>' +
       '<p class="cx-ai-note">' + svg('<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>') + '<span>AI ใช้เฉพาะข้อมูลที่คุณพิมพ์ ไม่เดาตัวเลข · ไม่ใช่คำปรึกษาทางกฎหมาย<em data-ai-left>' + leftTxt() + '</em></span></p><div class="cx-ai-out" aria-live="polite"></div></form></section>';
   }
@@ -283,7 +285,7 @@
     var cat = R.cats.filter(function (c) { return c.id === t.cat; })[0];
     app.innerHTML =
       '<a class="cx-back" href="#">' + svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>') + 'เครื่องมือทั้งหมด</a>' +
-      '<section class="cx-head"><span class="cx-ic big">' + svg(ICON[id]) + '</span><div><small>' + esc(cat.name) + '</small><h1>' + esc(t.name) + '</h1><p>' + esc(t.desc) + '</p></div></section>' +
+      '<section class="cx-head"><span class="cx-ic big is-stk">' + stk(id) + '</span><div><small>' + esc(cat.name) + '</small><h1>' + esc(t.name) + '</h1><p>' + esc(t.desc) + '</p></div></section>' +
       (ai ? aiBannerHtml(t, ai) : '') + cmpBarHtml() +
       '<form class="cx-form" novalidate><div class="cx-form-fields"></div><button type="submit" class="cx-calc">คำนวณ</button><p class="cx-formnote">ข้อมูลที่กรอกอยู่ในเครื่องนี้เท่านั้น</p></form>' +
       '<div class="cx-out"></div>';
@@ -510,7 +512,7 @@
       var row = function (x) {
         var t = tool(x.tool); if (!t) return '';
         var dt = new Date(x.at);
-        return '<li><button type="button" class="cx-hrow" data-open="' + x.id + '"><span class="cx-ic sm">' + svg(ICON[x.tool]) + '</span><span><b>' + esc(t.short) + '</b><small>' + dt.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }) + ' ' + dt.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + (x.saved ? ' · บันทึกไว้' : '') + '</small></span><em>' + (x.amount == null ? 'ไม่เข้าเงื่อนไข' : '฿' + E.baht(x.amount)) + '</em></button><button type="button" class="cx-hdel" data-del="' + x.id + '" aria-label="ลบรายการนี้">×</button></li>';
+        return '<li><button type="button" class="cx-hrow" data-open="' + x.id + '"><span class="cx-ic sm is-stk">' + stk(x.tool) + '</span><span><b>' + esc(t.short) + '</b><small>' + dt.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }) + ' ' + dt.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + (x.saved ? ' · บันทึกไว้' : '') + '</small></span><em>' + (x.amount == null ? 'ไม่เข้าเงื่อนไข' : '฿' + E.baht(x.amount)) + '</em></button><button type="button" class="cx-hdel" data-del="' + x.id + '" aria-label="ลบรายการนี้">×</button></li>';
       };
       b.innerHTML = (saved.length ? '<h3 class="cx-hh">บันทึกไว้</h3><ul class="cx-hl">' + saved.map(row).join('') + '</ul>' : '') +
         (rest.length ? '<h3 class="cx-hh">ล่าสุด</h3><ul class="cx-hl">' + rest.map(row).join('') + '</ul>' : '') +

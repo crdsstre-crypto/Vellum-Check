@@ -484,3 +484,23 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   .cx-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   .cx-foot{max-width:1120px}
 }
+
+/* ===== สติกเกอร์วาดมือ (ไม่ใช้ AI) แทนไอคอนเส้น ===== */
+.cx-stk{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(3,6,20,.45));-webkit-user-select:none;user-select:none;pointer-events:none}
+.cx-ic.is-stk{background:none;box-shadow:none;border-radius:0}
+.cx-card .cx-ic.is-stk{width:42px;height:42px;background:none;box-shadow:none;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.cx-card{grid-template-columns:42px minmax(0,1fr) 26px}
+@media (hover:hover){.cx-card:hover .cx-ic.is-stk{background:none;box-shadow:none;transform:rotate(-6deg) scale(1.08)}}
+.cx-card:active .cx-ic.is-stk{transform:rotate(-6deg) scale(1.05)}
+.cx-ic.big.is-stk{width:58px;height:58px}
+.cx-ic.sm.is-stk{width:36px;height:36px}
+.cx-cat-ic{width:38px;height:38px;background:none;border-radius:0}
+.cx-cat.is-on .cx-cat-ic{background:none;transform:rotate(-6deg) scale(1.06)}
+.cx-cat-ic{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.cx-fx-k .cx-stk{width:22px;height:22px;flex:none;filter:drop-shadow(0 2px 3px rgba(3,6,20,.4))}
+.cx-ai-ic{width:42px;height:42px;background:none;box-shadow:none;border-radius:0}
+.cx-ai-ic .cx-stk{transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.cx-ai:focus-within .cx-ai-ic .cx-stk{transform:rotate(-8deg) scale(1.08)}
+.cx-ai-go .cx-stk{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 2px rgba(120,50,0,.35))}
+.cx-ai-go.is-busy .cx-stk{animation:cxSpin 1.1s linear infinite}
+@media (prefers-reduced-motion:reduce){.cx-ai-go.is-busy .cx-stk{animation:none}}
