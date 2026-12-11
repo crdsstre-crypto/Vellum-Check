@@ -48,8 +48,10 @@ for fp in sorted(glob.glob(os.path.join(ROOT, 'tools/guide-maker/laws/*.txt'))):
     key = re.sub(r'\d+$', '', re.sub(r'^(พรบ\.|พรก\.)', '', name.split('-')[0]).replace('ฯ', '')).strip()
     if any(k == key for k, _ in CUR): continue
     CUR.append((key, {'title': name, 'secs': parse_secs('\n' + open(fp, encoding='utf-8', errors='ignore').read().translate(TH)), 'current': True}))
+LAW_ALIAS = {'ความรับผิดต่อความเสียหายที่เกิดขึ้นจากสินค้าที่ไม่ปลอดภัย': 'ความรับผิดสินค้าไม่ปลอดภัย'}   # ชื่อเต็มกับชื่อไฟล์ในคลังไม่ตรงกัน
 def law_of(name):
     b = base_title(name)
+    for k, v in LAW_ALIAS.items(): b = b.replace(k, v)
     hit = sorted([(len(k), v) for k, v in CUR if k in b], key=lambda x: -x[0])
     if hit: return hit[0][1]
     if b in LAWS: return LAWS[b]
