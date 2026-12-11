@@ -21,6 +21,15 @@
   "rented-house-damaged-rent-cut": "2026-12-11",
   "leased-property-lost": "2026-12-11",
   "rental-aircon-broken-notify-first": "2026-12-11",
-  "rental-repairs": "2026-12-11"
+  "rental-repairs": "2026-12-11",
+  "farmland-lease": "2026-12-11",
+  "farmland-eviction": "2026-12-11",
+  "farm-tenant-dies-sold-sublease": "2026-12-11",
+  "rice-lease-no-contract-end-harvest": "2026-12-11",
+  "rice-rent-max-rate-raise-fifth": "2026-12-11",
+  "rice-field-lease-rent-cap-key-money": "2026-12-11",
+  "rice-field-tenant-improve-buy-right": "2026-12-11",
+  "rice-rent-crop-lien-improve": "2026-12-11",
+  "rice-lease-provincial-appeal-court": "2026-12-11"
  }
 }
