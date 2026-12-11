@@ -316,13 +316,20 @@
     return true;
   }
   function unitOf(f, inp) { return f.unitBy ? f.unit[inp[f.unitBy]] || '' : (f.unit || ''); }
+  var OPT_STK = {
+    'reason:dismissed': 'o-exit', 'reason:retire': 'o-retire', 'reason:fixedterm': 'o-contract', 'reason:misconduct': 'o-warn', 'reason:resign': 'o-resign',
+    'kind:service': 'o-wrench', 'kind:professional': 'o-badge', 'kind:rent': 'o-house', 'kind:advertising': 'o-mega', 'kind:promotion': 'o-gift', 'kind:transport': 'o-truck',
+    'mode:default': 'o-hourglass', 'mode:contract': 'o-sign', 'mode:unspecified': 'o-qcoin',
+    'court:civil': 'civil', 'court:labor': 'labor', 'court:consumer': 'o-bag',
+    'kind:money': 'o-coins', 'kind:mortgage': 'o-house', 'kind:arbDom': 'o-hands', 'kind:arbFor': 'o-globe', 'kind:nonmoney': 'o-scroll'
+  };
   function fieldHtml(f, inp) {
     var v = inp[f.k] == null ? '' : inp[f.k], id = 'f_' + f.k, h = '';
     var lab = '<label class="cx-lab" for="' + id + '">' + esc(f.label) + (f.opt ? ' <small>ไม่บังคับ</small>' : '') + '</label>';
     var help = f.help ? '<p class="cx-help">' + esc(f.help) + '</p>' : '';
     if (f.type === 'choice') {
       h = '<fieldset class="cx-f cx-f-choice" data-k="' + f.k + '"><legend class="cx-lab">' + esc(f.label) + '</legend>' + help + '<div class="cx-opts">' +
-        f.opts.map(function (o) { return '<label class="cx-opt"><input type="radio" name="' + f.k + '" value="' + o[0] + '"' + (v === o[0] ? ' checked' : '') + '><span>' + esc(o[1]) + '</span></label>'; }).join('') + '</div><p class="cx-err" hidden></p></fieldset>';
+        f.opts.map(function (o) { var sk = OPT_STK[f.k + ':' + o[0]]; return '<label class="cx-opt' + (sk ? ' has-stk' : '') + '"><input type="radio" name="' + f.k + '" value="' + o[0] + '"' + (v === o[0] ? ' checked' : '') + '><span>' + (sk ? stk(sk) : '') + '<em>' + esc(o[1]) + '</em></span></label>'; }).join('') + '</div><p class="cx-err" hidden></p></fieldset>';
     } else if (f.type === 'seg') {
       h = '<fieldset class="cx-f" data-k="' + f.k + '"><legend class="cx-lab">' + esc(f.label) + '</legend>' + help + '<div class="cx-seg" role="radiogroup">' +
         f.opts.map(function (o) { return '<label><input type="radio" name="' + f.k + '" value="' + o[0] + '"' + (v === o[0] ? ' checked' : '') + '><span>' + esc(o[1]) + '</span></label>'; }).join('') + '</div><p class="cx-err" hidden></p></fieldset>';
@@ -341,6 +348,18 @@
       h = '<div class="cx-f" data-k="' + f.k + '">' + lab + help + '<div class="cx-in' + (f.type === 'date' ? ' is-date' : '') + '"><input id="' + id + '" name="' + f.k + '" type="' + type + '"' + mode + ' value="' + esc(v) + '"' + (f.type === 'date' ? ' max="2100-12-31" min="1950-01-01"' : ' placeholder="0"') + '>' + (u ? '<span class="cx-u">' + esc(u) + '</span>' : '') + '</div><p class="cx-err" hidden></p></div>';
     }
     return h;
+  }
+  function paintProg() {
+    var t = tool(state.id), inp = state.inp, need = 0, got = 0;
+    t.fields.forEach(function (f) {
+      if (f.opt || !fieldVisible(f, inp)) return; need++;
+      var v = inp[f.k];
+      if (Array.isArray(v) ? v.some(function (r) { return r.date && r.amount; }) : v != null && String(v).trim() !== '') got++;
+    });
+    var el = app.querySelector('[data-prog]'), bar = app.querySelector('.cx-prog i'); if (!el) return;
+    el.textContent = got >= need ? 'ครบแล้ว กดคำนวณได้เลย' : 'กรอกแล้ว ' + got + '/' + need;
+    el.classList.toggle('is-ok', got >= need);
+    bar.style.width = (need ? Math.round(got / need * 100) : 100) + '%';
   }
   function renderForm() {
     var t = tool(state.id), inp = state.inp;
@@ -374,6 +393,7 @@
         if (el.value !== '' && isFinite(n) && n >= 1000) { el.value = n.toLocaleString('en-US', { maximumFractionDigits: 2 }); inp[el.name] = el.value; }
       });
     });
+    paintProg();
   }
   function markStale() { var r = app.querySelector('.cx-res'); if (r && !r.classList.contains('is-stale')) { r.classList.add('is-stale'); var s = document.createElement('p'); s.className = 'cx-stale'; s.textContent = 'คุณแก้ตัวเลขแล้ว กด "คำนวณ" อีกครั้งเพื่ออัปเดตผล'; r.prepend(s); } }
 
@@ -389,12 +409,14 @@
     var cat = R.cats.filter(function (c) { return c.id === t.cat; })[0];
     app.innerHTML =
       '<a class="cx-back" href="#">' + svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>') + 'เครื่องมือทั้งหมด</a>' + journeyHtml() +
-      '<section class="cx-head"><span class="cx-ic big is-stk">' + stk(id) + '</span><div><small>' + esc(cat.name) + '</small><h1>' + esc(t.name) + '</h1><p>' + esc(t.desc) + '</p></div></section>' +
+      '<section class="cx-head"><div class="cx-head-art" aria-hidden="true"><span class="cx-head-glow"></span>' + stk(id, 'cx-head-main') + stk('spark', 'cx-head-s1') + stk(t.cat, 'cx-head-s2') + '</div>' +
+      '<div class="cx-head-t"><small>' + esc(cat.name) + '</small><h1>' + esc(t.name) + '</h1><p>' + esc(t.desc) + '</p><ul class="cx-head-meta"><li>' + svg('<path d="M5 12.5l4 4L19 7"/>') + 'ตรวจหลักเกณฑ์ ' + thDateISO(t.verified) + '</li><li>' + svg('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>') + esc(cat.law) + '</li></ul></div></section>' +
       (ai ? aiBannerHtml(t, ai) : '') + cmpBarHtml() +
-      '<form class="cx-form" novalidate><div class="cx-form-fields"></div><button type="submit" class="cx-calc">คำนวณ</button><p class="cx-formnote">ข้อมูลที่กรอกอยู่ในเครื่องนี้เท่านั้น</p></form>' +
+      '<form class="cx-form" novalidate><div class="cx-form-h"><b>กรอกข้อมูลของคุณ</b><small data-prog></small><span class="cx-prog" aria-hidden="true"><i></i></span></div><div class="cx-form-fields"></div><button type="submit" class="cx-calc">คำนวณ</button><p class="cx-formnote">ข้อมูลที่กรอกอยู่ในเครื่องนี้เท่านั้น</p></form>' +
       '<div class="cx-out"></div>';
     renderForm();
     app.querySelector('.cx-form').addEventListener('submit', function (e) { e.preventDefault(); calc(true); });
+    app.querySelector('.cx-form').addEventListener('input', paintProg); app.querySelector('.cx-form').addEventListener('change', paintProg);
     window.scrollTo(0, 0);
     bindCmpBar(); bindJourney();
     if (presetRes) calc(false);
