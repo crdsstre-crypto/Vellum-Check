@@ -42,6 +42,23 @@
   "unfair-dismissal": "2026-12-11",
   "business-closure": "2026-12-11",
   "temporary-shutdown": "2026-12-11",
-  "forced-resignation": "2026-12-11"
+  "forced-resignation": "2026-12-11",
+  "annual-leave-carryover-pay": "2026-12-11",
+  "arrested-employee": "2026-12-11",
+  "bonus-welfare": "2026-12-11",
+  "business-leave-maternity-pay": "2026-12-11",
+  "business-trip": "2026-12-11",
+  "carwash-staff-damage": "2026-12-11",
+  "chat-email-legal": "2026-12-11",
+  "commute-accident": "2026-12-11",
+  "company-merger-employee-transfer": "2026-12-11",
+  "company-property-return": "2026-12-11",
+  "daily-parttime": "2026-12-11",
+  "document-seizure": "2026-12-11",
+  "domestic-maid-verbal-hire": "2026-12-11",
+  "dress-code": "2026-12-11",
+  "drunk-at-work-fired": "2026-12-11",
+  "employee-committee": "2026-12-11",
+  "employee-council-name-misuse": "2026-12-11"
  }
 }
