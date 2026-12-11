@@ -692,3 +692,23 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .cx-seg input:checked+span{background:linear-gradient(170deg,#ffbb7a,var(--or));color:#241204;font-weight:600;box-shadow:0 4px 12px -4px rgba(255,139,61,.6)}
 @media (min-width:1024px){.cx-head{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.cx-head-s1{animation:none}}
+
+/* ===== คำอธิบายตัวเลือกแบบภาษาง่าย ===== */
+.cx-ohint{display:flex;align-items:center;gap:6px;margin:-2px 0 9px;padding-left:30px;color:var(--mu);font-size:12.5px}
+.cx-ohint svg,.cx-sx svg{width:15px;height:15px;flex:none;color:var(--or2)}
+.cx-opt span{flex-wrap:wrap}
+.cx-ox{display:none;order:4;flex-basis:100%;margin:6px 0 2px;padding:10px 11px;border-radius:11px;background:rgba(6,11,30,.6);border:1px solid rgba(255,176,103,.22);flex-direction:column;gap:6px;font-size:13px;line-height:1.6;color:var(--tx2)}
+.cx-ox>span{display:block}
+.cx-ox b{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:rgba(255,139,61,.16);color:var(--or2);font-size:11.5px;font-weight:600;line-height:20px;vertical-align:1px}
+.cx-ox>span+span b{background:rgba(98,214,163,.15);color:var(--ok)}
+@keyframes cxOx{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.cx-opt input:checked+span .cx-ox{display:flex;animation:cxOx .28s cubic-bezier(.2,.8,.2,1)}
+.cx-opt input:checked+span em{flex:1}
+.cx-sx{display:flex;gap:7px;align-items:flex-start;margin:8px 0 0;padding:9px 11px;border-radius:11px;background:rgba(6,11,30,.5);border:1px solid rgba(160,180,240,.16);font-size:12.5px;line-height:1.55;color:var(--mu);animation:cxOx .28s cubic-bezier(.2,.8,.2,1)}
+.cx-sx svg{margin-top:2px}
+.cx-sx b{font-weight:500;color:var(--tx2)}
+.cx-opt .cx-ox{display:none;min-height:0;gap:6px;padding:10px 11px;border-radius:11px;background:rgba(6,11,30,.6);border:1px solid rgba(255,176,103,.22);box-shadow:none;transform:none}
+.cx-opt .cx-ox::before,.cx-opt .cx-ox>span::before{content:none;display:none}
+.cx-opt .cx-ox>span{display:block;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:13px;line-height:1.6}
+.cx-opt input:checked+span .cx-ox{display:flex}
+@media (hover:hover){.cx-opt .cx-ox:hover,.cx-opt .cx-ox>span:hover{border-color:rgba(255,176,103,.22)}.cx-opt .cx-ox>span:hover{border:0}}

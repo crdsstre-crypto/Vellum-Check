@@ -323,16 +323,18 @@
     'court:civil': 'civil', 'court:labor': 'labor', 'court:consumer': 'o-bag',
     'kind:money': 'o-coins', 'kind:mortgage': 'o-house', 'kind:arbDom': 'o-hands', 'kind:arbFor': 'o-globe', 'kind:nonmoney': 'o-scroll'
   };
+  function optH(k, v) { var H = R.optHelp || {}; return H[state.id + '.' + k + '.' + v] || H['*.' + k + '.' + v] || null; }
+  function oxHtml(h) { return h ? '<span class="cx-ox"><span><b>หมายถึง</b>' + esc(h.m) + '</span><span><b>ผลคือ</b>' + esc(h.r) + '</span></span>' : ''; }
   function fieldHtml(f, inp) {
     var v = inp[f.k] == null ? '' : inp[f.k], id = 'f_' + f.k, h = '';
     var lab = '<label class="cx-lab" for="' + id + '">' + esc(f.label) + (f.opt ? ' <small>ไม่บังคับ</small>' : '') + '</label>';
     var help = f.help ? '<p class="cx-help">' + esc(f.help) + '</p>' : '';
     if (f.type === 'choice') {
-      h = '<fieldset class="cx-f cx-f-choice" data-k="' + f.k + '"><legend class="cx-lab">' + esc(f.label) + '</legend>' + help + '<div class="cx-opts">' +
-        f.opts.map(function (o) { var sk = OPT_STK[f.k + ':' + o[0]]; return '<label class="cx-opt' + (sk ? ' has-stk' : '') + '"><input type="radio" name="' + f.k + '" value="' + o[0] + '"' + (v === o[0] ? ' checked' : '') + '><span>' + (sk ? stk(sk) : '') + '<em>' + esc(o[1]) + '</em></span></label>'; }).join('') + '</div><p class="cx-err" hidden></p></fieldset>';
+      h = '<fieldset class="cx-f cx-f-choice" data-k="' + f.k + '"><legend class="cx-lab">' + esc(f.label) + '</legend>' + help + (f.opts.some(function (o) { return optH(f.k, o[0]); }) ? '<p class="cx-ohint">' + svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>') + 'แตะข้อที่ตรงกับคุณ จะมีคำอธิบายว่าหมายถึงอะไร</p>' : '') + '<div class="cx-opts">' +
+        f.opts.map(function (o) { var sk = OPT_STK[f.k + ':' + o[0]]; return '<label class="cx-opt' + (sk ? ' has-stk' : '') + '"><input type="radio" name="' + f.k + '" value="' + o[0] + '"' + (v === o[0] ? ' checked' : '') + '><span>' + (sk ? stk(sk) : '') + '<em>' + esc(o[1]) + '</em>' + oxHtml(optH(f.k, o[0])) + '</span></label>'; }).join('') + '</div><p class="cx-err" hidden></p></fieldset>';
     } else if (f.type === 'seg') {
       h = '<fieldset class="cx-f" data-k="' + f.k + '"><legend class="cx-lab">' + esc(f.label) + '</legend>' + help + '<div class="cx-seg" role="radiogroup">' +
-        f.opts.map(function (o) { return '<label><input type="radio" name="' + f.k + '" value="' + o[0] + '"' + (v === o[0] ? ' checked' : '') + '><span>' + esc(o[1]) + '</span></label>'; }).join('') + '</div><p class="cx-err" hidden></p></fieldset>';
+        f.opts.map(function (o) { return '<label><input type="radio" name="' + f.k + '" value="' + o[0] + '"' + (v === o[0] ? ' checked' : '') + '><span>' + esc(o[1]) + '</span></label>'; }).join('') + '</div>' + (function () { var sh = v ? optH(f.k, v) : null; return sh ? '<p class="cx-sx">' + svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>') + '<span><b>' + esc(sh.m) + '</b> ' + esc(sh.r) + '</span></p>' : ''; })() + '<p class="cx-err" hidden></p></fieldset>';
     } else if (f.type === 'payday') {
       var opts = '<option value="end"' + (v === 'end' ? ' selected' : '') + '>ทุกสิ้นเดือน</option>';
       for (var i = 1; i <= 28; i++) opts += '<option value="' + i + '"' + (String(v) === String(i) ? ' selected' : '') + '>ทุกวันที่ ' + i + '</option>';
