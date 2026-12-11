@@ -37,6 +37,11 @@
   "probation": "2026-12-11",
   "wage-deduction": "2026-12-11",
   "resignation": "2026-12-11",
-  "unpaid-wages": "2026-12-11"
+  "unpaid-wages": "2026-12-11",
+  "retirement": "2026-12-11",
+  "unfair-dismissal": "2026-12-11",
+  "business-closure": "2026-12-11",
+  "temporary-shutdown": "2026-12-11",
+  "forced-resignation": "2026-12-11"
  }
 }
