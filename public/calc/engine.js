@@ -227,7 +227,7 @@
     var eff = net > 0 ? tax / net : 0;
     return {
       ok: true, amount: r2(tax), unit: 'บาท/ปี', headline: 'ภาษีเงินได้บุคคลธรรมดาโดยประมาณ',
-      sub: 'เงินได้สุทธิ ' + baht(net) + ' บาท · อัตราเฉลี่ย ' + fmt(eff * 100, 2) + '%', table: rows,
+      sub: 'เงินได้สุทธิ ' + baht(net) + ' บาท · อัตราเฉลี่ย ' + fmt(eff * 100, 2) + '%', table: rows, parts: mode === 'salary' ? [['ภาษีทั้งปี', r2(tax)], ['เฉลี่ยต่อเดือนที่ได้รับเงินเดือน', r2(tax / num(inp.months))]] : null,
       used: used, formula: 'ภาษี = Σ (เงินได้สุทธิในแต่ละขั้น × อัตราของขั้น)', steps: steps, sec: ['rc-40-1', 'rc-42bis', 'rc-47', 'rc-48', 'rd-470'], notes: rule.notes
     };
   }
@@ -284,9 +284,121 @@
     };
   }
 
+
+  /* ========== 6) ภาษีหัก ณ ที่จ่าย (ประมวลรัษฎากร ม.3 เตรส, 50 + คำสั่งกรมสรรพากร ท.ป.4/2528) ========== */
+  function withholding(inp) {
+    var rule = R.tax.wht, ask = [];
+    var kind = inp.kind, payer = inp.payer, payee = inp.payee, amt = num(inp.amount), pd = d(inp.payDate);
+    if (!kind) ask.push('kind');
+    if (!payer) ask.push('payer');
+    if (!payee) ask.push('payee');
+    if (!(amt > 0)) ask.push('amount');
+    if (!pd) ask.push('payDate');
+    if (payer === 'company' && kind && kind !== 'transport' && inp.ewht !== 'yes' && inp.ewht !== 'no') ask.push('ewht');
+    if (ask.length) return need(ask);
+    if (payer === 'person') return stop(rule.personBlock, ['wht-tp4']);
+    if (payee === 'foundation') return stop(rule.foundationBlock, ['wht-tp4']);
+    var k = rule.kinds[kind];
+    if (amt < rule.minPerContract) return stop('ยอดตามสัญญา ' + baht(amt) + ' บาท ต่ำกว่า 1,000 บาท คำสั่ง ท.ป.4/2528 ข้อ 12/7 ให้หักเฉพาะการจ่ายตามสัญญาที่มีจำนวนตั้งแต่ 1,000 บาทขึ้นไป (ถ้าแบ่งจ่ายเป็นงวดย่อย ให้ดูยอดรวมทั้งสัญญา)', ['wht-tp4']);
+    var inWin = pd >= d(rule.eFrom) && pd <= d(rule.eTo), useE = inp.ewht === 'yes' && inWin && k.eRate !== null;
+    var rate = useE ? k.eRate : k.rate, tax = amt * rate;
+    var steps = [
+      { t: 'ระบุประเภทเงินได้และข้อของคำสั่ง', d: k.label + ' → คำสั่ง ท.ป.4/2528 ข้อ ' + k.clause + ' อัตราปกติร้อยละ ' + fmt(k.rate * 100, 1) },
+      useE ? { t: 'อัตราลดเมื่อนำส่งผ่านระบบ e-Withholding Tax', d: 'จ่ายวันที่ ' + thDate(pd) + ' อยู่ในช่วง 1 ม.ค. 2566 – 31 ธ.ค. 2570 และนำส่งตามวิธีในมาตรา 3 ปัณรส → ใช้อัตราร้อยละ 1.0' }
+           : (inp.ewht === 'yes' && !inWin && k.eRate !== null ? { t: 'ตรวจช่วงอัตราลด', d: 'วันที่จ่ายอยู่นอกช่วง 1 ม.ค. 2566 – 31 ธ.ค. 2570 จึงใช้อัตราปกติ' } : null),
+      { t: 'คำนวณภาษีที่ต้องหัก', d: baht(amt) + ' × ' + fmt(rate * 100, 1) + '% = ' + baht(tax) + ' บาท', f: 'ภาษีหัก ณ ที่จ่าย = เงินได้ (ไม่รวม VAT) × อัตรา' },
+      { t: 'ยอดที่ผู้รับได้รับจริง', d: baht(amt) + ' − ' + baht(tax) + ' = ' + baht(amt - tax) + ' บาท (ภาษีที่ถูกหักนำไปเครดิตตอนยื่นแบบประจำปีได้)' }
+    ].filter(Boolean);
+    return {
+      ok: true, amount: r2(tax), unit: 'บาท', headline: 'ภาษีที่ต้องหัก ณ ที่จ่าย',
+      sub: 'อัตราร้อยละ ' + fmt(rate * 100, 1) + ' · ผู้รับได้รับสุทธิ ' + baht(amt - tax) + ' บาท', parts: [['เงินได้ก่อนหัก', r2(amt)], ['ภาษีหัก ณ ที่จ่าย', r2(tax)], ['ผู้รับได้รับสุทธิ', r2(amt - tax)]],
+      used: [['ประเภทเงินได้', k.label], ['ผู้จ่าย', 'บริษัท / นิติบุคคล'], ['ผู้รับ', payee === 'company' ? 'บริษัท / ห้างหุ้นส่วนนิติบุคคล' : 'บุคคลธรรมดา'], ['จำนวนเงิน (ไม่รวม VAT)', baht(amt) + ' บาท'], ['วันที่จ่าย', thDate(pd)]].concat(kind !== 'transport' ? [['นำส่งผ่าน e-Withholding Tax', inp.ewht === 'yes' ? 'ใช่' : 'ไม่ใช่']] : []),
+      formula: 'ภาษีหัก ณ ที่จ่าย = เงินได้ × อัตราตามประเภท', steps: steps, sec: ['wht-tp4', 'rc-50', 'rc-3pancharas'], notes: rule.notes
+    };
+  }
+
+  /* ========== 7) ยอดหนี้และการตัดชำระ (ป.พ.พ. ม.329, 654, 655, 224, 7) ========== */
+  function debt(inp) {
+    var rule = R.civil.debt, I = R.civil.interest, ask = [];
+    var P = num(inp.principal), s = d(inp.from), asOf = d(inp.asOf), mode = inp.mode, costs = num(inp.costs) || 0;
+    if (!mode) ask.push('mode');
+    if (!(P > 0)) ask.push('principal');
+    if (!s) ask.push('from');
+    if (!asOf) ask.push('asOf');
+    if (mode === 'contract' && !(num(inp.rate) >= 0)) ask.push('rate');
+    var pays = (inp.payments || []).map(function (x) { return { t: d(x.date), a: num(x.amount) }; }).filter(function (x) { return x.t || x.a > 0; });
+    var badRow = pays.some(function (x) { return !x.t || !(x.a > 0); });
+    if (badRow) ask.push('payments');
+    if (ask.length) return need(ask);
+    if (asOf <= s) return { ok: false, error: 'วันที่ดูยอดต้องหลังวันเริ่มคิดดอกเบี้ย' };
+    if (pays.some(function (x) { return x.t < s || x.t > asOf; })) return { ok: false, error: 'วันที่ชำระแต่ละงวดต้องอยู่ระหว่างวันเริ่มคิดดอกเบี้ยกับวันที่ดูยอด' };
+    pays.sort(function (a, b) { return a.t - b.t; });
+    var change = d(I.changeDate), capNote = null, cRate = num(inp.rate) / 100;
+    if (mode === 'contract' && inp.lender !== 'bank' && cRate > I.loanCap) { capNote = 'สัญญากำหนด ' + fmt(cRate * 100, 2) + '% ต่อปี เกินเพดานร้อยละ 15 ตามมาตรา 654 จึงคำนวณที่ 15% ต่อปี'; cRate = I.loanCap; }
+    function rateAt(t) { return mode === 'contract' ? cRate : mode === 'default' ? (t < change ? I.defaultOld : I.defaultNew) : (t < change ? I.legalOld : I.legalNew); }
+    function accrue(a, b, prin) {
+      var tot = 0;
+      if (mode !== 'contract' && a < change && b > change) return accrue(a, change, prin) + accrue(change, b, prin);
+      tot = prin * rateAt(a) * daysBetween(a, b) / 365;
+      return tot;
+    }
+    var prin = P, intDue = 0, costDue = costs, last = s, rows = [], paidCost = 0, paidInt = 0, paidPrin = 0, over = 0;
+    pays.forEach(function (p, i) {
+      var acc = accrue(last, p.t, prin); intDue += acc; last = p.t;
+      var a = p.a, toC = Math.min(a, costDue); costDue -= toC; a -= toC;
+      var toI = Math.min(a, intDue); intDue -= toI; a -= toI;
+      var toP = Math.min(a, prin); prin -= toP; a -= toP; over += a;
+      paidCost += toC; paidInt += toI; paidPrin += toP;
+      rows.push('งวด ' + (i + 1) + ' (' + thDate(p.t) + ') ชำระ ' + baht(p.a) + ': ดอกเบี้ยเกิดเพิ่ม ' + baht(acc) + (toC ? ' · ตัดค่าฤชาธรรมเนียม ' + baht(toC) : '') + ' · ตัดดอกเบี้ย ' + baht(toI) + ' · ตัดเงินต้น ' + baht(toP) + ' → เงินต้นคงเหลือ ' + baht(prin) + (intDue > 0.005 ? ' · ดอกเบี้ยค้าง ' + baht(intDue) : '') + (a > 0.005 ? ' · ชำระเกิน ' + baht(a) : ''));
+    });
+    var accEnd = accrue(last, asOf, prin); intDue += accEnd;
+    var total = prin + intDue + costDue;
+    var steps = [];
+    if (capNote) steps.push({ t: 'ตรวจเพดานดอกเบี้ยเงินกู้ (มาตรา 654)', d: capNote });
+    steps.push({ t: 'หลักการตัดชำระ (มาตรา 329)', d: 'เงินที่ชำระแต่ละครั้งที่ไม่พอปลดหนี้ทั้งหมด ให้ตัดค่าฤชาธรรมเนียมก่อน แล้วจึงดอกเบี้ย และสุดท้ายจึงเงินต้น · ดอกเบี้ยคิดจากเงินต้นคงเหลือแบบไม่ทบต้น', f: 'ดอกเบี้ยแต่ละช่วง = เงินต้นคงเหลือ × อัตราต่อปี × จำนวนวัน ÷ 365' });
+    if (rows.length) steps.push({ t: 'ไล่ตัดชำระทีละงวด', d: rows.join('\n') });
+    steps.push({ t: 'คิดดอกเบี้ยช่วงสุดท้ายถึงวันที่ดูยอด', d: thDate(last) + ' – ' + thDate(asOf) + ' (' + fmt(daysBetween(last, asOf)) + ' วัน) บนเงินต้น ' + baht(prin) + ' = ' + baht(accEnd) + ' บาท' });
+    steps.push({ t: 'ยอดคงค้าง ณ ' + thDate(asOf), d: 'เงินต้น ' + baht(prin) + ' + ดอกเบี้ยค้าง ' + baht(intDue) + (costDue > 0.005 ? ' + ค่าฤชาธรรมเนียมค้าง ' + baht(costDue) : '') + ' = ' + baht(total) + ' บาท' });
+    return {
+      ok: true, amount: r2(total), unit: 'บาท', headline: 'ยอดหนี้คงค้าง ณ ' + thDate(asOf),
+      sub: 'ชำระมาแล้ว ' + pays.length + ' งวด รวม ' + baht(paidCost + paidInt + paidPrin + over) + ' บาท',
+      parts: [['เงินต้นคงเหลือ', r2(prin)], ['ดอกเบี้ยค้าง', r2(intDue)]].concat(costDue > 0.005 ? [['ค่าฤชาธรรมเนียมค้าง', r2(costDue)]] : []).concat(over > 0.005 ? [['ชำระเกินกว่าหนี้', r2(over)]] : []),
+      used: [['เงินต้นเริ่มต้น', baht(P) + ' บาท'], ['อัตราดอกเบี้ย', mode === 'contract' ? fmt(num(inp.rate), 2) + '% ต่อปี ตามสัญญา' : I.modeLabel[mode]], ['เริ่มคิดดอกเบี้ย', thDate(s)], ['ดูยอด ณ วันที่', thDate(asOf)], ['จำนวนงวดที่ชำระ', pays.length + ' งวด']].concat(costs ? [['ค่าฤชาธรรมเนียม/ค่าใช้จ่าย', baht(costs) + ' บาท']] : []),
+      formula: 'ยอดคงค้าง = เงินต้นคงเหลือ + ดอกเบี้ยค้าง (+ ค่าฤชาธรรมเนียมค้าง)', steps: steps, sec: ['ccc-329', 'ccc-655'].concat(mode === 'contract' ? ['ccc-654'] : mode === 'default' ? ['ccc-224', 'ccc-7'] : ['ccc-7']), notes: rule.notes
+    };
+  }
+
+  /* ========== 8) ค่าขึ้นศาล (ป.วิ.พ. ตาราง 1, ม.189, 190 จัตวา · ศาลแรงงาน ม.27 · คดีผู้บริโภค ม.18) ========== */
+  function courtFee(inp) {
+    var rule = R.court.fee, ask = [];
+    var court = inp.court, kind = inp.kind, A = num(inp.claim);
+    if (!court) ask.push('court');
+    if (court === 'civil' && !kind) ask.push('kind');
+    if (court === 'civil' && kind !== 'nonmoney' && !(A > 0)) ask.push('claim');
+    if (ask.length) return need(ask);
+    if (court === 'labor') return stop(rule.laborBlock, ['lcp-27']);
+    if (court === 'consumer') return stop(rule.consumerBlock, ['cca-18']);
+    if (kind === 'nonmoney') return { ok: true, amount: 200, unit: 'บาท', headline: 'ค่าขึ้นศาลชั้นต้น', sub: 'คดีไม่มีทุนทรัพย์ เรื่องละ 200 บาท', used: [['ประเภทคำขอ', rule.kindLabel.nonmoney]], formula: 'คดีไม่มีทุนทรัพย์ = 200 บาทต่อเรื่อง', steps: [{ t: 'ใช้ตาราง 1 (2) (ก)', d: 'คดีที่มีคำขอซึ่งไม่อาจคำนวณเป็นราคาเงินได้ รวมทั้งคดีไม่มีข้อพิพาท เสียเรื่องละ 200 บาท' }], sec: ['cpc-t1'], notes: rule.notes };
+    var k = rule.kinds[kind], base = Math.min(A, 50e6), over = Math.max(0, A - 50e6);
+    var f1 = Math.min(base * k.rate, k.cap), f2 = over * 0.001, fee = Math.floor(f1 + f2 + 1e-9);
+    var steps = [
+      { t: 'ส่วนไม่เกิน 50 ล้านบาท (ตาราง 1 (1) ' + k.clause + ')', d: baht(base) + ' × ' + fmt(k.rate * 100, 1) + '% = ' + baht(base * k.rate) + (base * k.rate > k.cap ? ' เกินเพดาน จึงคิด ' + baht(k.cap) : ''), f: 'ร้อยละ ' + fmt(k.rate * 100, 1) + ' แต่ไม่เกิน ' + fmt(k.cap) + ' บาท' }
+    ];
+    if (over > 0) steps.push({ t: 'ส่วนที่เกิน 50 ล้านบาท', d: baht(over) + ' × 0.1% = ' + baht(f2), f: 'ร้อยละ 0.1 ไม่มีเพดาน' });
+    steps.push({ t: 'รวมและปัดเศษ', d: baht(f1 + f2) + ' → ตัดเศษสตางค์ทิ้งตามหมายเหตุท้ายตาราง 1 = ' + baht(fee) + ' บาท' });
+    var small = kind === 'money' && A <= rule.smallClaim, final = small ? Math.min(fee, rule.smallCap) : fee;
+    if (small) steps.push({ t: 'คดีมโนสาเร่ (มาตรา 189 และ 190 จัตวา)', d: 'ทุนทรัพย์ไม่เกิน 300,000 บาท จึงเป็นคดีมโนสาเร่ ค่าขึ้นศาลชั้นต้นรวมแล้วไม่เกิน 1,000 บาท → ' + baht(final) + ' บาท' });
+    return {
+      ok: true, amount: final, unit: 'บาท', headline: 'ค่าขึ้นศาลชั้นต้นโดยประมาณ',
+      sub: (small ? 'คดีมโนสาเร่ · ' : '') + 'ทุนทรัพย์ ' + baht(A) + ' บาท',
+      used: [['ศาล', 'ศาลยุติธรรม (คดีแพ่ง)'], ['ประเภทคำฟ้อง', rule.kindLabel[kind]], ['ทุนทรัพย์', baht(A) + ' บาท']],
+      formula: 'ค่าขึ้นศาล = ส่วนไม่เกิน 50 ล้าน × อัตรา (มีเพดาน) + ส่วนเกิน 50 ล้าน × 0.1%', steps: steps, sec: ['cpc-t1'].concat(small ? ['cpc-189', 'cpc-190q'] : []), notes: rule.notes
+    };
+  }
+
   return {
     run: function (id, inp) {
-      var f = { severance: severance, notice: notice, overtime: overtime, incomeTax: incomeTax, interest: interest }[id];
+      var f = { severance: severance, notice: notice, overtime: overtime, incomeTax: incomeTax, interest: interest, withholding: withholding, debt: debt, courtFee: courtFee }[id];
       if (!f) return { ok: false, error: 'ไม่พบเครื่องมือนี้' };
       try { return f(inp || {}); } catch (e) { return { ok: false, error: 'คำนวณไม่สำเร็จ: ข้อมูลบางช่องไม่ถูกต้อง' }; }
     },

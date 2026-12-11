@@ -11,12 +11,16 @@
     notice: '<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5"/><path d="M8 13h6M8 16h4"/><circle cx="17.5" cy="17.5" r="3.2"/><path d="M17.5 16.2v1.5l1 .7"/>',
     overtime: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.2l2.6 1.6"/><path d="M9.5 3h5"/>',
     incomeTax: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 15.5h3"/>',
-    interest: '<circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M18 5 6 19"/>'
+    interest: '<circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M18 5 6 19"/>',
+    withholding: '<path d="M4 6h16v12H4z"/><path d="M4 10h16"/><path d="M8 14h3"/><path d="M15 13l3 3M18 13l-3 3"/>',
+    debt: '<path d="M5 5h14v14H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/><path d="M17 3v4M7 3v4"/>',
+    courtFee: '<path d="M14.5 4.5l5 5-3 3-5-5z"/><path d="M12.5 9.5 5 17l2 2 7.5-7.5"/><path d="M4 21h9"/>'
   };
   var CAT_IC = {
     labor: '<path d="M4 8h16v11H4z"/><path d="M9 8V5.5h6V8"/>',
     tax: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 9h6M9 13h4"/>',
-    civil: '<path d="M12 4v16M6 8h12"/><path d="M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"/>'
+    civil: '<path d="M12 4v16M6 8h12"/><path d="M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"/>',
+    court: '<path d="M4 10h16L12 4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8M3 20h18"/>'
   };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -76,6 +80,11 @@
       var opts = '<option value="end"' + (v === 'end' ? ' selected' : '') + '>ทุกสิ้นเดือน</option>';
       for (var i = 1; i <= 28; i++) opts += '<option value="' + i + '"' + (String(v) === String(i) ? ' selected' : '') + '>ทุกวันที่ ' + i + '</option>';
       h = '<div class="cx-f" data-k="' + f.k + '">' + lab + help + '<div class="cx-in"><select id="' + id + '" name="' + f.k + '">' + opts + '</select></div><p class="cx-err" hidden></p></div>';
+    } else if (f.type === 'rows') {
+      var rows = Array.isArray(v) && v.length ? v : [];
+      h = '<fieldset class="cx-f cx-f-rows" data-k="' + f.k + '"><legend class="cx-lab">' + esc(f.label) + (f.opt ? ' <small>ไม่บังคับ</small>' : '') + '</legend>' + help + '<ol class="cx-rows">' +
+        rows.map(function (r, i) { return '<li data-i="' + i + '"><span class="cx-rn">' + (i + 1) + '</span><div class="cx-in is-date"><input type="date" data-row="date" value="' + esc(r.date || '') + '" aria-label="วันที่ชำระงวด ' + (i + 1) + '"></div><div class="cx-in"><input type="text" inputmode="decimal" data-row="amount" placeholder="0" value="' + esc(r.amount || '') + '" aria-label="จำนวนเงินงวด ' + (i + 1) + '"><span class="cx-u">บาท</span></div><button type="button" class="cx-rdel" data-rdel="' + i + '" aria-label="ลบงวด ' + (i + 1) + '">×</button></li>'; }).join('') +
+        '</ol>' + (rows.length < 24 ? '<button type="button" class="cx-radd" data-radd>+ เพิ่มงวดที่ชำระ</button>' : '') + '<p class="cx-err" hidden></p></fieldset>';
     } else {
       var type = f.type === 'date' ? 'date' : 'text', mode = f.type === 'money' || f.type === 'num' ? ' inputmode="decimal" autocomplete="off"' : '';
       var u = unitOf(f, inp);
@@ -87,7 +96,18 @@
     var t = tool(state.id), inp = state.inp;
     var box = app.querySelector('.cx-form-fields');
     box.innerHTML = t.fields.filter(function (f) { return fieldVisible(f, inp); }).map(function (f) { return fieldHtml(f, inp); }).join('');
-    box.querySelectorAll('input,select').forEach(function (el) {
+    box.querySelectorAll('.cx-f-rows').forEach(function (fs) {
+      var k = fs.dataset.k; if (!Array.isArray(inp[k])) inp[k] = [];
+      var add = fs.querySelector('[data-radd]');
+      if (add) add.onclick = function () { inp[k].push({ date: '', amount: '' }); var y = window.scrollY; renderForm(); window.scrollTo(0, y); var li = app.querySelectorAll('.cx-f-rows[data-k="' + k + '"] li'); var last = li[li.length - 1]; if (last) last.querySelector('input').focus(); if (state.res) markStale(); };
+      fs.querySelectorAll('[data-rdel]').forEach(function (b) { b.onclick = function () { inp[k].splice(+b.dataset.rdel, 1); var y = window.scrollY; renderForm(); window.scrollTo(0, y); if (state.res) markStale(); }; });
+      fs.querySelectorAll('[data-row]').forEach(function (el) {
+        var i = +el.closest('li').dataset.i;
+        el.addEventListener('input', function () { inp[k][i][el.dataset.row] = el.value; fs.classList.remove('is-bad'); fs.querySelector('.cx-err').hidden = true; if (state.res) markStale(); });
+        if (el.dataset.row === 'amount') el.addEventListener('blur', function () { var n = Number(String(el.value).replace(/,/g, '')); if (el.value !== '' && isFinite(n) && n >= 1000) { el.value = n.toLocaleString('en-US', { maximumFractionDigits: 2 }); inp[k][i].amount = el.value; } });
+      });
+    });
+    box.querySelectorAll('input:not([data-row]),select').forEach(function (el) {
       var ev = el.type === 'radio' || el.tagName === 'SELECT' ? 'change' : 'input';
       el.addEventListener(ev, function () {
         inp[el.name] = el.value;
@@ -112,7 +132,7 @@
     document.title = t.name + ' · คำนวณสิทธิตามกฎหมาย · Vellum';
     var inp = {};
     t.fields.forEach(function (f) { if (f.def != null) inp[f.k] = f.def; });
-    if (preset) Object.keys(preset).forEach(function (k) { inp[k] = preset[k]; });
+    if (preset) Object.keys(preset).forEach(function (k) { inp[k] = Array.isArray(preset[k]) ? preset[k].map(function (r) { return { date: r.date, amount: r.amount }; }) : preset[k]; });
     state = { id: id, inp: inp, res: null };
     var cat = R.cats.filter(function (c) { return c.id === t.cat; })[0];
     app.innerHTML =
@@ -128,7 +148,7 @@
 
   function calc(record) {
     var t = tool(state.id), inp = {}, vis = {};
-    t.fields.forEach(function (f) { if (fieldVisible(f, state.inp)) { vis[f.k] = 1; if (state.inp[f.k] != null) inp[f.k] = state.inp[f.k]; } });
+    t.fields.forEach(function (f) { if (fieldVisible(f, state.inp)) { vis[f.k] = 1; if (state.inp[f.k] != null) inp[f.k] = Array.isArray(state.inp[f.k]) ? state.inp[f.k].map(function (r) { return { date: r.date, amount: r.amount }; }) : state.inp[f.k]; } });
     var res = E.run(state.id, inp), out = app.querySelector('.cx-out');
     app.querySelectorAll('.cx-f.is-bad').forEach(function (x) { x.classList.remove('is-bad'); var er = x.querySelector('.cx-err'); if (er) er.hidden = true; });
     if (res.ask) {
@@ -137,7 +157,7 @@
         var w = app.querySelector('.cx-f[data-k="' + k + '"]'); if (!w) return;
         w.classList.add('is-bad'); var er = w.querySelector('.cx-err'); er.hidden = false;
         var f = t.fields.filter(function (x) { return x.k === k; })[0];
-        er.textContent = (state.id === 'overtime' && k === 'otWorkday') ? 'กรอกจำนวนชั่วโมงอย่างน้อย 1 ช่อง (ล่วงเวลา หรือทำงานวันหยุด)' : f.type === 'date' ? 'เลือกวันที่' : f.type === 'choice' || f.type === 'seg' ? 'เลือกหนึ่งข้อ' : 'กรอกตัวเลขที่มากกว่า 0';
+        er.textContent = f.type === 'rows' ? 'ใส่ทั้งวันที่และจำนวนเงินให้ครบทุกงวด หรือลบงวดที่ว่างออก' : (state.id === 'overtime' && k === 'otWorkday') ? 'กรอกจำนวนชั่วโมงอย่างน้อย 1 ช่อง (ล่วงเวลา หรือทำงานวันหยุด)' : f.type === 'date' ? 'เลือกวันที่' : f.type === 'choice' || f.type === 'seg' ? 'เลือกหนึ่งข้อ' : 'กรอกตัวเลขที่มากกว่า 0';
         if (!first) first = w;
       });
       out.innerHTML = '<div class="cx-need">' + svg('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>') + '<p><b>ยังขาดข้อมูล ' + res.ask.length + ' ช่อง</b>ระบบไม่เดาตัวเลขแทนคุณ กรอกช่องที่ทำเครื่องหมายไว้ก่อน</p></div>';
@@ -159,9 +179,9 @@
   function secHtml(ids) {
     return ids.map(function (k) {
       var s = R.SEC[k]; if (!s) return '';
-      var q = encodeURIComponent((s.law.replace(/ พ\.ศ\. \d+/, '')) + (s.no !== '—' ? ' มาตรา ' + s.no.split(' ')[0] : ''));
+      var q = encodeURIComponent((s.law.replace(/ พ\.ศ\. \d+/, '')) + (s.no !== '—' && !/^ตาราง/.test(s.no) ? ' มาตรา ' + s.no.split(' ')[0] : ''));
       var src = (s.src || []).map(function (x) { var o = R.SRC[x]; return '<a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + esc(o.name) + ' ↗</a>'; }).join('');
-      return '<details class="cx-sec"><summary><span class="cx-secno">' + (s.no !== '—' ? 'ม. ' + esc(s.no) : 'พ.ร.ก.') + '</span><span class="cx-secg"><b>' + esc(s.gist) + '</b><small>' + esc(s.law) + '</small></span><i aria-hidden="true"></i></summary>' +
+      return '<details class="cx-sec"><summary><span class="cx-secno">' + (s.no === '—' ? (s.law.indexOf('คำสั่ง') === 0 ? 'คำสั่ง' : 'พ.ร.ก.') : /^ตาราง/.test(s.no) ? esc(s.no) : 'ม. ' + esc(s.no)) + '</span><span class="cx-secg"><b>' + esc(s.gist) + '</b><small>' + esc(s.law) + '</small></span><i aria-hidden="true"></i></summary>' +
         '<div class="cx-sect"><p>' + esc(s.text) + '</p><div class="cx-secl"><a class="cx-lib" href="/library?q=' + q + '">อ่านตัวบทในคลังกฎหมาย Vellum</a>' + src + '</div></div></details>';
     }).join('');
   }

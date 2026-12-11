@@ -61,5 +61,34 @@ eq('int contract bank', run('interest', { mode: 'contract', principal: '100000',
 eq('int unspecified 3%', run('interest', { mode: 'unspecified', principal: '100000', from: '2025-01-01', to: '2026-01-01' }).amount, 3000);
 eq('int bad dates', run('interest', { mode: 'default', principal: '100', from: '2025-02-30', to: '2026-01-01' }).ask.join(), 'from');
 
+// --- หัก ณ ที่จ่าย ---
+eq('wht service 3%', run('withholding', { kind: 'service', payer: 'company', payee: 'person', amount: '10000', payDate: '2026-12-01', ewht: 'no' }).amount, 300);
+eq('wht rent ewht 1%', run('withholding', { kind: 'rent', payer: 'company', payee: 'person', amount: '20000', payDate: '2026-12-01', ewht: 'yes' }).amount, 200);
+eq('wht rent ewht out of window 5%', run('withholding', { kind: 'rent', payer: 'company', payee: 'person', amount: '20000', payDate: '2028-01-05', ewht: 'yes' }).amount, 1000);
+eq('wht transport 1%', run('withholding', { kind: 'transport', payer: 'company', payee: 'company', amount: '5000', payDate: '2026-12-01' }).amount, 50);
+eq('wht under 1000 blocked', run('withholding', { kind: 'service', payer: 'company', payee: 'person', amount: '900', payDate: '2026-12-01', ewht: 'no' }).blocked, true);
+eq('wht person payer blocked', run('withholding', { kind: 'service', payer: 'person', payee: 'person', amount: '9000', payDate: '2026-12-01' }).blocked, true);
+
+// --- ยอดหนี้: 100,000 @12% ปี 2025 (365 วัน) ชำระ 1 ก.ค. 2025 50,000 ---
+// ดอกถึง 1 ก.ค. = 100000×0.12×181/365 = 5,950.68 → ตัดดอก 5,950.68 ต้น 44,049.32 → ต้นเหลือ 55,950.68
+// ดอก 1 ก.ค.–1 ม.ค. 2026 = 55,950.68×0.12×184/365 = 3,384.62 → ยอด 59,335.30
+let db = run('debt', { mode: 'contract', principal: '100000', rate: '12', lender: 'person', from: '2025-01-01', asOf: '2026-01-01', payments: [{ date: '2025-07-01', amount: '50,000' }] });
+eq('debt balance', db.amount, 59335.32);
+eq('debt no payments = simple interest', run('debt', { mode: 'default', principal: '100000', from: '2025-01-01', asOf: '2026-01-01', payments: [] }).amount, 105000);
+eq('debt costs first', run('debt', { mode: 'contract', principal: '10000', rate: '0', lender: 'person', from: '2025-01-01', asOf: '2025-02-01', costs: '500', payments: [{ date: '2025-01-10', amount: '1000' }] }).amount, 9500);
+eq('debt bad row asks', run('debt', { mode: 'default', principal: '1000', from: '2025-01-01', asOf: '2026-01-01', payments: [{ date: '', amount: '100' }] }).ask.join(), 'payments');
+
+// --- ค่าขึ้นศาล ---
+eq('court 1,000,000', run('courtFee', { court: 'civil', kind: 'money', claim: '1000000' }).amount, 20000);
+eq('court small claim cap', run('courtFee', { court: 'civil', kind: 'money', claim: '300000' }).amount, 1000);
+eq('court small 30,000', run('courtFee', { court: 'civil', kind: 'money', claim: '30000' }).amount, 600);
+eq('court 21M capped', run('courtFee', { court: 'civil', kind: 'money', claim: '21000000' }).amount, 200000);
+eq('court 60M', run('courtFee', { court: 'civil', kind: 'money', claim: '60000000' }).amount, 210000);
+eq('court mortgage 2M', run('courtFee', { court: 'civil', kind: 'mortgage', claim: '2000000' }).amount, 20000);
+eq('court nonmoney', run('courtFee', { court: 'civil', kind: 'nonmoney' }).amount, 200);
+eq('court labor exempt', run('courtFee', { court: 'labor' }).blocked, true);
+eq('court rounding down', run('courtFee', { court: 'civil', kind: 'money', claim: '300050.49' }).amount, 6001);
+eq('tax monthly avg', run('incomeTax', { mode: 'salary', monthly: '50000', months: '12' }).parts[1][1], 1791.67);
+
 console.log(`\n${pass} ผ่าน · ${fail} ไม่ผ่าน`);
 process.exit(fail ? 1 : 0);
