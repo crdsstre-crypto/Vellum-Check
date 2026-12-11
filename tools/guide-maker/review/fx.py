@@ -1,3 +1,4 @@
+import re
 import json,os
 os.chdir('/home/claude/vellum-check')
 LP='พระราชบัญญัติคุ้มครองแรงงาน พ.ศ. ๒๕๔๑'
@@ -9,6 +10,7 @@ class G:
   def advice(s,i,j,tag='(เป็นคำแนะนำของผม)'):
     x=s.it(i,j); x['cite']=[]; 
     if 'ของผม' not in x['a']: x['a']=x['a'].rstrip()+' '+tag
+    elif not re.search('คำแนะนำ|ตีความ|ความเห็น|ควร|แนะนำ',x['a']): x['a']=x['a'].replace('(ข้อสังเกตของผม)','(ข้อสังเกตและคำแนะนำของผม)')
   def rep(s,i,j,old,new):
     x=s.it(i,j); assert old in x['a'],(s.slug,i,j,old); x['a']=x['a'].replace(old,new)
   def add(s,i,q,a,cite,pos=None):
