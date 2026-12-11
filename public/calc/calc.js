@@ -240,20 +240,24 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.error || 'ระบบ AI ไม่พร้อมในตอนนี้ ลองใหม่ภายหลัง'); e.left = j.left; throw e; } return j; }); });
   }
   function leftTxt() { return aiLeft == null ? '' : aiLeft > 0 ? 'วันนี้ใช้ได้อีก ' + aiLeft + ' ครั้ง' : 'วันนี้ใช้ครบแล้ว พรุ่งนี้ใช้ได้อีก'; }
-  function paintLeft() { app.querySelectorAll('[data-ai-left]').forEach(function (x) { x.textContent = leftTxt(); }); }
+  function paintLeft() { app.querySelectorAll('[data-ai-left]').forEach(function (x) { x.textContent = leftTxt(); }); app.querySelectorAll('[data-ai-pill]').forEach(function (x) { x.textContent = pillTxt(); x.classList.toggle('is-out', aiLeft === 0); }); }
   var AI_EX = [
     ['ถูกเลิกจ้าง', 'ได้เงินเดือน 18,000 บาท ทำงานมา 4 ปี เพิ่งถูกเลิกจ้างโดยไม่มีความผิด ได้ค่าชดเชยเท่าไร'],
     ['ค่าโอที', 'เงินเดือน 15,000 บาท เดือนนี้ทำโอทีวันทำงาน 10 ชั่วโมง ต้องได้ค่าล่วงเวลาเท่าไร'],
     ['ภาษีเงินเดือน', 'เงินเดือน 50,000 บาท ทั้งปีไม่มีรายได้อื่น ต้องเสียภาษีเงินได้ปีละเท่าไร'],
     ['ค่าขึ้นศาล', 'จะฟ้องเรียกเงินคืน 1,000,000 บาท ต้องเสียค่าขึ้นศาลเท่าไร']
   ];
+  function pillTxt() { return aiLeft == null ? 'ใช้ฟรี' : aiLeft > 0 ? 'ฟรี · เหลือ ' + aiLeft : 'วันนี้ครบแล้ว'; }
+  var AI_EX_STK = ['severance', 'overtime', 'incomeTax', 'courtFee'];
   function aiBoxHtml() {
     return '<section class="cx-ai" aria-labelledby="cxAiH"><div class="cx-ai-glow" aria-hidden="true"></div>' +
-      '<div class="cx-ai-h"><span class="cx-ai-ic" aria-hidden="true">' + stk('ai') + '</span><div><h2 id="cxAiH">ผู้ช่วย AI กรอกให้</h2><p>เล่าสถานการณ์ AI เลือกเครื่องมือและดึงตัวเลขให้</p></div></div>' +
-      '<form class="cx-ai-f" novalidate><div class="cx-ai-box"><label class="cx-sr" for="cxAiT">เล่าสถานการณ์ของคุณ</label><textarea id="cxAiT" maxlength="600" rows="2" placeholder="เช่น เงินเดือน 18,000 บาท ทำงานมา 4 ปี เพิ่งถูกเลิกจ้าง">' + esc(aiDraft) + '</textarea>' +
-      '<div class="cx-ai-row"><span class="cx-ai-n" aria-label="จำนวนตัวอักษร"><b>' + aiDraft.length + '</b>/600</span><button type="submit" class="cx-ai-go">' + stk('spark') + '<span>ให้ AI ช่วยกรอก</span></button></div></div>' +
-      '<div class="cx-ai-ex"><span>ลองตัวอย่าง</span><div>' + AI_EX.map(function (x, i) { return '<button type="button" data-ex="' + i + '">' + esc(x[0]) + '</button>'; }).join('') + '</div></div>' +
-      '<p class="cx-ai-note">' + svg('<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>') + '<span>AI ใช้เฉพาะข้อมูลที่คุณพิมพ์ ไม่เดาตัวเลข · ไม่ใช่คำปรึกษาทางกฎหมาย<em data-ai-left>' + leftTxt() + '</em></span></p><div class="cx-ai-out" aria-live="polite"></div></form></section>';
+      '<div class="cx-ai-h"><span class="cx-ai-ic" aria-hidden="true">' + stk('ai') + '</span><div class="cx-ai-ht"><h2 id="cxAiH">ผู้ช่วย AI กรอกให้</h2><span class="cx-ai-on"><i></i>พร้อมช่วย</span></div><span class="cx-ai-pill" data-ai-pill>' + pillTxt() + '</span></div>' +
+      '<p class="cx-ai-bub">เล่าสั้น ๆ ว่าเกิดอะไรขึ้น เงินเดือนเท่าไร ทำงานกี่ปี เดี๋ยวผมเลือกเครื่องมือและกรอกตัวเลขให้</p>' +
+      '<form class="cx-ai-f" novalidate><div class="cx-ai-ring"><div class="cx-ai-box"><label class="cx-sr" for="cxAiT">เล่าสถานการณ์ของคุณ</label><textarea id="cxAiT" maxlength="600" rows="2" placeholder="พิมพ์เรื่องของคุณที่นี่…">' + esc(aiDraft) + '</textarea>' +
+      '<div class="cx-ai-row"><span class="cx-ai-n" aria-label="จำนวนตัวอักษร"><b>' + aiDraft.length + '</b>/600</span><button type="submit" class="cx-ai-go">' + stk('spark') + '<span>ให้ AI ช่วยกรอก</span></button></div></div></div>' +
+      '<div class="cx-ai-ex"><span>ลองตัวอย่าง</span><div>' + AI_EX.map(function (x, i) { return '<button type="button" data-ex="' + i + '">' + stk(AI_EX_STK[i]) + esc(x[0]) + '</button>'; }).join('') + '</div></div>' +
+      '<ul class="cx-ai-trust"><li>' + svg('<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>') + 'ใช้เฉพาะที่คุณพิมพ์</li><li>' + svg('<path d="M5 12.5l4 4L19 7"/>') + 'ไม่เดาตัวเลข</li><li>' + svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16v.01"/>') + 'ไม่ใช่คำปรึกษากฎหมาย</li></ul>' +
+      '<div class="cx-ai-out" aria-live="polite"></div></form></section>';
   }
   function bindAiBox() {
     var f = app.querySelector('.cx-ai-f'); if (!f) return;

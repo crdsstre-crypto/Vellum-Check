@@ -609,3 +609,37 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 
 @media (min-width:680px){.cx-sit-g{grid-template-columns:repeat(4,minmax(0,1fr))}.cx-calls>div{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 @media (min-width:1024px){.cx-sit{grid-column:1/-1;grid-row:3;margin-top:30px}.cx-browse{grid-row:4}.cx-soon{grid-row:5}}
+
+/* ===== การ์ด AI (รอบ 3): หัวแบบแชต · ฟองข้อความ · ขอบเรืองตอนพิมพ์ · ตัวอย่างมีสติกเกอร์ ===== */
+.cx-ai{padding:14px 13px 13px}
+.cx-ai::after{content:"";position:absolute;left:18px;right:18px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,190,130,.95),transparent);pointer-events:none}
+.cx-ai-h{align-items:center;gap:10px}
+.cx-ai-ic{width:44px;height:44px}
+.cx-ai-ht{flex:1;min-width:0}
+.cx-ai-h h2{font-size:17.5px}
+.cx-ai-on{display:flex;align-items:center;gap:6px;margin-top:1px;color:var(--mu);font-size:12px}
+.cx-ai-on i{position:relative;width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(98,214,163,.18)}
+.cx-ai-pill{flex:none;align-self:flex-start;height:26px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;font-size:12px;font-weight:600;color:var(--or2);background:rgba(255,139,61,.12);border:1px solid rgba(255,139,61,.4);white-space:nowrap}
+.cx-ai-pill.is-out{color:var(--mu);background:rgba(150,170,225,.1);border-color:var(--line2)}
+.cx-ai-bub{position:relative;margin:12px 0 0 6px;padding:10px 12px;border-radius:4px 14px 14px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(160,180,240,.16);color:var(--tx2);font-size:13.5px;line-height:1.55}
+@property --cxa{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes cxRing{to{--cxa:360deg}}
+.cx-ai-ring{position:relative;margin-top:10px;padding:1.5px;border-radius:17.5px;background:rgba(160,180,240,.2);transition:background .3s}
+.cx-ai-ring .cx-ai-box{margin-top:0;border:0;border-radius:16px;background:#070c22}
+.cx-ai-ring:focus-within,.cx-ai.is-busy .cx-ai-ring{background:conic-gradient(from var(--cxa),#ff8b3d,#ffd0a0 25%,#5b7ae0 50%,#ffb067 75%,#ff8b3d);animation:cxRing 4s linear infinite}
+.cx-ai.is-busy .cx-ai-ring{animation-duration:1.2s}
+.cx-ai-ring:focus-within .cx-ai-box,.cx-ai-ring .cx-ai-box:focus-within{border-color:transparent;box-shadow:inset 0 2px 10px rgba(0,0,0,.4)}
+.cx-ai-ring .cx-ai-box.is-fill{animation:none}
+.cx-ai-ring:has(.is-fill){animation:cxRing 1s linear 1}
+@media (prefers-reduced-motion:reduce){.cx-ai-ring:focus-within,.cx-ai.is-busy .cx-ai-ring{animation:none;background:linear-gradient(135deg,#ff8b3d,#ffd0a0)}}
+.cx-ai-f textarea::placeholder{color:#6b77a3}
+.cx-ai-ex button{display:inline-flex;align-items:center;gap:5px;padding:0 11px 0 5px;height:34px}
+.cx-ai-ex button .cx-stk{width:24px;height:24px;flex:none;filter:drop-shadow(0 1px 2px rgba(3,6,20,.4))}
+.cx-ai-trust{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;margin:11px 0 0;padding:0;color:var(--mu);font-size:11.5px}
+.cx-ai-trust li{display:flex;align-items:center;gap:4px}
+.cx-ai-trust svg{width:13px;height:13px;color:var(--ok);stroke-width:2.2}
+.cx-ai-trust li:last-child svg{color:var(--or2)}
+@media (min-width:680px){.cx-ai-bub{max-width:90%}}
+
+.cx-ai-h h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-ai-bub{margin-left:0}
