@@ -275,9 +275,10 @@
       var ids = (r && r.sec) || [];
       if (!ids.length) { law.hidden = true; return; }
       law.hidden = false;
-      law.innerHTML = '<div class="cx-law-h">' + stk('stamp', 'cx-law-ic') + '<span><b>มาตราที่ใช้ในเรื่องนี้</b><small>' + esc(x.who) + ' · ' + esc(tool(x.tool).short) + '</small></span><em>' + ids.length + '</em></div>' + secHtml(ids) +
+      var ctx = ((r.steps || []).map(function (s) { return s.d; }).join(' ') + ' ' + (r.used || []).map(function (u) { return u[1]; }).join(' ')).replace(/,/g, '');
+      law.innerHTML = '<div class="cx-law-h">' + stk('stamp', 'cx-law-ic') + '<span><b>มาตราที่ใช้ในเรื่องนี้</b><small>' + esc(x.who) + ' · ' + esc(tool(x.tool).short) + '</small></span><em>' + ids.length + ' มาตรา</em></div>' +
+        '<p class="cx-law-lg"><mark class="lw-n">ตัวเลข/ระยะเวลา</mark><b class="lw-k">เงื่อนไขสำคัญ</b><span class="lw-hl">ตรงกับเคสนี้</span></p>' + lawSecs(ids, ctx) +
         '<p class="cx-law-f">ตัวบทย่อจากฉบับของสำนักงานคณะกรรมการกฤษฎีกา · กดลิงก์เพื่ออ่านฉบับเต็ม</p>';
-      var d = law.querySelector('details'); if (d) d.open = true;
       law.classList.remove('is-sw'); void law.offsetWidth; law.classList.add('is-sw');
     }
     function mark(k) { track.querySelectorAll('.cx-ex-card').forEach(function (c, j) { c.classList.toggle('is-act', j === k); }); var cn = sec.querySelector('.cx-ex-cnt b'); if (cn) cn.textContent = k + 1; var ac = track.querySelectorAll('.cx-ex-card')[k]; if (ac && ac.classList.contains('is-open')) lawSide(k); else lawHide(); }
@@ -852,6 +853,36 @@
       var src = (s.src || []).map(function (x) { var o = R.SRC[x]; return '<a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + esc(o.name) + ' ↗</a>'; }).join('');
       return '<details class="cx-sec"><summary><span class="cx-secno">' + (s.no === '—' ? (s.law.indexOf('คำสั่ง') === 0 ? 'คำสั่ง' : 'พ.ร.ก.') : /^ตาราง/.test(s.no) ? esc(s.no) : 'ม. ' + esc(s.no)) + '</span><span class="cx-secg"><b>' + esc(s.gist) + '</b><small>' + esc(s.law) + '</small></span><i aria-hidden="true"></i></summary>' +
         '<div class="cx-sect"><p>' + esc(s.text) + '</p><div class="cx-secl"><a class="cx-lib" href="/library?q=' + q + '">อ่านตัวบทในคลังกฎหมาย Vellum</a>' + src + '</div></div></details>';
+    }).join('');
+  }
+  // แผงมาตรา (คอม): ไฮไลต์ตัวเลข/เงื่อนไข · แยกข้อเป็นรายการ · ติดป้าย "เคสนี้" ที่ข้อที่ตรงกับตัวอย่าง
+  var LW_U = '(?:วัน|ชั่วโมง|เท่าครึ่ง|เท่า|บาท|%)';
+  var LW_N = new RegExp('(ร้อยละ\\s?[\\d.]+|[\\d][\\d,.]*(?:\\s?[–-]\\s?[\\d][\\d,.]*)?\\s?' + LW_U + '|(?:หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|ร้อย|พัน)+(?:เท่าครึ่ง|เท่า|วัน|บาท))', 'g');
+  var LW_D = /([\d][\d,.]*\s?(?:ปี|เดือน)|(?:หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ)+(?:ปี|เดือน))/g;
+  var LW_K = /(ไม่น้อยกว่า|ไม่เกิน|ภายใน|ไม่ต้อง|ห้าม|ยกเว้น)/g;
+  function lwMark(h) {
+    return h.replace(/&quot;([^&]{1,24})&quot;/g, '<dfn>$1</dfn>').replace(/\(([^()]{12,})\)/g, '<span class="lw-note">$1</span>')
+      .replace(LW_N, '<mark class="lw-n">$1</mark>').replace(LW_D, '<b class="lw-d">$1</b>').replace(LW_K, '<b class="lw-k">$1</b>');
+  }
+  function lwHit(item, ctx) {
+    var m = item.replace(/,/g, '').match(/\d+(?:\.\d+)?\s?(?:วัน|เท่าครึ่ง|เท่า|บาท)/g) || [];
+    return m.some(function (t) { var n = t.match(/[\d.]+/)[0], u = t.replace(/[\d.\s]/g, ''); return new RegExp('(^|[^\\d.])' + n.replace('.', '\\.') + '\\s?' + u).test(ctx); });
+  }
+  function lawSecs(ids, ctx) {
+    return ids.map(function (k, i) {
+      var s = R.SEC[k]; if (!s) return '';
+      var q = encodeURIComponent((s.law.replace(/ พ\.ศ\. \d+/, '')) + (s.no !== '—' && !/^ตาราง/.test(s.no) ? ' มาตรา ' + s.no.split(' ')[0] : ''));
+      var no = s.no === '—' ? (s.law.indexOf('คำสั่ง') === 0 ? 'คำสั่ง' : 'พ.ร.ก.') : /^ตาราง/.test(s.no) ? esc(s.no) : esc(s.no);
+      var t = esc(s.text), lead = '', items = t.split(' · ');
+      if (items.length < 2) items = t.split(/\s(?=\(\d+\)\s)/);
+      if (items.length > 1) { var c = items[0].indexOf(':'); if (c > 0 && c < items[0].length - 1) { lead = items[0].slice(0, c + 1); items[0] = items[0].slice(c + 1).trim(); } else if (!/^\(\d+\)/.test(items[0])) lead = items.shift(); }
+      var hits = items.map(function (it) { return lwHit(it, ctx); }), nh = hits.filter(Boolean).length, any = false;
+      var body = items.length > 1
+        ? (lead ? '<p class="lw-lead">' + lwMark(lead) + '</p>' : '') + '<ol class="lw-l">' + items.map(function (it, j) { var on = hits[j] && nh <= 2; any = any || on; var cm = it.match(/^\((\d+)\)\s*/); return '<li' + (on ? ' class="is-hit"' : '') + '><i>' + (cm ? cm[1] : j + 1) + '</i><span>' + lwMark(cm ? it.slice(cm[0].length) : it) + '</span>' + (on ? '<em>เคสนี้</em>' : '') + '</li>'; }).join('') + '</ol>'
+        : '<p class="lw-lead">' + lwMark(t) + '</p>';
+      var src = (s.src || []).map(function (x) { var o = R.SRC[x]; return '<a class="lw-src" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + esc(o.name) + '<span aria-hidden="true">↗</span></a>'; }).join('');
+      return '<details class="lw-s' + (any ? ' has-hit' : '') + '" style="--i:' + i + '"' + (i === 0 || any ? ' open' : '') + '><summary><span class="lw-no"><small>' + (/^\d/.test(s.no) ? 'มาตรา' : '') + '</small>' + no + '</span><span class="lw-g"><b>' + lwMark(esc(s.gist)) + '</b><small>' + esc(s.law) + '</small></span>' + (any ? '<span class="lw-tag">เคสนี้</span>' : '') + '<i aria-hidden="true"></i></summary>' +
+        '<div class="lw-b">' + body + '<div class="lw-a"><a class="lw-lib" href="/library?q=' + q + '">อ่านตัวบทในคลังกฎหมาย Vellum<span aria-hidden="true">→</span></a>' + src + '</div></div></details>';
     }).join('');
   }
   function srcList(ids) {
