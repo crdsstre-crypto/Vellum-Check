@@ -58,7 +58,7 @@ for fp in sorted(glob.glob(os.path.join(ROOT, 'tools/guide-maker/laws/*.txt'))):
     t = re.sub(r'\s+', '', re.sub(r'พ\.ศ\.\s*\d{4}', '', head)).replace('(', '').replace(')', '')
     if len(t) > 15: ANN.append((t, txt))
 def ann_of(label):
-    l = re.sub(r'\s+', '', label.translate(TH)).replace('(', '').replace(')', '')
+    l = re.sub(r'\s+', '', re.sub(r'พ\.ศ\.\s*\d{4}', '', label.translate(TH))).replace('(', '').replace(')', '')
     out = [txt for t, txt in ANN if t in l]
     m = re.search(r'ตาราง(\d+)ท้าย(ประมวลกฎหมาย[^\s(]+)', l)   # ตารางท้ายประมวลกฎหมาย เช่น ค่าขึ้นศาล
     if m:
