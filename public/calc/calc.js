@@ -160,17 +160,14 @@
       inp: { court: 'civil', kind: 'money', claim: '105000' } }
   ];
   // ทำให้ตัวเลขในขั้นตอนอ่านง่าย: ตัด .00 · ตัวเลขหนา · ผลลัพธ์หลัง = เป็นสีเด่น
-  // สูตรแบบสมการ: แยก "ผล = ก ÷ ข" เป็นชิ้น · ชื่อตัวแปรเป็นแคปซูล · ตัวเลขเด่น · เครื่องหมายเป็นวงกลม
+  // สูตรแบบสมการเรียบ: ตัวอักษรล้วน ไม่มีกล่อง · หารตัวเดียวแสดงเป็นเศษส่วนบน-ล่าง · ตัวเลขเด่น
   function fmtF(f) {
     var parts = String(f).split(/\s=\s/), lhs = parts.length > 1 ? parts.shift() : '', rhs = parts.join(' = ');
-    function terms(t) {
-      return t.split(/\s([÷×+\-−])\s/).map(function (p, i) {
-        if (i % 2) return '<span class="fx-op">' + esc(p) + '</span>';
-        p = p.trim(); if (!p) return '';
-        return /^[\d,.%]+$/.test(p) ? '<b class="fx-n">' + esc(p) + '</b>' : '<span class="fx-t">' + esc(p) + '</span>';
-      }).join('');
-    }
-    return '<span class="fx">' + (lhs ? '<span class="fx-lh"><span class="fx-l">' + esc(lhs) + '</span><span class="fx-eq">=</span></span>' : '') + '<span class="fx-r">' + terms(rhs) + '</span></span>';
+    function tok(p) { p = p.trim(); return /^[\d,.%]+$/.test(p) ? '<b class="fx-n">' + esc(p) + '</b>' : '<span class="fx-t">' + esc(p) + '</span>'; }
+    var bits = rhs.split(/\s([÷×+\-−])\s/), body;
+    if (bits.length === 3 && bits[1] === '÷' && bits[0].length <= 14) body = '<span class="fx-fr"><span>' + tok(bits[0]) + '</span><span>' + tok(bits[2]) + '</span></span>';
+    else body = bits.map(function (p, i) { return i % 2 ? '<span class="fx-op">' + esc(p) + '</span>' : tok(p); }).join('');
+    return '<span class="fx">' + (lhs ? '<span class="fx-g"><span class="fx-l">' + esc(lhs) + '</span><span class="fx-eq">=</span></span>' : '') + '<span class="fx-g">' + body + '</span></span>';
   }
   function fmtStep(d) {
     var h = esc(String(d || '')).replace(/(\d)\.00(?!\d)/g, '$1');
