@@ -576,7 +576,7 @@
       '<div class="cx-head-t"><small>' + esc(cat.name) + '</small><h1>' + esc(t.name) + '</h1><p>' + esc(t.desc) + '</p><ul class="cx-head-meta"><li>' + svg('<path d="M5 12.5l4 4L19 7"/>') + 'ตรวจหลักเกณฑ์ ' + thDateISO(t.verified) + '</li><li>' + svg('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>') + esc(cat.law) + '</li></ul></div></section>' +
       (ai ? aiBannerHtml(t, ai) : '') + cmpBarHtml() +
       '<form class="cx-form" novalidate><div class="cx-form-h"><b>กรอกข้อมูลของคุณ</b><small data-prog></small><span class="cx-prog" aria-hidden="true"><i></i></span></div><div class="cx-form-fields"></div><div class="cx-live" data-live hidden></div><div class="cx-calc-w"><button type="submit" class="cx-calc">' + stk('calc') + '<span><b>คำนวณ</b><small>ดูผลพร้อมวิธีคิดทีละขั้น</small></span>' + svg('<path d="M9.5 6 15.5 12l-6 6"/>') + '</button></div><p class="cx-formnote">ข้อมูลที่กรอกอยู่ในเครื่องนี้เท่านั้น</p></form>' +
-      '<div class="cx-out"></div>';
+      '<div class="cx-out">' + idleHtml(t) + '</div>';
     renderForm();
     app.querySelector('.cx-form').addEventListener('submit', function (e) { e.preventDefault(); calc(true); });
     app.querySelector('.cx-form').addEventListener('input', paintProg); app.querySelector('.cx-form').addEventListener('change', paintProg);
@@ -587,6 +587,16 @@
       var miss = E.run(id, visibleInp()); if (miss.ask) flagAsk(miss.ask, 'ยังไม่พบในข้อความ กรอกเพิ่ม');
       app.querySelectorAll('.cx-f').forEach(function (w) { if (ai.keys.indexOf(w.dataset.k) > -1) w.classList.add('is-ai'); });
     }
+  }
+  // คอม: ช่องผลลัพธ์ก่อนกดคำนวณ (มือถือซ่อนไว้) · บอกว่าจะได้อะไร + เอกสารที่เตรียมได้เลย
+  function idleHtml(t) {
+    var n = R.next && R.next[t.id], docs = n && n.docs ? n.docs.slice(0, 5) : [];
+    var CK = svg('<path d="M5 12.5l4 4L19 7"/>');
+    return '<aside class="cx-idle" aria-label="ผลลัพธ์จะแสดงตรงนี้"><div class="cx-idle-h">' + stk(t.id) + '<div><b>ผลลัพธ์จะแสดงตรงนี้</b><small>กรอกข้อมูลทางซ้ายให้ครบ แล้วกด “คำนวณ”</small></div></div>' +
+      '<div class="cx-idle-ghost" aria-hidden="true"><small>' + esc(t.short || t.name) + '</small><b>฿ <span>00,000</span></b><i></i><i></i></div>' +
+      '<p class="cx-idle-t">หลังกดคำนวณ คุณจะเห็น</p><ul class="cx-idle-get">' + ['ยอดเงินตามกฎหมาย', 'วิธีคิดทีละขั้น', 'มาตราที่รองรับ', 'ทำอะไรต่อ และโทรถามใคร'].map(function (x) { return '<li>' + CK + x + '</li>'; }).join('') + '</ul>' +
+      (docs.length ? '<div class="cx-idle-docs"><p class="cx-idle-t">ระหว่างนี้ เตรียมเอกสารไว้ได้เลย</p><ul>' + docs.map(function (d) { return '<li>' + stk('g-info') + esc(d) + '</li>'; }).join('') + '</ul></div>' : '') +
+      '</aside>';
   }
   function visibleInp() {
     var t = tool(state.id), inp = {};
