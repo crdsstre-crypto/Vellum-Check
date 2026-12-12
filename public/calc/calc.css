@@ -1987,3 +1987,9 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
   .cx-how .ha-rc b{color:#2a2112;font-size:22px}
   .cx-how .ha-t b{font-size:11.5px}
 }
+/* คอม/โน๊ตบุ๊ค: ย้าย "3 ขั้น" ขึ้นไปใต้หัวหน้า · ตัวอย่าง+แผงขวาลงไปแถว 3 */
+@media (min-width:1024px){
+  .cx-home .cx-how{grid-row:2;margin-top:30px}
+  .cx-home .cx-ex,.cx-home .cx-fx,.cx-home .cx-side,.cx-home>.cx-ai{grid-row:3}
+  .cx-home .cx-sit{grid-row:4}.cx-home .cx-browse{grid-row:5}.cx-home .cx-soon{grid-row:6}
+}
