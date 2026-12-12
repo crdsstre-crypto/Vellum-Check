@@ -160,14 +160,22 @@
       inp: { court: 'civil', kind: 'money', claim: '105000' } }
   ];
   // ทำให้ตัวเลขในขั้นตอนอ่านง่าย: ตัด .00 · ตัวเลขหนา · ผลลัพธ์หลัง = เป็นสีเด่น
-  // สูตรแบบสมการเรียบ: ตัวอักษรล้วน ไม่มีกล่อง · หารตัวเดียวแสดงเป็นเศษส่วนบน-ล่าง · ตัวเลขเด่น
-  function fmtF(f) {
+  // สูตรแบบสมการมีคำอธิบายค่า: ชื่อตัวแปรอยู่บน ค่าจริงของกรณีนี้อยู่ใต้ (มีวงเล็บปีกกาบาง) · ถ้าโครงสร้างไม่ตรงกับบรรทัดคำนวณ แสดงแค่สูตร
+  function fmtF(f, d) {
     var parts = String(f).split(/\s=\s/), lhs = parts.length > 1 ? parts.shift() : '', rhs = parts.join(' = ');
-    function tok(p) { p = p.trim(); return /^[\d,.%]+$/.test(p) ? '<b class="fx-n">' + esc(p) + '</b>' : '<span class="fx-t">' + esc(p) + '</span>'; }
-    var bits = rhs.split(/\s([÷×+\-−])\s/), body;
-    if (bits.length === 3 && bits[1] === '÷' && bits[0].length <= 14) body = '<span class="fx-fr"><span>' + tok(bits[0]) + '</span><span>' + tok(bits[2]) + '</span></span>';
-    else body = bits.map(function (p, i) { return i % 2 ? '<span class="fx-op">' + esc(p) + '</span>' : tok(p); }).join('');
-    return '<span class="fx">' + (lhs ? '<span class="fx-g"><span class="fx-l">' + esc(lhs) + '</span><span class="fx-eq">=</span></span>' : '') + '<span class="fx-g">' + body + '</span></span>';
+    var bits = rhs.split(/\s([÷×+\-−])\s/), ops = bits.filter(function (_, i) { return i % 2; }), vals = null, res = '';
+    var m = String(d || '').replace(/(\d)\.00(?!\d)/g, '$1').match(/([\d,.]+(?:\s*[÷×+\-−]\s*[\d,.]+)+)\s*=\s*([\d,.]+)\s*(บาท\/วัน|บาท\/ชม\.|บาท|วัน|%)?/);
+    if (m) {
+      var ex = m[1].split(/\s*([÷×+\-−])\s*/), eo = ex.filter(function (_, i) { return i % 2; });
+      if (eo.join() === ops.join()) { vals = ex.filter(function (_, i) { return !(i % 2); }); res = m[2] + (m[3] ? ' ' + m[3] : ''); }
+    }
+    function term(p, j) {
+      p = p.trim(); var num = /^[\d,.%]+$/.test(p), v = vals && vals[j];
+      if (num) return '<span class="fx-c"><b class="fx-n">' + esc(p) + '</b></span>';
+      return '<span class="fx-c"><span class="fx-t">' + esc(p) + '</span>' + (v ? '<small class="fx-v">' + esc(v) + '</small>' : '') + '</span>';
+    }
+    var body = bits.map(function (p, i) { return i % 2 ? '<span class="fx-op">' + esc(p) + '</span>' : term(p, i / 2); }).join('');
+    return '<span class="fx' + (vals ? ' has-v' : '') + '">' + (lhs ? '<span class="fx-g"><span class="fx-c"><span class="fx-l">' + esc(lhs) + '</span>' + '</span><span class="fx-eq">=</span></span>' : '') + '<span class="fx-g">' + body + '</span></span>';
   }
   function fmtStep(d) {
     var h = esc(String(d || '')).replace(/(\d)\.00(?!\d)/g, '$1');
@@ -304,7 +312,7 @@
       var ol = card.querySelector('.cx-ex-steps'), next = card.querySelector('.cx-ex-next'), skip = card.querySelector('.cx-ex-skip'), bar = card.querySelector('.cx-ex-prog i'), pt = card.querySelector('.cx-ex-pt'), ans = card.querySelector('.cx-ex-ans');
       function addStep() {
         var st = steps[k], li = document.createElement('li');
-        li.innerHTML = '<span class="cx-ex-n">' + stk('n-mark', 'cx-ex-nm') + stk('n-mark-on', 'cx-ex-nm is-on') + '<i>' + ('0' + (k + 1)).slice(-2) + '</i></span><div><b>' + esc(st.t) + '</b><p>' + fmtStep(st.d) + '</p>' + (st.f ? '<code class="is-fx"><i>สูตร</i>' + fmtF(st.f) + '</code>' : '') + '</div>';
+        li.innerHTML = '<span class="cx-ex-n">' + stk('n-mark', 'cx-ex-nm') + stk('n-mark-on', 'cx-ex-nm is-on') + '<i>' + ('0' + (k + 1)).slice(-2) + '</i></span><div><b>' + esc(st.t) + '</b><p>' + fmtStep(st.d) + '</p>' + (st.f ? '<code class="is-fx"><i>สูตร</i>' + fmtF(st.f, st.d) + '</code>' : '') + '</div>';
         ol.appendChild(li); k++;
         bar.style.width = Math.round(k / (steps.length + 1) * 100) + '%'; pt.textContent = 'ขั้นที่ ' + k + ' จาก ' + steps.length;
         next.querySelector('span').textContent = k < steps.length ? 'ขั้นต่อไป' : 'ดูคำตอบ';
