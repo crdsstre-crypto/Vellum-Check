@@ -1539,3 +1539,57 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
 .cx-ai-ex button{transition:border-color .2s,background .2s,transform .2s}
 @media (hover:hover){.cx-ai-ex button:hover{border-color:rgba(95,211,230,.5);background:rgba(95,211,230,.07);transform:translateY(-1px)}}
 .cx-ex-pic .cx-ex-face{inset:4px!important;width:calc(100% - 8px)!important;height:calc(100% - 8px)!important;border-radius:50%;object-fit:contain}@media (min-width:1024px){.cx-ex-pic .cx-ex-badge{width:30px!important;height:30px!important;right:-4px;bottom:-2px}}
+
+/* ===== การ์ดสถานการณ์ v5: จัดวางแบบบทความ ไม่ซ้อนกรอบ ===== */
+.cx-ex-v.is-story{padding:20px 20px 18px}
+.cx-ex-card[data-th]::before{opacity:.08}
+/* หัวเรื่อง = คำถาม (กดได้) */
+.cx-ex-v.is-story .cx-ex-q{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0;padding:0;border:0;border-radius:6px;background:none;text-align:left;font:600 21px/1.4 var(--serif);letter-spacing:-.005em;color:var(--tx)}
+.cx-ex-v.is-story .cx-ex-q>span{flex:1;text-wrap:balance}
+.cx-ex-v.is-story .cx-ex-q>i{margin-top:4px;width:28px;height:28px;background:color-mix(in srgb,var(--ac) 14%,transparent)}
+@media (hover:hover){.cx-ex-v.is-story .cx-ex-q:hover{background:none}.cx-ex-v.is-story .cx-ex-q:hover>span{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ac) 60%,transparent);text-underline-offset:5px;text-decoration-thickness:1.5px}}
+.cx-ex-v.is-story .cx-ex-story{margin:8px 0 0;font-size:14.5px;line-height:1.7;color:var(--tx2)}
+.cx-ex-v.is-story .cx-ex-story b{background:none;color:var(--tx);font-weight:600}
+/* ข้อมูลสำคัญ: แถวตัวเลข คั่นด้วยเส้นบาง ไม่มีกล่อง */
+.cx-ex-v.is-story .cx-ex-fx{gap:0;margin:16px 0 0;padding:14px 0 0;border-top:1px solid rgba(160,180,240,.12)}
+.cx-ex-v.is-story .cx-ex-fx div{padding:0 12px;border:0;border-left:1px solid rgba(160,180,240,.12);border-radius:0;background:none;overflow:visible}
+.cx-ex-v.is-story .cx-ex-fx div:first-child{padding-left:0;border-left:0}
+.cx-ex-v.is-story .cx-ex-fx div::after{display:none}
+.cx-ex-v.is-story .cx-ex-fx dt{font-size:12px}
+.cx-ex-v.is-story .cx-ex-fx dd{margin-top:4px;font:600 18px/1.25 var(--ui);color:var(--tx)}
+/* หลักกฎหมาย: บรรทัดเดียว ไม่มีกรอบ */
+.cx-ex-v.is-story .cx-ex-pr{margin:14px 0 0;border:0;border-top:1px solid rgba(160,180,240,.12);border-radius:0;background:none;padding-top:10px;column-gap:18px;row-gap:2px}
+.cx-ex-v.is-story .cx-ex-pr span{flex-direction:row;align-items:baseline;gap:7px;padding:0;border:0}
+.cx-ex-v.is-story .cx-ex-pr span.is-f{border:0;margin-top:2px}
+.cx-ex-v.is-story .cx-ex-pr small{font-size:12px}
+.cx-ex-v.is-story .cx-ex-pr b{font-size:13px}
+.cx-ex-v.is-story .cx-ex-pr .is-f b{font-size:12.5px;color:var(--mu)}
+/* ปุ่ม: หลักชัด รองเป็นปุ่มเส้น */
+.cx-ex-v.is-story .cx-ex-acts{padding-top:16px}
+.cx-ex-ai{background:none;border-color:rgba(255,255,255,.16)}
+/* ตัวละครเป็นส่วนหนึ่งของหัวการ์ด */
+.cx-ex-who b{font-size:16px}
+.cx-ex-who small{font-size:12.5px}
+/* เปลี่ยนเรื่อง: องค์ประกอบค่อย ๆ ขึ้นทีละชั้น (เฉพาะใบที่กำลังดู) */
+.cx-ex-card.is-act .cx-ex-v.is-story>:is(.cx-ex-who,.cx-ex-q,.cx-ex-story,.cx-ex-fx,.cx-ex-pr,.cx-ex-acts){animation:exRise .5s cubic-bezier(.2,.8,.2,1) both}
+.cx-ex-card.is-act .cx-ex-v.is-story>.cx-ex-q{animation-delay:.05s}
+.cx-ex-card.is-act .cx-ex-v.is-story>.cx-ex-story{animation-delay:.1s}
+.cx-ex-card.is-act .cx-ex-v.is-story>.cx-ex-fx{animation-delay:.16s}
+.cx-ex-card.is-act .cx-ex-v.is-story>.cx-ex-pr{animation-delay:.22s}
+.cx-ex-card.is-act .cx-ex-v.is-story>.cx-ex-acts{animation-delay:.26s}
+@keyframes exRise{from{opacity:0;transform:translateY(8px)}}
+@media (hover:hover){.cx-home .cx-ex-card.is-act:hover{transform:translateY(-2px)}}
+@media (min-width:1024px){.cx-ex-v.is-story{padding:22px 24px 20px}.cx-ex-v.is-story .cx-ex-q{font-size:23px}.cx-ex-who b{font-size:18px}}
+@media (max-width:420px){.cx-ex-v.is-story .cx-ex-q{font-size:19px}.cx-ex-v.is-story .cx-ex-fx dd{font-size:15.5px}.cx-ex-v.is-story .cx-ex-fx div{padding:0 8px}}
+
+/* ===== ผู้ช่วย AI v5: ลดกรอบ เพิ่มที่หายใจ ===== */
+.cx-home .cx-ai-bub{margin:14px 0 0;padding:2px 0 2px 14px;border:0;border-left:2px solid rgba(255,150,63,.55);border-radius:0;background:none;color:var(--tx2);font-size:14px;line-height:1.65}
+.cx-home .cx-ai-bub::before,.cx-home .cx-ai-bub::after{display:none}
+.cx-ai-how li:not(:last-child)::after{opacity:1!important;background:rgba(160,180,240,.16) linear-gradient(90deg,#ff963f,rgba(255,150,63,.5)) no-repeat 0 0/0% 100%;transition:background-size .5s cubic-bezier(.2,.8,.2,1)}
+.cx-ai-how[data-st="2"] li:nth-child(1)::after{background-size:100% 100%}
+.cx-home .cx-ai-f textarea,.cx-home .cx-ai-f textarea:focus,.cx-home .cx-ai-f textarea:not(:placeholder-shown){padding:16px 16px 6px;font-size:16px;line-height:1.65}
+.cx-home .cx-ai-ex{margin-top:14px;gap:10px}
+.cx-home .cx-ai-ex button{height:36px;padding:0 12px 0 8px}
+.cx-home .cx-ai-trust{margin-top:14px;padding-top:12px;border-top:1px solid rgba(160,180,240,.1);gap:6px 16px}
+@media (prefers-reduced-motion:reduce){.cx-ex-card.is-act .cx-ex-v.is-story>*{animation:none}}
+.cx-ex-v.is-story .cx-ex-pr span{justify-content:flex-start}.cx-home .cx-ai-ex{gap:8px}.cx-home .cx-ai-ex>div{gap:6px}.cx-home .cx-ai-ex button{padding:0 10px 0 6px;font-size:13.5px}@media (min-width:1024px){.cx-ex-v.is-story .cx-ex-fx{margin-top:20px;padding-top:16px}.cx-ex-v.is-story .cx-ex-pr{margin-top:16px;padding-top:12px}.cx-ex-v.is-story .cx-ex-q{margin-top:20px}}

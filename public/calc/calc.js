@@ -183,14 +183,15 @@
   function exStoryHtml(x, i) {
     var t = tool(x.tool);
     return '<div class="cx-ex-v is-story"><div class="cx-ex-who"><span class="cx-ex-pic">' + stk(x.av, 'cx-ex-face') + stk(x.stk, 'cx-ex-badge') + '</span><span><b>' + esc(x.who) + '</b><small>' + esc(x.role) + '</small></span></div>' + '<span class="cx-ex-tag">' + stk(x.tool) + esc(t.short) + '</span>' +
+      '<button type="button" class="cx-ex-q" data-ex-start="' + i + '"><span>' + esc(x.q) + '</span><i aria-hidden="true">' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</i></button>' +
       '<p class="cx-ex-story">' + richTxt(x.story) + '</p>' +
       (x.fx ? '<dl class="cx-ex-fx">' + x.fx.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
       prHtml(x) +
-      '<button type="button" class="cx-ex-q" data-ex-start="' + i + '">' + stk('g-q') + '<span>' + esc(x.q) + '</span><i aria-hidden="true">' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</i></button>' +
       stk(x.stk, 'cx-ex-wm') +
       '<div class="cx-ex-acts"><button type="button" class="cx-ex-go" data-ex-start="' + i + '"><span>ดูวิธีคิดทีละขั้น</span>' + svg('<path d="M8 5.5v13l10-6.5z"/>') + '</button>' +
       '<button type="button" class="cx-ex-ai" data-ex-ai="' + i + '" title="เติมเรื่องนี้ลงช่องของผู้ช่วย AI (ยังไม่ส่ง)" aria-label="ให้ AI ช่วยกรอกเรื่องนี้ (เติมข้อความให้ตรวจก่อน ยังไม่ส่ง)">' + stk('spark') + '<span>ให้ AI ช่วยกรอก</span></button></div></div>';
   }
+
   function exHtml() {
     return '<section class="cx-ex" aria-labelledby="cxExH"><div class="cx-ex-h"><div><h2 class="cx-sh" id="cxExH">ตัวอย่างสถานการณ์</h2><small>ตัวละครสมมุติ แต่คิดตามกฎหมายจริงทุกขั้น · ปัดดูเรื่องอื่น</small></div>' +
       '<span class="cx-ex-nav"><button type="button" data-ex-nav="-1" aria-label="เรื่องก่อนหน้า">' + svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>') + '</button><button type="button" data-ex-nav="1" aria-label="เรื่องถัดไป">' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button></span></div>' +
