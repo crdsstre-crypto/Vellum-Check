@@ -11,7 +11,7 @@
     function act() { lastIn = Date.now(); }
     // โหมดตรวจ: เปิด /calc/?dbg=1 → กล่องมุมจอบอกทุกการเลื่อนว่ามาจากอะไร (ถ่ายรูปส่งให้ผู้ดูแล)
     var dbg = /[?&]dbg=1/.test(location.search), dl = [], dbox = null, t0 = Date.now();
-    function log(m) { if (!dbg) return; dl.push(((Date.now() - t0) / 1000).toFixed(1) + 's ' + m); if (dl.length > 16) dl.shift(); if (!dbox) { dbox = document.createElement('pre'); dbox.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;margin:0;padding:8px 10px;max-width:46vw;font:12px/1.35 monospace;color:#0f0;background:rgba(0,0,0,.85);border:1px solid #0f0;border-radius:8px;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(dbox); } dbox.textContent = 'calc v70 · dbg\n' + dl.join('\n'); }
+    function log(m) { if (!dbg) return; dl.push(((Date.now() - t0) / 1000).toFixed(1) + 's ' + m); if (dl.length > 16) dl.shift(); if (!dbox) { dbox = document.createElement('pre'); dbox.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;margin:0;padding:8px 10px;max-width:46vw;font:12px/1.35 monospace;color:#0f0;background:rgba(0,0,0,.85);border:1px solid #0f0;border-radius:8px;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(dbox); } dbox.textContent = 'calc v71 · dbg\n' + dl.join('\n'); }
     if (dbg) {
       window.addEventListener('wheel', function (e) { log('wheel dy=' + Math.round(e.deltaY) + ' dx=' + Math.round(e.deltaX) + ' mode=' + e.deltaMode + (e.ctrlKey ? ' ctrl' : '')); }, { passive: true, capture: true });
       window.addEventListener('keydown', function (e) { log('key ' + e.key); }, true);
@@ -21,14 +21,35 @@
       var ly = window.scrollY; window.addEventListener('scroll', function () { var y = Math.round(window.scrollY); if (Math.abs(y - ly) > 40) { log('scroll ' + ly + '→' + y + (Date.now() - lastIn < 1200 ? ' (หลังผู้ใช้ทำ ' + (Date.now() - lastIn) + 'ms)' : ' (ไม่มีการกด/เลื่อน)') + (held ? ' held' : '')); ly = y; } }, { passive: true });
     }
     ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, act, { passive: true, capture: true }); });
-    // ล้อเมาส์กระตุก: เลื่อนลงอยู่ดีๆ มีสัญญาณ "ขึ้น" แทรกมาภายในเสี้ยววินาที (ล้อเมาส์สึก/สกปรก) → ไม่ให้สัญญาณกลับทิศที่แทรกเร็วผิดปกติไปเลื่อนหน้า
-    var wDir = 0, wAt = 0;
+    // ล้อเมาส์กระตุก (ล้อสึก/สกปรก ส่งสัญญาณ "ขึ้น" แทรกตอนเลื่อนลง): Chrome/Edge ยกเลิกได้แค่สัญญาณแรกของแต่ละรอบ
+    // จึงให้หน้านี้เลื่อนเองเฉพาะ "ล้อเมาส์จริง" (ทีละ 120) · ทัชแพด/จอสัมผัส/กล่องที่เลื่อนในตัว ใช้ของเบราว์เซอร์ตามปกติ
+    var wDir = 0, wAt = 0, wTo = -1, wRaf = 0, rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function inner(el, d) {
+      for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+        if (el.scrollHeight > el.clientHeight + 1) { var oy = getComputedStyle(el).overflowY; if ((oy === 'auto' || oy === 'scroll') && (d > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0)) return true; }
+      }
+      return false;
+    }
+    function wStep() {
+      var y = window.scrollY, dlt = wTo - y;
+      if (Math.abs(dlt) < 1) { sto.call(window, { top: wTo, behavior: 'instant' }); wRaf = 0; wTo = -1; return; }
+      sto.call(window, { top: y + dlt * 0.22 + (dlt > 0 ? 0.5 : -0.5), behavior: 'instant' }); act(); wRaf = requestAnimationFrame(wStep);
+    }
     window.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || e.deltaMode !== 0 || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      var d = e.deltaY > 0 ? 1 : -1, now = Date.now();
-      if (wDir && d !== wDir && now - wAt < 280) { e.preventDefault(); log('กรองล้อกระตุก dy=' + Math.round(e.deltaY)); return; }
+      if (e.defaultPrevented || e.ctrlKey || e.shiftKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      var wd = e.wheelDeltaY; if (!wd || Math.abs(wd) % 120 !== 0) return;   // ไม่ใช่ล้อเมาส์แบบเป็นจังหวะ → ปล่อยเบราว์เซอร์
+      var d = e.deltaY > 0 ? 1 : -1; if (inner(e.target, d)) return;
+      e.preventDefault();
+      var now = Date.now();
+      if (wDir && d !== wDir && now - wAt < 280) { log('กรองล้อกระตุก dy=' + Math.round(e.deltaY)); return; }
       wDir = d; wAt = now;
+      var px = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      wTo = Math.max(0, Math.min(max, (wTo < 0 ? window.scrollY : wTo) + px));
+      if (rm) { sto.call(window, { top: wTo, behavior: 'instant' }); wTo = -1; return; }
+      if (!wRaf) wRaf = requestAnimationFrame(wStep);
     }, { passive: false, capture: true });
+    ['keydown', 'pointerdown', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, function () { if (wRaf) { cancelAnimationFrame(wRaf); wRaf = 0; } wTo = -1; }, { passive: true, capture: true }); });
     window.addEventListener('pointerdown', function () { held = true; }, true);
     window.addEventListener('pointerup', function () { held = false; act(); }, true);
     window.addEventListener('hashchange', function () { prog = Date.now(); });
