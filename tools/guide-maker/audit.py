@@ -49,6 +49,17 @@ for fp in sorted(glob.glob(os.path.join(ROOT, 'tools/guide-maker/laws/*.txt'))):
     if any(k == key for k, _ in CUR): continue
     CUR.append((key, {'title': name, 'secs': parse_secs('\n' + open(fp, encoding='utf-8', errors='ignore').read().translate(TH)), 'current': True}))
 LAW_ALIAS = {'ความรับผิดต่อความเสียหายที่เกิดขึ้นจากสินค้าที่ไม่ปลอดภัย': 'ความรับผิดสินค้าไม่ปลอดภัย'}   # ชื่อเต็มกับชื่อไฟล์ในคลังไม่ตรงกัน
+# ประกาศ/กฎกระทรวงในคลัง (อ้างเป็น label "ชื่อ ... ข้อ N") — ใช้ตรวจตัวเลขในคำตอบ
+ANN = []
+for fp in sorted(glob.glob(os.path.join(ROOT, 'tools/guide-maker/laws/*.txt'))):
+    if not re.match(r'(ประกาศ|กฎกระทรวง)', os.path.basename(fp)): continue
+    txt = open(fp, encoding='utf-8', errors='ignore').read().translate(TH)
+    head = txt.split('\nที่มา:')[0]
+    t = re.sub(r'\s+', '', re.sub(r'พ\.ศ\.\s*\d{4}', '', head)).replace('(', '').replace(')', '')
+    if len(t) > 15: ANN.append((t, txt))
+def ann_of(label):
+    l = re.sub(r'\s+', '', label.translate(TH)).replace('(', '').replace(')', '')
+    return [txt for t, txt in ANN if t in l]
 def law_of(name):
     b = base_title(name)
     for k, v in LAW_ALIAS.items(): b = b.replace(k, v)
@@ -165,6 +176,9 @@ for g in guides:
             if bodies:
                 have = set()
                 for _, b in bodies: have |= nums_in(b)
+                for c in cites:
+                    if c.get('label'):
+                        for txt in ann_of(c['label']): have |= nums_in(txt)
                 plain_a = a.replace('**', '')
                 quoted = [m.span() for m in re.finditer(r'["“][^"”]{8,}["”]', plain_a)]
                 mine = re.search(r'(ของผม|คำแนะนำ|ตัวอย่าง|ความเห็น|ตีความ)', plain_a)
