@@ -101,33 +101,33 @@
     return '<section class="cx-hero"><h1>คำนวณสิทธิ<wbr>ตามกฎหมาย</h1><p>ดูว่าได้เท่าไร คิดอย่างไร และมาตราไหนรองรับ</p>' +
       '<ul class="cx-prom"><li class="is-ok">' + svg(CHECK) + 'วิธีคิดทีละขั้น</li><li>อ้างมาตราทางการ</li><li>ใช้ฟรี</li></ul></section>';
   }
-  /* ---------- ตัวอย่างจากเรื่องจริง (สมมุติ): เล่าเรื่องก่อน แล้วค่อยเปิดวิธีคิดทีละขั้น · ตัวเลขทุกตัวคำนวณสดด้วย engine ---------- */
+  /* ---------- ตัวอย่างสถานการณ์ (ตัวละครสมมุติ): เล่าเรื่องก่อน แล้วค่อยเปิดวิธีคิดทีละขั้น · ตัวเลขทุกตัวคำนวณสดด้วย engine ---------- */
   var EXAMPLES = [
-    { tool: 'severance', who: 'พี่ต้น', role: 'พนักงานโรงงาน', stk: 'o-exit',
+    { tool: 'severance', av: 'p-ton', who: 'พี่ต้น', role: 'พนักงานโรงงาน', stk: 'o-exit',
       story: 'เริ่มงานวันที่ **1 มี.ค. 2564** เงินเดือน **18,000 บาท** ทำงานมา 4 ปีกว่า บริษัทแจ้งลดคน ให้ทำงานวันสุดท้าย **15 พ.ค. 2568** โดยพี่ต้นไม่ได้ทำผิดอะไร',
       q: 'พี่ต้นต้องได้ค่าชดเชยอย่างน้อยเท่าไร?',
       inp: { reason: 'dismissed', wageType: 'monthly', wage: '18000', tMode: 'dates', start: '2021-03-01', last: '2025-05-15' } },
-    { tool: 'notice', who: 'มายด์', role: 'พนักงานขาย', stk: 'notice',
+    { tool: 'notice', av: 'p-mind', who: 'มายด์', role: 'พนักงานขาย', stk: 'notice',
       story: 'เงินเดือน **22,000 บาท** บริษัทจ่ายทุก**สิ้นเดือน** เย็นวันที่ 10 มี.ค. 2569 หัวหน้าบอกด้วยปากว่า "พรุ่งนี้ไม่ต้องมาแล้ว" ให้หยุดตั้งแต่ **11 มี.ค. 2569** ไม่มีหนังสือแจ้งล่วงหน้า',
       q: 'นายจ้างต้องจ่ายค่าจ้างแทนการบอกล่วงหน้าเท่าไร?',
       inp: { reason: 'dismissed', wage: '22000', payDay: 'end', leave: '2026-03-11', gave: 'no' } },
-    { tool: 'overtime', who: 'ก้อง', role: 'ช่างซ่อมบำรุง', stk: 'overtime',
+    { tool: 'overtime', av: 'p-kong', who: 'ก้อง', role: 'ช่างซ่อมบำรุง', stk: 'overtime',
       story: 'เงินเดือน **15,000 บาท** ทำงานปกติวันละ **8 ชม.** เดือนนี้อยู่ต่อหลังเลิกงานรวม **20 ชม.** และถูกเรียกมาทำวันอาทิตย์ซึ่งเป็นวันหยุดอีก **8 ชม.**',
       q: 'ก้องควรได้ค่าล่วงเวลาและค่าทำงานวันหยุดเท่าไร?',
       inp: { wageType: 'monthly', wage: '15000', hoursPerDay: '8', otWorkday: '20', holidayHours: '8', holidayPaid: 'yes' } },
-    { tool: 'incomeTax', who: 'ฝน', role: 'นักบัญชี', stk: 'incomeTax',
+    { tool: 'incomeTax', av: 'p-fon', who: 'ฝน', role: 'นักบัญชี', stk: 'incomeTax',
       story: 'เงินเดือน **35,000 บาท** ทั้งปี ได้โบนัส 1 เดือน (**35,000 บาท**) จ่ายเงินสมทบประกันสังคมทั้งปี **9,000 บาท** ไม่มีค่าลดหย่อนอื่น',
       q: 'ปีนี้ฝนต้องเสียภาษีเงินได้ประมาณเท่าไร?',
       inp: { mode: 'salary', monthly: '35000', months: '12', bonus: '35000', otherDeduct: '9000' } },
-    { tool: 'withholding', who: 'แนน', role: 'ฟรีแลนซ์ออกแบบ', stk: 'withholding',
+    { tool: 'withholding', av: 'p-nan', who: 'แนน', role: 'ฟรีแลนซ์ออกแบบ', stk: 'withholding',
       story: 'บริษัทจ้างแนนออกแบบโลโก้ ค่าจ้าง **20,000 บาท** (ยังไม่รวม VAT) จ่ายวันที่ **5 มิ.ย. 2569** บริษัทไม่ได้ใช้ระบบ e-Withholding Tax',
       q: 'บริษัทต้องหักภาษีไว้เท่าไร แล้วแนนได้รับเท่าไร?',
       inp: { kind: 'service', payer: 'company', payee: 'person', amount: '20000', payDate: '2026-06-05', ewht: 'no' } },
-    { tool: 'interest', who: 'ลุงชัย', role: 'ให้เพื่อนยืมเงิน', stk: 'interest',
+    { tool: 'interest', av: 'p-chai', who: 'ลุงชัย', role: 'ให้เพื่อนยืมเงิน', stk: 'interest',
       story: 'ให้เพื่อนยืม **100,000 บาท** ตกลงคืนวันที่ **31 ม.ค. 2568** ไม่ได้คิดดอกเบี้ยกัน แต่เพื่อนไม่คืนตามนัด จนถึงวันที่ **1 ก.พ. 2569** ก็ยังไม่คืน',
       q: 'ลุงชัยเรียกดอกเบี้ยผิดนัดได้เท่าไร?',
       inp: { mode: 'default', principal: '100000', from: '2025-02-01', to: '2026-02-01' } },
-    { tool: 'courtFee', who: 'ลุงชัย (ต่อ)', role: 'ตัดสินใจฟ้องศาล', stk: 'courtFee',
+    { tool: 'courtFee', av: 'p-chai', who: 'ลุงชัย (ต่อ)', role: 'ตัดสินใจฟ้องศาล', stk: 'courtFee',
       story: 'ทวงแล้วเพื่อนยังไม่คืน ลุงชัยจะฟ้องเรียกเงินต้น **100,000 บาท** กับดอกเบี้ยที่ค้าง **5,000 บาท** รวมทุนทรัพย์ **105,000 บาท**',
       q: 'ลุงชัยต้องเตรียมค่าขึ้นศาลเท่าไร?',
       inp: { court: 'civil', kind: 'money', claim: '105000' } }
@@ -139,12 +139,12 @@
   }
   function exStoryHtml(x, i) {
     var t = tool(x.tool);
-    return '<div class="cx-ex-v is-story"><div class="cx-ex-who">' + stk(x.stk, 'cx-ex-av') + '<span><b>' + esc(x.who) + '</b><small>' + esc(x.role) + '</small></span><em>' + esc(t.short) + '</em></div>' +
+    return '<div class="cx-ex-v is-story"><div class="cx-ex-who"><span class="cx-ex-pic">' + stk(x.av, 'cx-ex-face') + stk(x.stk, 'cx-ex-badge') + '</span><span><b>' + esc(x.who) + '</b><small>' + esc(x.role) + '</small></span><em>' + esc(t.short) + '</em></div>' +
       '<p class="cx-ex-story">' + richTxt(x.story) + '</p><p class="cx-ex-q">' + stk('g-q') + '<span>' + esc(x.q) + '</span></p>' +
       '<button type="button" class="cx-ex-go" data-ex-start="' + i + '"><span>ดูวิธีคิดทีละขั้น</span>' + svg('<path d="M8 5.5v13l10-6.5z"/>') + '</button></div>';
   }
   function exHtml() {
-    return '<section class="cx-ex" aria-labelledby="cxExH"><div class="cx-ex-h"><div><h2 class="cx-sh" id="cxExH">ตัวอย่างจากเรื่องจริง</h2><small>เรื่องสมมุติ · ตัวเลขคำนวณตามกฎหมายจริง · ปัดดูเรื่องอื่น</small></div>' +
+    return '<section class="cx-ex" aria-labelledby="cxExH"><div class="cx-ex-h"><div><h2 class="cx-sh" id="cxExH">ตัวอย่างสถานการณ์</h2><small>ตัวละครสมมุติ แต่คิดตามกฎหมายจริงทุกขั้น · ปัดดูเรื่องอื่น</small></div>' +
       '<span class="cx-ex-nav"><button type="button" data-ex-nav="-1" aria-label="เรื่องก่อนหน้า">' + svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>') + '</button><button type="button" data-ex-nav="1" aria-label="เรื่องถัดไป">' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button></span></div>' +
       '<div class="cx-ex-track">' + EXAMPLES.map(function (x, i) { return '<article class="cx-ex-card" data-ex="' + i + '" aria-label="ตัวอย่างที่ ' + (i + 1) + ' ' + esc(x.who) + '">' + exStoryHtml(x, i) + '</article>'; }).join('') + '</div>' +
       '<div class="cx-ex-dots" aria-hidden="true">' + EXAMPLES.map(function (x, i) { return '<i' + (i ? '' : ' class="is-on"') + '></i>'; }).join('') + '</div></section>';
@@ -164,7 +164,7 @@
     function start(card, i) {
       var x = EXAMPLES[i], t = tool(x.tool), r = E.run(x.tool, x.inp); if (!r || r.ok === false) return;
       var steps = r.steps || [], k = 0;
-      card.innerHTML = '<div class="cx-ex-v is-steps"><div class="cx-ex-sh">' + stk(x.stk, 'cx-ex-av sm') + '<span><b>' + esc(x.who) + '</b> · ' + esc(t.short) + '</span><button type="button" class="cx-ex-back" aria-label="กลับไปอ่านเรื่อง">' + svg('<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4.5h4.5"/>') + '</button></div>' +
+      card.innerHTML = '<div class="cx-ex-v is-steps"><div class="cx-ex-sh">' + stk(x.av, 'cx-ex-av sm') + '<span><b>' + esc(x.who) + '</b> · ' + esc(t.short) + '</span><button type="button" class="cx-ex-back" aria-label="กลับไปอ่านเรื่อง">' + svg('<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4.5h4.5"/>') + '</button></div>' +
         '<div class="cx-ex-prog"><i style="width:0"></i></div><small class="cx-ex-pt"></small><ol class="cx-ex-steps"></ol><div class="cx-ex-ans" hidden></div>' +
         '<div class="cx-ex-ctl"><button type="button" class="cx-ex-skip">ข้ามไปดูคำตอบ</button><button type="button" class="cx-ex-next"><span>ขั้นแรก</span>' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button></div></div>';
       var ol = card.querySelector('.cx-ex-steps'), next = card.querySelector('.cx-ex-next'), skip = card.querySelector('.cx-ex-skip'), bar = card.querySelector('.cx-ex-prog i'), pt = card.querySelector('.cx-ex-pt'), ans = card.querySelector('.cx-ex-ans');
