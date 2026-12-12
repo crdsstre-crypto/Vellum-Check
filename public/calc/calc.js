@@ -169,6 +169,7 @@
       var vs = track.querySelectorAll('.cx-ex-v.is-story'); if (!vs.length) return;
       vs.forEach(function (v) { v.style.minHeight = ''; });
       var m = 0; vs.forEach(function (v) { m = Math.max(m, v.offsetHeight); });
+      var ai = document.querySelector('.cx-ai'); if (ai && window.innerWidth >= 1024) m = Math.max(m, ai.offsetHeight - 2); // คอม: การ์ดตัวอย่างสูงเท่ากล่อง AI
       if (track.querySelectorAll('.cx-ex-v.is-story').length === EXAMPLES.length || m > storyH) storyH = m;
       vs.forEach(function (v) { v.style.minHeight = storyH + 'px'; });
     }

@@ -981,3 +981,23 @@ html.vc-cool .cx-head-s1{animation:none}
 .cx-ex-say span{position:relative;flex:1;padding:8px 11px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:var(--tx);font-size:13px;line-height:1.6}
 .cx-ex-say b{display:block;color:var(--ac);font-size:11.5px;font-weight:700;line-height:1.3}
 @media (prefers-reduced-motion:reduce){.cx-ex-ans>b::after{display:none}}
+/* desktop layout v2: หัวเรื่องเต็มแถว · ตัวอย่าง | AI สูงเท่ากัน · สถานการณ์ · ค้นหา */
+@media (min-width:1024px){
+  .cx-home{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);column-gap:26px}
+  .cx-hero{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:end;padding:26px 2px 22px;border-bottom:1px solid var(--line)}
+  .cx-hero h1{grid-column:1;font-size:52px;margin:0 0 6px}
+  .cx-hero>p{grid-column:1;font-size:16px}
+  .cx-hero .cx-prom{grid-column:2;grid-row:1/3;align-self:end;margin:0 0 4px}
+  .cx-ex{grid-column:1;grid-row:2;margin-top:22px;display:flex;flex-direction:column}
+  .cx-ai{grid-column:2;grid-row:2;align-self:start;margin:75px 0 0;display:flex;flex-direction:column;padding:20px 20px 18px}
+  .cx-ai-bub{max-width:none}
+  .cx-ai-f{flex:1;display:flex;flex-direction:column}
+  .cx-ai-ring{flex:1;display:flex}
+  .cx-ai-ring .cx-ai-box{flex:1;display:flex;flex-direction:column}
+  .cx-ai-f textarea,.cx-ai-f textarea:focus,.cx-ai-f textarea:not(:placeholder-shown){flex:1;min-height:92px}
+  .cx-ai-ex{margin-top:14px}
+  .cx-sit{margin-top:38px}
+  .cx-browse{margin-top:40px}
+  .cx-search{max-width:none}
+}
+@media (min-width:1280px){.cx-app,.cx-foot{max-width:1180px}.cx-home{column-gap:32px}}
