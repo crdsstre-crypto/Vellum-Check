@@ -600,7 +600,7 @@
   var aiLeft = null, aiDraft = '';
   function api(path, body) {
     return fetch('/api/calc/' + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) } : { credentials: 'same-origin' })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.error || 'ระบบ AI ไม่พร้อมในตอนนี้ ลองใหม่ภายหลัง'); e.left = j.left; throw e; } return j; }); });
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error((j.error || 'ระบบ AI ไม่พร้อมในตอนนี้ ลองใหม่ภายหลัง') + (j.code ? ' · รหัส ' + j.code : '')); e.left = j.left; throw e; } return j; }); });
   }
   function leftTxt() { return aiLeft == null ? '' : aiLeft > 0 ? 'วันนี้ใช้ได้อีก ' + aiLeft + ' ครั้ง' : 'วันนี้ใช้ครบแล้ว พรุ่งนี้ใช้ได้อีก'; }
   function paintLeft() { app.querySelectorAll('[data-ai-left]').forEach(function (x) { x.textContent = leftTxt(); }); app.querySelectorAll('[data-ai-pill]').forEach(function (x) { x.textContent = pillTxt(); x.classList.toggle('is-out', aiLeft === 0); }); }

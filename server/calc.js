@@ -58,7 +58,7 @@ const ASK_SYSTEM = [
 
 async function callAI(system, content, maxTokens) {
   const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) throw new Error('ANTHROPIC_API_KEY is not set');
+  if (!key) { const e = new Error('ANTHROPIC_API_KEY is not set'); e.code = 'nokey'; throw e; }
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
   try {
     const r = await fetch(API_URL, {
@@ -66,11 +66,17 @@ async function callAI(system, content, maxTokens) {
       headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, system, messages: [{ role: 'user', content }] })
     });
-    if (!r.ok) throw new Error('AI status ' + r.status);
+    if (!r.ok) {   // เก็บชนิดข้อผิดพลาดจากผู้ให้บริการ (ไม่มีความลับ) ไว้ช่วยหาสาเหตุ
+      let t = ''; try { const j = await r.json(); t = (j?.error?.type || '') + (j?.error?.message ? ': ' + String(j.error.message).slice(0, 140) : ''); } catch {}
+      const e = new Error('AI status ' + r.status + (t ? ' ' + t : '')); e.code = 'http_' + r.status; throw e;
+    }
     const data = await r.json();
     return (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
   } finally { clearTimeout(timer); }
 }
+
+/* รหัสสาเหตุแบบสั้นให้หน้าเว็บแสดง (ไม่มีข้อมูลลับ): nokey · http_401 · http_404 · http_400 · timeout · net */
+function aiCode(err) { return err.code || (err.name === 'AbortError' ? 'timeout' : 'net'); }
 
 const norm = s => String(s || '').replace(/[\s,]/g, '').toLowerCase();
 /* ตรวจคำตอบ AI: ต้องเป็นเครื่องมือ/ช่องที่มีจริง ค่าต้องถูกชนิด และ q ต้องอยู่ในข้อความผู้ใช้จริง (กัน AI แต่งตัวเลข) */
@@ -102,7 +108,7 @@ export function mountCalc(app, { getUserFromRequest }) {
   app.get('/api/calc/quota', async (req, res) => {
     const q = quota(req, await user(req));
     res.setHeader('Cache-Control', 'no-store');
-    res.json({ left: q.left, limit: q.lim });
+    res.json({ left: q.left, limit: q.lim, ai: !!process.env.ANTHROPIC_API_KEY, model: MODEL });
   });
 
   app.post('/api/calc/parse', async (req, res) => {
@@ -118,7 +124,7 @@ export function mountCalc(app, { getUserFromRequest }) {
       res.json({ ...cleanParse(raw, text), left });
     } catch (err) {
       console.error('[calc] parse failed:', err.message);
-      res.status(502).json({ error: 'AI ไม่ตอบในตอนนี้ ลองใหม่อีกครั้ง หรือเลือกเครื่องมือแล้วกรอกเอง (ไม่ถูกหักโควตา)' });
+      res.status(502).json({ error: 'AI ไม่ตอบในตอนนี้ ลองใหม่อีกครั้ง หรือเลือกเครื่องมือแล้วกรอกเอง (ไม่ถูกหักโควตา)', code: aiCode(err) });
     }
   });
 
@@ -136,7 +142,7 @@ export function mountCalc(app, { getUserFromRequest }) {
       res.json({ answer: answer.slice(0, 2500), left: q.take() });
     } catch (err) {
       console.error('[calc] ask failed:', err.message);
-      res.status(502).json({ error: 'AI ไม่ตอบในตอนนี้ ลองใหม่อีกครั้ง (ไม่ถูกหักโควตา)' });
+      res.status(502).json({ error: 'AI ไม่ตอบในตอนนี้ ลองใหม่อีกครั้ง (ไม่ถูกหักโควตา)', code: aiCode(err) });
     }
   });
 }
