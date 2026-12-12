@@ -796,3 +796,75 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .cx-sx .cx-stk,.cx-ohint .cx-stk{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 2px rgba(3,6,20,.4))}
 .cx-sx{align-items:center}
 .cx-need .cx-need-s{width:34px;height:34px;flex:none}
+
+/* ===== ตัวอย่างจากเรื่องจริง (สมมุติ): เรื่องก่อน → วิธีคิดทีละขั้น ===== */
+.cx-ex{margin-top:20px;min-width:0}
+.cx-ex-h{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:9px}
+.cx-ex-h .cx-sh{margin:0}
+.cx-ex-h small{display:block;margin-top:2px;color:var(--mu);font-size:11.5px}
+.cx-ex-nav{display:flex;gap:6px;flex:none}
+.cx-ex-nav button{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--s1);color:var(--tx2)}
+.cx-ex-nav svg{width:16px;height:16px}
+.cx-ex-track{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 8px;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cx-ex-track::-webkit-scrollbar{display:none}
+.cx-ex-card{position:relative;flex:0 0 88%;scroll-snap-align:start;border-radius:20px;overflow:hidden;isolation:isolate;
+  background:repeating-linear-gradient(180deg,transparent 0 23px,rgba(160,180,240,.04) 23px 24px),linear-gradient(155deg,#26346e,#151f48 62%,#1a1c45);
+  border:1px solid rgba(160,180,240,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 36px -24px rgba(0,0,0,.95)}
+.cx-ex-card::before{content:"";position:absolute;z-index:-1;right:-70px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,139,61,.2),transparent 64%)}
+.cx-ex-card::after{content:"";position:absolute;left:16px;right:16px;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,176,103,.8),transparent)}
+.cx-ex-v{padding:14px 14px 13px}
+@keyframes cxExIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.cx-ex-v{animation:cxExIn .38s cubic-bezier(.2,.8,.2,1)}
+.cx-ex-who{display:flex;align-items:center;gap:10px}
+.cx-ex-av{width:46px;height:46px;flex:none}
+.cx-ex-av.sm{width:30px;height:30px}
+.cx-ex-who>span{flex:1;display:flex;flex-direction:column;min-width:0}
+.cx-ex-who b{font:700 17px/1.25 var(--serif)}
+.cx-ex-who small{color:var(--mu);font-size:12px}
+.cx-ex-who em{flex:none;align-self:flex-start;height:24px;padding:0 9px;border-radius:999px;display:inline-flex;align-items:center;font-style:normal;font-size:11.5px;font-weight:600;color:var(--or2);background:rgba(255,139,61,.12);border:1px solid rgba(255,139,61,.35)}
+.cx-ex-story{margin:11px 0 0;color:var(--tx2);font-size:14px;line-height:1.7}
+.cx-ex-story b{color:var(--tx);font-weight:600;background:linear-gradient(transparent 62%,rgba(255,139,61,.28) 62%);padding:0 1px}
+.cx-ex-q{display:flex;align-items:center;gap:8px;margin:11px 0 0;padding:9px 11px;border-radius:12px;background:rgba(6,11,30,.5);border:1px dashed rgba(255,176,103,.4);font-size:14px;font-weight:600;color:var(--tx)}
+.cx-ex-q .cx-stk{width:26px;height:26px;flex:none}
+.cx-ex-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:12px;border:0;border-radius:14px;font-weight:700;font-size:15px;color:#1c1003;
+  background:linear-gradient(170deg,#ffbe82,var(--or) 65%);box-shadow:inset 0 1px 0 rgba(255,240,220,.7),0 10px 22px -12px rgba(255,139,61,.85);transition:transform .15s}
+.cx-ex-go svg{width:16px;height:16px;fill:#1c1003;stroke:none}
+.cx-ex-go:active{transform:scale(.98)}
+.cx-ex-sh{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2)}
+.cx-ex-sh span{flex:1;min-width:0}.cx-ex-sh b{color:var(--tx)}
+.cx-ex-back{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--mu)}
+.cx-ex-back svg{width:16px;height:16px}
+.cx-ex-prog{height:5px;margin-top:10px;border-radius:5px;background:rgba(150,170,225,.14);overflow:hidden}
+.cx-ex-prog i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--or),#ffc58a);transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.cx-ex-pt{display:block;margin-top:5px;color:var(--mu);font-size:11.5px}
+.cx-ex-steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.cx-ex-steps li{display:flex;gap:10px;padding:10px 11px;border-radius:13px;background:rgba(6,11,30,.5);border:1px solid rgba(160,180,240,.16);animation:cxExIn .4s cubic-bezier(.2,.8,.2,1)}
+.cx-ex-steps li:last-child{border-color:rgba(255,139,61,.45);background:linear-gradient(150deg,rgba(255,139,61,.12),rgba(6,11,30,.5))}
+.cx-ex-n{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(160deg,#ffbb7a,var(--or));color:#2a1406;font:700 12px/1 var(--ui)}
+.cx-ex-steps b{display:block;font-size:13.5px;font-weight:600;line-height:1.4}
+.cx-ex-steps p{margin:3px 0 0;color:var(--tx2);font-size:13px;line-height:1.6;font-variant-numeric:tabular-nums;word-break:break-word}
+.cx-ex-steps code{display:inline-block;margin-top:5px;padding:3px 8px;border-radius:7px;background:rgba(255,139,61,.1);border:1px dashed rgba(255,139,61,.4);color:var(--or2);font:500 12px/1.5 var(--ui);white-space:normal}
+.cx-ex-ctl{display:flex;gap:8px;margin-top:11px}
+.cx-ex-ctl[hidden]{display:none}
+.cx-ex-skip{flex:none;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:var(--tx2);font-size:13px}
+.cx-ex-next{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border:0;border-radius:12px;font-weight:700;font-size:15px;color:#1c1003;background:linear-gradient(170deg,#ffbe82,var(--or) 65%)}
+.cx-ex-next svg{width:18px;height:18px;stroke-width:2.4}
+.cx-ex-next:active,.cx-ex-skip:active{transform:scale(.98)}
+.cx-ex-ans{position:relative;margin-top:11px;padding:13px 14px;border-radius:15px;background:linear-gradient(150deg,rgba(255,139,61,.2),rgba(255,139,61,.05));border:1px solid rgba(255,176,103,.5);animation:cxExIn .45s cubic-bezier(.2,.8,.2,1)}
+.cx-ex-ans>small{display:block;color:var(--or2);font-size:12.5px;font-weight:600;padding-right:66px}
+.cx-ex-ans>b{display:flex;align-items:baseline;gap:6px;margin-top:2px;font:700 36px/1.1 var(--serif);font-variant-numeric:tabular-nums;background:linear-gradient(170deg,#ffd0a0,var(--or) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cx-ex-ans>b em{font:600 16px var(--ui);font-style:normal;-webkit-text-fill-color:var(--or2)}
+.cx-ex-ans>p{margin:4px 0 0;color:var(--tx2);font-size:12.5px;padding-right:6px}
+.cx-ex-stamp{position:absolute;right:10px;top:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;color:#ff9d55;border:2px solid rgba(255,157,85,.75);box-shadow:inset 0 0 0 3px rgba(30,30,60,.9),inset 0 0 0 4.5px rgba(255,157,85,.55);transform:rotate(-14deg);animation:cxStamp .5s cubic-bezier(.3,1.2,.5,1) .5s both}
+.cx-ex-stamp small{font-size:9px;font-weight:600;line-height:1}.cx-ex-stamp b{font:700 18px/1 var(--serif)}
+.cx-ex-ab{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.cx-ex-try{flex:1 1 180px;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px 0 6px;border:0;border-radius:12px;font-weight:700;font-size:14px;color:#1c1003;background:linear-gradient(170deg,#ffbe82,var(--or) 65%)}
+.cx-ex-try .cx-stk{width:30px;height:30px}
+.cx-ex-again{flex:0 1 auto;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:var(--tx2);font-size:13px}
+.cx-ex-dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.cx-ex-dots i{width:6px;height:6px;border-radius:3px;background:rgba(150,170,225,.3);transition:width .25s,background .25s}
+.cx-ex-dots i.is-on{width:18px;background:var(--or)}
+@media (min-width:680px){.cx-ex-card{flex-basis:calc(50% - 6px)}.cx-ex-track{margin:0;padding:4px 0 8px;scroll-padding:0}}
+@media (min-width:1024px){.cx-ex{grid-column:1;grid-row:2;margin-top:14px}.cx-ex-card{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.cx-ex-v,.cx-ex-steps li,.cx-ex-ans,.cx-ex-stamp{animation:none}}
+.cx-home.is-intro .cx-ex{animation:cxUp .55s cubic-bezier(.2,.8,.2,1) .06s both}
