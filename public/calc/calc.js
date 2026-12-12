@@ -11,7 +11,7 @@
     function act() { lastIn = Date.now(); }
     // โหมดตรวจ: เปิด /calc/?dbg=1 → กล่องมุมจอบอกทุกการเลื่อนว่ามาจากอะไร (ถ่ายรูปส่งให้ผู้ดูแล)
     var dbg = /[?&]dbg=1/.test(location.search), dl = [], dbox = null, t0 = Date.now();
-    function log(m) { if (!dbg) return; dl.push(((Date.now() - t0) / 1000).toFixed(1) + 's ' + m); if (dl.length > 16) dl.shift(); if (!dbox) { dbox = document.createElement('pre'); dbox.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;margin:0;padding:8px 10px;max-width:46vw;font:12px/1.35 monospace;color:#0f0;background:rgba(0,0,0,.85);border:1px solid #0f0;border-radius:8px;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(dbox); } dbox.textContent = 'calc v71 · dbg\n' + dl.join('\n'); }
+    function log(m) { if (!dbg) return; dl.push(((Date.now() - t0) / 1000).toFixed(1) + 's ' + m); if (dl.length > 16) dl.shift(); if (!dbox) { dbox = document.createElement('pre'); dbox.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;margin:0;padding:8px 10px;max-width:46vw;font:12px/1.35 monospace;color:#0f0;background:rgba(0,0,0,.85);border:1px solid #0f0;border-radius:8px;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(dbox); } dbox.textContent = 'calc v72 · dbg\n' + dl.join('\n'); }
     if (dbg) {
       window.addEventListener('wheel', function (e) { log('wheel dy=' + Math.round(e.deltaY) + ' dx=' + Math.round(e.deltaX) + ' mode=' + e.deltaMode + (e.ctrlKey ? ' ctrl' : '')); }, { passive: true, capture: true });
       window.addEventListener('keydown', function (e) { log('key ' + e.key); }, true);
@@ -23,7 +23,7 @@
     ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, act, { passive: true, capture: true }); });
     // ล้อเมาส์กระตุก (ล้อสึก/สกปรก ส่งสัญญาณ "ขึ้น" แทรกตอนเลื่อนลง): Chrome/Edge ยกเลิกได้แค่สัญญาณแรกของแต่ละรอบ
     // จึงให้หน้านี้เลื่อนเองเฉพาะ "ล้อเมาส์จริง" (ทีละ 120) · ทัชแพด/จอสัมผัส/กล่องที่เลื่อนในตัว ใช้ของเบราว์เซอร์ตามปกติ
-    var wDir = 0, wAt = 0, wTo = -1, wRaf = 0, rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wDir = 0, wPend = null, wPT = 0, wTo = -1, wRaf = 0, rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     function inner(el, d) {
       for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
         if (el.scrollHeight > el.clientHeight + 1) { var oy = getComputedStyle(el).overflowY; if ((oy === 'auto' || oy === 'scroll') && (d > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0)) return true; }
@@ -40,21 +40,26 @@
       var wd = e.wheelDeltaY; if (!wd || Math.abs(wd) % 120 !== 0) return;   // ไม่ใช่ล้อเมาส์แบบเป็นจังหวะ → ปล่อยเบราว์เซอร์
       var d = e.deltaY > 0 ? 1 : -1; if (inner(e.target, d)) return;
       e.preventDefault();
-      var now = Date.now();
-      if (wDir && d !== wDir && now - wAt < 280) { log('กรองล้อกระตุก dy=' + Math.round(e.deltaY)); return; }
-      wDir = d; wAt = now;
       var px = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+      if (!wDir) wDir = d;
+      if (d === wDir) { if (wPend) { clearTimeout(wPT); log('ทิ้งสัญญาณกระตุก dy=' + Math.round(wPend.px)); wPend = null; } wGo(px); return; }
+      // กลับทิศ: รอยืนยันด้วยจังหวะถัดไปในทิศเดียวกัน ถ้ามีจังหวะทิศเดิมแทรกมา = ล้อกระตุก ทิ้งไป · ไม่มีอะไรตามมาภายใน 0.26 วิ = ตั้งใจหมุนแค่จังหวะเดียว
+      if (wPend && wPend.d === d) { clearTimeout(wPT); var p0 = wPend.px; wPend = null; wDir = d; wGo(p0); wGo(px); return; }
+      wPend = { d: d, px: px }; clearTimeout(wPT);
+      wPT = setTimeout(function () { if (!wPend) return; wDir = wPend.d; var p1 = wPend.px; wPend = null; wGo(p1); }, 260);
+    }, { passive: false, capture: true });
+    function wGo(px) {
       var max = document.documentElement.scrollHeight - innerHeight;
-      wTo = Math.max(0, Math.min(max, (wTo < 0 ? window.scrollY : wTo) + px));
+      wTo = Math.max(0, Math.min(max, (wTo < 0 ? window.scrollY : wTo) + px)); act();
       if (rm) { sto.call(window, { top: wTo, behavior: 'instant' }); wTo = -1; return; }
       if (!wRaf) wRaf = requestAnimationFrame(wStep);
-    }, { passive: false, capture: true });
+    }
     ['keydown', 'pointerdown', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, function () { if (wRaf) { cancelAnimationFrame(wRaf); wRaf = 0; } wTo = -1; }, { passive: true, capture: true }); });
     window.addEventListener('pointerdown', function () { held = true; }, true);
     window.addEventListener('pointerup', function () { held = false; act(); }, true);
     window.addEventListener('hashchange', function () { prog = Date.now(); });
     window.addEventListener('popstate', function () { prog = Date.now(); });
-    var sto = window.scrollTo; window.scrollTo = function () { prog = Date.now(); return sto.apply(window, arguments); };
+    var sto = window.scrollTo; window.scrollTo = function () { prog = Date.now(); if (typeof log === 'function') log('เว็บสั่งเลื่อน (เปิดหน้า/เปลี่ยนหน้า)'); return sto.apply(window, arguments); };
     var siv = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function () { prog = Date.now(); return siv.apply(this, arguments); };
     window.addEventListener('scroll', function () {
       var y = window.scrollY, now = Date.now();
