@@ -130,31 +130,31 @@
 
   /* ---------- ตัวอย่างสถานการณ์ (ตัวละครสมมุติ): เล่าเรื่องก่อน แล้วค่อยเปิดวิธีคิดทีละขั้น · ตัวเลขทุกตัวคำนวณสดด้วย engine ---------- */
   var EXAMPLES = [
-    { tool: 'severance', end: 'ต้องได้อย่างน้อย 180 วัน ถ้าบริษัทให้น้อยกว่านี้ ผมร้องเรียนพนักงานตรวจแรงงานได้', av: 'p-ton', th: 'factory', who: 'พี่ต้น', role: 'พนักงานโรงงาน', stk: 'o-exit',
+    { tool: 'severance', end: 'ต้องได้อย่างน้อย 180 วัน ถ้าบริษัทให้น้อยกว่านี้ ผมร้องเรียนพนักงานตรวจแรงงานได้', fx: [['เริ่มงาน','1 มี.ค. 2564'],['เงินเดือน','18,000 บาท'],['วันสุดท้าย','15 พ.ค. 2568']], av: 'p-ton', th: 'factory', who: 'พี่ต้น', role: 'พนักงานโรงงาน', stk: 'o-exit',
       story: 'เริ่มงานวันที่ **1 มี.ค. 2564** เงินเดือน **18,000 บาท** ทำงานมา 4 ปีกว่า บริษัทแจ้งลดคน ให้ทำงานวันสุดท้าย **15 พ.ค. 2568** โดยพี่ต้นไม่ได้ทำผิดอะไร',
       q: 'พี่ต้นต้องได้ค่าชดเชยอย่างน้อยเท่าไร?',
       inp: { reason: 'dismissed', wageType: 'monthly', wage: '18000', tMode: 'dates', start: '2021-03-01', last: '2025-05-15' } },
-    { tool: 'notice', end: 'ถึงถูกให้ออกทันที ฉันก็ยังได้ค่าจ้างส่วนที่เขาไม่ได้บอกล่วงหน้า', av: 'p-mind', th: 'sales', who: 'มายด์', role: 'พนักงานขาย', stk: 'notice',
+    { tool: 'notice', end: 'ถึงถูกให้ออกทันที ฉันก็ยังได้ค่าจ้างส่วนที่เขาไม่ได้บอกล่วงหน้า', fx: [['เงินเดือน','22,000 บาท'],['จ่ายเงินเดือน','ทุกสิ้นเดือน'],['ให้หยุดตั้งแต่','11 มี.ค. 2569']], av: 'p-mind', th: 'sales', who: 'มายด์', role: 'พนักงานขาย', stk: 'notice',
       story: 'เงินเดือน **22,000 บาท** บริษัทจ่ายทุก**สิ้นเดือน** เย็นวันที่ 10 มี.ค. 2569 หัวหน้าบอกด้วยปากว่า "พรุ่งนี้ไม่ต้องมาแล้ว" ให้หยุดตั้งแต่ **11 มี.ค. 2569** ไม่มีหนังสือแจ้งล่วงหน้า',
       q: 'นายจ้างต้องจ่ายค่าจ้างแทนการบอกล่วงหน้าเท่าไร?',
       inp: { reason: 'dismissed', wage: '22000', payDay: 'end', leave: '2026-03-11', gave: 'no' } },
-    { tool: 'overtime', end: 'เอาตัวเลขนี้ไปเทียบกับสลิปเงินเดือน ถ้าขาดก็ทวงได้', av: 'p-kong', th: 'tech', who: 'ก้อง', role: 'ช่างซ่อมบำรุง', stk: 'overtime',
+    { tool: 'overtime', end: 'เอาตัวเลขนี้ไปเทียบกับสลิปเงินเดือน ถ้าขาดก็ทวงได้', fx: [['เงินเดือน','15,000 บาท'],['โอทีวันทำงาน','20 ชม.'],['ทำงานวันหยุด','8 ชม.']], av: 'p-kong', th: 'tech', who: 'ก้อง', role: 'ช่างซ่อมบำรุง', stk: 'overtime',
       story: 'เงินเดือน **15,000 บาท** ทำงานปกติวันละ **8 ชม.** เดือนนี้อยู่ต่อหลังเลิกงานรวม **20 ชม.** และถูกเรียกมาทำวันอาทิตย์ซึ่งเป็นวันหยุดอีก **8 ชม.**',
       q: 'ก้องควรได้ค่าล่วงเวลาและค่าทำงานวันหยุดเท่าไร?',
       inp: { wageType: 'monthly', wage: '15000', hoursPerDay: '8', otWorkday: '20', holidayHours: '8', holidayPaid: 'yes' } },
-    { tool: 'incomeTax', end: 'ยังมีเวลาวางแผนลดหย่อนก่อนสิ้นปี ภาษีจะลดลงได้อีก', av: 'p-fon', th: 'acct', who: 'ฝน', role: 'นักบัญชี', stk: 'incomeTax',
+    { tool: 'incomeTax', end: 'ยังมีเวลาวางแผนลดหย่อนก่อนสิ้นปี ภาษีจะลดลงได้อีก', fx: [['เงินเดือน','35,000 บาท'],['โบนัส','35,000 บาท'],['ประกันสังคม','9,000 บาท/ปี']], av: 'p-fon', th: 'acct', who: 'ฝน', role: 'นักบัญชี', stk: 'incomeTax',
       story: 'เงินเดือน **35,000 บาท** ทั้งปี ได้โบนัส 1 เดือน (**35,000 บาท**) จ่ายเงินสมทบประกันสังคมทั้งปี **9,000 บาท** ไม่มีค่าลดหย่อนอื่น',
       q: 'ปีนี้ฝนต้องเสียภาษีเงินได้ประมาณเท่าไร?',
       inp: { mode: 'salary', monthly: '35000', months: '12', bonus: '35000', otherDeduct: '9000' } },
-    { tool: 'withholding', end: 'ขอหนังสือรับรองการหักภาษี (50 ทวิ) เก็บไว้ใช้ตอนยื่นภาษีปลายปี', av: 'p-nan', th: 'design', who: 'แนน', role: 'ฟรีแลนซ์ออกแบบ', stk: 'withholding',
+    { tool: 'withholding', end: 'ขอหนังสือรับรองการหักภาษี (50 ทวิ) เก็บไว้ใช้ตอนยื่นภาษีปลายปี', fx: [['ค่าจ้าง','20,000 บาท'],['วันที่จ่าย','5 มิ.ย. 2569'],['ผู้จ่าย','บริษัท']], av: 'p-nan', th: 'design', who: 'แนน', role: 'ฟรีแลนซ์ออกแบบ', stk: 'withholding',
       story: 'บริษัทจ้างแนนออกแบบโลโก้ ค่าจ้าง **20,000 บาท** (ยังไม่รวม VAT) จ่ายวันที่ **5 มิ.ย. 2569** บริษัทไม่ได้ใช้ระบบ e-Withholding Tax',
       q: 'บริษัทต้องหักภาษีไว้เท่าไร แล้วแนนได้รับเท่าไร?',
       inp: { kind: 'service', payer: 'company', payee: 'person', amount: '20000', payDate: '2026-06-05', ewht: 'no' } },
-    { tool: 'interest', end: 'เรียกดอกเบี้ยได้ตามอัตรานี้ จะเรียกเกินกว่านี้ไม่ได้', av: 'p-chai', th: 'coins', who: 'ลุงชัย', role: 'ให้เพื่อนยืมเงิน', stk: 'interest',
+    { tool: 'interest', end: 'เรียกดอกเบี้ยได้ตามอัตรานี้ จะเรียกเกินกว่านี้ไม่ได้', fx: [['เงินต้น','100,000 บาท'],['ครบกำหนดคืน','31 ม.ค. 2568'],['คิดถึงวันที่','1 ก.พ. 2569']], av: 'p-chai', th: 'coins', who: 'ลุงชัย', role: 'ให้เพื่อนยืมเงิน', stk: 'interest',
       story: 'ให้เพื่อนยืม **100,000 บาท** ตกลงคืนวันที่ **31 ม.ค. 2568** ไม่ได้คิดดอกเบี้ยกัน แต่เพื่อนไม่คืนตามนัด จนถึงวันที่ **1 ก.พ. 2569** ก็ยังไม่คืน',
       q: 'ลุงชัยเรียกดอกเบี้ยผิดนัดได้เท่าไร?',
       inp: { mode: 'default', principal: '100000', from: '2025-02-01', to: '2026-02-01' } },
-    { tool: 'courtFee', end: 'ถ้าชนะคดี ศาลอาจสั่งให้อีกฝ่ายจ่ายค่าธรรมเนียมนี้คืน', av: 'p-chai', th: 'court', who: 'ลุงชัย (ต่อ)', role: 'ตัดสินใจฟ้องศาล', stk: 'courtFee',
+    { tool: 'courtFee', end: 'ถ้าชนะคดี ศาลอาจสั่งให้อีกฝ่ายจ่ายค่าธรรมเนียมนี้คืน', fx: [['เงินต้น','100,000 บาท'],['ดอกเบี้ยค้าง','5,000 บาท'],['ทุนทรัพย์','105,000 บาท']], av: 'p-chai', th: 'court', who: 'ลุงชัย (ต่อ)', role: 'ตัดสินใจฟ้องศาล', stk: 'courtFee',
       story: 'ทวงแล้วเพื่อนยังไม่คืน ลุงชัยจะฟ้องเรียกเงินต้น **100,000 บาท** กับดอกเบี้ยที่ค้าง **5,000 บาท** รวมทุนทรัพย์ **105,000 บาท**',
       q: 'ลุงชัยต้องเตรียมค่าขึ้นศาลเท่าไร?',
       inp: { court: 'civil', kind: 'money', claim: '105000' } }
@@ -174,15 +174,31 @@
   function exStoryHtml(x, i) {
     var t = tool(x.tool);
     return '<div class="cx-ex-v is-story"><div class="cx-ex-who"><span class="cx-ex-pic">' + stk(x.av, 'cx-ex-face') + stk(x.stk, 'cx-ex-badge') + '</span><span><b>' + esc(x.who) + '</b><small>' + esc(x.role) + '</small></span></div>' + '<span class="cx-ex-tag">' + stk(x.tool) + esc(t.short) + '</span>' +
-      '<p class="cx-ex-story">' + richTxt(x.story) + '</p><p class="cx-ex-q">' + stk('g-q') + '<span>' + esc(x.q) + '</span></p>' +
+      '<p class="cx-ex-story">' + richTxt(x.story) + '</p>' +
+      (x.fx ? '<dl class="cx-ex-fx">' + x.fx.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+      '<button type="button" class="cx-ex-q" data-ex-start="' + i + '">' + stk('g-q') + '<span>' + esc(x.q) + '</span><i aria-hidden="true">' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</i></button>' +
       stk(x.stk, 'cx-ex-wm') +
-      '<button type="button" class="cx-ex-go" data-ex-start="' + i + '"><span>ดูวิธีคิดทีละขั้น</span>' + svg('<path d="M8 5.5v13l10-6.5z"/>') + '</button></div>';
+      '<div class="cx-ex-acts"><button type="button" class="cx-ex-go" data-ex-start="' + i + '"><span>ดูวิธีคิดทีละขั้น</span>' + svg('<path d="M8 5.5v13l10-6.5z"/>') + '</button>' +
+      '<button type="button" class="cx-ex-ai" data-ex-ai="' + i + '" title="เติมเรื่องนี้ลงช่องของผู้ช่วย AI (ยังไม่ส่ง)" aria-label="ให้ AI ช่วยกรอกเรื่องนี้ (เติมข้อความให้ตรวจก่อน ยังไม่ส่ง)">' + stk('spark') + '<span>ให้ AI ช่วยกรอก</span></button></div></div>';
   }
   function exHtml() {
     return '<section class="cx-ex" aria-labelledby="cxExH"><div class="cx-ex-h"><div><h2 class="cx-sh" id="cxExH">ตัวอย่างสถานการณ์</h2><small>ตัวละครสมมุติ แต่คิดตามกฎหมายจริงทุกขั้น · ปัดดูเรื่องอื่น</small></div>' +
       '<span class="cx-ex-nav"><button type="button" data-ex-nav="-1" aria-label="เรื่องก่อนหน้า">' + svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>') + '</button><button type="button" data-ex-nav="1" aria-label="เรื่องถัดไป">' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button></span></div>' +
       '<div class="cx-ex-track">' + EXAMPLES.map(function (x, i) { return '<article class="cx-ex-card" data-th="' + (x.th || '') + '" data-ex="' + i + '" aria-label="ตัวอย่างที่ ' + (i + 1) + ' ' + esc(x.who) + '">' + exStoryHtml(x, i) + '</article>'; }).join('') + '</div>' +
       '<p class="cx-ex-cnt" aria-live="polite"><b>1</b> / ' + EXAMPLES.length + '</p><div class="cx-ex-dots" aria-hidden="true">' + EXAMPLES.map(function (x, i) { return '<i' + (i ? '' : ' class="is-on"') + '></i>'; }).join('') + '</div></section>';
+  }
+  // ส่งเรื่องตัวอย่างไปช่องผู้ช่วย AI: เติมข้อความเท่านั้น ไม่ส่งเอง ให้ผู้ใช้ตรวจ/แก้ก่อน (โควตาไม่ถูกใช้)
+  function bindExAi(card) {
+    var b = card.querySelector('[data-ex-ai]'); if (!b) return;
+    b.onclick = function () {
+      var x = EXAMPLES[+b.dataset.exAi], ta = app.querySelector('#cxAiT'), box = app.querySelector('.cx-ai'); if (!x || !ta || !box) return;
+      var txt = (x.who.replace(/ \(.*\)/, '') + ' ' + x.role + ': ' + x.story.replace(/\*\*/g, '') + ' ' + x.q).slice(0, 600);
+      ta.value = aiDraft = txt; ta.dispatchEvent(new Event('input', { bubbles: true }));
+      var r = box.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      box.classList.remove('is-fed'); void box.offsetWidth; box.classList.add('is-fed');
+      setTimeout(function () { ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length); }, 380);
+      toast('เติมเรื่องลงช่องผู้ช่วยแล้ว ตรวจหรือแก้ แล้วกด "ให้ AI ช่วยกรอก"');
+    };
   }
   function bindEx() {
     var sec = app.querySelector('.cx-ex'); if (!sec) return;
@@ -252,7 +268,7 @@
         ans.querySelector('.cx-ex-try').onclick = function () { history.pushState(null, '', '#' + x.tool); open(x.tool, JSON.parse(JSON.stringify(x.inp)), true); };
         ans.querySelector('.cx-ex-again').onclick = reset;
       }
-      function reset() { card._reset = null; card.classList.remove('is-open'); card.innerHTML = exStoryHtml(x, i); var v = card.querySelector('.cx-ex-v'); if (storyH) v.style.minHeight = storyH + 'px'; card.querySelector('[data-ex-start]').onclick = function () { start(card, i); }; arm(); }
+      function reset() { card._reset = null; card.classList.remove('is-open'); card.innerHTML = exStoryHtml(x, i); var v = card.querySelector('.cx-ex-v'); if (storyH) v.style.minHeight = storyH + 'px'; card.querySelectorAll('[data-ex-start]').forEach(function (b) { b.onclick = function () { start(card, i); }; }); bindExAi(card); arm(); }
       card._reset = reset; arm();
       next.onclick = function () { if (k < steps.length) addStep(); else finish(); };
       skip.onclick = finish;
@@ -260,18 +276,36 @@
       addStep();
     }
     sec.querySelectorAll('[data-ex-start]').forEach(function (b) { b.onclick = function () { var c = b.closest('.cx-ex-card'); start(c, +c.dataset.ex); }; });
+    sec.querySelectorAll('.cx-ex-card').forEach(bindExAi);
   }
   // เผยส่วนต่าง ๆ เมื่อเลื่อนมาถึง (ครั้งเดียว · ปิดเมื่อผู้ใช้ตั้งลดภาพเคลื่อนไหว)
   function reveal() {
     if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-    var els = app.querySelectorAll('.cx-sit, .cx-browse'); if (!els.length) return;
+    var els = app.querySelectorAll('.cx-sit, .cx-browse, .cx-how'); if (!els.length) return;
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     els.forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) return; el.classList.add('cx-rv'); io.observe(el); });
+  }
+  function howHtml() {
+    var S = [['cat-all', 'เลือกเรื่องที่ต้องการตรวจสอบ', 'เริ่มจากสถานการณ์ที่ตรงกับคุณ หรือเลือกเครื่องมือตามหมวดกฎหมาย', 'sit', 'ดูสถานการณ์'],
+      ['ai', 'กรอกข้อมูลหรือให้ AI ช่วย', 'กรอกเองทีละช่อง หรือเล่าเรื่องให้ผู้ช่วยเลือกเครื่องมือและเติมตัวเลขให้', 'ai', 'เล่าให้ผู้ช่วยฟัง'],
+      ['calc', 'รับผลคำนวณพร้อมหลักกฎหมาย', 'เห็นยอดเงิน วิธีคิดทีละขั้น มาตราที่รองรับ และสิ่งที่ควรทำต่อ', 'all', 'ดูเครื่องมือทั้งหมด']];
+    return '<section class="cx-how" aria-labelledby="cxHowH"><h2 id="cxHowH">กฎหมายที่ซับซ้อน <span>เริ่มต้นได้ง่ายกว่าที่คิด</span></h2><ol>' + S.map(function (x, i) {
+      return '<li><span class="cx-how-n">0' + (i + 1) + '</span><span class="cx-how-ic">' + stk(x[0]) + '</span><b>' + x[1] + '</b><p>' + x[2] + '</p><button type="button" data-how="' + x[3] + '">' + x[4] + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button></li>';
+    }).join('') + '</ol></section>';
+  }
+  function bindHow() {
+    app.querySelectorAll('[data-how]').forEach(function (b) {
+      b.onclick = function () {
+        var k = b.dataset.how, el = k === 'sit' ? app.querySelector('.cx-sit') : k === 'ai' ? app.querySelector('.cx-ai') : app.querySelector('.cx-browse');
+        if (!el) return; el.scrollIntoView({ behavior: 'smooth', block: k === 'ai' ? 'center' : 'start' });
+        if (k === 'ai') setTimeout(function () { var ta = app.querySelector('#cxAiT'); if (ta) ta.focus({ preventScroll: true }); }, 450);
+      };
+    });
   }
   function home() {
     document.title = 'คำนวณสิทธิตามกฎหมาย · Vellum';
     journey = null; setCrumb(null);
-    app.innerHTML = '<div class="cx-home' + (homeSeen ? '' : ' is-intro') + '">' + heroHtml() + sitHtml() + aiBoxHtml() + exHtml() +
+    app.innerHTML = '<div class="cx-home' + (homeSeen ? '' : ' is-intro') + '">' + heroHtml() + sitHtml() + aiBoxHtml() + exHtml() + howHtml() +
       '<div class="cx-browse"><form class="cx-search" role="search" novalidate><label class="cx-sr" for="cxQ">ค้นหาเครื่องมือ</label>' + svg('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>') +
       '<input id="cxQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="ค้นหา เช่น เงินเดือน ถูกเลิกจ้าง ดอกเบี้ย" value="' + esc(q) + '"><kbd class="cx-kbd" aria-hidden="true"' + (q ? ' hidden' : '') + '>/</kbd><button type="button" class="cx-q-x" aria-label="ล้างคำค้น"' + (q ? '' : ' hidden') + '>×</button></form>' +
       '<div class="cx-browse-b"></div></div>' +
@@ -301,7 +335,7 @@
     });
     bindEx();
     bindAiBox();
-    reveal(); ldBind(); sbw();
+    reveal(); ldBind(); sbw(); bindHow();
     window.scrollTo(0, 0);
   }
 
