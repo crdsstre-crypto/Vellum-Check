@@ -700,15 +700,15 @@
     spans.sort(function (x, y) { return x.a - y.a; }).forEach(function (sp, i) { sp.n = i + 1; });
     Object.keys(numOf).forEach(function (q) { if (typeof numOf[q] === 'object') numOf[q] = numOf[q].n; });
     var story = '', pos = 0;
-    spans.forEach(function (sp) { story += esc(txt.slice(pos, sp.a)) + '<mark data-n="' + sp.n + '" style="--h:' + AIB_HU[(sp.n - 1) % 8] + '">' + esc(txt.slice(sp.a, sp.b)) + '<sup>' + sp.n + '</sup></mark>'; pos = sp.b; });
+    spans.forEach(function (sp) { story += esc(txt.slice(pos, sp.a)) + '<mark data-n="' + sp.n + '" style="--h:' + AIB_HU[(sp.n - 1) % 8] + '">' + esc(txt.slice(sp.a, sp.b)) + '</mark>'; pos = sp.b; });
     story += esc(txt.slice(pos));
     var rows = ks.slice().sort(function (x, y) { return (numOf[ai.quotes[x]] || 99) - (numOf[ai.quotes[y]] || 99); }).map(function (k, i) {
       var n = numOf[ai.quotes[k]] || 0;
-      return '<li style="--i:' + i + ';--h:' + (n ? AIB_HU[(n - 1) % 8] : 40) + '" data-n="' + n + '"><span class="aib-n">' + (n || '•') + '</span><div class="aib-v"><small>' + esc(labelOf(t, k)) + '</small><b>' + esc(valOf(t, k, state.inp[k])) + '</b></div>' +
+      return '<li style="--i:' + i + ';--h:' + (n ? AIB_HU[(n - 1) % 8] : 40) + '" data-n="' + n + '"><span class="aib-n" aria-hidden="true"></span><div class="aib-v"><small>' + esc(labelOf(t, k)) + '</small><b>' + esc(valOf(t, k, state.inp[k])) + '</b><q>' + esc(ai.quotes[k]) + '</q></div>' +
         '<button type="button" class="aib-ed" data-aib-k="' + k + '" aria-label="แก้ ' + esc(labelOf(t, k)) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>แก้ไข</span></button></li>';
     }).join('');
     return '<section class="cx-aib">' +
-      '<div class="aib-hd"><span class="aib-av" aria-hidden="true">' + stk('ai') + '</span><div class="aib-ht"><small>ผู้ช่วย AI · อ่านเรื่องของคุณแล้ว</small><b>' + (rows ? 'กรอกให้แล้ว <em>' + ks.length + '</em> ช่อง' : 'เลือกเครื่องมือนี้ให้แล้ว') + '</b><p>' + (rows ? 'ทุกค่าดึงจากข้อความที่คุณพิมพ์ ดูเลขกำกับเทียบกันได้ ช่องไหนผิดกด “แก้”' : 'แต่ยังไม่พบตัวเลขในข้อความ กรอกต่อทางด้านล่างได้เลย') + '</p></div>' +
+      '<div class="aib-hd"><span class="aib-av" aria-hidden="true">' + stk('ai') + '</span><div class="aib-ht"><small>ผู้ช่วย AI · อ่านเรื่องของคุณแล้ว</small><b>' + (rows ? 'กรอกให้แล้ว <em>' + ks.length + '</em> ช่อง' : 'เลือกเครื่องมือนี้ให้แล้ว') + '</b><p>' + (rows ? 'ทุกค่าดึงจากข้อความที่คุณพิมพ์ สีเดียวกัน = มาจากประโยคเดียวกัน ช่องไหนผิดกดแก้ไขได้' : 'แต่ยังไม่พบตัวเลขในข้อความ กรอกต่อทางด้านล่างได้เลย') + '</p></div>' +
       '<div class="aib-tags">' + (ai.fixed || ai.cached ? '<span class="aib-free">' + (ai.fixed ? 'คำตอบตัวอย่าง' : 'ใช้ผลเดิม') + ' · ไม่ใช้โควตา</span>' : '') +
       '<ol class="aib-st" aria-label="ขั้นตอน"><li class="is-done">' + CK + '<span>เล่าเรื่อง</span></li><li class="is-done">' + CK + '<span>AI กรอก</span></li><li class="is-cur"><i>3</i><span>ตรวจแล้วกดคำนวณ</span></li></ol></div></div>' +
       (rows ? '<div class="aib-body"><div class="aib-left">' + (txt ? '<figure class="aib-story"><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg>สิ่งที่คุณเล่า</figcaption><p>' + story + '</p><small>ส่วนที่ไฮไลต์ = ข้อมูลที่ AI ใช้ · ส่วนอื่นไม่ถูกนำไปใช้</small></figure>' : '') +
