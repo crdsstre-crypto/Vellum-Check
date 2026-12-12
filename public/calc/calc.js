@@ -103,31 +103,31 @@
   }
   /* ---------- ตัวอย่างสถานการณ์ (ตัวละครสมมุติ): เล่าเรื่องก่อน แล้วค่อยเปิดวิธีคิดทีละขั้น · ตัวเลขทุกตัวคำนวณสดด้วย engine ---------- */
   var EXAMPLES = [
-    { tool: 'severance', av: 'p-ton', th: 'factory', who: 'พี่ต้น', role: 'พนักงานโรงงาน', stk: 'o-exit',
+    { tool: 'severance', end: 'ต้องได้อย่างน้อย 180 วัน ถ้าบริษัทให้น้อยกว่านี้ ผมร้องเรียนพนักงานตรวจแรงงานได้', av: 'p-ton', th: 'factory', who: 'พี่ต้น', role: 'พนักงานโรงงาน', stk: 'o-exit',
       story: 'เริ่มงานวันที่ **1 มี.ค. 2564** เงินเดือน **18,000 บาท** ทำงานมา 4 ปีกว่า บริษัทแจ้งลดคน ให้ทำงานวันสุดท้าย **15 พ.ค. 2568** โดยพี่ต้นไม่ได้ทำผิดอะไร',
       q: 'พี่ต้นต้องได้ค่าชดเชยอย่างน้อยเท่าไร?',
       inp: { reason: 'dismissed', wageType: 'monthly', wage: '18000', tMode: 'dates', start: '2021-03-01', last: '2025-05-15' } },
-    { tool: 'notice', av: 'p-mind', th: 'sales', who: 'มายด์', role: 'พนักงานขาย', stk: 'notice',
+    { tool: 'notice', end: 'ถึงถูกให้ออกทันที ฉันก็ยังได้ค่าจ้างส่วนที่เขาไม่ได้บอกล่วงหน้า', av: 'p-mind', th: 'sales', who: 'มายด์', role: 'พนักงานขาย', stk: 'notice',
       story: 'เงินเดือน **22,000 บาท** บริษัทจ่ายทุก**สิ้นเดือน** เย็นวันที่ 10 มี.ค. 2569 หัวหน้าบอกด้วยปากว่า "พรุ่งนี้ไม่ต้องมาแล้ว" ให้หยุดตั้งแต่ **11 มี.ค. 2569** ไม่มีหนังสือแจ้งล่วงหน้า',
       q: 'นายจ้างต้องจ่ายค่าจ้างแทนการบอกล่วงหน้าเท่าไร?',
       inp: { reason: 'dismissed', wage: '22000', payDay: 'end', leave: '2026-03-11', gave: 'no' } },
-    { tool: 'overtime', av: 'p-kong', th: 'tech', who: 'ก้อง', role: 'ช่างซ่อมบำรุง', stk: 'overtime',
+    { tool: 'overtime', end: 'เอาตัวเลขนี้ไปเทียบกับสลิปเงินเดือน ถ้าขาดก็ทวงได้', av: 'p-kong', th: 'tech', who: 'ก้อง', role: 'ช่างซ่อมบำรุง', stk: 'overtime',
       story: 'เงินเดือน **15,000 บาท** ทำงานปกติวันละ **8 ชม.** เดือนนี้อยู่ต่อหลังเลิกงานรวม **20 ชม.** และถูกเรียกมาทำวันอาทิตย์ซึ่งเป็นวันหยุดอีก **8 ชม.**',
       q: 'ก้องควรได้ค่าล่วงเวลาและค่าทำงานวันหยุดเท่าไร?',
       inp: { wageType: 'monthly', wage: '15000', hoursPerDay: '8', otWorkday: '20', holidayHours: '8', holidayPaid: 'yes' } },
-    { tool: 'incomeTax', av: 'p-fon', th: 'acct', who: 'ฝน', role: 'นักบัญชี', stk: 'incomeTax',
+    { tool: 'incomeTax', end: 'ยังมีเวลาวางแผนลดหย่อนก่อนสิ้นปี ภาษีจะลดลงได้อีก', av: 'p-fon', th: 'acct', who: 'ฝน', role: 'นักบัญชี', stk: 'incomeTax',
       story: 'เงินเดือน **35,000 บาท** ทั้งปี ได้โบนัส 1 เดือน (**35,000 บาท**) จ่ายเงินสมทบประกันสังคมทั้งปี **9,000 บาท** ไม่มีค่าลดหย่อนอื่น',
       q: 'ปีนี้ฝนต้องเสียภาษีเงินได้ประมาณเท่าไร?',
       inp: { mode: 'salary', monthly: '35000', months: '12', bonus: '35000', otherDeduct: '9000' } },
-    { tool: 'withholding', av: 'p-nan', th: 'design', who: 'แนน', role: 'ฟรีแลนซ์ออกแบบ', stk: 'withholding',
+    { tool: 'withholding', end: 'ขอหนังสือรับรองการหักภาษี (50 ทวิ) เก็บไว้ใช้ตอนยื่นภาษีปลายปี', av: 'p-nan', th: 'design', who: 'แนน', role: 'ฟรีแลนซ์ออกแบบ', stk: 'withholding',
       story: 'บริษัทจ้างแนนออกแบบโลโก้ ค่าจ้าง **20,000 บาท** (ยังไม่รวม VAT) จ่ายวันที่ **5 มิ.ย. 2569** บริษัทไม่ได้ใช้ระบบ e-Withholding Tax',
       q: 'บริษัทต้องหักภาษีไว้เท่าไร แล้วแนนได้รับเท่าไร?',
       inp: { kind: 'service', payer: 'company', payee: 'person', amount: '20000', payDate: '2026-06-05', ewht: 'no' } },
-    { tool: 'interest', av: 'p-chai', th: 'coins', who: 'ลุงชัย', role: 'ให้เพื่อนยืมเงิน', stk: 'interest',
+    { tool: 'interest', end: 'เรียกดอกเบี้ยได้ตามอัตรานี้ จะเรียกเกินกว่านี้ไม่ได้', av: 'p-chai', th: 'coins', who: 'ลุงชัย', role: 'ให้เพื่อนยืมเงิน', stk: 'interest',
       story: 'ให้เพื่อนยืม **100,000 บาท** ตกลงคืนวันที่ **31 ม.ค. 2568** ไม่ได้คิดดอกเบี้ยกัน แต่เพื่อนไม่คืนตามนัด จนถึงวันที่ **1 ก.พ. 2569** ก็ยังไม่คืน',
       q: 'ลุงชัยเรียกดอกเบี้ยผิดนัดได้เท่าไร?',
       inp: { mode: 'default', principal: '100000', from: '2025-02-01', to: '2026-02-01' } },
-    { tool: 'courtFee', av: 'p-chai', th: 'court', who: 'ลุงชัย (ต่อ)', role: 'ตัดสินใจฟ้องศาล', stk: 'courtFee',
+    { tool: 'courtFee', end: 'ถ้าชนะคดี ศาลอาจสั่งให้อีกฝ่ายจ่ายค่าธรรมเนียมนี้คืน', av: 'p-chai', th: 'court', who: 'ลุงชัย (ต่อ)', role: 'ตัดสินใจฟ้องศาล', stk: 'courtFee',
       story: 'ทวงแล้วเพื่อนยังไม่คืน ลุงชัยจะฟ้องเรียกเงินต้น **100,000 บาท** กับดอกเบี้ยที่ค้าง **5,000 บาท** รวมทุนทรัพย์ **105,000 บาท**',
       q: 'ลุงชัยต้องเตรียมค่าขึ้นศาลเท่าไร?',
       inp: { court: 'civil', kind: 'money', claim: '105000' } }
@@ -197,9 +197,9 @@
       }
       function finish() {
         while (k < steps.length) addStep();
-        bar.style.width = '100%'; pt.textContent = 'ครบทุกขั้นแล้ว';
+        bar.style.width = '100%'; pt.textContent = 'ครบ ' + steps.length + ' ขั้นแล้ว'; pt.classList.add('is-done');
         ans.hidden = false;
-        ans.innerHTML = exStamp(r) + '<small>' + esc(r.headline) + '</small><b><span data-cu>0</span><em>' + (r.unit || 'บาท') + '</em></b><p>' + esc(r.sub).replace(/(\d)\.00(?!\d)/g, '$1') + '</p>' +
+        ans.innerHTML = exStamp(r) + '<small>' + esc(r.headline) + '</small><b><span data-cu>0</span><em>' + (r.unit || 'บาท') + '</em></b><p>' + esc(r.sub).replace(/(\d)\.00(?!\d)/g, '$1') + '</p>' + (x.end ? '<div class="cx-ex-say">' + stk(x.av, 'cx-ex-av sm') + '<span><b>' + esc(x.who.replace(/ \(.*\)/, '')) + '</b>' + esc(x.end) + '</span></div>' : '') +
           '<div class="cx-ex-ab"><button type="button" class="cx-ex-try">' + stk(x.tool) + '<span>ลองกับตัวเลขของคุณ</span>' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button><button type="button" class="cx-ex-again">' + svg('<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4.5h4.5"/>') + 'อ่านเรื่องอีกครั้ง</button></div>';
         countUp(ans.querySelector('[data-cu]'), r.amount);
         card.querySelector('.cx-ex-ctl').hidden = true;

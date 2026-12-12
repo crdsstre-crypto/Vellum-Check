@@ -962,3 +962,22 @@ html.vc-cool .cx-head-s1{animation:none}
 .cx-ex-again{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border:0;background:transparent;color:var(--mu);font-size:13px}
 .cx-ex-again svg{width:15px;height:15px}
 .cx-exr{display:inline-block;line-height:1.5}
+/* steps v3: ลึกขึ้น สะอาดขึ้น */
+.cx-ex-pt{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:3px 10px 3px 8px;border-radius:99px;font-size:12px;font-weight:600;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.cx-ex-pt.is-done::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.6 7.2 6 9.5l4.4-4.6' fill='none' stroke='%231a1430' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.cx-ex-steps li{background:linear-gradient(100deg,color-mix(in srgb,var(--ac) 7%,transparent),transparent 45%),rgba(9,14,36,.92)}
+.cx-ex-steps li:last-child{box-shadow:0 10px 26px -16px var(--ac)}
+.cx-ex-n{width:28px;height:28px;background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 45%,#fff),var(--ac) 70%);font:700 14px/1 var(--serif)}
+.cx-ex-steps li:not(:last-child)::after{left:24px;top:42px}
+.cx-ex-steps p,.cx-ex-ans>p,.cx-ex-say span{text-wrap:pretty}
+.cx-exr{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 35%,transparent)}
+.cx-ex-steps li:last-child .cx-exr{color:#1a1430;background:var(--ac);box-shadow:0 4px 12px -4px var(--ac)}
+.cx-ex-ans{overflow:visible;isolation:isolate}
+.cx-ex-ans>b{position:relative}
+.cx-ex-ans>b::after{content:"";position:absolute;z-index:-1;left:-8px;top:-14px;width:190px;height:70px;pointer-events:none;background:radial-gradient(circle,var(--ac) 0 2px,transparent 3px) 12px 8px/38px 26px,radial-gradient(circle,#fff 0 1.4px,transparent 2.2px) 30px 22px/46px 30px;opacity:0;animation:cxSpark 1.4s ease-out .35s both}
+@keyframes cxSpark{0%{opacity:0;transform:scale(.6)}30%{opacity:.75}100%{opacity:0;transform:scale(1.15)}}
+.cx-ex-say{display:flex;align-items:flex-end;gap:9px;margin-top:12px}
+.cx-ex-say .cx-ex-av{flex:none;width:38px;height:38px}
+.cx-ex-say span{position:relative;flex:1;padding:8px 11px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:var(--tx);font-size:13px;line-height:1.6}
+.cx-ex-say b{display:block;color:var(--ac);font-size:11.5px;font-weight:700;line-height:1.3}
+@media (prefers-reduced-motion:reduce){.cx-ex-ans>b::after{display:none}}
