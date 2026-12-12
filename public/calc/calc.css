@@ -1759,3 +1759,18 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
 .cx-home .cx-ex-nav button:active{transform:scale(.92)}
 .cx-ex-dots i{cursor:pointer;transition:width .3s cubic-bezier(.2,.8,.2,1),background .3s}
 @media (prefers-reduced-motion:reduce){.cx-ex-card.is-enter,.cx-ex-card.is-enter .cx-ex-pic,.cx-ex-card.is-enter::after{animation:none}}
+
+/* สูตรแบบสมการ (การ์ดตัวอย่าง วิธีคิดทีละขั้น) */
+.cx-ex-v.is-steps .cx-ex-steps code.is-fx{display:block;margin-top:10px;padding:9px 11px 10px;border:1px solid color-mix(in srgb,var(--ac) 28%,transparent);border-left:0;border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));box-shadow:inset 3px 0 0 var(--ac);font-size:13px;line-height:1.5}
+.cx-ex-v.is-steps .cx-ex-steps code.is-fx > i{display:inline-flex;align-items:center;gap:5px;margin-bottom:6px;padding:0;background:none;color:var(--ac);font-size:10.5px;font-weight:700;letter-spacing:.12em}
+.cx-ex-v.is-steps .cx-ex-steps code.is-fx > i::before{content:"ƒ";display:grid;place-items:center;width:16px;height:16px;border-radius:5px;background:var(--ac);color:#1a1430;font:italic 700 11px/1 Georgia,serif;letter-spacing:0}
+.fx{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.fx-lh{display:inline-flex;align-items:center;gap:6px}
+.fx-r{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding-left:10px;border-left:1.5px dashed color-mix(in srgb,var(--ac) 35%,transparent)}
+.fx-l{padding:2px 9px;border-radius:7px;font-weight:700;color:#1a1430;background:linear-gradient(180deg,#ffe48a,var(--ac))}
+.fx-t{padding:2px 8px;border-radius:7px;color:var(--tx);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.fx-n{padding:0 3px;font:700 15px/1.4 var(--ui);font-variant-numeric:tabular-nums lining-nums;color:#fff}
+.fx-eq,.fx-op{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font:700 13px/1 var(--ui);flex:none}
+.fx-eq{color:#1a1430;background:var(--ac)}
+.fx-op{color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 35%,transparent)}

@@ -160,6 +160,18 @@
       inp: { court: 'civil', kind: 'money', claim: '105000' } }
   ];
   // ทำให้ตัวเลขในขั้นตอนอ่านง่าย: ตัด .00 · ตัวเลขหนา · ผลลัพธ์หลัง = เป็นสีเด่น
+  // สูตรแบบสมการ: แยก "ผล = ก ÷ ข" เป็นชิ้น · ชื่อตัวแปรเป็นแคปซูล · ตัวเลขเด่น · เครื่องหมายเป็นวงกลม
+  function fmtF(f) {
+    var parts = String(f).split(/\s=\s/), lhs = parts.length > 1 ? parts.shift() : '', rhs = parts.join(' = ');
+    function terms(t) {
+      return t.split(/\s([÷×+\-−])\s/).map(function (p, i) {
+        if (i % 2) return '<span class="fx-op">' + esc(p) + '</span>';
+        p = p.trim(); if (!p) return '';
+        return /^[\d,.%]+$/.test(p) ? '<b class="fx-n">' + esc(p) + '</b>' : '<span class="fx-t">' + esc(p) + '</span>';
+      }).join('');
+    }
+    return '<span class="fx">' + (lhs ? '<span class="fx-lh"><span class="fx-l">' + esc(lhs) + '</span><span class="fx-eq">=</span></span>' : '') + '<span class="fx-r">' + terms(rhs) + '</span></span>';
+  }
   function fmtStep(d) {
     var h = esc(String(d || '')).replace(/(\d)\.00(?!\d)/g, '$1');
     h = h.replace(/(=\s*)([\d,]+(?:\.\d+)?)(\s*(?:บาท\/วัน|บาท\/ชม\.|บาท|วัน)?)/g, '$1<em class="cx-exr">$2$3</em>');
@@ -295,7 +307,7 @@
       var ol = card.querySelector('.cx-ex-steps'), next = card.querySelector('.cx-ex-next'), skip = card.querySelector('.cx-ex-skip'), bar = card.querySelector('.cx-ex-prog i'), pt = card.querySelector('.cx-ex-pt'), ans = card.querySelector('.cx-ex-ans');
       function addStep() {
         var st = steps[k], li = document.createElement('li');
-        li.innerHTML = '<span class="cx-ex-n">' + stk('n-mark', 'cx-ex-nm') + stk('n-mark-on', 'cx-ex-nm is-on') + '<i>' + ('0' + (k + 1)).slice(-2) + '</i></span><div><b>' + esc(st.t) + '</b><p>' + fmtStep(st.d) + '</p>' + (st.f ? '<code><i>สูตร</i><span>' + esc(st.f) + '</span></code>' : '') + '</div>';
+        li.innerHTML = '<span class="cx-ex-n">' + stk('n-mark', 'cx-ex-nm') + stk('n-mark-on', 'cx-ex-nm is-on') + '<i>' + ('0' + (k + 1)).slice(-2) + '</i></span><div><b>' + esc(st.t) + '</b><p>' + fmtStep(st.d) + '</p>' + (st.f ? '<code class="is-fx"><i>สูตร</i>' + fmtF(st.f) + '</code>' : '') + '</div>';
         ol.appendChild(li); k++;
         bar.style.width = Math.round(k / (steps.length + 1) * 100) + '%'; pt.textContent = 'ขั้นที่ ' + k + ' จาก ' + steps.length;
         next.querySelector('span').textContent = k < steps.length ? 'ขั้นต่อไป' : 'ดูคำตอบ';
