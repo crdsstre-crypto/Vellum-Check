@@ -669,7 +669,7 @@
         // ช่องที่ AI กรอก ถ้าแสดงเฉพาะบางโหมด ให้เปิดโหมดนั้น (เช่น ใส่ "ทำงานมา 4 ปี" → โหมดจำนวนปี)
         keys.forEach(function (k) { var fd = t.fields.filter(function (x) { return x.k === k; })[0]; if (fd && fd.showIf && !(fd.showIf[0] in j.fields)) preset[fd.showIf[0]] = fd.showIf[1]; });
         history.pushState(null, '', '#' + t.id);
-        open(t.id, preset, false, { quotes: j.quotes || {}, question: j.question || '', keys: keys, fixed: !!j.fixed, cached: !!j.cached });
+        open(t.id, preset, false, { quotes: j.quotes || {}, question: j.question || '', keys: keys, fixed: !!j.fixed, cached: !!j.cached, text: text });
       }, function (err) {
         if (err.left != null) { aiLeft = err.left; paintLeft(); }
         out.innerHTML = '<p class="cx-ai-msg is-err">' + esc(err.message) + '</p>';
@@ -683,21 +683,41 @@
     if (f.type === 'date') return thDateISO(v);
     var u = unitOf(f, state.inp); return Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 }) + (u ? ' ' + u : '');
   }
+  // กล่อง "AI กรอกให้": ซ้าย = เรื่องที่ผู้ใช้เล่า ไฮไลต์ส่วนที่ AI ดึงไป (มีเลขกำกับ) · ขวา = ช่องที่กรอก เลขตรงกับไฮไลต์
+  var AIB_HU = [28, 205, 160, 265, 330, 45, 190, 12];
   function aiBannerHtml(t, ai) {
-    var ks = ai.keys.filter(function (k) { return ai.quotes[k]; });
-    var rows = ks.map(function (k, i) {
-      return '<li style="--i:' + i + '"><div class="aib-v"><small>' + esc(labelOf(t, k)) + '</small><b>' + esc(valOf(t, k, state.inp[k])) + '</b></div>' +
-        '<p class="aib-src"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg><mark>' + esc(ai.quotes[k]) + '</mark></p>' +
-        '<button type="button" class="aib-ed" data-aib-k="' + k + '">แก้</button></li>';
-    }).join('');
     var CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>';
+    var ks = ai.keys.filter(function (k) { return ai.quotes[k]; }), txt = String(ai.text || ''), spans = [], numOf = {};
+    ks.map(function (k) { return ai.quotes[k]; }).filter(function (q, i, a) { return a.indexOf(q) === i; }).sort(function (a, b) { return b.length - a.length; }).forEach(function (q) {
+      var at = txt.indexOf(q);
+      if (at < 0) return;
+      var inside = spans.filter(function (sp) { return at >= sp.a && at + q.length <= sp.b; })[0];
+      if (inside) { numOf[q] = inside; return; }
+      if (spans.some(function (sp) { return at < sp.b && at + q.length > sp.a; })) return;
+      spans.push({ a: at, b: at + q.length, n: 0 });
+      numOf[q] = spans[spans.length - 1];
+    });
+    spans.sort(function (x, y) { return x.a - y.a; }).forEach(function (sp, i) { sp.n = i + 1; });
+    Object.keys(numOf).forEach(function (q) { if (typeof numOf[q] === 'object') numOf[q] = numOf[q].n; });
+    var story = '', pos = 0;
+    spans.forEach(function (sp) { story += esc(txt.slice(pos, sp.a)) + '<mark data-n="' + sp.n + '" style="--h:' + AIB_HU[(sp.n - 1) % 8] + '">' + esc(txt.slice(sp.a, sp.b)) + '<sup>' + sp.n + '</sup></mark>'; pos = sp.b; });
+    story += esc(txt.slice(pos));
+    var rows = ks.slice().sort(function (x, y) { return (numOf[ai.quotes[x]] || 99) - (numOf[ai.quotes[y]] || 99); }).map(function (k, i) {
+      var n = numOf[ai.quotes[k]] || 0;
+      return '<li style="--i:' + i + ';--h:' + (n ? AIB_HU[(n - 1) % 8] : 40) + '" data-n="' + n + '"><span class="aib-n">' + (n || '•') + '</span><div class="aib-v"><small>' + esc(labelOf(t, k)) + '</small><b>' + esc(valOf(t, k, state.inp[k])) + '</b></div>' +
+        '<button type="button" class="aib-ed" data-aib-k="' + k + '" aria-label="แก้ ' + esc(labelOf(t, k)) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>แก้</button></li>';
+    }).join('');
     return '<section class="cx-aib">' +
-      '<div class="aib-hd"><span class="aib-av" aria-hidden="true">' + stk('ai') + '</span><div class="aib-ht"><small>ผู้ช่วย AI · อ่านเรื่องของคุณแล้ว</small><b>' + (rows ? 'กรอกให้แล้ว ' + ks.length + ' ช่อง' : 'เลือกเครื่องมือนี้ให้แล้ว') + '</b><p>' + (rows ? 'ทุกค่ามาจากข้อความที่คุณพิมพ์ ตรวจให้ถูก ช่องไหนผิดกด “แก้” ได้เลย' : 'แต่ยังไม่พบตัวเลขในข้อความ กรอกต่อทางด้านล่างได้เลย') + '</p></div>' +
-      (ai.fixed || ai.cached ? '<span class="aib-free" title="' + (ai.fixed ? 'ข้อความตัวอย่างมีคำตอบเตรียมไว้แล้ว' : 'ข้อความนี้เคยถูกอ่านแล้ว ใช้ผลเดิม') + '">' + (ai.fixed ? 'คำตอบตัวอย่าง' : 'ใช้ผลเดิม') + ' · ไม่ใช้โควตา</span>' : '') + '<ol class="aib-st" aria-label="ขั้นตอน"><li class="is-done">' + CK + '<span>คุณเล่าเรื่อง</span></li><li class="is-done">' + CK + '<span>AI กรอกให้</span></li><li class="is-cur"><i>3</i><span>คุณตรวจแล้วกดคำนวณ</span></li></ol></div>' +
-      (rows ? '<ul class="aib-l">' + rows + '</ul>' : '') +
+      '<div class="aib-hd"><span class="aib-av" aria-hidden="true">' + stk('ai') + '</span><div class="aib-ht"><small>ผู้ช่วย AI · อ่านเรื่องของคุณแล้ว</small><b>' + (rows ? 'กรอกให้แล้ว <em>' + ks.length + '</em> ช่อง' : 'เลือกเครื่องมือนี้ให้แล้ว') + '</b><p>' + (rows ? 'ทุกค่าดึงจากข้อความที่คุณพิมพ์ ดูเลขกำกับเทียบกันได้ ช่องไหนผิดกด “แก้”' : 'แต่ยังไม่พบตัวเลขในข้อความ กรอกต่อทางด้านล่างได้เลย') + '</p></div>' +
+      '<div class="aib-tags">' + (ai.fixed || ai.cached ? '<span class="aib-free">' + (ai.fixed ? 'คำตอบตัวอย่าง' : 'ใช้ผลเดิม') + ' · ไม่ใช้โควตา</span>' : '') +
+      '<ol class="aib-st" aria-label="ขั้นตอน"><li class="is-done">' + CK + '<span>เล่าเรื่อง</span></li><li class="is-done">' + CK + '<span>AI กรอก</span></li><li class="is-cur"><i>3</i><span>ตรวจแล้วกดคำนวณ</span></li></ol></div></div>' +
+      (rows ? '<div class="aib-body"><div class="aib-left">' + (txt ? '<figure class="aib-story"><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg>สิ่งที่คุณเล่า</figcaption><p>' + story + '</p><small>ส่วนที่ไฮไลต์ = ข้อมูลที่ AI ใช้ · ส่วนอื่นไม่ถูกนำไปใช้</small></figure>' : '') +
+        '<div class="aib-tool"><span class="aib-tool-ic">' + stk(t.id) + '</span><div><small>เครื่องมือที่ AI เลือกให้</small><b>' + esc(t.name) + '</b></div><span class="aib-tool-ok">' + CK + 'ตรงกับเรื่อง</span></div></div>' +
+        '<div class="aib-side"><p class="aib-lt">ช่องที่กรอกให้</p><ul class="aib-l">' + rows + '</ul></div></div>' : '') +
       (ai.question ? '<div class="aib-q"><span class="aib-qi" aria-hidden="true">?</span><div><small>ยังขาดอีกนิด</small><p>' + esc(ai.question) + '</p></div></div>' : '') +
       '<div class="aib-ft"><span>' + CK + 'AI ไม่คำนวณ ตัวเลขคิดตามสูตรกฎหมายในเครื่องคำนวณ</span><button type="button" class="aib-go" data-aib-go>ตรวจแล้ว ไปกดคำนวณ<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div></section>';
   }
+
 
 
   /* ---------- หน้าคำนวณ ---------- */
@@ -863,6 +883,8 @@
     app.querySelector('.cx-form').addEventListener('submit', function (e) { e.preventDefault(); calc(true); });
     app.querySelector('.cx-form').addEventListener('input', paintProg); app.querySelector('.cx-form').addEventListener('change', paintProg);
     var aib = app.querySelector('.cx-aib');
+    if (aib) ['mouseover', 'focusin'].forEach(function (ev) { aib.addEventListener(ev, function (e) { var h = e.target.closest('[data-n]'), n = h ? h.dataset.n : ''; aib.querySelectorAll('[data-n]').forEach(function (x) { x.classList.toggle('is-hot', !!n && n !== '0' && x.dataset.n === n); }); }); });
+    if (aib) aib.addEventListener('mouseleave', function () { aib.querySelectorAll('.is-hot').forEach(function (x) { x.classList.remove('is-hot'); }); });
     if (aib) aib.addEventListener('click', function (e) {
       var go = e.target.closest('[data-aib-go]'), ed = e.target.closest('[data-aib-k]'), sm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
       if (go) { var c = app.querySelector('.cx-calc'); if (c) { c.scrollIntoView({ behavior: sm, block: 'center' }); setTimeout(function () { c.focus({ preventScroll: true }); }, 400); } return; }
