@@ -272,7 +272,7 @@
         while (k < steps.length) addStep();
         bar.style.width = '100%'; pt.textContent = 'ครบ ' + steps.length + ' ขั้นแล้ว'; pt.classList.add('is-done');
         ans.hidden = false;
-        ans.innerHTML = exStamp(r) + '<small>' + esc(r.headline) + '</small><b><span data-cu>0</span><em>' + (r.unit || 'บาท') + '</em></b><p>' + esc(r.sub).replace(/(\d)\.00(?!\d)/g, '$1') + '</p>' + (x.end ? '<div class="cx-ex-say">' + stk(x.av, 'cx-ex-av sm') + '<span><b>' + esc(x.who.replace(/ \(.*\)/, '')) + '</b>' + esc(x.end) + '</span></div>' : '') +
+        ans.innerHTML = exStamp(r) + '<small>' + esc(r.headline) + '</small><b><span data-cu>0</span><em>' + (r.unit || 'บาท') + '</em></b><ul class="cx-ex-sub">' + String(r.sub || '').replace(/(\d)\.00(?!\d)/g, '$1').split(' · ').filter(Boolean).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' + (x.end ? '<div class="cx-ex-say">' + stk(x.av, 'cx-ex-av sm') + '<span><b>' + esc(x.who.replace(/ \(.*\)/, '')) + '</b>' + esc(x.end) + '</span></div>' : '') +
           '<div class="cx-ex-ab"><button type="button" class="cx-ex-try">' + stk(x.tool) + '<span>ลองกับตัวเลขของคุณ</span>' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button><button type="button" class="cx-ex-again">' + svg('<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4.5h4.5"/>') + 'อ่านเรื่องอีกครั้ง</button></div>';
         countUp(ans.querySelector('[data-cu]'), r.amount);
         card.querySelector('.cx-ex-ctl').hidden = true;
