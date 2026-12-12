@@ -1774,3 +1774,6 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
 .fx-v::before{content:"";position:absolute;left:2px;right:2px;top:0;height:4px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);border-top:0;border-radius:0 0 4px 4px}
 .fx-v.is-r{color:#1a1430;align-self:center;padding:2px 7px;margin-top:3px;border-radius:6px;background:var(--ac);font-weight:700}
 .fx-v.is-r::before{display:none}
+.fx-v::before{transform-origin:50% 0;transition:transform .35s ease .5s}
+.fx.has-v .fx-v:not(.is-in)::before{transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){.fx.has-v .fx-v:not(.is-in)::before{transform:none}}

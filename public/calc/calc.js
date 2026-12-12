@@ -314,6 +314,20 @@
         var st = steps[k], li = document.createElement('li');
         li.innerHTML = '<span class="cx-ex-n">' + stk('n-mark', 'cx-ex-nm') + stk('n-mark-on', 'cx-ex-nm is-on') + '<i>' + ('0' + (k + 1)).slice(-2) + '</i></span><div><b>' + esc(st.t) + '</b><p>' + fmtStep(st.d) + '</p>' + (st.f ? '<code class="is-fx"><i>สูตร</i>' + fmtF(st.f, st.d) + '</code>' : '') + '</div>';
         ol.appendChild(li); k++;
+        // ตัวเลขไหลเข้าสูตร: ค่าใต้วงเล็บปีกกาลอยจากตัวเลขเดียวกันในบรรทัดคำนวณลงไปวางที่ของมัน ทีละตัว
+        if (reduce || !li.animate) li.querySelectorAll('.fx-v').forEach(function (v) { v.classList.add('is-in'); });
+        else li.querySelectorAll('.fx-v').forEach(function (v, j) {
+          var src = [].find.call(li.querySelectorAll('p .cx-nm, p .cx-exr'), function (n) { return n.textContent.replace(/[^\d,.]/g, '') === v.textContent.replace(/[^\d,.]/g, ''); });
+          v.style.opacity = '0';
+          setTimeout(function () {
+            var to = v.getBoundingClientRect(), fr = src ? src.getBoundingClientRect() : null;
+            var dx = fr ? (fr.left + fr.width / 2) - (to.left + to.width / 2) : 0, dy = fr ? (fr.top + fr.height / 2) - (to.top + to.height / 2) : -14;
+            v.style.opacity = '';
+            if (src) src.animate([{ color: 'var(--ac)', textShadow: '0 0 10px var(--ac)' }, { color: '', textShadow: 'none' }], { duration: 700, easing: 'ease-out' });
+            v.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1.25)', opacity: .2 }, { transform: 'translate(' + dx * .35 + 'px,' + dy * .35 + 'px) scale(1.15)', opacity: 1, offset: .55 }, { transform: 'none', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'backwards' });
+            v.classList.add('is-in');
+          }, 450 + j * 220);
+        });
         bar.style.width = Math.round(k / (steps.length + 1) * 100) + '%'; pt.textContent = 'ขั้นที่ ' + k + ' จาก ' + steps.length;
         next.querySelector('span').textContent = k < steps.length ? 'ขั้นต่อไป' : 'ดูคำตอบ';
       }
