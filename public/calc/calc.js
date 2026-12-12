@@ -11,7 +11,7 @@
     function act() { lastIn = Date.now(); }
     // โหมดตรวจ: เปิด /calc/?dbg=1 → กล่องมุมจอบอกทุกการเลื่อนว่ามาจากอะไร (ถ่ายรูปส่งให้ผู้ดูแล)
     var dbg = /[?&]dbg=1/.test(location.search), dl = [], dbox = null, t0 = Date.now();
-    function log(m) { if (!dbg) return; dl.push(((Date.now() - t0) / 1000).toFixed(1) + 's ' + m); if (dl.length > 16) dl.shift(); if (!dbox) { dbox = document.createElement('pre'); dbox.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;margin:0;padding:8px 10px;max-width:46vw;font:12px/1.35 monospace;color:#0f0;background:rgba(0,0,0,.85);border:1px solid #0f0;border-radius:8px;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(dbox); } dbox.textContent = 'calc v75 · dbg\n' + dl.join('\n'); }
+    function log(m) { if (!dbg) return; dl.push(((Date.now() - t0) / 1000).toFixed(1) + 's ' + m); if (dl.length > 16) dl.shift(); if (!dbox) { dbox = document.createElement('pre'); dbox.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;margin:0;padding:8px 10px;max-width:46vw;font:12px/1.35 monospace;color:#0f0;background:rgba(0,0,0,.85);border:1px solid #0f0;border-radius:8px;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(dbox); } dbox.textContent = 'calc v77 · dbg\n' + dl.join('\n'); }
     if (dbg) {
       window.addEventListener('wheel', function (e) { log('wheel dy=' + Math.round(e.deltaY) + ' dx=' + Math.round(e.deltaX) + ' mode=' + e.deltaMode + (e.ctrlKey ? ' ctrl' : '')); }, { passive: true, capture: true });
       window.addEventListener('keydown', function (e) { log('key ' + e.key); }, true);
@@ -668,12 +668,21 @@
     var u = unitOf(f, state.inp); return Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 }) + (u ? ' ' + u : '');
   }
   function aiBannerHtml(t, ai) {
-    var rows = ai.keys.filter(function (k) { return ai.quotes[k]; }).map(function (k) {
-      return '<li><span>' + esc(labelOf(t, k)) + '</span><b>' + esc(valOf(t, k, state.inp[k])) + '</b><q>' + esc(ai.quotes[k]) + '</q></li>';
+    var ks = ai.keys.filter(function (k) { return ai.quotes[k]; });
+    var rows = ks.map(function (k, i) {
+      return '<li style="--i:' + i + '"><div class="aib-v"><small>' + esc(labelOf(t, k)) + '</small><b>' + esc(valOf(t, k, state.inp[k])) + '</b></div>' +
+        '<p class="aib-src"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg><mark>' + esc(ai.quotes[k]) + '</mark></p>' +
+        '<button type="button" class="aib-ed" data-aib-k="' + k + '">แก้</button></li>';
     }).join('');
-    return '<section class="cx-aib"><div class="cx-aib-h">' + svg('<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/>') + '<p><b>' + (rows ? 'AI กรอกให้ ' + ai.keys.length + ' ช่องจากข้อความของคุณ' : 'AI เลือกเครื่องมือนี้ให้ แต่ยังไม่พบตัวเลขในข้อความ') + '</b>ตรวจให้ถูกก่อน ช่องไหนผิดแก้ได้เลย แล้วกด "คำนวณ"</p></div>' +
-      (rows ? '<ul class="cx-aib-l">' + rows + '</ul>' : '') + (ai.question ? '<p class="cx-aib-q">' + svg('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.4M12 16.6v.01"/>') + '<span>' + esc(ai.question) + '</span></p>' : '') + '</section>';
+    var CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>';
+    return '<section class="cx-aib">' +
+      '<div class="aib-hd"><span class="aib-av" aria-hidden="true">' + stk('ai') + '</span><div class="aib-ht"><small>ผู้ช่วย AI · อ่านเรื่องของคุณแล้ว</small><b>' + (rows ? 'กรอกให้แล้ว ' + ks.length + ' ช่อง' : 'เลือกเครื่องมือนี้ให้แล้ว') + '</b><p>' + (rows ? 'ทุกค่ามาจากข้อความที่คุณพิมพ์ ตรวจให้ถูก ช่องไหนผิดกด “แก้” ได้เลย' : 'แต่ยังไม่พบตัวเลขในข้อความ กรอกต่อทางด้านล่างได้เลย') + '</p></div>' +
+      '<ol class="aib-st" aria-label="ขั้นตอน"><li class="is-done">' + CK + '<span>คุณเล่าเรื่อง</span></li><li class="is-done">' + CK + '<span>AI กรอกให้</span></li><li class="is-cur"><i>3</i><span>คุณตรวจแล้วกดคำนวณ</span></li></ol></div>' +
+      (rows ? '<ul class="aib-l">' + rows + '</ul>' : '') +
+      (ai.question ? '<div class="aib-q"><span class="aib-qi" aria-hidden="true">?</span><div><small>ยังขาดอีกนิด</small><p>' + esc(ai.question) + '</p></div></div>' : '') +
+      '<div class="aib-ft"><span>' + CK + 'AI ไม่คำนวณ ตัวเลขคิดตามสูตรกฎหมายในเครื่องคำนวณ</span><button type="button" class="aib-go" data-aib-go>ตรวจแล้ว ไปกดคำนวณ<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div></section>';
   }
+
 
   /* ---------- หน้าคำนวณ ---------- */
   var state = { id: null, inp: {}, res: null };
@@ -837,6 +846,12 @@
     app.querySelector('[data-segs]').addEventListener('click', function (e) { var b = e.target.closest('[data-seg]'); if (!b) return; var w = app.querySelector('.cx-f[data-k="' + b.dataset.seg + '"]'); if (w) { w.scrollIntoView({ behavior: 'smooth', block: 'center' }); var x = w.querySelector('input:not([type=radio]),select'); if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, 350); } });
     app.querySelector('.cx-form').addEventListener('submit', function (e) { e.preventDefault(); calc(true); });
     app.querySelector('.cx-form').addEventListener('input', paintProg); app.querySelector('.cx-form').addEventListener('change', paintProg);
+    var aib = app.querySelector('.cx-aib');
+    if (aib) aib.addEventListener('click', function (e) {
+      var go = e.target.closest('[data-aib-go]'), ed = e.target.closest('[data-aib-k]'), sm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      if (go) { var c = app.querySelector('.cx-calc'); if (c) { c.scrollIntoView({ behavior: sm, block: 'center' }); setTimeout(function () { c.focus({ preventScroll: true }); }, 400); } return; }
+      if (ed) { var w = app.querySelector('.cx-f[data-k="' + ed.dataset.aibK + '"]'); if (!w) return; w.scrollIntoView({ behavior: sm, block: 'center' }); w.classList.remove('is-ping'); void w.offsetWidth; w.classList.add('is-ping'); var x = w.querySelector('input:not([type=radio]),select,input[type=radio]'); if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, 380); }
+    });
     // คอม: โฟกัสช่องไหน ฝั่งขวาไฮไลต์ + อธิบายช่องนั้น · แตะรายการฝั่งขวา พาไปที่ช่อง
     idleK = null;
     app.querySelector('.cx-form').addEventListener('focusin', function (e) { var w = e.target.closest('.cx-f'); if (w && w.dataset.k !== idleK) { idleK = w.dataset.k; paintNeed(); } });
