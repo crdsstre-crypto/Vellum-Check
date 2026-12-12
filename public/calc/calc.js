@@ -11,7 +11,7 @@
     function act() { lastIn = Date.now(); }
     // โหมดตรวจ: เปิด /calc/?dbg=1 → กล่องมุมจอบอกทุกการเลื่อนว่ามาจากอะไร (ถ่ายรูปส่งให้ผู้ดูแล)
     var dbg = /[?&]dbg=1/.test(location.search), dl = [], dbox = null, t0 = Date.now();
-    function log(m) { if (!dbg) return; dl.push(((Date.now() - t0) / 1000).toFixed(1) + 's ' + m); if (dl.length > 16) dl.shift(); if (!dbox) { dbox = document.createElement('pre'); dbox.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;margin:0;padding:8px 10px;max-width:46vw;font:12px/1.35 monospace;color:#0f0;background:rgba(0,0,0,.85);border:1px solid #0f0;border-radius:8px;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(dbox); } dbox.textContent = 'calc v74 · dbg\n' + dl.join('\n'); }
+    function log(m) { if (!dbg) return; dl.push(((Date.now() - t0) / 1000).toFixed(1) + 's ' + m); if (dl.length > 16) dl.shift(); if (!dbox) { dbox = document.createElement('pre'); dbox.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;margin:0;padding:8px 10px;max-width:46vw;font:12px/1.35 monospace;color:#0f0;background:rgba(0,0,0,.85);border:1px solid #0f0;border-radius:8px;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(dbox); } dbox.textContent = 'calc v75 · dbg\n' + dl.join('\n'); }
     if (dbg) {
       window.addEventListener('wheel', function (e) { log('wheel dy=' + Math.round(e.deltaY) + ' dx=' + Math.round(e.deltaX) + ' mode=' + e.deltaMode + (e.ctrlKey ? ' ctrl' : '')); }, { passive: true, capture: true });
       window.addEventListener('keydown', function (e) { log('key ' + e.key); }, true);
@@ -1256,18 +1256,29 @@
 
   /* ---------- ประวัติ ---------- */
   var sheet = document.getElementById('cxSheet');
+  var HIST_ART = '<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg" style="stroke:none"><defs><linearGradient id="ha-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#efe0bd"/></linearGradient><radialGradient id="ha-g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#e8c98c" stop-opacity=".22"/><stop offset="1" stop-color="#e8c98c" stop-opacity="0"/></radialGradient></defs>' +
+    '<rect width="220" height="150" fill="url(#ha-g)"/><g fill="none" stroke="#e8c98c" stroke-opacity=".14"><circle cx="110" cy="76" r="52"/><circle cx="110" cy="76" r="68"/></g>' +
+    '<g transform="rotate(-10 86 82)"><rect x="56" y="38" width="62" height="82" rx="8" fill="#1c2753" stroke="#8fa3e0" stroke-opacity=".3"/><rect x="66" y="52" width="34" height="4" rx="2" fill="#8fa3e0" fill-opacity=".3"/><rect x="66" y="62" width="42" height="4" rx="2" fill="#8fa3e0" fill-opacity=".2"/></g>' +
+    '<g transform="rotate(4 120 80)"><path d="M86 30h66a8 8 0 0 1 8 8v86l-6.6-4.4-6.6 4.4-6.6-4.4-6.6 4.4-6.6-4.4-6.6 4.4-6.6-4.4-6.6 4.4-6.6-4.4-6.6 4.4V38a8 8 0 0 1 8-8z" fill="url(#ha-p)"/><rect x="98" y="44" width="40" height="5" rx="2.5" fill="#9a7a3c" fill-opacity=".5"/><text x="98" y="78" font-family="IBM Plex Sans Thai,sans-serif" font-size="18" font-weight="700" fill="#2a2112">฿</text><rect x="112" y="65" width="34" height="14" rx="5" fill="#2a2112" fill-opacity=".14"/><rect x="98" y="90" width="48" height="4" rx="2" fill="#2a2112" fill-opacity=".14"/><rect x="98" y="100" width="36" height="4" rx="2" fill="#2a2112" fill-opacity=".14"/></g>' +
+    '<g transform="translate(160 104)"><circle r="20" fill="#0f1736" stroke="#e8c98c" stroke-width="2"/><path d="M0-11V0l7 5" fill="none" stroke="#f6e2b3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle r="2" fill="#f6e2b3"/></g>' +
+    '<g fill="#ffe7a8"><path class="ia-sp" d="M44 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><circle class="ia-sp s2" cx="184" cy="40" r="2.2"/></g></svg>';
   function openHist() {
     var h = getH(), b = document.getElementById('cxSheetB');
-    if (!h.length) b.innerHTML = '<p class="cx-empty">ยังไม่มีประวัติ<br><small>ผลที่คำนวณจะเก็บไว้ในเครื่องนี้ ' + MAXH + ' รายการล่าสุด</small></p>';
+    if (!h.length) {
+      b.innerHTML = '<div class="cx-hempty"><div class="cx-hempty-art" aria-hidden="true">' + HIST_ART + '</div><b>ยังไม่มีประวัติ</b><p>ทุกครั้งที่กด “คำนวณ” ผลจะถูกเก็บไว้ตรงนี้อัตโนมัติ กดดูซ้ำ แก้ตัวเลข หรือกดบันทึกเก็บไว้ได้</p>' +
+        '<p class="cx-hempty-t">ลองเริ่มจากเครื่องมือเหล่านี้</p><div class="cx-hq">' + R.tools.slice(0, 4).map(function (t) { return '<button type="button" data-go="' + t.id + '">' + stk(t.id) + '<span>' + esc(t.short) + '</span></button>'; }).join('') + '</div></div>';
+      b.querySelectorAll('[data-go]').forEach(function (x) { x.onclick = function () { closeHist(); location.hash = x.dataset.go; }; });
+    }
     else {
       var saved = h.filter(function (x) { return x.saved; }), rest = h.filter(function (x) { return !x.saved; });
       var row = function (x) {
         var t = tool(x.tool); if (!t) return '';
         var dt = new Date(x.at);
-        return '<li><button type="button" class="cx-hrow" data-open="' + x.id + '"><span class="cx-ic sm is-stk">' + stk(x.tool) + '</span><span><b>' + esc(t.short) + '</b><small>' + dt.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }) + ' ' + dt.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + (x.saved ? ' · บันทึกไว้' : '') + '</small></span><em>' + (x.amount == null ? 'ไม่เข้าเงื่อนไข' : '฿' + E.baht(x.amount)) + '</em></button><button type="button" class="cx-hdel" data-del="' + x.id + '" aria-label="ลบรายการนี้">×</button></li>';
+        return '<li' + (x.saved ? ' class="is-sv"' : '') + ' style="--h:' + (IDLE_HUE[x.tool] || 24) + '"><button type="button" class="cx-hrow" data-open="' + x.id + '"><span class="cx-ic sm is-stk">' + stk(x.tool) + '</span><span><b>' + esc(t.short) + '</b><small>' + dt.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }) + ' ' + dt.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + '</small></span><em' + (x.amount == null ? ' class="is-na"' : '') + '>' + (x.amount == null ? 'ไม่เข้าเงื่อนไข' : '<small>฿</small>' + E.baht(x.amount).split('.')[0] + '<small>.' + E.baht(x.amount).split('.')[1] + '</small>') + '</em><i class="cx-hgo" aria-hidden="true">›</i></button><button type="button" class="cx-hdel" data-del="' + x.id + '" aria-label="ลบรายการนี้">×</button></li>';
       };
-      b.innerHTML = (saved.length ? '<h3 class="cx-hh">บันทึกไว้</h3><ul class="cx-hl">' + saved.map(row).join('') + '</ul>' : '') +
-        (rest.length ? '<h3 class="cx-hh">ล่าสุด</h3><ul class="cx-hl">' + rest.map(row).join('') + '</ul>' : '') +
+      b.innerHTML = '<div class="cx-hstat"><span><b>' + h.length + '</b><small>รายการ</small></span><span><b>' + saved.length + '</b><small>บันทึกไว้</small></span><span><b>' + new Set(h.map(function (x) { return x.tool; })).size + '</b><small>เครื่องมือที่ใช้</small></span></div>' +
+        (saved.length ? '<h3 class="cx-hh is-sv">บันทึกไว้ <i>' + saved.length + '</i></h3><ul class="cx-hl">' + saved.map(row).join('') + '</ul>' : '') +
+        (rest.length ? '<h3 class="cx-hh">ล่าสุด <i>' + rest.length + '</i></h3><ul class="cx-hl">' + rest.map(row).join('') + '</ul>' : '') +
         '<button type="button" class="cx-hclear">ล้างประวัติที่ไม่ได้บันทึก</button>';
       b.querySelectorAll('[data-open]').forEach(function (x) { x.onclick = function () { var it = getH().filter(function (y) { return y.id === x.dataset.open; })[0]; if (!it) return; closeHist(); history.pushState(null, '', '#' + it.tool); open(it.tool, it.inp, true); state.hid = it.id; var out = app.querySelector('.cx-out'); bindResult(out, state.res, tool(it.tool)); setSv(true); }; });
       b.querySelectorAll('[data-del]').forEach(function (x) { x.onclick = function () { setH(getH().filter(function (y) { return y.id !== x.dataset.del; })); openHist(); }; });
