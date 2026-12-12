@@ -324,6 +324,18 @@
     'kind:money': 'o-coins', 'kind:mortgage': 'o-house', 'kind:arbDom': 'o-hands', 'kind:arbFor': 'o-globe', 'kind:nonmoney': 'o-scroll'
   };
   function optH(k, v) { var H = R.optHelp || {}; return H[state.id + '.' + k + '.' + v] || H['*.' + k + '.' + v] || null; }
+  var gdOpen = {};
+  function gdHtml(f) {
+    var g = (R.fieldGuide || {})[state.id + '.' + f.k]; if (!g) return '';
+    var pics = window.VCGuidePics || {}, key = state.id + '.' + f.k;
+    var row = function (cls, ic, t, v) { return v ? '<div class="cx-gd-r ' + cls + '"><span class="cx-gd-i">' + svg(ic) + '</span><div><b>' + t + '</b><p>' + esc(v) + '</p></div></div>' : ''; };
+    return '<details class="cx-gd" data-gd="' + key + '"' + (gdOpen[key] ? ' open' : '') + '><summary>' + svg('<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.4M12 16.6v.01"/>') + '<span>ไม่แน่ใจ? ดูวิธีกรอก</span><i aria-hidden="true"></i></summary><div class="cx-gd-b">' +
+      (g.pic && pics[g.pic] ? '<div class="cx-gd-pic">' + pics[g.pic] + '</div>' : '') +
+      row('is-w', '<path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H18v16H6.5A1.5 1.5 0 0 1 5 18.5z"/><path d="M9 8.5h5M9 12h5"/>', 'คืออะไร', g.w) +
+      row('is-f', '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/>', 'ดูได้จากไหน', g.f) +
+      row('is-e', '<path d="M5 12.5l4 4L19 7"/>', 'ตัวอย่าง', g.e) +
+      row('is-x', '<path d="M12 4.5L21 19.5H3z"/><path d="M12 10v4M12 17v.01"/>', 'ระวัง', g.x) + '</div></details>';
+  }
   function leadHtml(f, u) {
     var ic = f.type === 'date' ? svg('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M8 14h2M12 14h2M8 17h2"/>')
       : f.type === 'money' ? '<b>฿</b>' : /ชั่วโมง/.test(u || '') ? svg('<circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/>') : /ปี|เดือน|วัน/.test(u || '') ? svg('<path d="M7 3.5h10M7 20.5h10M8 3.5c0 5 8 5 8 8.5s-8 3.5-8 8.5M16 3.5c0 5-8 5-8 8.5s8 3.5 8 8.5"/>') : /%/.test(u || '') ? '<b>%</b>' : '<b>#</b>';
@@ -333,7 +345,7 @@
   function fieldHtml(f, inp) {
     var v = inp[f.k] == null ? '' : inp[f.k], id = 'f_' + f.k, h = '';
     var lab = '<label class="cx-lab" for="' + id + '">' + esc(f.label) + (f.opt ? ' <small>ไม่บังคับ</small>' : '') + '</label>';
-    var help = f.help ? '<p class="cx-help">' + esc(f.help) + '</p>' : '';
+    var help = (f.help ? '<p class="cx-help">' + esc(f.help) + '</p>' : '') + (f.opts ? '' : gdHtml(f));
     if (f.type === 'choice') {
       h = '<fieldset class="cx-f cx-f-choice" data-k="' + f.k + '"><legend class="cx-lab">' + esc(f.label) + '</legend>' + help + (f.opts.some(function (o) { return optH(f.k, o[0]); }) ? '<p class="cx-ohint">' + svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>') + 'แตะข้อที่ตรงกับคุณ จะมีคำอธิบายว่าหมายถึงอะไร</p>' : '') + '<div class="cx-opts">' +
         f.opts.map(function (o) { var sk = OPT_STK[f.k + ':' + o[0]]; return '<label class="cx-opt' + (sk ? ' has-stk' : '') + '"><input type="radio" name="' + f.k + '" value="' + o[0] + '"' + (v === o[0] ? ' checked' : '') + '><span>' + (sk ? stk(sk) : '') + '<em>' + esc(o[1]) + '</em>' + oxHtml(optH(f.k, o[0])) + '</span></label>'; }).join('') + '</div><p class="cx-err" hidden></p></fieldset>';
@@ -423,6 +435,7 @@
         if (el.value !== '' && isFinite(n) && n >= 1000) { el.value = n.toLocaleString('en-US', { maximumFractionDigits: 2 }); inp[el.name] = el.value; }
       });
     });
+    box.querySelectorAll('.cx-gd').forEach(function (d) { d.addEventListener('toggle', function () { gdOpen[d.dataset.gd] = d.open; }); });
     paintProg();
   }
   function markStale() { var r = app.querySelector('.cx-res'); if (r && !r.classList.contains('is-stale')) { r.classList.add('is-stale'); var s = document.createElement('p'); s.className = 'cx-stale'; s.textContent = 'คุณแก้ตัวเลขแล้ว กด "คำนวณ" อีกครั้งเพื่ออัปเดตผล'; r.prepend(s); } }
