@@ -383,8 +383,8 @@
     var S = [['cat-all', 'เลือกเรื่องที่ต้องการตรวจสอบ', 'เริ่มจากสถานการณ์ที่ตรงกับคุณ หรือเลือกเครื่องมือตามหมวดกฎหมาย', 'sit', 'ดูสถานการณ์'],
       ['ai', 'กรอกข้อมูลหรือให้ AI ช่วย', 'กรอกเองทีละช่อง หรือเล่าเรื่องให้ผู้ช่วยเลือกเครื่องมือและเติมตัวเลขให้', 'ai', 'เล่าให้ผู้ช่วยฟัง'],
       ['calc', 'รับผลคำนวณพร้อมหลักกฎหมาย', 'เห็นยอดเงิน วิธีคิดทีละขั้น มาตราที่รองรับ และสิ่งที่ควรทำต่อ', 'all', 'ดูเครื่องมือทั้งหมด']];
-    return '<section class="cx-how" aria-labelledby="cxHowH"><h2 id="cxHowH">กฎหมายที่ซับซ้อน <span>เริ่มต้นได้ง่ายกว่าที่คิด</span></h2><ol>' + S.map(function (x, i) {
-      return '<li><span class="cx-how-n">0' + (i + 1) + '</span><span class="cx-how-ic">' + stk(x[0]) + '</span><b>' + x[1] + '</b><p>' + x[2] + '</p><button type="button" data-how="' + x[3] + '">' + x[4] + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button></li>';
+    return '<section class="cx-how" aria-labelledby="cxHowH"><p class="cx-eb">ใช้งานง่ายใน 3 ขั้น</p><h2 id="cxHowH">กฎหมายที่ซับซ้อน <span>เริ่มต้นได้ง่ายกว่าที่คิด</span></h2><ol>' + S.map(function (x, i) {
+      return '<li><i class="cx-how-wm" aria-hidden="true">0' + (i + 1) + '</i><span class="cx-how-n">ขั้นที่ ' + (i + 1) + '</span><span class="cx-how-ic">' + stk(x[0]) + '</span><b>' + x[1] + '</b><p>' + x[2] + '</p><button type="button" data-how="' + x[3] + '">' + x[4] + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button></li>';
     }).join('') + '</ol></section>';
   }
   function bindHow() {
@@ -437,8 +437,9 @@
   var journey = null;
   function sit(id) { for (var i = 0; i < R.situations.length; i++) if (R.situations[i].id === id) return R.situations[i]; return null; }
   function sitHtml() {
-    return '<section class="cx-sit" aria-labelledby="cxSitH"><h2 class="cx-sh" id="cxSitH">เกิดอะไรขึ้นกับคุณ?</h2><div class="cx-sit-g">' + R.situations.map(function (x) {
-      return '<a class="cx-st" href="#' + x.tools[0] + '" data-sit="' + x.id + '">' + stk(x.stk) + '<span><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></span></a>';
+    var HU = [24, 205, 268, 45, 160, 330, 190, 12];
+    return '<section class="cx-sit" aria-labelledby="cxSitH"><div class="cx-sit-hd"><div><p class="cx-eb">เริ่มจากเรื่องของคุณ</p><h2 class="cx-sh" id="cxSitH">เกิดอะไรขึ้นกับคุณ?</h2></div><p class="cx-sit-sub">แตะสถานการณ์ที่ใกล้เคียงที่สุด แล้วเราจะพาไปคำนวณทีละเรื่องจนครบ</p></div><div class="cx-sit-g">' + R.situations.map(function (x, i) {
+      return '<a class="cx-st" href="#' + x.tools[0] + '" data-sit="' + x.id + '" style="--h:' + HU[i % HU.length] + '"><span class="cx-st-ic">' + stk(x.stk) + '</span><span><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></span><em class="cx-st-go"><small>คำนวณ ' + x.tools.length + ' เรื่อง</small>' + svg('<path d="M5 12h14M13 6l6 6-6 6"/>') + '</em></a>';
     }).join('') + '</div></section>';
   }
   function startJourney(id) {

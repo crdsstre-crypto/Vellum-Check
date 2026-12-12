@@ -1875,3 +1875,57 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
   .cx-law-f{margin:10px 2px 0;font-size:11px;line-height:1.5;color:var(--tx3,#8e98b5)}
 }
 @media (min-width:1024px) and (prefers-reduced-motion:reduce){.cx-law.is-sw,.lw-s,.lw-bar::after{animation:none}}
+
+/* ===== หน้าแรก: 3 ขั้น + เกิดอะไรขึ้นกับคุณ (โทนทองแชมเปญ) ===== */
+.cx-eb{margin:0 0 6px;font:600 11.5px/1 var(--ui);letter-spacing:.14em;color:#e8c98c;display:flex;align-items:center;gap:8px}
+.cx-eb::before{content:"";width:18px;height:1px;background:linear-gradient(90deg,transparent,#e8c98c)}
+.cx-how h2 span{background:linear-gradient(180deg,#fff2d2,#e2b86e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cx-how-wm{display:none}
+.cx-sit-hd{margin-bottom:12px}
+.cx-sit-hd .cx-sh{margin:0;font-size:18px}
+.cx-sit-sub{margin:4px 2px 0;font-size:12.5px;line-height:1.55;color:var(--mu)}
+.cx-st{position:relative;overflow:hidden;background:linear-gradient(160deg,hsla(var(--h,24),70%,60%,.09),rgba(255,255,255,.015) 55%),var(--s1);border-color:hsla(var(--h,24),60%,70%,.16)}
+.cx-st-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:radial-gradient(circle at 30% 25%,hsla(var(--h,24),80%,70%,.28),hsla(var(--h,24),70%,50%,.08));border:1px solid hsla(var(--h,24),70%,72%,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.cx-st-ic .cx-stk{width:28px!important;height:28px!important}
+.cx-st>span:not(.cx-st-ic){flex:1}
+.cx-st-go{display:none}
+@media (hover:hover){.cx-st:hover{border-color:hsla(var(--h,24),70%,72%,.45);box-shadow:0 18px 34px -22px hsla(var(--h,24),80%,60%,.55)}.cx-st:hover .cx-st-ic .cx-stk{transform:rotate(-6deg) scale(1.08)}}
+@media (min-width:1024px){
+  .cx-home .cx-how{position:relative;margin-top:72px;padding:46px 40px 40px;border:1px solid rgba(232,201,140,.14);border-radius:28px;background:radial-gradient(80% 120% at 0 0,rgba(232,201,140,.08),transparent 55%),radial-gradient(60% 100% at 100% 100%,rgba(111,140,255,.08),transparent 60%),linear-gradient(180deg,rgba(20,29,64,.7),rgba(12,18,42,.7));box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 60px -40px rgba(0,0,0,.9);overflow:hidden}
+  .cx-home .cx-how::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23e8c98c' fill-opacity='.12'/%3E%3C/svg%3E");-webkit-mask:radial-gradient(70% 90% at 50% 0,#000,transparent);mask:radial-gradient(70% 90% at 50% 0,#000,transparent)}
+  .cx-how .cx-eb{position:relative}
+  .cx-how h2{position:relative;font-size:34px;margin-bottom:34px}
+  .cx-how ol{position:relative;gap:20px}
+  .cx-how li{position:relative;padding:26px 24px 22px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(150,170,225,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+  .cx-how li:hover{transform:translateY(-4px);border-color:rgba(232,201,140,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 40px -28px rgba(232,201,140,.45)}
+  .cx-how-wm{display:block;position:absolute;right:14px;top:-8px;font:700 96px/1 var(--serif);font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(232,201,140,.16);letter-spacing:-.04em;pointer-events:none;transition:-webkit-text-stroke-color .35s}
+  .cx-how li:hover .cx-how-wm{-webkit-text-stroke-color:rgba(232,201,140,.32)}
+  .cx-how-n{order:0;margin:0 0 6px;font:600 11.5px/1 var(--ui);letter-spacing:.1em;color:#e8c98c}
+  .cx-how li .cx-how-n::after{display:none!important}
+  .cx-how-ic{order:-1;width:60px;height:60px;margin-bottom:20px;border-radius:18px;background:radial-gradient(circle at 30% 25%,rgba(232,201,140,.22),rgba(20,29,64,.9) 70%);border:1px solid rgba(232,201,140,.35);box-shadow:0 0 0 6px rgba(232,201,140,.05),0 14px 26px -14px rgba(232,201,140,.55)}
+  .cx-how-ic .cx-stk{width:36px;height:36px}
+  .cx-how li:not(:last-child)::after{content:"";position:absolute;top:56px;right:-21px;width:22px;height:1px;background:repeating-linear-gradient(90deg,rgba(232,201,140,.6) 0 3px,transparent 3px 6px);z-index:1}
+  .cx-how ol{overflow:visible}.cx-how li{overflow:visible}
+  .cx-how b{font-size:18px;letter-spacing:.1px}
+  .cx-how p{font-size:14px;line-height:1.7;color:var(--tx2);margin-top:6px;flex:1}
+  .cx-how button{align-self:flex-start;margin-top:16px;padding:9px 14px 9px 16px;border-radius:999px;border:1px solid rgba(232,201,140,.32);background:rgba(232,201,140,.07);color:#f3dcaa;font-size:13.5px;transition:background .25s,border-color .25s}
+  .cx-how button:hover{background:rgba(232,201,140,.15);border-color:rgba(232,201,140,.55)}
+  .cx-home .cx-sit{margin-top:56px}
+  .cx-sit-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:18px}
+  .cx-sit-hd .cx-sh{font-size:26px;font-family:var(--serif)}
+  .cx-sit-sub{max-width:32em;margin:0;font-size:13.5px;text-align:right}
+  .cx-sit-g{gap:14px}
+  .cx-st{min-height:96px;padding:16px 16px 16px 16px;gap:14px;border-radius:18px;align-items:flex-start}
+  .cx-st-ic{width:52px;height:52px;border-radius:15px}
+  .cx-st-ic .cx-stk{width:36px!important;height:36px!important}
+  .cx-st>span:not(.cx-st-ic){padding-top:3px;padding-bottom:18px}
+  .cx-st b{font-size:15px;line-height:1.35}
+  .cx-st small{margin-top:3px}
+  .cx-st-go{position:absolute;left:82px;right:14px;bottom:11px;display:flex;align-items:center;justify-content:space-between;font-style:normal}
+  .cx-st-go small{font-size:11px;font-weight:600;color:hsla(var(--h,24),70%,78%,.85);letter-spacing:.02em}
+  .cx-st-go svg{width:16px;height:16px;fill:none;stroke:hsla(var(--h,24),70%,80%,.9);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.35;transform:translateX(-4px);transition:opacity .25s,transform .25s}
+  .cx-st:hover .cx-st-go svg{opacity:1;transform:none}
+  .cx-st::after{content:"";position:absolute;inset:auto -30% -60% auto;width:140px;height:140px;border-radius:50%;background:radial-gradient(hsla(var(--h,24),80%,65%,.18),transparent 70%);pointer-events:none;transition:transform .5s}
+  .cx-st:hover::after{transform:scale(1.4)}
+}
+@media (prefers-reduced-motion:reduce){.cx-how li,.cx-st::after,.cx-st-go svg{transition:none}}
