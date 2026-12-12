@@ -155,6 +155,17 @@
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     function idx() { var c = track.querySelector('.cx-ex-card'); if (!c) return 0; var w = c.offsetWidth + 12; return Math.max(0, Math.min(EXAMPLES.length - 1, Math.round(track.scrollLeft / w))); }
     function go(i) { var c = track.querySelectorAll('.cx-ex-card')[i]; if (c) track.scrollTo({ left: c.offsetLeft - track.offsetLeft - (track.clientWidth - c.offsetWidth) / 2 * 0, behavior: reduce ? 'auto' : 'smooth' }); }
+    // ให้การ์ดหน้าเรื่องสูงเท่ากันทุกใบ (วัดใบที่สูงสุด แล้วตั้งความสูงขั้นต่ำให้ทุกใบ)
+    var storyH = 0;
+    function eq() {
+      var vs = track.querySelectorAll('.cx-ex-v.is-story'); if (!vs.length) return;
+      vs.forEach(function (v) { v.style.minHeight = ''; });
+      var m = 0; vs.forEach(function (v) { m = Math.max(m, v.offsetHeight); });
+      if (track.querySelectorAll('.cx-ex-v.is-story').length === EXAMPLES.length || m > storyH) storyH = m;
+      vs.forEach(function (v) { v.style.minHeight = storyH + 'px'; });
+    }
+    eq(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(eq);
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (app.contains(track)) { storyH = 0; eq(); } }, 150); });
     var tm; track.addEventListener('scroll', function () { clearTimeout(tm); tm = setTimeout(function () { var k = idx(); dots.forEach(function (d, j) { d.classList.toggle('is-on', j === k); }); }, 60); }, { passive: true });
     sec.querySelectorAll('[data-ex-nav]').forEach(function (b) { b.onclick = function () { go(Math.max(0, Math.min(EXAMPLES.length - 1, idx() + +b.dataset.exNav))); }; });
     function countUp(el, to) {
@@ -186,7 +197,7 @@
         ans.querySelector('.cx-ex-try').onclick = function () { history.pushState(null, '', '#' + x.tool); open(x.tool, JSON.parse(JSON.stringify(x.inp)), true); };
         ans.querySelector('.cx-ex-again').onclick = reset;
       }
-      function reset() { card.innerHTML = exStoryHtml(x, i); card.querySelector('[data-ex-start]').onclick = function () { start(card, i); }; }
+      function reset() { card.innerHTML = exStoryHtml(x, i); var v = card.querySelector('.cx-ex-v'); if (storyH) v.style.minHeight = storyH + 'px'; card.querySelector('[data-ex-start]').onclick = function () { start(card, i); }; }
       next.onclick = function () { if (k < steps.length) addStep(); else finish(); };
       skip.onclick = finish;
       card.querySelector('.cx-ex-back').onclick = reset;

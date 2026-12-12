@@ -888,3 +888,7 @@ html.vc-cool .cx-head-s1{animation:none}
 .cx-ex-badge{position:absolute!important;right:-6px;bottom:-4px;width:26px!important;height:26px!important;transform:rotate(10deg)}
 .cx-ex-av.sm{border-radius:50%;background:rgba(255,176,103,.16)}
 .cx-ex-who>.cx-ex-pic{flex:0 0 62px;display:block;width:62px;height:62px}
+/* การ์ดหน้าเรื่องสูงเท่ากัน: ปุ่มชิดล่างเสมอ */
+.cx-ex-v.is-story{display:flex;flex-direction:column;box-sizing:border-box}
+.cx-ex-v.is-story .cx-ex-go{margin-top:auto}
+.cx-ex-v.is-story .cx-ex-q{margin-bottom:12px}
