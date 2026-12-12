@@ -782,3 +782,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .cx-form-fields>.cx-f>.cx-gd .cx-gd-b{margin-left:-30px}
 .cx-gd-pic svg{stroke:none;fill:none;stroke-width:1;width:100%;height:auto;flex:initial}
 .cx-gd-pic svg text{stroke:none;paint-order:normal}
+.cx-gd-i{width:34px;height:34px;background:none!important;border-radius:0}
+.cx-gd-i .cx-stk{width:34px;height:34px;filter:drop-shadow(0 2px 3px rgba(3,6,20,.45))}
+.cx-gd-r{gap:11px}
+.cx-gd-pic{background:radial-gradient(240px 120px at 80% 0,rgba(255,139,61,.12),transparent 70%),rgba(6,11,30,.55)}

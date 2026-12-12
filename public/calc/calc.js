@@ -328,7 +328,8 @@
   function gdHtml(f) {
     var g = (R.fieldGuide || {})[state.id + '.' + f.k]; if (!g) return '';
     var pics = window.VCGuidePics || {}, key = state.id + '.' + f.k;
-    var row = function (cls, ic, t, v) { return v ? '<div class="cx-gd-r ' + cls + '"><span class="cx-gd-i">' + svg(ic) + '</span><div><b>' + t + '</b><p>' + esc(v) + '</p></div></div>' : ''; };
+    var GI = { 'is-w': 'g-what', 'is-f': 'g-where', 'is-e': 'g-ex', 'is-x': 'o-warn' };
+    var row = function (cls, ic, t, v) { return v ? '<div class="cx-gd-r ' + cls + '"><span class="cx-gd-i">' + stk(GI[cls]) + '</span><div><b>' + t + '</b><p>' + esc(v) + '</p></div></div>' : ''; };
     return '<details class="cx-gd" data-gd="' + key + '"' + (gdOpen[key] ? ' open' : '') + '><summary>' + svg('<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.4M12 16.6v.01"/>') + '<span>ไม่แน่ใจ? ดูวิธีกรอก</span><i aria-hidden="true"></i></summary><div class="cx-gd-b">' +
       (g.pic && pics[g.pic] ? '<div class="cx-gd-pic">' + pics[g.pic] + '</div>' : '') +
       row('is-w', '<path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H18v16H6.5A1.5 1.5 0 0 1 5 18.5z"/><path d="M9 8.5h5M9 12h5"/>', 'คืออะไร', g.w) +
