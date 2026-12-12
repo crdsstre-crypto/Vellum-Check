@@ -252,8 +252,8 @@
     // ช่วงเฉลยคำตอบ: ตราประทับลง → กระดาษสีสติกเกอร์ปลิวเบา ๆ ครั้งเดียว (ปิดเมื่อลดภาพเคลื่อนไหว/เครื่องร้อน)
     function celebrate(ans) {
       var root = document.documentElement;
-      if (reduce || root.classList.contains('vc-cool') || root.classList.contains('vc-lite')) return;
-      ans.classList.add('is-cele');
+      ans.classList.add('is-cele'); // ตั้งลดภาพเคลื่อนไหว: CSS จะเหลือแค่ค่อย ๆ ปรากฏ ไม่ขยับ
+      if (reduce || root.classList.contains('vc-cool')) return; // กระดาษสีงดเฉพาะเมื่อลดภาพเคลื่อนไหว หรือเครื่องร้อนจัด
       var C = ['var(--ac)', '#ffd23f', '#fff6ea', '#6fd3b0', '#ff963f', '#9cc8ff'], box = document.createElement('div'); box.className = 'cx-cf'; box.setAttribute('aria-hidden', 'true');
       for (var i = 0; i < 20; i++) {
         var a = (-175 + i * (170 / 19)) * Math.PI / 180, d = 100 + (i * 37 % 90), sh = i % 3;
@@ -264,8 +264,7 @@
       setTimeout(function () { box.remove(); }, 2200);
     }
     function countUp(el, to) {
-      if (reduce) { el.textContent = E.baht(to).split('.')[0]; return; }
-      var t0 = null, dur = 950; (function f(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = E.baht(Math.round(to * e)).split('.')[0]; if (p < 1) requestAnimationFrame(f); })(performance.now());
+      var t0 = null, dur = reduce ? 600 : 950; (function f(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = E.baht(Math.round(to * e)).split('.')[0]; if (p < 1) requestAnimationFrame(f); })(performance.now());
     }
     function start(card, i) {
       var x = EXAMPLES[i], t = tool(x.tool), r = E.run(x.tool, x.inp); if (!r || r.ok === false) return;

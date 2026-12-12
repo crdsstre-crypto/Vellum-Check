@@ -1729,3 +1729,12 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
 .cx-ex-ans.is-cele .cx-ex-ab{animation:exRise .5s cubic-bezier(.2,.8,.2,1) 1.15s both}
 @media (prefers-reduced-motion:reduce){.cx-cf{display:none}.cx-ex-ans.is-cele *,.cx-ex-ans.is-cele::before,.cx-ex-ans.is-cele>b{animation:none!important}}
 .cx-ex-v.is-steps .cx-ex-ans>b::after{display:none}
+/* ลดภาพเคลื่อนไหว: ไม่ขยับ ไม่เด้ง เหลือการค่อย ๆ ปรากฏตามลำดับ (ยังเห็นว่าเกิดอะไรขึ้น) */
+@media (prefers-reduced-motion:reduce){
+  .cx-ex-ans.is-cele>b,.cx-ex-ans.is-cele .cx-ex-stamp,.cx-ex-ans.is-cele .cx-ex-sub li,.cx-ex-ans.is-cele .cx-ex-say,.cx-ex-ans.is-cele .cx-ex-ab{animation:exFade .45s ease both!important}
+  .cx-ex-ans.is-cele .cx-ex-stamp{animation-delay:.35s!important}
+  .cx-ex-ans.is-cele .cx-ex-sub li{animation-delay:.5s!important}
+  .cx-ex-ans.is-cele .cx-ex-say{animation-delay:.7s!important}
+  .cx-ex-ans.is-cele .cx-ex-ab{animation-delay:.85s!important}
+}
+@keyframes exFade{from{opacity:0}}
