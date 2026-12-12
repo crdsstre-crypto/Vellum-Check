@@ -2112,3 +2112,40 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
   .cx-home .cx-sit-g .cx-st.is-ft .cx-st-go small{padding:10px 16px;font-size:13.5px}
 }
 .cx-sit-g .cx-st>.cx-st-ic{display:flex;flex-direction:row;align-items:center;justify-content:center}.cx-sit-g .cx-st-ic .cx-stk{display:block;margin:0}
+
+/* ===== หน้าเครื่องมือ (คอม): ช่องขวาอธิบายละเอียด + สมดุลสองฝั่ง ===== */
+@media (min-width:1024px){
+  .cx-idle.cx-idle{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .cx-idle-t small{margin-left:6px;font-size:11.5px;font-weight:500;color:var(--mu)}
+  .cx-idle-cols{grid-template-columns:1fr;gap:0}
+  .cx-idle-need{gap:4px}
+  .cx-idle-need li{display:block;text-decoration:none!important}
+  .cx-idle-need button{display:flex;align-items:flex-start;gap:10px;width:100%;padding:9px 10px;border:1px solid transparent;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+  .cx-idle-need button:hover{background:rgba(255,255,255,.035)}
+  .cx-idle-need button:focus-visible{outline:2px solid var(--or2);outline-offset:1px}
+  .cx-idle-need i{display:grid;place-items:center;width:20px;height:20px;margin-top:1px;font:700 10.5px/1 var(--ui);font-style:normal;color:var(--mu)}
+  .cx-idle-need button>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .cx-idle-need b{font-size:13.5px;font-weight:600;color:var(--tx)}
+  .cx-idle-need small{font-size:12.5px;line-height:1.55;color:var(--tx2)}
+  .cx-idle-need li.is-done b{color:var(--mu);text-decoration:line-through;text-decoration-color:rgba(150,170,225,.4)}
+  .cx-idle-need li.is-done small{display:none}
+  .cx-idle-need li.is-cur button{background:linear-gradient(90deg,rgba(255,150,63,.12),rgba(255,150,63,.03));border-color:rgba(255,150,63,.35)}
+  .cx-idle-need li.is-cur i{border-color:var(--or);color:var(--or2);box-shadow:0 0 0 3px rgba(255,150,63,.15)}
+  .cx-idle-need em{display:flex;flex-direction:column;gap:4px;margin-top:6px;padding-top:7px;border-top:1px dashed rgba(255,150,63,.25);font-style:normal;font-size:12px;line-height:1.5;color:var(--tx2)}
+  .cx-idle-need em u{text-decoration:none;font-weight:600;color:var(--or2);margin-right:6px}
+  .cx-idle-get{grid-template-columns:1fr 1fr!important;gap:8px}
+  .cx-idle-get li{align-items:flex-start;padding:11px 12px!important}
+  .cx-idle-get svg{margin-top:2px}
+  .cx-idle-get li>span{display:flex;flex-direction:column;gap:2px}
+  .cx-idle-get b{font-size:13px;font-weight:600;color:var(--tx)}
+  .cx-idle-get small{font-size:12px;line-height:1.5;color:var(--mu)}
+  .cx-idle-docs ul{gap:8px}
+  .cx-idle-docs li>span{display:flex;flex-direction:column;gap:1px}
+  .cx-idle-docs b{font-size:13.5px;font-weight:600;color:var(--tx)}
+  .cx-idle-docs small{font-size:12.5px;line-height:1.5;color:var(--mu)}
+  /* ฟอร์มซ้าย: ตัวเลือกเป็น 2 คอลัมน์ ลดความยาว · ช่องที่ถูกพามาให้กะพริบ */
+  .cx-f-choice .cx-opts,.cx-f-choice>div:has(>.cx-opt){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cx-f.is-ping{animation:cxPing 1.1s ease}
+  @keyframes cxPing{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px rgba(255,150,63,.45);border-radius:14px}}
+}
+@media (min-width:1024px){.cx-app:has(.cx-form){grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:32px}}

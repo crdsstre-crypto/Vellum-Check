@@ -704,8 +704,7 @@
     vis.forEach(function (f, i) { if (cur < 0 && !isOk(f)) cur = i; });
     var segs = app.querySelector('[data-segs]');
     if (segs) segs.innerHTML = vis.map(function (f, i) { var ok = isOk(f); return '<li class="' + (ok ? 'is-done' : i === cur ? 'is-cur' : '') + '"><button type="button" data-seg="' + f.k + '" title="' + esc(f.label) + '">' + (ok ? svg('<path d="M5 12.5l4 4L19 7"/>') : i + 1) + '</button></li>'; }).join('');
-    var nd = app.querySelector('[data-need]');
-    if (nd) nd.innerHTML = vis.map(function (f) { return '<li class="' + (isOk(f) ? 'is-done' : '') + '"><i></i>' + esc(f.label) + '</li>'; }).join('');
+    needVis = vis; needOk = isOk; paintNeed();
     var el = app.querySelector('[data-prog]'), bar = app.querySelector('.cx-prog i'); if (!el) return;
     el.textContent = got >= need ? 'ครบแล้ว กดคำนวณได้เลย' : 'กรอกแล้ว ' + got + '/' + need;
     el.classList.toggle('is-ok', got >= need);
@@ -770,6 +769,11 @@
     app.querySelector('[data-segs]').addEventListener('click', function (e) { var b = e.target.closest('[data-seg]'); if (!b) return; var w = app.querySelector('.cx-f[data-k="' + b.dataset.seg + '"]'); if (w) { w.scrollIntoView({ behavior: 'smooth', block: 'center' }); var x = w.querySelector('input:not([type=radio]),select'); if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, 350); } });
     app.querySelector('.cx-form').addEventListener('submit', function (e) { e.preventDefault(); calc(true); });
     app.querySelector('.cx-form').addEventListener('input', paintProg); app.querySelector('.cx-form').addEventListener('change', paintProg);
+    // คอม: โฟกัสช่องไหน ฝั่งขวาไฮไลต์ + อธิบายช่องนั้น · แตะรายการฝั่งขวา พาไปที่ช่อง
+    idleK = null;
+    app.querySelector('.cx-form').addEventListener('focusin', function (e) { var w = e.target.closest('.cx-f'); if (w && w.dataset.k !== idleK) { idleK = w.dataset.k; paintNeed(); } });
+    var idl = app.querySelector('.cx-idle');
+    if (idl) idl.addEventListener('click', function (e) { var b = e.target.closest('[data-need-k]'); if (!b) return; var w = app.querySelector('.cx-f[data-k="' + b.dataset.needK + '"]'); if (!w) return; idleK = b.dataset.needK; paintNeed(); w.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); w.classList.remove('is-ping'); void w.offsetWidth; w.classList.add('is-ping'); var x = w.querySelector('input:not([type=radio]),select,input[type=radio]'); if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, 380); });
     window.scrollTo(0, 0);
     bindCmpBar(); bindJourney();
     if (presetRes) calc(false);
@@ -780,6 +784,89 @@
   }
   // คอม: ช่องผลลัพธ์ก่อนกดคำนวณ (มือถือซ่อนไว้) · บอกว่าจะได้อะไร + เอกสารที่เตรียมได้เลย
   // คอม: ช่องผลลัพธ์ก่อนกดคำนวณ (มือถือซ่อนไว้) · ไม่มีตัวเลขปลอม · บอกว่าต้องกรอกอะไร (ติ๊กตามที่กรอก) + เอกสารที่เตรียมได้เลย
+  // ช่องผลลัพธ์ (คอม): อธิบาย "ทำไมต้องกรอก" ทีละช่อง + "เอกสารนี้ใช้ทำอะไร"
+  var WHY = {
+    'severance.reason': 'ค่าชดเชยได้เมื่อนายจ้างเป็นฝ่ายเลิกจ้าง (รวมเกษียณ) ถ้าลาออกเอง หรือถูกเลิกจ้างเพราะทำผิดร้ายแรงตาม ม.119 จะไม่ได้',
+    'severance.wageType': 'ค่าชดเชยกฎหมายกำหนดเป็น "จำนวนวัน" ระบบจึงต้องแปลงค่าจ้างของคุณเป็นค่าจ้างต่อวันก่อน',
+    'severance.wage': 'เป็นฐานของสูตร ค่าจ้างต่อวัน × จำนวนวันตามอายุงาน ใช้อัตราสุดท้ายก่อนออก',
+    'severance.tMode': 'เลือกว่าจะให้ระบบนับอายุงานจากวันที่จริง (แม่นที่สุด) หรือกรอกจำนวนปีเอง',
+    'severance.start': 'อายุงานนับจากวันนี้ อายุงานเป็นตัวตัดสินว่าได้ขั้นไหน ตั้งแต่ 30 ถึง 400 วัน',
+    'severance.last': 'วันสิ้นสุดอายุงาน ต่างกันแค่วันเดียวก็อาจข้ามขั้นค่าชดเชยได้',
+    'severance.years': 'ใช้หาขั้นค่าชดเชยตามอายุงาน', 'severance.months': 'ช่วยให้รู้ว่าใกล้ข้ามขั้นถัดไปหรือยัง',
+    'notice.reason': 'ค่าบอกกล่าวล่วงหน้าเกิดเมื่อนายจ้างเลิกจ้างโดยไม่บอกล่วงหน้าตามกฎหมาย ถ้าลาออกเองหรือทำผิดร้ายแรงจะไม่ได้',
+    'notice.wage': 'เงินแทนการบอกกล่าวคิดจากค่าจ้างอัตราสุดท้าย',
+    'notice.payDay': 'กฎหมายให้บอกล่วงหน้าก่อนวันจ่ายค่าจ้างงวดหนึ่ง เพื่อให้มีผลงวดถัดไป ระบบจึงต้องรู้รอบจ่ายเงิน',
+    'notice.leave': 'ใช้นับว่าระยะบอกล่วงหน้าขาดไปกี่วัน',
+    'notice.gave': 'ถ้านายจ้างบอกเป็นหนังสือแล้วบางส่วน ระบบจะหักช่วงที่บอกไว้แล้วออก',
+    'notice.noticeDate': 'ใช้นับว่าบอกล่วงหน้ามาแล้วกี่วัน',
+    'overtime.wageType': 'ใช้แปลงค่าจ้างเป็นค่าจ้างต่อชั่วโมง ซึ่งเป็นฐานของ OT ทุกแบบ (ม.68)',
+    'overtime.wage': 'ฐานคำนวณค่าจ้างต่อชั่วโมง ใส่ค่าจ้างปกติก่อนรวม OT',
+    'overtime.hoursPerDay': 'ใช้หารค่าจ้างให้เป็นรายชั่วโมง',
+    'overtime.otWorkday': 'ล่วงเวลาในวันทำงาน ได้ไม่น้อยกว่า 1.5 เท่า (ม.61)',
+    'overtime.holidayHours': 'ทำงานในวันหยุด ได้เพิ่ม 1 หรือ 2 เท่า แล้วแต่สิทธิค่าจ้างวันหยุด (ม.62)',
+    'overtime.holidayPaid': 'เป็นตัวตัดสินว่าทำงานวันหยุดได้เพิ่ม 1 เท่า หรือ 2 เท่า',
+    'overtime.otHoliday': 'ล่วงเวลาในวันหยุด ได้ไม่น้อยกว่า 3 เท่า (ม.63)',
+    'incomeTax.mode': 'เริ่มจากเงินเดือน หรือข้ามไปใช้เงินได้สุทธิถ้าคิดไว้แล้ว',
+    'incomeTax.monthly': 'รวมเป็นเงินได้ทั้งปี แล้วหักค่าใช้จ่าย 50% ไม่เกิน 100,000 บาท',
+    'incomeTax.months': 'บางคนได้ไม่ครบ 12 เดือน เช่น เพิ่งเริ่มงาน',
+    'incomeTax.bonus': 'เป็นเงินได้ที่ต้องรวมคิดภาษีด้วย',
+    'incomeTax.otherDeduct': 'ลดหย่อนมาก เงินได้สุทธิน้อยลง ภาษีก็น้อยลง',
+    'incomeTax.net': 'นำเข้าตารางอัตราภาษีขั้นบันได 5–35% ได้ทันที',
+    'withholding.kind': 'เงินได้แต่ละประเภทมีอัตราหักไม่เท่ากัน',
+    'withholding.payer': 'หน้าที่หักภาษีและอัตราขึ้นกับว่าผู้จ่ายเป็นบุคคลหรือนิติบุคคล',
+    'withholding.payee': 'ผู้รับเป็นบุคคลหรือนิติบุคคล อัตราหักอาจต่างกัน',
+    'withholding.amount': 'ยอดก่อน VAT ใช้คูณกับอัตราหัก',
+    'withholding.payDate': 'ใช้หากำหนดยื่นแบบ และตรวจว่าอยู่ในช่วงอัตราลดหรือไม่',
+    'withholding.ewht': 'ถ้าจ่ายผ่าน e-Withholding Tax ในช่วงที่กำหนด บางประเภทใช้อัตราที่ลดลง',
+    'interest.mode': 'ดอกเบี้ยตามสัญญากับดอกเบี้ยผิดนัดตามกฎหมาย คิดคนละแบบ',
+    'interest.principal': 'ดอกเบี้ยคิดจากเงินต้น', 'interest.rate': 'อัตราต่อปีตามที่ตกลงกันไว้',
+    'interest.lender': 'ผู้ให้กู้ทั่วไปกับสถาบันการเงินอยู่ใต้เพดานดอกเบี้ยคนละแบบ',
+    'interest.from': 'ดอกเบี้ยคิดตามจำนวนวันจริง เริ่มจากวันนี้', 'interest.to': 'วันสุดท้ายที่นับดอกเบี้ย',
+    'debt.mode': 'ดอกเบี้ยตามสัญญากับดอกเบี้ยผิดนัดตามกฎหมาย คิดคนละแบบ',
+    'debt.principal': 'ยอดตั้งต้นก่อนมีการผ่อน', 'debt.rate': 'อัตราต่อปีตามที่ตกลงกันไว้',
+    'debt.lender': 'ผู้ให้กู้ทั่วไปกับสถาบันการเงินอยู่ใต้เพดานดอกเบี้ยคนละแบบ',
+    'debt.from': 'ดอกเบี้ยเริ่มเดินจากวันนี้', 'debt.asOf': 'ระบบคิดยอดคงค้าง ณ วันที่เลือก',
+    'debt.payments': 'เงินที่ชำระแต่ละงวดหักค่าใช้จ่ายก่อน แล้วดอกเบี้ย แล้วจึงเงินต้น (ป.พ.พ. ม.329)',
+    'debt.costs': 'ถูกหักจากเงินที่ชำระก่อนดอกเบี้ยและเงินต้น',
+    'courtFee.court': 'ศาลและประเภทคดีต่างกัน ค่าขึ้นศาลต่างกัน และบางคดีได้รับยกเว้น',
+    'courtFee.kind': 'คำฟ้องมีทุนทรัพย์กับไม่มีทุนทรัพย์ คิดค่าขึ้นศาลคนละแบบ',
+    'courtFee.claim': 'ค่าขึ้นศาลคิดเป็นร้อยละของจำนวนเงินที่ฟ้อง ตามตาราง 1'
+  };
+  var DOC_WHY = {
+    'บัตรประชาชน': 'ยืนยันตัวตนตอนยื่นคำร้อง ขึ้นทะเบียน หรือยื่นฟ้อง',
+    'หนังสือเลิกจ้าง หรือข้อความ/แชตที่นายจ้างแจ้งให้ออก': 'พิสูจน์ว่านายจ้างเป็นฝ่ายให้ออก และให้มีผลวันไหน',
+    'สลิปเงินเดือน หรือ statement บัญชีที่รับเงินเดือน': 'ยืนยันค่าจ้างอัตราสุดท้าย ซึ่งเป็นฐานของการคำนวณ',
+    'สัญญาจ้าง หรือหลักฐานวันเริ่มงาน': 'ยืนยันวันเริ่มงาน เพื่อนับอายุงานให้ได้ขั้นที่ถูกต้อง',
+    'สมุดบัญชีธนาคาร (ใช้รับเงินว่างงาน)': 'ใช้ตอนขึ้นทะเบียนว่างงาน ให้ประกันสังคมโอนเงินทดแทน',
+    'สลิปเงินเดือนย้อนหลัง': 'เทียบว่าได้ค่า OT ไปแล้วเท่าไร และยังขาดอีกเท่าไร',
+    'ใบลงเวลาหรือรูปบัตรตอก': 'หลักฐานชั่วโมงที่ทำงานจริง',
+    'แชต/อีเมลที่สั่งให้ทำงานนอกเวลา': 'พิสูจน์ว่านายจ้างสั่งหรือรู้ว่าคุณทำงานล่วงเวลา',
+    'สัญญาจ้างหรือข้อบังคับเรื่องเวลาทำงาน': 'บอกเวลาทำงานปกติ ใช้แยกว่าชั่วโมงไหนเป็น OT',
+    'หนังสือรับรองการหักภาษี ณ ที่จ่าย (50 ทวิ)': 'บอกเงินได้ทั้งปีและภาษีที่ถูกหักไว้แล้ว ใช้กรอกแบบและขอคืนภาษี',
+    'หนังสือรับรองการหักภาษี ณ ที่จ่าย': 'ผู้รับเงินใช้เป็นเครดิตภาษีตอนยื่นภาษีสิ้นปี',
+    'หลักฐานเงินสมทบประกันสังคม': 'ใช้หักลดหย่อนได้ตามที่จ่ายจริง',
+    'หลักฐานเบี้ยประกัน / กองทุนที่ใช้ลดหย่อน': 'ใช้หักลดหย่อน ทำให้ภาษีลดลง',
+    'ใบเสร็จรับเงินบริจาค': 'ใช้หักลดหย่อนเงินบริจาค',
+    'ใบแจ้งหนี้หรือสัญญาจ้างงาน': 'ยืนยันประเภทงานและยอดก่อน VAT ที่ใช้คำนวณ',
+    'หลักฐานการโอนเงิน': 'ยืนยันวันที่จ่ายและยอดที่จ่ายจริง',
+    'หลักฐานการกู้ยืมที่ผู้ยืมลงชื่อ': 'ยืมเกิน 2,000 บาท ต้องมีหลักฐานเป็นหนังสือจึงฟ้องร้องได้ (ม.653)',
+    'สลิปโอนเงิน / statement': 'พิสูจน์ว่าให้เงินไปจริง และวันที่เริ่มนับ',
+    'สำเนาหนังสือทวงถามและใบตอบรับ': 'พิสูจน์วันที่ลูกหนี้ได้รับคำเตือน ซึ่งเป็นวันเริ่มผิดนัด',
+    'แชตหรือข้อความที่คุยเรื่องหนี้': 'ใช้ประกอบว่ามีหนี้อยู่จริงและลูกหนี้รับรู้',
+    'หลักฐานหนี้หรือสัญญา': 'ใช้กำหนดจำนวนเงินที่ฟ้อง (ทุนทรัพย์)',
+    'หลักฐานการทวงถาม': 'แสดงว่าทวงถามแล้วแต่ไม่ได้รับชำระ'
+  };
+  var GET = [['ยอดเงินตามกฎหมาย', 'ตัวเลขที่ควรได้หรือต้องจ่าย เอาไปคุยกับอีกฝ่ายได้ทันที'], ['วิธีคิดทีละขั้น', 'ทุกตัวเลขมาจากไหน ตรวจตามได้ และคัดลอกไปแนบได้'], ['มาตราที่รองรับ', 'ตัวบทย่อจากฉบับกฤษฎีกา พร้อมลิงก์อ่านฉบับเต็ม'], ['ทำอะไรต่อ และติดต่อใคร', 'ขั้นตอนถัดไป และหน่วยงานที่ช่วยได้']];
+  var idleK = null, needVis = [], needOk = null;
+  function paintNeed() {
+    var nd = app.querySelector('[data-need]'); if (!nd) return;
+    var t = tool(state.id);
+    nd.innerHTML = needVis.map(function (f, i) {
+      var ok = needOk(f), cur = f.k === idleK, g = (R.fieldGuide || {})[t.id + '.' + f.k], w = WHY[t.id + '.' + f.k];
+      return '<li class="' + (ok ? 'is-done' : '') + (cur ? ' is-cur' : '') + '"><button type="button" data-need-k="' + f.k + '"><i>' + (ok ? '' : i + 1) + '</i><span><b>' + esc(f.label) + '</b>' + (w ? '<small>' + esc(w) + '</small>' : '') +
+        (cur && g ? '<em>' + (g.f ? '<span><u>ดูได้จาก</u>' + esc(g.f) + '</span>' : '') + (g.e ? '<span><u>ตัวอย่าง</u>' + esc(g.e) + '</span>' : '') + '</em>' : '') + '</span></button></li>';
+    }).join('');
+  }
   var IDLE_PIC = { severance: 'timeline', notice: 'notice', overtime: 'hours', incomeTax: 'taxflow', interest: 'loan', withholding: 'invoice', debt: 'payments', courtFee: 'claim' };
   function idleHtml(t) {
     var n = R.next && R.next[t.id], docs = n && n.docs ? n.docs.slice(0, 5) : [], pics = window.VCGuidePics || {}, pic = pics[IDLE_PIC[t.id]];
@@ -787,9 +874,9 @@
     return '<aside class="cx-idle" aria-label="ผลลัพธ์จะแสดงตรงนี้"><div class="cx-idle-top"><span class="cx-idle-lbl">ผลการคำนวณ</span><span class="cx-idle-st"><i></i>รอข้อมูล</span></div>' +
       '<div class="cx-idle-hero">' + (pic ? '<div class="cx-idle-pic" aria-hidden="true">' + pic + '</div>' : '<div class="cx-idle-pic is-stk" aria-hidden="true">' + stk(t.id) + '</div>') +
       '<div class="cx-idle-h"><b>ผลลัพธ์จะแสดงตรงนี้</b><small>กรอกข้อมูลทางซ้ายให้ครบ แล้วกด “คำนวณ” ระบบจะคิดให้ทีละขั้นพร้อมมาตราที่รองรับ</small></div></div>' +
-      '<div class="cx-idle-cols"><div><p class="cx-idle-t">ต้องกรอก</p><ul class="cx-idle-need" data-need></ul></div>' +
-      '<div><p class="cx-idle-t">หลังกดคำนวณ คุณจะเห็น</p><ul class="cx-idle-get">' + ['ยอดเงินตามกฎหมาย', 'วิธีคิดทีละขั้น', 'มาตราที่รองรับ', 'ทำอะไรต่อ และโทรถามใคร'].map(function (x) { return '<li>' + CK + x + '</li>'; }).join('') + '</ul></div></div>' +
-      (docs.length ? '<div class="cx-idle-docs"><p class="cx-idle-t">ระหว่างนี้ เตรียมเอกสารไว้ได้เลย</p><ul>' + docs.map(function (d) { return '<li>' + stk('g-info') + esc(d) + '</li>'; }).join('') + '</ul></div>' : '') +
+      '<div class="cx-idle-cols"><div><p class="cx-idle-t">ต้องกรอก <small>แตะเพื่อไปที่ช่อง</small></p><ul class="cx-idle-need" data-need></ul></div>' +
+      '<div><p class="cx-idle-t">หลังกดคำนวณ คุณจะเห็น</p><ul class="cx-idle-get">' + GET.map(function (x) { return '<li>' + CK + '<span><b>' + x[0] + '</b><small>' + x[1] + '</small></span></li>'; }).join('') + '</ul></div></div>' +
+      (docs.length ? '<div class="cx-idle-docs"><p class="cx-idle-t">ระหว่างนี้ เตรียมเอกสารไว้ได้เลย <small>และแต่ละอย่างใช้ทำอะไร</small></p><ul>' + docs.map(function (d) { return '<li>' + stk('g-info') + '<span><b>' + esc(d) + '</b>' + (DOC_WHY[d] ? '<small>' + esc(DOC_WHY[d]) + '</small>' : '') + '</span></li>'; }).join('') + '</ul></div>' : '') +
       '</aside>';
   }
   function setCrumb(t, cat) {
