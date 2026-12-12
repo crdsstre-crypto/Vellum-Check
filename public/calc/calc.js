@@ -267,6 +267,8 @@
     if (aiEl && !aiEl.parentNode.classList.contains('cx-side')) { side = document.createElement('div'); side.className = 'cx-side'; aiEl.parentNode.insertBefore(side, aiEl); side.appendChild(aiEl); }
     else if (aiEl) side = aiEl.parentNode;
     if (side) { law = document.createElement('aside'); law.className = 'cx-law'; law.setAttribute('aria-live', 'polite'); side.appendChild(law); }
+    function lawHide() { if (law) { law.hidden = true; lawK = -1; } }
+    lawHide();
     function lawSide(k) {
       if (!law || k === lawK) return; lawK = k;
       var x = EXAMPLES[k], r; try { r = E.run(x.tool, x.inp); } catch (e) { r = null; }
@@ -278,7 +280,7 @@
       var d = law.querySelector('details'); if (d) d.open = true;
       law.classList.remove('is-sw'); void law.offsetWidth; law.classList.add('is-sw');
     }
-    function mark(k) { track.querySelectorAll('.cx-ex-card').forEach(function (c, j) { c.classList.toggle('is-act', j === k); }); var cn = sec.querySelector('.cx-ex-cnt b'); if (cn) cn.textContent = k + 1; lawSide(k); }
+    function mark(k) { track.querySelectorAll('.cx-ex-card').forEach(function (c, j) { c.classList.toggle('is-act', j === k); }); var cn = sec.querySelector('.cx-ex-cnt b'); if (cn) cn.textContent = k + 1; var ac = track.querySelectorAll('.cx-ex-card')[k]; if (ac && ac.classList.contains('is-open')) lawSide(k); else lawHide(); }
     mark(0);
     var tm; track.addEventListener('scroll', function () { clearTimeout(tm); tm = setTimeout(function () { var k = idx(); dots.forEach(function (d, j) { d.classList.toggle('is-on', j === k); }); mark(k); var tr = track.getBoundingClientRect(); track.querySelectorAll('.cx-ex-card.is-open').forEach(function (c) { var cr = c.getBoundingClientRect(); if (c._reset && Math.min(cr.right, tr.right) - Math.max(cr.left, tr.left) < cr.width * 0.4) c._reset(); }); arm(); }, 90); }, { passive: true });
     // คอม: เลื่อนเรื่องถัดไปเองทุก 6.5 วิ · หยุดเมื่อชี้เมาส์ เปิดวิธีคิด ใช้คีย์บอร์ด เลื่อนพ้นจอ สลับแท็บ หรือเครื่องร้อน
@@ -324,7 +326,7 @@
       card.innerHTML = '<div class="cx-ex-v is-steps"><div class="cx-ex-sh">' + stk(x.av, 'cx-ex-av sm') + '<span><b>' + esc(x.who) + '</b><small>' + esc(t.short) + ' · วิธีคิดทีละขั้น</small></span><button type="button" class="cx-ex-back" aria-label="กลับไปอ่านเรื่อง">' + svg('<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4.5h4.5"/>') + '</button></div>' +
         '<div class="cx-ex-prog"><i style="width:0"></i></div><small class="cx-ex-pt"></small><ol class="cx-ex-steps"></ol><div class="cx-ex-ans" hidden></div>' +
         '<div class="cx-ex-ctl"><button type="button" class="cx-ex-skip">ข้ามไปดูคำตอบ</button><button type="button" class="cx-ex-next"><span>ขั้นแรก</span>' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button></div></div>';
-      card.classList.add('is-open');
+      card.classList.add('is-open'); lawSide(i);
       var ol = card.querySelector('.cx-ex-steps'), next = card.querySelector('.cx-ex-next'), skip = card.querySelector('.cx-ex-skip'), bar = card.querySelector('.cx-ex-prog i'), pt = card.querySelector('.cx-ex-pt'), ans = card.querySelector('.cx-ex-ans');
       function addStep() {
         var st = steps[k], li = document.createElement('li');
@@ -359,7 +361,7 @@
         ans.querySelector('.cx-ex-try').onclick = function () { history.pushState(null, '', '#' + x.tool); open(x.tool, JSON.parse(JSON.stringify(x.inp)), true); };
         ans.querySelector('.cx-ex-again').onclick = reset;
       }
-      function reset() { card._reset = null; card.classList.remove('is-open'); card.innerHTML = exStoryHtml(x, i); var v = card.querySelector('.cx-ex-v'); if (storyH) v.style.minHeight = storyH + 'px'; card.querySelectorAll('[data-ex-start]').forEach(function (b) { b.onclick = function () { start(card, i); }; }); bindExAi(card); arm(); }
+      function reset() { card._reset = null; card.classList.remove('is-open'); lawHide(); card.innerHTML = exStoryHtml(x, i); var v = card.querySelector('.cx-ex-v'); if (storyH) v.style.minHeight = storyH + 'px'; card.querySelectorAll('[data-ex-start]').forEach(function (b) { b.onclick = function () { start(card, i); }; }); bindExAi(card); arm(); }
       card._reset = reset; arm();
       next.onclick = function () { if (k < steps.length) addStep(); else finish(); };
       skip.onclick = finish;

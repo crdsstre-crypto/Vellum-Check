@@ -1782,7 +1782,7 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
 .cx-side{display:contents}
 .cx-law{display:none}
 @media (min-width:1024px){
-  .cx-side{display:flex;flex-direction:column;gap:16px;grid-column:2;grid-row:2;align-self:stretch;margin-top:83px;min-width:0}
+  .cx-side{display:flex;flex-direction:column;gap:16px;grid-column:2;grid-row:2;align-self:stretch;max-height:100%;margin-top:83px;min-width:0}
   .cx-home .cx-side .cx-ai{margin:0 !important;grid-column:auto;grid-row:auto}
   .cx-law{display:block;position:sticky;top:72px;max-height:calc(100vh - 88px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:16px 16px 12px;border-radius:20px;background:var(--s1);border:1px solid rgba(150,170,225,.14);box-shadow:0 18px 40px -26px rgba(0,0,0,.8)}
   .cx-law[hidden]{display:none}
