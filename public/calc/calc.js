@@ -123,7 +123,7 @@
   function heroHtml() {
     var by = {}, nSec = 0; Object.keys(R.SEC).forEach(function (k) { var l = R.SEC[k].law; by[l] = (by[l] || 0) + 1; nSec++; });
     var laws = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }), top = laws.slice(0, 4), last = R.tools.map(function (t) { return t.verified; }).sort().pop();
-    return '<section class="cx-hero"><div class="cx-hbg" aria-hidden="true"></div><div class="cx-hero-m"><h1><span>คำนวณสิทธิ</span><wbr><span>ตามกฎหมาย</span></h1><p>ดูว่าได้เท่าไร คิดอย่างไร และมาตราไหนรองรับ</p>' +
+    return '<section class="cx-hero"><div class="cx-hbg" aria-hidden="true"></div><div class="cx-hero-m">' + '<svg class="cx-hero-bp" viewBox="0 0 600 420" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="M-20 96H640M-20 300H640M24 -20V440"/><circle cx="470" cy="150" r="150"/><circle cx="470" cy="150" r="92" stroke-dasharray="2 6"/><path d="M470 -10V310M310 150H630" stroke-dasharray="1 7"/><path d="M18 96h12M24 90v12M18 300h12M24 294v12M464 150h12M470 144v12" class="k"/></svg>' + '<h1><span>คำนวณสิทธิ</span><wbr><span>ตามกฎหมาย</span></h1><p>ดูว่าได้เท่าไร คิดอย่างไร และมาตราไหนรองรับ</p>' +
       '<ul class="cx-prom"><li class="is-ok">' + svg(CHECK) + 'วิธีคิดทีละขั้น</li><li>' + svg('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>') + 'อ้างมาตราทางการ</li><li>' + svg('<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>') + 'ใช้ฟรี ประวัติอยู่ในเครื่องคุณ</li></ul></div>' +
       ldHtml() + '</section>';
   }
