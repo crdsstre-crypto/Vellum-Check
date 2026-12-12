@@ -59,7 +59,14 @@ for fp in sorted(glob.glob(os.path.join(ROOT, 'tools/guide-maker/laws/*.txt'))):
     if len(t) > 15: ANN.append((t, txt))
 def ann_of(label):
     l = re.sub(r'\s+', '', label.translate(TH)).replace('(', '').replace(')', '')
-    return [txt for t, txt in ANN if t in l]
+    out = [txt for t, txt in ANN if t in l]
+    m = re.search(r'ตาราง(\d+)ท้าย(ประมวลกฎหมาย[^\s(]+)', l)   # ตารางท้ายประมวลกฎหมาย เช่น ค่าขึ้นศาล
+    if m:
+        for fp in glob.glob(os.path.join(ROOT, 'tools/guide-maker/laws', m.group(2)[:30] + '*.txt')):
+            txt = open(fp, encoding='utf-8', errors='ignore').read().translate(TH)
+            n = int(m.group(1)); a = txt.rfind(f'\nตาราง {n}\n'); b = txt.find(f'\nตาราง {n + 1}\n', a)
+            if a > 0: out.append(txt[a:b if b > a else a + 20000])
+    return out
 def law_of(name):
     b = base_title(name)
     for k, v in LAW_ALIAS.items(): b = b.replace(k, v)
