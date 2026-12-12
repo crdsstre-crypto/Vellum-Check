@@ -324,6 +324,11 @@
     'kind:money': 'o-coins', 'kind:mortgage': 'o-house', 'kind:arbDom': 'o-hands', 'kind:arbFor': 'o-globe', 'kind:nonmoney': 'o-scroll'
   };
   function optH(k, v) { var H = R.optHelp || {}; return H[state.id + '.' + k + '.' + v] || H['*.' + k + '.' + v] || null; }
+  function leadHtml(f, u) {
+    var ic = f.type === 'date' ? svg('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M8 14h2M12 14h2M8 17h2"/>')
+      : f.type === 'money' ? '<b>฿</b>' : /ชั่วโมง/.test(u || '') ? svg('<circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/>') : /ปี|เดือน|วัน/.test(u || '') ? svg('<path d="M7 3.5h10M7 20.5h10M8 3.5c0 5 8 5 8 8.5s-8 3.5-8 8.5M16 3.5c0 5-8 5-8 8.5s8 3.5 8 8.5"/>') : /%/.test(u || '') ? '<b>%</b>' : '<b>#</b>';
+    return '<span class="cx-lead" aria-hidden="true">' + ic + '</span>';
+  }
   function oxHtml(h) { return h ? '<span class="cx-ox"><span><b>หมายถึง</b>' + esc(h.m) + '</span><span><b>ผลคือ</b>' + esc(h.r) + '</span></span>' : ''; }
   function fieldHtml(f, inp) {
     var v = inp[f.k] == null ? '' : inp[f.k], id = 'f_' + f.k, h = '';
@@ -347,9 +352,25 @@
     } else {
       var type = f.type === 'date' ? 'date' : 'text', mode = f.type === 'money' || f.type === 'num' ? ' inputmode="decimal" autocomplete="off"' : '';
       var u = unitOf(f, inp);
-      h = '<div class="cx-f" data-k="' + f.k + '">' + lab + help + '<div class="cx-in' + (f.type === 'date' ? ' is-date' : '') + '"><input id="' + id + '" name="' + f.k + '" type="' + type + '"' + mode + ' value="' + esc(v) + '"' + (f.type === 'date' ? ' max="2100-12-31" min="1950-01-01"' : ' placeholder="0"') + '>' + (u ? '<span class="cx-u">' + esc(u) + '</span>' : '') + '</div><p class="cx-err" hidden></p></div>';
+      h = '<div class="cx-f" data-k="' + f.k + '">' + lab + help + '<div class="cx-in' + (f.type === 'date' ? ' is-date' : '') + '">' + leadHtml(f, u) + '<input id="' + id + '" name="' + f.k + '" type="' + type + '"' + mode + ' value="' + esc(v) + '"' + (f.type === 'date' ? ' max="2100-12-31" min="1950-01-01"' : ' placeholder="0"') + '>' + (f.type === 'date' ? '<span class="cx-dshow' + (v ? '' : ' is-empty') + '" data-dshow aria-hidden="true">' + (v ? thDateISO(v) : 'แตะเพื่อเลือกวันที่') + '</span>' : '') + (u ? '<span class="cx-u">' + esc(u) + '</span>' : '') + '</div><p class="cx-err" hidden></p></div>';
     }
     return h;
+  }
+  // ดูอายุงานและขั้นค่าชดเชยระหว่างกรอก (ใช้กติกาเดียวกับ engine)
+  function paintLive() {
+    var box = app.querySelector('[data-live]'); if (!box) return;
+    if (state.id !== 'severance') { box.hidden = true; return; }
+    var inp = state.inp, T = E._t, t = null;
+    if (inp.tMode === 'length') { var y = Number(inp.years) || 0, m = Number(inp.months) || 0; if (y > 0 || m > 0) t = { y: y, m: m, d: 0, days: y * 365 + m * 30, approx: true }; }
+    else { var a = T.d(inp.start), b = T.d(inp.last); if (a && b && b >= a) t = T.tenure(a, b); }
+    if (!t) { box.hidden = true; return; }
+    var tiers = R.labor.severance.tiers, tier = null, nx = null;
+    for (var i = tiers.length - 1; i >= 0; i--) { var tr = tiers[i]; if (tr.minYears ? t.y >= tr.minYears : t.days >= tr.minDays) { tier = tr; nx = tiers[i + 1] || null; break; } }
+    if (!tier) nx = tiers[0];
+    box.hidden = false;
+    box.innerHTML = '<span class="cx-live-k">' + svg('<path d="M7 3.5h10M7 20.5h10M8 3.5c0 5 8 5 8 8.5s-8 3.5-8 8.5M16 3.5c0 5-8 5-8 8.5s8 3.5 8 8.5"/>') + 'อายุงานของคุณ</span><b>' + t.y + ' ปี ' + t.m + ' เดือน' + (t.approx ? '' : ' ' + t.d + ' วัน') + '</b>' +
+      (tier ? '<span class="cx-live-t">เข้าขั้นค่าชดเชย <em>' + tier.days + ' วัน</em> ของค่าจ้าง</span>' : '<span class="cx-live-t">ยังทำงานไม่ครบ 120 วัน จึงยังไม่มีสิทธิได้ค่าชดเชย</span>') +
+      (nx ? '<small>ขั้นถัดไป: ' + esc(nx.label.split(' แต่')[0]) + ' → ' + nx.days + ' วัน</small>' : '');
   }
   function paintProg() {
     var t = tool(state.id), inp = state.inp, need = 0, got = 0;
@@ -358,6 +379,13 @@
       var v = inp[f.k];
       if (Array.isArray(v) ? v.some(function (r) { return r.date && r.amount; }) : v != null && String(v).trim() !== '') got++;
     });
+    t.fields.forEach(function (f) {
+      var w = app.querySelector('.cx-f[data-k="' + f.k + '"]'); if (!w) return;
+      var v = inp[f.k], ok = Array.isArray(v) ? v.some(function (r) { return r.date && r.amount; }) : v != null && String(v).trim() !== '';
+      w.classList.toggle('is-done', ok);
+      var ds = w.querySelector('[data-dshow]'); if (ds) { ds.textContent = ok ? thDateISO(v) : 'แตะเพื่อเลือกวันที่'; ds.classList.toggle('is-empty', !ok); }
+    });
+    paintLive();
     var el = app.querySelector('[data-prog]'), bar = app.querySelector('.cx-prog i'); if (!el) return;
     el.textContent = got >= need ? 'ครบแล้ว กดคำนวณได้เลย' : 'กรอกแล้ว ' + got + '/' + need;
     el.classList.toggle('is-ok', got >= need);
@@ -414,7 +442,7 @@
       '<section class="cx-head"><div class="cx-head-art" aria-hidden="true"><span class="cx-head-glow"></span>' + stk(id, 'cx-head-main') + stk('spark', 'cx-head-s1') + stk(t.cat, 'cx-head-s2') + '</div>' +
       '<div class="cx-head-t"><small>' + esc(cat.name) + '</small><h1>' + esc(t.name) + '</h1><p>' + esc(t.desc) + '</p><ul class="cx-head-meta"><li>' + svg('<path d="M5 12.5l4 4L19 7"/>') + 'ตรวจหลักเกณฑ์ ' + thDateISO(t.verified) + '</li><li>' + svg('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>') + esc(cat.law) + '</li></ul></div></section>' +
       (ai ? aiBannerHtml(t, ai) : '') + cmpBarHtml() +
-      '<form class="cx-form" novalidate><div class="cx-form-h"><b>กรอกข้อมูลของคุณ</b><small data-prog></small><span class="cx-prog" aria-hidden="true"><i></i></span></div><div class="cx-form-fields"></div><button type="submit" class="cx-calc">คำนวณ</button><p class="cx-formnote">ข้อมูลที่กรอกอยู่ในเครื่องนี้เท่านั้น</p></form>' +
+      '<form class="cx-form" novalidate><div class="cx-form-h"><b>กรอกข้อมูลของคุณ</b><small data-prog></small><span class="cx-prog" aria-hidden="true"><i></i></span></div><div class="cx-form-fields"></div><div class="cx-live" data-live hidden></div><div class="cx-calc-w"><button type="submit" class="cx-calc">' + stk('calc') + '<span><b>คำนวณ</b><small>ดูผลพร้อมวิธีคิดทีละขั้น</small></span>' + svg('<path d="M9.5 6 15.5 12l-6 6"/>') + '</button></div><p class="cx-formnote">ข้อมูลที่กรอกอยู่ในเครื่องนี้เท่านั้น</p></form>' +
       '<div class="cx-out"></div>';
     renderForm();
     app.querySelector('.cx-form').addEventListener('submit', function (e) { e.preventDefault(); calc(true); });
