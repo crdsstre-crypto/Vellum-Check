@@ -1538,3 +1538,4 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
 /* ชิปตัวอย่าง */
 .cx-ai-ex button{transition:border-color .2s,background .2s,transform .2s}
 @media (hover:hover){.cx-ai-ex button:hover{border-color:rgba(95,211,230,.5);background:rgba(95,211,230,.07);transform:translateY(-1px)}}
+.cx-ex-pic .cx-ex-face{inset:4px!important;width:calc(100% - 8px)!important;height:calc(100% - 8px)!important;border-radius:50%;object-fit:contain}@media (min-width:1024px){.cx-ex-pic .cx-ex-badge{width:30px!important;height:30px!important;right:-4px;bottom:-2px}}
