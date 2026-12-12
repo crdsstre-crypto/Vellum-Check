@@ -52,7 +52,7 @@ LAW_ALIAS = {'ความรับผิดต่อความเสียห
 # ประกาศ/กฎกระทรวงในคลัง (อ้างเป็น label "ชื่อ ... ข้อ N") — ใช้ตรวจตัวเลขในคำตอบ
 ANN = []
 for fp in sorted(glob.glob(os.path.join(ROOT, 'tools/guide-maker/laws/*.txt'))):
-    if not re.match(r'(ประกาศ|กฎกระทรวง)', os.path.basename(fp)): continue
+    if not re.match(r'(ประกาศ|กฎกระทรวง|ระเบียบ|ข้อกำหนด|พระราชกฤษฎีกา)', os.path.basename(fp)): continue
     txt = open(fp, encoding='utf-8', errors='ignore').read().translate(TH)
     head = txt.split('\nที่มา:')[0]
     t = re.sub(r'\s+', '', re.sub(r'พ\.ศ\.\s*\d{4}', '', head)).replace('(', '').replace(')', '')
