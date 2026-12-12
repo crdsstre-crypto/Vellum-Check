@@ -2431,3 +2431,21 @@ html,body{overscroll-behavior-x:none}
 @keyframes aildDot{0%,100%{opacity:.3}50%{opacity:1}}
 @keyframes aildBar{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){.aild-radar>i.sweep,.aild-beam,.aild-radar>i.r1::after,.aild-bar i,.aild-s i{animation:none}.aild-tok{animation-duration:.01s}}
+
+/* ===== ตัวอย่างพร้อมใช้ในช่องผลลัพธ์ (ไม่เสียเครดิต) ===== */
+.cx-idle-pre{display:none}
+@media (min-width:1024px){
+  .cx-idle-pre{display:block;margin-top:4px}
+  .cx-free{display:inline-flex;align-items:center;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#9ff0c9;background:rgba(98,214,163,.12);border:1px solid rgba(98,214,163,.35);vertical-align:1px}
+  .cx-idle-pre ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cx-idle-pre button{width:100%;height:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;border:1px solid rgba(232,201,140,.18);background:linear-gradient(160deg,rgba(232,201,140,.08),rgba(255,255,255,.015) 60%);color:var(--tx);text-align:left;cursor:pointer;transition:border-color .2s,transform .2s,background .2s,box-shadow .2s}
+  .cx-idle-pre button:hover{border-color:rgba(232,201,140,.55);transform:translateY(-2px);background:linear-gradient(160deg,rgba(232,201,140,.15),rgba(255,255,255,.02) 60%);box-shadow:0 12px 24px -16px rgba(232,201,140,.6)}
+  .cx-idle-pre button:focus-visible{outline:2px solid #e8c98c;outline-offset:2px}
+  .pre-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .pre-t b{font-size:13px;font-weight:600;line-height:1.35}
+  .pre-t small{font-size:11.5px;color:var(--mu);line-height:1.35}
+  .cx-idle-pre em{flex:none;font:700 13.5px/1 var(--ui);font-style:normal;color:#f6e2b3;font-variant-numeric:tabular-nums}
+  .cx-idle-pre i{flex:none;font-style:normal;font-size:18px;color:var(--mu);transition:transform .2s,color .2s}
+  .cx-idle-pre button:hover i{transform:translateX(3px);color:#e8c98c}
+  .cx-idle-pre-n{display:block;margin-top:8px;font-size:11.5px;color:var(--mu)}
+}

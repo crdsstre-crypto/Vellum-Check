@@ -925,6 +925,7 @@
     idleK = null;
     app.querySelector('.cx-form').addEventListener('focusin', function (e) { var w = e.target.closest('.cx-f'); if (w && w.dataset.k !== idleK) { idleK = w.dataset.k; paintNeed(); } });
     var idl = app.querySelector('.cx-idle');
+    if (idl) idl.addEventListener('click', function (e) { var pb = e.target.closest('[data-pre]'); if (pb) { var pp = (PRESETS[state.id] || [])[+pb.dataset.pre]; if (pp) { open(state.id, JSON.parse(JSON.stringify(pp[2])), true); toast('ตัวอย่าง: ' + pp[0] + ' · ไม่เสียเครดิต'); } return; } });
     if (idl) idl.addEventListener('click', function (e) { var b = e.target.closest('[data-need-k]'); if (!b) return; var w = app.querySelector('.cx-f[data-k="' + b.dataset.needK + '"]'); if (!w) return; idleK = b.dataset.needK; paintNeed(); w.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); w.classList.remove('is-ping'); void w.offsetWidth; w.classList.add('is-ping'); var x = w.querySelector('input:not([type=radio]),select,input[type=radio]'); if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, 380); });
     window.scrollTo(0, 0);
     bindCmpBar(); bindJourney();
@@ -1024,6 +1025,50 @@
     }).join('');
   }
   var IDLE_PIC = { severance: 'timeline', notice: 'notice', overtime: 'hours', incomeTax: 'taxflow', interest: 'loan', withholding: 'invoice', debt: 'payments', courtFee: 'claim' };
+  // ตัวอย่างพร้อมใช้ในช่องผลลัพธ์ (คอม): กดแล้วกรอก+คำนวณด้วยสูตรในเครื่อง ไม่เรียก AI ไม่เสียเครดิต · ค่าทั้งหมดตรวจกับ engine แล้ว
+  var PRESETS = {
+    severance: [
+      ['ทำงาน 8 เดือน ถูกเลิกจ้าง', 'พนักงานใหม่ เงินเดือน 12,000', { reason: 'dismissed', wageType: 'monthly', wage: '12000', tMode: 'length', years: '0', months: '8' }],
+      ['ทำงาน 2 ปี บริษัทปิดกิจการ', 'เงินเดือน 25,000', { reason: 'dismissed', wageType: 'monthly', wage: '25000', tMode: 'length', years: '2', months: '0' }],
+      ['ลูกจ้างรายวัน ทำงาน 7 ปี', 'ค่าแรงวันละ 400', { reason: 'dismissed', wageType: 'daily', wage: '400', tMode: 'length', years: '7', months: '0' }],
+      ['เกษียณหลังทำงาน 22 ปี', 'เงินเดือน 40,000', { reason: 'retire', wageType: 'monthly', wage: '40000', tMode: 'length', years: '22', months: '0' }]
+    ],
+    notice: [
+      ['ถูกให้ออกทันที ไม่บอกล่วงหน้า', 'เงินเดือน 20,000 จ่ายสิ้นเดือน', { reason: 'dismissed', wage: '20000', payDay: 'end', leave: '2026-03-10', gave: 'no' }],
+      ['บอกล่วงหน้าแค่ 10 วัน', 'เงินเดือน 30,000', { reason: 'dismissed', wage: '30000', payDay: 'end', leave: '2026-05-20', gave: 'yes', noticeDate: '2026-05-10' }],
+      ['ให้ออกกลางเดือน', 'เงินเดือน 15,000', { reason: 'dismissed', wage: '15000', payDay: 'end', leave: '2026-07-15', gave: 'no' }]
+    ],
+    overtime: [
+      ['OT วันทำงาน 15 ชม.', 'เงินเดือน 18,000 ทำงานวันละ 8 ชม.', { wageType: 'monthly', wage: '18000', hoursPerDay: '8', otWorkday: '15' }],
+      ['ทำงานวันหยุด 16 ชม.', 'เงินเดือน 20,000 วันหยุดได้ค่าจ้างอยู่แล้ว', { wageType: 'monthly', wage: '20000', hoursPerDay: '8', holidayHours: '16', holidayPaid: 'yes' }],
+      ['รายวัน OT + วันหยุด', 'ค่าแรงวันละ 380', { wageType: 'daily', wage: '380', hoursPerDay: '8', otWorkday: '10', holidayHours: '8', holidayPaid: 'no', otHoliday: '3' }]
+    ],
+    incomeTax: [
+      ['เงินเดือน 25,000 ทั้งปี', 'ไม่มีรายได้อื่น', { mode: 'salary', monthly: '25000', months: '12' }],
+      ['เงินเดือน 60,000 + โบนัส', 'โบนัส 120,000 ลดหย่อนเพิ่ม 60,000', { mode: 'salary', monthly: '60000', months: '12', bonus: '120000', otherDeduct: '60000' }],
+      ['เริ่มงานกลางปี เงินเดือนสูง', 'เงินเดือน 80,000 ได้ 6 เดือน', { mode: 'salary', monthly: '80000', months: '6' }]
+    ],
+    withholding: [
+      ['บริษัทจ้างฟรีแลนซ์ทำเว็บ', 'ค่าบริการ 30,000', { kind: 'service', payer: 'company', payee: 'person', amount: '30000', payDate: '2026-08-05', ewht: 'no' }],
+      ['บริษัทเช่าบ้านทำออฟฟิศ', 'ค่าเช่า 15,000', { kind: 'rent', payer: 'company', payee: 'person', amount: '15000', payDate: '2026-08-01', ewht: 'no' }],
+      ['จ้างบริษัทโฆษณา', 'ค่าโฆษณา 50,000', { kind: 'advertising', payer: 'company', payee: 'company', amount: '50000', payDate: '2026-08-10', ewht: 'no' }]
+    ],
+    interest: [
+      ['ให้ยืม 50,000 ไม่คืน 1 ปี', 'ดอกเบี้ยผิดนัดตามกฎหมาย', { mode: 'default', principal: '50000', from: '2025-06-01', to: '2026-06-01' }],
+      ['กู้ตามสัญญา 12% ต่อปี', 'เงินต้น 200,000 · 6 เดือน', { mode: 'contract', principal: '200000', rate: '12', lender: 'person', from: '2026-01-01', to: '2026-07-01' }],
+      ['ไม่ได้ตกลงดอกเบี้ยไว้', 'เงินต้น 30,000 · 2 ปี', { mode: 'unspecified', principal: '30000', from: '2024-03-01', to: '2026-03-01' }]
+    ],
+    debt: [
+      ['กู้ 100,000 ผ่อนมา 3 งวด', 'ดอกเบี้ย 10% ต่อปี', { mode: 'contract', principal: '100000', rate: '10', lender: 'person', from: '2026-01-01', payments: [{ date: '2026-02-01', amount: '10000' }, { date: '2026-03-01', amount: '10000' }, { date: '2026-04-01', amount: '10000' }], asOf: '2026-05-01' }],
+      ['ยืมเพื่อน ไม่จ่ายเลย', 'เงินต้น 40,000 ผิดนัด 1 ปี', { mode: 'default', principal: '40000', from: '2025-05-01', asOf: '2026-05-01' }]
+    ],
+    courtFee: [
+      ['ฟ้องเรียกเงิน 300,000', 'คดีแพ่งทั่วไป', { court: 'civil', kind: 'money', claim: '300000' }],
+      ['ฟ้องเรียก 80 ล้าน', 'คดีแพ่งทั่วไป ทุนทรัพย์สูง', { court: 'civil', kind: 'money', claim: '80000000' }],
+      ['ลูกจ้างฟ้องนายจ้าง', 'คดีแรงงาน 150,000', { court: 'labor', kind: 'money', claim: '150000' }]
+    ]
+  };
+
   var IDLE_HUE = { severance: 28, notice: 205, overtime: 265, incomeTax: 160, withholding: 330, interest: 45, debt: 190, courtFee: 12 };
   // ภาพช่องผลลัพธ์ (วาดเอง ไม่ใช้ภาพ AI): ใบผลคำนวณ + ตราประทับมาตราจริงของเครื่องมือ + สติกเกอร์เครื่องมือ · ยอดเงินเป็นแถบเบลอ ไม่มีตัวเลขปลอม
   function idleArt(t) {
@@ -1047,13 +1092,21 @@
       '<g fill="#ffe7a8"><path class="ia-sp" d="M246 40l2.5 6.5L255 49l-6.5 2.5L246 58l-2.5-6.5L237 49l6.5-2.5z"/><path class="ia-sp s2" d="M40 150l1.8 4.7 4.7 1.8-4.7 1.8L40 163l-1.8-4.7-4.7-1.8 4.7-1.8z"/><circle class="ia-sp s3" cx="262" cy="160" r="2.4"/></g>' +
       '</svg><span class="ia-stk">' + stk(t.id) + '</span>';
   }
+  function presetHtml(t) {
+    var ps = PRESETS[t.id]; if (!ps || !ps.length) return '';
+    return '<div class="cx-idle-pre"><p class="cx-idle-t">ลองดูตัวอย่างก่อน <span class="cx-free">ไม่เสียเครดิต</span></p><ul>' + ps.map(function (p, i) {
+      var r = null; try { r = E.run(t.id, p[2]); } catch (e) {}
+      var amt = !r ? '' : r.blocked ? 'ยกเว้นค่าธรรมเนียม' : r.amount != null ? '฿' + E.baht(r.amount).replace(/\.00$/, '') : '';
+      return '<li><button type="button" data-pre="' + i + '"><span class="pre-t"><b>' + esc(p[0]) + '</b><small>' + esc(p[1]) + '</small></span>' + (amt ? '<em>' + amt + '</em>' : '') + '<i aria-hidden="true">›</i></button></li>';
+    }).join('') + '</ul><small class="cx-idle-pre-n">กดแล้วระบบกรอกตัวเลขตัวอย่างและคำนวณให้ทันที แก้เป็นตัวเลขของคุณต่อได้</small></div>';
+  }
   function idleHtml(t) {
     var n = R.next && R.next[t.id], docs = n && n.docs ? n.docs.slice(0, 5) : [], pics = window.VCGuidePics || {}, pic = pics[IDLE_PIC[t.id]];
     var CK = svg('<path d="M5 12.5l4 4L19 7"/>');
     return '<aside class="cx-idle" aria-label="ผลลัพธ์จะแสดงตรงนี้"><div class="cx-idle-top"><span class="cx-idle-lbl">ผลการคำนวณ</span><span class="cx-idle-st"><i></i>รอข้อมูล</span></div>' +
       '<div class="cx-idle-hero"><div class="cx-idle-art" aria-hidden="true" style="--h:' + (IDLE_HUE[t.id] || 24) + '">' + idleArt(t) + '</div>' +
       '<div class="cx-idle-h"><b>ผลลัพธ์จะแสดงตรงนี้</b><small>กรอกข้อมูลทางซ้ายให้ครบ แล้วกด “คำนวณ” ระบบจะคิดให้ทีละขั้นพร้อมมาตราที่รองรับ</small></div></div>' +
-      '<div class="cx-idle-pg" data-pg></div>' +
+      '<div class="cx-idle-pg" data-pg></div>' + presetHtml(t) +
       '<div class="cx-idle-cols"><div><p class="cx-idle-t">ต้องกรอก <small>แตะเพื่อไปที่ช่อง</small></p><ul class="cx-idle-need" data-need></ul></div>' +
       '<div><p class="cx-idle-t">หลังกดคำนวณ คุณจะเห็น</p><ul class="cx-idle-get">' + GET.map(function (x) { return '<li>' + CK + '<span><b>' + x[0] + '</b><small>' + x[1] + '</small></span></li>'; }).join('') + '</ul></div></div>' +
       (docs.length ? '<div class="cx-idle-docs"><p class="cx-idle-t">ระหว่างนี้ เตรียมเอกสารไว้ได้เลย <small>และแต่ละอย่างใช้ทำอะไร</small></p><ul>' + docs.map(function (d) { return '<li>' + stk('g-info') + '<span><b>' + esc(d) + '</b>' + (DOC_WHY[d] ? '<small>' + esc(DOC_WHY[d]) + '</small>' : '') + '</span></li>'; }).join('') + '</ul></div>' : '') +
