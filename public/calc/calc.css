@@ -2149,3 +2149,6 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
   @keyframes cxPing{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px rgba(255,150,63,.45);border-radius:14px}}
 }
 @media (min-width:1024px){.cx-app:has(.cx-form){grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:32px}}
+/* กันเด้งกลับหน้าแรก: ทัชแพด/เมาส์ที่ไถเฉียงแนวนอน ทำให้ Edge/Chrome สั่ง "ย้อนกลับ" (swipe back) → หน้านี้ใช้ #ลิงก์ เลยเด้งไปหน้าแรกของเครื่องคำนวณ */
+html,body{overscroll-behavior-x:none}
+.cx-ex-track,.cx-cat-g{overscroll-behavior-x:contain}
