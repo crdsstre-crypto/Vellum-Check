@@ -1,11 +1,11 @@
-/* perf-heat.js (v1) — กันเว็บหน่วงตอนมือถือร้อน / แบตต่ำ / Low Power Mode
+/* perf-heat.js (v2) — กันเว็บหน่วงตอนมือถือร้อน / แบตต่ำ / Low Power Mode
    มือถือที่ร้อนจะลดความเร็วชิปเอง เฟรมเรตตก ของประดับที่วิ่งตลอด (ฉากเคลื่อนไหว เบลอ เงา) เลยทำให้กระตุก
    สคริปต์นี้แอบวัดเฟรมเรตสั้น ๆ เป็นระยะ (ครั้งละ ~1 วินาที ทุก ~8 วินาที กินแรงน้อยมาก)
    ถ้ากระตุกติดกัน 2 รอบ → ลดของประดับทีละขั้น และคงไว้ตลอดการเปิดเว็บรอบนี้ (ปิดแท็บแล้วเปิดใหม่ = เริ่มเต็มใหม่)
      ขั้น 1  html.vc-lite : ปิดเบลอฉากหลัง (backdrop-filter) และเงาของสติกเกอร์ · ลดของลอยในหน้าแรก (perf-boost.css)
      ขั้น 2  html.vc-cool : หยุดฉากเคลื่อนไหวพื้นหลัง (perf-guard.js ถือว่า "พักไว้") และให้แอนิเมชันวนซ้ำเล่นรอบเดียวแล้วหยุด
    เนื้อหา ปุ่ม และการทำงานทุกอย่างเหมือนเดิม หน้าตาแค่เรียบลงตอนเครื่องไม่ไหว
-   ใช้ร่วมกันทั้งหน้าหลักและ /calc/ */
+   ใช้ร่วมกันทุกหน้า: หน้าหลัก /calc/ /library /guide คลิป · ฉากพื้นหลังทุกธีมโดนกฎเดียวกัน เปลี่ยนธีมแล้วยังเฝ้าต่อ */
 (function () {
   'use strict';
   if (window.__vcHeat) return; window.__vcHeat = 1;
@@ -19,6 +19,14 @@
     try { sessionStorage.setItem(KEY, String(l)); } catch (e) {}
     if (window.VCPause && window.VCPause.check) window.VCPause.check();
   }
+  /* กฎ CSS กลาง ใช้ได้ทุกหน้าที่โหลดสคริปต์นี้ (คลังกฎหมาย คลังเรียนรู้ คลิป เครื่องคำนวณ หน้าหลัก) */
+  try {
+    var css = document.createElement('style'); css.id = 'vc-heat-css';
+    css.textContent = 'html.vc-lite *,html.vc-lite *::before,html.vc-lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
+      'html.vc-lite img,html.vc-lite svg image{filter:none!important}' +
+      'html.vc-cool *,html.vc-cool *::before,html.vc-cool *::after{animation-iteration-count:1!important}';
+    (document.head || root).appendChild(css);
+  } catch (e) {}
   var saved = 0; try { saved = +sessionStorage.getItem(KEY) || 0; } catch (e) {}
   /* เปิดโหมดประหยัดข้อมูล หรือแรมน้อยมาก (Android) → เริ่มที่ขั้น 1 เลย */
   var c = navigator.connection, weak = (c && c.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2);   /* ไม่ใช้จำนวนแกน CPU เพราะ Safari บน iPhone รายงานไม่ตรง */

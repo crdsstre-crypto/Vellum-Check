@@ -15,10 +15,5 @@ html.vc-lite .pl-cf:nth-child(2n){display:none}
 html.vc-lite :is(.alx-l,.alx-leaf,.cr-ray,.pl-ban,.sk-rays,.alx-crest b){animation:none!important}
 html.vc-lite .alx-bg ~ * :is(.acct-menu .menu-item,.vc-stat,.vdc-acct,.vrm-acct),html.vc-lite body[data-sheet="acct"] #authCard :is(.vc-stat,.vdc-acct,.vrm-acct,.acct-menu .menu-item,.acct-out){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-color:rgba(34,22,14,.82)!important}
 
-/* ---- perf-heat.js: เครื่องร้อน/กระตุก ---- */
-/* ขั้น 1: ปิดเบลอฉากหลังและเงาของรูป (สองอย่างนี้กินแรงการ์ดจอมากที่สุดตอนเลื่อน) */
-html.vc-lite *,html.vc-lite *::before,html.vc-lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html.vc-lite img,html.vc-lite svg image{filter:none!important}
-html.vc-lite [style*="drop-shadow"],html.vc-lite [class*="stk"],html.vc-lite [class*="sticker"]{filter:none!important}
-/* ขั้น 2: แอนิเมชันวนซ้ำเล่นรอบเดียวแล้วหยุด (ของที่ค่อย ๆ โผล่เข้ามายังเล่นครบ ไม่ค้างกลางทาง) */
-html.vc-cool *,html.vc-cool *::before,html.vc-cool *::after{animation-iteration-count:1!important}
+/* ---- perf-heat.js: กฎลด backdrop/เงา/แอนิเมชันวน ฉีดจาก perf-heat.js เอง (ใช้ได้ทุกหน้า) ---- */
+html.vc-lite [class*="stk"],html.vc-lite [class*="sticker"]{filter:none!important}
