@@ -1777,3 +1777,24 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
 .fx-v::before{transform-origin:50% 0;transition:transform .35s ease .5s}
 .fx.has-v .fx-v:not(.is-in)::before{transform:scaleX(0)}
 @media (prefers-reduced-motion:reduce){.fx.has-v .fx-v:not(.is-in)::before{transform:none}}
+
+/* คอลัมน์ขวา: การ์ด AI + แผงมาตราที่ใช้ (เฉพาะคอม/โน๊ตบุ๊ค) */
+.cx-side{display:contents}
+.cx-law{display:none}
+@media (min-width:1024px){
+  .cx-side{display:flex;flex-direction:column;gap:16px;grid-column:2;grid-row:2;align-self:stretch;margin-top:83px;min-width:0}
+  .cx-home .cx-side .cx-ai{margin:0 !important;grid-column:auto;grid-row:auto}
+  .cx-law{display:block;position:sticky;top:72px;max-height:calc(100vh - 88px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:16px 16px 12px;border-radius:20px;background:var(--s1);border:1px solid rgba(150,170,225,.14);box-shadow:0 18px 40px -26px rgba(0,0,0,.8)}
+  .cx-law[hidden]{display:none}
+  .cx-law.is-sw{animation:cxLawIn .45s cubic-bezier(.2,.8,.2,1)}
+  @keyframes cxLawIn{from{opacity:0;transform:translateY(8px)}}
+  .cx-law-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .cx-law-h .cx-law-ic{width:34px;height:34px;flex:none}
+  .cx-law-h span{flex:1;min-width:0;display:flex;flex-direction:column}
+  .cx-law-h b{font-size:15px;color:var(--tx)}
+  .cx-law-h small{font-size:12px;color:var(--tx3,#8e98b5)}
+  .cx-law-h em{font-style:normal;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+  .cx-law .cx-sec{margin-top:8px}
+  .cx-law-f{margin:10px 2px 0;font-size:11px;line-height:1.5;color:var(--tx3,#8e98b5)}
+}
+@media (min-width:1024px) and (prefers-reduced-motion:reduce){.cx-law.is-sw{animation:none}}

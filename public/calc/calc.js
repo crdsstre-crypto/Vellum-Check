@@ -262,7 +262,23 @@
     }
     eq(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(eq);
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (app.contains(track)) { storyH = 0; eq(); } }, 150); });
-    function mark(k) { track.querySelectorAll('.cx-ex-card').forEach(function (c, j) { c.classList.toggle('is-act', j === k); }); var cn = sec.querySelector('.cx-ex-cnt b'); if (cn) cn.textContent = k + 1; }
+    // คอลัมน์ขวา (คอม/โน๊ตบุ๊ค): แผง "มาตราที่ใช้ในเรื่องนี้" ใต้การ์ด AI · เปลี่ยนตามเรื่องที่เปิด · ตัวบทจาก R.SEC (อ้างฉบับกฤษฎีกา)
+    var aiEl = app.querySelector('.cx-ai'), side = null, law = null, lawK = -1;
+    if (aiEl && !aiEl.parentNode.classList.contains('cx-side')) { side = document.createElement('div'); side.className = 'cx-side'; aiEl.parentNode.insertBefore(side, aiEl); side.appendChild(aiEl); }
+    else if (aiEl) side = aiEl.parentNode;
+    if (side) { law = document.createElement('aside'); law.className = 'cx-law'; law.setAttribute('aria-live', 'polite'); side.appendChild(law); }
+    function lawSide(k) {
+      if (!law || k === lawK) return; lawK = k;
+      var x = EXAMPLES[k], r; try { r = E.run(x.tool, x.inp); } catch (e) { r = null; }
+      var ids = (r && r.sec) || [];
+      if (!ids.length) { law.hidden = true; return; }
+      law.hidden = false;
+      law.innerHTML = '<div class="cx-law-h">' + stk('stamp', 'cx-law-ic') + '<span><b>มาตราที่ใช้ในเรื่องนี้</b><small>' + esc(x.who) + ' · ' + esc(tool(x.tool).short) + '</small></span><em>' + ids.length + '</em></div>' + secHtml(ids) +
+        '<p class="cx-law-f">ตัวบทย่อจากฉบับของสำนักงานคณะกรรมการกฤษฎีกา · กดลิงก์เพื่ออ่านฉบับเต็ม</p>';
+      var d = law.querySelector('details'); if (d) d.open = true;
+      law.classList.remove('is-sw'); void law.offsetWidth; law.classList.add('is-sw');
+    }
+    function mark(k) { track.querySelectorAll('.cx-ex-card').forEach(function (c, j) { c.classList.toggle('is-act', j === k); }); var cn = sec.querySelector('.cx-ex-cnt b'); if (cn) cn.textContent = k + 1; lawSide(k); }
     mark(0);
     var tm; track.addEventListener('scroll', function () { clearTimeout(tm); tm = setTimeout(function () { var k = idx(); dots.forEach(function (d, j) { d.classList.toggle('is-on', j === k); }); mark(k); var tr = track.getBoundingClientRect(); track.querySelectorAll('.cx-ex-card.is-open').forEach(function (c) { var cr = c.getBoundingClientRect(); if (c._reset && Math.min(cr.right, tr.right) - Math.max(cr.left, tr.left) < cr.width * 0.4) c._reset(); }); arm(); }, 90); }, { passive: true });
     // คอม: เลื่อนเรื่องถัดไปเองทุก 6.5 วิ · หยุดเมื่อชี้เมาส์ เปิดวิธีคิด ใช้คีย์บอร์ด เลื่อนพ้นจอ สลับแท็บ หรือเครื่องร้อน
