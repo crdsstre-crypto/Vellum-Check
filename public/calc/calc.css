@@ -2207,3 +2207,14 @@ html,body{overscroll-behavior-x:none}
 @media (min-width:1024px) and (prefers-reduced-motion:reduce){.ia-amt,.ia-seal,.ia-sp,.cx-idle-art .ia-stk{animation:none}}
 
 @media (min-width:1024px){.cx-idle-art svg text{stroke:none!important;paint-order:normal}.cx-idle-art svg [stroke-dasharray]{stroke:#fff6de}.cx-idle-art svg g[fill=none]{stroke:#e8c98c}}
+/* ป้าย "หมายถึง/ผลคือ" ตรงแนวเดียวกัน · ตัวเลขในวงความคืบหน้าอยู่กลางวง */
+.cx-opt .cx-ox,.cx-opt .cx-ox>span{text-align:left}
+.cx-opt .cx-ox>span{display:grid!important;grid-template-columns:62px minmax(0,1fr);column-gap:8px;align-items:start}
+.cx-opt .cx-ox b{display:block;margin:1px 0 0;text-align:center;padding:0 6px}
+@media (min-width:1024px){
+  .cx-idle-pg{position:relative}
+  .cx-idle-pg>b{position:absolute;left:14px;top:50%;width:40px;margin:0;transform:translateY(-50%);display:flex;align-items:baseline;justify-content:center;gap:1px;font-size:12.5px;letter-spacing:-.02em}
+  .cx-idle-pg>b small{font-size:9.5px}
+  .cx-idle-pg>span{margin-left:0}
+}
+.cx-opt .cx-ox,.cx-ox{align-items:stretch}
