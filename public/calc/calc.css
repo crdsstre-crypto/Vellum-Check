@@ -474,7 +474,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 }
 
 /* ===== สติกเกอร์วาดมือ (ไม่ใช้ AI) แทนไอคอนเส้น ===== */
-.cx-stk{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(3,6,20,.45));-webkit-user-select:none;user-select:none;pointer-events:none}
+.cx-stk{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-select:none;user-select:none;pointer-events:none}
 .cx-ic.is-stk{background:none;box-shadow:none;border-radius:0}
 .cx-card .cx-ic.is-stk{width:42px;height:42px;background:none;box-shadow:none;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
 .cx-card{grid-template-columns:42px minmax(0,1fr) 26px}
@@ -488,7 +488,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .cx-ai-ic{width:42px;height:42px;background:none;box-shadow:none;border-radius:0}
 .cx-ai-ic .cx-stk{transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
 .cx-ai:focus-within .cx-ai-ic .cx-stk{transform:rotate(-8deg) scale(1.08)}
-.cx-ai-go .cx-stk{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 2px rgba(120,50,0,.35))}
+.cx-ai-go .cx-stk{width:22px;height:22px;flex:none}
 .cx-ai-go.is-busy .cx-stk{animation:cxSpin 1.1s linear infinite}
 @media (prefers-reduced-motion:reduce){.cx-ai-go.is-busy .cx-stk{animation:none}}
 
@@ -634,7 +634,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 @media (prefers-reduced-motion:reduce){.cx-ai-ring:focus-within,.cx-ai.is-busy .cx-ai-ring{animation:none;background:linear-gradient(135deg,#ff8b3d,#ffd0a0)}}
 .cx-ai-f textarea::placeholder{color:#6b77a3}
 .cx-ai-ex button{display:inline-flex;align-items:center;gap:5px;padding:0 11px 0 5px;height:34px}
-.cx-ai-ex button .cx-stk{width:24px;height:24px;flex:none;filter:drop-shadow(0 1px 2px rgba(3,6,20,.4))}
+.cx-ai-ex button .cx-stk{width:24px;height:24px;flex:none}
 .cx-ai-trust{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;margin:11px 0 0;padding:0;color:var(--mu);font-size:11.5px}
 .cx-ai-trust li{display:flex;align-items:center;gap:4px}
 .cx-ai-trust svg{width:13px;height:13px;color:var(--ok);stroke-width:2.2}
@@ -656,7 +656,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .cx-head-s2{position:absolute!important;left:0;bottom:2px;width:30px!important;height:30px!important;transform:rotate(-10deg)}
 .cx-home .cx-head-s1{display:none}
 @keyframes cxBob{0%,100%{transform:translateY(0) rotate(12deg)}50%{transform:translateY(-3px) rotate(18deg)}}
-.cx-head-s1{animation:cxBob 3.5s ease-in-out infinite}
+.cx-head-s1{animation:cxBob 3.5s ease-in-out 3}
 .cx-head-t{min-width:0}
 .cx-head-t small{display:block;color:var(--or2);font-size:12.5px;font-weight:600}
 .cx-head-t h1{margin:2px 0 4px;font:600 clamp(23px,6.4vw,32px)/1.18 var(--serif)}
@@ -683,7 +683,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .cx-opt span{gap:10px;min-height:54px;padding:8px 12px 8px 10px;background:rgba(6,11,30,.55)}
 .cx-opt em{flex:1;font-style:normal}
 .cx-opt.has-stk span::before{order:3;margin-left:auto}
-.cx-opt .cx-stk{width:36px;height:36px;flex:none;filter:drop-shadow(0 2px 3px rgba(3,6,20,.45));transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.cx-opt .cx-stk{width:36px;height:36px;flex:none;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
 .cx-opt input:checked+span{border-color:rgba(255,139,61,.7);background:linear-gradient(90deg,rgba(255,139,61,.18),rgba(255,139,61,.04) 75%),rgba(6,11,30,.55);box-shadow:0 8px 20px -14px rgba(255,139,61,.7)}
 .cx-opt input:checked+span .cx-stk{transform:rotate(-8deg) scale(1.1)}
 .cx-opt input:checked+span em{color:var(--tx);font-weight:500}
@@ -746,7 +746,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   background:linear-gradient(170deg,#ffbe82,var(--or) 60%,#f07a32);box-shadow:inset 0 1px 0 rgba(255,240,220,.7),0 14px 30px -12px rgba(255,139,61,.85)}
 .cx-form .cx-calc::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);transition:left .7s}
 @media (hover:hover){.cx-form .cx-calc:hover::after{left:130%}}
-.cx-form .cx-calc .cx-stk{width:38px;height:38px;flex:none;filter:drop-shadow(0 2px 3px rgba(120,50,0,.35))}
+.cx-form .cx-calc .cx-stk{width:38px;height:38px;flex:none}
 .cx-form .cx-calc>span{flex:1;display:flex;flex-direction:column;line-height:1.2}
 .cx-form .cx-calc b{font-size:18px;font-weight:700;color:#1c1003}
 .cx-form .cx-calc small{font-size:12px;font-weight:500;color:rgba(40,18,4,.72)}
@@ -783,7 +783,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .cx-gd-pic svg{stroke:none;fill:none;stroke-width:1;width:100%;height:auto;flex:initial}
 .cx-gd-pic svg text{stroke:none;paint-order:normal}
 .cx-gd-i{width:34px;height:34px;background:none!important;border-radius:0}
-.cx-gd-i .cx-stk{width:34px;height:34px;filter:drop-shadow(0 2px 3px rgba(3,6,20,.45))}
+.cx-gd-i .cx-stk{width:34px;height:34px}
 .cx-gd-r{gap:11px}
 .cx-gd-pic{background:radial-gradient(240px 120px at 80% 0,rgba(255,139,61,.12),transparent 70%),rgba(6,11,30,.55)}
 
@@ -792,8 +792,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .cx-form .cx-lead .cx-stk{width:32px;height:32px}
 .cx-form .cx-in:focus-within .cx-lead{background:none;transform:rotate(-8deg) scale(1.12)}
 @media (pointer:coarse){.cx-dshow{left:58px}}
-.cx-gd>summary .cx-stk{width:22px;height:22px;margin-left:-3px;filter:drop-shadow(0 1px 2px rgba(3,6,20,.4))}
-.cx-sx .cx-stk,.cx-ohint .cx-stk{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 2px rgba(3,6,20,.4))}
+.cx-gd>summary .cx-stk{width:22px;height:22px;margin-left:-3px}
+.cx-sx .cx-stk,.cx-ohint .cx-stk{width:22px;height:22px;flex:none}
 .cx-sx{align-items:center}
 .cx-need .cx-need-s{width:34px;height:34px;flex:none}
 
@@ -868,3 +868,17 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 @media (min-width:1024px){.cx-ex{grid-column:1;grid-row:2;margin-top:14px}.cx-ex-card{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){.cx-ex-v,.cx-ex-steps li,.cx-ex-ans,.cx-ex-stamp{animation:none}}
 .cx-home.is-intro .cx-ex{animation:cxUp .55s cubic-bezier(.2,.8,.2,1) .06s both}
+
+/* ===== ลื่นตอนเครื่องร้อน (perf-heat.js) ===== */
+/* รายการยาวด้านล่างจอ ไม่ต้องวาดจนกว่าจะเลื่อนไปถึง */
+.cx-grp{content-visibility:auto;contain-intrinsic-size:auto 520px}
+/* ขั้น 1: ปิดเบลอหัวเว็บ (ใช้พื้นทึบแทน) · ปิดเงาของรูป · ปิดแสงเรืองที่ต้องวาดใหม่ตอนพิมพ์ */
+html.vc-lite .cx-top{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0d1530}
+html.vc-lite .cx-stk,html.vc-lite .cx-head-main{filter:none!important}
+html.vc-lite .cx-ai-ring:focus-within,html.vc-lite .cx-ai.is-busy .cx-ai-ring{animation:none;background:linear-gradient(135deg,#ff8b3d,#ffd0a0)}
+html.vc-lite .cx-ai:focus-within{box-shadow:0 22px 50px -26px rgba(0,0,0,.95)}
+html.vc-lite .cx-ai:focus-within .cx-ai-glow::before{transform:none}
+/* ขั้น 2: หยุดของที่วิ่งวนทั้งหมด */
+html.vc-cool *,html.vc-cool *::before,html.vc-cool *::after{animation-iteration-count:1!important}
+html.vc-cool .cx-ai.is-busy .cx-ai-box::after{display:none}
+html.vc-cool .cx-head-s1{animation:none}

@@ -9,7 +9,7 @@
   var paused = false;
   function on() { return paused; }
   function check() {
-    var p = has(root) || has(document.body);
+    var p = has(root) || has(document.body) || root.classList.contains('vc-cool');   /* vc-cool = เครื่องร้อน/กระตุก (perf-heat.js) → พักฉากเคลื่อนไหวไว้ */
     if (p === paused) return;
     paused = p;
     root.classList.toggle('vc-paused', p);

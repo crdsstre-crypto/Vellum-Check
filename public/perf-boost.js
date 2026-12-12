@@ -2,7 +2,7 @@
    1) โหลดร้านค้า/รางวัลรายวัน (daily-ui.js + daily-ui.css ~750KB) ทีหลัง: ตอนเครื่องว่างหลังเปิดหน้า
       หรือทันทีที่มีคนเรียก VCDaily.* / เปิดหน้าบัญชี
    4) หยุดแอนิเมชันวนซ้ำที่มองไม่เห็น (นอกจอ / อยู่ในหน้าต่างที่ปิดอยู่) แล้วเล่นต่อเมื่อกลับมาเห็น
-   8) โหมดเครื่องช้า: วัดเฟรมเรตช่วงแรก ถ้าต่ำ → html.vc-lite (ลดของประดับในperf-boost.css · ฉากหน้าแรกวาดฝุ่นน้อยลง)
+   8) โหมดเครื่องช้า: ย้ายไป perf-heat.js (วัดเฟรมเรตเป็นระยะ ถ้ากระตุก → html.vc-lite / html.vc-cool)
    ปิดทั้งหมด: ลบ <script src="perf-boost.js"> และ <link href="perf-boost.css"> แล้วใส่ daily-ui.css/js กลับใน index.html */
 (function () {
   'use strict';
@@ -99,24 +99,5 @@
     }
   }
 
-  /* ---------- 8) โหมดเครื่องช้า ---------- */
-  function lite(on) { root.classList.toggle('vc-lite', on); window.VCLite = on; }
-  var saved = null; try { saved = sessionStorage.getItem('vc_lite'); } catch (e) {}
-  if (saved === '1') lite(true);
-  else if (saved !== '0' && window.requestAnimationFrame) {
-    var save = function (v) { try { sessionStorage.setItem('vc_lite', v ? '1' : '0'); } catch (e) {} };
-    var measure = function () {
-      if (document.hidden) { setTimeout(measure, 1500); return; }
-      var n = 0, t0 = -1, slow = 0, prev = 0;
-      function f(t) {
-        if (t0 < 0) { t0 = prev = t; } else { if (t - prev > 34) slow++; prev = t; }
-        n++;
-        if (t - t0 < 2000) requestAnimationFrame(f);
-        else { var fps = (n - 1) * 1000 / (t - t0), on = fps < 40 || slow > n * .35; lite(on); save(on); }
-      }
-      requestAnimationFrame(f);
-    };
-    var startM = function () { setTimeout(measure, 1800); };
-    if (document.readyState === 'complete') startM(); else window.addEventListener('load', startM);
-  }
+  /* ---------- 8) โหมดเครื่องช้า → ย้ายไป perf-heat.js (วัดต่อเนื่อง ไม่ใช่แค่ตอนเปิดหน้า เพื่อรับมือตอนมือถือร้อน) ---------- */
 })();
