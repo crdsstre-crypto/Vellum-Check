@@ -96,14 +96,29 @@
       return '<button type="button" class="cx-cat' + (curCat === x.id ? ' is-on' : '') + (odd && i === 0 ? ' is-wide' : '') + '" data-cat="' + x.id + '" aria-pressed="' + (curCat === x.id) + '" aria-label="' + esc(x.full) + ' ' + x.n + ' เครื่องมือ"><span class="cx-cat-ic">' + stk(x.id === 'all' ? 'cat-all' : x.id) + '</span><span class="cx-cat-t"><b>' + esc(x.name) + '</b><small>' + x.n + ' เครื่องมือ</small></span></button>';
     }).join('') + '</div></section>';
   }
+  // ฉากเอกสารลอย (CSS 3D ล้วน ไม่มีรูป/ไลบรารี) · คอมเท่านั้น · พักเมื่อพ้นจอ
+  function ldHtml() {
+    var lines = '<i class="ln w9"></i><i class="ln"></i><i class="ln w8"></i><i class="ln"></i><i class="ln w6"></i><i class="ln"></i><i class="ln w7"></i>';
+    return '<div class="cx-ld" aria-hidden="true"><div class="cx-ld-amb"></div><div class="cx-ld-fl"><div class="cx-ld-st">' +
+      '<i class="cx-ld-sh"></i><i class="cx-ld-fb k3"></i><i class="cx-ld-fb k2"></i><div class="cx-ld-fb"><b></b></div>' +
+      '<i class="cx-ld-r r1"></i><i class="cx-ld-r r2"></i><i class="cx-ld-r r3"></i><i class="cx-ld-r r4"></i><i class="cx-ld-r r5"></i>' +
+      '<i class="cx-ld-gl"></i>' +
+      '<div class="cx-ld-s s1">' + lines + '</div><div class="cx-ld-s s2">' + lines + '</div>' +
+      '<div class="cx-ld-s s3"><small>พระราชบัญญัติคุ้มครองแรงงาน</small><strong>มาตรา ๑๑๘</strong>' + lines + '<span class="cx-ld-seal">§</span><i class="cx-ld-sn"></i></div>' +
+      '<div class="cx-ld-cv"><b></b></div>' +
+      '</div></div><p class="cx-ld-t">สิทธิของคุณ มีคำตอบ</p></div>';
+  }
+  function ldBind() {
+    var el = app.querySelector('.cx-ld'); if (!el || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) { if (!app.contains(el)) { io.disconnect(); return; } el.classList.toggle('is-off', !es[0].isIntersecting); });
+    io.observe(el);
+  }
   function heroHtml() {
     var by = {}, nSec = 0; Object.keys(R.SEC).forEach(function (k) { var l = R.SEC[k].law; by[l] = (by[l] || 0) + 1; nSec++; });
     var laws = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }), top = laws.slice(0, 4), last = R.tools.map(function (t) { return t.verified; }).sort().pop();
     return '<section class="cx-hero"><div class="cx-hero-m"><h1><span>คำนวณสิทธิ</span><wbr><span>ตามกฎหมาย</span></h1><p>ดูว่าได้เท่าไร คิดอย่างไร และมาตราไหนรองรับ</p>' +
       '<ul class="cx-prom"><li class="is-ok">' + svg(CHECK) + 'วิธีคิดทีละขั้น</li><li>' + svg('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>') + 'อ้างมาตราทางการ</li><li>' + svg('<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>') + 'ใช้ฟรี ประวัติอยู่ในเครื่องคุณ</li></ul></div>' +
-      '<aside class="cx-hero-ix" aria-labelledby="cxIxH"><h2 id="cxIxH">คิดจากตัวบทเหล่านี้</h2><ol>' + top.map(function (l) { return '<li><span>' + esc(l) + '</span><b>' + by[l] + ' มาตรา</b></li>'; }).join('') +
-      (laws.length > top.length ? '<li class="is-more"><span>และกฎหมายอื่นอีก ' + (laws.length - top.length) + ' ฉบับ</span><b>' + laws.slice(top.length).reduce(function (a, l) { return a + by[l]; }, 0) + ' มาตรา</b></li>' : '') +
-      '</ol><p>รวม ' + nSec + ' มาตรา · ตรวจหลักเกณฑ์ล่าสุด ' + thDateISO(last) + '</p></aside></section>';
+      ldHtml() + '</section>';
   }
 
   /* ---------- ตัวอย่างสถานการณ์ (ตัวละครสมมุติ): เล่าเรื่องก่อน แล้วค่อยเปิดวิธีคิดทีละขั้น · ตัวเลขทุกตัวคำนวณสดด้วย engine ---------- */
@@ -279,7 +294,7 @@
     });
     bindEx();
     bindAiBox();
-    reveal();
+    reveal(); ldBind();
     window.scrollTo(0, 0);
   }
 

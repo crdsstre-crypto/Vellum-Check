@@ -1289,3 +1289,62 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
 @media (min-width:1024px){.cx-home .cx-grp-h::after{display:none}}.cx-home .cx-grp{content-visibility:visible}
 @media (min-width:1024px){.cx-home .cx-hero h1 wbr{display:none}}
 @media (max-width:679px){.cx-ai-how{display:none}}
+
+/* ===== Hero: The Living Document (CSS 3D) ===== */
+.cx-ld{display:none}
+@media (min-width:1024px){
+  .cx-home .cx-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:24px;align-items:center;padding:20px 2px 26px}
+  .cx-ld{grid-column:2;position:relative;display:block;height:430px;perspective:1300px;perspective-origin:50% 30%;animation:ldIn .9s cubic-bezier(.2,.8,.2,1) both}
+  .cx-ld *,.cx-ld *::before,.cx-ld *::after{box-sizing:border-box}
+  .cx-ld-amb{position:absolute;inset:-10% -14% 0;background:radial-gradient(48% 42% at 52% 52%,rgba(255,150,63,.2),transparent 70%),radial-gradient(60% 55% at 50% 60%,rgba(70,100,200,.18),transparent 72%);pointer-events:none;animation:ldGlowIn 1s ease 2s both,ldAmb 5s ease-in-out 3s infinite alternate}
+  .cx-ld-fl{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d;animation:ldFloat 7s ease-in-out 3s infinite alternate}
+  .cx-ld-st{position:absolute;left:-120px;top:-150px;width:240px;height:300px;transform-style:preserve-3d;transform:rotateX(57deg) rotateZ(-36deg)}
+  .cx-ld-st>*{position:absolute;display:block;transform-style:preserve-3d}
+  /* เงาพื้น */
+  .cx-ld-sh{inset:-30px;transform:translateZ(-70px);background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);border-radius:50%}
+  /* แฟ้ม: แผ่นหลัง (มีความหนา) */
+  .cx-ld-fb{inset:0;border-radius:12px;background:linear-gradient(150deg,#24387a,#18275a);box-shadow:inset 0 0 0 1px rgba(160,185,255,.16)}
+  .cx-ld-fb.k2{transform:translateZ(-3px);background:#132049}.cx-ld-fb.k3{transform:translateZ(-6px);background:#0e1838;box-shadow:0 0 0 1px rgba(255,150,63,.18)}
+  .cx-ld-fb b{position:absolute;left:18px;top:-20px;width:92px;height:24px;border-radius:9px 9px 0 0;background:#22357a}
+  /* ปึกกระดาษ */
+  .cx-ld-r{left:12px;top:12px;right:12px;bottom:12px;border-radius:4px;background:#d9dfee;box-shadow:inset 0 0 0 1px rgba(30,40,80,.18)}
+  .cx-ld-r.r1{transform:translateZ(2px)}.cx-ld-r.r2{transform:translateZ(4.5px)}.cx-ld-r.r3{transform:translateZ(7px)}.cx-ld-r.r4{transform:translateZ(9.5px)}.cx-ld-r.r5{transform:translateZ(12px);background:#e8ecf6}
+  /* แสงส้มลอดระหว่างกระดาษ */
+  .cx-ld-gl{inset:-40px;transform:translateZ(16px);border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,95,.75),rgba(255,140,50,.28) 55%,transparent);animation:ldGlowIn .9s ease 2s both,ldPulse 4s ease-in-out 3s infinite alternate}
+  /* กระดาษลอย */
+  .cx-ld-s{left:12px;top:12px;width:216px;height:276px;padding:22px 20px;border-radius:4px;background:linear-gradient(160deg,#ffffff,#e9edf7 80%);box-shadow:0 0 0 1px rgba(255,170,100,.45),0 0 26px -2px rgba(255,150,63,.5);animation:ldRise .9s cubic-bezier(.25,.9,.3,1) both}
+  .cx-ld-s.s1{transform:translateZ(46px) translate(-14px,10px) rotateZ(-7deg);animation-delay:1.05s}
+  .cx-ld-s.s2{transform:translateZ(84px) translate(12px,-6px) rotateZ(6deg);animation-delay:1.2s}
+  .cx-ld-s.s3{transform:translateZ(128px) translate(-2px,-18px) rotateZ(-2deg);animation-delay:1.35s;overflow:hidden;box-shadow:0 0 0 1px rgba(255,180,110,.6),0 0 34px -2px rgba(255,150,63,.65)}
+  .cx-ld-s .ln{display:block;height:5px;margin:0 0 9px;border-radius:3px;background:rgba(30,45,90,.17)}
+  .cx-ld-s .w9{width:90%}.cx-ld-s .w8{width:80%}.cx-ld-s .w7{width:70%}.cx-ld-s .w6{width:58%}
+  .cx-ld-s small{display:block;margin-bottom:4px;font:500 9px/1.3 var(--ui);color:#56607e;letter-spacing:.01em}
+  .cx-ld-s strong{display:block;margin-bottom:14px;padding-bottom:10px;border-bottom:1.5px solid rgba(30,45,90,.2);font:700 19px/1.2 var(--serif);color:#16204a}
+  .cx-ld-seal{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid #f08a32;color:#e9772a;font:700 24px/1 var(--serif);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px rgba(240,138,50,.55);transform:rotate(-12deg);animation:ldSeal .5s cubic-bezier(.3,1.4,.5,1) 2.25s both}
+  .cx-ld-sn{position:absolute;inset:-20% auto -20% 0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,190,130,.38),transparent);transform:translateX(-160%) skewX(-12deg);animation:ldSheen 6s ease-in-out 3.2s infinite}
+  /* ปกแฟ้ม เปิดออก */
+  .cx-ld-cv{inset:0;border-radius:12px;transform-origin:0 50%;transform:translateZ(16px) rotateY(-128deg);background:linear-gradient(150deg,#2b418c,#1b2b62);box-shadow:inset 0 0 0 1px rgba(160,185,255,.2);animation:ldOpen 1.05s cubic-bezier(.55,.05,.25,1) .85s both}
+  .cx-ld-cv b{position:absolute;left:22px;bottom:26px;width:64px;height:4px;border-radius:2px;background:#ff963f;box-shadow:0 10px 0 rgba(255,255,255,.18),0 20px 0 rgba(255,255,255,.12)}
+  /* ข้อความ */
+  .cx-ld-t{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font:600 24px/1.3 var(--serif);color:var(--tx);letter-spacing:-.005em;animation:ldTxt .7s cubic-bezier(.2,.8,.2,1) 2.4s both}
+  .cx-ld-t::before{content:"";display:block;width:36px;height:2px;margin:0 auto 12px;border-radius:2px;background:var(--or)}
+  .cx-ld.is-off *,.cx-ld.is-off{animation-play-state:paused!important}
+}
+@keyframes ldIn{from{opacity:0;transform:translateY(26px) scale(.96)}}
+@keyframes ldOpen{from{transform:translateZ(16px) rotateY(0deg)}}
+@keyframes ldRise{from{transform:translateZ(14px);opacity:0}}
+@keyframes ldGlowIn{from{opacity:0}}
+@keyframes ldSeal{from{opacity:0;transform:rotate(-12deg) scale(1.7)}}
+@keyframes ldTxt{from{opacity:0;transform:translateY(10px)}}
+@keyframes ldFloat{to{transform:translateY(-12px)}}
+@keyframes ldPulse{to{opacity:.72}}
+@keyframes ldAmb{to{opacity:.8}}
+@keyframes ldSheen{0%{transform:translateX(-160%) skewX(-12deg)}35%,100%{transform:translateX(360%) skewX(-12deg)}}
+@media (min-width:1024px){
+  .cx-home .cx-hero{overflow-x:clip;overflow-y:visible}
+  .cx-ld-fl{top:50%}
+  .cx-ld-st{transform:rotateX(57deg) rotateZ(-36deg) scale3d(.86,.86,.86)}
+  .cx-ld-cv{transform:translateZ(14px) rotateY(-168deg)}
+  @keyframes ldOpen{from{transform:translateZ(16px) rotateY(0deg)}}
+}
+@media (min-width:1024px) and (max-width:1279px){.cx-ld-st{transform:rotateX(57deg) rotateZ(-36deg) scale3d(.74,.74,.74)}.cx-ld{height:400px}}
