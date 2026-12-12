@@ -9,6 +9,17 @@
   (function () {
     var lastIn = 0, prog = 0, boot = Date.now(), held = false, anchorY = window.scrollY;
     function act() { lastIn = Date.now(); }
+    // โหมดตรวจ: เปิด /calc/?dbg=1 → กล่องมุมจอบอกทุกการเลื่อนว่ามาจากอะไร (ถ่ายรูปส่งให้ผู้ดูแล)
+    var dbg = /[?&]dbg=1/.test(location.search), dl = [], dbox = null, t0 = Date.now();
+    function log(m) { if (!dbg) return; dl.push(((Date.now() - t0) / 1000).toFixed(1) + 's ' + m); if (dl.length > 16) dl.shift(); if (!dbox) { dbox = document.createElement('pre'); dbox.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;margin:0;padding:8px 10px;max-width:46vw;font:12px/1.35 monospace;color:#0f0;background:rgba(0,0,0,.85);border:1px solid #0f0;border-radius:8px;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(dbox); } dbox.textContent = 'calc v69 · dbg\n' + dl.join('\n'); }
+    if (dbg) {
+      window.addEventListener('wheel', function (e) { log('wheel dy=' + Math.round(e.deltaY) + ' dx=' + Math.round(e.deltaX) + ' mode=' + e.deltaMode + (e.ctrlKey ? ' ctrl' : '')); }, { passive: true, capture: true });
+      window.addEventListener('keydown', function (e) { log('key ' + e.key); }, true);
+      window.addEventListener('pointerdown', function (e) { log('pointerdown ' + e.pointerType + ' ' + ((e.target && e.target.className) || e.target.tagName || '')); }, true);
+      window.addEventListener('focusin', function (e) { log('focus ' + (e.target.tagName || '') + ' ' + (e.target.className || '')); }, true);
+      window.addEventListener('hashchange', function () { log('hash ' + location.hash); });
+      var ly = window.scrollY; window.addEventListener('scroll', function () { var y = Math.round(window.scrollY); if (Math.abs(y - ly) > 40) { log('scroll ' + ly + '→' + y + (Date.now() - lastIn < 1200 ? ' (หลังผู้ใช้ทำ ' + (Date.now() - lastIn) + 'ms)' : ' (ไม่มีการกด/เลื่อน)') + (held ? ' held' : '')); ly = y; } }, { passive: true });
+    }
     ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, act, { passive: true, capture: true }); });
     window.addEventListener('pointerdown', function () { held = true; }, true);
     window.addEventListener('pointerup', function () { held = false; act(); }, true);
@@ -21,6 +32,7 @@
       var ok = held || now - lastIn < 1200 || now - prog < 1500 || now - boot < 2000 || document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && now - lastIn < 3000;
       if (ok || y >= anchorY - 160) { if (ok || y > anchorY) anchorY = y; return; }
       if (window.console) console.info('[calc] กันหน้าเด้งขึ้นเอง', Math.round(anchorY), '→', Math.round(y));
+      log('กันเด้ง ' + Math.round(anchorY) + '→' + Math.round(y));
       sto.call(window, { top: anchorY, behavior: 'instant' });
     }, { passive: true });
   })();
