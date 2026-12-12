@@ -2152,3 +2152,58 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
 /* กันเด้งกลับหน้าแรก: ทัชแพด/เมาส์ที่ไถเฉียงแนวนอน ทำให้ Edge/Chrome สั่ง "ย้อนกลับ" (swipe back) → หน้านี้ใช้ #ลิงก์ เลยเด้งไปหน้าแรกของเครื่องคำนวณ */
 html,body{overscroll-behavior-x:none}
 .cx-ex-track,.cx-cat-g{overscroll-behavior-x:contain}
+
+/* ===== ช่องผลลัพธ์ (คอม) v2: ภาพใบผลคำนวณใหม่ · วงความคืบหน้า · โทนทองพรีเมียม · ระยะกระชับ ===== */
+@media (min-width:1024px){
+  .cx-idle.cx-idle{padding:20px 20px 18px;border-color:rgba(232,201,140,.16);background:radial-gradient(90% 50% at 100% 0,rgba(232,201,140,.08),transparent 60%),linear-gradient(180deg,#131c40,#0e1532);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 50px -32px rgba(0,0,0,.9)}
+  .cx-idle-top{padding-bottom:12px;margin-bottom:14px;border-bottom-color:rgba(232,201,140,.14)}
+  .cx-idle-lbl{color:#e8c98c;letter-spacing:.02em}
+  .cx-idle-hero{grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px}
+  .cx-idle-art{position:relative;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#18224a,#0c1330);border:1px solid rgba(232,201,140,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .cx-idle-art svg{position:absolute;inset:0;width:100%;height:100%}
+  .cx-idle-art .ia-stk{position:absolute;left:4%;top:5%;width:21%;transform:rotate(-10deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));animation:iaBob 4s ease-in-out infinite}
+  .cx-idle-art .ia-stk .cx-stk{width:100%!important;height:auto!important;display:block}
+  .ia-amt{animation:iaAmt 2.2s ease-in-out infinite}
+  .ia-seal{animation:iaSeal 5s ease-in-out infinite;transform-box:fill-box}
+  .ia-sp{animation:iaSp 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+  .ia-sp.s2{animation-delay:.9s}.ia-sp.s3{animation-delay:1.6s}
+  @keyframes iaBob{50%{transform:rotate(-6deg) translateY(-4px)}}
+  @keyframes iaAmt{50%{fill-opacity:.07}}
+  @keyframes iaSp{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+  @keyframes iaSeal{0%,100%{opacity:1}50%{opacity:.88}}
+  .cx-idle-h b{font-size:21px}
+  .cx-idle-h small{font-size:13.5px;line-height:1.6}
+  .cx-idle-pg{display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(150,170,225,.12)}
+  .cx-idle-pg:empty{display:none}
+  .cx-idle-pg svg{flex:none;width:40px;height:40px;transform:rotate(-90deg)}
+  .cx-idle-pg circle{fill:none;stroke:rgba(150,170,225,.16);stroke-width:4}
+  .cx-idle-pg circle.on{stroke:#e8c98c;stroke-linecap:round;transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1)}
+  .cx-idle-pg.is-ok circle.on{stroke:#62d6a3}
+  .cx-idle-pg>b{margin-left:-46px;width:40px;text-align:center;font:700 13px/1 var(--ui);color:var(--tx)}
+  .cx-idle-pg>b small{font-size:10px;color:var(--mu);font-weight:600}
+  .cx-idle-pg>span{display:flex;flex-direction:column;gap:2px;margin-left:6px}
+  .cx-idle-pg strong{font-size:13.5px;color:var(--tx)}
+  .cx-idle-pg>span small{font-size:12px;color:var(--mu)}
+  .cx-idle-t{margin:16px 0 6px;font-size:13px;color:#e8c98c}
+  .cx-idle-need{gap:2px}
+  .cx-idle-need button{padding:6px 8px;gap:9px}
+  .cx-idle-need b{font-size:13px}
+  .cx-idle-need small{font-size:12px;line-height:1.5}
+  .cx-idle-need i{width:18px;height:18px;font-size:10px}
+  .cx-idle-need li.is-cur button{background:linear-gradient(90deg,rgba(232,201,140,.13),rgba(232,201,140,.03));border-color:rgba(232,201,140,.38)}
+  .cx-idle-need li.is-cur i{border-color:#e8c98c;color:#f3dcaa;box-shadow:0 0 0 3px rgba(232,201,140,.15)}
+  .cx-idle-need em{border-top-color:rgba(232,201,140,.25)}
+  .cx-idle-need em u{color:#e8c98c}
+  .cx-idle-get{gap:6px}
+  .cx-idle-get li{padding:9px 11px!important;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border-color:rgba(150,170,225,.12)}
+  .cx-idle-get svg{background:#e8c98c}
+  .cx-idle-docs ul{gap:5px}
+  .cx-idle-docs li{padding:7px 10px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(150,170,225,.08)}
+  .cx-idle-docs .cx-stk{width:20px;height:20px}
+  /* ตัวเลือกซ้าย: ข้อที่เลือก (มีคำอธิบาย) กว้างเต็มแถว ข้ออื่นไม่ยืดตาม */
+  .cx-f-choice .cx-opts{grid-auto-flow:row dense;align-items:start}
+  .cx-f-choice .cx-opts>.cx-opt:has(input:checked){grid-column:1/-1}
+}
+@media (min-width:1024px) and (prefers-reduced-motion:reduce){.ia-amt,.ia-seal,.ia-sp,.cx-idle-art .ia-stk{animation:none}}
+
+@media (min-width:1024px){.cx-idle-art svg text{stroke:none!important;paint-order:normal}.cx-idle-art svg [stroke-dasharray]{stroke:#fff6de}.cx-idle-art svg g[fill=none]{stroke:#e8c98c}}

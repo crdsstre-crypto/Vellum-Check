@@ -11,7 +11,7 @@
     function act() { lastIn = Date.now(); }
     // โหมดตรวจ: เปิด /calc/?dbg=1 → กล่องมุมจอบอกทุกการเลื่อนว่ามาจากอะไร (ถ่ายรูปส่งให้ผู้ดูแล)
     var dbg = /[?&]dbg=1/.test(location.search), dl = [], dbox = null, t0 = Date.now();
-    function log(m) { if (!dbg) return; dl.push(((Date.now() - t0) / 1000).toFixed(1) + 's ' + m); if (dl.length > 16) dl.shift(); if (!dbox) { dbox = document.createElement('pre'); dbox.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;margin:0;padding:8px 10px;max-width:46vw;font:12px/1.35 monospace;color:#0f0;background:rgba(0,0,0,.85);border:1px solid #0f0;border-radius:8px;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(dbox); } dbox.textContent = 'calc v73 · dbg\n' + dl.join('\n'); }
+    function log(m) { if (!dbg) return; dl.push(((Date.now() - t0) / 1000).toFixed(1) + 's ' + m); if (dl.length > 16) dl.shift(); if (!dbox) { dbox = document.createElement('pre'); dbox.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;margin:0;padding:8px 10px;max-width:46vw;font:12px/1.35 monospace;color:#0f0;background:rgba(0,0,0,.85);border:1px solid #0f0;border-radius:8px;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(dbox); } dbox.textContent = 'calc v74 · dbg\n' + dl.join('\n'); }
     if (dbg) {
       window.addEventListener('wheel', function (e) { log('wheel dy=' + Math.round(e.deltaY) + ' dx=' + Math.round(e.deltaX) + ' mode=' + e.deltaMode + (e.ctrlKey ? ' ctrl' : '')); }, { passive: true, capture: true });
       window.addEventListener('keydown', function (e) { log('key ' + e.key); }, true);
@@ -927,6 +927,10 @@
   var GET = [['ยอดเงินตามกฎหมาย', 'ตัวเลขที่ควรได้หรือต้องจ่าย เอาไปคุยกับอีกฝ่ายได้ทันที'], ['วิธีคิดทีละขั้น', 'ทุกตัวเลขมาจากไหน ตรวจตามได้ และคัดลอกไปแนบได้'], ['มาตราที่รองรับ', 'ตัวบทย่อจากฉบับกฤษฎีกา พร้อมลิงก์อ่านฉบับเต็ม'], ['ทำอะไรต่อ และติดต่อใคร', 'ขั้นตอนถัดไป และหน่วยงานที่ช่วยได้']];
   var idleK = null, needVis = [], needOk = null;
   function paintNeed() {
+    var pg = app.querySelector('[data-pg]');
+    if (pg && needOk) { var tot = needVis.length, dn = needVis.filter(needOk).length, C = 2 * Math.PI * 17;
+      pg.innerHTML = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17"/><circle class="on" cx="22" cy="22" r="17" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - (tot ? dn / tot : 0))).toFixed(1) + '"/></svg><b>' + dn + '<small>/' + tot + '</small></b><span><strong>' + (dn >= tot ? 'ข้อมูลครบแล้ว' : 'กรอกแล้ว ' + dn + ' จาก ' + tot + ' ช่อง') + '</strong><small>' + (dn >= tot ? 'กด “คำนวณ” ทางซ้ายได้เลย' : 'เหลืออีก ' + (tot - dn) + ' ช่อง แล้วกด “คำนวณ”') + '</small></span>';
+      pg.classList.toggle('is-ok', dn >= tot); }
     var nd = app.querySelector('[data-need]'); if (!nd) return;
     var t = tool(state.id);
     nd.innerHTML = needVis.map(function (f, i) {
@@ -936,12 +940,36 @@
     }).join('');
   }
   var IDLE_PIC = { severance: 'timeline', notice: 'notice', overtime: 'hours', incomeTax: 'taxflow', interest: 'loan', withholding: 'invoice', debt: 'payments', courtFee: 'claim' };
+  var IDLE_HUE = { severance: 28, notice: 205, overtime: 265, incomeTax: 160, withholding: 330, interest: 45, debt: 190, courtFee: 12 };
+  // ภาพช่องผลลัพธ์ (วาดเอง ไม่ใช้ภาพ AI): ใบผลคำนวณ + ตราประทับมาตราจริงของเครื่องมือ + สติกเกอร์เครื่องมือ · ยอดเงินเป็นแถบเบลอ ไม่มีตัวเลขปลอม
+  function idleArt(t) {
+    var xe = EXAMPLES.filter(function (e) { return e.tool === t.id; })[0], no = '', lb = 'มาตรา';
+    if (xe) { try { var r = E.run(xe.tool, xe.inp), k = r.sec && r.sec[0]; if (k && R.SEC[k]) { var sn = R.SEC[k].no; if (/^\d/.test(sn)) no = sn.split(' ')[0]; else if (/^ตาราง\s?\S+/.test(sn)) { lb = 'ตาราง'; no = sn.replace(/^ตาราง\s?/, '').split(' ')[0]; } } } catch (e) {} }
+    var rows = [0, 1, 2].map(function (i) { var y = 128 + i * 15; return '<rect x="74" y="' + y + '" width="' + [96, 78, 88][i] + '" height="5" rx="2.5" fill="#2a2112" fill-opacity=".14"/><rect x="' + (186 - [26, 34, 22][i]) + '" y="' + y + '" width="' + [26, 34, 22][i] + '" height="5" rx="2.5" fill="#2a2112" fill-opacity=".22"/>'; }).join('');
+    return '<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" style="stroke:none">' +
+      '<defs><radialGradient id="ia-g" cx="50%" cy="40%" r="65%"><stop offset="0" style="stop-color:hsl(var(--h) 90% 62%);stop-opacity:.3"/><stop offset="1" style="stop-color:hsl(var(--h) 90% 62%);stop-opacity:0"/></radialGradient>' +
+      '<linearGradient id="ia-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f1e4c6"/></linearGradient>' +
+      '<linearGradient id="ia-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#c8862e"/></linearGradient></defs>' +
+      '<rect width="300" height="200" fill="url(#ia-g)"/>' +
+      '<g fill="none" stroke="#e8c98c" stroke-opacity=".12"><circle cx="150" cy="100" r="70"/><circle cx="150" cy="100" r="92"/></g>' +
+      '<g transform="rotate(6 205 100)"><rect x="118" y="34" width="150" height="132" rx="12" fill="#1a2550" stroke="#8fa3e0" stroke-opacity=".28"/><rect x="134" y="54" width="70" height="5" rx="2.5" fill="#8fa3e0" fill-opacity=".3"/><rect x="134" y="68" width="110" height="5" rx="2.5" fill="#8fa3e0" fill-opacity=".18"/><rect x="134" y="80" width="92" height="5" rx="2.5" fill="#8fa3e0" fill-opacity=".18"/></g>' +
+      '<g transform="rotate(-4 130 105)"><path d="M58 28h144a10 10 0 0 1 10 10v128l-9-6-9 6-9-6-9 6-9-6-9 6-9-6-9 6-9-6-9 6-9-6-9 6-9-6-9 6-9-6-9 6V38a10 10 0 0 1 10-10z" fill="url(#ia-p)" stroke="#fff" stroke-opacity=".6"/>' +
+      '<rect x="120" y="44" width="62" height="6" rx="3" fill="#9a7a3c" fill-opacity=".55"/><rect x="120" y="56" width="40" height="4" rx="2" fill="#9a7a3c" fill-opacity=".3"/>' +
+      '<text x="74" y="96" font-family="IBM Plex Sans Thai,sans-serif" font-size="26" font-weight="700" fill="#2a2112">฿</text>' +
+      '<rect class="ia-amt" x="96" y="76" width="88" height="22" rx="7" fill="#2a2112" fill-opacity=".16"/>' +
+      '<rect x="74" y="108" width="112" height="1.5" fill="#2a2112" fill-opacity=".14"/>' + rows + '</g>' +
+      '<g class="ia-seal" transform="translate(196 128) rotate(-12)"><circle r="26" fill="url(#ia-s)"/><circle r="21" fill="none" stroke="#fff6de" stroke-opacity=".7" stroke-dasharray="2 3"/>' +
+      '<text y="-4" text-anchor="middle" font-family="IBM Plex Sans Thai,sans-serif" font-size="8" font-weight="600" fill="#4a2c08">' + (no ? lb : 'กฎหมาย') + '</text><text y="10" text-anchor="middle" font-family="IBM Plex Sans Thai,sans-serif" font-size="' + (no.length > 4 ? 11 : 14) + '" font-weight="700" fill="#3a2206">' + esc(no || '§') + '</text></g>' +
+      '<g fill="#ffe7a8"><path class="ia-sp" d="M246 40l2.5 6.5L255 49l-6.5 2.5L246 58l-2.5-6.5L237 49l6.5-2.5z"/><path class="ia-sp s2" d="M40 150l1.8 4.7 4.7 1.8-4.7 1.8L40 163l-1.8-4.7-4.7-1.8 4.7-1.8z"/><circle class="ia-sp s3" cx="262" cy="160" r="2.4"/></g>' +
+      '</svg><span class="ia-stk">' + stk(t.id) + '</span>';
+  }
   function idleHtml(t) {
     var n = R.next && R.next[t.id], docs = n && n.docs ? n.docs.slice(0, 5) : [], pics = window.VCGuidePics || {}, pic = pics[IDLE_PIC[t.id]];
     var CK = svg('<path d="M5 12.5l4 4L19 7"/>');
     return '<aside class="cx-idle" aria-label="ผลลัพธ์จะแสดงตรงนี้"><div class="cx-idle-top"><span class="cx-idle-lbl">ผลการคำนวณ</span><span class="cx-idle-st"><i></i>รอข้อมูล</span></div>' +
-      '<div class="cx-idle-hero">' + (pic ? '<div class="cx-idle-pic" aria-hidden="true">' + pic + '</div>' : '<div class="cx-idle-pic is-stk" aria-hidden="true">' + stk(t.id) + '</div>') +
+      '<div class="cx-idle-hero"><div class="cx-idle-art" aria-hidden="true" style="--h:' + (IDLE_HUE[t.id] || 24) + '">' + idleArt(t) + '</div>' +
       '<div class="cx-idle-h"><b>ผลลัพธ์จะแสดงตรงนี้</b><small>กรอกข้อมูลทางซ้ายให้ครบ แล้วกด “คำนวณ” ระบบจะคิดให้ทีละขั้นพร้อมมาตราที่รองรับ</small></div></div>' +
+      '<div class="cx-idle-pg" data-pg></div>' +
       '<div class="cx-idle-cols"><div><p class="cx-idle-t">ต้องกรอก <small>แตะเพื่อไปที่ช่อง</small></p><ul class="cx-idle-need" data-need></ul></div>' +
       '<div><p class="cx-idle-t">หลังกดคำนวณ คุณจะเห็น</p><ul class="cx-idle-get">' + GET.map(function (x) { return '<li>' + CK + '<span><b>' + x[0] + '</b><small>' + x[1] + '</small></span></li>'; }).join('') + '</ul></div></div>' +
       (docs.length ? '<div class="cx-idle-docs"><p class="cx-idle-t">ระหว่างนี้ เตรียมเอกสารไว้ได้เลย <small>และแต่ละอย่างใช้ทำอะไร</small></p><ul>' + docs.map(function (d) { return '<li>' + stk('g-info') + '<span><b>' + esc(d) + '</b>' + (DOC_WHY[d] ? '<small>' + esc(DOC_WHY[d]) + '</small>' : '') + '</span></li>'; }).join('') + '</ul></div>' : '') +
