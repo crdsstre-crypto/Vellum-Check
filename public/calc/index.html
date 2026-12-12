@@ -8,11 +8,12 @@
 <meta name="theme-color" content="#0d1530">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Taviraj:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/calc/calc.css?v=40">
+<link rel="stylesheet" href="/calc/calc.css?v=42">
 </head>
 <body>
 <header class="cx-top">
   <a class="cx-brand" href="/" aria-label="กลับหน้าแรก Vellum"><span class="cx-v">V</span><span>Vellum</span></a>
+  <nav class="cx-crumb" id="cxCrumb" aria-label="ตำแหน่งในหน้า" hidden></nav><span class="cx-svst" id="cxSvst" hidden></span>
   <button type="button" class="cx-hist-b" id="cxHistBtn" aria-label="ประวัติการคำนวณ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></svg><span>ประวัติ</span><i id="cxHistN" hidden></i></button>
 </header>
 <main id="cxApp" class="cx-app" aria-live="polite"></main>
@@ -23,6 +24,6 @@
 <script src="/calc/rules.js?v=6"></script>
 <script src="/calc/engine.js?v=3"></script>
 <script src="/calc/guide.js?v=3"></script>
-<script src="/calc/calc.js?v=30"></script>
+<script src="/calc/calc.js?v=32"></script>
 </body>
 </html>

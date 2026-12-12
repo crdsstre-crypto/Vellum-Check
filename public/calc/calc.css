@@ -1035,3 +1035,121 @@ html.vc-cool .cx-head-s1{animation:none}
 }
 @media (min-width:1280px){.cx-app:has(.cx-form){grid-template-columns:minmax(0,460px) minmax(0,1fr);column-gap:32px}}
 @media (prefers-reduced-motion:reduce){.cx-idle-ghost::after{animation:none;display:none}}
+
+/* ===== Workspace v1 (คอม/โน้ตบุ๊ก) · กรมท่าเข้ม + ส้มเฉพาะจุดสำคัญ ===== */
+:root{--bg:#0b1127;--s1:#121c38;--s2:#192442;--tx:#f5f6fc;--tx2:#a7b3ce;--or:#ff963f}
+.cx-acts{display:grid;grid-template-columns:1fr 1fr}
+@media (min-width:560px){.cx-acts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cx-act{transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s}
+
+/* แถบบน: เส้นทาง + สถานะบันทึก */
+.cx-crumb,.cx-svst{display:none}
+@media (min-width:1024px){
+  .cx-top{padding-left:24px;padding-right:24px;gap:18px}
+  .cx-brand{flex:none}
+  .cx-crumb:not([hidden]){display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding-left:18px;margin-left:2px;border-left:1px solid var(--line);font-size:14px;color:var(--mu);white-space:nowrap}
+  .cx-crumb a{color:var(--tx2);text-decoration:none;border-radius:6px;transition:color .2s}
+  .cx-crumb a:hover{color:var(--tx)}
+  .cx-crumb i{font-style:normal;opacity:.5}
+  .cx-crumb b{color:var(--tx);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+  .cx-svst:not([hidden]){display:inline-flex;align-items:center;gap:6px;flex:none;height:30px;padding:0 11px;border-radius:99px;font-size:12.5px;color:var(--mu);background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .cx-svst svg{width:14px;height:14px}
+  .cx-svst.is-ok{color:var(--ok);border-color:rgba(98,214,163,.3);background:rgba(98,214,163,.08)}
+  .cx-hist-b{transition:border-color .2s,background .2s,transform .2s}
+  .cx-hist-b:hover{border-color:rgba(255,150,63,.5);background:var(--s2);transform:translateY(-1px)}
+}
+
+/* ตัวบอกขั้น (คอม) */
+.cx-segs{display:none}
+@media (min-width:1024px){
+  .cx-segs{grid-column:1/-1;display:flex;align-items:center;list-style:none;margin:10px 0 2px;padding:0}
+  .cx-segs li{display:flex;align-items:center;flex:1}
+  .cx-segs li:last-child{flex:none}
+  .cx-segs li:not(:last-child)::after{content:"";flex:1;height:2px;margin:0 6px;border-radius:2px;background:rgba(150,170,225,.16);transition:background .3s}
+  .cx-segs li.is-done:not(:last-child)::after{background:linear-gradient(90deg,var(--ok),rgba(98,214,163,.4))}
+  .cx-segs button{display:grid;place-items:center;width:26px;height:26px;padding:0;border-radius:50%;border:1.5px solid rgba(150,170,225,.3);background:var(--s1);color:var(--mu);font:600 12px/1 var(--ui);transition:transform .2s,border-color .2s,background .2s,color .2s,box-shadow .2s}
+  .cx-segs button:hover{transform:translateY(-1px);border-color:var(--or)}
+  .cx-segs .is-done button{border-color:transparent;background:rgba(98,214,163,.18);color:var(--ok)}
+  .cx-segs .is-cur button{border-color:var(--or);color:var(--or);box-shadow:0 0 0 4px rgba(255,150,63,.14)}
+  .cx-segs~.cx-prog{height:3px;margin-top:10px}
+}
+
+/* แยก 2 พื้นที่ทำงาน 44 / 56 */
+@media (min-width:1024px){
+  .cx-app:has(.cx-form){grid-template-columns:minmax(0,44fr) minmax(0,56fr);column-gap:28px}
+  .cx-form{padding:20px 20px 16px;border-radius:22px;background:var(--s1);border:1px solid rgba(150,170,225,.12);box-shadow:0 24px 50px -36px rgba(0,0,0,.8)}
+  .cx-form-fields>.cx-f{padding:16px 0;margin:0;border-top:1px solid rgba(150,170,225,.09)}
+  .cx-form-fields>.cx-f:first-child{border-top:0;padding-top:4px}
+  .cx-app:has(.cx-form) .cx-out{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;border-radius:22px;scrollbar-width:thin;scrollbar-color:rgba(150,170,225,.25) transparent}
+  .cx-app:has(.cx-form) .cx-out::-webkit-scrollbar{width:8px}
+  .cx-app:has(.cx-form) .cx-out::-webkit-scrollbar-thumb{background:rgba(150,170,225,.22);border-radius:8px}
+  .cx-out .cx-res{margin-top:0;padding:18px;border-radius:22px;background:var(--s1);border:1px solid rgba(150,170,225,.12)}
+  .cx-out .cx-res>*{animation:cxWsIn .42s cubic-bezier(.2,.8,.2,1) both}
+  .cx-out .cx-res>:nth-child(2){animation-delay:.06s}.cx-out .cx-res>:nth-child(3){animation-delay:.12s}.cx-out .cx-res>:nth-child(4){animation-delay:.18s}.cx-out .cx-res>:nth-child(n+5){animation-delay:.22s}
+  .cx-out .cx-sum{padding:22px 22px 18px;border-radius:18px}
+  .cx-out .cx-amt{font-size:56px}
+  .cx-out .cx-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+  .cx-out .cx-parts li{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(150,170,225,.12)}
+  .cx-out .cx-parts li b{font-size:17px}
+  .cx-out .cx-need{margin:0}
+  .cx-idle{position:static;padding:22px;border:1px solid rgba(150,170,225,.12);border-style:solid;background:radial-gradient(520px 260px at 100% 0,rgba(255,150,63,.08),transparent 70%),var(--s1)}
+}
+@keyframes cxWsIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ช่องผลลัพธ์ตอนยังไม่คำนวณ: ไม่มีตัวเลขปลอม */
+@media (min-width:1024px){
+  .cx-idle-ghost{display:none}
+  .cx-idle-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgba(150,170,225,.1)}
+  .cx-idle-lbl{font-size:13px;font-weight:600;color:var(--tx2)}
+  .cx-idle-st{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mu)}
+  .cx-idle-st i{width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 0 3px rgba(255,150,63,.18);animation:cxWsDot 1.8s ease-in-out 3}
+  @keyframes cxWsDot{50%{opacity:.35}}
+  .cx-idle-hero{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;align-items:center}
+  .cx-idle-pic{border-radius:16px;overflow:hidden;background:rgba(7,12,34,.6);border:1px solid rgba(150,170,225,.1)}
+  .cx-idle-pic svg{display:block;width:100%;height:auto;stroke:none}
+  .cx-idle-pic.is-stk{display:grid;place-items:center;aspect-ratio:1}.cx-idle-pic.is-stk .cx-stk{width:84px;height:84px}
+  .cx-idle-h b{display:block;font:600 22px/1.3 var(--serif);color:var(--tx)}
+  .cx-idle-h small{display:block;margin-top:6px;font-size:14px;line-height:1.65;color:var(--tx2)}
+  .cx-idle-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+  .cx-idle-t{margin:18px 0 8px;color:var(--tx);font-size:13.5px;font-weight:600}
+  .cx-idle-need{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .cx-idle-need li{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--tx2);line-height:1.45;transition:color .25s}
+  .cx-idle-need i{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(150,170,225,.35);transition:background .25s,border-color .25s}
+  .cx-idle-need li.is-done{color:var(--mu);text-decoration:line-through;text-decoration-color:rgba(150,170,225,.4)}
+  .cx-idle-need li.is-done i{border-color:transparent;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.2 6.8 10.7 11.8 5.4' fill='none' stroke='%230b1127' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+  .cx-idle-get{grid-template-columns:1fr}
+  .cx-idle-get li{padding:8px 11px}
+}
+
+/* ไมโครอินเทอร์แอกชัน 180–300ms */
+@media (hover:hover){
+  .cx-act:hover{transform:translateY(-1px);border-color:rgba(255,150,63,.45);background:rgba(255,150,63,.08)}
+  .cx-form .cx-calc{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+  .cx-form .cx-calc:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(255,150,63,.6)}
+  .cx-opt{transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+  .cx-opt:hover{transform:translateY(-1px);box-shadow:0 10px 22px -16px rgba(0,0,0,.9)}
+  .cx-sec{transition:border-color .2s,transform .2s}
+}
+.cx-in{transition:border-color .22s,box-shadow .22s}
+
+/* วันที่: ใช้ปฏิทินโทนมืด + แสดงวันแบบไทยเมื่อไม่ได้พิมพ์อยู่ */
+.cx-in.is-date input{color-scheme:dark}
+@media (pointer:fine){
+  .cx-in.is-date{position:relative}
+  .cx-in.is-date:not(:focus-within) input{color:transparent}
+  .cx-in.is-date:not(:focus-within) .cx-dshow{position:absolute;left:58px;right:44px;top:50%;transform:translateY(-50%);display:block;pointer-events:none;font:500 17px var(--ui);color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cx-in.is-date:not(:focus-within) .cx-dshow.is-empty{color:#6b77a3;font-weight:400;font-size:15.5px}
+}
+
+/* พิมพ์ / บันทึกเป็น PDF: เฉพาะผลลัพธ์ */
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff!important;color:#111!important}
+  .cx-top,.cx-back,.cx-jr,.cx-form,.cx-head-art,.cx-acts,.cx-wi,.cx-ask,.cx-cmpbar,.cx-aib,.cx-sheet,.cx-toast,.cx-jnext,button,.cx-secl{display:none!important}
+  .cx-app{display:block!important;max-width:none!important;padding:0!important}
+  .cx-head,.cx-out,.cx-res,.cx-sum,.cx-blk,.cx-sec{position:static!important;max-height:none!important;overflow:visible!important;background:none!important;border-color:#ccc!important;box-shadow:none!important;color:#111!important;animation:none!important}
+  .cx-head *,.cx-res *{color:#111!important;-webkit-text-fill-color:#111!important;background:none!important;box-shadow:none!important}
+  .cx-sec:not([open]) .cx-sect{display:block}
+  .cx-blk,.cx-sec{break-inside:avoid}
+}
+@media (min-width:1024px){.cx-idle-h{display:block}.cx-segs svg{width:13px;height:13px;stroke-width:3}}
