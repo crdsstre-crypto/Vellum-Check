@@ -26,6 +26,13 @@ function quota(req, user) {
   return { key, lim, n, left: Math.max(0, lim - n), take() { used.set(key, n + 1); return Math.max(0, lim - n - 1); } };
 }
 
+/* ---------- แคชผล AI: ข้อความเดิม/คำถามเดิม ใช้ผลเดิม ไม่เรียก AI ซ้ำ ไม่หักโควตา (ประหยัดค่า AI) ---------- */
+import { createHash } from 'node:crypto';
+const CACHE_MAX = 800, CACHE_TTL = 7 * 24 * 3600e3, cache = new Map();
+const ckey = (...a) => createHash('sha256').update(a.join('\u0000')).digest('hex');
+function cget(k) { const e = cache.get(k); if (!e) return null; if (Date.now() - e.at > CACHE_TTL) { cache.delete(k); return null; } cache.delete(k); cache.set(k, e); return e.v; }
+function cset(k, v) { cache.set(k, { v, at: Date.now() }); while (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value); }
+
 /* ---------- สคีมาเครื่องมือจาก rules.js (ใช้ทั้งเขียนคำสั่ง AI และตรวจคำตอบ) ---------- */
 const TOOLS = RULES.tools.map(t => ({
   id: t.id, name: t.name,
@@ -139,12 +146,15 @@ export function mountCalc(app, { getUserFromRequest }) {
     if (text.length < 8) return res.status(400).json({ error: 'เล่าสถานการณ์ให้ละเอียดขึ้นอีกนิด เช่น เงินเดือน ระยะเวลาทำงาน และเกิดอะไรขึ้น' });
     if (text.length > MAX_TEXT) return res.status(400).json({ error: `ข้อความยาวเกิน ${MAX_TEXT} ตัวอักษร ย่อให้สั้นลง` });
     const u = await user(req), q = quota(req, u);
+    const pk = ckey('parse', text.replace(/\s+/g, ' ')), hit = cget(pk);
+    if (hit) return res.json({ ...hit, cached: true, left: q.left });
     if (q.left <= 0) return res.status(429).json({ error: `ใช้ AI ครบ ${q.lim} ครั้งของวันนี้แล้ว พรุ่งนี้ใช้ได้อีก${u ? '' : ' (เข้าสู่ระบบเพื่อได้วันละ ' + LIMIT_USER + ' ครั้ง)'} · ยังกรอกเองในเครื่องคำนวณได้ตามปกติ`, left: 0 });
     try {
       const raw = await callAI(PARSE_SYSTEM, `<ข้อความ>\n${text}\n</ข้อความ>`, 900, PARSE_TOOL);
       const parsed = cleanParse(raw, text);
       if (!parsed.tool) console.warn('[calc] parse no tool:', typeof raw === 'object' ? JSON.stringify(raw).slice(0, 300) : String(raw).slice(0, 300));
       const left = q.take();
+      if (parsed.tool) cset(pk, parsed);
       res.json({ ...parsed, left });
     } catch (err) {
       console.error('[calc] parse failed:', err.message);
@@ -159,11 +169,14 @@ export function mountCalc(app, { getUserFromRequest }) {
     if (question.length > MAX_Q) return res.status(400).json({ error: `คำถามยาวเกิน ${MAX_Q} ตัวอักษร` });
     if (ctx.length < 20) return res.status(400).json({ error: 'คำนวณผลก่อน แล้วค่อยถาม AI' });
     const u = await user(req), q = quota(req, u);
+    const ak = ckey('ask', question.replace(/\s+/g, ' '), ctx), ahit = cget(ak);
+    if (ahit) return res.json({ answer: ahit, cached: true, left: q.left });
     if (q.left <= 0) return res.status(429).json({ error: `ใช้ AI ครบ ${q.lim} ครั้งของวันนี้แล้ว พรุ่งนี้ใช้ได้อีก`, left: 0 });
     try {
       const answer = await callAI(ASK_SYSTEM, `<ผลคำนวณ>\n${ctx}\n</ผลคำนวณ>\n<คำถาม>\n${question}\n</คำถาม>`, 900);
       if (!answer) throw new Error('empty');
-      res.json({ answer: answer.slice(0, 2500), left: q.take() });
+      const ans = answer.slice(0, 2500); cset(ak, ans);
+      res.json({ answer: ans, left: q.take() });
     } catch (err) {
       console.error('[calc] ask failed:', err.message);
       res.status(502).json({ error: 'AI ไม่ตอบในตอนนี้ ลองใหม่อีกครั้ง (ไม่ถูกหักโควตา)', code: aiCode(err) });

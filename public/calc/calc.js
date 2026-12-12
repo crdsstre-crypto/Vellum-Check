@@ -602,6 +602,21 @@
     return fetch('/api/calc/' + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) } : { credentials: 'same-origin' })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error((j.error || 'ระบบ AI ไม่พร้อมในตอนนี้ ลองใหม่ภายหลัง') + (j.code ? ' · รหัส ' + j.code : '')); e.left = j.left; throw e; } return j; }); });
   }
+  // คำตอบสำเร็จรูปของข้อความตัวอย่าง (ปุ่ม "ลองตัวอย่าง"): ไม่เรียก AI ไม่หักโควตา · ค่าทุกช่องคัดจากข้อความตัวอย่างตรงตัว
+  var AI_FIXED = {
+    'ได้เงินเดือน 18,000 บาท ทำงานมา 4 ปี เพิ่งถูกเลิกจ้างโดยไม่มีความผิด ได้ค่าชดเชยเท่าไร': { tool: 'severance',
+      fields: { reason: 'dismissed', wageType: 'monthly', wage: '18000', tMode: 'length', years: '4' },
+      quotes: { reason: 'ถูกเลิกจ้างโดยไม่มีความผิด', wageType: 'ได้เงินเดือน 18,000 บาท', wage: '18,000 บาท', tMode: 'ทำงานมา 4 ปี', years: 'ทำงานมา 4 ปี' }, question: '' },
+    'เงินเดือน 15,000 บาท เดือนนี้ทำโอทีวันทำงาน 10 ชั่วโมง ต้องได้ค่าล่วงเวลาเท่าไร': { tool: 'overtime',
+      fields: { wageType: 'monthly', wage: '15000', otWorkday: '10' },
+      quotes: { wageType: 'เงินเดือน 15,000 บาท', wage: '15,000 บาท', otWorkday: 'ทำโอทีวันทำงาน 10 ชั่วโมง' }, question: 'ปกติทำงานวันละกี่ชั่วโมง? (ถ้า 8 ชั่วโมง ไม่ต้องแก้)' },
+    'เงินเดือน 50,000 บาท ทั้งปีไม่มีรายได้อื่น ต้องเสียภาษีเงินได้ปีละเท่าไร': { tool: 'incomeTax',
+      fields: { mode: 'salary', monthly: '50000', months: '12', bonus: '0' },
+      quotes: { mode: 'เงินเดือน 50,000 บาท', monthly: '50,000 บาท', months: 'ทั้งปี', bonus: 'ไม่มีรายได้อื่น' }, question: 'มีค่าลดหย่อนอื่นนอกจากส่วนตัวไหม เช่น ประกันสังคม ประกันชีวิต? (ถ้าไม่มี เว้นว่างได้)' },
+    'จะฟ้องเรียกเงินคืน 1,000,000 บาท ต้องเสียค่าขึ้นศาลเท่าไร': { tool: 'courtFee',
+      fields: { kind: 'money', claim: '1000000' },
+      quotes: { kind: 'ฟ้องเรียกเงินคืน', claim: '1,000,000 บาท' }, question: 'เป็นคดีประเภทไหน: คดีแพ่งทั่วไป คดีแรงงาน หรือผู้บริโภคฟ้องผู้ขาย?' }
+  };
   function leftTxt() { return aiLeft == null ? '' : aiLeft > 0 ? 'วันนี้ใช้ได้อีก ' + aiLeft + ' ครั้ง' : 'วันนี้ใช้ครบแล้ว พรุ่งนี้ใช้ได้อีก'; }
   function paintLeft() { app.querySelectorAll('[data-ai-left]').forEach(function (x) { x.textContent = leftTxt(); }); app.querySelectorAll('[data-ai-pill]').forEach(function (x) { x.textContent = pillTxt(); x.classList.toggle('is-out', aiLeft === 0); }); }
   var AI_EX = [
@@ -642,8 +657,9 @@
       var text = ta.value.trim();
       if (text.length < 8) { out.innerHTML = '<p class="cx-ai-msg">เล่าให้ละเอียดขึ้นอีกนิด เช่น เงินเดือน ระยะเวลาทำงาน และเกิดอะไรขึ้น</p>'; ta.focus(); return; }
       go.disabled = true; go.classList.add('is-busy'); f.closest('.cx-ai').classList.add('is-busy'); go.querySelector('span').textContent = 'กำลังอ่านข้อความ…'; out.innerHTML = '<div class="cx-ai-think" role="status"><span aria-hidden="true"><i></i><i></i><i></i></span>กำลังอ่านเรื่องของคุณ แล้วเลือกเครื่องมือที่ตรงที่สุด</div>';
-      api('parse', { text: text }).then(function (j) {
-        aiLeft = j.left; paintLeft();
+      var fx = AI_FIXED[text.replace(/\s+/g, ' ')];
+      (fx ? new Promise(function (ok) { setTimeout(function () { ok(Object.assign({ left: aiLeft, fixed: true }, fx)); }, 650); }) : api('parse', { text: text })).then(function (j) {
+        if (j.left != null) aiLeft = j.left; paintLeft();
         if (!j.tool) {
           out.innerHTML = '<p class="cx-ai-msg">ยังไม่มีเครื่องมือที่ตรงกับเรื่องนี้' + (j.unsupported ? ' (' + esc(j.unsupported) + ')' : '') + ' ลองเลือกจากรายการด้านล่าง หรือเล่าใหม่ให้ชัดว่าต้องการคำนวณอะไร</p>';
           return;
@@ -653,7 +669,7 @@
         // ช่องที่ AI กรอก ถ้าแสดงเฉพาะบางโหมด ให้เปิดโหมดนั้น (เช่น ใส่ "ทำงานมา 4 ปี" → โหมดจำนวนปี)
         keys.forEach(function (k) { var fd = t.fields.filter(function (x) { return x.k === k; })[0]; if (fd && fd.showIf && !(fd.showIf[0] in j.fields)) preset[fd.showIf[0]] = fd.showIf[1]; });
         history.pushState(null, '', '#' + t.id);
-        open(t.id, preset, false, { quotes: j.quotes || {}, question: j.question || '', keys: keys });
+        open(t.id, preset, false, { quotes: j.quotes || {}, question: j.question || '', keys: keys, fixed: !!j.fixed, cached: !!j.cached });
       }, function (err) {
         if (err.left != null) { aiLeft = err.left; paintLeft(); }
         out.innerHTML = '<p class="cx-ai-msg is-err">' + esc(err.message) + '</p>';
@@ -677,7 +693,7 @@
     var CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>';
     return '<section class="cx-aib">' +
       '<div class="aib-hd"><span class="aib-av" aria-hidden="true">' + stk('ai') + '</span><div class="aib-ht"><small>ผู้ช่วย AI · อ่านเรื่องของคุณแล้ว</small><b>' + (rows ? 'กรอกให้แล้ว ' + ks.length + ' ช่อง' : 'เลือกเครื่องมือนี้ให้แล้ว') + '</b><p>' + (rows ? 'ทุกค่ามาจากข้อความที่คุณพิมพ์ ตรวจให้ถูก ช่องไหนผิดกด “แก้” ได้เลย' : 'แต่ยังไม่พบตัวเลขในข้อความ กรอกต่อทางด้านล่างได้เลย') + '</p></div>' +
-      '<ol class="aib-st" aria-label="ขั้นตอน"><li class="is-done">' + CK + '<span>คุณเล่าเรื่อง</span></li><li class="is-done">' + CK + '<span>AI กรอกให้</span></li><li class="is-cur"><i>3</i><span>คุณตรวจแล้วกดคำนวณ</span></li></ol></div>' +
+      (ai.fixed || ai.cached ? '<span class="aib-free" title="' + (ai.fixed ? 'ข้อความตัวอย่างมีคำตอบเตรียมไว้แล้ว' : 'ข้อความนี้เคยถูกอ่านแล้ว ใช้ผลเดิม') + '">' + (ai.fixed ? 'คำตอบตัวอย่าง' : 'ใช้ผลเดิม') + ' · ไม่ใช้โควตา</span>' : '') + '<ol class="aib-st" aria-label="ขั้นตอน"><li class="is-done">' + CK + '<span>คุณเล่าเรื่อง</span></li><li class="is-done">' + CK + '<span>AI กรอกให้</span></li><li class="is-cur"><i>3</i><span>คุณตรวจแล้วกดคำนวณ</span></li></ol></div>' +
       (rows ? '<ul class="aib-l">' + rows + '</ul>' : '') +
       (ai.question ? '<div class="aib-q"><span class="aib-qi" aria-hidden="true">?</span><div><small>ยังขาดอีกนิด</small><p>' + esc(ai.question) + '</p></div></div>' : '') +
       '<div class="aib-ft"><span>' + CK + 'AI ไม่คำนวณ ตัวเลขคิดตามสูตรกฎหมายในเครื่องคำนวณ</span><button type="button" class="aib-go" data-aib-go>ตรวจแล้ว ไปกดคำนวณ<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div></section>';

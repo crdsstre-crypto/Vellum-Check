@@ -2318,3 +2318,4 @@ html,body{overscroll-behavior-x:none}
   .aib-l{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.cx-aib.cx-aib,.aib-l li,.aib-st i{animation:none}}
+.aib-free{align-self:center;display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:#9ff0c9;background:rgba(98,214,163,.12);border:1px solid rgba(98,214,163,.35)}
