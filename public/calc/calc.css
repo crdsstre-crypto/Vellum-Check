@@ -2390,3 +2390,12 @@ html,body{overscroll-behavior-x:none}
 .aib-v q::before{content:"จาก “"}
 .aib-v q::after{content:"”"}
 .aib-story mark{padding:1px 5px;box-shadow:inset 0 -2.5px 0 hsla(var(--h),85%,45%,.6)}
+/* ฝั่งซ้ายติดจอ · ข้อความยาวเลื่อนในกระดาษ */
+.aib-story p{max-height:260px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(138,106,44,.45) transparent;position:relative}
+.aib-story.is-long p{-webkit-mask:linear-gradient(#000 calc(100% - 34px),transparent);mask:linear-gradient(#000 calc(100% - 34px),transparent);padding-bottom:18px}
+.aib-story.is-long.is-end p{-webkit-mask:none;mask:none}
+.aib-story.is-long>small::after{content:" · เลื่อนอ่านต่อในกระดาษได้"}
+@media (min-width:1024px){
+  .aib-left{position:sticky;top:84px}
+  .aib-story p{max-height:min(320px,calc(100vh - 360px))}
+}

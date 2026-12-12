@@ -883,7 +883,14 @@
     app.querySelector('.cx-form').addEventListener('submit', function (e) { e.preventDefault(); calc(true); });
     app.querySelector('.cx-form').addEventListener('input', paintProg); app.querySelector('.cx-form').addEventListener('change', paintProg);
     var aib = app.querySelector('.cx-aib');
-    if (aib) ['mouseover', 'focusin'].forEach(function (ev) { aib.addEventListener(ev, function (e) { var h = e.target.closest('[data-n]'), n = h ? h.dataset.n : ''; aib.querySelectorAll('[data-n]').forEach(function (x) { x.classList.toggle('is-hot', !!n && n !== '0' && x.dataset.n === n); }); }); });
+    var stp = aib && aib.querySelector('.aib-story p');
+    if (stp && stp.scrollHeight > stp.clientHeight + 4) { stp.parentNode.classList.add('is-long'); stp.addEventListener('scroll', function () { stp.parentNode.classList.toggle('is-end', stp.scrollTop + stp.clientHeight >= stp.scrollHeight - 4); }, { passive: true }); }
+    if (aib) ['mouseover', 'focusin'].forEach(function (ev) { aib.addEventListener(ev, function (e) {
+      var h = e.target.closest('[data-n]'), n = h ? h.dataset.n : '';
+      aib.querySelectorAll('[data-n]').forEach(function (x) { x.classList.toggle('is-hot', !!n && n !== '0' && x.dataset.n === n); });
+      // ข้อความยาว: ชี้ช่องไหน เลื่อนกระดาษไปที่ประโยคต้นทางให้เห็นเอง
+      if (stp && h && h.tagName === 'LI' && n && n !== '0' && stp.scrollHeight > stp.clientHeight + 4) { var mk = stp.querySelector('mark[data-n="' + n + '"]'); if (mk) { var y = mk.offsetTop - stp.offsetTop - stp.clientHeight / 2 + mk.offsetHeight / 2; stp.scrollTo({ top: Math.max(0, y), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }
+    }); });
     if (aib) aib.addEventListener('mouseleave', function () { aib.querySelectorAll('.is-hot').forEach(function (x) { x.classList.remove('is-hot'); }); });
     if (aib) aib.addEventListener('click', function (e) {
       var go = e.target.closest('[data-aib-go]'), ed = e.target.closest('[data-aib-k]'), sm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
