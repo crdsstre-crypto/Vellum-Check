@@ -1929,3 +1929,61 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
   .cx-st:hover::after{transform:scale(1.4)}
 }
 @media (prefers-reduced-motion:reduce){.cx-how li,.cx-st::after,.cx-st-go svg{transition:none}}
+
+/* 3 ขั้น v2: ภาพย่อในการ์ด · ตัวไทยไม่ถ่างตัวอักษร */
+.cx-eb{letter-spacing:0;font-size:12.5px}
+.cx-how h2 span{color:#ecc987}
+@supports (-webkit-background-clip:text){.cx-how h2 span{color:transparent}}
+.cx-how-art{display:none}
+@media (min-width:1024px){
+  .cx-how-wm{display:none!important}
+  .cx-how li{padding:14px 14px 22px}
+  .cx-how li>:not(.cx-how-art){margin-left:10px;margin-right:10px}
+  .cx-how-art{display:block;position:relative;order:-3;height:150px;margin:0 0 0;border-radius:14px;overflow:hidden;background:radial-gradient(90% 120% at 50% 0,rgba(232,201,140,.10),transparent 60%),linear-gradient(180deg,#0f1736,#0b1129);border:1px solid rgba(150,170,225,.1)}
+  .cx-how-art::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M16 0H0v16' fill='none' stroke='%2399aadd' stroke-opacity='.06'/%3E%3C/svg%3E");-webkit-mask:linear-gradient(#000,transparent 85%);mask:linear-gradient(#000,transparent 85%)}
+  .cx-how-ic{position:relative;z-index:2;margin-top:-30px!important;width:56px;height:56px;margin-bottom:16px;background:radial-gradient(circle at 30% 25%,#2c3a6e,#141d40 75%)}
+  /* 1: ตารางสถานการณ์ */
+  .ha-g{position:absolute;inset:18px 22px 26px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ha-t{display:flex;align-items:center;gap:7px;padding:0 9px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(150,170,225,.12);min-width:0}
+  .ha-t .cx-stk{width:22px;height:22px;flex:none}
+  .ha-t b{font-size:11.5px;font-weight:600;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ha-t.is-on{border-color:rgba(232,201,140,.6);background:rgba(232,201,140,.1);animation:haOn 3.2s ease-in-out infinite}
+  .ha-t.is-on b{color:#f6e2b3}
+  @keyframes haOn{0%,30%{box-shadow:none;transform:none}40%{transform:scale(.96)}50%,85%{box-shadow:0 0 0 4px rgba(232,201,140,.12),0 8px 18px -8px rgba(232,201,140,.5);transform:none}100%{box-shadow:none}}
+  .ha-cur{position:absolute;z-index:3;width:22px;height:22px;left:33%;top:36%;fill:#fff;stroke:#0b1129;stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5));animation:haCur 3.2s ease-in-out infinite}
+  @keyframes haCur{0%{transform:translate(60px,40px);opacity:0}15%{opacity:1}35%{transform:translate(0,0)}40%{transform:translate(0,0) scale(.85)}45%,85%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+  /* 2: แชต */
+  .ha-c{position:absolute;inset:18px 18px 26px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .ha-c p{margin:0;max-width:86%;padding:8px 11px;font-size:11.5px;line-height:1.45;border-radius:12px}
+  .ha-u{align-self:flex-end;color:#1b1406;background:linear-gradient(180deg,#f6e2b3,#dcb46c);border-bottom-right-radius:4px;animation:haU 4.4s ease infinite}
+  .ha-a{position:relative;align-self:flex-start;min-height:30px;min-width:52px;color:var(--tx);background:rgba(255,255,255,.06);border:1px solid rgba(150,170,225,.14);border-bottom-left-radius:4px}
+  .ha-dots{position:absolute;left:12px;top:50%;display:flex;gap:4px;transform:translateY(-50%);animation:haDots 4.4s step-end infinite}
+  .ha-dots i{width:5px;height:5px;border-radius:50%;background:#aebbe0;animation:haDot 1s ease-in-out infinite}
+  .ha-dots i:nth-child(2){animation-delay:.15s}.ha-dots i:nth-child(3){animation-delay:.3s}
+  @keyframes haDot{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-2px)}}
+  .ha-r{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;animation:haR 4.4s step-end infinite}
+  .ha-r .cx-stk{width:16px;height:16px}
+  @keyframes haU{0%{opacity:0;transform:translateY(6px)}8%,92%{opacity:1;transform:none}100%{opacity:0}}
+  @keyframes haDots{0%,15%{opacity:0}16%,45%{opacity:1}46%,100%{opacity:0}}
+  @keyframes haR{0%,45%{opacity:0}46%,92%{opacity:1}93%,100%{opacity:0}}
+  /* 3: ใบผลคำนวณ */
+  .ha-rc{position:absolute;left:50%;top:16px;width:68%;transform:translateX(-50%) rotate(-2deg);padding:12px 14px 14px;border-radius:12px;background:linear-gradient(180deg,#fbf3df,#efe0bd);color:#2a2112;box-shadow:0 18px 30px -16px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.4) inset;animation:haRc 5s ease-in-out infinite}
+  .ha-rc::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:8px;background:radial-gradient(circle at 5px 0,transparent 4px,#efe0bd 4.5px) 0 0/10px 8px repeat-x}
+  .ha-rc small{display:block;font-size:10px;color:#7a6a4a}
+  .ha-rc b{display:block;margin:2px 0 6px;font:700 22px/1.1 var(--ui);letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+  .ha-rc b span{font-size:14px;margin-right:2px;color:#9a7a3c}
+  .ha-ln{display:flex;flex-direction:column;gap:5px}
+  .ha-ln i{height:4px;border-radius:2px;background:rgba(42,33,18,.14)}
+  .ha-ln i:nth-child(2){width:80%}.ha-ln i:nth-child(3){width:60%}
+  .ha-rc em{position:absolute;right:10px;top:10px;font:700 10px/1 var(--ui);font-style:normal;padding:4px 6px;border-radius:6px;color:#b0451a;border:1.5px solid rgba(176,69,26,.6);transform:rotate(8deg)}
+  @keyframes haRc{0%,100%{transform:translateX(-50%) rotate(-2deg) translateY(0)}50%{transform:translateX(-50%) rotate(-1deg) translateY(-4px)}}
+  .cx-how li:not(:last-child)::after{top:90px}
+}
+@media (prefers-reduced-motion:reduce){.ha-t.is-on,.ha-cur,.ha-u,.ha-dots,.ha-dots i,.ha-r,.ha-rc{animation:none!important}.ha-dots{display:none}.ha-cur{transform:none}}
+@media (min-width:1024px){
+  .cx-how .ha-c p{flex:none;margin:0;font-size:11.5px;line-height:1.45}
+  .cx-how .ha-u{color:#1b1406;font-weight:500}
+  .cx-how .ha-a{color:var(--tx)}
+  .cx-how .ha-rc b{color:#2a2112;font-size:22px}
+  .cx-how .ha-t b{font-size:11.5px}
+}

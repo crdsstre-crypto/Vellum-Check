@@ -383,8 +383,13 @@
     var S = [['cat-all', 'เลือกเรื่องที่ต้องการตรวจสอบ', 'เริ่มจากสถานการณ์ที่ตรงกับคุณ หรือเลือกเครื่องมือตามหมวดกฎหมาย', 'sit', 'ดูสถานการณ์'],
       ['ai', 'กรอกข้อมูลหรือให้ AI ช่วย', 'กรอกเองทีละช่อง หรือเล่าเรื่องให้ผู้ช่วยเลือกเครื่องมือและเติมตัวเลขให้', 'ai', 'เล่าให้ผู้ช่วยฟัง'],
       ['calc', 'รับผลคำนวณพร้อมหลักกฎหมาย', 'เห็นยอดเงิน วิธีคิดทีละขั้น มาตราที่รองรับ และสิ่งที่ควรทำต่อ', 'all', 'ดูเครื่องมือทั้งหมด']];
+    // ภาพย่อแต่ละขั้น (คอม) · ใช้ข้อมูลจริงจากตัวอย่างแรก + สถานการณ์จริง
+    var A = [], x0 = EXAMPLES[0], r0 = null; try { r0 = E.run(x0.tool, x0.inp); } catch (e) {}
+    A[0] = '<div class="ha-g">' + R.situations.slice(0, 4).map(function (z, j) { return '<span class="ha-t' + (j === 0 ? ' is-on' : '') + '">' + stk(z.stk) + '<b>' + esc(z.t.split(' / ')[0].split(' ')[0]) + '</b></span>'; }).join('') + '</div><svg class="ha-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg>';
+    A[1] = '<div class="ha-c"><p class="ha-u">บริษัทเลิกจ้าง ทำงานมา 4 ปีกว่า เงินเดือน 18,000</p><p class="ha-a"><span class="ha-dots"><i></i><i></i><i></i></span><span class="ha-r">' + stk('ai') + 'ใช้เครื่องมือ “' + esc(tool(x0.tool).short) + '”</span></p></div>';
+    if (r0) A[2] = '<div class="ha-rc"><small>' + esc(tool(x0.tool).short) + ' · ' + esc(x0.who) + '</small><b><span>฿</span>' + E.baht(r0.amount).split('.')[0] + '</b><span class="ha-ln"><i></i><i></i><i></i></span>' + (r0.sec && R.SEC[r0.sec[0]] ? '<em>ม. ' + esc(R.SEC[r0.sec[0]].no) + '</em>' : '') + '</div>';
     return '<section class="cx-how" aria-labelledby="cxHowH"><p class="cx-eb">ใช้งานง่ายใน 3 ขั้น</p><h2 id="cxHowH">กฎหมายที่ซับซ้อน <span>เริ่มต้นได้ง่ายกว่าที่คิด</span></h2><ol>' + S.map(function (x, i) {
-      return '<li><i class="cx-how-wm" aria-hidden="true">0' + (i + 1) + '</i><span class="cx-how-n">ขั้นที่ ' + (i + 1) + '</span><span class="cx-how-ic">' + stk(x[0]) + '</span><b>' + x[1] + '</b><p>' + x[2] + '</p><button type="button" data-how="' + x[3] + '">' + x[4] + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button></li>';
+      return '<li>' + (A[i] ? '<div class="cx-how-art" aria-hidden="true">' + A[i] + '</div>' : '') + '<span class="cx-how-n">ขั้นที่ ' + (i + 1) + '</span><span class="cx-how-ic">' + stk(x[0]) + '</span><b>' + x[1] + '</b><p>' + x[2] + '</p><button type="button" data-how="' + x[3] + '">' + x[4] + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button></li>';
     }).join('') + '</ol></section>';
   }
   function bindHow() {
