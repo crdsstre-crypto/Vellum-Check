@@ -444,7 +444,9 @@
   function sitHtml() {
     var HU = [24, 205, 268, 45, 160, 330, 190, 12];
     return '<section class="cx-sit" aria-labelledby="cxSitH"><div class="cx-sit-hd"><div><p class="cx-eb">เริ่มจากเรื่องของคุณ</p><h2 class="cx-sh" id="cxSitH">เกิดอะไรขึ้นกับคุณ?</h2></div><p class="cx-sit-sub">แตะสถานการณ์ที่ใกล้เคียงที่สุด แล้วเราจะพาไปคำนวณทีละเรื่องจนครบ</p></div><div class="cx-sit-g">' + R.situations.map(function (x, i) {
-      return '<a class="cx-st" href="#' + x.tools[0] + '" data-sit="' + x.id + '" style="--h:' + HU[i % HU.length] + '"><span class="cx-st-ic">' + stk(x.stk) + '</span><span><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></span><em class="cx-st-go"><small>คำนวณ ' + x.tools.length + ' เรื่อง</small>' + svg('<path d="M5 12h14M13 6l6 6-6 6"/>') + '</em></a>';
+      var eg = ''; if (i === 0) { var xe = EXAMPLES.filter(function (e) { return e.tool === x.tools[0]; })[0]; if (xe) { try { var re = E.run(xe.tool, xe.inp); eg = '<span class="cx-st-eg"><small>ตัวอย่างในเว็บ</small><span>' + esc(xe.who) + ' ทำงาน 4 ปีกว่า เงินเดือน 18,000</span><b>อย่างน้อย ฿' + E.baht(re.amount).split('.')[0] + '</b></span>'; } catch (e) {} } }
+      var tl = x.tools.map(function (id) { var t = tool(id); return t ? '<i>' + esc(t.short) + '</i>' : ''; }).join('');
+      return '<a class="cx-st' + (i === 0 ? ' is-ft' : '') + (i === R.situations.length - 1 && R.situations.length % 4 === 0 ? ' is-wd' : '') + '" href="#' + x.tools[0] + '" data-sit="' + x.id + '" style="--h:' + HU[i % HU.length] + '"><span class="cx-st-bg" aria-hidden="true">' + stk(x.stk) + '</span>' + (i === 0 ? '<span class="cx-st-pop">แนะนำ</span>' : '') + '<span class="cx-st-ic">' + stk(x.stk) + '</span><span class="cx-st-tx"><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></span><span class="cx-st-tl">' + tl + '</span>' + eg + '<em class="cx-st-go"><small>' + (i === 0 ? 'เริ่มคำนวณ' : x.tools.length > 1 ? 'พาไปครบ ' + x.tools.length + ' เรื่อง' : 'เริ่มเลย') + '</small>' + svg('<path d="M5 12h14M13 6l6 6-6 6"/>') + '</em></a>';
     }).join('') + '</div></section>';
   }
   function startJourney(id) {
