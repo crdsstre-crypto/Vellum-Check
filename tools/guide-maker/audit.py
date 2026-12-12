@@ -90,6 +90,7 @@ def th_words(s):
     return total + cur + (digit or 0)
 def nums_in(text):
     text = text.replace('หมี่น', 'หมื่น')
+    text = re.sub(r'(?<=[ก-๙])\[\d+\]\s*(?=[ก-๙])', '', text)   # เชิงอรรถกลางคำ เช่น "หก[218] หมื่น"
     text = re.sub(r'(?<=[ก-๙])[ \t\n]+(?=(?:หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|ร้อย|พัน|หมื่น|แสน|ล้าน|ยี่|เอ็ด|บาท|วัน|เดือน|ปี))', '', text)
     out = set()
     for m in re.finditer(r'\d[\d,]*(?:\.\d+)?', text):
@@ -120,6 +121,10 @@ def claims(ans, q=''):
         v = float(m.group(2).replace(',', ''))
         if 2400 <= v <= 2700 and m.group(3) == 'ปี': continue
         if v in qnums: continue
+        out.append((v, m.group(3), m.group(0).strip()))
+    for m in re.finditer(r'(ภายใน|ไม่เกิน|ไม่น้อยกว่า|ไม่ต่ำกว่า|อย่างน้อย|อายุความ|นับแต่)\s*(' + WORD.pattern + r')\s*' + UNIT, a):   # ตัวเลขที่เขียนเป็นคำ เช่น "ภายในหกสิบวัน"
+        v = float(th_words(m.group(2)))
+        if not v or v in qnums: continue
         out.append((v, m.group(3), m.group(0).strip()))
     for m in re.finditer(r'ร้อยละ\s*(\d+(?:\.\d+)?)', a):
         if float(m.group(1)) not in qnums and not re.search(r'(เท่ากับ|คิดเป็น|รวมเป็น)\s*$', a[max(0, m.start() - 15):m.start()]): out.append((float(m.group(1)), '%', m.group(0)))
@@ -200,9 +205,9 @@ for g in guides:
                     if v in have or (unit in ('วัน', 'เดือน', 'ปี') and v <= 1): continue
                     seg_at = plain_a.translate(TH).find(raw)
                     seg = re.split(r'[☐☑·→]', plain_a.translate(TH)[max(0, seg_at - 200):seg_at + 200])
-                    own_seg = any(raw in x and re.search(r'ของผม|คำแนะนำ|ตัวอย่าง', x) for x in seg)
+                    own_seg = any(raw in x and re.search(r'ของผม|คำแนะนำ|ตัวอย่าง', x[max(0, x.find(raw) - 40):x.find(raw) + len(raw) + 60]) for x in seg)   # ป้าย "ของผม" ต้องอยู่ใกล้ตัวเลข ไม่ใช่ท้ายย่อหน้า
                     loc = plain_a.translate(TH)[max(0, seg_at - 120):seg_at + len(raw) + 80]
-                    if derived(v) and re.search(r'ตัวอย่าง|คำนวณ|=|คิดเป็น', loc): continue
+                    if derived(v) and (re.search(r'ตัวอย่าง|คำนวณ|=|คิดเป็น', loc) or re.search(r'ตัวอย่าง|คำนวณ|คิดอย่างไร|เท่าไร', q)): continue
                     if own_seg and re.search(r'ทุก|ภายใน|อย่างน้อย|ไม่เกิน|เกิน|ก่อน', raw) and not re.search(r'ปรับ|จำคุก|โทษ', raw): continue
                     at = plain_a.translate(TH).find(raw.split()[-2] if len(raw.split()) > 1 else raw)
                     if any(x <= at < y for x, y in quoted): continue   # ตัวเลขในข้อความตัวอย่าง (ร่างจดหมาย/ข้อสัญญา)
