@@ -54,13 +54,13 @@
   var CHECK = '<path d="M5 12.5l4 4L19 7"/>';
   function catShort(c) { return c.name.replace(/^กฎหมาย/, ''); }
   function cardHtml(t, i) {
-    return '<a class="cx-card" href="#' + t.id + '" data-tool="' + t.id + '" style="--i:' + i + '"><span class="cx-ic is-stk">' + stk(t.id) + '</span><span class="cx-ct"><b>' + esc(t.name) + '</b><span>' + esc(t.desc) + '</span><em><i>' + svg(CHECK) + 'ตรวจหลักเกณฑ์แล้ว</i>' + thDateISO(t.verified) + '</em></span><span class="cx-go" aria-hidden="true">' + svg('<path d="M9.5 6 15.5 12l-6 6"/>') + '</span></a>';
+    return '<a class="cx-card" href="#' + t.id + '" data-tool="' + t.id + '" style="--i:' + i + '"><span class="cx-ic is-stk">' + stk(t.id) + '</span><span class="cx-ct"><b>' + esc(t.name) + '</b><span>' + esc(t.desc) + '</span><em><i>' + svg(CHECK) + 'ตรวจหลักเกณฑ์แล้ว</i>' + thDateISO(t.verified) + '</em></span><span class="cx-go" aria-hidden="true"><small>เปิดเครื่องมือ</small>' + svg('<path d="M9.5 6 15.5 12l-6 6"/>') + '</span></a>';
   }
   function groupsHtml() {
     var n = 0;
     return R.cats.filter(function (c) { return curCat === 'all' || curCat === c.id; }).map(function (c) {
       var list = R.tools.filter(function (t) { return t.cat === c.id; });
-      return '<section class="cx-grp"><header class="cx-grp-h"><h3>' + esc(c.name) + '</h3><small>อ้างอิง ' + esc(c.law) + '</small></header><div class="cx-list">' +
+      return '<section class="cx-grp" data-cat="' + c.id + '" style="--gi:' + (n ? 1 : 0) + '"><header class="cx-grp-h"><span class="cx-grp-ic" aria-hidden="true">' + stk(c.id) + '</span><h3>' + esc(c.name) + '</h3><small>อ้างอิง ' + esc(c.law) + '</small><em>' + list.length + ' เครื่องมือ</em></header><div class="cx-list">' +
         list.map(function (t) { return cardHtml(t, n++); }).join('') + '</div></section>';
     }).join('');
   }
@@ -97,10 +97,15 @@
     }).join('') + '</div></section>';
   }
   function heroHtml() {
-    var d = E.run('severance', DEMO), amt = d && d.ok !== false ? E.baht(d.amount).split('.')[0] : '108,000';
-    return '<section class="cx-hero"><h1>คำนวณสิทธิ<wbr>ตามกฎหมาย</h1><p>ดูว่าได้เท่าไร คิดอย่างไร และมาตราไหนรองรับ</p>' +
-      '<ul class="cx-prom"><li class="is-ok">' + svg(CHECK) + 'วิธีคิดทีละขั้น</li><li>อ้างมาตราทางการ</li><li>ใช้ฟรี</li></ul></section>';
+    var by = {}, nSec = 0; Object.keys(R.SEC).forEach(function (k) { var l = R.SEC[k].law; by[l] = (by[l] || 0) + 1; nSec++; });
+    var laws = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }), top = laws.slice(0, 4), last = R.tools.map(function (t) { return t.verified; }).sort().pop();
+    return '<section class="cx-hero"><div class="cx-hero-m"><h1><span>คำนวณสิทธิ</span><wbr><span>ตามกฎหมาย</span></h1><p>ดูว่าได้เท่าไร คิดอย่างไร และมาตราไหนรองรับ</p>' +
+      '<ul class="cx-prom"><li class="is-ok">' + svg(CHECK) + 'วิธีคิดทีละขั้น</li><li>' + svg('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>') + 'อ้างมาตราทางการ</li><li>' + svg('<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>') + 'ใช้ฟรี ประวัติอยู่ในเครื่องคุณ</li></ul></div>' +
+      '<aside class="cx-hero-ix" aria-labelledby="cxIxH"><h2 id="cxIxH">คิดจากตัวบทเหล่านี้</h2><ol>' + top.map(function (l) { return '<li><span>' + esc(l) + '</span><b>' + by[l] + ' มาตรา</b></li>'; }).join('') +
+      (laws.length > top.length ? '<li class="is-more"><span>และกฎหมายอื่นอีก ' + (laws.length - top.length) + ' ฉบับ</span><b>' + laws.slice(top.length).reduce(function (a, l) { return a + by[l]; }, 0) + ' มาตรา</b></li>' : '') +
+      '</ol><p>รวม ' + nSec + ' มาตรา · ตรวจหลักเกณฑ์ล่าสุด ' + thDateISO(last) + '</p></aside></section>';
   }
+
   /* ---------- ตัวอย่างสถานการณ์ (ตัวละครสมมุติ): เล่าเรื่องก่อน แล้วค่อยเปิดวิธีคิดทีละขั้น · ตัวเลขทุกตัวคำนวณสดด้วย engine ---------- */
   var EXAMPLES = [
     { tool: 'severance', end: 'ต้องได้อย่างน้อย 180 วัน ถ้าบริษัทให้น้อยกว่านี้ ผมร้องเรียนพนักงานตรวจแรงงานได้', av: 'p-ton', th: 'factory', who: 'พี่ต้น', role: 'พนักงานโรงงาน', stk: 'o-exit',
@@ -155,7 +160,7 @@
     return '<section class="cx-ex" aria-labelledby="cxExH"><div class="cx-ex-h"><div><h2 class="cx-sh" id="cxExH">ตัวอย่างสถานการณ์</h2><small>ตัวละครสมมุติ แต่คิดตามกฎหมายจริงทุกขั้น · ปัดดูเรื่องอื่น</small></div>' +
       '<span class="cx-ex-nav"><button type="button" data-ex-nav="-1" aria-label="เรื่องก่อนหน้า">' + svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>') + '</button><button type="button" data-ex-nav="1" aria-label="เรื่องถัดไป">' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button></span></div>' +
       '<div class="cx-ex-track">' + EXAMPLES.map(function (x, i) { return '<article class="cx-ex-card" data-th="' + (x.th || '') + '" data-ex="' + i + '" aria-label="ตัวอย่างที่ ' + (i + 1) + ' ' + esc(x.who) + '">' + exStoryHtml(x, i) + '</article>'; }).join('') + '</div>' +
-      '<div class="cx-ex-dots" aria-hidden="true">' + EXAMPLES.map(function (x, i) { return '<i' + (i ? '' : ' class="is-on"') + '></i>'; }).join('') + '</div></section>';
+      '<p class="cx-ex-cnt" aria-live="polite"><b>1</b> / ' + EXAMPLES.length + '</p><div class="cx-ex-dots" aria-hidden="true">' + EXAMPLES.map(function (x, i) { return '<i' + (i ? '' : ' class="is-on"') + '></i>'; }).join('') + '</div></section>';
   }
   function bindEx() {
     var sec = app.querySelector('.cx-ex'); if (!sec) return;
@@ -175,7 +180,9 @@
     }
     eq(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(eq);
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (app.contains(track)) { storyH = 0; eq(); } }, 150); });
-    var tm; track.addEventListener('scroll', function () { clearTimeout(tm); tm = setTimeout(function () { var k = idx(); dots.forEach(function (d, j) { d.classList.toggle('is-on', j === k); }); var tr = track.getBoundingClientRect(); track.querySelectorAll('.cx-ex-card.is-open').forEach(function (c) { var cr = c.getBoundingClientRect(); if (c._reset && Math.min(cr.right, tr.right) - Math.max(cr.left, tr.left) < cr.width * 0.4) c._reset(); }); arm(); }, 90); }, { passive: true });
+    function mark(k) { track.querySelectorAll('.cx-ex-card').forEach(function (c, j) { c.classList.toggle('is-act', j === k); }); var cn = sec.querySelector('.cx-ex-cnt b'); if (cn) cn.textContent = k + 1; }
+    mark(0);
+    var tm; track.addEventListener('scroll', function () { clearTimeout(tm); tm = setTimeout(function () { var k = idx(); dots.forEach(function (d, j) { d.classList.toggle('is-on', j === k); }); mark(k); var tr = track.getBoundingClientRect(); track.querySelectorAll('.cx-ex-card.is-open').forEach(function (c) { var cr = c.getBoundingClientRect(); if (c._reset && Math.min(cr.right, tr.right) - Math.max(cr.left, tr.left) < cr.width * 0.4) c._reset(); }); arm(); }, 90); }, { passive: true });
     // คอม: เลื่อนเรื่องถัดไปเองทุก 6.5 วิ · หยุดเมื่อชี้เมาส์ เปิดวิธีคิด ใช้คีย์บอร์ด เลื่อนพ้นจอ สลับแท็บ หรือเครื่องร้อน
     var autoMQ = window.matchMedia && matchMedia('(min-width: 1024px) and (hover: hover)'), AUTO = 6500, at = 0, inView = true, hover = false;
     function canAuto() { return !!(autoMQ && autoMQ.matches) && !reduce && inView && !hover && !document.hidden && app.contains(track) && !track.querySelector('.cx-ex-card.is-open') && !sec.querySelector(':focus-visible') && !document.documentElement.classList.contains('vc-cool'); }
@@ -232,12 +239,19 @@
     }
     sec.querySelectorAll('[data-ex-start]').forEach(function (b) { b.onclick = function () { var c = b.closest('.cx-ex-card'); start(c, +c.dataset.ex); }; });
   }
+  // เผยส่วนต่าง ๆ เมื่อเลื่อนมาถึง (ครั้งเดียว · ปิดเมื่อผู้ใช้ตั้งลดภาพเคลื่อนไหว)
+  function reveal() {
+    if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var els = app.querySelectorAll('.cx-sit, .cx-browse'); if (!els.length) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) return; el.classList.add('cx-rv'); io.observe(el); });
+  }
   function home() {
     document.title = 'คำนวณสิทธิตามกฎหมาย · Vellum';
     journey = null; setCrumb(null);
     app.innerHTML = '<div class="cx-home' + (homeSeen ? '' : ' is-intro') + '">' + heroHtml() + sitHtml() + aiBoxHtml() + exHtml() +
       '<div class="cx-browse"><form class="cx-search" role="search" novalidate><label class="cx-sr" for="cxQ">ค้นหาเครื่องมือ</label>' + svg('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>') +
-      '<input id="cxQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="ค้นหา เช่น เงินเดือน ถูกเลิกจ้าง ดอกเบี้ย" value="' + esc(q) + '"><button type="button" class="cx-q-x" aria-label="ล้างคำค้น"' + (q ? '' : ' hidden') + '>×</button></form>' +
+      '<input id="cxQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="ค้นหา เช่น เงินเดือน ถูกเลิกจ้าง ดอกเบี้ย" value="' + esc(q) + '"><kbd class="cx-kbd" aria-hidden="true"' + (q ? ' hidden' : '') + '>/</kbd><button type="button" class="cx-q-x" aria-label="ล้างคำค้น"' + (q ? '' : ' hidden') + '>×</button></form>' +
       '<div class="cx-browse-b"></div></div>' +
       '<p class="cx-soon">เครื่องมือจะเพิ่มทีละเรื่อง เฉพาะเรื่องที่ตรวจสูตรกับแหล่งทางการแล้ว</p></div>';
     homeSeen = true;
@@ -255,14 +269,17 @@
       if (toAi) toAi.onclick = function () { var ta = app.querySelector('#cxAiT'); if (!ta.value.trim()) { ta.value = aiDraft = q; app.querySelector('.cx-ai-n b').textContent = q.length; } app.querySelector('.cx-ai').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function () { ta.focus({ preventScroll: true }); }, 350); };
     }
     paint(false);
-    inp.addEventListener('input', function () { q = inp.value; x.hidden = !q; paint(false); });
+    var kb = app.querySelector('.cx-kbd');
+    inp.addEventListener('input', function () { q = inp.value; x.hidden = !q; if (kb) kb.hidden = !!q; paint(false); });
+    if (!window._cxSlash) { window._cxSlash = 1; document.addEventListener('keydown', function (e) { var i2 = document.getElementById('cxQ'); if (e.key !== '/' || !i2 || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) return; e.preventDefault(); i2.focus(); i2.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); }
     app.querySelector('.cx-search').addEventListener('submit', function (e) { e.preventDefault(); inp.blur(); });
-    x.onclick = function () { q = ''; inp.value = ''; x.hidden = true; paint(false); inp.focus(); };
+    x.onclick = function () { q = ''; inp.value = ''; x.hidden = true; if (kb) kb.hidden = false; paint(false); inp.focus(); };
     app.querySelectorAll('[data-sit]').forEach(function (a) {
       a.onclick = function (e) { e.preventDefault(); startJourney(a.dataset.sit); };
     });
     bindEx();
     bindAiBox();
+    reveal();
     window.scrollTo(0, 0);
   }
 
@@ -373,6 +390,7 @@
     return '<section class="cx-ai" aria-labelledby="cxAiH"><div class="cx-ai-glow" aria-hidden="true"></div>' +
       '<div class="cx-ai-h"><span class="cx-ai-ic" aria-hidden="true">' + stk('ai') + '</span><div class="cx-ai-ht"><h2 id="cxAiH">ผู้ช่วย AI กรอกให้</h2><span class="cx-ai-on"><i></i>พร้อมช่วย</span></div><span class="cx-ai-pill" data-ai-pill>' + pillTxt() + '</span></div>' +
       '<p class="cx-ai-bub">เล่าสั้น ๆ ว่าเกิดอะไรขึ้น เงินเดือนเท่าไร ทำงานกี่ปี เดี๋ยวผมเลือกเครื่องมือและกรอกตัวเลขให้</p>' +
+      '<ol class="cx-ai-how" aria-label="ผู้ช่วยทำงานอย่างไร"><li><i>1</i>คุณเล่าเรื่อง</li><li><i>2</i>AI เลือกเครื่องมือและกรอกตัวเลขที่พบ</li><li><i>3</i>คุณตรวจแล้วกดคำนวณเอง</li></ol>' +
       '<form class="cx-ai-f" novalidate><div class="cx-ai-ring"><div class="cx-ai-box"><label class="cx-sr" for="cxAiT">เล่าสถานการณ์ของคุณ</label><textarea id="cxAiT" maxlength="600" rows="2" placeholder="พิมพ์เรื่องของคุณที่นี่…">' + esc(aiDraft) + '</textarea>' +
       '<div class="cx-ai-row"><span class="cx-ai-n" aria-label="จำนวนตัวอักษร"><b>' + aiDraft.length + '</b>/600</span><button type="submit" class="cx-ai-go">' + stk('spark') + '<span>ให้ AI ช่วยกรอก</span></button></div></div></div>' +
       '<div class="cx-ai-ex"><span>ลองตัวอย่าง</span><div>' + AI_EX.map(function (x, i) { return '<button type="button" data-ex="' + i + '">' + stk(AI_EX_STK[i]) + esc(x[0]) + '</button>'; }).join('') + '</div></div>' +
@@ -393,7 +411,7 @@
       e.preventDefault();
       var text = ta.value.trim();
       if (text.length < 8) { out.innerHTML = '<p class="cx-ai-msg">เล่าให้ละเอียดขึ้นอีกนิด เช่น เงินเดือน ระยะเวลาทำงาน และเกิดอะไรขึ้น</p>'; ta.focus(); return; }
-      go.disabled = true; go.classList.add('is-busy'); f.closest('.cx-ai').classList.add('is-busy'); go.querySelector('span').textContent = 'กำลังอ่านข้อความ…'; out.innerHTML = '';
+      go.disabled = true; go.classList.add('is-busy'); f.closest('.cx-ai').classList.add('is-busy'); go.querySelector('span').textContent = 'กำลังอ่านข้อความ…'; out.innerHTML = '<div class="cx-ai-think" role="status"><span aria-hidden="true"><i></i><i></i><i></i></span>กำลังอ่านเรื่องของคุณ แล้วเลือกเครื่องมือที่ตรงที่สุด</div>';
       api('parse', { text: text }).then(function (j) {
         aiLeft = j.left; paintLeft();
         if (!j.tool) {
