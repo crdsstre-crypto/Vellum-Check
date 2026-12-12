@@ -249,9 +249,23 @@
     if (autoMQ && autoMQ.addEventListener) autoMQ.addEventListener('change', function () { if (app.contains(track)) arm(); });
     if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (!app.contains(track)) { io.disconnect(); return; } inView = es[0].isIntersecting; arm(); }, { threshold: 0.5 }); io.observe(track); }
     sec.querySelectorAll('[data-ex-nav]').forEach(function (b) { b.onclick = function () { go(Math.max(0, Math.min(EXAMPLES.length - 1, idx() + +b.dataset.exNav))); }; });
+    // ช่วงเฉลยคำตอบ: ตราประทับลง → กระดาษสีสติกเกอร์ปลิวเบา ๆ ครั้งเดียว (ปิดเมื่อลดภาพเคลื่อนไหว/เครื่องร้อน)
+    function celebrate(ans) {
+      var root = document.documentElement;
+      if (reduce || root.classList.contains('vc-cool') || root.classList.contains('vc-lite')) return;
+      ans.classList.add('is-cele');
+      var C = ['var(--ac)', '#ffd23f', '#fff6ea', '#6fd3b0', '#ff963f', '#9cc8ff'], box = document.createElement('div'); box.className = 'cx-cf'; box.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 20; i++) {
+        var a = (-175 + i * (170 / 19)) * Math.PI / 180, d = 100 + (i * 37 % 90), sh = i % 3;
+        box.insertAdjacentHTML('beforeend', '<i class="s' + sh + '" style="--x:' + Math.round(Math.cos(a) * d) + 'px;--y:' + Math.round(Math.sin(a) * d * .8 + 40) + 'px;--r:' + ((i * 53) % 360 - 180) + 'deg;--c:' + C[i % C.length] + ';--dl:' + (i % 4) * 30 + 'ms"></i>');
+      }
+      ans.appendChild(box);
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+      setTimeout(function () { box.remove(); }, 2200);
+    }
     function countUp(el, to) {
       if (reduce) { el.textContent = E.baht(to).split('.')[0]; return; }
-      var t0 = null, dur = 700; (function f(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = E.baht(Math.round(to * e)).split('.')[0]; if (p < 1) requestAnimationFrame(f); })(performance.now());
+      var t0 = null, dur = 950; (function f(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = E.baht(Math.round(to * e)).split('.')[0]; if (p < 1) requestAnimationFrame(f); })(performance.now());
     }
     function start(card, i) {
       var x = EXAMPLES[i], t = tool(x.tool), r = E.run(x.tool, x.inp); if (!r || r.ok === false) return;
@@ -275,6 +289,7 @@
         ans.innerHTML = exStamp(r) + '<small>' + esc(r.headline) + '</small><b><span data-cu>0</span><em>' + (r.unit || 'บาท') + '</em></b><ul class="cx-ex-sub">' + String(r.sub || '').replace(/(\d)\.00(?!\d)/g, '$1').split(' · ').filter(Boolean).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' + (x.end ? '<div class="cx-ex-say">' + stk(x.av, 'cx-ex-av sm') + '<span><b>' + esc(x.who.replace(/ \(.*\)/, '')) + '</b>' + esc(x.end) + '</span></div>' : '') +
           '<div class="cx-ex-ab"><button type="button" class="cx-ex-try">' + stk(x.tool) + '<span>ลองกับตัวเลขของคุณ</span>' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button><button type="button" class="cx-ex-again">' + svg('<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4.5h4.5"/>') + 'อ่านเรื่องอีกครั้ง</button></div>';
         countUp(ans.querySelector('[data-cu]'), r.amount);
+        celebrate(ans);
         card.querySelector('.cx-ex-ctl').hidden = true;
         ans.querySelector('.cx-ex-try').onclick = function () { history.pushState(null, '', '#' + x.tool); open(x.tool, JSON.parse(JSON.stringify(x.inp)), true); };
         ans.querySelector('.cx-ex-again').onclick = reset;
