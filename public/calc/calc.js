@@ -5,6 +5,25 @@
   'use strict';
   var R = window.VCalcRules, E = window.VCalcEngine;
   var app = document.getElementById('cxApp');
+  // กันหน้าเด้งขึ้นเอง: ถ้าหน้าเลื่อนขึ้นเกิน 160px โดยไม่มีการเลื่อน/แตะ/กดปุ่มจากผู้ใช้ และไม่ใช่โค้ดหน้านี้สั่ง → คืนตำแหน่งเดิม
+  (function () {
+    var lastIn = 0, prog = 0, boot = Date.now(), held = false, anchorY = window.scrollY;
+    function act() { lastIn = Date.now(); }
+    ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, act, { passive: true, capture: true }); });
+    window.addEventListener('pointerdown', function () { held = true; }, true);
+    window.addEventListener('pointerup', function () { held = false; act(); }, true);
+    window.addEventListener('hashchange', function () { prog = Date.now(); });
+    window.addEventListener('popstate', function () { prog = Date.now(); });
+    var sto = window.scrollTo; window.scrollTo = function () { prog = Date.now(); return sto.apply(window, arguments); };
+    var siv = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function () { prog = Date.now(); return siv.apply(this, arguments); };
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY, now = Date.now();
+      var ok = held || now - lastIn < 1200 || now - prog < 1500 || now - boot < 2000 || document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && now - lastIn < 3000;
+      if (ok || y >= anchorY - 160) { if (ok || y > anchorY) anchorY = y; return; }
+      if (window.console) console.info('[calc] กันหน้าเด้งขึ้นเอง', Math.round(anchorY), '→', Math.round(y));
+      sto.call(window, { top: anchorY, behavior: 'instant' });
+    }, { passive: true });
+  })();
   var LS = 'vcCalcHist1', MAXH = 30;
   var ICON = {
     severance: '<path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2"/><path d="M4 12h16"/><path d="M11 12v2h2v-2"/>',
