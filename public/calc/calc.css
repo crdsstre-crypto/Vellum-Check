@@ -1667,3 +1667,6 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
 .cx-ex-stamp small{font-size:9.5px;font-weight:700}
 .cx-ex-stamp b{font-size:17px}
 .cx-ex-stamp small{font-size:8px;line-height:1;margin-bottom:1px}.cx-ex-stamp b{font-size:15px;line-height:1}
+.cx-ex-v.is-steps .cx-ex-ans>b{padding-right:70px;flex-wrap:wrap}@media (max-width:420px){.cx-ex-v.is-steps .cx-ex-ans>b{font-size:38px;padding-right:58px}.cx-ex-stamp{width:54px;height:54px}.cx-ex-stamp .cx-ex-stmp{width:54px!important;height:54px!important}.cx-ex-stamp b{font-size:13px}.cx-ex-stamp small{font-size:7.5px}}
+.cx-ex-v.is-steps .cx-ex-ans>b{flex-wrap:nowrap;white-space:nowrap}@media (max-width:420px){.cx-ex-v.is-steps .cx-ex-ans>b{font-size:34px;padding-right:52px}}
+@media (max-width:380px){.cx-ex-v.is-steps .cx-ex-ans>b{font-size:30px}}
