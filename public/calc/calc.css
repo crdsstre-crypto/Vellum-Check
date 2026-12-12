@@ -1738,3 +1738,24 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
   .cx-ex-ans.is-cele .cx-ex-ab{animation-delay:.85s!important}
 }
 @keyframes exFade{from{opacity:0}}
+
+/* ===== เปลี่ยนเรื่อง: ออกตามทิศ-เข้าตามทิศ ===== */
+.cx-ex{--dir:1}
+.cx-home .cx-ex-card.is-leave{opacity:0!important;transform:translateX(calc(var(--dir) * -36px)) scale(.985)!important;transition:opacity .21s ease,transform .21s cubic-bezier(.4,0,1,1)!important}
+.cx-home .cx-ex-card.is-enter{animation:exCardIn .6s cubic-bezier(.16,.84,.24,1) both}
+@keyframes exCardIn{from{opacity:0;transform:translateX(calc(var(--dir) * 44px))}}
+.cx-ex-card.is-enter .cx-ex-pic{animation:exPop .55s cubic-bezier(.3,1.5,.5,1) .12s both}
+@keyframes exPop{from{transform:scale(.78) rotate(calc(var(--dir) * -8deg));opacity:0}}
+.cx-ex-card.is-enter .cx-ex-v.is-story .cx-ex-tag{animation:exTagIn .5s cubic-bezier(.3,1.3,.5,1) .22s both}
+/* แสงสีของเรื่องใหม่กวาดผ่านขอบบนการ์ดครั้งเดียว */
+.cx-ex-card.is-enter::after{animation:exEdge .9s ease .1s both}
+@keyframes exEdge{from{opacity:0;transform:scaleX(.2)}60%{opacity:1}}
+/* ปุ่มลูกศร */
+.cx-home .cx-ex-nav{gap:8px}
+.cx-home .cx-ex-nav button{width:42px;height:42px;border:1px solid rgba(160,180,240,.2);background:var(--s1);color:var(--tx);box-shadow:0 10px 22px -16px rgba(0,0,0,.9);transition:border-color .2s,background .2s,transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.cx-home .cx-ex-nav svg{width:18px;height:18px;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.cx-home .cx-ex-nav button:hover{border-color:rgba(255,150,63,.6);background:rgba(255,150,63,.1);box-shadow:0 12px 26px -14px rgba(255,150,63,.55)}
+  .cx-home .cx-ex-nav button[data-ex-nav="1"]:hover svg{transform:translateX(2px)}.cx-home .cx-ex-nav button[data-ex-nav="-1"]:hover svg{transform:translateX(-2px)}}
+.cx-home .cx-ex-nav button:active{transform:scale(.92)}
+.cx-ex-dots i{cursor:pointer;transition:width .3s cubic-bezier(.2,.8,.2,1),background .3s}
+@media (prefers-reduced-motion:reduce){.cx-ex-card.is-enter,.cx-ex-card.is-enter .cx-ex-pic,.cx-ex-card.is-enter::after{animation:none}}

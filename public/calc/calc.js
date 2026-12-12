@@ -216,7 +216,23 @@
     var track = sec.querySelector('.cx-ex-track'), dots = sec.querySelectorAll('.cx-ex-dots i');
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     function idx() { var c = track.querySelector('.cx-ex-card'); if (!c) return 0; var w = c.offsetWidth + 12; return Math.max(0, Math.min(EXAMPLES.length - 1, Math.round(track.scrollLeft / w))); }
-    function go(i) { var c = track.querySelectorAll('.cx-ex-card')[i]; if (c) track.scrollTo({ left: c.offsetLeft - track.offsetLeft - (track.clientWidth - c.offsetWidth) / 2 * 0, behavior: reduce ? 'auto' : 'smooth' }); }
+    // เปลี่ยนเรื่อง · คอม: ใบเดิมเลื่อนออก+จาง แล้วใบใหม่เลื่อนเข้าตามทิศ (ไม่ไถยาวผ่านทุกใบ) · มือถือ: เลื่อนปกติให้ปัดได้
+    var swapping = false;
+    function wideEx() { return window.matchMedia && matchMedia('(min-width: 1024px)').matches; }
+    function go(i, dir) {
+      var cards = track.querySelectorAll('.cx-ex-card'), c = cards[i], k0 = idx(), cur = cards[k0]; if (!c) return;
+      var left = c.offsetLeft - track.offsetLeft;
+      if (reduce || !wideEx()) { track.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' }); return; }
+      if (cur === c || swapping) return;
+      swapping = true; sec.style.setProperty('--dir', dir || (i > k0 ? 1 : -1));
+      cur.classList.add('is-leave');
+      setTimeout(function () {
+        track.style.scrollSnapType = 'none'; track.scrollLeft = left; void track.offsetWidth; track.style.scrollSnapType = '';
+        cur.classList.remove('is-leave');
+        c.classList.remove('is-enter'); void c.offsetWidth; c.classList.add('is-enter');
+        setTimeout(function () { c.classList.remove('is-enter'); swapping = false; }, 620);
+      }, 210);
+    }
     // ให้การ์ดหน้าเรื่องสูงเท่ากันทุกใบ (วัดใบที่สูงสุด แล้วตั้งความสูงขั้นต่ำให้ทุกใบ)
     var storyH = 0;
     function eq() {
@@ -239,7 +255,7 @@
       clearTimeout(at); sec.classList.remove('is-auto');
       if (!canAuto()) return;
       void sec.offsetWidth; sec.classList.add('is-auto');
-      at = setTimeout(function () { if (!canAuto()) return arm(); var k = idx(); go(k + 1 >= EXAMPLES.length ? 0 : k + 1); }, AUTO);
+      at = setTimeout(function () { if (!canAuto()) return arm(); var k = idx(); go(k + 1 >= EXAMPLES.length ? 0 : k + 1, 1); }, AUTO);
     }
     sec.addEventListener('mouseenter', function () { hover = true; arm(); });
     sec.addEventListener('mouseleave', function () { hover = false; arm(); });
@@ -248,7 +264,10 @@
     document.addEventListener('visibilitychange', function () { if (app.contains(track)) arm(); });
     if (autoMQ && autoMQ.addEventListener) autoMQ.addEventListener('change', function () { if (app.contains(track)) arm(); });
     if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (!app.contains(track)) { io.disconnect(); return; } inView = es[0].isIntersecting; arm(); }, { threshold: 0.5 }); io.observe(track); }
-    sec.querySelectorAll('[data-ex-nav]').forEach(function (b) { b.onclick = function () { go(Math.max(0, Math.min(EXAMPLES.length - 1, idx() + +b.dataset.exNav))); }; });
+    function step(d) { var n = EXAMPLES.length, k = idx() + d; if (wideEx()) k = (k + n) % n; else k = Math.max(0, Math.min(n - 1, k)); go(k, d); }
+    sec.querySelectorAll('[data-ex-nav]').forEach(function (b) { b.onclick = function () { step(+b.dataset.exNav); }; });
+    sec.addEventListener('keydown', function (e) { if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
+    var dotsEl = sec.querySelector('.cx-ex-dots'); if (dotsEl) dotsEl.addEventListener('click', function (e) { var d = e.target.closest('i'); if (!d) return; var j = [].indexOf.call(dotsEl.children, d); if (j >= 0) go(j); });
     // ช่วงเฉลยคำตอบ: ตราประทับลง → กระดาษสีสติกเกอร์ปลิวเบา ๆ ครั้งเดียว (ปิดเมื่อลดภาพเคลื่อนไหว/เครื่องร้อน)
     function celebrate(ans) {
       var root = document.documentElement;
