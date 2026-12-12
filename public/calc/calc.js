@@ -256,14 +256,14 @@
     function start(card, i) {
       var x = EXAMPLES[i], t = tool(x.tool), r = E.run(x.tool, x.inp); if (!r || r.ok === false) return;
       var steps = r.steps || [], k = 0;
-      card.innerHTML = '<div class="cx-ex-v is-steps"><div class="cx-ex-sh">' + stk(x.av, 'cx-ex-av sm') + '<span><b>' + esc(x.who) + '</b> · ' + esc(t.short) + '</span><button type="button" class="cx-ex-back" aria-label="กลับไปอ่านเรื่อง">' + svg('<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4.5h4.5"/>') + '</button></div>' +
+      card.innerHTML = '<div class="cx-ex-v is-steps"><div class="cx-ex-sh">' + stk(x.av, 'cx-ex-av sm') + '<span><b>' + esc(x.who) + '</b><small>' + esc(t.short) + ' · วิธีคิดทีละขั้น</small></span><button type="button" class="cx-ex-back" aria-label="กลับไปอ่านเรื่อง">' + svg('<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4.5h4.5"/>') + '</button></div>' +
         '<div class="cx-ex-prog"><i style="width:0"></i></div><small class="cx-ex-pt"></small><ol class="cx-ex-steps"></ol><div class="cx-ex-ans" hidden></div>' +
         '<div class="cx-ex-ctl"><button type="button" class="cx-ex-skip">ข้ามไปดูคำตอบ</button><button type="button" class="cx-ex-next"><span>ขั้นแรก</span>' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button></div></div>';
       card.classList.add('is-open');
       var ol = card.querySelector('.cx-ex-steps'), next = card.querySelector('.cx-ex-next'), skip = card.querySelector('.cx-ex-skip'), bar = card.querySelector('.cx-ex-prog i'), pt = card.querySelector('.cx-ex-pt'), ans = card.querySelector('.cx-ex-ans');
       function addStep() {
         var st = steps[k], li = document.createElement('li');
-        li.innerHTML = '<span class="cx-ex-n">' + (k + 1) + '</span><div><b>' + esc(st.t) + '</b><p>' + fmtStep(st.d) + '</p>' + (st.f ? '<code><i>สูตร</i><span>' + esc(st.f) + '</span></code>' : '') + '</div>';
+        li.innerHTML = '<span class="cx-ex-n"><i>' + ('0' + (k + 1)).slice(-2) + '</i></span><div><b>' + esc(st.t) + '</b><p>' + fmtStep(st.d) + '</p>' + (st.f ? '<code><i>สูตร</i><span>' + esc(st.f) + '</span></code>' : '') + '</div>';
         ol.appendChild(li); k++;
         bar.style.width = Math.round(k / (steps.length + 1) * 100) + '%'; pt.textContent = 'ขั้นที่ ' + k + ' จาก ' + steps.length;
         next.querySelector('span').textContent = k < steps.length ? 'ขั้นต่อไป' : 'ดูคำตอบ';

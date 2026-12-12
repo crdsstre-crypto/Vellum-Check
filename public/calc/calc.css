@@ -1593,3 +1593,60 @@ html.vc-cool .cx-rv{opacity:1;transform:none}
 .cx-home .cx-ai-trust{margin-top:14px;padding-top:12px;border-top:1px solid rgba(160,180,240,.1);gap:6px 16px}
 @media (prefers-reduced-motion:reduce){.cx-ex-card.is-act .cx-ex-v.is-story>*{animation:none}}
 .cx-ex-v.is-story .cx-ex-pr span{justify-content:flex-start}.cx-home .cx-ai-ex{gap:8px}.cx-home .cx-ai-ex>div{gap:6px}.cx-home .cx-ai-ex button{padding:0 10px 0 6px;font-size:13.5px}@media (min-width:1024px){.cx-ex-v.is-story .cx-ex-fx{margin-top:20px;padding-top:16px}.cx-ex-v.is-story .cx-ex-pr{margin-top:16px;padding-top:12px}.cx-ex-v.is-story .cx-ex-q{margin-top:20px}}
+
+/* ===== วิธีคิดทีละขั้น v6: ไทม์ไลน์แบบเอกสารวิเคราะห์ ===== */
+.cx-ex-v.is-steps{padding:20px 20px 18px}
+.cx-ex-sh{gap:12px}
+.cx-ex-sh .cx-ex-av.sm{width:42px;height:42px}
+.cx-ex-sh>span{display:flex;flex-direction:column;line-height:1.3}
+.cx-ex-sh>span b{font-size:15.5px;color:var(--tx)}
+.cx-ex-sh>span small{margin-top:2px;font-size:12.5px;color:var(--mu)}
+.cx-ex-v.is-steps .cx-ex-prog{height:3px;margin-top:14px;border-radius:3px;background:rgba(160,180,240,.12)}
+.cx-ex-v.is-steps .cx-ex-prog i{background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 55%,#fff),var(--ac));box-shadow:0 0 10px color-mix(in srgb,var(--ac) 60%,transparent);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.cx-ex-v.is-steps .cx-ex-pt{margin-top:8px;padding:0;background:none;font-size:12px;font-weight:600;color:var(--mu)}
+.cx-ex-v.is-steps .cx-ex-pt.is-done{color:var(--ac)}
+.cx-ex-v.is-steps .cx-ex-pt.is-done::before{width:13px;height:13px;background-size:13px}
+/* ไทม์ไลน์: ไม่มีกล่อง เส้นทองบาง ๆ + เครื่องหมายเพชร */
+.cx-ex-v.is-steps .cx-ex-steps{gap:0;margin-top:14px}
+.cx-ex-v.is-steps .cx-ex-steps li{gap:14px;padding:0 0 18px;border:0;border-radius:0;background:none;box-shadow:none;animation:exStepIn .45s cubic-bezier(.2,.8,.2,1) both}
+.cx-ex-v.is-steps .cx-ex-steps li:last-child{padding-bottom:4px;border:0;background:none;box-shadow:none}
+.cx-ex-v.is-steps .cx-ex-steps li:not(:last-child)::after{left:13px;top:30px;bottom:2px;width:1px;background:linear-gradient(var(--ac),color-mix(in srgb,var(--ac) 15%,transparent));transform-origin:top;animation:exLine .6s cubic-bezier(.2,.8,.2,1) .15s both}
+.cx-ex-v.is-steps .cx-ex-n{position:relative;width:27px;height:27px;margin-top:1px;border-radius:0;background:none;box-shadow:none;color:var(--ac);font:600 12px/1 var(--serif)}
+.cx-ex-v.is-steps .cx-ex-n::before{content:"";position:absolute;inset:3px;border-radius:5px;transform:rotate(45deg);background:linear-gradient(145deg,color-mix(in srgb,var(--ac) 30%,#0c1330),#0c1330 70%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 70%,transparent),0 6px 14px -6px color-mix(in srgb,var(--ac) 70%,transparent)}
+.cx-ex-v.is-steps .cx-ex-n i{position:relative;font-style:normal}
+.cx-ex-v.is-steps .cx-ex-steps li:last-child .cx-ex-n::before{background:linear-gradient(145deg,color-mix(in srgb,var(--ac) 60%,#fff),var(--ac));box-shadow:0 8px 18px -6px var(--ac)}
+.cx-ex-v.is-steps .cx-ex-steps li:last-child .cx-ex-n{color:#1a1430}
+.cx-ex-v.is-steps .cx-ex-steps b{font-size:15.5px;font-weight:600;line-height:1.45;color:var(--tx)}
+.cx-ex-v.is-steps .cx-ex-steps p{margin-top:4px;font-size:13.5px;line-height:1.7;color:var(--tx2)}
+.cx-ex-v.is-steps .cx-nm{color:var(--tx);font-weight:600}
+.cx-ex-v.is-steps .cx-exr{padding:1px 8px;border-radius:6px;color:var(--ac);background:color-mix(in srgb,var(--ac) 13%,transparent);box-shadow:none;animation:exNum .45s cubic-bezier(.3,1.3,.5,1) .3s both}
+.cx-ex-v.is-steps .cx-ex-steps li:last-child .cx-exr{color:#1a1430;background:var(--ac);box-shadow:0 6px 16px -8px var(--ac)}
+/* สูตร: ส่วนเฉพาะ อ่านง่าย */
+.cx-ex-v.is-steps .cx-ex-steps code{margin-top:10px;padding:2px 0 2px 12px;border:0;border-left:2px solid color-mix(in srgb,var(--ac) 70%,transparent);border-radius:0;background:none;color:var(--tx2);font-size:13px}
+.cx-ex-v.is-steps .cx-ex-steps code i{background:none;color:var(--ac);padding:0;font-size:11.5px;letter-spacing:.02em}
+/* ปุ่มเดินขั้น */
+.cx-ex-v.is-steps .cx-ex-ctl{margin-top:16px}
+.cx-ex-v.is-steps .cx-ex-skip{border-color:rgba(255,255,255,.14);transition:border-color .2s,color .2s}
+@media (hover:hover){.cx-ex-v.is-steps .cx-ex-skip:hover{border-color:rgba(255,255,255,.3);color:var(--tx)}}
+/* คำตอบ: จุดเด่นของการ์ด */
+.cx-ex-v.is-steps .cx-ex-ans{margin-top:16px;padding:18px 18px 14px;border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);border-radius:18px;background:radial-gradient(320px 160px at 0 0,color-mix(in srgb,var(--ac) 16%,transparent),transparent 70%),#0b1230;box-shadow:0 20px 40px -26px color-mix(in srgb,var(--ac) 80%,transparent)}
+.cx-ex-v.is-steps .cx-ex-ans>small{font-size:13px}
+.cx-ex-v.is-steps .cx-ex-ans>b{font-size:46px;letter-spacing:-.01em}
+.cx-ex-v.is-steps .cx-ex-ab{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}
+.cx-ex-v.is-steps .cx-ex-ab::before{left:-11px}.cx-ex-v.is-steps .cx-ex-ab::after{right:-11px}
+@keyframes exStepIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes exLine{from{transform:scaleY(0)}}
+@keyframes exNum{from{opacity:0;transform:scale(.85)}}
+@media (prefers-reduced-motion:reduce){.cx-ex-v.is-steps .cx-ex-steps li,.cx-ex-v.is-steps .cx-ex-steps li::after,.cx-ex-v.is-steps .cx-exr{animation:none}}
+
+/* ===== ผู้ช่วย AI v6: พื้นที่ทำงานของ Vellum ===== */
+.cx-home .cx-ai-on{padding:0;border:0;background:none;color:var(--tx2);font-weight:500}
+.cx-home .cx-ai-bub{font:400 15px/1.65 var(--serif);color:var(--tx)}
+.cx-home .cx-ai-how{margin-top:16px}
+.cx-home .cx-ai-how li{font-size:12px}
+.cx-home .cx-ai-how i{width:20px;height:20px;font-size:10.5px}
+.cx-home .cx-ai-how li:not(:last-child)::after{left:28px;top:10px;height:1.5px}
+.cx-home .cx-ai-ring{padding:1px;border-radius:18px;background:rgba(160,180,240,.18)}
+.cx-home .cx-ai-ring .cx-ai-box{border-radius:17px;background:linear-gradient(180deg,#0a1129,#070c22)}
+.cx-home .cx-ai-ring:focus-within{background:linear-gradient(135deg,rgba(255,150,63,.75),rgba(255,150,63,.2) 45%,rgba(120,150,240,.35));animation:none;box-shadow:0 0 0 4px rgba(255,150,63,.08)}
+.cx-home .cx-ai-trust li{color:var(--mu)}
