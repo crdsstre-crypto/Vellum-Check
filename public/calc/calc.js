@@ -99,7 +99,11 @@
   // ฉากเอกสารลอย (CSS 3D ล้วน ไม่มีรูป/ไลบรารี) · คอมเท่านั้น · พักเมื่อพ้นจอ
   function ldHtml() {
     var lines = '<i class="ln w9"></i><i class="ln"></i><i class="ln w8"></i><i class="ln"></i><i class="ln w6"></i><i class="ln"></i><i class="ln w7"></i>';
-    return '<div class="cx-ld" aria-hidden="true"><div class="cx-ld-amb"></div><div class="cx-ld-fl"><div class="cx-ld-st">' +
+    var P = [[8,22,2,0],[18,70,3,3],[30,12,2,6],[44,84,2,2],[62,8,3,8],[78,26,2,4],[90,60,3,1],[96,16,2,7],[70,92,2,5],[52,40,2,9],[24,48,2,11]];
+    return '<div class="cx-ld" aria-hidden="true"><div class="cx-ld-amb"></div>' +
+      '<div class="cx-ld-fx"><div class="cx-orb o1"><i class="rg"></i><i class="cm"></i></div><div class="cx-orb o2"><i class="rg"></i><i class="cm"></i></div>' +
+      '<div class="cx-pt">' + P.map(function (q) { return '<i style="left:' + q[0] + '%;top:' + q[1] + '%;--d:' + q[2] + 'px;--t:' + q[3] + 's"></i>'; }).join('') + '</div></div>' +
+      '<div class="cx-ld-fl"><div class="cx-ld-st">' +
       '<i class="cx-ld-sh"></i><i class="cx-ld-fb k3"></i><i class="cx-ld-fb k2"></i><div class="cx-ld-fb"><b></b></div>' +
       '<i class="cx-ld-r r1"></i><i class="cx-ld-r r2"></i><i class="cx-ld-r r3"></i><i class="cx-ld-r r4"></i><i class="cx-ld-r r5"></i>' +
       '<i class="cx-ld-gl"></i>' +
@@ -108,6 +112,9 @@
       '<div class="cx-ld-cv"><b></b></div>' +
       '</div></div><p class="cx-ld-t">สิทธิของคุณ มีคำตอบ</p></div>';
   }
+  // ความกว้างแถบเลื่อน (ให้พื้นหลังเต็มจอพอดี ไม่ล้นแนวนอน)
+  function sbw() { document.documentElement.style.setProperty('--sbw', Math.max(0, innerWidth - document.documentElement.clientWidth) + 'px'); }
+  window.addEventListener('resize', function () { sbw(); });
   function ldBind() {
     var el = app.querySelector('.cx-ld'); if (!el || !('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function (es) { if (!app.contains(el)) { io.disconnect(); return; } el.classList.toggle('is-off', !es[0].isIntersecting); });
@@ -116,7 +123,7 @@
   function heroHtml() {
     var by = {}, nSec = 0; Object.keys(R.SEC).forEach(function (k) { var l = R.SEC[k].law; by[l] = (by[l] || 0) + 1; nSec++; });
     var laws = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }), top = laws.slice(0, 4), last = R.tools.map(function (t) { return t.verified; }).sort().pop();
-    return '<section class="cx-hero"><div class="cx-hero-m"><h1><span>คำนวณสิทธิ</span><wbr><span>ตามกฎหมาย</span></h1><p>ดูว่าได้เท่าไร คิดอย่างไร และมาตราไหนรองรับ</p>' +
+    return '<section class="cx-hero"><div class="cx-hbg" aria-hidden="true"></div><div class="cx-hero-m"><h1><span>คำนวณสิทธิ</span><wbr><span>ตามกฎหมาย</span></h1><p>ดูว่าได้เท่าไร คิดอย่างไร และมาตราไหนรองรับ</p>' +
       '<ul class="cx-prom"><li class="is-ok">' + svg(CHECK) + 'วิธีคิดทีละขั้น</li><li>' + svg('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>') + 'อ้างมาตราทางการ</li><li>' + svg('<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>') + 'ใช้ฟรี ประวัติอยู่ในเครื่องคุณ</li></ul></div>' +
       ldHtml() + '</section>';
   }
@@ -294,7 +301,7 @@
     });
     bindEx();
     bindAiBox();
-    reveal(); ldBind();
+    reveal(); ldBind(); sbw();
     window.scrollTo(0, 0);
   }
 
