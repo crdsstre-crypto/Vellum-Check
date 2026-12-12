@@ -171,11 +171,21 @@
     var s = r.sec && R.SEC[r.sec[0]]; if (!s || !/^\d/.test(s.no)) return '';
     return '<span class="cx-ex-stamp" aria-hidden="true"><small>มาตรา</small><b>' + esc(s.no.split(' ')[0]) + '</b></span>';
   }
+  // แถบความแม่นยำ: มาตราหลัก · จำนวนขั้น · สูตร (คำนวณจริงจาก engine ไม่ใช่ข้อความตายตัว)
+  function lawShort(l) { return l.replace(/ พ\.ศ\. \d+/, '').replace('ประมวลกฎหมายวิธีพิจารณาความแพ่ง', 'ป.วิ.พ.').replace('ประมวลกฎหมายแพ่งและพาณิชย์', 'ป.พ.พ.').replace('พระราชบัญญัติ', 'พ.ร.บ.'); }
+  function prHtml(x) {
+    var r; try { r = E.run(x.tool, x.inp); } catch (e) { return ''; }
+    if (!r || r.ask || r.error || !r.steps) return '';
+    var s0 = r.sec && R.SEC[r.sec[0]], ref = !s0 ? '' : s0.no === '—' ? lawShort(s0.law) : /^ตาราง/.test(s0.no) ? s0.no + ' ' + lawShort(s0.law) : 'ม.' + s0.no.split(' ')[0] + ' ' + lawShort(s0.law);
+    return '<div class="cx-ex-pr">' + (ref ? '<span><small>คิดตาม</small><b>' + esc(ref) + '</b></span>' : '') + '<span><small>วิธีคิด</small><b>' + r.steps.length + ' ขั้นตอน</b></span>' +
+      (r.formula ? '<span class="is-f"><small>สูตร</small><b>' + esc(r.formula) + '</b></span>' : '') + '</div>';
+  }
   function exStoryHtml(x, i) {
     var t = tool(x.tool);
     return '<div class="cx-ex-v is-story"><div class="cx-ex-who"><span class="cx-ex-pic">' + stk(x.av, 'cx-ex-face') + stk(x.stk, 'cx-ex-badge') + '</span><span><b>' + esc(x.who) + '</b><small>' + esc(x.role) + '</small></span></div>' + '<span class="cx-ex-tag">' + stk(x.tool) + esc(t.short) + '</span>' +
       '<p class="cx-ex-story">' + richTxt(x.story) + '</p>' +
       (x.fx ? '<dl class="cx-ex-fx">' + x.fx.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+      prHtml(x) +
       '<button type="button" class="cx-ex-q" data-ex-start="' + i + '">' + stk('g-q') + '<span>' + esc(x.q) + '</span><i aria-hidden="true">' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</i></button>' +
       stk(x.stk, 'cx-ex-wm') +
       '<div class="cx-ex-acts"><button type="button" class="cx-ex-go" data-ex-start="' + i + '"><span>ดูวิธีคิดทีละขั้น</span>' + svg('<path d="M8 5.5v13l10-6.5z"/>') + '</button>' +
@@ -456,9 +466,13 @@
   function bindAiBox() {
     var f = app.querySelector('.cx-ai-f'); if (!f) return;
     var ta = f.querySelector('textarea'), n = f.querySelector('.cx-ai-n b'), out = f.querySelector('.cx-ai-out'), go = f.querySelector('.cx-ai-go');
-    ta.addEventListener('input', function () { aiDraft = ta.value; n.textContent = ta.value.length; out.innerHTML = ''; });
+    var how = app.querySelector('.cx-ai-how');
+    function stp() { if (how) how.dataset.st = f.closest('.cx-ai').classList.contains('is-busy') ? '2' : ta.value.trim().length >= 8 ? '2' : '1'; }
+    stp();
+    new MutationObserver(stp).observe(f.closest('.cx-ai'), { attributes: true, attributeFilter: ['class'] });
+    ta.addEventListener('input', function () { aiDraft = ta.value; n.textContent = ta.value.length; out.innerHTML = ''; stp(); });
     f.querySelectorAll('[data-ex]').forEach(function (b) { b.onclick = function () {
-      ta.value = aiDraft = AI_EX[+b.dataset.ex][1]; n.textContent = ta.value.length; out.innerHTML = '';
+      ta.value = aiDraft = AI_EX[+b.dataset.ex][1]; n.textContent = ta.value.length; out.innerHTML = ''; stp();
       var box = f.querySelector('.cx-ai-box'); box.classList.remove('is-fill'); box.offsetWidth; box.classList.add('is-fill');
       ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length);
     }; });
