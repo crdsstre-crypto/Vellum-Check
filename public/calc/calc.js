@@ -705,7 +705,7 @@
     var rows = ks.slice().sort(function (x, y) { return (numOf[ai.quotes[x]] || 99) - (numOf[ai.quotes[y]] || 99); }).map(function (k, i) {
       var n = numOf[ai.quotes[k]] || 0;
       return '<li style="--i:' + i + ';--h:' + (n ? AIB_HU[(n - 1) % 8] : 40) + '" data-n="' + n + '"><span class="aib-n">' + (n || '•') + '</span><div class="aib-v"><small>' + esc(labelOf(t, k)) + '</small><b>' + esc(valOf(t, k, state.inp[k])) + '</b></div>' +
-        '<button type="button" class="aib-ed" data-aib-k="' + k + '" aria-label="แก้ ' + esc(labelOf(t, k)) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>แก้</button></li>';
+        '<button type="button" class="aib-ed" data-aib-k="' + k + '" aria-label="แก้ ' + esc(labelOf(t, k)) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>แก้ไข</span></button></li>';
     }).join('');
     return '<section class="cx-aib">' +
       '<div class="aib-hd"><span class="aib-av" aria-hidden="true">' + stk('ai') + '</span><div class="aib-ht"><small>ผู้ช่วย AI · อ่านเรื่องของคุณแล้ว</small><b>' + (rows ? 'กรอกให้แล้ว <em>' + ks.length + '</em> ช่อง' : 'เลือกเครื่องมือนี้ให้แล้ว') + '</b><p>' + (rows ? 'ทุกค่าดึงจากข้อความที่คุณพิมพ์ ดูเลขกำกับเทียบกันได้ ช่องไหนผิดกด “แก้”' : 'แต่ยังไม่พบตัวเลขในข้อความ กรอกต่อทางด้านล่างได้เลย') + '</p></div>' +
