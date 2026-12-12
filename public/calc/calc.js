@@ -175,7 +175,23 @@
     }
     eq(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(eq);
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (app.contains(track)) { storyH = 0; eq(); } }, 150); });
-    var tm; track.addEventListener('scroll', function () { clearTimeout(tm); tm = setTimeout(function () { var k = idx(); dots.forEach(function (d, j) { d.classList.toggle('is-on', j === k); }); }, 60); }, { passive: true });
+    var tm; track.addEventListener('scroll', function () { clearTimeout(tm); tm = setTimeout(function () { var k = idx(); dots.forEach(function (d, j) { d.classList.toggle('is-on', j === k); }); var tr = track.getBoundingClientRect(); track.querySelectorAll('.cx-ex-card.is-open').forEach(function (c) { var cr = c.getBoundingClientRect(); if (c._reset && Math.min(cr.right, tr.right) - Math.max(cr.left, tr.left) < cr.width * 0.4) c._reset(); }); arm(); }, 90); }, { passive: true });
+    // คอม: เลื่อนเรื่องถัดไปเองทุก 6.5 วิ · หยุดเมื่อชี้เมาส์ เปิดวิธีคิด ใช้คีย์บอร์ด เลื่อนพ้นจอ สลับแท็บ หรือเครื่องร้อน
+    var autoMQ = window.matchMedia && matchMedia('(min-width: 1024px) and (hover: hover)'), AUTO = 6500, at = 0, inView = true, hover = false;
+    function canAuto() { return !!(autoMQ && autoMQ.matches) && !reduce && inView && !hover && !document.hidden && app.contains(track) && !track.querySelector('.cx-ex-card.is-open') && !sec.querySelector(':focus-visible') && !document.documentElement.classList.contains('vc-cool'); }
+    function arm() {
+      clearTimeout(at); sec.classList.remove('is-auto');
+      if (!canAuto()) return;
+      void sec.offsetWidth; sec.classList.add('is-auto');
+      at = setTimeout(function () { if (!canAuto()) return arm(); var k = idx(); go(k + 1 >= EXAMPLES.length ? 0 : k + 1); }, AUTO);
+    }
+    sec.addEventListener('mouseenter', function () { hover = true; arm(); });
+    sec.addEventListener('mouseleave', function () { hover = false; arm(); });
+    sec.addEventListener('focusin', function () { setTimeout(arm, 0); });
+    sec.addEventListener('focusout', function () { setTimeout(arm, 0); });
+    document.addEventListener('visibilitychange', function () { if (app.contains(track)) arm(); });
+    if (autoMQ && autoMQ.addEventListener) autoMQ.addEventListener('change', function () { if (app.contains(track)) arm(); });
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (!app.contains(track)) { io.disconnect(); return; } inView = es[0].isIntersecting; arm(); }, { threshold: 0.5 }); io.observe(track); }
     sec.querySelectorAll('[data-ex-nav]').forEach(function (b) { b.onclick = function () { go(Math.max(0, Math.min(EXAMPLES.length - 1, idx() + +b.dataset.exNav))); }; });
     function countUp(el, to) {
       if (reduce) { el.textContent = E.baht(to).split('.')[0]; return; }
@@ -207,7 +223,8 @@
         ans.querySelector('.cx-ex-try').onclick = function () { history.pushState(null, '', '#' + x.tool); open(x.tool, JSON.parse(JSON.stringify(x.inp)), true); };
         ans.querySelector('.cx-ex-again').onclick = reset;
       }
-      function reset() { card.classList.remove('is-open'); card.innerHTML = exStoryHtml(x, i); var v = card.querySelector('.cx-ex-v'); if (storyH) v.style.minHeight = storyH + 'px'; card.querySelector('[data-ex-start]').onclick = function () { start(card, i); }; }
+      function reset() { card._reset = null; card.classList.remove('is-open'); card.innerHTML = exStoryHtml(x, i); var v = card.querySelector('.cx-ex-v'); if (storyH) v.style.minHeight = storyH + 'px'; card.querySelector('[data-ex-start]').onclick = function () { start(card, i); }; arm(); }
+      card._reset = reset; arm();
       next.onclick = function () { if (k < steps.length) addStep(); else finish(); };
       skip.onclick = finish;
       card.querySelector('.cx-ex-back').onclick = reset;

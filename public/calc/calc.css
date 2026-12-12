@@ -1001,3 +1001,8 @@ html.vc-cool .cx-head-s1{animation:none}
   .cx-search{max-width:none}
 }
 @media (min-width:1280px){.cx-app,.cx-foot{max-width:1180px}.cx-home{column-gap:32px}}
+/* คอม: จุดบอกตำแหน่งมีแถบนับเวลาก่อนเลื่อนเรื่องถัดไป */
+.cx-ex-dots i{position:relative;overflow:hidden}
+.cx-ex.is-auto .cx-ex-dots i.is-on{width:30px;background:color-mix(in srgb,var(--or) 35%,transparent)}
+.cx-ex.is-auto .cx-ex-dots i.is-on::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--or);transform-origin:left;animation:cxDotRun 6.5s linear both}
+@keyframes cxDotRun{from{transform:scaleX(0)}to{transform:none}}
