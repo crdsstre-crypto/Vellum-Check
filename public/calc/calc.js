@@ -169,7 +169,7 @@
   function richTxt(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
   function exStamp(r) {
     var s = r.sec && R.SEC[r.sec[0]]; if (!s || !/^\d/.test(s.no)) return '';
-    return '<span class="cx-ex-stamp" aria-hidden="true"><small>มาตรา</small><b>' + esc(s.no.split(' ')[0]) + '</b></span>';
+    return '<span class="cx-ex-stamp" aria-hidden="true">' + stk('stamp', 'cx-ex-stmp') + '<small>มาตรา</small><b>' + esc(s.no.split(' ')[0]) + '</b></span>';
   }
   // แถบความแม่นยำ: มาตราหลัก · จำนวนขั้น · สูตร (คำนวณจริงจาก engine ไม่ใช่ข้อความตายตัว)
   function lawShort(l) { return l.replace(/ พ\.ศ\. \d+/, '').replace('ประมวลกฎหมายวิธีพิจารณาความแพ่ง', 'ป.วิ.พ.').replace('ประมวลกฎหมายแพ่งและพาณิชย์', 'ป.พ.พ.').replace('พระราชบัญญัติ', 'พ.ร.บ.'); }
@@ -263,7 +263,7 @@
       var ol = card.querySelector('.cx-ex-steps'), next = card.querySelector('.cx-ex-next'), skip = card.querySelector('.cx-ex-skip'), bar = card.querySelector('.cx-ex-prog i'), pt = card.querySelector('.cx-ex-pt'), ans = card.querySelector('.cx-ex-ans');
       function addStep() {
         var st = steps[k], li = document.createElement('li');
-        li.innerHTML = '<span class="cx-ex-n"><i>' + ('0' + (k + 1)).slice(-2) + '</i></span><div><b>' + esc(st.t) + '</b><p>' + fmtStep(st.d) + '</p>' + (st.f ? '<code><i>สูตร</i><span>' + esc(st.f) + '</span></code>' : '') + '</div>';
+        li.innerHTML = '<span class="cx-ex-n">' + stk('n-mark', 'cx-ex-nm') + stk('n-mark-on', 'cx-ex-nm is-on') + '<i>' + ('0' + (k + 1)).slice(-2) + '</i></span><div><b>' + esc(st.t) + '</b><p>' + fmtStep(st.d) + '</p>' + (st.f ? '<code><i>สูตร</i><span>' + esc(st.f) + '</span></code>' : '') + '</div>';
         ol.appendChild(li); k++;
         bar.style.width = Math.round(k / (steps.length + 1) * 100) + '%'; pt.textContent = 'ขั้นที่ ' + k + ' จาก ' + steps.length;
         next.querySelector('span').textContent = k < steps.length ? 'ขั้นต่อไป' : 'ดูคำตอบ';
