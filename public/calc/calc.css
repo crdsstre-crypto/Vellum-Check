@@ -786,3 +786,13 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .cx-gd-i .cx-stk{width:34px;height:34px;filter:drop-shadow(0 2px 3px rgba(3,6,20,.45))}
 .cx-gd-r{gap:11px}
 .cx-gd-pic{background:radial-gradient(240px 120px at 80% 0,rgba(255,139,61,.12),transparent 70%),rgba(6,11,30,.55)}
+
+/* ===== สติกเกอร์แทนไอคอนในช่องกรอก/คำแนะนำ ===== */
+.cx-form .cx-lead{width:36px;height:36px;margin-left:9px;background:none;border-radius:0;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.cx-form .cx-lead .cx-stk{width:32px;height:32px}
+.cx-form .cx-in:focus-within .cx-lead{background:none;transform:rotate(-8deg) scale(1.12)}
+@media (pointer:coarse){.cx-dshow{left:58px}}
+.cx-gd>summary .cx-stk{width:22px;height:22px;margin-left:-3px;filter:drop-shadow(0 1px 2px rgba(3,6,20,.4))}
+.cx-sx .cx-stk,.cx-ohint .cx-stk{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 2px rgba(3,6,20,.4))}
+.cx-sx{align-items:center}
+.cx-need .cx-need-s{width:34px;height:34px;flex:none}

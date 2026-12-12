@@ -330,7 +330,7 @@
     var pics = window.VCGuidePics || {}, key = state.id + '.' + f.k;
     var GI = { 'is-w': 'g-what', 'is-f': 'g-where', 'is-e': 'g-ex', 'is-x': 'o-warn' };
     var row = function (cls, ic, t, v) { return v ? '<div class="cx-gd-r ' + cls + '"><span class="cx-gd-i">' + stk(GI[cls]) + '</span><div><b>' + t + '</b><p>' + esc(v) + '</p></div></div>' : ''; };
-    return '<details class="cx-gd" data-gd="' + key + '"' + (gdOpen[key] ? ' open' : '') + '><summary>' + svg('<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.4M12 16.6v.01"/>') + '<span>ไม่แน่ใจ? ดูวิธีกรอก</span><i aria-hidden="true"></i></summary><div class="cx-gd-b">' +
+    return '<details class="cx-gd" data-gd="' + key + '"' + (gdOpen[key] ? ' open' : '') + '><summary>' + stk('g-q') + '<span>ไม่แน่ใจ? ดูวิธีกรอก</span><i aria-hidden="true"></i></summary><div class="cx-gd-b">' +
       (g.pic && pics[g.pic] ? '<div class="cx-gd-pic">' + pics[g.pic] + '</div>' : '') +
       row('is-w', '<path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H18v16H6.5A1.5 1.5 0 0 1 5 18.5z"/><path d="M9 8.5h5M9 12h5"/>', 'คืออะไร', g.w) +
       row('is-f', '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/>', 'ดูได้จากไหน', g.f) +
@@ -338,9 +338,8 @@
       row('is-x', '<path d="M12 4.5L21 19.5H3z"/><path d="M12 10v4M12 17v.01"/>', 'ระวัง', g.x) + '</div></details>';
   }
   function leadHtml(f, u) {
-    var ic = f.type === 'date' ? svg('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M8 14h2M12 14h2M8 17h2"/>')
-      : f.type === 'money' ? '<b>฿</b>' : /ชั่วโมง/.test(u || '') ? svg('<circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/>') : /ปี|เดือน|วัน/.test(u || '') ? svg('<path d="M7 3.5h10M7 20.5h10M8 3.5c0 5 8 5 8 8.5s-8 3.5-8 8.5M16 3.5c0 5-8 5-8 8.5s8 3.5 8 8.5"/>') : /%/.test(u || '') ? '<b>%</b>' : '<b>#</b>';
-    return '<span class="cx-lead" aria-hidden="true">' + ic + '</span>';
+    var n = f.type === 'date' ? 'i-cal' : f.type === 'money' ? 'i-cash' : /ชั่วโมง|ชม/.test(u || '') ? 'i-clock' : /ปี|เดือน|วัน/.test(u || '') ? 'o-hourglass' : /%/.test(u || '') ? 'i-pct' : 'i-num';
+    return '<span class="cx-lead" aria-hidden="true">' + stk(n) + '</span>';
   }
   function oxHtml(h) { return h ? '<span class="cx-ox"><span><b>หมายถึง</b>' + esc(h.m) + '</span><span><b>ผลคือ</b>' + esc(h.r) + '</span></span>' : ''; }
   function fieldHtml(f, inp) {
@@ -348,11 +347,11 @@
     var lab = '<label class="cx-lab" for="' + id + '">' + esc(f.label) + (f.opt ? ' <small>ไม่บังคับ</small>' : '') + '</label>';
     var help = (f.help ? '<p class="cx-help">' + esc(f.help) + '</p>' : '') + (f.opts ? '' : gdHtml(f));
     if (f.type === 'choice') {
-      h = '<fieldset class="cx-f cx-f-choice" data-k="' + f.k + '"><legend class="cx-lab">' + esc(f.label) + '</legend>' + help + (f.opts.some(function (o) { return optH(f.k, o[0]); }) ? '<p class="cx-ohint">' + svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>') + 'แตะข้อที่ตรงกับคุณ จะมีคำอธิบายว่าหมายถึงอะไร</p>' : '') + '<div class="cx-opts">' +
+      h = '<fieldset class="cx-f cx-f-choice" data-k="' + f.k + '"><legend class="cx-lab">' + esc(f.label) + '</legend>' + help + (f.opts.some(function (o) { return optH(f.k, o[0]); }) ? '<p class="cx-ohint">' + stk('g-info') + 'แตะข้อที่ตรงกับคุณ จะมีคำอธิบายว่าหมายถึงอะไร</p>' : '') + '<div class="cx-opts">' +
         f.opts.map(function (o) { var sk = OPT_STK[f.k + ':' + o[0]]; return '<label class="cx-opt' + (sk ? ' has-stk' : '') + '"><input type="radio" name="' + f.k + '" value="' + o[0] + '"' + (v === o[0] ? ' checked' : '') + '><span>' + (sk ? stk(sk) : '') + '<em>' + esc(o[1]) + '</em>' + oxHtml(optH(f.k, o[0])) + '</span></label>'; }).join('') + '</div><p class="cx-err" hidden></p></fieldset>';
     } else if (f.type === 'seg') {
       h = '<fieldset class="cx-f" data-k="' + f.k + '"><legend class="cx-lab">' + esc(f.label) + '</legend>' + help + '<div class="cx-seg" role="radiogroup">' +
-        f.opts.map(function (o) { return '<label><input type="radio" name="' + f.k + '" value="' + o[0] + '"' + (v === o[0] ? ' checked' : '') + '><span>' + esc(o[1]) + '</span></label>'; }).join('') + '</div>' + (function () { var sh = v ? optH(f.k, v) : null; return sh ? '<p class="cx-sx">' + svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>') + '<span><b>' + esc(sh.m) + '</b> ' + esc(sh.r) + '</span></p>' : ''; })() + '<p class="cx-err" hidden></p></fieldset>';
+        f.opts.map(function (o) { return '<label><input type="radio" name="' + f.k + '" value="' + o[0] + '"' + (v === o[0] ? ' checked' : '') + '><span>' + esc(o[1]) + '</span></label>'; }).join('') + '</div>' + (function () { var sh = v ? optH(f.k, v) : null; return sh ? '<p class="cx-sx">' + stk('g-info') + '<span><b>' + esc(sh.m) + '</b> ' + esc(sh.r) + '</span></p>' : ''; })() + '<p class="cx-err" hidden></p></fieldset>';
     } else if (f.type === 'payday') {
       var opts = '<option value="end"' + (v === 'end' ? ' selected' : '') + '>ทุกสิ้นเดือน</option>';
       for (var i = 1; i <= 28; i++) opts += '<option value="' + i + '"' + (String(v) === String(i) ? ' selected' : '') + '>ทุกวันที่ ' + i + '</option>';
@@ -492,7 +491,7 @@
     app.querySelectorAll('.cx-f.is-bad').forEach(function (x) { x.classList.remove('is-bad'); var er = x.querySelector('.cx-err'); if (er) er.hidden = true; });
     if (res.ask) {
       var first = flagAsk(res.ask);
-      out.innerHTML = '<div class="cx-need">' + svg('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>') + '<p><b>ยังขาดข้อมูล ' + res.ask.length + ' ช่อง</b>ระบบไม่เดาตัวเลขแทนคุณ กรอกช่องที่ทำเครื่องหมายไว้ก่อน</p></div>';
+      out.innerHTML = '<div class="cx-need">' + stk('o-warn', 'cx-need-s') + '<p><b>ยังขาดข้อมูล ' + res.ask.length + ' ช่อง</b>ระบบไม่เดาตัวเลขแทนคุณ กรอกช่องที่ทำเครื่องหมายไว้ก่อน</p></div>';
       if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); var inEl = first.querySelector('input,select'); if (inEl && inEl.type !== 'radio') setTimeout(function () { inEl.focus({ preventScroll: true }); }, 350); }
       return;
     }
