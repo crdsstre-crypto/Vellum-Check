@@ -617,6 +617,27 @@
       fields: { kind: 'money', claim: '1000000' },
       quotes: { kind: 'ฟ้องเรียกเงินคืน', claim: '1,000,000 บาท' }, question: 'เป็นคดีประเภทไหน: คดีแพ่งทั่วไป คดีแรงงาน หรือผู้บริโภคฟ้องผู้ขาย?' }
   };
+  // ฉากรอ AI (กลางจอ): เรดาร์สแกนกระดาษเรื่องที่เล่า · ตัวเลขจริงจากข้อความลอยออกมาทีละตัว · สถานะเปลี่ยนเป็นขั้น
+  var aiLd = null, aiLdT = 0;
+  function aiLoadShow(text) {
+    aiLoadHide(true);
+    var toks = (String(text).match(/\d[\d,]*(?:\.\d+)?\s?(?:บาท|ปี|เดือน|วัน|ชั่วโมง|ชม\.?|%|เท่า)?/g) || []).map(function (x) { return x.trim(); }).filter(function (x, i, a) { return x.length > 1 && a.indexOf(x) === i; }).slice(0, 5);
+    var POS = [[14, 22], [80, 18], [88, 64], [10, 70], [50, 92]];
+    var ST = ['กำลังอ่านเรื่องที่คุณเล่า', 'ค้นหาตัวเลขและวันที่ในข้อความ', 'เทียบกับเครื่องมือตามกฎหมาย', 'เตรียมกรอกช่องให้'];
+    aiLd = document.createElement('div'); aiLd.className = 'cx-aild'; aiLd.setAttribute('role', 'status'); aiLd.setAttribute('aria-live', 'polite');
+    aiLd.innerHTML = '<div class="aild-card"><div class="aild-radar" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="sweep"></i>' +
+      '<svg class="aild-doc" viewBox="0 0 64 80"><path d="M8 4h36l14 14v54a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#fbf4e3"/><path d="M44 4v14h14" fill="#e9d9b4"/><g fill="#2a2112" fill-opacity=".18"><rect x="12" y="26" width="34" height="4" rx="2"/><rect x="12" y="36" width="40" height="4" rx="2"/><rect x="12" y="46" width="28" height="4" rx="2"/><rect x="12" y="56" width="36" height="4" rx="2"/></g><rect class="aild-beam" x="6" y="20" width="52" height="3" rx="1.5" fill="#ffb067"/></svg>' +
+      toks.map(function (t, i) { return '<span class="aild-tok" style="left:' + POS[i][0] + '%;top:' + POS[i][1] + '%;--d:' + (0.5 + i * 0.55) + 's">' + esc(t) + '</span>'; }).join('') + '</div>' +
+      '<b class="aild-t">ผู้ช่วย AI กำลังทำงาน</b><p class="aild-s"><span>' + ST[0] + '</span><i></i><i></i><i></i></p><div class="aild-bar"><i></i></div><small class="aild-n">AI แค่อ่านและกรอกช่อง · ตัวเลขคิดตามสูตรกฎหมายในเครื่องคำนวณ</small></div>';
+    document.body.appendChild(aiLd);
+    requestAnimationFrame(function () { if (aiLd) aiLd.classList.add('is-in'); });
+    var k = 0; aiLdT = setInterval(function () { if (!aiLd) return; k = Math.min(k + 1, ST.length - 1); var sp = aiLd.querySelector('.aild-s span'); sp.classList.remove('is-sw'); void sp.offsetWidth; sp.textContent = ST[k]; sp.classList.add('is-sw'); }, 1100);
+  }
+  function aiLoadHide(now) {
+    clearInterval(aiLdT); var el = aiLd; aiLd = null; if (!el) return;
+    if (now) { el.remove(); return; }
+    el.classList.remove('is-in'); el.classList.add('is-out'); setTimeout(function () { el.remove(); }, 320);
+  }
   function leftTxt() { return aiLeft == null ? '' : aiLeft > 0 ? 'วันนี้ใช้ได้อีก ' + aiLeft + ' ครั้ง' : 'วันนี้ใช้ครบแล้ว พรุ่งนี้ใช้ได้อีก'; }
   function paintLeft() { app.querySelectorAll('[data-ai-left]').forEach(function (x) { x.textContent = leftTxt(); }); app.querySelectorAll('[data-ai-pill]').forEach(function (x) { x.textContent = pillTxt(); x.classList.toggle('is-out', aiLeft === 0); }); }
   var AI_EX = [
@@ -657,8 +678,10 @@
       var text = ta.value.trim();
       if (text.length < 8) { out.innerHTML = '<p class="cx-ai-msg">เล่าให้ละเอียดขึ้นอีกนิด เช่น เงินเดือน ระยะเวลาทำงาน และเกิดอะไรขึ้น</p>'; ta.focus(); return; }
       go.disabled = true; go.classList.add('is-busy'); f.closest('.cx-ai').classList.add('is-busy'); go.querySelector('span').textContent = 'กำลังอ่านข้อความ…'; out.innerHTML = '<div class="cx-ai-think" role="status"><span aria-hidden="true"><i></i><i></i><i></i></span>กำลังอ่านเรื่องของคุณ แล้วเลือกเครื่องมือที่ตรงที่สุด</div>';
+      aiLoadShow(text);
       var fx = AI_FIXED[text.replace(/\s+/g, ' ')];
-      (fx ? new Promise(function (ok) { setTimeout(function () { ok(Object.assign({ left: aiLeft, fixed: true }, fx)); }, 650); }) : api('parse', { text: text })).then(function (j) {
+      (fx ? new Promise(function (ok) { setTimeout(function () { ok(Object.assign({ left: aiLeft, fixed: true }, fx)); }, 1700); }) : api('parse', { text: text })).then(function (j) {
+        aiLoadHide();
         if (j.left != null) aiLeft = j.left; paintLeft();
         if (!j.tool) {
           out.innerHTML = '<p class="cx-ai-msg">ยังไม่มีเครื่องมือที่ตรงกับเรื่องนี้' + (j.unsupported ? ' (' + esc(j.unsupported) + ')' : '') + ' ลองเลือกจากรายการด้านล่าง หรือเล่าใหม่ให้ชัดว่าต้องการคำนวณอะไร</p>';
@@ -671,6 +694,7 @@
         history.pushState(null, '', '#' + t.id);
         open(t.id, preset, false, { quotes: j.quotes || {}, question: j.question || '', keys: keys, fixed: !!j.fixed, cached: !!j.cached, text: text });
       }, function (err) {
+        aiLoadHide();
         if (err.left != null) { aiLeft = err.left; paintLeft(); }
         out.innerHTML = '<p class="cx-ai-msg is-err">' + esc(err.message) + '</p>';
       }).then(function () { go.disabled = false; go.classList.remove('is-busy'); var cd = f.closest('.cx-ai'); if (cd) cd.classList.remove('is-busy'); go.querySelector('span').textContent = 'ให้ AI ช่วยกรอก'; });
