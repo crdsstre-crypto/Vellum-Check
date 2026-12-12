@@ -132,6 +132,13 @@
       q: 'ลุงชัยต้องเตรียมค่าขึ้นศาลเท่าไร?',
       inp: { court: 'civil', kind: 'money', claim: '105000' } }
   ];
+  // ทำให้ตัวเลขในขั้นตอนอ่านง่าย: ตัด .00 · ตัวเลขหนา · ผลลัพธ์หลัง = เป็นสีเด่น
+  function fmtStep(d) {
+    var h = esc(String(d || '')).replace(/(\d)\.00(?!\d)/g, '$1');
+    h = h.replace(/(=\s*)([\d,]+(?:\.\d+)?)(\s*(?:บาท\/วัน|บาท\/ชม\.|บาท|วัน)?)/g, '$1<em class="cx-exr">$2$3</em>');
+    h = h.replace(/(^|[\s(→:])([\d][\d,]*(?:\.\d+)?)(?![^<]*<\/em>)/g, '$1<span class="cx-nm">$2</span>');
+    return h.replace(/\n/g, '<br>');
+  }
   function richTxt(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
   function exStamp(r) {
     var s = r.sec && R.SEC[r.sec[0]]; if (!s || !/^\d/.test(s.no)) return '';
@@ -179,10 +186,11 @@
       card.innerHTML = '<div class="cx-ex-v is-steps"><div class="cx-ex-sh">' + stk(x.av, 'cx-ex-av sm') + '<span><b>' + esc(x.who) + '</b> · ' + esc(t.short) + '</span><button type="button" class="cx-ex-back" aria-label="กลับไปอ่านเรื่อง">' + svg('<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4.5h4.5"/>') + '</button></div>' +
         '<div class="cx-ex-prog"><i style="width:0"></i></div><small class="cx-ex-pt"></small><ol class="cx-ex-steps"></ol><div class="cx-ex-ans" hidden></div>' +
         '<div class="cx-ex-ctl"><button type="button" class="cx-ex-skip">ข้ามไปดูคำตอบ</button><button type="button" class="cx-ex-next"><span>ขั้นแรก</span>' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button></div></div>';
+      card.classList.add('is-open');
       var ol = card.querySelector('.cx-ex-steps'), next = card.querySelector('.cx-ex-next'), skip = card.querySelector('.cx-ex-skip'), bar = card.querySelector('.cx-ex-prog i'), pt = card.querySelector('.cx-ex-pt'), ans = card.querySelector('.cx-ex-ans');
       function addStep() {
         var st = steps[k], li = document.createElement('li');
-        li.innerHTML = '<span class="cx-ex-n">' + (k + 1) + '</span><div><b>' + esc(st.t) + '</b><p>' + esc(st.d).replace(/\n/g, '<br>') + '</p>' + (st.f ? '<code>' + esc(st.f) + '</code>' : '') + '</div>';
+        li.innerHTML = '<span class="cx-ex-n">' + (k + 1) + '</span><div><b>' + esc(st.t) + '</b><p>' + fmtStep(st.d) + '</p>' + (st.f ? '<code><i>สูตร</i><span>' + esc(st.f) + '</span></code>' : '') + '</div>';
         ol.appendChild(li); k++;
         bar.style.width = Math.round(k / (steps.length + 1) * 100) + '%'; pt.textContent = 'ขั้นที่ ' + k + ' จาก ' + steps.length;
         next.querySelector('span').textContent = k < steps.length ? 'ขั้นต่อไป' : 'ดูคำตอบ';
@@ -191,14 +199,14 @@
         while (k < steps.length) addStep();
         bar.style.width = '100%'; pt.textContent = 'ครบทุกขั้นแล้ว';
         ans.hidden = false;
-        ans.innerHTML = exStamp(r) + '<small>' + esc(r.headline) + '</small><b><span data-cu>0</span><em>' + (r.unit || 'บาท') + '</em></b><p>' + esc(r.sub) + '</p>' +
-          '<div class="cx-ex-ab"><button type="button" class="cx-ex-try">' + stk(x.tool) + '<span>ลองกับตัวเลขของคุณ</span></button><button type="button" class="cx-ex-again">อ่านเรื่องอีกครั้ง</button></div>';
+        ans.innerHTML = exStamp(r) + '<small>' + esc(r.headline) + '</small><b><span data-cu>0</span><em>' + (r.unit || 'บาท') + '</em></b><p>' + esc(r.sub).replace(/(\d)\.00(?!\d)/g, '$1') + '</p>' +
+          '<div class="cx-ex-ab"><button type="button" class="cx-ex-try">' + stk(x.tool) + '<span>ลองกับตัวเลขของคุณ</span>' + svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>') + '</button><button type="button" class="cx-ex-again">' + svg('<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4.5h4.5"/>') + 'อ่านเรื่องอีกครั้ง</button></div>';
         countUp(ans.querySelector('[data-cu]'), r.amount);
         card.querySelector('.cx-ex-ctl').hidden = true;
         ans.querySelector('.cx-ex-try').onclick = function () { history.pushState(null, '', '#' + x.tool); open(x.tool, JSON.parse(JSON.stringify(x.inp)), true); };
         ans.querySelector('.cx-ex-again').onclick = reset;
       }
-      function reset() { card.innerHTML = exStoryHtml(x, i); var v = card.querySelector('.cx-ex-v'); if (storyH) v.style.minHeight = storyH + 'px'; card.querySelector('[data-ex-start]').onclick = function () { start(card, i); }; }
+      function reset() { card.classList.remove('is-open'); card.innerHTML = exStoryHtml(x, i); var v = card.querySelector('.cx-ex-v'); if (storyH) v.style.minHeight = storyH + 'px'; card.querySelector('[data-ex-start]').onclick = function () { start(card, i); }; }
       next.onclick = function () { if (k < steps.length) addStep(); else finish(); };
       skip.onclick = finish;
       card.querySelector('.cx-ex-back').onclick = reset;
